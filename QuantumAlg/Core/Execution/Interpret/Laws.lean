@@ -15,7 +15,6 @@ import all QuantumAlg.Core.Execution.State
 import all QuantumAlg.Core.Execution.Classical.Step
 import all QuantumAlg.Core.Execution.Random.Kernel
 import all QuantumAlg.Core.Execution.Control
-import all QuantumAlg.Core.Execution.Classical.Branch
 import all QuantumAlg.Core.Execution.Store
 import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Base.State.Density
@@ -92,7 +91,7 @@ private lemma record_block {C S H : Type} [Fintype C] [Fintype S] [Fintype H]
   change (∑ entry : C × (S × H),
     if (entry.1, (entry.2.1, (entry.2.2, ()))) = (store, (hidden, (history, ()))) then
       (state.block entry).matrix else 0) = (state.block (store, (hidden, history))).matrix
-  simp only [record_key, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [record_key, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 variable {model : ExecutionModel} {ctx : RuntimeCtx model.kind} {Reference : Register}
   {H : Type} [Fintype H]
@@ -209,17 +208,25 @@ public lemma circuit_execute_classicalQuery_block_matrix
   rw [execute_classicalQuery]
   exact queryStep_block_matrix environment.classical application state result
 
-/-- Branches execute only the corresponding actual read fibers, preserving service state. -/
-lemma execute_branch_block_matrix {post : RuntimeCtx model.kind} {shape : CShape}
-    (input : CInputRef ctx shape) (body : shape.Value → Circuit model ctx post allowAllocation)
-    (state : State ctx Reference (model.HiddenState × H))
-    (result : Store post × (model.HiddenState × (H × (Circuit.branch input body).Path))) :
-    (((Circuit.branch input body).execute environment Reference state).block result).matrix =
-      ∑ value : shape.Value,
-        ((((body value).execute environment Reference
-          (state.selectClassical (fun entry => entry.1.read input) value)).mapHistory
-            (fun history => (history.1, (history.2.1, ⟨value, history.2.2⟩)))).block
-              result).matrix := rfl
+/-- A bit conditional partitions the original store and retains the selected complete path. -/
+lemma execute_ifBit {post : RuntimeCtx model.kind}
+    (input : CInputRef ctx .bit)
+    (whenTrue whenFalse : Circuit model ctx post allowAllocation)
+    (state : State ctx Reference (model.HiddenState × H)) :
+    (Circuit.ifBit input whenTrue whenFalse).execute environment Reference state =
+      (conditionalPreserving (fun store => (store.read input).toBool)
+        (interpret whenTrue environment Reference) (interpret whenFalse environment Reference)
+        state).val := rfl
+
+/-- A finite comparison partitions by equality, preserving every nonmatching store block. -/
+lemma execute_ifOutcome {post : RuntimeCtx model.kind} {dimension : ℕ+}
+    (input : CInputRef ctx (.finite dimension)) (target : Fin dimension)
+    (whenEqual whenOther : Circuit model ctx post allowAllocation)
+    (state : State ctx Reference (model.HiddenState × H)) :
+    (Circuit.ifOutcome input target whenEqual whenOther).execute environment Reference state =
+      (conditionalPreserving (fun store => decide ((store.read input).toFin = target))
+        (interpret whenEqual environment Reference) (interpret whenOther environment Reference)
+        state).val := rfl
 
 /-- Retaining a result initializes its real cell and preserves the existing service state. -/
 lemma execute_retain (state : State ctx Reference (model.HiddenState × H))

@@ -1,7 +1,7 @@
 # Lean-QuantumAlg
 
 <p align="center">
-  <a href="https://github.com/leanprover/lean4/releases/tag/v4.33.1"><img src="https://img.shields.io/badge/Lean-v4.33.1-6C5CE7" alt="Lean v4.33.1"></a>
+  <a href="https://github.com/leanprover/lean4/releases/tag/v4.35.0"><img src="https://img.shields.io/badge/Lean-v4.35.0-6C5CE7" alt="Lean v4.35.0"></a>
   <a href="https://arxiv.org/abs/2610.30216"><img src="https://img.shields.io/badge/arXiv-2610.30216-b31b1b.svg" alt="QuantumAlg on arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache License 2.0"></a>
 </p>
@@ -46,12 +46,12 @@ To add Lean-QuantumAlg as a dependency to a Lake project, add the following to y
 [[require]]
 name = "QuantumAlg"
 git = "https://github.com/QudeLeap/Lean-QuantumAlg.git"
-rev = "3.4.1"
+rev = "3.5.1"
 ```
 
 > Starting with 3.4.0, Linux x86_64 releases include a precompiled library cache.
 
-Use Lean `v4.33.1`. Then import either the aggregate module or a focused module:
+Use Lean `v4.35.0`. Then import either the aggregate module or a focused module:
 
 ```lean
 import QuantumAlg

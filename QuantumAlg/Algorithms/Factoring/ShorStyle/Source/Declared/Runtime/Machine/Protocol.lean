@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.State
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Success
@@ -78,7 +79,8 @@ def problem (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N
   resources :=
     { events := eventEnvelope N (retryCount N budget)
       resident := base.residentSpace + additionalSpace N (retryCount N budget)
-      auxiliary := base.auxiliarySpace + additionalSpace N (retryCount N budget) }
+      auxiliary := base.auxiliarySpace + additionalSpace N (retryCount N budget)
+      codeSize := declaredMachineSize N (retryCount N budget) }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (eventEnvelope N (retryCount N budget))
 

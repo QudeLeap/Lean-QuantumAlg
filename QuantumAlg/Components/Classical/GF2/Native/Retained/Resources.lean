@@ -49,23 +49,30 @@ lemma gf2Retained_depth_le (duration : Resource.Event model → Nat)
     gf2WithState_depth_le (input.underRetained key (.option (.unsignedWord width)) fresh)
     (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh) duration path.2
 
+omit [BitWord.Selected model] in
+private lemma prepend_retain_duration {start finish : RuntimeCtx model.kind}
+    (keepKey : StorageKey) (shape : CShape) (newKey : keepKey ∉ start.keys)
+    (body : Circuit model (start.addRetained keepKey shape newKey) finish)
+    (duration : Resource.Event model → Nat)
+    (serial : ∀ path, body.depth duration path = ((body.eventTrace path).map duration).sum)
+    (path : (Circuit.seq (.retain start keepKey shape newKey) body).Path) :
+    (Circuit.seq (.retain start keepKey shape newKey) body).depth duration path =
+      (((Circuit.seq (.retain start keepKey shape newKey) body).eventTrace path).map
+        duration).sum := by
+  change 0 + body.depth duration path.2 = (([] ++ body.eventTrace path.2).map duration).sum
+  simpa only [Nat.zero_add, List.nil_append] using serial path.2
+
 /-- Actual retention and lexical scopes preserve the same-path serial event-duration equation. -/
 lemma gf2Retained_duration_eventTrace (duration : Resource.Event model → Nat)
     (path : (retainedCircuit input key fresh).Path) :
     (retainedCircuit input key fresh).depth duration path =
       (((retainedCircuit input key fresh).eventTrace path).map duration).sum := by
-  have trace : (retainedCircuit input key fresh).eventTrace path =
-      (withState (input.underRetained key (.option (.unsignedWord width)) fresh)
-        (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh)).eventTrace
-          path.2 := rfl
-  rw [trace]
-  change 0 + (withState (input.underRetained key (.option (.unsignedWord width)) fresh)
-    (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh)).depth
-      duration path.2 = _
-  simpa only [Nat.zero_add] using
-    gf2WithState_duration_eventTrace
+  exact prepend_retain_duration key (.option (.unsignedWord width)) fresh
+    (withState (input.underRetained key (.option (.unsignedWord width)) fresh)
+      (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh)) duration
+    (gf2WithState_duration_eventTrace
       (input.underRetained key (.option (.unsignedWord width)) fresh)
-      (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh) duration path.2
+      (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh) duration) path
 
 /-- Every actual native instruction remains counted at the retained endpoint. -/
 lemma gf2Retained_eventCount_le (path : (retainedCircuit input key fresh).Path) :

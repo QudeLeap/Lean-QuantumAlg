@@ -6,8 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Util.NumberTheory.SharedEEA.PaddingClock
+import all QuantumAlg.Components.BinaryLabelEncoding
+import all QuantumAlg.Util.NumberTheory.SharedEEA.Terminal.Tail
 
 /-!
 # Exact native register encoding for shared EEA

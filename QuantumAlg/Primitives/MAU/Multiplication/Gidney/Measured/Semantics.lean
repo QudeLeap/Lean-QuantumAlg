@@ -67,10 +67,10 @@ lemma multiplicationWord_unit_target_zero (layout : Layout encoding width) (wide
     exchangedLabel_target_nat layout wide modulus positive _ initial ready,
     exchangedLabel_source_nat layout wide modulus positive _ initial ready] at actual
   by_cases enabled : layout.control.get initial = true
-  · simp only [if_pos enabled, targetZero, Nat.zero_add] at actual
+  · simp only [ite_eq_left enabled, targetZero, Nat.zero_add] at actual
     exact actual.trans (Nat.FixedWidth.negativeUnitProduct_add_cancel modulus.toNat positive
       coefficient (layout.sourceWord initial).toNat)
-  · simp only [if_neg enabled, targetZero] at actual
+  · simp only [ite_eq_right enabled, targetZero] at actual
     exact actual
 
 /-- The same original two helpers and reduction flag are physically zero after the actual word. -/

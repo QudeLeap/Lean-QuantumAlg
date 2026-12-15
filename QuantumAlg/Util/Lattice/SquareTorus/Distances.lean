@@ -56,7 +56,7 @@ lemma sum_snake_column {L : ℕ} (r : Fin L) :
     (∑ c : Fin L, (snakeColumn r c).val) = ∑ c : Fin L, c.val := by
   by_cases h : r.val % 2 = 0
   · simp [snakeColumn, h]
-  · simpa only [snakeColumn, if_neg h, Fin.revPerm_apply] using
+  · simpa only [snakeColumn, ite_eq_right h, Fin.revPerm_apply] using
       Equiv.sum_comp (Fin.revPerm (n := L)) (fun c => c.val)
 
 lemma sum_snake_index_row {L : ℕ} (r : Fin L) :
@@ -84,7 +84,7 @@ lemma sum_snake_vertical_row_of_lt {L : ℕ} (r : Fin L) (h : r.val + 1 < L) :
     have hc := (snake_index_row_lt hr c c).le
     rw [Nat.dist_eq_sub_of_le hc, Nat.sub_add_cancel hc]
   have hs := congrArg (fun f : Fin L → ℕ => ∑ c, f c) (funext hdist)
-  simp only [Finset.sum_add_distrib, sum_snake_index_row, next_val, if_pos h] at hs
+  simp only [Finset.sum_add_distrib, sum_snake_index_row, next_val, ite_eq_left h] at hs
   change (∑ c : Fin L,
     Nat.dist (snakeIndex (r, c)).val (snakeIndex (next r, c)).val) = _
   nlinarith [hs]

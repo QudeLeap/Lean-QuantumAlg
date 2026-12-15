@@ -75,7 +75,7 @@ lemma program_apply_encoded_ket (width : Nat) (positive : 1 ≤ width) (signed :
     rw [toggle_active width signed state active] at finalStep
     have finalEq : ArithmeticGuard.remainderToggleStep width signed after =
         step width signed state := by
-      rw [step, dif_pos active]
+      rw [step, dite_eq_left active]
       exact finalStep
     rw [toggle_active width signed state active] at firstActual
     rw [program, UnitaryCircuit.applyNormalized_seq, firstActual,
@@ -84,7 +84,7 @@ lemma program_apply_encoded_ket (width : Nat) (positive : 1 ≤ width) (signed :
     have middleActual := bodyProgram_apply_disabled
       width positive signed environment state clean zero disabled
     rw [program, UnitaryCircuit.applyNormalized_seq, firstActual,
-      UnitaryCircuit.applyNormalized_seq, middleActual, firstActual, step, dif_neg active]
+      UnitaryCircuit.applyNormalized_seq, middleActual, firstActual, step, dite_eq_right active]
 
 end
 

@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Measurement
 import all QuantumAlg.Core.Execution.FiniteReadout
+import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
 
 /-!

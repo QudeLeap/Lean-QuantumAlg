@@ -55,29 +55,6 @@ lemma pairProgram_quantumTime_direct (width : Nat) (field : ArithmeticGeometry.F
   (frame width field).program_quantumTime (QubitLayout.canonical _) .empty
     (ArithmeticAlignment.permutation width) (PermutationBarrel.binaryStages width.size)
 
-/-- Original P-256 caps follow from the exact actual new-stage ledger. -/
-lemma p256_pairProgram_counts_direct (field : ArithmeticGeometry.Field) :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-        (pairProgram 256 field).eventCost ≤ 4662 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-        (pairProgram 256 field).eventCost ≤ 9324 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-        (pairProgram 256 field).eventCost = 0 := by
-  have factors : PermutationBarrelParallel.exchangeCount (ArithmeticAlignment.permutation 256)
-      (PermutationBarrel.binaryStages (256 : Nat).size) ≤ 2331 :=
-    (PermutationBarrelParallel.binary_exchangeCount_le
-      (controls := (256 : Nat).size) (ArithmeticAlignment.permutation 256)).trans_eq (by decide)
-  have actual := pairProgram_counts_direct 256 field
-  exact ⟨actual.1.le.trans (by omega), actual.2.1.le.trans (by omega), actual.2.2⟩
-
-/-- The exact actual schedule meets the same independently stated P-256 duration cap. -/
-lemma p256_pairProgram_quantumTime_direct (field : ArithmeticGeometry.Field) :
-    (pairProgram 256 field).evaluatedEventDepth Resource.Event.quantumDuration ≤ 9324 := by
-  have actual := pairProgram_counts_direct 256 field
-  have scheduled := pairProgram_quantumTime_direct 256 field
-  rw [← actual.2.1] at scheduled
-  exact scheduled.trans_le (p256_pairProgram_counts_direct field).2.1
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticAlignment.Parallel

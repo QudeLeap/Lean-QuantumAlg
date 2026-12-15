@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Circuit
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Frame
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Protection
 import all QuantumAlg.Core.Execution.Store.Ext
 

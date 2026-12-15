@@ -64,20 +64,22 @@ lemma recordedWithCellsFrom_read {outer : RuntimeCtx .quantum}
     (body : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes),
       cells.Distinct →
       (innerTransport : Transport outer inner) → cells.TransportSeparated innerTransport →
-      outer.quantumWires = inner.quantumWires →
+      outer.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
         Circuit (.quantum gates oracles operations services) inner inner true)
     (actual : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : outer.quantumWires = inner.quantumWires),
-      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame)
+      (innerSame : outer.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame extension)
         environment)
     {observedShape : CShape} (observed : CInputRef outer observedShape)
     (childRead : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : outer.quantumWires = inner.quantumWires),
-      let chosen := actual cells distinct innerTransport separated innerSame
+      (innerSame : outer.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      let chosen := actual cells distinct innerTransport separated innerSame extension
       letI : Fintype chosen.1 := chosen.2.1
       ∀ original outcome,
         (chosen.2.2.record original outcome).1.1.read (innerTransport.liftInput observed) =
@@ -88,34 +90,37 @@ lemma recordedWithCellsFrom_read {outer : RuntimeCtx .quantum}
       (chosen.2.2.record original outcome).1.1.read (transport.liftInput observed) =
         original.1.read (transport.liftInput observed) := by
   induction shapes generalizing ctx with
-  | nil => exact childRead _ _ _ _ _
+  | nil => exact childRead _ _ _ _ _ (WorkspacePrefix.refl ctx)
   | cons shape shapes inductionHypothesis =>
       dsimp only [recordedWithCellsFrom]
       apply inductionHypothesis
-      intro inner cells distinct innerTransport separated innerSame
+      intro inner cells distinct innerTransport separated innerSame extension
       apply packedWorkspace_read
       rw [← Transport.liftInput_underWorkspace]
       exact childRead _ _ _ _ _
+        (extension.underWorkspace inner.canonicalFreshKey shape inner.canonicalFreshKey_fresh)
 
 /-- The same original read is retained after all actual classical scopes have been released. -/
 lemma recordedWithCells_read (shapes : List CShape)
     (body : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes),
       cells.Distinct →
       (innerTransport : Transport ctx inner) → cells.TransportSeparated innerTransport →
-      ctx.quantumWires = inner.quantumWires →
+      ctx.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
         Circuit (.quantum gates oracles operations services) inner inner true)
     (actual : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport ctx inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : ctx.quantumWires = inner.quantumWires),
-      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame)
+      (innerSame : ctx.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame extension)
         environment)
     {observedShape : CShape} (observed : CInputRef ctx observedShape)
     (childRead : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport ctx inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : ctx.quantumWires = inner.quantumWires),
-      let chosen := actual cells distinct innerTransport separated innerSame
+      (innerSame : ctx.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      let chosen := actual cells distinct innerTransport separated innerSame extension
       letI : Fintype chosen.1 := chosen.2.1
       ∀ original outcome,
         (chosen.2.2.record original outcome).1.1.read (innerTransport.liftInput observed) =

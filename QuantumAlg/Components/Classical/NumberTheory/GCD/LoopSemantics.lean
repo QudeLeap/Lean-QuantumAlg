@@ -120,11 +120,11 @@ lemma gcdLoop_state (first second : CWriteRef ctx (.unsignedWord width))
           have divisorZero : (store.read (cellRead first)).toNat = 0 := finished
           simp [divisorZero]
         rw [Function.iterate_fixed fixed]
-        exact (if_pos finished).symm
+        exact (ite_eq_left finished).symm
       · have transition := gcdGuardedRemainder_store_transition first second zero active
           firstSecond activeFirst activeSecond firstZero secondZero activeZero store ready
-        rw [Function.iterate_succ_apply, ih _ transition.1, transition.2, if_neg finished]
-        exact (if_neg finished).symm
+        rw [Function.iterate_succ_apply, ih _ transition.1, transition.2, ite_eq_right finished]
+        exact (ite_eq_right finished).symm
 
 end
 

@@ -69,7 +69,7 @@ public lemma residualBlock_apply_of_not_support
     (address : Fin (2 ^ expansion.width))
     (outside : ¬ expansion.residualSupport source address.val) :
     expansion.residualBlock source address = 0 := by
-  rw [residualBlock_apply, if_neg outside]
+  rw [residualBlock_apply, ite_eq_right outside]
 
 /-- An address outside a residual interval has zero amplitude at every
 ambient width. -/
@@ -79,7 +79,7 @@ public lemma residualBlockAt_apply_of_not_support
     (address : Fin (2 ^ registerWidth))
     (outside : ¬ expansion.residualSupport source address.val) :
     expansion.residualBlockAt registerWidth source address = 0 := by
-  rw [residualBlockAt_apply, if_neg outside]
+  rw [residualBlockAt_apply, ite_eq_right outside]
 
 /-- The represented uniform-range vector at an arbitrary ambient width. -/
 public def rangeVectorAt (_expansion : PositiveGapExpansion N)
@@ -233,8 +233,8 @@ public lemma blockSum_eq_rangeVector (expansion : PositiveGapExpansion N) :
   · obtain ⟨source, support⟩ :=
       expansion.residualSupport_exists_of_lt_order below
     rw [Finset.sum_eq_single source]
-    · rw [residualBlock_apply, if_pos support,
-        expansion.blockWeight_mul_residualAmplitude source, if_pos below]
+    · rw [residualBlock_apply, ite_eq_left support,
+        expansion.blockWeight_mul_residualAmplitude source, ite_eq_left below]
     · intro other _ different
       have outside : ¬ expansion.residualSupport other address.val := by
         intro otherSupport
@@ -270,8 +270,8 @@ public lemma blockSumAt_eq_rangeVectorAt (expansion : PositiveGapExpansion N)
   · obtain ⟨source, support⟩ :=
       expansion.residualSupport_exists_of_lt_order below
     rw [Finset.sum_eq_single source]
-    · rw [residualBlockAt_apply, if_pos support,
-        expansion.blockWeight_mul_residualAmplitude source, if_pos below]
+    · rw [residualBlockAt_apply, ite_eq_left support,
+        expansion.blockWeight_mul_residualAmplitude source, ite_eq_left below]
     · intro other _ different
       have outside : ¬ expansion.residualSupport other address.val := by
         intro otherSupport

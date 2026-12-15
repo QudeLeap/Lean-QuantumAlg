@@ -59,6 +59,14 @@ public def calibratedWholeAlgorithm (I : ECDLPInstance E)
       (.option (.unsignedWord (scalarWidth I))) :=
   wholeAlgorithm I expansion nontrivial (retryCountForBudget I budget)
 
+/-- The failure budget selects the count in the recovery success law. -/
+public lemma calibratedWholeAlgorithm_run (I : ECDLPInstance E)
+    (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)
+    (nontrivial : 2 ≤ (problem I).order) (budget : Factoring.FailureBudget) :
+    (calibratedWholeAlgorithm I expansion nontrivial budget).run =
+      run I expansion nontrivial (retryCountForBudget I budget) :=
+  wholeAlgorithm_run I expansion nontrivial (retryCountForBudget I budget)
+
 /-- All seven actual execution obligations retain the original public threshold. -/
 public lemma calibratedWholeAlgorithm_solves (I : ECDLPInstance E)
     (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)

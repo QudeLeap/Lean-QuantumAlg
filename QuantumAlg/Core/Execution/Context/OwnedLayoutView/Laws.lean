@@ -75,9 +75,9 @@ lemma split_selectHistory {D : Type} [DecidableEq D]
       ((view.referenceBasis Reference).symm column) else 0) =
     (if read label.2 = selected then ((view.split state).block label).matrix row column else 0)
   by_cases active : read label.2 = selected
-  · simp only [active, if_true]
+  · simp only [active, ite_true]
     exact (view.split_entry state label row column).symm
-  · simp only [active, if_false]
+  · simp only [active, ite_false]
 
 /-- Restoring the grouping retains the selected earlier-history fiber. -/
 lemma join_selectHistory {D : Type} [DecidableEq D]

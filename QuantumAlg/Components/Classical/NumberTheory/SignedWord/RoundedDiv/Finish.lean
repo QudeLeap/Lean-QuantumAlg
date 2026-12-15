@@ -81,7 +81,8 @@ lemma finish_callerFrame (refs : BodyRefs ctx width) (store : Store ctx)
     ((finishStep (model := model) refs store).1).read other = store.read other := by
   unfold finishStep
   dsimp only [BitWord.instructionStep]
-  rw [restore_frame _ _ _ _ avoids, Store.read_applyOp_of_not_mem_storageKeys _ _ _ avoids]
+  rw [selectRestoreStep_store,
+    restore_frame _ _ _ _ avoids, Store.read_applyOp_of_not_mem_storageKeys _ _ _ avoids]
 
 /-- The retained sign selects the signed value represented by the resized real quotient. -/
 lemma finish_represents (refs : BodyRefs ctx width) (store : Store ctx)
@@ -101,6 +102,8 @@ lemma finish_represents (refs : BodyRefs ctx width) (store : Store ctx)
     refs.negative))
     resized _ resizedValue
   rw [read_other store (resizeQuotientOp refs) refs.negative separate] at restored
+  unfold finishStep
+  rw [selectRestoreStep_store]
   change RawSignedRepresents
     ((restoreStep (model := model) refs (resized.read (writeInput refs.negative)) resized).1.read
       (writeInput refs.output)) _

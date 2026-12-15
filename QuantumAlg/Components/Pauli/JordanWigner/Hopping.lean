@@ -54,7 +54,7 @@ private lemma majorana_xy_lt {n : ℕ} (p q : Fin n) (hpq : p < q) :
     rw [Finset.prod_eq_single p]
     · simp [majoranaString, ne_of_lt hpq, hpq, PauliLetter.mulPhase]
     · intro j _ hj
-      simp only [majoranaString, if_neg hj]
+      simp only [majoranaString, ite_eq_right hj]
       split_ifs <;> simp_all [PauliLetter.mulPhase]
       omega
     · simp
@@ -76,7 +76,7 @@ private lemma majorana_yx_lt {n : ℕ} (p q : Fin n) (hpq : p < q) :
     rw [Finset.prod_eq_single p]
     · simp [majoranaString, ne_of_lt hpq, hpq, PauliLetter.mulPhase]
     · intro j _ hj
-      simp only [majoranaString, if_neg hj]
+      simp only [majoranaString, ite_eq_right hj]
       split_ifs <;> simp_all [PauliLetter.mulPhase]
       omega
     · simp

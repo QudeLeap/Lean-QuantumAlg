@@ -6,11 +6,17 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Core.Base.Accounting.Shape
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Shape
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Pair.Candidate.Program.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Selection.Candidate.Layout
+
+/-!
+# Runtime cells for the batched factor-recovery output
+
+Fixed-width references retain the selected candidate and encode the public optional result.
+-/
 
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeBatchRecoveryOutput
 
@@ -18,9 +24,6 @@ open Execution
 open ClassicalRoutines
 
 noncomputable section
-
-/-- Public optional factor shape produced by the fixed-batch recovery tail. -/
-public abbrev OutputShape (N : Nat) : CShape := .option (.unsignedWord (modulusBits N))
 
 /-- Shaped optional value obtained by truncating one selected natural number. -/
 def outputValue {N : Nat} : Option Nat → CShape.Value (OutputShape N)

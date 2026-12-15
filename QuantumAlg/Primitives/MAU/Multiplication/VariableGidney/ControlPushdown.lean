@@ -198,7 +198,7 @@ lemma source_coordinates (outerWidth : Nat) : (width : Nat) →
         exact Accumulate.Gidney.gidneyStage_singleQubit_count 2 selector modulus constant
       exact ⟨counts.1, counts.2.trans source, counts.2.trans source, by omega, by omega⟩
   | extra + 3, address, selector, modulus, constant => by
-      simpa only [originalControlled, dif_neg (show ¬extra + 3 ≤ 1 by omega),
+      simpa only [originalControlled, dite_eq_right (show ¬extra + 3 ≤ 1 by omega),
         twoStageGates, sourceCnotIncrease, sourceToffoliSaving, sourceTimeSaving]
         using large_coordinates outerWidth extra address selector modulus constant
 

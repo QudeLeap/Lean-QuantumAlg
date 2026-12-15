@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Workspace.Reset
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Layout
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Guarded quadratic recovery
@@ -111,28 +112,17 @@ variable {model : ExecutionModel}
   {environment : model.Environment} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {shortWidth : Nat}
 
-/-- Select the actual recovery circuit exactly when the short-log latch is set. -/
-def arm (refs : Refs ctx shortWidth) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .id ctx
-  | .bit true => QuadraticRecoveryMachine.into refs.quadratic.recovery
-
-/-- Complete actual store and selected-arm path. -/
-def armStep (refs : Refs ctx shortWidth) (flag : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (arm refs flag).Path :=
-  match flag with
-  | .bit false => (store, ())
-  | .bit true => QuadraticRecoveryMachine.step refs.quadratic.recovery store
-
-/-- Dispatch through the existing classical short-log acceptance cell. -/
+/-- The stored acceptance bit selects fixed native recovery or identity. -/
 def chooseInto (refs : Refs ctx shortWidth) : Circuit model ctx ctx :=
-  .branch (FirstAccepted.cellRead refs.shortLogSelection.accepted) (arm refs)
+  .ifBit (FirstAccepted.cellRead refs.shortLogSelection.accepted)
+    (QuadraticRecoveryMachine.into refs.quadratic.recovery) (.id ctx)
 
-/-- Record exactly the value read from the real acceptance cell and its actual arm. -/
+/-- Record the tag and all native paths selected by the real acceptance cell. -/
 def chooseStep (refs : Refs ctx shortWidth) (store : Store ctx) :
     Store ctx × (chooseInto refs).Path :=
-  let flag := store.read (FirstAccepted.cellRead refs.shortLogSelection.accepted)
-  let chosen := armStep refs flag store
-  (chosen.1, ⟨flag, chosen.2⟩)
+  Circuit.ifBitStoreRecord (FirstAccepted.cellRead refs.shortLogSelection.accepted)
+    (QuadraticRecoveryMachine.into refs.quadratic.recovery) (.id ctx)
+    (QuadraticRecoveryMachine.step refs.quadratic.recovery) (fun previous => (previous, ())) store
 
 /-- Charge the four scratch clears, then dispatch on the existing short-log option. -/
 def into (refs : Refs ctx shortWidth) : Circuit model ctx ctx :=
@@ -148,24 +138,7 @@ lemma chooseStep_store (refs : Refs ctx shortWidth) (store : Store ctx) :
     (chooseStep refs store).1 =
       if (store.read (FirstAccepted.cellRead refs.shortLogSelection.accepted)).toBool then
         (QuadraticRecoveryMachine.step refs.quadratic.recovery store).1 else store := by
-  unfold chooseStep
-  cases value : store.read (FirstAccepted.cellRead refs.shortLogSelection.accepted) with
-  | bit flag => cases flag <;> rfl
-
-private lemma arm_execute (refs : Refs ctx shortWidth) (flag : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (arm refs flag).execute environment Reference state = state.mapClassical (fun entry =>
-      let actual := armStep refs flag entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases flag with
-  | bit flag =>
-      cases flag with
-      | false =>
-          refine (Circuit.execute_id_mapClassical
-            (environment := environment) Reference state).trans ?_
-          exact ExecutionState.executionState_mapClassical_congr _ rfl
-      | true => exact QuadraticRecoveryMachine.into_execute refs.quadratic.recovery Reference state
+  rw [chooseStep, Circuit.ifBitStoreRecord_store]
 
 /-- Actual stored-value dispatch preserves complete history and external-reference blocks. -/
 lemma chooseInto_execute (refs : Refs ctx shortWidth) (Reference : Register)
@@ -174,13 +147,14 @@ lemma chooseInto_execute (refs : Refs ctx shortWidth) (Reference : Register)
     (chooseInto refs).execute environment Reference state = state.mapClassical (fun entry =>
       let actual := chooseStep refs entry.1
       (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment)
-    (FirstAccepted.cellRead refs.shortLogSelection.accepted) (arm refs)
-    (fun flag before =>
-      let actual := armStep refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => arm_execute refs flag reference current)
-    Reference state).trans ?_
+  refine Circuit.execute_ifBitStoreRecord (FirstAccepted.cellRead refs.shortLogSelection.accepted)
+    (QuadraticRecoveryMachine.into refs.quadratic.recovery) (.id ctx) environment
+    (QuadraticRecoveryMachine.step refs.quadratic.recovery) (fun previous => (previous, ()))
+    (fun reference {_} _ current =>
+      QuadraticRecoveryMachine.into_execute refs.quadratic.recovery reference current)
+    ?_ Reference state
+  intro reference history _ current
+  refine (Circuit.execute_id_mapClassical (environment := environment) reference current).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- The complete reset-and-branch execution follows its actual full-store record. -/
@@ -268,22 +242,22 @@ lemma into_correct (modulus : Nat) (refs : Refs ctx shortWidth)
   rw [chooseStep_store]
   by_cases accepted : (middle.read (FirstAccepted.cellRead refs.shortLogSelection.accepted)).toBool
       = true
-  · rw [if_pos accepted]
+  · rw [ite_eq_left accepted]
     let shortLog := (middle.read refs.quadratic.recovery.candidates.quadraticPrefix.shortLog).toNat
     have sourceSome : sourceOption refs.shortLogSelection store = some shortLog := by
       rw [← sourceAtReset]
       unfold sourceOption
-      rw [if_pos accepted, ← refs.shortLogInput]
+      rw [ite_eq_left accepted, ← refs.shortLogInput]
     have recovered := QuadraticRecoveryMachine.into_correct refs.quadratic.recovery
       separation.recovery middle pairInitial
     have retained := QuadraticRecoveryMachine.relation_retains_recoverFactorFromShortLog
       refs.quadratic.recovery middle _ recovered shortLog rfl modulus modulusAtReset
     simpa only [factorSelection, factorAtReset, sourceSome, recoveryOption] using retained
-  · rw [if_neg accepted]
+  · rw [ite_eq_right accepted]
     have sourceNone : sourceOption refs.shortLogSelection store = none := by
       rw [← sourceAtReset]
       unfold sourceOption
-      rw [if_neg accepted]
+      rw [ite_eq_right accepted]
     rw [sourceNone, recoveryOption, factorAtReset]
     cases QuadraticCandidateSelect.selectedOption (factorSelection refs) store <;> rfl
 
@@ -296,58 +270,51 @@ def eventEnvelope (shortWidth : Nat) : ResourcePool model :=
 lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).eventTrace path =
       (QuadraticRecoveryReset.into refs.quadratic).eventTrace path.1 ++
-        (arm refs path.2.1).eventTrace path.2.2 := rfl
+        (chooseInto refs).eventTrace path.2 := rfl
 
 /-- All actual native coordinates meet the independent reset-and-maximum-branch allowance. -/
 lemma into_pool_le (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).resourcePool path ≤ eventEnvelope shortWidth := by
   change ResourcePool.ofList ((QuadraticRecoveryReset.into refs.quadratic).eventTrace path.1 ++
-    (arm refs path.2.1).eventTrace path.2.2) ≤ _
+    (chooseInto refs).eventTrace path.2) ≤ _
   rw [ResourcePool.ofList_append]
   apply add_le_add (QuadraticRecoveryReset.into_pool_le refs.quadratic path.1)
-  rcases path.2 with ⟨flag, selected⟩
-  cases flag with
-  | bit flag =>
-      cases flag with
-      | false => exact ResourcePool.le_max_right _ _
-      | true => exact (QuadraticRecoveryMachine.into_pool_le
-          refs.quadratic.recovery selected).trans (ResourcePool.le_max_left _ _)
+  cases path.2 with
+  | inl selected => exact (QuadraticRecoveryMachine.into_pool_le
+      refs.quadratic.recovery selected).trans (ResourcePool.le_max_left _ _)
+  | inr _ => exact ResourcePool.le_max_right _ _
 
 /-- Depth charges all four reset instructions before the optional complete recovery. -/
 lemma into_depth_le (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).depth (fun _ => 1) path ≤
       7 * QuadraticPrefix.discriminantWidth shortWidth + 38 := by
   change (QuadraticRecoveryReset.into refs.quadratic).depth (fun _ => 1) path.1 +
-    (arm refs path.2.1).depth (fun _ => 1) path.2.2 ≤ _
+    (chooseInto refs).depth (fun _ => 1) path.2 ≤ _
   rw [QuadraticRecoveryReset.into_depth]
-  rcases path.2 with ⟨flag, selected⟩
-  cases flag with
-  | bit flag =>
-      cases flag with
-      | false => change 4 + 0 ≤ _; omega
-      | true =>
-          have bound := QuadraticRecoveryMachine.into_depth_le refs.quadratic.recovery selected
-          change 4 + (QuadraticRecoveryMachine.into refs.quadratic.recovery).depth
-            (fun _ => 1) selected ≤ _
-          omega
+  cases path.2 with
+  | inl selected =>
+      have bound := QuadraticRecoveryMachine.into_depth_le refs.quadratic.recovery selected
+      change 4 + (QuadraticRecoveryMachine.into refs.quadratic.recovery).depth
+        (fun _ => 1) selected ≤ _
+      omega
+  | inr _ =>
+      change 4 + 0 ≤ _
+      omega
 
 /-- Every branch keeps all supplied classical and quantum runtime entries live. -/
 lemma into_visited (refs : Refs ctx shortWidth) (path : (into refs).Path)
     (visited : RuntimeCtx model.kind) (present : visited ∈ (into refs).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨resetPath, flag, selected⟩
+  rcases path with ⟨resetPath, selected⟩
   change visited ∈ (QuadraticRecoveryReset.into refs.quadratic).visitedContexts resetPath ++
-    (arm refs flag).visitedContexts selected at present
+    (chooseInto refs).visitedContexts selected at present
   rcases List.mem_append.mp present with reset | chosen
   · rw [QuadraticRecoveryReset.into_visited] at reset
     exact (List.mem_replicate.mp reset).2
-  · cases flag with
-    | bit flag =>
-        cases flag with
-        | false => exact List.mem_singleton.mp chosen
-        | true =>
-            exact QuadraticRecoveryMachine.into_visited
-              refs.quadratic.recovery selected visited chosen
+  · cases selected with
+    | inl active =>
+        exact QuadraticRecoveryMachine.into_visited refs.quadratic.recovery active visited chosen
+    | inr _ => exact List.mem_singleton.mp chosen
 
 /-- Resident space includes every caller and reusable scratch cell in either selected branch. -/
 lemma into_resident_le (refs : Refs ctx shortWidth) (path : (into refs).Path) :
@@ -371,16 +338,12 @@ lemma into_borrowedRestored (refs : Refs ctx shortWidth) (Reference : Register)
       Reference state ((into refs).execute environment Reference state) := by
   apply Circuit.borrowedRestored_seq (environment := environment)
   · exact QuadraticRecoveryReset.into_borrowedRestored refs.quadratic Reference state
-  · apply Circuit.borrowedRestored_branch (environment := environment)
-    intro flag History _ selected
-    cases flag with
-    | bit flag =>
-        cases flag with
-        | false =>
-            exact Circuit.borrowedRestored_id (environment := environment) (model := model) selected
-        | true =>
-            exact QuadraticRecoveryMachine.into_borrowedRestored
-              refs.quadratic.recovery Reference selected
+  · exact Circuit.borrowedRestored_ifBit (FirstAccepted.cellRead refs.shortLogSelection.accepted)
+      (QuadraticRecoveryMachine.into refs.quadratic.recovery) (.id ctx) environment Reference
+      (fun {_} _ current =>
+        QuadraticRecoveryMachine.into_borrowedRestored refs.quadratic.recovery Reference current)
+      (fun {_} _ current =>
+        Circuit.borrowedRestored_id (environment := environment) (model := model) current) _
 
 end
 

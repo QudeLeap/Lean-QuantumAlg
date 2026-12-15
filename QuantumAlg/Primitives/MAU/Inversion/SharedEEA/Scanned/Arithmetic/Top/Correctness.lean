@@ -48,9 +48,9 @@ private lemma selected_action (width : Nat) (kind : Kind) (state : Data width) :
   change (if decide (state.2.1.toFin.val < width + 3) then
     action width kind state.2.1.toFin state else state) = _
   by_cases within : state.2.1.toFin.val < width + 3
-  · rw [decide_eq_true within, if_pos rfl]
-  · simp only [decide_eq_false within, Bool.false_eq_true, if_false]
-    rw [action, source, dif_neg within]
+  · rw [decide_eq_true within, ite_eq_left rfl]
+  · simp only [decide_eq_false within, Bool.false_eq_true, ite_false]
+    rw [action, source, dite_eq_right within]
     rfl
 
 /-- The actual source control enables the native top instruction at the unchanged full address. -/

@@ -150,8 +150,8 @@ lemma code_block_mass {N x t width : Nat}
       intro basis _
       by_cases accepted :
           CShape.Value.bits ((OrderFinding.Native.measurement t width).readout basis) = output
-      · simp only [accepted, if_true, pure_diagonal_re]
-      · simp only [accepted, if_false, Complex.zero_re]
+      · simp only [accepted, ite_true, pure_diagonal_re]
+      · simp only [accepted, ite_false, Complex.zero_re]
 
 end
 

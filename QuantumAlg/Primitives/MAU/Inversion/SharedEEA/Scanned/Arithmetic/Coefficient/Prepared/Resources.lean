@@ -14,6 +14,41 @@ import all QuantumAlg.Components.Encoded.BitGates.Predicate.Compute.Resources
 
 /-! # Actual complete coefficient-address compute/arithmetic/uncompute resources -/
 
+namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticAddress
+
+noncomputable section
+
+open EncodedBit NumberTheory.SharedEEA
+
+/-- Exact P-256 coordinates come from the same complete actual native source-phase choice. -/
+lemma p256_runtimeCoefficientProgram_counts :
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
+        (runtimeCoefficientProgram 256 (by decide)).eventCost = 348 ∧
+      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
+        (runtimeCoefficientProgram 256 (by decide)).eventCost = 2 ∧
+      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
+        (runtimeCoefficientProgram 256 (by decide)).eventCost = 2 := by
+  rw [runtimeCoefficientProgram_toffoli_count, runtimeCoefficientProgram_cnot_count,
+    runtimeCoefficientProgram_singleQubit_count]
+  decide
+
+/-- Its actual serial dependency duration retains both controlled words and both masks. -/
+lemma p256_runtimeCoefficientProgram_quantumTime :
+    (runtimeCoefficientProgram 256 (by decide)).evaluatedEventDepth
+      Resource.Event.quantumDuration = 352 := by
+  have native := GateSpec.primitiveEventCount_programList
+    (layout := QubitLayout.canonical _) (oracles := .empty)
+    (runtimeCoefficientGates 256 (by decide))
+  change GateSpec.primitiveEventCount (runtimeCoefficientProgram 256 (by decide)) = _ at native
+  rw [GateSpec.primitiveEventCount, p256_runtimeCoefficientProgram_counts.1,
+    p256_runtimeCoefficientProgram_counts.2.1,
+    p256_runtimeCoefficientProgram_counts.2.2] at native
+  rw [runtimeCoefficientProgram, GateSpec.programList_quantumTime, ← native]
+
+end
+
+end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticAddress
+
 namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.CoefficientAddress
 
 noncomputable section

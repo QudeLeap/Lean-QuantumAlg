@@ -82,8 +82,8 @@ private lemma measured_selected_translation (unit : (ZMod modulus.toNat)ˣ) (bit
       (unitTranslation modulus (if bit = 0 then 1 else unit) :
         HilbertOperator (Recycling.Carrier.units modulus.toNat)) := by
   by_cases zero : bit = 0
-  · simp only [Partner.selected, zero, if_true, measuredTranslation_one]
-  · simp only [Partner.selected, zero, if_false]
+  · simp only [Partner.selected, zero, ite_true, measuredTranslation_one]
+  · simp only [Partner.selected, zero, ite_false]
 
 /-- The shared MSB-ordered actual selected translations recover the original full exponent. -/
 lemma measuredOrderedWord_power (bits : Nat) (unit : (ZMod modulus.toNat)ˣ) (input : Bits bits) :

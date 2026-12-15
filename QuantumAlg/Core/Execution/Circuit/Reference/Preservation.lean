@@ -6,22 +6,85 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Laws
+import all QuantumAlg.Core.Execution.Circuit.Allocation.Intermediate
+import all QuantumAlg.Core.Execution.Quantum.Query.Word.Reference
+import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
+import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 
 import all QuantumAlg.Core.Execution.Composition.Reference.Preservation
 import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Classical.Iteration
+import all QuantumAlg.Core.Execution.Control
 
 /-!
 # No signalling to the complete external reference
 
-Every fixed-context circuit preserves the original reference density operator
+Circuits returning to their initial context preserve the reference density operator
 when all actual outcomes are summed. The proof follows the existing closed
 interpreter, including actual service transitions, physical embeddings and
-parallel composition. It permits arbitrary entanglement and correlations with
-classical storage; it does not condition on a successful path
+parallel composition and lexical workspaces. It permits arbitrary entanglement and
+correlations with classical storage without conditioning on a successful path
 [dW19, qcnotes.tex:5381,5405,5409,6827].
 -/
+
+namespace QuantumAlg.Execution
+
+noncomputable section
+
+attribute [local instance] Classical.decEq
+
+/-- Summing both actual store fibers preserves the entire external Reference marginal. -/
+lemma conditionalPreserving_referenceMarginal {kind : ProblemKind}
+    {pre post : RuntimeCtx kind} {Reference : Register}
+    {Hidden LeftPath RightPath : Type} [Fintype Hidden] [Fintype LeftPath] [Fintype RightPath]
+    (read : Store pre → Bool)
+    (first : Preserving Hidden pre post Reference LeftPath)
+    (second : Preserving Hidden pre post Reference RightPath)
+    (firstPreserves : ReferencePreserving first) (secondPreserves : ReferencePreserving second) :
+    ReferencePreserving (conditionalPreserving read first second) := by
+  intro H _ state
+  let run (choice : Bool) (part : State pre Reference (Hidden × H)) :
+      State post Reference (Hidden × (H × (LeftPath ⊕ RightPath))) :=
+    match choice with
+    | true => (first part).val.mapHistory
+        (fun history => (history.1, (history.2.1, Sum.inl history.2.2)))
+    | false => (second part).val.mapHistory
+        (fun history => (history.1, (history.2.1, Sum.inr history.2.2)))
+  have runMass (choice : Bool) (part : State pre Reference (Hidden × H)) :
+      (run choice part).mass = part.mass := by
+    cases choice with
+    | false => exact (State.mapHistory_mass _ _).trans (second part).property
+    | true => exact (State.mapHistory_mass _ _).trans (first part).property
+  let family (choice : Bool) :=
+    run choice (state.selectClassical (fun record => read record.1) choice)
+  have bounded : ∑ choice, (family choice).mass ≤ 1 := by
+    simp only [family, runMass]
+    exact state.sum_selectClassical_mass_le_one (fun record => read record.1)
+  have actual : (conditionalPreserving read first second state).val =
+      ExecutionState.finiteSum family bounded := rfl
+  have familyPreserves (choice : Bool) :
+      (family choice).referenceMarginal =
+        (state.selectClassical (fun record => read record.1) choice).referenceMarginal := by
+    cases choice with
+    | false =>
+        dsimp only [family, run]
+        rw [State.mapHistory_referenceMarginal, secondPreserves]
+    | true =>
+        dsimp only [family, run]
+        rw [State.mapHistory_referenceMarginal, firstPreserves]
+  apply DensityOperator.ext
+  ext row column
+  rw [actual, ExecutionState.referenceMarginal_finiteSum_entry]
+  simp only [familyPreserves]
+  have complete := ExecutionState.sum_referenceMarginal_selectClassical state
+    (fun record => read record.1) row column
+  have sameDecision : Classical.decEq Bool = instDecidableEqBool := Subsingleton.elim _ _
+  rw [sameDecision] at complete
+  exact complete
+
+end
+
+end QuantumAlg.Execution
 
 namespace QuantumAlg.Circuit
 
@@ -38,36 +101,6 @@ private lemma referenceMarginal_map_decisions
     (@ExecutionState.mapClassical C D _ _ _ decision state read).referenceMarginal =
       state.referenceMarginal :=
   @ExecutionState.mapClassical_referenceMarginal C D _ _ decision R Reference state read
-
-private lemma branch_referenceMarginal {model : ExecutionModel}
-    {pre post : RuntimeCtx model.kind} {allowAllocation : Bool} {shape : CShape}
-    (input : CInputRef pre shape) (body : shape.Value → Circuit model pre post allowAllocation)
-    (environment : model.Environment)
-    (Reference : Register)
-    (preserves : ∀ value {H : Type} [Fintype H]
-      (state : State pre Reference (model.HiddenState × H)),
-      ((body value).execute environment Reference state).referenceMarginal =
-        state.referenceMarginal)
-    {H : Type} [Fintype H] (state : State pre Reference (model.HiddenState × H)) :
-    ((Circuit.branch input body).execute environment Reference state).referenceMarginal =
-      state.referenceMarginal := by
-  let family (value : shape.Value) : State post Reference
-      (model.HiddenState × (H × (Circuit.branch input body).Path)) :=
-    ((body value).execute environment Reference
-      (state.selectClassical (fun record => record.1.read input) value)).mapHistory
-        (fun history => (history.1, (history.2.1, ⟨value, history.2.2⟩)))
-  have bounded : ∑ value, (family value).mass ≤ 1 := by
-    simp only [family, State.mapHistory_mass, execute_mass]
-    exact state.sum_selectClassical_mass_le_one (fun record => record.1.read input)
-  have actual : (Circuit.branch input body).execute environment Reference state =
-      ExecutionState.finiteSum family bounded := by
-    rfl
-  apply DensityOperator.ext
-  ext row column
-  rw [actual, ExecutionState.referenceMarginal_finiteSum_entry]
-  simp only [family, State.mapHistory_referenceMarginal, preserves]
-  exact ExecutionState.sum_referenceMarginal_selectClassical state
-    (fun record => record.1.read input) row column
 
 private lemma iterate_referenceMarginal {model : ExecutionModel}
     {ctx : RuntimeCtx model.kind} {allowAllocation : Bool}
@@ -86,10 +119,10 @@ private lemma iterate_referenceMarginal {model : ExecutionModel}
   | succ count ih =>
       rw [execute_iterate_succ, State.mapHistory_referenceMarginal, ih, preserves]
 
-private lemma execute_referenceMarginal_of_fixed {model : ExecutionModel}
+private lemma execute_referenceMarginal_of_same_context {model : ExecutionModel}
     {pre post : RuntimeCtx model.kind} {allowAllocation : Bool}
     (code : Circuit model pre post allowAllocation) (environment : model.Environment)
-    (fixed : allowAllocation = false)
+    (fixed : pre = post)
     {Reference : Register} {H : Type} [Fintype H]
     (state : State pre Reference (model.HiddenState × H)) :
     (code.execute environment Reference state).referenceMarginal = state.referenceMarginal := by
@@ -107,16 +140,51 @@ private lemma execute_referenceMarginal_of_fixed {model : ExecutionModel}
   | unitary program =>
       rw [execute_unitary, referenceMarginal_map_decisions,
         ExecutionState.referenceMarginal_applyLocalUnitary]
+  | operandGate application =>
+      dsimp only [execute, interpret]
+      apply DensityOperator.ext
+      ext row column
+      rw [ExecutionState.referenceMarginal_entry, ExecutionState.referenceMarginal_entry]
+      exact application.gateOperands_execute_reference_entry state row column
+  | wordQuery application =>
+      dsimp only [execute, interpret]
+      exact application.wordQuery_execute_referenceMarginal environment state
   | measureZ wire output =>
       rw [execute_measureZ, referenceMarginal_map_decisions,
         ExecutionState.referenceMarginal_measureZ]
-  | retain | prepareZero | workspace => cases fixed
+  | retain ctx _ _ _ =>
+      have impossible := congrArg (fun c => c.keys.length) fixed
+      exact absurd impossible (Nat.ne_of_lt (Nat.lt_succ_self ctx.keys.length))
+  | prepareZero ctx _ _ _ _ =>
+      have impossible := congrArg (fun c => c.keys.length) fixed
+      exact absurd impossible (Nat.ne_of_lt (Nat.lt_succ_self ctx.keys.length))
+  | workspace ctx key shape fresh body ih =>
+      change (State.popWorkspace key shape fresh
+        (body.execute environment Reference
+          (state.pushWorkspace key shape fresh))).referenceMarginal =
+        state.referenceMarginal
+      unfold State.popWorkspace
+      refine Eq.trans (referenceMarginal_map_decisions _ _) ?_
+      exact (ih environment rfl (state.pushWorkspace key shape fresh)).trans
+        (referenceMarginal_map_decisions _ _)
   | seq first second firstIH secondIH =>
+      subst_vars
+      have middle := sameContext_of_seq first second
       rw [execute_seq, State.mapHistory_referenceMarginal,
-        secondIH environment fixed, firstIH environment fixed]
-  | branch input body bodyIH =>
-      exact branch_referenceMarginal input body environment Reference
-        (fun value {_} _ original => bodyIH value environment fixed original) state
+        secondIH environment middle.symm, firstIH environment middle]
+  | ifBit input whenTrue whenFalse trueIH falseIH =>
+      exact conditionalPreserving_referenceMarginal (fun store => (store.read input).toBool)
+        (fun original => interpret whenTrue environment Reference original)
+        (fun original => interpret whenFalse environment Reference original)
+        (fun {_} _ original => trueIH environment fixed original)
+        (fun {_} _ original => falseIH environment fixed original) state
+  | ifOutcome input target whenEqual whenOther equalIH otherIH =>
+      exact conditionalPreserving_referenceMarginal
+        (fun store => decide ((store.read input).toFin = target))
+        (fun original => interpret whenEqual environment Reference original)
+        (fun original => interpret whenOther environment Reference original)
+        (fun {_} _ original => equalIH environment fixed original)
+        (fun {_} _ original => otherIH environment fixed original) state
   | iterate count body bodyIH =>
       exact iterate_referenceMarginal body environment Reference
         (fun {_} _ original => bodyIH environment fixed original) count state
@@ -124,7 +192,7 @@ private lemma execute_referenceMarginal_of_fixed {model : ExecutionModel}
       exact embedPreserving_referenceMarginal placement Reference
         (fun {_} _ original => interpret body environment _ original)
         (fun {_} _ original => bodyIH environment rfl original) state
-  | ownedLayoutView view body bodyIH =>
+  | quantumLayoutView view body bodyIH =>
       change (view.join
         (body.execute environment Reference (view.split state))).referenceMarginal = _
       rw [view.join_referenceMarginal, bodyIH environment rfl, view.split_referenceMarginal]
@@ -156,7 +224,7 @@ lemma execute_referenceMarginal {model : ExecutionModel}
     {Reference : Register} {H : Type} [Fintype H]
     (state : State pre Reference (model.HiddenState × H)) :
     (code.execute environment Reference state).referenceMarginal = state.referenceMarginal :=
-  execute_referenceMarginal_of_fixed code environment rfl state
+  execute_referenceMarginal_of_same_context code environment code.fixed_endpoints state
 
 end
 

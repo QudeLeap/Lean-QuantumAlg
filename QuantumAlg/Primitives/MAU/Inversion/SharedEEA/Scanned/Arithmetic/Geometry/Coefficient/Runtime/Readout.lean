@@ -37,10 +37,10 @@ lemma runtimeCoefficientStep_targetWord (width : Nat) (positive : 1 ≤ width) (
         state.1.divisorLength state.1.shift := by
   cases phase : state.1.flags.second with
   | false =>
-      simpa only [runtimeCoefficientStep, phase, Bool.false_eq_true, if_false] using
+      simpa only [runtimeCoefficientStep, phase, Bool.false_eq_true, ite_false] using
         coefficientStep_targetWord width positive false state clean zero
   | true =>
-      simpa only [runtimeCoefficientStep, phase, if_true] using
+      simpa only [runtimeCoefficientStep, phase, ite_true] using
         coefficientStep_targetWord width positive true state clean zero
 
 /-- Every finite metadata key is checked against its exact natural positive physical boundary. -/

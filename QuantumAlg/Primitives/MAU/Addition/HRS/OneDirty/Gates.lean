@@ -88,9 +88,9 @@ lemma hrsOneDirtyGates_step (width : Nat) (constant : Fin (2 ^ width))
   induction width using Nat.strong_induction_on with
   | h width ih =>
       by_cases base : width ≤ 1
-      · rw [oneDirtyGates, dif_pos base]
+      · rw [oneDirtyGates, dite_eq_left base]
         exact hrsOneDirtyBase_step width base constant state
-      · rw [oneDirtyGates, dif_neg base]
+      · rw [oneDirtyGates, dite_eq_right base]
         have decrease := hrsSplit_decreases width (by omega)
         exact hrsRecursiveStepGates_step width constant _ _
           (ih (lowWidth width) decrease.1 ((splitWord width) constant).1)
@@ -103,14 +103,14 @@ lemma hrsOneDirtyGates_eventCost (width : Nat) (constant : Fin (2 ^ width)) :
   induction width using Nat.strong_induction_on with
   | h width ih =>
       by_cases base : width ≤ 1
-      · rw [oneDirtyGates, dif_pos base, oneDirtyProgram, dif_pos base,
+      · rw [oneDirtyGates, dite_eq_left base, oneDirtyProgram, dite_eq_left base,
           oneDirtyBaseProgram, programList_eventCost]
-      · rw [oneDirtyGates, dif_neg base, hrsRecursiveStepGates_events,
+      · rw [oneDirtyGates, dite_eq_right base, hrsRecursiveStepGates_events,
           ResourcePool.ofList_append, ResourcePool.ofList_append,
           UnitaryCircuit.ofList_eventTrace_eq_eventCost]
         have decrease := hrsSplit_decreases width (by omega)
         rw [ih (lowWidth width) decrease.1, ih (highWidth width) decrease.2]
-        conv_rhs => rw [oneDirtyProgram, dif_neg base]
+        conv_rhs => rw [oneDirtyProgram, dite_eq_right base]
         rw [hrsRecursiveStep_eventCost]
 
 /-- The original native gate count is exactly the length of the exposed list. -/

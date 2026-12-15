@@ -83,11 +83,12 @@ private lemma readout_correction_matrix (environment : OracleModel.empty.Interpr
             (Context base noQuantum m ell width) (context_wires base noQuantum m ell width)
             outcome)) = 0 := neg_eq_zero.mpr (correspondingZero.mpr zero)
     unfold QuditShift.qubitShiftCircuit
-    rw [if_pos nativeZero, if_pos physicalZero]
+    rw [ite_eq_left nativeZero, ite_eq_left physicalZero]
     rw [UnitaryCircuit.identity_matrix, UnitaryCircuit.identity_matrix,
       UnitaryOperator.unitaryOperator_reindex_one]
   · have physicalNonzero := fun same => zero (correspondingZero.mp same)
-    simp only [QuditShift.qubitShiftCircuit, neg_eq_zero, if_neg zero, if_neg physicalNonzero]
+    simp only [QuditShift.qubitShiftCircuit, neg_eq_zero, ite_eq_right zero,
+      ite_eq_right physicalNonzero]
     exact Placement.measuredSingle_matrix base noQuantum m ell width environment Gate.XOp
 
 /-- The actual direct readout branch is exactly the complete physically placed encoded branch. -/

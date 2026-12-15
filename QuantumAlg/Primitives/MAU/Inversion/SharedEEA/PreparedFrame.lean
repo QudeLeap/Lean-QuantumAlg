@@ -110,7 +110,7 @@ lemma frameEquiv_bit (width : Nat) (bit : EncodedBit (encoding width))
   · have reversed : (WireAddress.bitIndex bit.wire).val = 0 := by
       change (encoding width).width - 1 - bit.wire.val = 0
       omega
-    rw [if_pos last, reversed]
+    rw [ite_eq_left last, reversed]
     have lowBit := prodEquiv_testBit_right
       (OwnedQubits.basisEquiv (bodyWidth width) old)
       ((controlQubitLayout width).binaryIndexEquiv fresh) (0 : Fin 1)
@@ -123,7 +123,7 @@ lemma frameEquiv_bit (width : Nat) (bit : EncodedBit (encoding width))
       change (encoding width).width - 1 - bit.wire.val =
         1 + (bodyWidth width - 1 - bit.wire.val)
       omega
-    rw [if_neg last, reversed]
+    rw [ite_eq_right last, reversed]
     exact prodEquiv_testBit_left (OwnedQubits.basisEquiv (bodyWidth width) old)
       ((controlQubitLayout width).binaryIndexEquiv fresh) reversedOld
 
@@ -134,7 +134,7 @@ lemma frameEquiv_control (width : Nat) (fresh : (controlLayout width).register.I
   have actual := frameEquiv_bit width (controlBit width) fresh old
   rw [controlBit_get, controlBit_wire] at actual
   change _ = (if bodyWidth width = bodyWidth width then _ else _) at actual
-  exact actual.trans (if_pos rfl)
+  exact actual.trans (ite_eq_left rfl)
 
 /-- Actual preparation therefore supplies the source program's internal Ctrl-zero invariant. -/
 lemma frameEquiv_prepared_control (width : Nat) (old : (before width).register.Index) :

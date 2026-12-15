@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform.Event
 import QuantumAlg.Init
 import all QuantumAlg.Util.RSA.GeneratorOrder
 import all QuantumAlg.Util.RSA.ResidueSampling
@@ -341,13 +342,17 @@ lemma samplerExceptional_card_le
         ext bits
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
         rfl
-      · convert (someBadResidueCandidate_card_le
-          pair tailBits wordWidth wordCount) using 1
-        · rfl
-        · apply congrArg Finset.card
-          ext bits
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      · have same :
+            ((Finset.univ : Finset (Fin (2 ^ (wordCount * wordWidth)))).filter
+              fun bits => SomeBadResidueProposal pair tailBits wordWidth wordCount bits) =
+            (Finset.univ.filter fun bits => ∃ index,
+              decodeFixedWidthWords wordWidth wordCount bits index ∈
+                badResidueCandidates pair tailBits wordWidth) := by
+          apply Finset.filter_congr
+          intro bits _
           rfl
+        rw [same]
+        exact someBadResidueCandidate_card_le pair tailBits wordWidth wordCount
 
 /-- Exact exceptional fraction of an executable fixed-width sampler at the
 given tail cutoff, word width, and proposal count. -/
@@ -443,13 +448,13 @@ uniform random-bit source consumed by the executable sampler. -/
 lemma uniformBits_samplerExceptionalMass_eq_at
     {b : Nat} (pair : RSAKeyPairBits b)
     (tailBits wordWidth wordCount : Nat) :
-    (PMF.uniformOfFintype
+    (finiteUniformPMF
       (Fin (2 ^ (wordCount * wordWidth)))).toOuterMeasure
         {bits | SamplerExceptional pair tailBits wordWidth wordCount bits} =
       ENNReal.ofReal
         (samplerExceptionalFractionAt pair tailBits wordWidth wordCount) := by
   classical
-  rw [PMF.toOuterMeasure_uniformOfFintype_apply]
+  rw [finiteUniformPMF_set]
   unfold samplerExceptionalFractionAt
   rw [ENNReal.ofReal_div_of_pos (by positivity)]
   simp only [ENNReal.ofReal_natCast, Fintype.card_fin]
@@ -460,7 +465,7 @@ lemma uniformBits_samplerExceptionalMass_eq_at
 /-- Exact sixteen-word specialization used by the same-bit RSA analysis. -/
 lemma uniformBits_samplerExceptionalMass_eq
     {b : Nat} (pair : RSAKeyPairBits b) :
-    (PMF.uniformOfFintype (Fin (2 ^ (16 * (2 * b))))).toOuterMeasure
+    (finiteUniformPMF (Fin (2 ^ (16 * (2 * b))))).toOuterMeasure
         {bits | SamplerExceptional pair (b / 64) (2 * b) 16 bits} =
       ENNReal.ofReal (samplerExceptionalFraction pair) := by
   simpa [samplerExceptionalFraction] using

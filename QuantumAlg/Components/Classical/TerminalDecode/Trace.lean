@@ -36,29 +36,27 @@ def selectedBits (output : CWriteRef ctx (OutputShape width)) :
     (inputs : List (CInputRef ctx .bit)) →
       (foldBitRefs (model := model) output inputs).Path → List Bool
   | [], _ => []
-  | _input :: rest, path => path.1.2.1.toBool :: selectedBits output rest path.2
+  | input :: rest, path => bitRefSelected input output path.1 :: selectedBits output rest path.2
 
 /-- Every actual native bit append emits its exact independent selected-bit formula. -/
 lemma bitRef_events (input : CInputRef ctx .bit) (output : CWriteRef ctx (OutputShape width))
     (path : (bitRefRoutine (model := model) input output).Path) :
     (bitRefRoutine (model := model) input output).eventTrace path =
-      bitTrace (model := model) width path.2.1.toBool := by
-  rcases path with ⟨shiftPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model) (shiftOp width output)).eventTrace
-          shiftPath ++ [] = _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        rfl
-      · change (BitWord.instruction (execution := model) (incrementOp width output)).Path
-          at branchPath
-        change (BitWord.instruction (execution := model) (shiftOp width output)).eventTrace
-          shiftPath ++
-          (BitWord.instruction (execution := model) (incrementOp width output)).eventTrace
-            branchPath = _
-        rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
-        rfl
+      bitTrace (model := model) width (bitRefSelected input output path) := by
+  rcases path with ⟨shiftPath, selectedPath⟩
+  cases selectedPath with
+  | inl incrementPath =>
+      change (BitWord.instruction (execution := model) (shiftOp width output)).eventTrace
+        shiftPath ++
+        (BitWord.instruction (execution := model) (incrementOp width output)).eventTrace
+          incrementPath = _
+      rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+      rfl
+  | inr idlePath =>
+      change (BitWord.instruction (execution := model) (shiftOp width output)).eventTrace
+        shiftPath ++ [] = _
+      rw [BitWord.bitWord_instruction_eventTrace]
+      rfl
 
 /-- Every actual complete decoder path emits the independent ordered native bit formula. -/
 lemma fold_events (output : CWriteRef ctx (OutputShape width))

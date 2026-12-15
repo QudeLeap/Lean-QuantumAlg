@@ -99,9 +99,7 @@ lemma gf2DecisionTest_success (reject : Bool)
       ((store.read (.storage success.toCStorageRef)).toBool &&
         (decide ((store.read (.storage left.toCStorageRef)).toNat =
           (store.read (.storage right.toCStorageRef)).toNat) != reject)) := by
-  change ((decisionChoiceStep reject success
-    ((store.applyOp (decisionEqualityOp left right flag)).read (.storage flag.toCStorageRef))
-    (store.applyOp (decisionEqualityOp left right flag))).1.read _).toBool = _
+  rw [decisionTestStep_store]
   rw [equality_read, choice_success,
     Store.read_applyOp_of_not_mem_storageKeys _ (decisionEqualityOp left right flag)
       (.storage success.toCStorageRef) (avoids flag success separate)]
@@ -113,9 +111,7 @@ lemma gf2DecisionTest_read_other (reject : Bool)
     (store : Store ctx) {shape : CShape} (other : CInputRef ctx shape)
     (successFree : success.key ∉ other.storageKeys) (flagFree : flag.key ∉ other.storageKeys) :
     (decisionTestStep reject left right success flag store).1.read other = store.read other := by
-  change (decisionChoiceStep reject success
-    ((store.applyOp (decisionEqualityOp left right flag)).read (.storage flag.toCStorageRef))
-    (store.applyOp (decisionEqualityOp left right flag))).1.read _ = _
+  rw [decisionTestStep_store]
   rw [choice_read _ _ _ _ other successFree,
     Store.read_applyOp_of_not_mem_storageKeys _ (decisionEqualityOp left right flag)
       other flagFree]

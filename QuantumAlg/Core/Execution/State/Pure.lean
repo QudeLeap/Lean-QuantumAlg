@@ -42,7 +42,7 @@ public lemma block_pureKet_of_localMarginal {C : Type} [Fintype C]
       state.quantumMarginal.marginalLeft.mass •
         (DensityOperator.ofPure (NormalizedVector.ket seed)).matrix at promised
     rw [promised, Matrix.smul_apply, DensityOperator.ofPure_matrix]
-    simp only [NormalizedVector.ket_apply, if_neg different, zero_mul, smul_zero]
+    simp only [NormalizedVector.ket_apply, ite_eq_right different, zero_mul, smul_zero]
   rw [DensityOperator.marginalLeft_matrix]
   apply Finset.sum_eq_zero
   intro reference _

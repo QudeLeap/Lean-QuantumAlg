@@ -191,7 +191,7 @@ private lemma firstGate_entry (oracles : OracleModel)
     exact False.elim ((Finset.mem_compl.mp index.property)
       (same ▸ Finset.mem_map_of_mem application.embedding.position
         (Finset.mem_univ (0 : Fin 1))))
-  rw [Gate.singleQubitAt_matrix_entry, if_pos complement, mul_one]
+  rw [Gate.singleQubitAt_matrix_entry, ite_eq_left complement, mul_one]
   congr 1
 
 private lemma lastGate_entry (oracles : OracleModel)
@@ -212,7 +212,7 @@ private lemma lastGate_entry (oracles : OracleModel)
     exact False.elim ((Finset.mem_compl.mp index.property)
       (same ▸ Finset.mem_map_of_mem application.embedding.position
         (Finset.mem_univ (0 : Fin 1))))
-  rw [Gate.singleQubitAt_matrix_entry, if_pos complement, mul_one]
+  rw [Gate.singleQubitAt_matrix_entry, ite_eq_left complement, mul_one]
   congr 1
 
 private lemma parallelPair_matrix_entry (oracles : OracleModel)

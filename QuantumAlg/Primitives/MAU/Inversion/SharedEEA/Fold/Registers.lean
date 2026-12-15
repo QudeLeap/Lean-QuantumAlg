@@ -103,7 +103,7 @@ lemma physicalIndex_word (width : Nat) (index : Fin (width + 3)) :
   have bound := index.isLt
   have nonzero : 1 + index.val ≠ 0 := by omega
   have inside : 1 + index.val < width + 4 := by omega
-  simp only [physicalIndex, if_neg nonzero, if_pos inside, Nat.add_sub_cancel_left]
+  simp only [physicalIndex, ite_eq_right nonzero, ite_eq_left inside, Nat.add_sub_cancel_left]
 
 lemma physicalIndex_helper (width : Nat) :
     physicalIndex width (width + 4) = (controlBit width).wire.val := by

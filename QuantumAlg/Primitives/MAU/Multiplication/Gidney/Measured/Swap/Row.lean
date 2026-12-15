@@ -51,9 +51,9 @@ lemma swapRowLabel_source (layout : Layout encoding width) (selected observed : 
         (layout.source observed).get state := by
   by_cases same : observed = selected
   · subst observed
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact swapStep_get_left _ _ _ state
-  · rw [if_neg same]
+  · rw [ite_eq_right same]
     exact swapStep_get_observed_of_swap_ne _ _ _ _
       (layout.wire_ne (by
         intro equal
@@ -68,9 +68,9 @@ lemma swapRowLabel_target (layout : Layout encoding width) (selected observed : 
         (layout.target observed).get state := by
   by_cases same : observed = selected
   · subst observed
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact swapStep_get_right _ _ _ state
-  · rw [if_neg same]
+  · rw [ite_eq_right same]
     exact swapStep_get_observed_of_swap_ne _ _ _ _
       (layout.wire_ne (by intro impossible; cases impossible))
       (layout.wire_ne (by
@@ -109,9 +109,9 @@ lemma swapRowGates_source (layout : Layout encoding width) (selected observed : 
           (layout.source observed).get state) else (layout.source observed).get state := by
   rw [swapRowGates_step]
   by_cases enabled : layout.control.get state = true
-  · simp only [if_pos enabled]
+  · simp only [ite_eq_left enabled]
     exact swapRowLabel_source layout selected observed state
-  · simp only [if_neg enabled, ite_self]
+  · simp only [ite_eq_right enabled, ite_self]
 
 /-- Every original target bit has exactly its selected exchanged or retained actual readout. -/
 lemma swapRowGates_target (layout : Layout encoding width) (selected observed : Fin width)
@@ -122,9 +122,9 @@ lemma swapRowGates_target (layout : Layout encoding width) (selected observed : 
           (layout.target observed).get state) else (layout.target observed).get state := by
   rw [swapRowGates_step]
   by_cases enabled : layout.control.get state = true
-  · simp only [if_pos enabled]
+  · simp only [ite_eq_left enabled]
     exact swapRowLabel_target layout selected observed state
-  · simp only [if_neg enabled, ite_self]
+  · simp only [ite_eq_right enabled, ite_self]
 
 end
 

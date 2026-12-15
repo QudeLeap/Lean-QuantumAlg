@@ -89,8 +89,8 @@ lemma selectedProduct_unit (positive : 0 < modulus.toNat)
   apply BitVec.eq_of_toNat_eq
   rw [Physical.selectedProduct_toNat modulus positive, control_bit, unitWord_toNat]
   cases selected : bit.val.testBit 0
-  · simp only [Bool.false_eq_true, if_false, one_mul, unitWord_toNat]
-  · simp only [if_true, unitWord_toNat]
+  · simp only [Bool.false_eq_true, ite_false, one_mul, unitWord_toNat]
+  · simp only [ite_true, unitWord_toNat]
     exact (ZMod.val_mul (coefficient : ZMod modulus.toNat) (seed : ZMod modulus.toNat)).symm
 
 end

@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Trace
+import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 import all QuantumAlg.Core.Base.Depth.WeightedCost
 import all QuantumAlg.Core.Base.Depth.Transform
 import Mathlib.Algebra.BigOperators.Fin
@@ -78,17 +79,26 @@ lemma eventDepth_costEval_eq_resourcePool {model : ExecutionModel}
   | @unitary gates oracles ctx operations services allowAllocation program =>
       exact (program.resourcesFromEventDepth_eq_eventCost operations services).trans
         (UnitaryCircuit.ofList_eventTrace_eq_eventCost program operations services).symm
+  | operandGate =>
+      simp only [eventDepth, DepthExpr.costEval_atom, resourcePool, eventTrace,
+        GateModel.Operands.gateOperands_eventTrace, ResourcePool.ofList, ResourcePool.singleton]
+      rfl
+  | wordQuery => rfl
   | seq first second firstIH secondIH =>
       simp only [eventDepth, DepthExpr.costEval_seq, firstIH, secondIH,
         resourcePool, eventTrace, ResourcePool.ofList_append]
-  | branch input body bodyIH => exact bodyIH path.1 path.2
+  | ifBit _ first second firstIH secondIH
+  | ifOutcome _ _ first second firstIH secondIH =>
+      cases path with
+      | inl path => exact firstIH path
+      | inr path => exact secondIH path
   | iterate count body bodyIH =>
       simp only [eventDepth, DepthExpr.costEval_indexedProduct, DepthExpr.costEval_id,
         zero_add, bodyIH, resourcePool, eventTrace, pool_flatten, List.map_ofFn,
         List.sum_ofFn, Function.comp_def]
   | workspace ctx key shape fresh body bodyIH => exact bodyIH path
   | embed placement body bodyIH => exact bodyIH path
-  | ownedLayoutView view body bodyIH => exact bodyIH path
+  | quantumLayoutView view body bodyIH => exact bodyIH path
   | parallelClassical join separate first second firstIH secondIH
   | parallelQuantum join separate first second firstIH secondIH =>
       simp only [eventDepth, DepthExpr.costEval_tensor, resourcePool, eventTrace,

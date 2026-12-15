@@ -16,6 +16,12 @@ import all QuantumAlg.Core.Execution.SelectionAll.Reference
 import all QuantumAlg.Core.Execution.State.Requirement
 import all QuantumAlg.Core.Execution.Input
 
+/-!
+# Parallel teleportation target states
+
+Coordinate maps and joint input-reference states for the parallel protocol.
+-/
+
 namespace QuantumAlg.QuantumTeleportation.Parallel
 
 noncomputable section

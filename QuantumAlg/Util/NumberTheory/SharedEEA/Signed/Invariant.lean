@@ -48,11 +48,11 @@ lemma folded_initial (modulus input : Nat) (bounded : input < modulus) :
     Holds modulus input (IterationState.initial modulus (foldInput modulus input).2)
       (foldInput modulus input).1 := by
   by_cases complemented : modulus / 2 < input
-  · simp only [foldInput, if_pos complemented]
+  · simp only [foldInput, ite_eq_left complemented]
     constructor
     · simp [IterationState.initial, sign, Nat.cast_sub bounded.le]
     · simp [IterationState.initial, sign]
-  · simp only [foldInput, if_neg complemented]
+  · simp only [foldInput, ite_eq_right complemented]
     constructor
     · simp [IterationState.initial, sign]
     · simp [IterationState.initial, sign]
@@ -107,11 +107,11 @@ lemma terminal_product (modulus input : Nat) (state : IterationState) (iteration
       calc
         _ = -sign modulus false * (input : ZMod modulus) *
             (state.previousCoefficient : ZMod modulus) := by
-          simp only [sign, Bool.false_eq_true, if_false]
+          simp only [sign, Bool.false_eq_true, ite_false]
           ring
         _ = 1 := relation.symm
   | true =>
       change (input : ZMod modulus) * (state.previousCoefficient : ZMod modulus) = 1
-      simpa only [sign, if_true, neg_neg, one_mul] using relation.symm
+      simpa only [sign, ite_true, neg_neg, one_mul] using relation.symm
 
 end QuantumAlg.NumberTheory.SharedEEA.SignedInvariant

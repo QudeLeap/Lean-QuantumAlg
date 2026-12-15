@@ -62,21 +62,13 @@ lemma gf2PivotProbeRow_resident_le (row : Fin rowCount) (column : Fin width)
   have unchanged : SpacePool.max ctx.residentSpace 0 ≤
       pivotMaskSpace (model := model) rowCount width + ctx.residentSpace :=
     (SpacePool.max_zero _).le.trans (fun _axis => Nat.le_add_left _ _)
-  rcases path with ⟨value, path⟩
-  cases value
-  rename_i isFound
-  cases isFound
-  · rcases path with ⟨value, path⟩
-    cases value
-    rename_i isUsed
-    cases isUsed
-    · rcases path with ⟨value, path⟩
-      cases value
-      rename_i isSet
-      cases isSet
-      · exact unchanged
-      · exact gf2SelectPivot_resident_le matrix used rows columns found sink row column path
-    · exact unchanged
+  change Unit ⊕ ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path ⊕
+    ((selectPivot matrix used rows columns found sink row column).Path ⊕
+      (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path)) at path
+  rcases path with path | path | path | path
+  · exact unchanged
+  · exact unchanged
+  · exact gf2SelectPivot_resident_le matrix used rows columns found sink row column path
   · exact unchanged
 
 /-- The increasing row scan reuses its mask space independently of row count. -/
@@ -91,17 +83,18 @@ lemma gf2ReduceColumnBody_resident_le (column : Fin width)
     (BitWord.instruction (execution := model) (pivotClearOp found))
     (.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column))
-      (.branch (.storage found.toCStorageRef) (pivotAbsentChoice sink))) path).le.trans ?_
+      (.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice sink (.bit true))
+        (pivotAbsentChoice sink (.bit false)))) path).le.trans ?_
   unfold BitWord.instruction
   rw [Circuit.peakResidentSpace_classical, Circuit.peakResidentSpace_seq]
   refine SpacePool.max_le entry (SpacePool.max_le
     (Circuit.forRange_resident_le rowCount _ _ entry
       (fun row => gf2PivotProbeRow_resident_le matrix used rows columns found sink row column)
       path.2.1) ?_)
-  rcases path.2.2 with ⟨value, last⟩
-  cases value
-  rename_i isFound
-  cases isFound <;> exact (SpacePool.max_zero _).le.trans entry
+  rcases path.2.2 with last | last
+  · exact (SpacePool.max_zero _).le.trans entry
+  · exact (SpacePool.max_zero _).le.trans entry
 
 /-- Both real bit latches and the maximum mask scope include all original resident entries. -/
 lemma gf2ReduceColumn_resident_le (column : Fin width)
@@ -162,21 +155,13 @@ lemma gf2PivotProbeRow_auxiliary_le (row : Fin rowCount) (column : Fin width)
   have unchanged : SpacePool.max ctx.auxiliarySpace 0 ≤
       pivotMaskSpace (model := model) rowCount width + ctx.auxiliarySpace :=
     (SpacePool.max_zero _).le.trans (fun _axis => Nat.le_add_left _ _)
-  rcases path with ⟨value, path⟩
-  cases value
-  rename_i isFound
-  cases isFound
-  · rcases path with ⟨value, path⟩
-    cases value
-    rename_i isUsed
-    cases isUsed
-    · rcases path with ⟨value, path⟩
-      cases value
-      rename_i isSet
-      cases isSet
-      · exact unchanged
-      · exact gf2SelectPivot_auxiliary_le matrix used rows columns found sink row column path
-    · exact unchanged
+  change Unit ⊕ ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path ⊕
+    ((selectPivot matrix used rows columns found sink row column).Path ⊕
+      (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path)) at path
+  rcases path with path | path | path | path
+  · exact unchanged
+  · exact unchanged
+  · exact gf2SelectPivot_auxiliary_le matrix used rows columns found sink row column path
   · exact unchanged
 
 /-- The increasing row scan reuses its mask space independently of row count. -/
@@ -191,17 +176,18 @@ lemma gf2ReduceColumnBody_auxiliary_le (column : Fin width)
     (BitWord.instruction (execution := model) (pivotClearOp found))
     (.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column))
-      (.branch (.storage found.toCStorageRef) (pivotAbsentChoice sink))) path).le.trans ?_
+      (.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice sink (.bit true))
+        (pivotAbsentChoice sink (.bit false)))) path).le.trans ?_
   unfold BitWord.instruction
   rw [Circuit.peakAuxiliarySpace_classical, Circuit.peakAuxiliarySpace_seq]
   refine SpacePool.max_le entry (SpacePool.max_le
     (Circuit.forRange_auxiliary_le rowCount _ _ entry
       (fun row => gf2PivotProbeRow_auxiliary_le matrix used rows columns found sink row column)
       path.2.1) ?_)
-  rcases path.2.2 with ⟨value, last⟩
-  cases value
-  rename_i isFound
-  cases isFound <;> exact (SpacePool.max_zero _).le.trans entry
+  rcases path.2.2 with last | last
+  · exact (SpacePool.max_zero _).le.trans entry
+  · exact (SpacePool.max_zero _).le.trans entry
 
 /-- Both real bit latches and the maximum mask scope include all original auxiliary entries. -/
 lemma gf2ReduceColumn_auxiliary_le (column : Fin width)

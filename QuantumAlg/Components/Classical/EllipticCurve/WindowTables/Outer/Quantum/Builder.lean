@@ -60,11 +60,11 @@ lemma batch_count_zero (frame : BatchFrame ctx width length) (spec : ModulusSpec
       0 := by
   unfold BatchFrame.circuit
   by_cases empty : count = 0
-  · rw [if_pos empty]
+  · rw [ite_eq_left empty]
     intro path
     change ResourcePool.count focus 0 = 0
     exact ResourcePool.count_zero focus
-  · rw [if_neg empty]
+  · rw [ite_eq_right empty]
     intro path
     apply seq_count_zero focus
     · exact instruction_count_zero focus nativeFree _ _
@@ -75,7 +75,7 @@ lemma batch_count_zero (frame : BatchFrame ctx width length) (spec : ModulusSpec
         · exact instruction_count_zero focus nativeFree _ _
         · exact multiply_count_zero focus nativeFree _ _ _ _ _
       · apply seq_count_zero focus
-        · exact coefficient_count_zero focus nativeFree _ _ _ _
+        · exact sharedCoefficient_count_zero focus nativeFree _ _ _ _
         · apply range_count_zero focus
           intro index selected
           apply seq_count_zero focus
@@ -100,7 +100,7 @@ private lemma row_count_zero (instruction : RowInstruction ctx width length)
   | add left right output => exact add_count_zero focus nativeFree _ _ _ _ _
   | sub left right output => exact sub_count_zero focus nativeFree _ _ _ _ _
   | multiply left right output => exact multiply_count_zero focus nativeFree _ _ _ _ _
-  | coefficient input output => exact coefficient_count_zero focus nativeFree _ _ _ _
+  | coefficient input output => exact sharedCoefficient_count_zero focus nativeFree _ _ _ _
   | write array index input => exact instruction_count_zero focus nativeFree _ _
 
 private lemma double_count_zero (spec : ModulusSpec width) (source destination : Fin length)
@@ -157,9 +157,9 @@ private lemma prepare_count_zero (spec : ModulusSpec width) (level : Fin window)
       0 := by
   unfold TableFrame.prepareSeed
   by_cases first : level.val = 0
-  · rw [if_pos first]
+  · rw [ite_eq_left first]
     exact seed_count_zero focus nativeFree frame _
-  · rw [if_neg first]
+  · rw [ite_eq_right first]
     exact double_count_zero focus nativeFree frame _ _ _
 
 private lemma layer_count_zero (spec : ModulusSpec width) (level : Fin window)

@@ -19,27 +19,27 @@ open QuantumAlg.Execution QuantumAlg.Execution.ClassicalWorkspace
 open QuantumAlg.ClassicalAlgorithms.Modular
 
 noncomputable section
-variable {model : ExecutionModel} [BitWord.Selected model] {width : Nat}
+variable {model : ExecutionModel} [BitWord.Selected model] {width baseCount : Nat}
 
 /-- The two actual base-family records preserve any structural read outside their outputs. -/
-lemma pairedBasesRecord_read_other {ctx : RuntimeCtx model.kind}
-    (frame : Frame ctx width) (spec : ModulusSpec width)
+lemma pairedFamiliesRecord_read_other {ctx : RuntimeCtx model.kind}
+    (frame : Frame ctx width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (firstX firstY secondX secondY : CInputRef ctx (.unsignedWord width))
     (environment : model.Environment) (before : Store ctx × model.HiddenState)
     {shape : CShape} (observed : CInputRef ctx shape)
     (free : OutputFree frame.coordinates observed) :
-    (frame.pairedBasesRecord spec firstX firstY secondX secondY environment before).1.1.read
+    (frame.pairedFamiliesRecord spec firstX firstY secondX secondY environment before).1.1.read
       observed = before.1.read observed := by
-  rw [frame.pairedBasesRecord_state]
+  rw [frame.pairedFamiliesRecord_state]
   exact (bases_read frame.coordinates spec environment observed free secondX secondY
-    (@secondBaseRows 16) _).trans
+    (@secondBaseRows baseCount) _).trans
       (bases_read frame.coordinates spec environment observed free firstX firstY
-        (@firstBaseRows 16) before)
+        (@firstBaseRows baseCount) before)
 
 omit [BitWord.Selected model] in
 /-- Transport keeps every actual output key and every original input support. -/
 lemma outputFree_transport {outer inner : RuntimeCtx model.kind}
-    (frame : Frame outer width) (lift : Transport outer inner)
+    (frame : Frame outer width (2 * (baseCount + 1))) (lift : Transport outer inner)
     {shape : CShape} (observed : CInputRef outer shape)
     (free : OutputFree frame.coordinates observed) :
     OutputFree (frame.transport lift).coordinates (lift.liftInput observed) := by
@@ -51,7 +51,7 @@ lemma outputFree_transport {outer inner : RuntimeCtx model.kind}
 
 /-- Unpacking, signed subtraction and both table families preserve each untouched caller read. -/
 lemma callbackRecord_read_other {outer inner : RuntimeCtx model.kind}
-    (frame : Frame outer width) (spec : ModulusSpec width)
+    (frame : Frame outer width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)
@@ -67,7 +67,7 @@ lemma callbackRecord_read_other {outer inner : RuntimeCtx model.kind}
     scratch.rawBase scratch.rawTarget before.1
   have avoids := scratch_avoids_original lift cells separated observed
   rw [callbackRecord_store]
-  rw [pairedBasesRecord_read_other _ _ _ _ _ _ _ _ _
+  rw [pairedFamiliesRecord_read_other _ _ _ _ _ _ _ _ _
     (outputFree_transport frame lift observed free)]
   rw [Field.Native.subIntoWordStep_read_other (environment := environment)
     spec (.storage localFrame.zero.toCStorageRef) (rawY scratch.rawTarget)

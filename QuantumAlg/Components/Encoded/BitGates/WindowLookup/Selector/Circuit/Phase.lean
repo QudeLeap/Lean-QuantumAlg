@@ -6,7 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Semantics
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.FrameLaws
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Clean
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 

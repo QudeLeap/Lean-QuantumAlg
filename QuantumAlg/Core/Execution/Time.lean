@@ -117,14 +117,6 @@ public lemma quantumTime_parallelQuantum
     Resource.Event.event_serviceQuantumLeft_duration,
     Resource.Event.event_serviceQuantumRight_duration]
 
-/-- A classical branch contributes exactly its selected body's quantum time. -/
-public lemma quantumTime_branch {shape : CShape} (input : CInputRef pre shape)
-    (body : shape.Value → Circuit model pre post allowAllocation) (value : shape.Value)
-    (path : (body value).Path) :
-    (Circuit.branch input body).quantumTime ⟨value, path⟩ =
-      (body value).quantumTime path := by
-  simp [quantumTime, depth, eventDepth]
-
 /-- Repetitions accumulate the quantum time of every recorded iteration. -/
 public lemma quantumTime_iterate (count : Nat) (body : Circuit model pre pre allowAllocation)
     (path : (Circuit.iterate count body).Path) :

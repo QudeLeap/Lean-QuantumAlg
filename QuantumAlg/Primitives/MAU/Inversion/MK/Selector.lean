@@ -1331,12 +1331,12 @@ lemma uGreaterScratchACompareSelectorStep_get_comparisonCarry
   unfold EncodedBit.cnotStep
   by_cases hcontrol :
       (liftedComparisonCarryBit n counterWidth bit).get y
-  · rw [if_pos hcontrol]
+  · rw [ite_eq_left hcontrol]
     rw [uGreaterBorrowStageReverseStep_flip_compare_comm]
     rw [EncodedBit.get_flip_of_wire_ne compare work
       (liftedCompare_liftedComparisonCarry_wire_ne n counterWidth workBit)]
     rw [hreverse_forward]
-  · rw [if_neg hcontrol]
+  · rw [ite_eq_right hcontrol]
     rw [hreverse_forward]
 
 /-- The full compute-copy-reverse `uGreater` comparison selector leaves
@@ -1539,12 +1539,12 @@ lemma uGreaterScratchACompareSelectorStep_get_vWordBit
   unfold EncodedBit.cnotStep
   by_cases hcontrol :
       (liftedComparisonCarryBit n counterWidth selectorBit).get y
-  · rw [if_pos hcontrol]
+  · rw [ite_eq_left hcontrol]
     rw [uGreaterBorrowStageReverseStep_flip_compare_comm]
     rw [EncodedBit.get_flip_of_wire_ne compare source
       (liftedCompare_liftedVWordBit_wire_ne n counterWidth targetBit)]
     rw [hreverse_forward]
-  · rw [if_neg hcontrol]
+  · rw [ite_eq_right hcontrol]
     rw [hreverse_forward]
 
 /-- The full `uGreater` comparison selector preserves every little-endian `s`
@@ -4801,13 +4801,13 @@ lemma uGreaterSelectorStep_get_coefficientCarryWorkBit
   unfold EncodedBit.cnotStep
   by_cases hcontrol :
       (coefficientCarryWorkBit n counterWidth bit).get y
-  · rw [if_pos hcontrol]
+  · rw [ite_eq_left hcontrol]
     rw [uGreaterBorrowReverseStep_flip_compare_comm]
     rw [EncodedBit.get_flip_of_wire_ne compare work
       (liftCoreBit_coefficientCarryWorkBit_wire_ne n counterWidth
         (RegisterBits.compareBit n counterWidth) workBit)]
     exact congrArg work.get hreverse_forward
-  · rw [if_neg hcontrol]
+  · rw [ite_eq_right hcontrol]
     exact congrArg work.get hreverse_forward
 
 /-- The forward compact borrow pass preserves the VBE carry-in bit. -/
@@ -5159,7 +5159,7 @@ lemma uGreaterSelectorStep_get_vValueBit
   unfold EncodedBit.cnotStep
   by_cases hcopy :
       (coefficientCarryWorkBit n counterWidth selectorBit).get y
-  · rw [if_pos hcopy, uGreaterBorrowReverseStep_flip_compare_comm]
+  · rw [ite_eq_left hcopy, uGreaterBorrowReverseStep_flip_compare_comm]
     rw [EncodedBit.get_flip_of_wire_ne compare source]
     · exact congrArg source.get hreverse_forward
     · simpa [compare, source, compareBit, vValueWord,
@@ -5167,7 +5167,7 @@ lemma uGreaterSelectorStep_get_vValueBit
         liftCoreBit_wire_ne n counterWidth
           (RegisterBits.v_compare_wire_ne n counterWidth
             (WireAddress.littleEndianWire targetBit)).symm
-  · rw [if_neg hcopy]
+  · rw [ite_eq_right hcopy]
     exact congrArg source.get hreverse_forward
 
 lemma uGreaterSelectorStep_core_u
@@ -5338,7 +5338,7 @@ lemma activeOddPathStep_eq_self_of_pair_false
       ((vValueWord n counterWidth).bit low)
       (pathBit n counterWidth) x = x
   unfold EncodedBit.toffoliStep
-  rw [if_neg]
+  rw [ite_eq_right]
   intro htrue
   rw [hpair] at htrue
   contradiction
@@ -5636,7 +5636,7 @@ lemma activeOddCompareStoreStep_eq_self_of_path_false
   change EncodedBit.toffoliStep (pathBit n counterWidth)
       (compareBit n counterWidth) (controlBit n counterWidth) x = x
   unfold EncodedBit.toffoliStep
-  rw [if_neg]
+  rw [ite_eq_right]
   simp [hpathCore]
 
 lemma activeOddCompareCopyStep_eq_self_of_control_false
@@ -5649,7 +5649,7 @@ lemma activeOddCompareCopyStep_eq_self_of_control_false
   change EncodedBit.cnotStep (controlBit n counterWidth)
       (compareBit n counterWidth) x = x
   unfold EncodedBit.cnotStep
-  rw [if_neg]
+  rw [ite_eq_right]
   simp [hcontrolCore]
 
 /-- Literal native selector that leaves `compare` equal to

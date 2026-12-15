@@ -8,7 +8,8 @@ module
 
 public import QuantumAlg.Algorithms.EllipticCurve.P256.Cascade.Parameters
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Cascade.Parameters
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.Contract
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.Equation
+import all QuantumAlg.Util.FiniteCyclicDLP.SecretInput
 
 /-!
 # The original bounded public equation at the actual 260-bit result width
@@ -17,12 +18,31 @@ These are mathematical specifications and equality transports. The secret is
 used only to identify accepted answers in a proof; no executable run is selected.
 -/
 
+namespace QuantumAlg.EllipticCurve.LogicalResources
+
+noncomputable section
+
+open Execution PrimeFieldShortWeierstrass FiniteCyclicDLP
+
+variable {p : Nat} (E : PrimeFieldShortWeierstrass p)
+
+/-- Only a bounded scalar satisfying the original public group equation is accepted. -/
+def AcceptedOutput (I : ECDLPInstance E)
+    (output : CShape.Value (.option (.unsignedWord (orderWidth (ECDLP.Canonical.problem I))))) :
+    Prop :=
+  ∃ scalar : ZMod I.subgroupOrder, I.CandidateScalar scalar ∧
+    output = .optionSome (CShape.wordOfNat (orderWidth (ECDLP.Canonical.problem I)) scalar.val)
+
+end
+
+end QuantumAlg.EllipticCurve.LogicalResources
+
 namespace QuantumAlg.EllipticCurve.P256.Measured.Window.Recovery
 
 noncomputable section
 
 open PrimeFieldShortWeierstrass FiniteCyclicDLP
-open FiniteCyclicDLP.Canonical.Probability (SecretInput residueIndex)
+open FiniteCyclicDLP.Canonical.Probability (SecretInput)
 
 /-- Only the original bounded subgroup scalar satisfying the public equation is accepted. -/
 def AcceptedOutput (I : DomainParameters.PublicKeyInstance)
@@ -83,8 +103,9 @@ lemma acceptedOutput_iff_secret (I : DomainParameters.PublicKeyInstance)
   let : Fact DomainParameters.fieldModulus.Prime := ⟨I.curveCert.prime⟩
   constructor
   · rintro ⟨scalar, equation, result⟩
-    have bounded : scalar.val < (ECDLP.Canonical.problem (Cascade.ecdlpInstance I)).order :=
-      (residueIndex (ECDLP.Canonical.problem (Cascade.ecdlpInstance I)) scalar).isLt
+    let _ : NeZero (Cascade.ecdlpInstance I).subgroupOrder :=
+      ⟨(ECDLP.Canonical.problem (Cascade.ecdlpInstance I)).order_ne_zero⟩
+    have bounded := ZMod.val_lt scalar
     have mathematical := (ECDLP.Measured.groupScalar_eq_target_iff
       (ECDLP.Canonical.problem (Cascade.ecdlpInstance I)) scalar.val).mpr equation
     have same := bounded_scalar_eq_secret I input scalar.val bounded mathematical

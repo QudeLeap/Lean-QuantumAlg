@@ -201,8 +201,8 @@ public structure RagoneReductive (ρ O : Matrix (Fin N) (Fin N) ℂ) where
   records the SO(4) decomposition pattern. This field records the resulting diagonal-block
   exhaustion, parallel to the twirl (H1) and per-ideal Schur (H2) inputs. The record deliberately
   carries no `cross_commute` field — the components are only required to be cross-orthogonal, not
-  commuting ideals — so the exhaustion cannot be derived from the record's own hypotheses; adding
-  such a field is a named-hypothesis structure change reserved for an explicit owner decision. -/
+  commuting ideals — so diagonal-block exhaustion remains a separate hypothesis rather than a
+  consequence of the other fields. -/
   cross_block_exclusion : secondMoment = ∑ j, diagBlock j
   /-- Step 7 (H2 / Schur, per ideal): each ideal's invariant subspace `(gⱼ⊗gⱼ)^gⱼ` is the line
   `span{Cⱼ}`. A named hypothesis (proved for the trivial DLA; the general Schur proof is deferred).
@@ -221,8 +221,8 @@ lemma casimir_cross (i j : Fin R.numComp) :
     hsInner (R.basis i).casimir (R.basis j).casimir
       = if i = j then ((R.basis i).dim : ℂ) else 0 := by
   by_cases h : i = j
-  · subst h; rw [if_pos rfl]; exact (R.basis i).casimir_hsInner_self
-  · rw [if_neg h, DLAHermBasis.casimir, DLAHermBasis.casimir, hsInner_sum_left]
+  · subst h; rw [ite_eq_left rfl]; exact (R.basis i).casimir_hsInner_self
+  · rw [ite_eq_right h, DLAHermBasis.casimir, DLAHermBasis.casimir, hsInner_sum_left]
     refine Finset.sum_eq_zero fun a _ => ?_
     rw [hsInner_sum_right]
     refine Finset.sum_eq_zero fun b _ => ?_
@@ -297,9 +297,9 @@ lemma casimir_cross_aux {N : ℕ} {numComp : ℕ}
       if i = j then ((basis i).dim : ℂ) else 0 := by
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact (basis i).casimir_hsInner_self
-  · rw [if_neg h, DLAHermBasis.casimir, DLAHermBasis.casimir, hsInner_sum_left]
+  · rw [ite_eq_right h, DLAHermBasis.casimir, DLAHermBasis.casimir, hsInner_sum_left]
     refine Finset.sum_eq_zero fun a _ => ?_
     rw [hsInner_sum_right]
     refine Finset.sum_eq_zero fun b _ => ?_
@@ -358,8 +358,8 @@ noncomputable def RagoneReductive.consistencyWitness {N : ℕ}
       rw [hsInner_smul_right, casimir_cross_aux basis cross_ortho j i]
       by_cases hji : j = i
       · subst hji
-        rw [if_pos rfl, if_pos rfl, div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr (hdim j).ne')]
-      · rw [if_neg hji, if_neg hji, mul_zero]
+        rw [ite_eq_left rfl, ite_eq_left rfl, div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr (hdim j).ne')]
+      · rw [ite_eq_right hji, ite_eq_right hji, mul_zero]
     rw [Finset.sum_congr rfl (fun i _ => hterm i), Finset.sum_ite_eq]
     simp
 
@@ -453,7 +453,7 @@ def trivialDLAHermBasis : DLAHermBasis ({1} : Set (Matrix (Fin 1) (Fin 1) ℂ)) 
   B := fun _ => 1
   herm := fun _ => conjTranspose_one
   ortho := fun i j => by
-    rw [Subsingleton.elim i j, if_pos rfl]
+    rw [Subsingleton.elim i j, ite_eq_left rfl]
     simp [hsInner, conjTranspose_one, Matrix.trace_one]
   span_eq := by
     rw [Set.range_const, dynamicalLieAlgebra]
@@ -472,7 +472,7 @@ lemma trivialDLA_invariant_eq_spanC :
     intro p q
     simp only [DLAHermBasis.casimir, trivialDLAHermBasis,
       Matrix.sum_apply, Matrix.kroneckerMap_apply, Matrix.one_apply,
-      Subsingleton.elim p.1 q.1, Subsingleton.elim p.2 q.2, if_true, mul_one]
+      Subsingleton.elim p.1 q.1, Subsingleton.elim p.2 q.2, ite_true, mul_one]
     simp only [Finset.sum_const, nsmul_eq_mul, mul_one, Nat.cast_eq_one,
       Finset.card_fin]
   have hTop : (⊤ : Submodule ℂ (Matrix (Fin 1 × Fin 1) (Fin 1 × Fin 1) ℂ))

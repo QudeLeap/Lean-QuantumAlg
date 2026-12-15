@@ -46,7 +46,7 @@ lemma idealOperator_entry (inverse : Bool) (n : Nat) (row column : Fin (2 ^ n)) 
       HilbertOperator (Qubits n)) * (signed : HilbertOperator (Qubits n)))
       row column = signed (qftReverseBits n row) column
   simp only [Matrix.mul_apply, UnitaryOperator.ofPerm_entry, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rfl
 
 /-- The complete derived native source row equals the independently specified Fourier row. -/
@@ -123,20 +123,20 @@ lemma sourceOutcomeKraus_endpoint_entry (inverse : Bool) (n : Nat)
   · have sourceBank := selected.mpr bank
     by_cases reference : row.2 = column.2
     · have sourceRest := rest.mpr reference
-      rw [if_pos ⟨sourceBank, sourceRest⟩, if_pos bank, if_pos reference, mul_one]
+      rw [ite_eq_left ⟨sourceBank, sourceRest⟩, ite_eq_left bank, ite_eq_left reference, mul_one]
       exact amplitudeEq
     · have absent : ¬
           ((bankCoordinates (wires n) (qftSemiclassical_wires_qubits n) row.1).1 = outcome ∧
             ((bankCoordinates (wires n) (qftSemiclassical_wires_qubits n) row.1).2, row.2) =
               ((bankCoordinates (wires n) (qftSemiclassical_wires_qubits n) column.1).2,
                 column.2)) := fun same => reference (rest.mp same.2)
-      rw [if_neg absent, if_pos bank, if_neg reference, mul_zero]
+      rw [ite_eq_right absent, ite_eq_left bank, ite_eq_right reference, mul_zero]
   · have absent : ¬
         ((bankCoordinates (wires n) (qftSemiclassical_wires_qubits n) row.1).1 = outcome ∧
           ((bankCoordinates (wires n) (qftSemiclassical_wires_qubits n) row.1).2, row.2) =
             ((bankCoordinates (wires n) (qftSemiclassical_wires_qubits n) column.1).2,
               column.2)) := fun same => bank (selected.mp same.1)
-    rw [if_neg absent, if_neg bank, zero_mul]
+    rw [ite_eq_right absent, ite_eq_right bank, zero_mul]
 
 private lemma bankKraus_eq_projector {R Reference : Register}
     (operator : UnitaryOperator R) (outcome : R.Index) :
@@ -154,8 +154,8 @@ private lemma bankKraus_eq_projector {R Reference : Register}
       (operator row column * (if leftRef = rightRef then 1 else 0))
   by_cases same : row = outcome
   · subst row
-    simp only [if_true, one_mul]
-  · simp only [same, if_false, zero_mul]
+    simp only [ite_true, one_mul]
+  · simp only [same, ite_false, zero_mul]
 
 /-- An actual retained Fourier row is ideal unitary evolution followed by its basis projector. -/
 lemma bankBranch_eq_measured_unitary {R Reference : Register}
@@ -190,7 +190,7 @@ lemma sum_bankBranch_eq_dephasing {R Reference : Register}
   simp_rw [bankBranch_eq_measured_unitary]
   change (∑ outcome : R.Index, _) = ∑ record : Unit × R.Index, _
   simp only [Fintype.sum_prod_type, Fintype.sum_unique, ExecutionState.measureZ_block,
-    ExecutionState.ofValue_block, if_true]
+    ExecutionState.ofValue_block, ite_true]
 
 end
 

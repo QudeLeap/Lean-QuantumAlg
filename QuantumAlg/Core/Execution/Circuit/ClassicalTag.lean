@@ -6,7 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Laws
+import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
+import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
+import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag.Control
 import all QuantumAlg.Core.Execution.Circuit.Reference
@@ -30,6 +32,8 @@ noncomputable section
 
 open Execution
 
+local instance {α : Type} : DecidableEq α := Classical.decEq α
+
 private lemma execute_decodeReferenceTag_of_fixed
     {model : ExecutionModel} {pre post : RuntimeCtx model.kind} {allowAllocation : Bool}
     (code : Circuit model pre post allowAllocation) (environment : model.Environment)
@@ -44,6 +48,51 @@ private lemma execute_decodeReferenceTag_of_fixed
   | classicalQuery application =>
       exact classicalQuery_decodeReferenceTag environment application state
   | unitary program => exact unitary_decodeReferenceTag environment program state
+  | @operandGate gates oracles ctx operations services allocation leftToken numeratorWidth
+      denominatorWidth application =>
+      dsimp only [execute, interpret]
+      apply ExecutionState.ext
+      rintro ⟨store, hidden, ⟨history, tag⟩, path⟩
+      apply DensityOperator.ext
+      ext row column
+      rcases row with ⟨row, leftRef⟩
+      rcases column with ⟨column, rightRef⟩
+      have localBlock := application.gateOperands_execute_block
+        (service := services) (Reference := Reference) (History := H × Tag.Index)
+        (State.decodeOracleTag state) (store, (hidden, (history, tag))) path
+      have callerBlock := application.gateOperands_execute_block
+        (service := services) (Reference := Tag.prod Reference) (History := H)
+        state (store, (hidden, history)) path
+      have tagEntry := State.decodeExecutionTag_entry
+        (application.execute state) store hidden history tag path (row, leftRef) (column, rightRef)
+      erw [localBlock, tagEntry, callerBlock]
+      by_cases same : path = application.readWords store
+      · simp only [same, ite_true, DensityOperator.localUnitary_block, Matrix.mul_apply,
+          Matrix.submatrix_apply, State.decodeOracleTag_entry]
+      · simp only [same, ite_false, DensityOperator.zero_matrix, Matrix.zero_apply]
+  | @wordQuery gates oracles ctx operations services allocation tokenWidth arity application =>
+      dsimp only [execute, interpret]
+      apply ExecutionState.ext
+      rintro ⟨store, hidden, ⟨history, tag⟩, path⟩
+      apply DensityOperator.ext
+      ext row column
+      rcases row with ⟨row, leftRef⟩
+      rcases column with ⟨column, rightRef⟩
+      have localBlock := application.wordQuery_execute_block
+        (service := services) (Reference := Reference) (History := H × Tag.Index)
+        environment (State.decodeOracleTag state)
+        (store, (hidden, (history, tag))) path
+      have callerBlock := application.wordQuery_execute_block
+        (service := services) (Reference := Tag.prod Reference) (History := H)
+        environment state (store, (hidden, history)) path
+      have tagEntry := State.decodeExecutionTag_entry
+        (application.execute environment state) store hidden history tag path
+        (row, leftRef) (column, rightRef)
+      erw [localBlock, tagEntry, callerBlock]
+      by_cases same : path = application.readWord store
+      · simp only [same, ite_true, DensityOperator.localUnitary_block, Matrix.mul_apply,
+          Matrix.submatrix_apply, State.decodeOracleTag_entry]
+      · simp only [same, ite_false, DensityOperator.zero_matrix, Matrix.zero_apply]
   | measureZ wire output => exact measureZ_decodeReferenceTag environment wire output state
   | retain | prepareZero | workspace => cases fixed
   | seq first second firstIH secondIH =>
@@ -57,9 +106,19 @@ private lemma execute_decodeReferenceTag_of_fixed
         (fun {_ _ _} _ original => secondIH environment rfl original)
         (fun Reference {_ _} _ _ original update =>
           second.execute_mapHistory environment Reference original update) state
-  | branch input body bodyIH =>
-      exact branch_decodeReferenceTag environment input body
-        (fun value {_ _ _} _ original => bodyIH value environment fixed original) state
+  | ifBit input first second firstIH secondIH =>
+      exact conditionalPreserving_tagNatural (fun store => (store.read input).toBool)
+        (fun Reference {_} _ original => interpret first environment Reference original)
+        (fun Reference {_} _ original => interpret second environment Reference original)
+        (fun {_ _ _} _ original => firstIH environment fixed original)
+        (fun {_ _ _} _ original => secondIH environment fixed original) state
+  | ifOutcome input target first second firstIH secondIH =>
+      exact conditionalPreserving_tagNatural
+        (fun store => decide ((store.read input).toFin = target))
+        (fun Reference {_} _ original => interpret first environment Reference original)
+        (fun Reference {_} _ original => interpret second environment Reference original)
+        (fun {_ _ _} _ original => firstIH environment fixed original)
+        (fun {_ _ _} _ original => secondIH environment fixed original) state
   | iterate count body bodyIH =>
       exact iterate_decodeReferenceTag environment body
         (fun {_ _ _} _ original => bodyIH environment fixed original) count state
@@ -71,7 +130,7 @@ private lemma execute_decodeReferenceTag_of_fixed
           body.execute_mapHistory environment Reference original update)
         (fun {_ _} basis {_} _ original =>
           body.execute_referenceReindex environment basis original) state
-  | ownedLayoutView view body bodyIH =>
+  | quantumLayoutView view body bodyIH =>
       change view.join (body.execute environment Reference
         (view.split (State.decodeOracleTag state))) = _
       rw [view.split_decodeOracleTag, bodyIH environment rfl, view.join_decodeExecutionTag]

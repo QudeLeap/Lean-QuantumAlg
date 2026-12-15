@@ -82,26 +82,26 @@ lemma retainedPhysicalInsertion_eq_insertAlong (count : Nat)
     if tail = column then if head = label then 1 else 0 else 0
   by_cases sameHead : head = label
   · by_cases sameTail : tail = column
-    · rw [if_pos sameTail, if_pos sameHead]
+    · rw [ite_eq_left sameTail, ite_eq_left sameHead]
       apply Finset.prod_eq_one
       intro block _
-      exact if_pos ⟨congrFun sameHead block, congrFun sameTail block⟩
-    · rw [if_neg sameTail]
+      exact ite_eq_left ⟨congrFun sameHead block, congrFun sameTail block⟩
+    · rw [ite_eq_right sameTail]
       have different : ∃ block, tail block ≠ column block := by
         by_contra none
         exact sameTail (funext fun block => not_not.mp (fun bad => none ⟨block, bad⟩))
       obtain ⟨block, different⟩ := different
       exact Finset.prod_eq_zero (Finset.mem_univ block)
-        (if_neg (fun both => different both.2))
+        (ite_eq_right (fun both => different both.2))
   · have absent : (if tail = column then if head = label then (1 : ℂ) else 0 else 0) = 0 := by
-      simp only [if_neg sameHead, ite_self]
+      simp only [ite_eq_right sameHead, ite_self]
     rw [absent]
     have different : ∃ block, head block ≠ label block := by
       by_contra none
       exact sameHead (funext fun block => not_not.mp (fun bad => none ⟨block, bad⟩))
     obtain ⟨block, different⟩ := different
     exact Finset.prod_eq_zero (Finset.mem_univ block)
-      (if_neg (fun both => different both.1))
+      (ite_eq_right (fun both => different both.1))
 
 private lemma target_entry (count : Nat) {Reference : Register}
     (input : Input (context count) Reference) (value : CShape.Value (resultShape count))

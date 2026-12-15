@@ -79,8 +79,11 @@ def pivotUsedChoice (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWor
     (rows : CWriteRef ctx (.fixedVector width (.unsignedWord rowCount)))
     (columns : CWriteRef ctx (.unsignedWord width)) (found sink : CWriteRef ctx .bit)
     (row : Fin rowCount) (column : Fin width) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .branch (eliminationBit matrix row column)
-      (pivotMatrixChoice (model := model) matrix used rows columns found sink row column)
+  | .bit false => .ifBit (eliminationBit matrix row column)
+      (pivotMatrixChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+      (pivotMatrixChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
   | .bit true => BitWord.instruction (execution := model) (pivotRejectedOp sink)
 
 /-- The stored found bit suppresses all later probes after the first selected row. -/
@@ -89,8 +92,11 @@ def pivotFoundChoice (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWo
     (rows : CWriteRef ctx (.fixedVector width (.unsignedWord rowCount)))
     (columns : CWriteRef ctx (.unsignedWord width)) (found sink : CWriteRef ctx .bit)
     (row : Fin rowCount) (column : Fin width) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .branch (pivotUsedBit used row)
-      (pivotUsedChoice (model := model) matrix used rows columns found sink row column)
+  | .bit false => .ifBit (pivotUsedBit used row)
+      (pivotUsedChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+      (pivotUsedChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
   | .bit true => .id ctx
 
 /-- A row probe reads the actual found, used and matrix bits in precisely that order. -/
@@ -99,8 +105,11 @@ def pivotProbeRow (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord 
     (rows : CWriteRef ctx (.fixedVector width (.unsignedWord rowCount)))
     (columns : CWriteRef ctx (.unsignedWord width)) (found sink : CWriteRef ctx .bit)
     (row : Fin rowCount) (column : Fin width) : Circuit model ctx ctx :=
-  .branch (.storage found.toCStorageRef)
-    (pivotFoundChoice (model := model) matrix used rows columns found sink row column)
+  .ifBit (.storage found.toCStorageRef)
+    (pivotFoundChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+    (pivotFoundChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
 
 /-- Only an actual unfound column emits the original no-pivot self-XOR. -/
 def pivotAbsentChoice (sink : CWriteRef ctx .bit) : CShape.Value .bit → Circuit model ctx ctx
@@ -116,7 +125,9 @@ def reduceColumnBody (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWo
   .seq (BitWord.instruction (execution := model) (pivotClearOp found))
     (.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow (model := model) matrix used rows columns found sink row column))
-      (.branch (.storage found.toCStorageRef) (pivotAbsentChoice (model := model) sink)))
+      (.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false))))
 
 variable {kind : ProblemKind} {ctx : RuntimeCtx kind}
 

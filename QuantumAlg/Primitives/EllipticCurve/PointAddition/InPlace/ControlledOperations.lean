@@ -157,7 +157,7 @@ private lemma controlledSandwich_stepList
           EncodedBit.GateSpec.stepList prep input by
         simpa only [EncodedBit.GateSpec.controlledListWithWorkStep] using
           hselected]
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       exact EncodedBit.GateSpec.stepList_reverse_stepList prep input
   | true =>
       have hselected :=

@@ -64,7 +64,7 @@ lemma factorUnit_other {width : Nat} (modulus : Fin (2 ^ width + 1))
     (prime : Nat.Prime modulus.val) (input : Fin (2 ^ width))
     (outside : ¬(0 < input.val ∧ input.val < modulus.val)) :
     factorUnit modulus prime input = 1 :=
-  dif_neg outside
+  dite_eq_right outside
 
 /-- Canonical modular inversion as an independent finite word, without any EEA implementation. -/
 def inverseWord {width : Nat} (modulus : Fin (2 ^ width + 1))

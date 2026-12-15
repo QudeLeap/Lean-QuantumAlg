@@ -90,9 +90,9 @@ lemma resetAfterZWrite_block_entry (state : ExecutionState (Store ctx) layout.re
       apply Finset.sum_congr rfl
       intro outcome _
       by_cases written : oldStore.write output (.finite outcome) = finalStore
-      · simp only [written, if_true]
+      · simp only [written, ite_true]
         exact resetBranch_entry layout wire outcome (state.block oldStore) left right
-      · simp only [written, if_false]
+      · simp only [written, ite_false]
         rfl
 
 /-- Summing the classical blocks leaves zero on the selected wire and retains
@@ -135,7 +135,7 @@ lemma qutritZWrite_reset_zero
     (output : CWriteRef ctx (.finite 3)) (left right : qutritQubitLayout.Basis)
     (nonzero : left 0 ≠ 0) :
     (resetAfterZWrite state 0 output).quantumMarginal.matrix left right = 0 := by
-  simpa only [nonzero, false_and, if_false] using
+  simpa only [nonzero, false_and, ite_false] using
     resetAfterZWrite_quantum_entry state (0 : Fin 2) output left right
 
 /-- The same concrete qutrit write/read sequence retains every matrix entry
@@ -154,7 +154,7 @@ lemma qutritZWrite_reference_entry
         (state.block oldStore).matrix (Function.update left (0 : Fin 2) outcome)
           (Function.update right (0 : Fin 2) outcome)
   exact (resetAfterZWrite_quantum_entry (layout := qutritQubitLayout)
-    state (0 : Fin 2) output left right).trans (if_pos ⟨leftZero, rightZero⟩)
+    state (0 : Fin 2) output left right).trans (ite_eq_left ⟨leftZero, rightZero⟩)
 
 end
 

@@ -6,85 +6,93 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Core.Algorithm.Problem
-public import QuantumAlg.Util.Order.Finding
-public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Execution
-public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Resources
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Resources
+public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Endpoint
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Space
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Space
-import all QuantumAlg.Algorithms.OrderFinding.Oracle
-import all QuantumAlg.Util.Order.Finding
-import all QuantumAlg.Core.Algorithm.Problem
+import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Endpoint
+import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Resources
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Input
+import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Space
+import all QuantumAlg.Core.Base.Accounting.Context
 
-/-!
-# Independent exact-dyadic native order-finding specification
-
-The empty runtime input admits arbitrary normalized external references.
-A valid positive-width instance has a least positive order dividing the
-phase-register cardinality. The complete result is one retained unsigned
-word on the exact order grid, with probability one. Independent budgets
-include the native source word and real stored-bit decoding.
--/
+/-! # The actual stored-input algorithm and its source admission -/
 
 namespace QuantumAlg.OrderFinding.Exact.NativeEndpoint
 
 noncomputable section
 
-/-- An unsigned output lies on the exact dyadic order grid. -/
-@[expose] public def SuccessfulOutcome (r : Nat) {t : Nat}
-    (output : CShape.Value (.unsignedWord t)) : Prop :=
-  match output with
-  | .unsignedWord word =>
-      ∃ sample : Fin r, word.val = sample.val * (2 ^ t / r)
+open Execution
 
-/-- The unknown order and the source access assumptions belong only to the specification. -/
-public structure Witness (N x t width : Nat) where
-  /-- The least positive modular order asserted by the source instance. -/
-  order : Nat
-  /-- Source capacity and positivity assumptions for the declared modular operator. -/
-  access : ModExpOracleAccess N x t width
+/-- The actual source sampler and retained decoder depend only on their register geometry. -/
+@[reducible] public def algorithm (t width : Nat) := Runtime.algorithm t width
 
-/-- **Input.** A positive phase width, a valid modular order instance, and an
-order dividing `2 ^ t`; the caller supplies a normalized state and the declared
-modular-exponentiation access.
+private lemma input_resident (width : Nat) :
+    (Runtime.inputContext width).residentSpace =
+      SpacePool.ofShape (.unsignedWord (width + 1)) +
+        SpacePool.ofShape (.canonicalResidue width) := by
+  change ((ShorSourceJoint.SourceRuntimeEndpoint.baseContext width).addBorrowedInput
+    (ShorSourceJoint.SourceRuntimeEndpoint.modulusKey width) (.unsignedWord (width + 1))
+    (ShorSourceJoint.SourceRuntimeEndpoint.modulusFresh width)).residentSpace = _
+  rw [RuntimeCtx.residentSpace_addBorrowedInput]
+  have initial : (ShorSourceJoint.SourceRuntimeEndpoint.baseContext width).residentSpace =
+      SpacePool.ofShape (.canonicalResidue width) := by
+    unfold ShorSourceJoint.SourceRuntimeEndpoint.baseContext ShorSourceJoint.pre
+    rw [RuntimeCtx.residentSpace_addBorrowedInput, RuntimeCtx.residentSpace_empty, add_zero]
+  rw [initial]
 
-**Output.** The retained unsigned value of the measured phase word on the
-exact `r`-point grid.
+private lemma input_auxiliary (width : Nat) :
+    (Runtime.inputContext width).auxiliarySpace = 0 := by
+  change ((ShorSourceJoint.SourceRuntimeEndpoint.baseContext width).addBorrowedInput
+    (ShorSourceJoint.SourceRuntimeEndpoint.modulusKey width) (.unsignedWord (width + 1))
+    (ShorSourceJoint.SourceRuntimeEndpoint.modulusFresh width)).auxiliarySpace = 0
+  rw [RuntimeCtx.auxiliarySpace_addBorrowedInput]
+  unfold ShorSourceJoint.SourceRuntimeEndpoint.baseContext ShorSourceJoint.pre
+  rw [RuntimeCtx.auxiliarySpace_addBorrowedInput, RuntimeCtx.auxiliarySpace_empty]
 
-**Resource budget.** Independent native event, unit-depth, resident and
-auxiliary formulas for the source sample and the finite decoder.
+private lemma residentAllowance_literal (t width : Nat) :
+    Runtime.residentAllowance t width =
+    SpacePool.ofCounts
+      [(.quantumSystems 2, t + width), (.classicalBits, 3 * t + 2 * width + 1)] := by
+  change Sampling.Native.spaceBudget t width + (Runtime.inputContext width).residentSpace +
+    SpacePool.ofShape (.unsignedWord t) = _
+  rw [input_resident]
+  funext axis
+  change SpacePool.count axis (Sampling.Native.spaceBudget t width +
+    (SpacePool.ofShape (.unsignedWord (width + 1)) + SpacePool.ofShape (.canonicalResidue width)) +
+      SpacePool.ofShape (.unsignedWord t)) =
+    SpacePool.count axis (SpacePool.ofCounts
+      [(.quantumSystems 2, t + width), (.classicalBits, 3 * t + 2 * width + 1)])
+  cases axis <;>
+    simp [SpacePool.count, SpacePool.ofCounts, Sampling.Native.spaceBudget, SpacePool.ofShape]
+  omega
 
-**Success.** Every valid input produces an exact-grid word with probability one.
+private lemma auxiliaryAllowance_literal (t width : Nat) :
+    Runtime.auxiliaryAllowance t width =
+    SpacePool.ofCounts [(.quantumSystems 2, t + width), (.classicalBits, 3 * t)] := by
+  change Sampling.Native.spaceBudget t width + (Runtime.inputContext width).auxiliarySpace +
+    SpacePool.ofShape (.unsignedWord t) = _
+  rw [input_auxiliary, add_zero]
+  funext axis
+  change SpacePool.count axis
+    (Sampling.Native.spaceBudget t width + SpacePool.ofShape (.unsignedWord t)) =
+      SpacePool.count axis (SpacePool.ofCounts
+        [(.quantumSystems 2, t + width), (.classicalBits, 3 * t)])
+  cases axis <;>
+    simp [SpacePool.count, SpacePool.ofCounts, Sampling.Native.spaceBudget, SpacePool.ofShape]
+  omega
 
-**Source.** [dW19, qcnotes.tex:2243-2251], with the physical source circuit
-and stored-bit decoder used for the same result. -/
-@[expose] public def problem (N x t width : Nat) :
-    Problem (Sampling.Native.model t width) Sampling.Native.pre
-      (post t width) (.unsignedWord t) where
-  Witness := Witness N x t width
-  valid := fun environment witness _ =>
-    environment.quantum = OrderFinding.Native.interpretation witness.access ∧
-      0 < t ∧ OrderFinding.Input N x witness.order ∧ witness.order ∣ 2 ^ t
-  initialization := fun _ _ _ => True
-  accepts := fun _ witness _ output => SuccessfulOutcome witness.order output
-  successLB := fun _ _ => ⟨1, le_rfl⟩
-  states := fun _ _ => []
-  resources :=
-    { events := eventBudget t width
-      resident := spaceBudget t width
-      auxiliary := spaceBudget t width }
-  quantumTimeLimit := depthBudget t width
-
-/-- The canonical interpretation admits exactly the original exact-dyadic source domain. -/
+/-- Canonical interpretation binds both actual words and retains the exact phase-grid domain. -/
 public lemma problem_valid_source {N x t width : Nat}
     (access : ModExpOracleAccess N x t width) (order : Nat)
-    (state : ExecutionState (Execution.Store Sampling.Native.pre) Sampling.Native.pre.register) :
-    (problem N x t width).valid (Sampling.Native.environment access) ⟨order, access⟩ state ↔
-      0 < t ∧ OrderFinding.Input N x order ∧ order ∣ 2 ^ t := by
+    (state : ExecutionState (Store (Runtime.inputContext width))
+      (Runtime.inputContext width).register) :
+    (Runtime.problem N x t width).valid (Sampling.Native.environment access) ⟨order, access⟩ state ↔
+      ∃ source : OrderFinding.Input N x order,
+        Runtime.SourceInputs source access state ∧ 0 < t ∧ order ∣ 2 ^ t := by
   constructor
-  · exact fun valid => valid.2
-  · exact fun valid => ⟨rfl, valid⟩
+  · rintro ⟨source, input, _, positive, dyadic⟩
+    exact ⟨source, input, positive, dyadic⟩
+  · rintro ⟨source, input, positive, dyadic⟩
+    exact ⟨source, input, rfl, positive, dyadic⟩
 
 end
 

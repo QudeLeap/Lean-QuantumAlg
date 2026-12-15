@@ -44,7 +44,7 @@ lemma exchangedLabel_source_nat (layout : Layout encoding width) (wide : 2 ≤ w
       (forwardLabel_frame layout wide modulus coefficient initial ready.clean).source
   · have forward := forwardMACWord_target_nat layout wide modulus positive coefficient
       initial ready
-    simpa only [forwardLabel, enabled, if_true] using forward
+    simpa only [forwardLabel, enabled, ite_true] using forward
 
 /-- The actual swapped target is exactly the original source on the selected branch. -/
 lemma exchangedLabel_target_nat (layout : Layout encoding width) (wide : 2 ≤ width)
@@ -58,7 +58,7 @@ lemma exchangedLabel_target_nat (layout : Layout encoding width) (wide : 2 ≤ w
   cases enabled : layout.control.get initial
   · have forward := forwardMACWord_target_nat layout wide modulus positive coefficient
       initial ready
-    simpa only [forwardLabel, enabled, Bool.false_eq_true, if_false] using forward
+    simpa only [forwardLabel, enabled, Bool.false_eq_true, ite_false] using forward
   · exact congrArg BitVec.toNat
       (forwardLabel_frame layout wide modulus coefficient initial ready.clean).source
 

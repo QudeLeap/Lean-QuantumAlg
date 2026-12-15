@@ -61,7 +61,7 @@ lemma selected_position (width : Nat) (field : Field) (key : BitVec width.size)
             ⟨index.val, index.isLt.trans_le (region_le width .coefficient key)⟩).val := by
         simp only [priorityIndex, Fin.val_rev]
         omega
-      rw [if_neg (by decide), permutation,
+      rw [ite_eq_right (by decide), permutation,
         Permutation.inverseRotation_pow_apply_of_le key.toNat _ fits]
       simp only [priorityIndex, Fin.val_rev, payloadPosition, region]
       omega
@@ -78,7 +78,7 @@ lemma selected_position (width : Nat) (field : Field) (key : BitVec width.size)
         have values := congrArg Fin.val same
         change index.val = width + 2 at values
         omega
-      rw [if_pos rfl, permutation,
+      rw [ite_eq_left rfl, permutation,
         positiveRotation_pow key.toNat _ (by rw [step]; omega), step]
       simp only [payloadPosition, region]
       omega

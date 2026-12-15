@@ -16,7 +16,7 @@ import all QuantumAlg.Core.Algorithm.Problem
 # Complete correctness of an original algorithm at its physical placement
 
 The same embedded execution supplies success, every original state promise,
-full borrowed-resource restoration and all four resource bounds. The frame
+full borrowed-resource restoration and every native and static resource bound. The frame
 remains physically present and contributes its declared space. Admission uses
 the original unconditional local input, including its service correlations.
 -/
@@ -55,6 +55,9 @@ public lemma algorithm_embed_solves
   time environment witness _Reference input valid initialized path supported :=
     (algorithm_embed_resource_bounds placement child problem correct environment witness input
       ⟨valid, initialized⟩ path supported).2.2.2
+  codeSize := by
+    change 1 + child.run.code.size ≤ 1 + problem.resources.codeSize
+    exact Nat.add_le_add_left correct.codeSize 1
 
 end
 

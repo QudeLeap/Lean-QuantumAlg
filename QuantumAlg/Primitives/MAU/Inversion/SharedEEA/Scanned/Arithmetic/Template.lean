@@ -54,7 +54,7 @@ private lemma wordBit_below (width : Nat) (first : Bool) (index : Fin (width + 3
     (wordBit width first index).wire.val < 2 * (width + 3) := by
   rw [wordBit_value]
   have := index.isLt
-  cases first <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 private lemma word_ne (width : Nat) (left right : Fin (width + 3)) :
     (wordBit width true left).wire ≠ (wordBit width false right).wire := by
@@ -63,7 +63,7 @@ private lemma word_ne (width : Nat) (left right : Fin (width + 3)) :
   rw [wordBit_value, wordBit_value] at values
   have := left.isLt
   have := right.isLt
-  simp only [Bool.false_eq_true, if_false, if_true] at values
+  simp only [Bool.false_eq_true, ite_false, ite_true] at values
   omega
 
 private lemma word_distinct (width : Nat) (first : Bool)

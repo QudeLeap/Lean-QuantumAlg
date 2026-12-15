@@ -94,7 +94,7 @@ public lemma recoveryCircuit_order_one (P : KnownOrderProblem G)
     (trivial : P.order = 1) :
     recoveryCircuit P =
       ClassicalRoutines.FiniteCyclicDLP.Trivial.Native.zeroInto (outputRef P) := by
-  exact dif_pos trivial
+  exact dite_eq_left trivial
 
 /-- Every nontrivial positive order selects checked native recovery. -/
 public lemma recoveryCircuit_nontrivial (P : KnownOrderProblem G)
@@ -102,7 +102,7 @@ public lemma recoveryCircuit_nontrivial (P : KnownOrderProblem G)
     recoveryCircuit P =
       OrderRecovery.Native.recoveryInto P (recoverySpec P nontrivial) (sampleCount P)
         (retainedSample P) (outputRef P) := by
-  exact dif_neg nontrivial
+  exact dite_eq_right nontrivial
 
 /-- Allocate the result cell behind the abstract endpoint context boundary. -/
 public def outputAllocation (P : KnownOrderProblem G) :

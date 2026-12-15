@@ -83,7 +83,7 @@ private lemma original_prefix_value {width : Nat}
       have bound := index.isLt
       change index.val < window.length + window.length + 1 at bound
       omega
-    exact (dif_pos (Fin.isLt _)).trans
+    exact (dite_eq_left (Fin.isLt _)).trans
       (ArithmeticWindowFullCoordinates.physicalIndex_focus window ⟨index.val, within⟩)
   exact value.trans original
 
@@ -158,8 +158,8 @@ lemma source_positions {width : Nat} (window : ArithmeticWindowRegisters.Window 
           (ArithmeticWindow.lowIndex width window.length (fits window) left)).wire).val =
         ArithmeticWindowCoordinates.physicalIndex window left.val
       rw [template_operand_value]
-      simp only [Bool.false_eq_true, if_false]
-      rw [ArithmeticWindowCoordinates.physicalIndex, if_pos left.isLt]
+      simp only [Bool.false_eq_true, ite_false]
+      rw [ArithmeticWindowCoordinates.physicalIndex, ite_eq_left left.isLt]
       omega
     · change ((ArithmeticAlignment.Fixed.frame width window.below).mappedWire
         ((wordPairSubsystem _ _ _ _ _).wires (Fin.natAdd window.length right))).val = _
@@ -169,12 +169,12 @@ lemma source_positions {width : Nat} (window : ArithmeticWindowRegisters.Window 
           (ArithmeticWindow.lowIndex width window.length (fits window) right)).wire).val =
         ArithmeticWindowCoordinates.physicalIndex window (window.length + right.val)
       rw [template_operand_value]
-      simp only [if_true, zero_add]
+      simp only [ite_true, zero_add]
       have initial : ¬window.length + right.val < window.length := by omega
       have second : window.length + right.val < 2 * window.length := by
         have within := right.isLt
         omega
-      rw [ArithmeticWindowCoordinates.physicalIndex, if_neg initial, if_pos second,
+      rw [ArithmeticWindowCoordinates.physicalIndex, ite_eq_right initial, ite_eq_left second,
         Nat.add_sub_cancel_left]
   · have zero : output = (0 : Fin 1) := by
       apply Fin.ext

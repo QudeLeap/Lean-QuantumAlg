@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Cursor
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Validation
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Actual continued-fraction candidate visit and selection
@@ -87,7 +88,53 @@ private lemma selectionChoice_execute (cells : ScanCells ctx modulusWidth candid
 /-- The actual validation-bit read chooses the acceptance or Euclidean-advance body. -/
 def selectCandidate (cells : ScanCells ctx modulusWidth candidateWidth)
     (remainder : CInputRef ctx (.unsignedWord candidateWidth)) : Circuit model ctx ctx :=
-  .branch (cellRead cells.valid) (selectionChoice (model := model) cells remainder)
+  .ifBit (cellRead cells.valid) (selectionChoice (model := model) cells remainder (.bit true))
+    (selectionChoice (model := model) cells remainder (.bit false))
+
+/-- Retain the selected actual path in the fixed-arm path type. -/
+private def selectCandidatePath (cells : ScanCells ctx modulusWidth candidateWidth)
+    (remainder : CInputRef ctx (.unsignedWord candidateWidth))
+    (value : CShape.Value .bit)
+    (path : (selectionChoice (model := model) cells remainder value).Path) :
+    (selectCandidate (model := model) cells remainder).Path := by
+  cases value with
+  | bit value =>
+      cases value
+      · exact Sum.inr path
+      · exact Sum.inl path
+
+/-- Read the actual validation bit once and retain the same selected update and child path. -/
+def selectCandidateRecord (cells : ScanCells ctx modulusWidth candidateWidth)
+    (remainder : CInputRef ctx (.unsignedWord candidateWidth)) (store : Store ctx) :
+    Store ctx × (selectCandidate (model := model) cells remainder).Path :=
+  let value := store.read (cellRead cells.valid)
+  let selected := selectionChoiceStep (model := model) cells remainder value store
+  (selected.1, selectCandidatePath cells remainder value selected.2)
+
+/-- Selection preserves each quantum reference, service state and preceding history. -/
+lemma selectCandidate_execute (cells : ScanCells ctx modulusWidth candidateWidth)
+    (remainder : CInputRef ctx (.unsignedWord candidateWidth)) {environment : model.Environment}
+    (Reference : Register) {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History)) :
+    (selectCandidate (model := model) cells remainder).execute environment Reference state =
+      state.mapClassical (fun entry =>
+        let selected := selectCandidateRecord (model := model) cells remainder entry.1
+        (selected.1, (entry.2.1, (entry.2.2, selected.2)))) := by
+  refine (Circuit.execute_ifBitStoreRecord (cellRead cells.valid)
+    (selectionChoice (model := model) cells remainder (.bit true))
+    (selectionChoice (model := model) cells remainder (.bit false)) environment
+    (selectionChoiceStep (model := model) cells remainder (.bit true))
+    (selectionChoiceStep (model := model) cells remainder (.bit false))
+    (fun reference {_} _ initial => selectionChoice_execute cells remainder (.bit true)
+      reference initial)
+    (fun reference {_} _ initial => selectionChoice_execute cells remainder (.bit false)
+      reference initial) Reference state).trans ?_
+  apply ExecutionState.executionState_mapClassical_congr
+  funext entry
+  dsimp only [selectCandidateRecord, Circuit.ifBitStoreRecord]
+  generalize entry.1.read (cellRead cells.valid) = value
+  cases value with
+  | bit value => cases value <;> rfl
 
 /-- The full active visit uses one stored division pair and its real quotient and remainder. -/
 def visitWithDivision (spec : ModulusSpec modulusWidth)
@@ -118,10 +165,9 @@ def visitWithDivisionStep (spec : ModulusSpec modulusWidth)
   let validated := validateStep (model := model) spec base (cellRead cells.cursor.candidate)
     cells.zero cells.one
     cells.power cells.positive cells.valid materialized.1
-  let value := validated.1.read (cellRead cells.valid)
-  let selected := selectionChoiceStep (model := model) cells (.second (cellRead division))
-    value validated.1
-  (selected.1, (materialized.2, (validated.2, ⟨value, selected.2⟩)))
+  let selected := selectCandidateRecord (model := model) cells (.second (cellRead division))
+    validated.1
+  (selected.1, (materialized.2, (validated.2, selected.2)))
 
 /-- The actual visit composes its two deterministic prefixes and same-store classical selection. -/
 lemma nativeScan_visitWithDivision_execute (spec : ModulusSpec modulusWidth)
@@ -138,25 +184,8 @@ lemma nativeScan_visitWithDivision_execute (spec : ModulusSpec modulusWidth)
         ((visitWithDivisionStep (model := model) spec base cells division entry.1).1,
           (entry.2.1, (entry.2.2,
             (visitWithDivisionStep (model := model) spec base cells division entry.1).2)))) := by
-  have selectedExecute {H : Type} [Fintype H] (reference : Register)
-      (initial : State ctx reference (model.HiddenState × H)) :
-      (selectCandidate (model := model) cells (.second (cellRead division))).execute environment
-        reference initial =
-        initial.mapClassical (fun entry =>
-          ((selectionChoiceStep (model := model) cells (.second (cellRead division))
-            (entry.1.read (cellRead cells.valid)) entry.1).1,
-            (entry.2.1, (entry.2.2, ⟨entry.1.read (cellRead cells.valid),
-              (selectionChoiceStep (model := model) cells (.second (cellRead division))
-                (entry.1.read (cellRead cells.valid)) entry.1).2⟩)))) :=
-    Circuit.execute_branch_mapClassical (environment := environment) (cellRead cells.valid) _
-      (fun value entry =>
-        let next := selectionChoiceStep (model := model) cells (.second (cellRead division))
-          value entry.1
-        ((next.1, entry.2), next.2))
-      (fun value => selectionChoice_execute cells (.second (cellRead division)) value
-      (environment := environment)) reference initial
   simp only [visitWithDivision, Circuit.execute_seq, nativeCandidatePrefix_execute,
-    nativeValidation_execute, selectedExecute, State.mapHistory,
+    nativeValidation_execute, selectCandidate_execute, State.mapHistory,
     ExecutionState.executionState_mapClassical_comp, Function.comp_def]
   congr 1
   exact Subsingleton.elim _ _

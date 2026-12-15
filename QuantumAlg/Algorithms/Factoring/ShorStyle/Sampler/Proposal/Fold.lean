@@ -69,7 +69,7 @@ lemma proposalSlot_selection
         (RSA.decodeFixedWidthWords width count value) proposal =
           some (RSA.decodeFixedWidthWords width count value proposal).val := by
       unfold RSA.classifyResidueProposals
-      exact dif_pos eligible
+      exact dite_eq_left eligible
     rw [classified]
     have eligibleNat : 0 < (RSA.decodeFixedWidthWords width count value proposal).val ∧
         (RSA.decodeFixedWidthWords width count value proposal).val < modulus := eligible
@@ -78,7 +78,7 @@ lemma proposalSlot_selection
   · have classified : RSA.classifyResidueProposals modulus
         (RSA.decodeFixedWidthWords width count value) proposal = none := by
       unfold RSA.classifyResidueProposals
-      exact dif_neg eligible
+      exact dite_eq_right eligible
     rw [classified]
     have ineligibleNat : ¬ (0 < (RSA.decodeFixedWidthWords width count value proposal).val ∧
         (RSA.decodeFixedWidthWords width count value proposal).val < modulus) := eligible

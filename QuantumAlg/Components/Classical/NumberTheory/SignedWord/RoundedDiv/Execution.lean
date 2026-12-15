@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Correctness
 
 /-!
@@ -58,19 +59,17 @@ private lemma correctionChoice_execute (refs : BodyRefs ctx width)
 
 private lemma correctionBranch_execute (refs : BodyRefs ctx width) (Reference : Register)
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
-    (Circuit.branch (writeInput refs.negative)
-      (correctionChoice (model := model) refs)).execute environment Reference state =
+    (correctionInto (model := model) refs).execute environment Reference state =
       state.mapClassical (fun entry =>
-        let flag := entry.1.read (writeInput refs.negative)
-        let actual := correctionStep (model := model) refs flag entry.1
-        (actual.1, (entry.2.1, (entry.2.2, ⟨flag, actual.2⟩)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (writeInput refs.negative)
-    (correctionChoice (model := model) refs)
-    (fun flag before =>
-      let actual := correctionStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => correctionChoice_execute refs flag reference current)
+        let actual := selectCorrectionStep (model := model) refs entry.1
+        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
+  refine (Circuit.execute_ifBitStoreRecord (writeInput refs.negative)
+    (correctionChoice (model := model) refs (.bit true))
+    (correctionChoice (model := model) refs (.bit false)) environment
+    (correctionStep (model := model) refs (.bit true))
+    (correctionStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => correctionChoice_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => correctionChoice_execute refs (.bit false) reference current)
     Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
@@ -106,19 +105,17 @@ private lemma restoreChoice_execute (refs : BodyRefs ctx width)
 
 private lemma restoreBranch_execute (refs : BodyRefs ctx width) (Reference : Register)
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
-    (Circuit.branch (writeInput refs.negative)
-      (restoreChoice (model := model) refs)).execute environment Reference state =
+    (restoreInto (model := model) refs).execute environment Reference state =
       state.mapClassical (fun entry =>
-        let flag := entry.1.read (writeInput refs.negative)
-        let actual := restoreStep (model := model) refs flag entry.1
-        (actual.1, (entry.2.1, (entry.2.2, ⟨flag, actual.2⟩)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (writeInput refs.negative)
-    (restoreChoice (model := model) refs)
-    (fun flag before =>
-      let actual := restoreStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => restoreChoice_execute refs flag reference current)
+        let actual := selectRestoreStep (model := model) refs entry.1
+        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
+  refine (Circuit.execute_ifBitStoreRecord (writeInput refs.negative)
+    (restoreChoice (model := model) refs (.bit true))
+    (restoreChoice (model := model) refs (.bit false)) environment
+    (restoreStep (model := model) refs (.bit true))
+    (restoreStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => restoreChoice_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => restoreChoice_execute refs (.bit false) reference current)
     Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 

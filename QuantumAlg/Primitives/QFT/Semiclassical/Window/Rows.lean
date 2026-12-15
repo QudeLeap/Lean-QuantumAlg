@@ -120,7 +120,7 @@ lemma window_stageKraus_source_entry (ports : Ports ctx totalBits (active + 1))
       row column physicalZero]
     have coordinateNonzero : (coordinates row).1.1 ≠ 0 :=
       fun same => physicalZero (zeroIff.mp same)
-    simp only [coordinateNonzero, false_and, if_false]
+    simp only [coordinateNonzero, false_and, ite_false]
 
 /-- Complete real corrected branches are the source Fourier rows with a physical zero bank. -/
 lemma window_outcomeKraus_source_entry (environment : OracleModel.empty.Interpretation)
@@ -232,12 +232,12 @@ lemma window_outcomeKraus_source_entry (environment : OracleModel.empty.Interpre
         apply congrArg₂ (fun first second : Complex => first * second)
         · by_cases selected : (coordinates row).1.2 = Partner.zeroBits count ∧
               (coordinates row).1.1 = middle.1.1 ∧ (coordinates row).2 = middle.2
-          · simp only [if_pos selected]
-          · simp only [if_neg selected]
+          · simp only [ite_eq_left selected]
+          · simp only [ite_eq_right selected]
         · by_cases selected : middle.1.1 = 0 ∧
               middle.1.2 = (coordinates column).1.2 ∧ middle.2 = (coordinates column).2
-          · simp only [if_pos selected]
-          · simp only [if_neg selected]
+          · simp only [ite_eq_left selected]
+          · simp only [ite_eq_right selected]
       · exact scalar_conditional_congr _ _ Iff.rfl
           (signedSourceMatrix_succ true count head
             (coordinates column).1.1 tail (coordinates column).1.2).symm

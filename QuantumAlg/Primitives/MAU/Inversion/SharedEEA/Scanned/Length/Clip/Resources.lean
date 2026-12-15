@@ -34,15 +34,15 @@ private lemma p256_activation_resources :
   have selected : narrow 256 := by decide
   have events := activeGates_events 256
   refine ⟨?_, ?_, ?_⟩
-  · rw [activationProgram, activationGates, if_pos selected, GateSpec.programList_eventCost,
+  · rw [activationProgram, activationGates, ite_eq_left selected, GateSpec.programList_eventCost,
       events, ResourcePool.count_ofList]
     simp
-  · rw [activationProgram, activationGates, if_pos selected, GateSpec.programList_eventCost,
+  · rw [activationProgram, activationGates, ite_eq_left selected, GateSpec.programList_eventCost,
       events, ResourcePool.count_ofList]
     simp
   · have length := congrArg List.length events
     simp only [List.length_map, List.length_cons, List.length_nil] at length
-    rw [activationProgram, activationGates, if_pos selected, GateSpec.programList_quantumTime,
+    rw [activationProgram, activationGates, ite_eq_left selected, GateSpec.programList_quantumTime,
       length]
 
 /-- Exact native Toffoli count of the complete real clipping preparation. -/
@@ -79,7 +79,7 @@ lemma p256_prepareProgram_quantumTime_le (field : Field) :
   rw [numeric.1] at boundary
   rw [numeric.2]
   norm_num only at boundary ⊢
-  simp only [if_true, if_false]
+  simp only [ite_true, ite_false]
   omega
 
 end

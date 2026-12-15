@@ -75,7 +75,7 @@ lemma firstOneGates_step_zero (width : Nat) (index : Fin width) (output : Fin wi
   have different : (payloadValue state).size ≠ width - index.val := by
     rw [zero, Nat.size_zero]
     omega
-  exact if_neg different
+  exact ite_eq_right different
 
 end
 

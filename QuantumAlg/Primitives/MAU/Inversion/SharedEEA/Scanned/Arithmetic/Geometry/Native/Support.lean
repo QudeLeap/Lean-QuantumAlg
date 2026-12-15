@@ -54,7 +54,7 @@ lemma nativeFieldGates_bitDisjoint (width : Nat) (positive : 1 ≤ width) (field
     GateSpec.bitDisjoint (sourceBit width observed) gate := by
   have original : gate ∈ (placement width positive field).nativeGates := by
     cases subtract <;>
-      simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true, List.mem_reverse]
+      simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true, List.mem_reverse]
         using present
   exact (placement width positive field).nativeGates_bitDisjoint (sourceBit width observed)
     (source_outside width positive field observed outside) (target_outside width observed)

@@ -7,7 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Preparation.Layout
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Invariant
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 import all QuantumAlg.Core.Execution.Preparation.Seed
 import all QuantumAlg.Core.Execution.Basis.Seeded.Unitary
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation

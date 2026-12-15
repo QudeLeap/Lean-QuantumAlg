@@ -7,6 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset
+import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Equivalence
+import all QuantumAlg.Core.Execution.Measured.Correction
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.Matrix
 import all QuantumAlg.Core.Execution.Measured.FeedForward
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
@@ -23,7 +25,7 @@ arbitrary reference coordinates and every complete classical-store block.
 
 namespace QuantumAlg.SimonsProblem.FixedSample.Native.ReusedReset
 
-open Execution
+open Execution Gate.ClassicalMask
 
 noncomputable section
 
@@ -160,7 +162,7 @@ lemma weighted_store_sum {ctx : RuntimeCtx .quantum} {Reference : Register}
   apply Finset.sum_congr rfl
   intro entry _
   simp only [mul_ite, one_mul, mul_zero, ite_mul, zero_mul,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- A batch's exact full matrix, grouped by actual incoming and final stores. -/
 lemma batch_store_entry (half : Fin 2)
@@ -187,15 +189,28 @@ lemma batch_store_entry (half : Fin 2)
             (stored.read (QubitReadouts.input (cells base noQuantum n count)))).matrix
               environment.quantum
               right column) := by
+  have equation (ref : Register) {record : Type} [Fintype record]
+      (input : State (context base noQuantum n count) ref (Unit × record)) :
+      Circuit.ExecutesStoreUnitaryRecord
+        (selected (allowAllocation := allowAllocation) (oracles := oracles)
+          base noQuantum n count half)
+        (fun store => (store, outcomeSelectedPath (target base noQuantum n count half)
+          (cells base noQuantum n count) (cells_distinct base noQuantum n count)
+          oracles BitWord.model .empty store))
+        (fun store => (correction base noQuantum n count half
+          (store.read (QubitReadouts.input (cells base noQuantum n count)))).matrix
+            environment.quantum) environment ref input := by
+    exact (fixedCorrection_execute_correction
+      base noQuantum n count half environment ref input).trans
+      (ExecutionState.executionState_mapClassical_congr _ rfl)
   rw [show batch (allowAllocation := allowAllocation) (oracles := oracles)
     base noQuantum n count half = Circuit.seq
       (Circuit.measurementSequence (allowAllocation := allowAllocation)
         (gates := AlgorithmGate.model) (oracles := oracles)
         (operations := BitWord.model) (classicalOracles := .empty)
         (readouts base noQuantum n count half))
-      (.branch (QubitReadouts.input (cells base noQuantum n count))
-        (fun value => .unitary (correction base noQuantum n count half value))) from rfl,
-    Circuit.measuredSelectedUnitary_store_entry]
+      (selected base noQuantum n count half) from rfl,
+    Circuit.measuredUnitaryRecord_store_entry _ _ _ _ environment equation]
   apply Finset.sum_congr rfl
   intro column _
   apply congrArg (fun value : ℂ => value * star
@@ -209,7 +224,7 @@ lemma batch_store_entry (half : Fin 2)
       (stored.read (QubitReadouts.input (cells base noQuantum n count)))).matrix
         environment.quantum left row * value)
   by_cases agree : Circuit.measurementLabelsAgree (readouts base noQuantum n count half) row column
-  · rw [if_pos agree, if_pos agree]
+  · rw [ite_eq_left agree, ite_eq_left agree]
     refine (weighted_store_sum (ctx := context base noQuantum n count)
       (Reference := Reference) state
       (fun original => if writtenStore (allowAllocation := allowAllocation)
@@ -218,7 +233,7 @@ lemma batch_store_entry (half : Fin 2)
     apply Finset.sum_congr rfl
     intro original _
     split_ifs <;> simp only [one_mul, zero_mul]
-  · rw [if_neg agree, if_neg agree]
+  · rw [ite_eq_right agree, ite_eq_right agree]
 
 end
 

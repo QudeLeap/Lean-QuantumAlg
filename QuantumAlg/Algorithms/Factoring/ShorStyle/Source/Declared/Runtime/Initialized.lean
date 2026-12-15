@@ -47,8 +47,11 @@ def liftWrite {shape : CShape} (cell : CWriteRef (Persistent.context base N) sha
     (allocationDisjoint (Persistent.context base N) (noQuantumStorage base noQuantum N) N)
   writable := cell.writable
 
+private abbrev completionCellType (ctx : RuntimeCtx .quantum) (N : Nat) : Type :=
+  (fun {source target : Type} (_ : source → target) => source) (Completion.cells ctx N)
+
 /-- The actual initializer's four selector cells survive preparation on the same keys. -/
-def cells : NativeFactorScan.Cells (bank base noQuantum N) N where
+def cells : completionCellType (bank base noQuantum N) N where
   candidate := liftWrite base noQuantum N (Persistent.candidateRef base N)
   accepted := liftWrite base noQuantum N (Persistent.acceptedRef base N)
   selected := liftWrite base noQuantum N (Persistent.selectedRef base N)

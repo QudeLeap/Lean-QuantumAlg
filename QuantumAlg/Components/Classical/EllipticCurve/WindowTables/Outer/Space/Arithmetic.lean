@@ -10,6 +10,7 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Spac
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space.Bound
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Resources
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
 import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
 
 /-!
@@ -75,7 +76,8 @@ private lemma multiplyContexts_resident {kind : ProblemKind} (ctx : RuntimeCtx k
   all_goals
     intro axis
     cases axis <;> simp [additionalSpace, productCtx, divisionCtx,
-      Modular.NativePower.divisionShape, SpacePool.ofShape] <;> omega
+      Modular.NativePower.divisionShape, SpacePool.ofShape]
+  all_goals omega
 
 private lemma multiplyContexts_auxiliary {kind : ProblemKind} (ctx : RuntimeCtx kind)
     (width : Nat) (visited : RuntimeCtx kind)
@@ -86,7 +88,8 @@ private lemma multiplyContexts_auxiliary {kind : ProblemKind} (ctx : RuntimeCtx 
   all_goals
     intro axis
     cases axis <;> simp [additionalSpace, productCtx, divisionCtx,
-      Modular.NativePower.divisionShape, SpacePool.ofShape] <;> omega
+      Modular.NativePower.divisionShape, SpacePool.ofShape]
+  all_goals omega
 
 variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {width : Nat}
@@ -95,10 +98,20 @@ variable {model : ExecutionModel} [BitWord.Selected model]
 lemma coefficient (spec : ModulusSpec width) (input : CInputRef ctx (.unsignedWord width))
     (output : CWriteRef ctx (.unsignedWord width)) :
     Bound (coefficientScratchSpace model.kind width)
-      (coefficientIntoWord (model := model) spec input output) := by
+      (Field.Native.coefficientIntoWord (model := model) spec input output) := by
   intro path
   exact ⟨coefficientIntoWord_resident_le spec input output path,
     coefficientIntoWord_auxiliary_le spec input output path⟩
+
+/-- Stored-modulus coefficient computation retains every original lexical arithmetic scope. -/
+lemma sharedCoefficient (input : CInputRef ctx (.unsignedWord width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (output : CWriteRef ctx (.unsignedWord width)) :
+    Bound (coefficientScratchSpace model.kind width)
+      (Field.Native.Shared.coefficientIntoWord (model := model) input modulus output) := by
+  intro path
+  exact ⟨sharedCoefficientIntoWord_resident_le input modulus output path,
+    sharedCoefficientIntoWord_auxiliary_le input modulus output path⟩
 
 private lemma reduction {sourceWidth : Nat}
     (input : CInputRef ctx (.unsignedWord sourceWidth))

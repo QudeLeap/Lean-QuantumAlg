@@ -82,17 +82,17 @@ lemma enabledLookup_reference_ket (frame : SelectorFrame encoding addressWidth)
     · have joint : ((localIndex, referenceIndex) :
           physical.toQuantum.register.Index × Reference.Index) = (output, reference) :=
         Prod.ext sameLocal sameReference
-      rw [if_pos sameLocal, if_pos sameReference, if_pos joint]
+      rw [ite_eq_left sameLocal, ite_eq_left sameReference, ite_eq_left joint]
       exact one_mul 1
     · have joint : ((localIndex, referenceIndex) :
           physical.toQuantum.register.Index × Reference.Index) ≠ (output, reference) :=
         fun equal => sameReference (congrArg Prod.snd equal)
-      rw [if_pos sameLocal, if_neg sameReference, if_neg joint]
+      rw [ite_eq_left sameLocal, ite_eq_right sameReference, ite_eq_right joint]
       exact mul_zero 1
   · have joint : ((localIndex, referenceIndex) :
         physical.toQuantum.register.Index × Reference.Index) ≠ (output, reference) :=
       fun equal => sameLocal (congrArg Prod.fst equal)
-    rw [if_neg sameLocal, if_neg joint, zero_mul]
+    rw [ite_eq_right sameLocal, ite_eq_right joint, zero_mul]
 
 /-- Arbitrary entanglement retains the same coefficient on every promised basis input. -/
 lemma enabledLookup_coherent_reference (frame : SelectorFrame encoding addressWidth)

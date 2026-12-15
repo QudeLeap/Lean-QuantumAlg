@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Support
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Store
+import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Equivalence
 import all QuantumAlg.Core.Execution.Reference.Weighted
 
 /-!
@@ -42,13 +43,11 @@ lemma selected_reference (half : Fin 2)
         base noQuantum n count half).execute environment Reference state)
       (fun entry _ => weight entry.1) left right =
       ExecutionState.referenceFiberSum state (fun entry _ => weight entry.1) left right := by
-  rw [show selected (allowAllocation := allowAllocation) (oracles := oracles)
-    base noQuantum n count half = Circuit.branch
-      (QubitReadouts.input (cells base noQuantum n count))
-      (fun value => Circuit.unitary (allowAllocation := allowAllocation)
-        (operations := BitWord.model) (classicalOracles := .empty)
-        (correction base noQuantum n count half value)) from rfl,
-    Circuit.selectedUnitary_execute, ExecutionState.referenceFiberSum_mapClassical]
+  change ExecutionState.referenceFiberSum
+    ((fixedCorrection (oracles := oracles) base noQuantum n count half).execute
+      environment Reference state) (fun entry _ => weight entry.1) left right = _
+  rw [fixedCorrection_execute_correction]
+  refine (ExecutionState.referenceFiberSum_mapClassical _ _ _ _ _).trans ?_
   exact ExecutionState.referenceFiberSum_applyLocalUnitary state
     (fun entry => (correction base noQuantum n count half
       (entry.1.read (QubitReadouts.input (cells base noQuantum n count)))).matrix

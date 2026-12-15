@@ -40,7 +40,7 @@ def bank (width : Nat) (field : Field) (first : Bool) :
     have inputFits := (LengthAlignment.priorityIndex width field input).isLt
     have bankFits := borrowed.isLt
     cases first <;>
-      simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true] at values
+      simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true] at values
       <;> omega
   outputBank := fun output borrowed =>
     (source_address width .divisor (!first) borrowed output.rev).symm

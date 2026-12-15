@@ -99,9 +99,9 @@ lemma program_eventCost (n : Nat) (k : Nat) :
     (program n k).eventCost = unitaryEventPool n k := by
   by_cases zero : k = 0
   · subst k
-    rw [program, dif_pos rfl, preparation_eventCost]
+    rw [program, dite_eq_left rfl, preparation_eventCost]
     simp only [unitaryEventPool, zero_nsmul, add_zero]
-  · simp only [program, dif_neg zero, step, UnitaryCircuit.seq_eventCost,
+  · simp only [program, dite_eq_right zero, step, UnitaryCircuit.seq_eventCost,
       UnitaryCircuit.iterate_eventCost, preparation_eventCost,
       inversePreparation_eventCost, goodReflection_eventCost,
       ZeroReflection.Workspace.reflection_eventCost]
@@ -116,9 +116,9 @@ lemma program_unitDepth (n : Nat) (k : Nat) :
         count * body.evaluatedEventDepth (fun _ => 1) := rfl
   by_cases zero : k = 0
   · subst k
-    rw [program, dif_pos rfl, preparation_unitDepth]
+    rw [program, dite_eq_left rfl, preparation_unitDepth]
     simp only [unitaryDepth, Nat.zero_mul, Nat.add_zero]
-  · simp only [program, dif_neg zero, step, UnitaryCircuit.evaluatedEventDepth_seq,
+  · simp only [program, dite_eq_right zero, step, UnitaryCircuit.evaluatedEventDepth_seq,
       repeated, preparation_unitDepth,
       inversePreparation_unitDepth, goodReflection_unitDepth,
       ZeroReflection.Workspace.reflection_unitDepth, unitaryDepth]

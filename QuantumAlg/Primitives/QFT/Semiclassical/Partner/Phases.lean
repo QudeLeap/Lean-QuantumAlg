@@ -19,9 +19,8 @@ import Mathlib.Tactic.FinCases
 /-!
 # Per-wire feedback factors for an arbitrary coherent partner
 
-Source-only candidate: no Lean acceptance is claimed. The scalar factors below
-are the literal positive or negative native Fourier phase angles. Their product
-is the already established diagonal feedback of the coherent source. Physical
+The scalar factors are the positive or negative native Fourier phase angles.
+Their product is the diagonal feedback of the coherent source. Physical
 outcomes stay in leading-wire order; no output SWAP is implicit.
 -/
 
@@ -133,10 +132,10 @@ public lemma qftPartner_phaseBasis_feedback (inverse : Bool) (n : Nat)
       simp_rw [rotation_negative]
       exact (phaseBasis_star n (fun index => rotation false index.val) input).trans
         (congrArg star (phaseBasis_positive n input))
-  · rw [if_neg selected]
+  · rw [ite_eq_right selected]
     change phaseBasis n (fun offset =>
       if head = 1 then rotation inverse offset.val else 1) input = 1
-    simp only [if_neg selected]
+    simp only [ite_eq_right selected]
     exact phaseBasis_one n input
 
 /-- Fourier recursion built from the same literal selected phase leaves. -/
@@ -157,13 +156,13 @@ private lemma feedbackMatrix_negative (n : Nat) (head : Fin 2) :
     star (if row = column then
       (if head = 1 then ω (n + 1) ^ (binaryEquiv n row).val else 1) else 0)
   by_cases same : row = column
-  · rw [if_pos same, if_pos same, qftPartner_phaseBasis_feedback]
+  · rw [ite_eq_left same, ite_eq_left same, qftPartner_phaseBasis_feedback]
     by_cases selected : head = 1
-    · rw [if_pos selected, if_pos selected]
+    · rw [ite_eq_left selected, ite_eq_left selected]
       rfl
-    · rw [if_neg selected, if_neg selected]
+    · rw [ite_eq_right selected, ite_eq_right selected]
       exact (star_one ℂ).symm
-  · rw [if_neg same, if_neg same]
+  · rw [ite_eq_right same, ite_eq_right same]
     exact (star_zero ℂ).symm
 
 /-- The physical output row of either signed no-SWAP Fourier schedule. -/

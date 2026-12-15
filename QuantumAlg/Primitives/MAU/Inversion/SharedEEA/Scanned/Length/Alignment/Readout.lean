@@ -43,7 +43,7 @@ lemma word_get (width : Nat) (field : Field) (first : Bool) (state : Data width)
     (word width field first state).getMsbD index.val =
       (ArithmeticRotation.bit width first (priorityIndex width field index)).get state := by
   rw [word, BitVec.getMsbD_cast, BitVec.getMsbD_ofBoolListBE,
-    List.getD_eq_getElem?_getD, List.getElem?_ofFn, dif_pos index.isLt]
+    List.getD_eq_getElem?_getD, List.getElem?_ofFn, dite_eq_left index.isLt]
   rfl
 
 /-- Every selected prefix bit agrees with the original finite arithmetic read. -/

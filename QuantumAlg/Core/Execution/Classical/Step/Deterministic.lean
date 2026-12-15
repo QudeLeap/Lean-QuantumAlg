@@ -53,7 +53,7 @@ public lemma nativeStep_of_pure {model : ClassicalOpModel}
   rw [Finset.sum_eq_single (compute (entry.1.read application.input))]
   · simp only [PMF.pure_apply_self, ENNReal.toReal_one, one_smul]
   · intro other _ different
-    simp only [PMF.pure_apply, different, if_false, ENNReal.toReal_zero, zero_smul, ite_self]
+    simp only [PMF.pure_apply, different, ite_false, ENNReal.toReal_zero, zero_smul, ite_self]
   · intro absent
     exact (absent (Finset.mem_univ _)).elim
 
@@ -85,7 +85,7 @@ public lemma queryStep_of_pure {model : ClassicalOracleModel}
   rw [Finset.sum_eq_single (compute entry.2.1 (entry.1.read application.input))]
   · simp only [PMF.pure_apply_self, ENNReal.toReal_one, one_smul]
   · intro other _ different
-    simp only [PMF.pure_apply, different, if_false, ENNReal.toReal_zero, zero_smul, ite_self]
+    simp only [PMF.pure_apply, different, ite_false, ENNReal.toReal_zero, zero_smul, ite_self]
   · intro absent
     exact (absent (Finset.mem_univ _)).elim
 

@@ -141,9 +141,9 @@ private lemma cleanup {width : Nat} (window : Window width) (operation : Operati
       else xorControl (condition selected state) state) = _
   unfold step
   by_cases active : (state.control ^^ condition selected state) = true
-  · rw [if_pos active, bodyStep_xorControl, condition_xorControl,
-      bodyStep_condition, xorControl_twice, if_pos active]
-  · rw [if_neg active, condition_xorControl, xorControl_twice, if_neg active]
+  · rw [ite_eq_left active, bodyStep_xorControl, condition_xorControl,
+      bodyStep_condition, xorControl_twice, ite_eq_left active]
+  · rw [ite_eq_right active, condition_xorControl, xorControl_twice, ite_eq_right active]
 
 /-- The exact selector law follows from the three actual composed native programs. -/
 lemma program_realizes {width : Nat} (window : Window width) (operation : Operation)
@@ -215,7 +215,7 @@ lemma program_eventTrace {width : Nat} (window : Window width) (operation : Oper
       (ArithmeticWindowControl.gates window operation).map (GateSpec.event .empty) ++
       (ArithmeticSelectionPredicate.gates width (readsSign operation) selected).reverse.map
         (GateSpec.event .empty) := by
-  cases coefficient <;> simp only [program, controlledBody, Bool.false_eq_true, if_false, if_true,
+  cases coefficient <;> simp only [program, controlledBody, Bool.false_eq_true, ite_false, ite_true,
     UnitaryCircuit.seq_eventTrace, GateSpec.programList_eventTrace,
     ArithmeticSelectionPredicate.program, ArithmeticWindowControl.program_eventTrace,
     CoefficientWindowProgram.controlledProgram_eventTrace, List.append_assoc]

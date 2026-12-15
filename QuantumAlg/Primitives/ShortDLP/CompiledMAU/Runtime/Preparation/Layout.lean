@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Bank
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement.Bank
 
 /-!
 # The first actual preparation and later rounds use the same physical basis

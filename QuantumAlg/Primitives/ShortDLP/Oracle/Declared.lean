@@ -39,6 +39,11 @@ public def declaredModel (N : Nat) (params : RegisterParameters) : OracleModel w
   signature _ := QuantumSignature.qubits (totalQubits params)
   coordinate _ := .groupOperation
 
+/-- The original declared model, parameterized by its four public natural numbers. -/
+public def declaredModelWithWidths (N exponentBits tradeoffBits workspaceBits : Nat) :
+    OracleModel :=
+  declaredModel N ⟨exponentBits, tradeoffBits, workspaceBits⟩
+
 /-- A source encoding supplies the group action only to the query interpreter. -/
 public def declaredInterpretation {N : Nat} {params : RegisterParameters}
     (encoding : UnitEncoding N params.workspaceBits) :

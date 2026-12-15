@@ -73,7 +73,7 @@ private lemma mul_pred_add_self (width : Nat) :
   | zero => rfl
   | succ width => simp only [Nat.add_sub_cancel]; ring
 
-/-- The native single-qubit bound expands to the reviewed polynomial. -/
+/-- The native single-qubit bound expands to the stated polynomial in the width. -/
 lemma roundSingleQubit_closed (N : Nat) :
     roundSingleQubit N = 6 * (modulusBits N) ^ 2 + 4 * modulusBits N := by
   have pairs := ChooseTwo.twice_choose_two (2 * modulusBits N)
@@ -81,7 +81,7 @@ lemma roundSingleQubit_closed (N : Nat) :
   unfold roundSingleQubit phaseBits qubits
   nlinarith
 
-/-- Native controlled phases and swaps expand to the reviewed CNOT polynomial. -/
+/-- Native controlled phases and swaps yield the stated CNOT polynomial in the width. -/
 lemma roundCnot_closed (N : Nat) :
     roundCnot N = 4 * (modulusBits N) ^ 2 + modulusBits N := by
   have pairs := ChooseTwo.twice_choose_two (2 * modulusBits N)

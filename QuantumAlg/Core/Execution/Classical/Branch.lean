@@ -76,14 +76,14 @@ lemma filterClassical_mass_le (state : ExecutionState C R)
     state.filterClassical (fun _ => True) = state := by
   apply ext
   intro value
-  simp only [filterClassical_block, if_true]
+  simp only [filterClassical_block, ite_true]
 
 /-- Keeping no classical block gives the zero state. -/
 @[simp] lemma filterClassical_false (state : ExecutionState C R) :
     state.filterClassical (fun _ => False) = zero := by
   apply ext
   intro value
-  simp only [filterClassical_block, if_false, zero_block]
+  simp only [filterClassical_block, ite_false, zero_block]
 
 /-- Select one result of a deterministic read of the existing classical value.
 The read function is supplied by the typed interpreter's storage reference. -/
@@ -101,7 +101,7 @@ def selectClassical [DecidableEq D] (state : ExecutionState C R)
 lemma selectClassical_block_eq_zero [DecidableEq D] (state : ExecutionState C R)
     (read : C → D) (selected : D) (value : C) (different : read value ≠ selected) :
     (state.selectClassical read selected).block value = DensityOperator.zero R := by
-  simp only [selectClassical_block, different, if_false]
+  simp only [selectClassical_block, different, ite_false]
 
 /-- Every nonzero branch block is consistent with the actual classical read. -/
 lemma selectClassical_read_eq_of_block_ne_zero [DecidableEq D]
@@ -124,7 +124,7 @@ lemma sum_selectClassical_mass [Fintype D] [DecidableEq D] (state : ExecutionSta
     ∑ selected, (state.selectClassical read selected).mass = state.mass := by
   simp only [selectClassical_mass]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true, mass]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, mass]
 
 /-- The complete family of selected branches has admissible total mass. -/
 lemma sum_selectClassical_mass_le_one [Fintype D] [DecidableEq D] (state : ExecutionState C R)
@@ -185,7 +185,7 @@ lemma finiteSum_selectClassical [Fintype D] [DecidableEq D] (state : ExecutionSt
   apply DensityOperator.ext
   simp only [finiteSum_block_matrix, selectClassical_block,
     apply_ite DensityOperator.matrix, DensityOperator.zero_matrix,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end
 

@@ -25,7 +25,7 @@ lemma step_step (width : Nat) (next first : Registers width → Registers width)
     step width next (step width first state) =
       step width (fun source => next (first source)) state := by
   cases selected : state.2.1 <;>
-    simp only [step, selected, Bool.false_eq_true, if_false, if_true]
+    simp only [step, selected, Bool.false_eq_true, ite_false, ite_true]
 
 lemma step_disabled (width : Nat) (next : Registers width → Registers width)
     (state : ControlledFrame.Data width) (disabled : state.2.1 = false) :

@@ -585,14 +585,14 @@ lemma compareStep_eq_selectorFlip
         ((Layout.selectorBit (params := params)).flip
           (forwardStep (params := params) constant state)) = _
     rw [unloadStep_selectorBit_flip, unloadStep_after_forwardStep]
-    rw [if_pos hmatch]
+    rw [ite_eq_left hmatch]
   · have hdecide : decide ((Layout.mutableXPort (params := params)).read state =
         constant) = false := by
       simp [hmatch]
     rw [hdecide]
-    rw [if_neg (by decide : false ≠ true)]
+    rw [ite_eq_right (by decide : false ≠ true)]
     rw [unloadStep_after_forwardStep]
-    rw [if_neg hmatch]
+    rw [ite_eq_right hmatch]
 
 /-- Every non-selector bit is preserved by the clean comparison endpoint. -/
 lemma compareStep_get_of_selector_ne
@@ -648,9 +648,9 @@ lemma compareStep_selector_get
   rw [compareStep_eq_selectorFlip (params := params) constant state
     hzeroWork hpaddingLeft hpaddingRight]
   by_cases hmatch : (Layout.mutableXPort (params := params)).read state = constant
-  · rw [if_pos hmatch, EncodedBit.get_flip_self]
+  · rw [ite_eq_left hmatch, EncodedBit.get_flip_self]
     simp [hmatch]
-  · rw [if_neg hmatch]
+  · rw [ite_eq_right hmatch]
     simp [hmatch]
 
 /-- Clean endpoint frame statement for use by the exceptional cleanup branch.

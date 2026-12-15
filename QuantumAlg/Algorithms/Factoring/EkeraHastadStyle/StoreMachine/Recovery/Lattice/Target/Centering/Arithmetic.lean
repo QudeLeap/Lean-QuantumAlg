@@ -70,37 +70,23 @@ lemma negate_callerFrame (refs : Refs ctx width) (store : Store ctx)
       other avoids,
     Store.read_applyOp_of_not_mem_storageKeys _ (complementOp refs) other avoids]
 
-/-- Either selected half-comparison arithmetic arm retains the complete nonoutput caller frame. -/
-lemma halfArm_callerFrame (refs : Refs ctx width) (flag : CShape.Value .bit) (store : Store ctx)
-    {shape : CShape} (other : CInputRef ctx shape) (avoids : refs.output.key ∉ other.storageKeys) :
-    (halfArmStep refs flag store).1.read other = store.read other := by
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact sub_callerFrame refs refs.modulus refs.a store other avoids
-    · exact negate_callerFrame refs store other avoids
-
 /-- The actual stored half comparison selects an arm that retains the complete caller frame. -/
 lemma half_callerFrame (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape) (avoids : refs.output.key ∉ other.storageKeys) :
-    (halfStep refs store).1.read other = store.read other :=
-  halfArm_callerFrame refs (store.read (writeInput refs.belowHalf)) store other avoids
-
-/-- Either selected zero-test arithmetic arm retains the complete original nonoutput frame. -/
-lemma finishArm_callerFrame (refs : Refs ctx width) (flag : CShape.Value .bit) (store : Store ctx)
-    {shape : CShape} (other : CInputRef ctx shape) (avoids : refs.output.key ∉ other.storageKeys) :
-    (finishArmStep refs flag store).1.read other = store.read other := by
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact half_callerFrame refs store other avoids
-    · exact sub_callerFrame refs refs.a refs.a store other avoids
+    (halfStep refs store).1.read other = store.read other := by
+  rw [halfStep_store]
+  split
+  · exact negate_callerFrame refs store other avoids
+  · exact sub_callerFrame refs refs.modulus refs.a store other avoids
 
 /-- The actual stored zero test selects arithmetic that preserves the complete nonoutput frame. -/
 lemma finish_callerFrame (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape) (avoids : refs.output.key ∉ other.storageKeys) :
-    (finishStep refs store).1.read other = store.read other :=
-  finishArm_callerFrame refs (store.read (writeInput refs.isZero)) store other avoids
+    (finishStep refs store).1.read other = store.read other := by
+  rw [finishStep_store]
+  split
+  · exact sub_callerFrame refs refs.a refs.a store other avoids
+  · exact half_callerFrame refs store other avoids
 
 /-- The complete actual centered loader preserves every read outside its four original writes. -/
 lemma centeredTargetInto_callerFrame (refs : Refs ctx width) (store : Store ctx)

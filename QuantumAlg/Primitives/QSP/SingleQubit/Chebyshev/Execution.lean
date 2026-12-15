@@ -27,6 +27,8 @@ import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 
 public import QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Execution.Program
 import all QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Execution.Program
+import all QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Execution.Size
+import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-!
 # Executable contract for a supplied QSP phase sequence
@@ -54,6 +56,7 @@ QSP product acts on the qubit, tensor the identity on every external reference.
 **Resource budget.** With d = φs.length, exactly 2d + 1 native single-qubit gates
 implement d signal factors and d + 1 exact Z processing rotations.
 Unit-event depth is at most 2d + 1.
+Stored syntax size is exactly 6d + 4, including macro, placement and execution nodes.
 Resident and owned auxiliary space each count the same supplied qubit. No
 new quantum systems or classical cells are allocated.
 **Success.** Probability one and exact full-operator action.
@@ -66,8 +69,16 @@ public def problem : Problem model (context 1) (context 1) .unit where
   accepts := fun _ _ _ _ => True
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => [StateRequirement.unitary (semanticOperator φ₀ φs x hx)]
-  resources := { events := eventBudget φs.length, resident := space 1, auxiliary := space 1 }
+  resources :=
+    { events := (2 * φs.length + 1) • ResourcePool.singleton (model := model) (.gate .singleQubit)
+      resident := SpacePool.ofCounts [(.quantumSystems 2, 1)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, 1)]
+      codeSize := 6 * φs.length + 4 }
   quantumTimeLimit := 2 * φs.length + 1
+
+private lemma literalSpace : space 1 = SpacePool.ofCounts [(.quantumSystems 2, 1)] := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
 
 private lemma algorithm_solves :
     Algorithm.Solves (algorithm φ₀ φs x hx) (problem φ₀ φs x hx) := by
@@ -91,14 +102,20 @@ private lemma algorithm_solves :
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     exact le_of_eq (actual_events φ₀ φs x hx path)
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_resident φ₀ φs x hx path
+    have bounded := actual_resident φ₀ φs x hx path
+    rw [literalSpace] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_auxiliary φ₀ φs x hx path
+    have bounded := actual_auxiliary φ₀ φs x hx path
+    rw [literalSpace] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized _path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (circuit_depth φ₀ φs x hx)
+  · exact le_of_eq (algorithm_codeSize φ₀ φs x hx)
 
 /-- Every supplied phase word has a complete execution meeting its independent contract. -/
+@[entrypoint family:=[φ₀, φs, x]]
 public theorem main :
     ∃ candidate : Algorithm model (context 1) (context 1) .unit,
       candidate.Solves (problem φ₀ φs x hx) :=

@@ -74,8 +74,7 @@ reflection schedule needs it. -/
 public lemma groverProblem_quantumResident (n k : Nat) :
     (problem n k).resources.resident (.quantumSystems 2) =
       n + if k = 0 ∨ n ≤ 3 then 0 else 1 := by
-  change (if (2 : ℕ+) = 2 then n + (if k = 0 ∨ n ≤ 3 then 0 else 1) else 0) = _
-  exact if_pos rfl
+  simp [problem, SpacePool.ofCounts]
 
 /-- The named algorithm's actual output has exactly the source sin-squared marked probability. -/
 public lemma algorithm_outputProbability_eq {n t k : Nat}

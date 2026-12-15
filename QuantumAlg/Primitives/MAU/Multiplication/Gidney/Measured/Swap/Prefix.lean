@@ -74,27 +74,27 @@ lemma swapPrefixGates_readouts (layout : Layout encoding width) (count : Nat)
         · have sameValue : observed.val = count := congrArg Fin.val same
           have before : ¬ observed.val < count := by omega
           have after : observed.val < count + 1 := by omega
-          simp only [if_pos same, if_neg before, if_pos after]
+          simp only [ite_eq_left same, ite_eq_right before, ite_eq_left after]
         · by_cases before : observed.val < count
           · have after : observed.val < count + 1 := by omega
-            simp only [if_neg same, if_pos before, if_pos after]
+            simp only [ite_eq_right same, ite_eq_left before, ite_eq_left after]
           · have after : ¬ observed.val < count + 1 := by
               have different : observed.val ≠ count := fun equal => same (Fin.ext equal)
               omega
-            simp only [if_neg same, if_neg before, if_neg after]
+            simp only [ite_eq_right same, ite_eq_right before, ite_eq_right after]
       · rw [swapRowGates_target, swapPrefixGates_control, earlier.1, earlier.2]
         by_cases same : observed = ⟨count, by omega⟩
         · have sameValue : observed.val = count := congrArg Fin.val same
           have before : ¬ observed.val < count := by omega
           have after : observed.val < count + 1 := by omega
-          simp only [if_pos same, if_neg before, if_pos after]
+          simp only [ite_eq_left same, ite_eq_right before, ite_eq_left after]
         · by_cases before : observed.val < count
           · have after : observed.val < count + 1 := by omega
-            simp only [if_neg same, if_pos before, if_pos after]
+            simp only [ite_eq_right same, ite_eq_left before, ite_eq_left after]
           · have after : ¬ observed.val < count + 1 := by
               have different : observed.val ≠ count := fun equal => same (Fin.ext equal)
               omega
-            simp only [if_neg same, if_neg before, if_neg after]
+            simp only [ite_eq_right same, ite_eq_right before, ite_eq_right after]
 
 end
 

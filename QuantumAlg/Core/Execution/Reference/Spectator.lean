@@ -93,7 +93,7 @@ lemma referenceObservation_encodeOracleTag_entry
     (state.block (store, (hidden, (history, actualTag)))).matrix
       (basis, row) (basis, column))).trans
     (((encodeOracleTag_entry state store hidden history tag tag
-      (basis, row) (basis, column)).trans (if_pos rfl)).symm)
+      (basis, row) (basis, column)).trans (ite_eq_left rfl)).symm)
 
 /-- Decoding the final tag retains the same entire reference matrix at each spectator value. -/
 lemma referenceObservation_decodeExecutionTag_entry
@@ -114,7 +114,7 @@ lemma referenceObservation_decodeExecutionTag_entry
   apply Finset.sum_congr rfl
   intro history _
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 end Execution.State
 

@@ -52,7 +52,7 @@ lemma gates_step (state : Data) :
     have allBits : ∀ index : Fin 0, (layout.source.bit index).get state = true :=
       fun index => Fin.elim0 index
     change layout.output.flip state = _
-    rw [if_pos allBits]
+    rw [ite_eq_left allBits]
   | succ controls =>
     cases controls with
     | zero =>

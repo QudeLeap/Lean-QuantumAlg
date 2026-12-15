@@ -9,11 +9,11 @@ module
 import all QuantumAlg.Util.Classical.NumberTheory.Extended
 
 /-!
-# Existing pure extended-Euclidean model names
+# Pure extended-Euclidean model
 
-This owner exposes the original pure input, result, recurrence, path, and
-coefficient-width names used by the fixed-width XGCD component. It imports
-only the pure mathematical model, with no machine or circuit implementation.
+This module provides the input, result, recurrence, path and coefficient-width
+definitions used by the fixed-width XGCD component. It imports the mathematical
+model without a machine or circuit implementation.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.NumberTheory.XGCD

@@ -35,7 +35,7 @@ private lemma identityPlacement_wire {Data : Type} (encoding : BinaryLabelEncodi
     (index : Fin encoding.width) : (identityPlacement encoding).mappedWire index = index := by
   apply Fin.ext
   change FullPlacement.wireAddress encoding encoding (Equiv.refl _) index.val = index.val
-  exact dif_pos index.isLt
+  exact dite_eq_left index.isLt
 
 private def prependPlacement {Prefix Source Target : Type}
     (prefixEncoding : BinaryLabelEncoding Prefix) {source : BinaryLabelEncoding Source}
@@ -89,7 +89,7 @@ private lemma controlPlacement_wire (index : Fin 3) :
   apply Fin.ext
   change FullPlacement.wireAddress Frame.controlsEncoding Frame.controlsEncoding
     (Equiv.swap (0 : Fin 3) (2 : Fin 3)) index.val = _
-  exact dif_pos index.isLt
+  exact dite_eq_left index.isLt
 
 private def pointSwapAt (width : Nat) :
     FullPlacement (Frame.encodingAt width) (Frame.encodingAt width) :=
@@ -122,17 +122,17 @@ lemma streamPlacement_grouping (stream : Fin 2) (state : Raw) :
       if stream.val = 0 then state
       else ((state.1.1, (state.1.2.2.2, (state.1.2.2.1, state.1.2.1))), state.2) := by
   by_cases first : stream.val = 0
-  · rw [streamPlacement, if_pos first, if_pos first]
+  · rw [streamPlacement, ite_eq_left first, ite_eq_left first]
     rfl
-  · rw [streamPlacement, if_neg first, if_neg first]
+  · rw [streamPlacement, ite_eq_right first, ite_eq_right first]
     exact congrArg (fun point => (point, state.2)) (pointSwap_grouping state.1)
 
 lemma streamPlacement_address (stream : Fin 2) (index : Fin 15) :
     (streamPlacement stream).mappedWire (addressBit index).wire = (addressBit index).wire := by
   by_cases first : stream.val = 0
-  · rw [streamPlacement, if_pos first]
+  · rw [streamPlacement, ite_eq_left first]
     exact identityPlacement_wire _ _
-  · rw [streamPlacement, if_neg first]
+  · rw [streamPlacement, ite_eq_right first]
     exact FullPlacement.appendRight_mappedWire_extra pointSwap addressEncoding index
 
 /-- The whole accepted point body is physically placed for the selected coherent stream. -/

@@ -65,8 +65,65 @@ def stage (ports : Ports ctx totalBits (active + 1)) :
   (Circuit.unitary (Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp
     (ports.wires 0) (ports.qubits 0))).seq
       ((Circuit.measureZ (ports.wires 0) (ports.measuredOutput 0)).seq
-        (.branch (.storage (ports.measuredOutput 0).toCStorageRef)
-          (fun value => .unitary (afterHead ports value))))
+        (Circuit.finiteSelectedUnitary (.storage (ports.measuredOutput 0).toCStorageRef)
+          (fun value => afterHead ports (.finite value))))
+
+/-- Decode the complete stored correction path without identifying different finite outcomes. -/
+def stageSelected (ports : Ports ctx totalBits (active + 1))
+    (path : (stage (operations := operations) (services := services) ports).Path) :
+    CShape.Value (.finite (ctx.quantumLayout.wire (ports.wires 0)).dimension) :=
+  .finite (Circuit.finiteSelectedValue (.storage (ports.measuredOutput 0).toCStorageRef)
+    (fun value => afterHead ports (.finite value)) path.2.2)
+
+/-- The actual head charges H, its MZ, and every event of the selected phase-and-shift word. -/
+lemma stage_eventTrace (ports : Ports ctx totalBits (active + 1))
+    (path : (stage (operations := operations) (services := services) ports).Path) :
+    (stage (operations := operations) (services := services) ports).eventTrace path =
+      (Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp
+        (ports.wires 0) (ports.qubits 0)).eventTrace operations services ++
+      [Circuit.zEvent (ctx.quantumLayout.wire (ports.wires 0)).dimension operations services] ++
+      (afterHead ports (stageSelected ports path)).eventTrace operations services := by
+  exact congrArg
+    (fun events => (Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp
+      (ports.wires 0) (ports.qubits 0)).eventTrace operations services ++
+      [Circuit.zEvent (ctx.quantumLayout.wire (ports.wires 0)).dimension operations services] ++
+      events)
+    (Circuit.finiteSelectedUnitary_eventTrace (allowAllocation := false)
+      (operations := operations) (classicalOracles := services)
+      (.storage (ports.measuredOutput 0).toCStorageRef)
+      (fun value => afterHead ports (.finite value)) path.2.2)
+
+/-- Head measurement and its complete correction keep the original native dependency order. -/
+lemma stage_eventDepth (ports : Ports ctx totalBits (active + 1))
+    (path : (stage (operations := operations) (services := services) ports).Path) :
+    (stage (operations := operations) (services := services) ports).eventDepth path =
+      .seq ((Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp
+        (ports.wires 0) (ports.qubits 0)).eventDepth operations services)
+      (.seq (.atom
+        (Circuit.zEvent (ctx.quantumLayout.wire (ports.wires 0)).dimension operations services))
+        ((afterHead ports (stageSelected ports path)).eventDepth operations services)) := by
+  exact congrArg
+    (fun depth => DepthExpr.seq
+      ((Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp
+        (ports.wires 0) (ports.qubits 0)).eventDepth operations services)
+      (.seq (.atom
+        (Circuit.zEvent (ctx.quantumLayout.wire (ports.wires 0)).dimension operations services))
+        depth))
+    (Circuit.finiteSelectedUnitary_eventDepth (allowAllocation := false)
+      (operations := operations) (classicalOracles := services)
+      (.storage (ports.measuredOutput 0).toCStorageRef)
+      (fun value => afterHead ports (.finite value)) path.2.2)
+
+/-- Comparisons retain the same complete context throughout all three physical stages. -/
+lemma stage_visitedContexts (ports : Ports ctx totalBits (active + 1))
+    (path : (stage (operations := operations) (services := services) ports).Path) :
+    (stage (operations := operations) (services := services) ports).visitedContexts path =
+      [ctx, ctx, ctx] := by
+  exact congrArg (fun contexts => [ctx] ++ [ctx] ++ contexts)
+    (Circuit.finiteSelectedUnitary_visitedContexts (allowAllocation := false)
+      (operations := operations) (classicalOracles := services)
+      (.storage (ports.measuredOutput 0).toCStorageRef)
+      (fun value => afterHead ports (.finite value)) path.2.2)
 
 /-- Structural inverse-Fourier recursion resets each selected head before continuing. -/
 def readout : (count : Nat) → Ports ctx totalBits count →

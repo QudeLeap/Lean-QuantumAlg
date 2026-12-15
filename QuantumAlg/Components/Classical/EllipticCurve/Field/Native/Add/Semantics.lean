@@ -142,7 +142,7 @@ private lemma additionStore_preserves (left right : CInputRef ctx (.unsignedWord
   have sumFree := separate scratch.sum.key (by simp [AddScratch.keys])
   unfold additionStore
   repeat rw [Store.read_applyOp_of_not_mem_storageKeys]
-  all_goals first | rfl | exact leftFree | exact rightFree | exact sumFree
+  all_goals first | exact leftFree | exact rightFree | exact sumFree
 
 private lemma word_eq_of_toNat (first second : CShape.Word width)
     (same : first.toNat = second.toNat) : first = second := by

@@ -132,7 +132,7 @@ private lemma historyEquiv_block {kind : ProblemKind} {ctx : RuntimeCtx kind}
           (congrArg (fun value : Store ctx × K => value.2) same))
     · rintro rfl
       exact Prod.ext rfl (histories.apply_symm_apply history)
-  simp only [key, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [key, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 private def executedHistory (Hidden History : Type) :
     Hidden × ((Store right × History) × Unit) ≃ Store right × (Hidden × (History × Unit)) where

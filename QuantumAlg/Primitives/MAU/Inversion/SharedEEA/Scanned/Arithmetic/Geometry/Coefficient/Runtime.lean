@@ -111,16 +111,16 @@ lemma runtimeCoefficientGates_step (width : Nat) (positive : 1 ≤ width) (state
   rw [flipped]
   cases selected : state.1.flags.second with
   | false =>
-      simp only [Bool.not_false, if_true]
+      simp only [Bool.not_false, ite_true]
       rw [coefficientStep_phase2_flip, EncodedBit.flip_flip, phaseControlledGates_step]
       have retained := congrArg (fun source : Registers width => source.flags.second)
         (coefficientStep_source width positive false state)
       rw [retained, selected]
-      simp only [runtimeCoefficientStep, selected, Bool.false_eq_true, if_false]
+      simp only [runtimeCoefficientStep, selected, Bool.false_eq_true, ite_false]
   | true =>
-      simp only [Bool.not_true, Bool.false_eq_true, if_false]
+      simp only [Bool.not_true, Bool.false_eq_true, ite_false]
       rw [EncodedBit.flip_flip, phaseControlledGates_step, selected]
-      simp only [runtimeCoefficientStep, selected, if_true]
+      simp only [runtimeCoefficientStep, selected, ite_true]
 
 /-- Compile the same paid coherent source-phase selection without allocating any extra qubit. -/
 def runtimeCoefficientProgram (width : Nat) (positive : 1 ≤ width) :

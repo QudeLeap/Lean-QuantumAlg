@@ -50,9 +50,9 @@ lemma adderWord_toffoli_bound_general (layout : Layout encoding width) (wide : 2
     cases constant.getLsbD 0 <;> decide
   by_cases two : width = 2
   路 subst width
-    rw [if_pos rfl, adderWord_toffoli_width_two]
+    rw [ite_eq_left rfl, adderWord_toffoli_width_two]
     exact low
-  路 rw [if_neg two, adderWord_toffoliCount layout wide (by omega)]
+  路 rw [ite_eq_right two, adderWord_toffoliCount layout wide (by omega)]
     omega
 
 /-- The separate two-bit CNOT allowance and the larger-word recurrence count the actual word. -/
@@ -62,7 +62,7 @@ lemma adderWord_cnot_bound_general (layout : Layout encoding width) (wide : 2 鈮
       if width = 2 then 3 else 13 * width - 27 := by
   by_cases two : width = 2
   路 subst width
-    rw [if_pos rfl, adderWord_eq_stream_tail]
+    rw [ite_eq_left rfl, adderWord_eq_stream_tail]
     simp only [tailWord, wordCnotCount_append, native_cnot, complement_cnot,
       phase_cnot, Nat.zero_add, Nat.add_zero]
     have stream := streamingWord_cnot_bound layout wide constant
@@ -70,7 +70,7 @@ lemma adderWord_cnot_bound_general (layout : Layout encoding width) (wide : 2 鈮
         cnotMultiplicity).sum = 0 := rfl
     rw [empty]
     exact stream
-  路 rw [if_neg two]
+  路 rw [ite_eq_right two]
     exact adderWord_cnot_bound layout wide (by omega) constant
 
 end

@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
+import all QuantumAlg.Util.NumberTheory.SharedEEA.PaddingClock
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Registers
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 

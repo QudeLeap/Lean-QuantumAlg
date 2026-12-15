@@ -41,7 +41,7 @@ lemma const_mul_left (c : ℕ) (f : ℕ → ℕ) :
     NatBigO (fun n : ℕ => c * f n) f := by
   refine Asymptotics.IsBigO.of_bound (c : ℝ) ?_
   filter_upwards with n
-  simp [norm_mul]
+  simp
 
 /-- An eventual pointwise natural-number bound supplies the corresponding
 real-valued `NatBigO` certificate. -/

@@ -57,18 +57,16 @@ private lemma guarded_visited (first second : CWriteRef ctx (.unsignedWord width
     (present : visited ∈ (guardedRemainder (model := model) first second zero
       active).visitedContexts path) :
     visited = ctx ∨ visited = divisionCtx ctx width := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Or.inl (List.mem_singleton.mp present)
-      · have actual : visited ∈ [ctx] ++
-            (List.replicate 5 (divisionCtx ctx width) ++ [ctx]) := present
-        rcases List.mem_append.mp actual with original | rest
+  cases path with
+  | inr selected => exact Or.inl (List.mem_singleton.mp present)
+  | inl selected =>
+      have actual : visited ∈ [ctx] ++
+        (List.replicate 5 (divisionCtx ctx width) ++ [ctx]) := present
+      rcases List.mem_append.mp actual with original | rest
+      · exact Or.inl (List.mem_singleton.mp original)
+      · rcases List.mem_append.mp rest with inner | original
+        · exact Or.inr (List.eq_of_mem_replicate inner)
         · exact Or.inl (List.mem_singleton.mp original)
-        · rcases List.mem_append.mp rest with inner | original
-          · exact Or.inr (List.eq_of_mem_replicate inner)
-          · exact Or.inl (List.mem_singleton.mp original)
 
 private lemma loop_visited (first second : CWriteRef ctx (.unsignedWord width))
     (zero : CInputRef ctx (.unsignedWord width)) (active : CWriteRef ctx .bit)

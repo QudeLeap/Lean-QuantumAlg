@@ -128,7 +128,9 @@ private lemma used_choice_store (row : Fin rowCount) (column : Fin width)
   cases value with
   | bit value =>
       cases value
-      · exact matrix_choice_store matrix used rows columns found sink row column _ store
+      · simp only [pivotUsedChoiceStep, Circuit.ifBitStoreRecord_store,
+          matrix_choice_store, CShape.Value.toBool, Bool.false_eq_true, ↓reduceIte]
+        rfl
       · exact rejected_store sink store
 
 private lemma found_choice_store (row : Fin rowCount) (column : Fin width)
@@ -141,14 +143,13 @@ private lemma found_choice_store (row : Fin rowCount) (column : Fin width)
   cases value with
   | bit value =>
       cases value
-      · change (pivotUsedChoiceStep matrix used rows columns found sink row column
-          (store.read (pivotUsedBit used row)) store).1 =
-          if eligible matrix used row column store then
-            (selectPivotStep matrix used rows columns found sink row column store).1
-          else store
-        rw [used_choice_store]
-        unfold eligible
-        cases (store.read (pivotUsedBit used row)).toBool <;> rfl
+      · simp only [pivotFoundChoiceStep, Circuit.ifBitStoreRecord_store, used_choice_store]
+        cases actual : store.read (pivotUsedBit used row) with
+        | bit active =>
+            cases active <;> simp only [actual, eligible, CShape.Value.toBool,
+              Bool.false_eq_true, ↓reduceIte, Bool.not_false, Bool.not_true,
+              Bool.true_and, Bool.false_and]
+            rfl
       · rfl
 
 private lemma probe_store (row : Fin rowCount) (column : Fin width) (store : Store ctx) :
@@ -156,8 +157,10 @@ private lemma probe_store (row : Fin rowCount) (column : Fin width) (store : Sto
       if (store.read (.storage found.toCStorageRef)).toBool then store
       else if eligible matrix used row column store then
         (selectPivotStep matrix used rows columns found sink row column store).1
-      else store :=
-  found_choice_store matrix used rows columns found sink row column _ store
+      else store := by
+  simp only [pivotProbeRowStep, Circuit.ifBitStoreRecord_store,
+    found_choice_store, CShape.Value.toBool, Bool.false_eq_true, ↓reduceIte]
+  rfl
 
 private lemma scan_found (count : Nat) (indices : Fin count → Fin rowCount)
     (column : Fin width) (store : Store ctx)
@@ -195,11 +198,11 @@ private lemma scan_first (count : Nat) (indices : Fin count → Fin rowCount)
         (pivotProbeRowStep matrix used rows columns found sink (indices 0) column store).1).1 = _
       rw [probe_store, unfound, Fin.find?_succ]
       by_cases active : eligible matrix used (indices 0) column store = true
-      · simp only [CShape.Value.toBool, Bool.false_eq_true, if_false, if_pos active]
+      · simp only [CShape.Value.toBool, Bool.false_eq_true, ite_false, ite_eq_left active]
         apply scan_found
         rw [selected_found, unfound]
         rfl
-      · simp only [CShape.Value.toBool, Bool.false_eq_true, if_false, if_neg active]
+      · simp only [CShape.Value.toBool, Bool.false_eq_true, ite_false, ite_eq_right active]
         have later := ih (fun index => indices index.succ) store unfound
         refine later.trans ?_
         cases Fin.find? (fun index => eligible matrix used (indices index.succ) column store) <;>
@@ -247,10 +250,12 @@ lemma gf2ReduceColumnBody_store (column : Fin width) (store : Store ctx) :
     funext row
     exact cleared_eligible matrix used found row column store
   rw [predicate] at scan
-  change (pivotAbsentChoiceStep sink
-    ((Circuit.forRangeStoreRecord rowCount _ _ cleared).1.read (.storage found.toCStorageRef))
+  change (Circuit.ifBitStoreRecord (.storage found.toCStorageRef)
+    (pivotAbsentChoice (model := model) sink (.bit true))
+    (pivotAbsentChoice (model := model) sink (.bit false))
+    (pivotAbsentChoiceStep sink (.bit true)) (pivotAbsentChoiceStep sink (.bit false))
     (Circuit.forRangeStoreRecord rowCount _ _ cleared).1).1 = _
-  rw [scan]
+  rw [Circuit.ifBitStoreRecord_store, scan]
   change _ = match Fin.find? (fun row => eligible matrix used row column store) with
     | none => cleared.applyOp (pivotClearOp sink)
     | some pivot => (selectPivotStep matrix used rows columns found sink pivot column cleared).1

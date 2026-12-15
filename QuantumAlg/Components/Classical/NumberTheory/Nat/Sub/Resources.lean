@@ -48,37 +48,32 @@ def nativeTrace (width : Nat) (underflow : Bool) : List (Resource.Event model) :
 /-- The actual path emits exactly its independently selected two-instruction formula. -/
 lemma into_events (refs : Refs ctx width) (path : (into (model := model) refs).Path) :
     (into (model := model) refs).eventTrace path = nativeTrace (model := model) width
-      path.2.1.toBool := by
-  rcases path with ⟨comparison, flag, selected⟩
-  cases flag with
-  | bit flag =>
-      cases flag
-      · change (BitWord.instruction (execution := model) (subtractOp refs)).Path at selected
-        change (BitWord.instruction (execution := model) (compareOp refs)).eventTrace comparison ++
-          (BitWord.instruction (execution := model) (subtractOp refs)).eventTrace selected = _
-        simp only [BitWord.bitWord_instruction_eventTrace]
-        rfl
-      · change (BitWord.instruction (execution := model) (clearOp refs)).Path at selected
-        change (BitWord.instruction (execution := model) (compareOp refs)).eventTrace comparison ++
-          (BitWord.instruction (execution := model) (clearOp refs)).eventTrace selected = _
-        simp only [BitWord.bitWord_instruction_eventTrace]
-        rfl
+      path.2.isLeft := by
+  rcases path with ⟨comparison, cleared | subtracted⟩
+  · change (BitWord.instruction (execution := model) (compareOp refs)).eventTrace comparison ++
+      (BitWord.instruction (execution := model) (clearOp refs)).eventTrace cleared = _
+    simp only [BitWord.bitWord_instruction_eventTrace]
+    rfl
+  · change (BitWord.instruction (execution := model) (compareOp refs)).eventTrace comparison ++
+      (BitWord.instruction (execution := model) (subtractOp refs)).eventTrace subtracted = _
+    simp only [BitWord.bitWord_instruction_eventTrace]
+    rfl
 
 /-- Actual native multiplicities come from the same comparison and selected output write. -/
 lemma into_resourcePool (refs : Refs ctx width) (path : (into (model := model) refs).Path) :
     (into (model := model) refs).resourcePool path = ResourcePool.ofList (nativeTrace (model :=
-      model) width path.2.1.toBool) :=
+      model) width path.2.isLeft) :=
   congrArg ResourcePool.ofList (into_events refs path)
 
 /-- Every actual path meets the original independent native coordinate envelope. -/
 lemma into_pool_le (refs : Refs ctx width) (path : (into (model := model) refs).Path) :
     (into (model := model) refs).resourcePool path ≤ eventEnvelope (model := model) width := by
   rw [into_resourcePool]
-  cases underflow : path.2.1.toBool
-  · simp only [nativeTrace, Bool.false_eq_true, if_false, ResourcePool.ofList_cons,
+  cases underflow : path.2.isLeft
+  · simp only [nativeTrace, Bool.false_eq_true, ite_false, ResourcePool.ofList_cons,
       ResourcePool.ofList_nil, add_zero, eventEnvelope]
     exact add_le_add le_rfl (ResourcePool.le_max_right _ _)
-  · simp only [nativeTrace, if_true, ResourcePool.ofList_cons, ResourcePool.ofList_nil,
+  · simp only [nativeTrace, ite_true, ResourcePool.ofList_cons, ResourcePool.ofList_nil,
       add_zero, eventEnvelope]
     exact add_le_add le_rfl (ResourcePool.le_max_left _ _)
 
@@ -91,16 +86,12 @@ lemma into_eventCount (refs : Refs ctx width) (path : (into (model := model) ref
 /-- Unit-duration dependency depth includes comparison before the selected output write. -/
 lemma into_depth (refs : Refs ctx width) (path : (into (model := model) refs).Path) :
     (into (model := model) refs).depth (fun _ => 1) path = 2 := by
-  rcases path with ⟨comparison, flag, selected⟩
-  cases flag with
-  | bit flag => cases flag <;> rfl
+  rcases path with ⟨comparison, cleared | subtracted⟩ <;> rfl
 
 /-- Both actual instructions keep the complete caller-supplied runtime context live. -/
 lemma into_visited (refs : Refs ctx width) (path : (into (model := model) refs).Path) :
     (into (model := model) refs).visitedContexts path = List.replicate 2 ctx := by
-  rcases path with ⟨comparison, flag, selected⟩
-  cases flag with
-  | bit flag => cases flag <;> rfl
+  rcases path with ⟨comparison, cleared | subtracted⟩ <;> rfl
 
 /-- Resident accounting retains every supplied classical cell and quantum system. -/
 lemma into_resident_le (refs : Refs ctx width) (path : (into (model := model) refs).Path) :
@@ -127,14 +118,12 @@ lemma into_borrowedRestored (refs : Refs ctx width) (Reference : Register)
     (environment := environment) (BitWord.instruction (execution := model) (compareOp refs))
     (selectedInto (model := model) refs) state
     (Circuit.borrowedRestored_classical (environment := environment) _ state) ?_
-  apply Circuit.borrowedRestored_branch
-    (environment := environment) (writeInput refs.lessThan) (arm (model := model) refs)
-    Reference
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag <;> exact Circuit.borrowedRestored_classical
-      (environment := environment) _ state
+  exact Circuit.borrowedRestored_ifBit (writeInput refs.lessThan)
+    (BitWord.instruction (execution := model) (clearOp refs))
+    (BitWord.instruction (execution := model) (subtractOp refs)) environment Reference
+    (fun {_} _ initial => Circuit.borrowedRestored_classical (environment := environment) _ initial)
+    (fun {_} _ initial => Circuit.borrowedRestored_classical (environment := environment)
+      _ initial) _
 
 end
 

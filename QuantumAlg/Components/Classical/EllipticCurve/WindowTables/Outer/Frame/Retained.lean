@@ -17,9 +17,9 @@ open QuantumAlg.Execution
 noncomputable section
 
 def ofRetainedCells {kind : ProblemKind} {ctx : RuntimeCtx kind}
-    {width : Nat}
-    (cells : RetainedCells.Cells ctx (sharedShapes width))
-    (unique : cells.keys.Nodup) : Frame ctx width := by
+    {width rowCount : Nat}
+    (cells : RetainedCells.Cells ctx (sharedShapes width rowCount))
+    (unique : cells.keys.Nodup) : Frame ctx width rowCount := by
   cases cells with
   | cons product rest =>
     cases rest with
@@ -57,7 +57,7 @@ def ofRetainedCells {kind : ProblemKind} {ctx : RuntimeCtx kind}
 
 /-- The frame retains exactly the original retained-cell key order. -/
 lemma ofRetainedCells_keys {kind : ProblemKind} {ctx : RuntimeCtx kind}
-    {width : Nat} (cells : RetainedCells.Cells ctx (sharedShapes width))
+    {width rowCount : Nat} (cells : RetainedCells.Cells ctx (sharedShapes width rowCount))
     (unique : cells.keys.Nodup) :
     List.ofFn (ofRetainedCells cells unique).keyAt = cells.keys := by
   cases cells with | cons _ rest =>
@@ -75,24 +75,26 @@ lemma ofRetainedCells_keys {kind : ProblemKind} {ctx : RuntimeCtx kind}
 
 /-- Every allocated frame cell is fresh for every original structural caller input. -/
 lemma retained_key_avoids_original {kind : ProblemKind} (ctx : RuntimeCtx kind)
-    (width : Nat) {shape : CShape} (input : CInputRef ctx shape) (index : Fin 10) :
-    (ofRetainedCells (RetainedCells.references ctx (sharedShapes width))
-      (RetainedCells.references_keys_nodup ctx (sharedShapes width))).keyAt index ∉
-        ((RetainedCells.transport ctx (sharedShapes width)).liftInput input).storageKeys := by
+    (width : Nat) {rowCount : Nat} {shape : CShape} (input : CInputRef ctx shape)
+    (index : Fin 10) :
+    (ofRetainedCells (RetainedCells.references ctx (sharedShapes width rowCount))
+      (RetainedCells.references_keys_nodup ctx (sharedShapes width rowCount))).keyAt index ∉
+        ((RetainedCells.transport ctx
+          (sharedShapes width rowCount)).liftInput input).storageKeys := by
   rw [ClassicalWorkspace.Transport.liftInput_storageKeys]
-  have member : (ofRetainedCells (RetainedCells.references ctx (sharedShapes width))
-      (RetainedCells.references_keys_nodup ctx (sharedShapes width))).keyAt index ∈
-        (RetainedCells.references ctx (sharedShapes width)).keys := by
+  have member : (ofRetainedCells (RetainedCells.references ctx (sharedShapes width rowCount))
+      (RetainedCells.references_keys_nodup ctx (sharedShapes width rowCount))).keyAt index ∈
+        (RetainedCells.references ctx (sharedShapes width rowCount)).keys := by
     rw [← ofRetainedCells_keys _
-      (RetainedCells.references_keys_nodup ctx (sharedShapes width))]
+      (RetainedCells.references_keys_nodup ctx (sharedShapes width rowCount))]
     exact List.mem_ofFn.mpr ⟨index, rfl⟩
   intro present
   exact List.disjoint_left.mp (RetainedCells.references_keys_disjoint_base ctx
-    (sharedShapes width)) member (CInputRef.storageKeys_subset_context input present)
+    (sharedShapes width rowCount)) member (CInputRef.storageKeys_subset_context input present)
 
 /-- Actual retained initialization establishes both distinguished zero inputs. -/
 lemma ofRetainedCells_zero_one_initial {kind : ProblemKind} {ctx : RuntimeCtx kind}
-    {width : Nat} (cells : RetainedCells.Cells ctx (sharedShapes width))
+    {width rowCount : Nat} (cells : RetainedCells.Cells ctx (sharedShapes width rowCount))
     (unique : cells.keys.Nodup) (store : Store ctx)
     (initial : cells.Initialized store) :
     store.read (.storage (ofRetainedCells cells unique).zero.toCStorageRef) =
@@ -114,7 +116,7 @@ lemma ofRetainedCells_zero_one_initial {kind : ProblemKind} {ctx : RuntimeCtx ki
 
 /-- The two retained constant words both have numeric value zero before loading. -/
 lemma ofRetainedCells_zero_one_initial_nat {kind : ProblemKind} {ctx : RuntimeCtx kind}
-    {width : Nat} (cells : RetainedCells.Cells ctx (sharedShapes width))
+    {width rowCount : Nat} (cells : RetainedCells.Cells ctx (sharedShapes width rowCount))
     (unique : cells.keys.Nodup) (store : Store ctx) (initial : cells.Initialized store) :
     (store.read (.storage (ofRetainedCells cells unique).zero.toCStorageRef)).toNat = 0 ∧
       (store.read (.storage (ofRetainedCells cells unique).one.toCStorageRef)).toNat = 0 := by

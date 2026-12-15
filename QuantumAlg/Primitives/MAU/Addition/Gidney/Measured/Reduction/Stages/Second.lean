@@ -104,7 +104,7 @@ lemma modularWord_target_nat (layout : Layout encoding width) (wide : 2 ≤ widt
         (layout.activeValue initial) := by
   by_cases zero : constant = 0
   · subst constant
-    rw [modularWord, if_pos rfl]
+    rw [modularWord, ite_eq_left rfl]
     change (layout.sourceWord initial).toNat =
       output modulus.toNat 0 (layout.sourceWord initial).toNat (layout.activeValue initial)
     cases layout.activeValue initial with
@@ -124,7 +124,7 @@ lemma modularWord_flag_zero (layout : Layout encoding width) (wide : 2 ≤ width
     (flagClean : layout.flag.get initial = false) :
     layout.flag.get (wordLabel (layout.modularWord wide modulus constant) initial) = false := by
   by_cases zero : constant = 0
-  · rw [modularWord, if_pos zero]
+  · rw [modularWord, ite_eq_left zero]
     exact flagClean
   · rw [modularWord_label_stages layout wide modulus constant zero]
     exact finalCompared_flag layout wide modulus constant constantBound initial inputBound clean

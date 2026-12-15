@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Placement
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Selected
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Storage
 import all QuantumAlg.Components.Classical.Model.BitWord.Placement
 import all QuantumAlg.Core.Execution.Measurement.Sequence
@@ -15,8 +15,8 @@ import all QuantumAlg.Core.Algorithm.AlgorithmRun
 /-!
 # One runtime Shor query and actual retained phase measurement
 
-The stored complete sampler parameter selects one member of the fixed model.
-The existing owned bank executes the chosen native word, each
+The stored sampler parameter supplies the actual base to one granted query.
+The existing owned bank executes the native preparation and transform, each
 phase wire writes a finite cell and one paid packing operation stores the bits.
 All prior classical storage, every bank wire and every result cell remain live.
 The sampler prefix and joint-law proof are separate owners of the same code.
@@ -38,13 +38,24 @@ def allocate : Circuit (executionModel N) base (Storage.context base N) :=
     (MeasurementCells.allocate (model := executionModel N) (Storage.resultContext base N)
       2 (phaseBits N))
 
+private abbrev selectedWires :=
+  CapacityQuery.originalBankWires (N := N) ((Storage.quantumWires base N).trans sameWires)
+
+private abbrev selectedInput (parameter : CInputRef base (ParameterShape (modulusBits N))) :
+    CInputRef (Storage.context base N) (ParameterShape (modulusBits N)) :=
+  Storage.liftInput base N parameter
+
 /-- The actual computed and stored base selects a granted member from the fixed model. -/
 def selected (parameter : CInputRef base (ParameterShape (modulusBits N))) :
     Circuit (executionModel N) (Storage.context base N)
       (Storage.context base N) :=
-  .branch (Storage.liftInput base N parameter) fun value =>
-    .unitary (member N
-      ((Storage.quantumWires base N).trans sameWires) value)
+  CapacityQuery.code (selectedWires base N sameWires) (.first (selectedInput base N parameter))
+
+/-- The query token is the original base in the complete input parameter. -/
+def selectedPath (parameter : CInputRef base (ParameterShape (modulusBits N)))
+    (store : Store (Storage.context base N)) : (selected base N sameWires parameter).Path :=
+  CapacityQuery.path (selectedWires base N sameWires) (.first (selectedInput base N parameter))
+    store
 
 /-- One exponent wire writes to its own live finite cell. -/
 def readout (index : Fin (phaseBits N)) :

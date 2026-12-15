@@ -78,7 +78,7 @@ lemma referenceFiberSum_preserved (weight : Store ctx → ℂ)
     (environment := environment) (services := services) (operations := operations)
     (oracles := oracles) qubits state original
       ctx.quantumLayout.zeroLabel ctx.quantumLayout.zeroLabel leftRef rightRef
-  simp only [and_self, if_true] at complete
+  simp only [and_self, ite_true] at complete
   convert complete using 1
   apply Finset.sum_congr
   · ext basis

@@ -6,13 +6,13 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Resources
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Layout
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Selector.Space
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.SpaceArithmetic
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Space.Context
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Workspace.Space
 
 /-!
@@ -39,7 +39,7 @@ public def classicalBitBound (N : Nat) : Nat → Nat
   | 0 => modulusBits N + 1
   | _ + 1 => 21 * modulusBits N + 18 * measurementBits N + 4 +
       max (9 * modulusBits N + 14)
-        (LatticeBatchRecoveryWorkspace.allocationBits N + 8 * modulusBits N + 2)
+        (LatticeBatchRecoveryWorkspace.allocationBits N + 7 * modulusBits N + 1)
 
 /-- Positive counts share the original one-bank width; zero count allocates no quantum system. -/
 public def qubitBound (N : Nat) : Nat → Nat
@@ -54,7 +54,7 @@ private def spaceExpression (M d : Nat) (allocated bank : SpacePool .quantum) :
     SpacePool.max
       (SpacePool.max (ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum M)
         (SpacePool.ofShape (.finite 2)))
-      (allocated + ClassicalRoutines.Modular.NativePower.powerSpace .quantum M) +
+      (allocated + ClassicalRoutines.Modular.NativePower.Runtime.Borrowed.scratch .quantum M) +
     (SpacePool.ofShape (.product .bit (.unsignedWord M)) +
       (SpacePool.ofShape (.unsignedWord M) + SpacePool.ofShape .bit))
 
@@ -62,11 +62,11 @@ private lemma spaceExpression_classical (M d A : Nat) {count : Nat}
     (bank : QuantumLayout count) :
     spaceExpression M d (SpacePool.ofShape (.bits A)) (SpacePool.ofQuantumLayout bank)
         .classicalBits =
-      21 * M + 18 * d + 4 + max (9 * M + 14) (A + 8 * M + 2) := by
+      21 * M + 18 * d + 4 + max (9 * M + 14) (A + 7 * M + 1) := by
   have binaryBits : Nat.clog 2 2 = 1 := by decide
   simp only [spaceExpression, ShorStyle.Canonical.Sampler.Retained.resultSpace,
     ShorStyle.Canonical.Sampler.Program.additionalSpace,
-    ClassicalRoutines.Modular.NativePower.powerSpace, SpacePool.ofShape,
+    ClassicalRoutines.Modular.NativePower.Runtime.Borrowed.scratch, SpacePool.ofShape,
     SpacePool.ofQuantumLayout, SpacePool.max, Pi.add_apply, Pi.smul_apply,
     CShape.bitWidth, PNat.val_ofNat, binaryBits, smul_eq_mul]
   exact bank_classical_arithmetic M d A
@@ -77,7 +77,7 @@ private lemma spaceExpression_quantum (M d A : Nat) {count : Nat}
         (.quantumSystems dimension) = bank.dimensionCount dimension := by
   simp [spaceExpression, ShorStyle.Canonical.Sampler.Retained.resultSpace,
     ShorStyle.Canonical.Sampler.Program.additionalSpace,
-    ClassicalRoutines.Modular.NativePower.powerSpace, SpacePool.ofShape,
+    ClassicalRoutines.Modular.NativePower.Runtime.Borrowed.scratch, SpacePool.ofShape,
     SpacePool.ofQuantumLayout, SpacePool.max]
 
 /-- Every bank reset cell fits the existing sampler scratch, for every modulus value. -/

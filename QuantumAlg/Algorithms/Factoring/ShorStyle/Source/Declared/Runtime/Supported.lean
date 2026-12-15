@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Joint.Input
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Reuse
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Completion
@@ -74,10 +75,10 @@ private lemma sourceValue_phase_weight {N : Nat} (input : Input N)
   by_cases matching : Sampler.PackedSample.storedBits sample = bits ∧
       parameterValue input sample = parameter
   · simp only [CShape.Value.product.injEq, CShape.Value.bits.injEq, matching.1, matching.2,
-      true_and, if_true, one_mul, ite_mul, zero_mul,
+      true_and, ite_true, one_mul, ite_mul, zero_mul,
       Finset.sum_ite_eq', Finset.mem_univ]
   · simp only [CShape.Value.product.injEq, CShape.Value.bits.injEq, ← and_assoc,
-      matching, false_and, if_false, zero_mul, Finset.sum_const_zero]
+      matching, false_and, ite_false, zero_mul, Finset.sum_const_zero]
 
 /-- The full actual tuple has the original encoded point weight, with every reference entry. -/
 lemma iteration_tuple_reference (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
@@ -148,9 +149,9 @@ lemma iteration_tuple_reference (ctx : RuntimeCtx .quantum) (N : Nat) (input : I
           | bits chosen =>
             by_cases selectedPhase : chosen = phase
             · subst chosen
-              simp only [if_true, mul_one]
+              simp only [ite_true, mul_one]
             · simp only [CShape.Value.product.injEq, CShape.Value.bits.injEq, selectedPhase,
-                and_false, if_false, mul_zero]
+                and_false, ite_false, mul_zero]
 
 /-- The PMF is extracted from the same actual trace and full stored tuple. -/
 lemma iteration_tuple_toPMF (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
@@ -201,9 +202,9 @@ lemma iteration_supported_source (ctx : RuntimeCtx .quantum) (N : Nat) (input : 
 /-- Supported actual sampling supplies the original recovery inputs without a caller certificate. -/
 lemma iteration_supported_feedback (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated (Completion.cells ctx N original)
+    (separated : LegacyScan.Separated (Completion.cells ctx N original)
       (Completion.liftWrite ctx N result))
     {Reference : Register} {History : Type} [Fintype History]
     (state : State ctx Reference ((executionModel N).HiddenState × History))
@@ -218,10 +219,10 @@ lemma iteration_supported_feedback (ctx : RuntimeCtx .quantum) (N : Nat) (input 
           normalized)).support) :
     ∃ outcome : SourceOutcome N,
       record.1.read (tupleInput ctx N) = sourceValue input outcome ∧
-      NativeFactorScan.latchValue (Completion.cells ctx N original)
+      LegacyScan.latchValue (Completion.cells ctx N original)
         (Completion.feedbackStep ctx N input original result record.1).1 =
           NativeFactorScan.firstPresent
-            (NativeFactorScan.latchValue (Completion.cells ctx N original) record.1)
+            (LegacyScan.latchValue (Completion.cells ctx N original) record.1)
             (NativeFactorScan.sourceResult input outcome) := by
   obtain ⟨outcome, encoded⟩ := iteration_supported_source ctx N input sameWires
     (.storage original.accepted.toCStorageRef) state seeded normalized record supported

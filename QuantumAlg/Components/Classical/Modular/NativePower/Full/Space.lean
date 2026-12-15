@@ -93,7 +93,8 @@ lemma nativePower_into_resident_le (spec : ModulusSpec width)
     cases model <;> intro axis
     all_goals cases axis <;> simp [powerSpace, modulusCtx, baseCtx, powerCtx,
       productCtx, divisionCtx,
-      divisionShape, SpacePool.ofShape] <;> omega
+      divisionShape, SpacePool.ofShape]
+    all_goals omega
 
 /-- The actual added bits are all auxiliary while every original storage role is retained. -/
 lemma nativePower_into_auxiliary_le (spec : ModulusSpec width)
@@ -112,7 +113,8 @@ lemma nativePower_into_auxiliary_le (spec : ModulusSpec width)
     cases model <;> intro axis
     all_goals cases axis <;> simp [powerSpace, modulusCtx, baseCtx, powerCtx,
       productCtx, divisionCtx,
-      divisionShape, SpacePool.ofShape] <;> omega
+      divisionShape, SpacePool.ofShape]
+    all_goals omega
 
 end
 

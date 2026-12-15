@@ -112,8 +112,8 @@ public lemma ecdlpSampling_code_block_mass (I : ECDLPInstance E) (A : Access I)
       apply Finset.sum_congr rfl
       intro basis _
       by_cases accepts : basisOutcome I basis = outcome
-      · simp only [accepts, if_true, pure_diagonal_re]
-      · simp only [accepts, if_false, Complex.zero_re]
+      · simp only [accepts, ite_true, pure_diagonal_re]
+      · simp only [accepts, ite_false, Complex.zero_re]
 
 /-- The actual run's retained output has the source Born probabilities. -/
 public lemma ecdlpSampling_run_outputProbability (I : ECDLPInstance E) (A : Access I)

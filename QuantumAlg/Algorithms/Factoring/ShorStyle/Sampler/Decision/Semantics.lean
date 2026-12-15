@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.GCD
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Initialization
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Exact execution of the complete residue preparation decision
@@ -30,47 +31,16 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 variable {model : ExecutionModel} {environment : model.Environment} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {width : Nat}
 
-private def acceptanceChoiceStep (shared : Proposal.SharedRefs ctx width)
-    (scratch : Proposal.ScratchRefs ctx width)
-    (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (value : CShape.Value .bit)
-    (store : Store ctx) : Store ctx ×
-      (if value.toBool then acceptedBody (model := model) shared scratch gcdResult
-        else BitWord.instruction (execution := model) (clearWordOp scratch.candidate)).Path :=
-  match value with
-  | .bit false => BitWord.instructionStep (execution := model)
-      (clearWordOp scratch.candidate) store
-  | .bit true => acceptedStep (model := model) shared scratch gcdResult store
-
-private lemma acceptanceChoice_execute (shared : Proposal.SharedRefs ctx width)
-    (scratch : Proposal.ScratchRefs ctx width)
-    (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (value : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (if value.toBool then acceptedBody (model := model) shared scratch gcdResult
-      else BitWord.instruction (execution := model) (clearWordOp scratch.candidate)).execute
-        environment Reference state =
-        state.mapClassical (fun entry =>
-          let result := acceptanceChoiceStep (model := model) shared scratch gcdResult value entry.1
-          (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  cases value with
-  | bit bit =>
-      cases bit
-      · simp only [CShape.Value.toBool, acceptanceChoiceStep]
-        refine (BitWord.bitWord_instruction_execute (environment := environment)
-          (clearWordOp scratch.candidate) (Reference := Reference) state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · simp only [CShape.Value.toBool, acceptanceChoiceStep]
-        refine (decisionAccepted_execute shared scratch gcdResult Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-
 /-- The actual acceptance cell selects the computed GCD arm or one real payload-clearing write. -/
 def acceptanceStep (shared : Proposal.SharedRefs ctx width)
     (scratch : Proposal.ScratchRefs ctx width)
     (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (store : Store ctx) :
     Store ctx × (chooseAccepted (model := model) shared scratch gcdResult).Path :=
-  let value := store.read (FirstAccepted.cellRead shared.selector.accepted)
-  let selected := acceptanceChoiceStep (model := model) shared scratch gcdResult value store
-  (selected.1, ⟨value, selected.2⟩)
+  Circuit.ifBitStoreRecord (FirstAccepted.cellRead shared.selector.accepted)
+    (acceptedBody (model := model) shared scratch gcdResult)
+    (BitWord.instruction (execution := model) (clearWordOp scratch.candidate))
+    (acceptedStep (model := model) shared scratch gcdResult)
+    (BitWord.instructionStep (execution := model) (clearWordOp scratch.candidate)) store
 
 /-- Actual stored acceptance controls the full selected matrix-preserving execution. -/
 lemma decisionAcceptance_execute (shared : Proposal.SharedRefs ctx width)
@@ -81,15 +51,17 @@ lemma decisionAcceptance_execute (shared : Proposal.SharedRefs ctx width)
       state.mapClassical (fun entry =>
         let result := acceptanceStep (model := model) shared scratch gcdResult entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment)
-    (FirstAccepted.cellRead shared.selector.accepted) _
-    (fun value before =>
-      let result := acceptanceChoiceStep (model := model) shared scratch gcdResult value before.1
-      ((result.1, before.2), result.2))
-    (fun value reference history _ initial =>
-      (acceptanceChoice_execute shared scratch gcdResult value reference initial).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+  exact Circuit.execute_ifBitStoreRecord (FirstAccepted.cellRead shared.selector.accepted)
+    (acceptedBody (model := model) shared scratch gcdResult)
+    (BitWord.instruction (execution := model) (clearWordOp scratch.candidate)) environment
+    (acceptedStep (model := model) shared scratch gcdResult)
+    (BitWord.instructionStep (execution := model) (clearWordOp scratch.candidate))
+    (fun reference {_} _ current =>
+      decisionAccepted_execute shared scratch gcdResult reference current)
+    (fun reference {_} _ current =>
+      (BitWord.bitWord_instruction_execute (environment := environment)
+        (clearWordOp scratch.candidate) (Reference := reference) current).trans
+        (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state
 
 /-- Forgetting the real branch path exposes exactly the store selected by the acceptance bit. -/
 lemma decisionAcceptance_store (shared : Proposal.SharedRefs ctx width)
@@ -98,12 +70,12 @@ lemma decisionAcceptance_store (shared : Proposal.SharedRefs ctx width)
     (acceptanceStep (model := model) shared scratch gcdResult store).1 =
       if (store.read (FirstAccepted.cellRead shared.selector.accepted)).toBool then
         (acceptedStep (model := model) shared scratch gcdResult store).1
-      else store.applyOp (clearWordOp scratch.candidate) := by
-  cases value : store.read (FirstAccepted.cellRead shared.selector.accepted) with
-  | bit bit =>
-      dsimp only [acceptanceStep]
-      rw [value]
-      cases bit <;> rfl
+      else store.applyOp (clearWordOp scratch.candidate) :=
+  Circuit.ifBitStoreRecord_store (FirstAccepted.cellRead shared.selector.accepted)
+    (acceptedBody (model := model) shared scratch gcdResult)
+    (BitWord.instruction (execution := model) (clearWordOp scratch.candidate))
+    (acceptedStep (model := model) shared scratch gcdResult)
+    (BitWord.instructionStep (execution := model) (clearWordOp scratch.candidate)) store
 
 private def packedTailStep (shared : Proposal.SharedRefs ctx width)
     (scratch : Proposal.ScratchRefs ctx width)

@@ -14,13 +14,14 @@ public import Mathlib.Algebra.Group.Units.Defs
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Readout.Outcome
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Model
+import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Normalized
 
 /-!
-# Original selected-frequency recovery mathematics
+# Selected-frequency recovery mathematics
 
-The original selected raw inputs and fixed-width recovery proofs retain their
-full names and bodies. The secret occurs only as a mathematical witness; the
-raw recovery model computes its own rescaling, checked inverse and verification.
+The model specifies selected raw inputs and fixed-width recovery. The secret
+occurs only as a mathematical witness; recovery computes its own rescaling,
+checked inverse and verification.
 -/
 
 namespace QuantumAlg.FiniteCyclicDLP.Canonical.Probability
@@ -193,32 +194,11 @@ lemma negateRight_selectedRawInput_val (P : KnownOrderProblem G)
     (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight spec
       (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec
         (selectedRawInput P input unit))).val =
-      (input.secret * (unit : ZMod P.order)).val := by
-  let normalized :=
-    ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec
-      (selectedRawInput P input unit)
-  have hright : normalized.right.val =
-      (-input.secret * (unit : ZMod P.order)).val :=
-    normalize_selectedRawInput_right_val P input unit spec hspec
-  have hnegCast :
-      ((spec.modulus - normalized.right.val : Nat) : ZMod P.order) =
-        input.secret * (unit : ZMod P.order) := by
-    let _ : NeZero P.order := ⟨P.order_ne_zero⟩
-    have hrightLe : normalized.right.val ≤ spec.modulus :=
-      normalized.right.isLt.le
-    have hmodCast : (spec.modulus : ZMod P.order) = 0 := by
-      rw [hspec]
-      exact ZMod.natCast_self P.order
-    have hrightCast :
-        (normalized.right.val : ZMod P.order) =
-          -input.secret * (unit : ZMod P.order) := by
-      rw [hright, ZMod.natCast_zmod_val]
-    rw [Nat.cast_sub hrightLe, hmodCast, hrightCast]
-    ring
-  unfold ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight
-  change (spec.modulus - normalized.right.val) % spec.modulus = _
-  have hval := congrArg ZMod.val hnegCast
-  simpa [ZMod.val_natCast, hspec] using hval
+      (input.secret * (unit : ZMod P.order)).val :=
+  negateRight_normalized_val P input unit spec hspec
+    (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec (selectedRawInput P input unit))
+    (normalize_selectedRawInput_right_val P input unit spec hspec)
+
 
 /-- The fixed-width helper fed by the successful checked inverse returns the
 advertised secret as its canonical candidate. -/
@@ -234,71 +214,12 @@ lemma helperOutput_selectedRawInput_candidate_val
         normalized.left
     (ClassicalRoutines.FiniteCyclicDLP.outputOf spec
       (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.helperInput spec
-        normalized inverse)).candidate.val = input.secret.val := by
-  let normalized :=
-    ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec
-      (selectedRawInput P input unit)
-  let inverse :=
-    ClassicalAlgorithms.NumberTheory.inverseCandidate spec
-      normalized.left
-  let _ : NeZero P.order := ⟨P.order_ne_zero⟩
-  have hcoprime : Nat.Coprime normalized.left.val spec.modulus :=
-    normalize_selectedRawInput_left_coprime P input unit spec hspec
-  have hleft : normalized.left.val = (unit : ZMod P.order).val :=
-    normalize_selectedRawInput_left_val P input unit spec hspec
-  have hnegated :
-      (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight spec
-        normalized).val = (input.secret * (unit : ZMod P.order)).val :=
-    negateRight_selectedRawInput_val P input unit spec hspec
-  have hinverseLaw :
-      normalized.left.val * inverse.val % spec.modulus = 1 :=
-    ClassicalAlgorithms.NumberTheory.inverseCandidate_mul_mod
-      spec normalized.left hcoprime
-  have honeLt : 1 < P.order := by
-    have : 2 ≤ P.order := hspec ▸ spec.two_le
-    omega
-  have hinverseCast :
-      (unit : ZMod P.order) * (inverse.val : ZMod P.order) = 1 := by
-    have hcast :
-        ((normalized.left.val * inverse.val : Nat) : ZMod P.order) = 1 := by
-      have hcast' := (ZMod.natCast_eq_natCast_iff'
-        (normalized.left.val * inverse.val) 1 P.order).2 (by
-          simpa [hspec, Nat.mod_eq_of_lt honeLt] using hinverseLaw)
-      norm_num at hcast' ⊢
-      exact hcast'
-    rw [Nat.cast_mul, hleft, ZMod.natCast_zmod_val] at hcast
-    exact hcast
-  let candidate :=
-    (ClassicalRoutines.FiniteCyclicDLP.outputOf spec
-      (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.helperInput spec
-        normalized inverse)).candidate
-  have hcandidateCast : (candidate.val : ZMod P.order) = input.secret := by
-    have hmodulus :
-        (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight
-            spec normalized).val * inverse.val % spec.modulus =
-          (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight
-            spec normalized).val * inverse.val % P.order :=
-      congrArg
-        (fun modulus =>
-          (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight
-              spec normalized).val * inverse.val % modulus)
-        hspec
-    change
-      ((((ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight
-        spec normalized).val * inverse.val) % spec.modulus : Nat) :
-          ZMod P.order) = input.secret
-    rw [hmodulus, ZMod.natCast_mod, Nat.cast_mul, hnegated,
-      ZMod.natCast_zmod_val]
-    calc
-      input.secret * (unit : ZMod P.order) * (inverse.val : ZMod P.order) =
-          input.secret *
-            ((unit : ZMod P.order) * (inverse.val : ZMod P.order)) := by ring
-      _ = input.secret := by rw [hinverseCast, mul_one]
-  calc
-    candidate.val = ((candidate.val : ZMod P.order)).val := by
-      rw [ZMod.val_natCast, Nat.mod_eq_of_lt]
-      exact candidate.isLt.trans_eq hspec
-    _ = input.secret.val := congrArg ZMod.val hcandidateCast
+        normalized inverse)).candidate.val = input.secret.val :=
+  helperOutput_normalized_candidate_val P input unit spec hspec
+    (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec (selectedRawInput P input unit))
+    (normalize_selectedRawInput_left_val P input unit spec hspec)
+    (normalize_selectedRawInput_right_val P input unit spec hspec)
+
 
 /-- The independent reconstruction check accepts the recovered selected
 candidate. -/
@@ -314,36 +235,11 @@ lemma helperOutput_selectedRawInput_verified
         normalized.left
     (ClassicalRoutines.FiniteCyclicDLP.outputOf spec
       (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.helperInput spec
-        normalized inverse)).verified = true := by
-  let normalized :=
-    ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec
-      (selectedRawInput P input unit)
-  let inverse :=
-    ClassicalAlgorithms.NumberTheory.inverseCandidate spec
-      normalized.left
-  let helper :=
-    ClassicalRoutines.FiniteCyclicDLP.RawRecovery.helperInput spec
-      normalized inverse
-  have hcandidate :=
-    helperOutput_selectedRawInput_candidate_val P input unit spec hspec
-  have hleft : normalized.left.val = (unit : ZMod P.order).val :=
-    normalize_selectedRawInput_left_val P input unit spec hspec
-  have hnegated :
-      (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight spec
-        normalized).val = (input.secret * (unit : ZMod P.order)).val :=
-    negateRight_selectedRawInput_val P input unit spec hspec
-  change decide
-      (((ClassicalRoutines.FiniteCyclicDLP.recoverValue spec helper).val *
-        helper.leftFrequency.val) % spec.modulus =
-        helper.negatedRightFrequency.val) = true
-  rw [decide_eq_true_eq]
-  change
-    ((ClassicalRoutines.FiniteCyclicDLP.outputOf spec helper).candidate.val *
-        normalized.left.val) % spec.modulus =
-      (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.negateRight spec
-        normalized).val
-  rw [hcandidate, hleft, hnegated, hspec]
-  exact (ZMod.val_mul input.secret (unit : ZMod P.order)).symm
+        normalized inverse)).verified = true :=
+  helperOutput_normalized_verified P input unit spec hspec
+    (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.normalize spec (selectedRawInput P input unit))
+    (normalize_selectedRawInput_left_val P input unit spec hspec)
+    (normalize_selectedRawInput_right_val P input unit spec hspec)
 
 /-- On a selected raw terminal outcome, the pure raw-recovery model takes its
 successful checked-inverse branch. -/
@@ -388,8 +284,12 @@ public lemma outputOf_selectedRawInput_recovers
       (ClassicalRoutines.FiniteCyclicDLP.RawRecovery.helperInput spec
         normalized inverse)
   refine ⟨output, outputOf_selectedRawInput P input unit spec hspec, ?_, ?_⟩
-  · exact helperOutput_selectedRawInput_candidate_val P input unit spec hspec
-  · exact helperOutput_selectedRawInput_verified P input unit spec hspec
+  · exact helperOutput_normalized_candidate_val P input unit spec hspec normalized
+      (normalize_selectedRawInput_left_val P input unit spec hspec)
+      (normalize_selectedRawInput_right_val P input unit spec hspec)
+  · exact helperOutput_normalized_verified P input unit spec hspec normalized
+      (normalize_selectedRawInput_left_val P input unit spec hspec)
+      (normalize_selectedRawInput_right_val P input unit spec hspec)
 
 end RecoveryBridge
 

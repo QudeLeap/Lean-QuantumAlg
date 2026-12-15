@@ -32,8 +32,8 @@ lemma encoderGates_output_get (height : Nat) (capacity : count ≤ 2 ^ height)
         (BitVec.ofNat outputWidth (frame.firstPosition state)).getLsbD index.val)) := by
   rw [frame.encoderGates_step height capacity fits state clean]
   cases selected : (frame.stack.bit ⟨0, by omega⟩).get state
-  · simp only [Bool.false_eq_true, if_false, Bool.false_and, Bool.xor_false]
-  · simp only [if_true, Bool.true_and]
+  · simp only [Bool.false_eq_true, ite_false, Bool.false_and, Bool.xor_false]
+  · simp only [ite_true, Bool.true_and]
     exact Word.xorConstantStep_get_target frame.output _ index
       (fun other different => fun same => different (frame.outputDistinct same)) state
 
@@ -62,9 +62,9 @@ lemma encoderGates_read (height : Nat) (capacity : count ≤ 2 ^ height)
   rw [← reads ⟨index, bounded⟩, frame.encoderGates_output_get height capacity fits state clean,
     reads, BitVec.getLsbD_xor]
   cases (frame.stack.bit ⟨0, by omega⟩).get state <;>
-    simp only [Bool.false_eq_true, if_false, Bool.false_and, BitVec.ofNat_eq_ofNat,
+    simp only [Bool.false_eq_true, ite_false, Bool.false_and, BitVec.ofNat_eq_ofNat,
       BitVec.getLsbD_zero,
-      if_true, Bool.true_and]
+      ite_true, Bool.true_and]
 
 /-- A clean enabled output has the true natural first position when the full sentinel fits. -/
 lemma encoderGates_read_toNat (height : Nat) (capacity : count ≤ 2 ^ height)
@@ -76,7 +76,7 @@ lemma encoderGates_read_toNat (height : Nat) (capacity : count ≤ 2 ^ height)
     (read (GateSpec.stepList (frame.encoderGates height capacity fits) state)).toNat =
       frame.firstPosition state := by
   rw [frame.encoderGates_read height capacity fits read reads state clean, outputZero, enabled]
-  simp only [if_true, BitVec.ofNat_eq_ofNat, BitVec.zero_xor, BitVec.toNat_ofNat]
+  simp only [ite_true, BitVec.ofNat_eq_ofNat, BitVec.zero_xor, BitVec.toNat_ofNat]
   exact Nat.mod_eq_of_lt (Nat.lt_of_le_of_lt (ListPriority.Tree.position_le _) sentinelFits)
 
 end

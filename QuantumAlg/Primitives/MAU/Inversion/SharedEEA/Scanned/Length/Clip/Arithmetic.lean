@@ -41,7 +41,7 @@ lemma copiedDifference (capacity outputCapacity left right : Nat) (active : Bool
   by_cases borrowed : left < right
   · have zero : left - right = 0 := Nat.sub_eq_zero_of_le borrowed.le
     simp only [borrowed, decide_true, Bool.not_true, Bool.and_false, Bool.false_eq_true,
-      if_false, zero, Nat.zero_mod]
+      ite_false, zero, Nat.zero_mod]
     cases active <;> rfl
   · have exactDifference := wrappedDifference_of_le capacity left right fits (by omega)
     simp only [borrowed, decide_false, Bool.not_false, Bool.and_true, exactDifference]
@@ -72,7 +72,7 @@ lemma narrow_copy (capacity boundary key first : Nat) (control : Bool)
   · have high := (narrow_invalid capacity boundary key positive boundaryFits keyFits).mpr invalid
     have empty : boundary - key = 0 := Nat.sub_eq_zero_of_le invalid.le
     simp only [high, decide_true, Bool.not_true, Bool.and_false, Bool.false_and,
-      Bool.false_eq_true, if_false, empty, Nat.zero_sub, Nat.zero_mod]
+      Bool.false_eq_true, ite_false, empty, Nat.zero_sub, Nat.zero_mod]
     cases control <;> rfl
   · have full := wrappedDifference_of_le (2 * capacity) boundary key
       (by omega) (by omega)

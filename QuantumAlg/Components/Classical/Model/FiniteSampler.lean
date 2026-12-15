@@ -87,7 +87,7 @@ public def code (output : CWriteRef ctx (.finite cardinality))
     (words : CShape.Value (.finite cardinality) →
       UnitaryCircuit gates oracles ctx.quantumLayout) :
     Circuit (.quantum gates oracles (model cardinality distribution) services) ctx ctx :=
-  sampleUnitary (services := services) (application distribution output) words
+  sampleUnitary (services := services) (application distribution output) rfl words
 
 /-- The actual result is the full weighted mixture of all selected words,
 including zero-probability labels and arbitrary external references. -/
@@ -123,10 +123,11 @@ public lemma code_eventTrace (output : CWriteRef ctx (.finite cardinality))
       UnitaryCircuit gates oracles ctx.quantumLayout)
     (sample selected : CShape.Value (.finite cardinality)) :
     (code (services := services) distribution output words).eventTrace
-      (sample, ⟨selected, ()⟩) =
+      (sampleUnitaryPath (services := services) (application distribution output) rfl words
+        sample selected) =
       [.classicalOperation .sample] ++
         (words selected).eventTrace (model cardinality distribution) services :=
-  sampleUnitary_eventTrace (application distribution output) words sample selected
+  sampleUnitary_eventTrace (application distribution output) rfl words sample selected
 
 /-- Two actual sampler occurrences use one result cell while retaining both
 draws and the paths of both selected quantum words. -/
@@ -145,16 +146,20 @@ public lemma twice_eventTrace (output : CWriteRef ctx (.finite cardinality))
     (firstSample firstSelected secondSample secondSelected :
       CShape.Value (.finite cardinality)) :
     (twice (services := services) distribution output words).eventTrace
-        ((firstSample, ⟨firstSelected, ()⟩),
-          (secondSample, ⟨secondSelected, ()⟩)) =
+        (sampleUnitaryPath (services := services) (application distribution output) rfl words
+            firstSample firstSelected,
+          sampleUnitaryPath (services := services) (application distribution output) rfl words
+            secondSample secondSelected) =
       ([.classicalOperation .sample] ++
         (words firstSelected).eventTrace (model cardinality distribution) services) ++
       ([.classicalOperation .sample] ++
         (words secondSelected).eventTrace (model cardinality distribution) services) := by
   change (code (services := services) distribution output words).eventTrace
-      (firstSample, ⟨firstSelected, ()⟩) ++
+      (sampleUnitaryPath (services := services) (application distribution output) rfl words
+        firstSample firstSelected) ++
     (code (services := services) distribution output words).eventTrace
-      (secondSample, ⟨secondSelected, ()⟩) = _
+      (sampleUnitaryPath (services := services) (application distribution output) rfl words
+        secondSample secondSelected) = _
   rw [code_eventTrace, code_eventTrace]
 
 open scoped Classical in
@@ -178,7 +183,8 @@ public lemma twice_execute (output : CWriteRef ctx (.finite cardinality))
           UnitaryOperator.prodTensor ((words entry.2).matrix environment.quantum)
             (1 : UnitaryOperator Reference)).mapClassical fun entry =>
           let nextPath : (code (services := services) distribution output words).Path :=
-            (entry.2, ⟨entry.2, ()⟩)
+            sampleUnitaryPath (services := services) (application distribution output) rfl words
+              entry.2 entry.2
           (entry.1.1.write (application distribution output).output entry.2,
             (entry.1.2.1, (entry.1.2.2.1,
               (entry.1.2.2.2, nextPath))))) := by

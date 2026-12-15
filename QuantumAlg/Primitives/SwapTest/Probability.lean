@@ -70,7 +70,7 @@ lemma code_one_mass (actual : model.Environment) {width : Nat} (left right : Nor
       rw [Fin.sum_univ_two]
       have different : CShape.Value.finite (cardinality := 2) (0 : Fin 2) ≠
           CShape.Value.finite (cardinality := 2) (1 : Fin 2) := by decide
-      simp only [fiber, Equiv.symm_apply_apply, different, if_false, if_true, zero_add]
+      simp only [fiber, Equiv.symm_apply_apply, different, ite_false, ite_true, zero_add]
     _ = _ :=
       (hadamardTest_probQubit0_one (U := swapRegistersOp width) (left.tensor right)).trans
         (congrArg (fun value : Real => (1 - value) / 2) (re_inner_swapRegisters left right))

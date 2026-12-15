@@ -58,9 +58,9 @@ lemma gidneyControlledUnitMultiplication_xCount (outerWidth width : Nat)
     (coefficient : (ZMod modulus.val)ˣ) :
     ControlPushdown.xCount (controlledGates outerWidth width address modulus coefficient) = 0 := by
   by_cases small : width ≤ 2
-  · rw [controlledGates, dif_pos small]
+  · rw [controlledGates, dite_eq_left small]
     exact (ControlPushdown.originalControlled_native_counts outerWidth width address _).1
-  · simp only [controlledGates, dif_neg small, ControlPushdown.xCount_append, xCount_reverse,
+  · simp only [controlledGates, dite_eq_right small, ControlPushdown.xCount_append, xCount_reverse,
       ControlPushdown.twoGates_xCount, (controlledSwap_native_counts outerWidth width address).1,
       Nat.zero_add]
 
@@ -73,7 +73,7 @@ lemma gidneyControlledUnitMultiplication_cCount_large (outerWidth width : Nat)
         (coefficient : ZMod modulus.val).val) +
       ControlPushdown.cCount (ControlPushdown.twoGates outerWidth width address modulus
         ((coefficient⁻¹ : (ZMod modulus.val)ˣ) : ZMod modulus.val).val) := by
-  simp only [controlledGates, dif_neg large, ControlPushdown.cCount_append, cCount_reverse,
+  simp only [controlledGates, dite_eq_right large, ControlPushdown.cCount_append, cCount_reverse,
     (controlledSwap_native_counts outerWidth width address).2, Nat.add_zero]
 
 /-- Two width-complete MAC allowances give an independent selected-multiplier CNOT budget. -/
@@ -96,7 +96,7 @@ lemma gidneyControlledUnitMultiplication_cCount_bound (outerWidth width : Nat)
     ControlPushdown.cCount (controlledGates outerWidth width address modulus coefficient) ≤
       controlledCnotBound width := by
   by_cases small : width ≤ 2
-  · rw [controlledGates, dif_pos small,
+  · rw [controlledGates, dite_eq_left small,
       (ControlPushdown.originalControlled_native_counts outerWidth width address _).2]
     have zero : ControlPushdown.xCount (gates width modulus coefficient) = 0 :=
       gidneyUnitMultiplicationGates_xMultiplicity_sum width modulus coefficient
@@ -134,7 +134,7 @@ private lemma controlledSwap_toffoli_count (outerWidth width : Nat) (large : 3 �
     cCount (originalControlled outerWidth width address (wordSwapGates width)) = 0 ∧
       tCount (originalControlled outerWidth width address (wordSwapGates width)) =
         3 * width := by
-  rw [originalControlled, dif_neg (show ¬width ≤ 1 by omega)]
+  rw [originalControlled, dite_eq_right (show ¬width ≤ 1 by omega)]
   have cnots : cCount (wordSwapGates width) = 3 * width :=
     EncodedBit.Word.swapGates_cnotMultiplicity_sum _ _ _
   have old := length_eq_multiplicity_sums (wordSwapGates width)
@@ -164,11 +164,11 @@ lemma gidneyControlledUnitMultiplication_coordinate_bounds_large (outerWidth wid
     outerWidth extra address modulus
     ((coefficient⁻¹ : (ZMod modulus.val)ˣ) : ZMod modulus.val).val
   have swap := controlledSwap_toffoli_count outerWidth (extra + 3) (by omega) address
-  simp only [controlledGates, dif_neg (show ¬extra + 3 ≤ 2 by omega),
+  simp only [controlledGates, dite_eq_right (show ¬extra + 3 ≤ 2 by omega),
     cCount_append, tCount_append, cCount_reverse, tCount_reverse,
     swap.1, swap.2, Nat.add_zero]
   simp only [controlledCnotBound, controlledToffoliBound,
-    ControlPushdown.twoStageCnotBound, if_neg (show ¬extra + 3 ≤ 2 by omega)]
+    ControlPushdown.twoStageCnotBound, ite_eq_right (show ¬extra + 3 ≤ 2 by omega)]
   constructor <;> omega
 
 /-- The same actual program meets all three native coordinate allowances at every width. -/
@@ -192,7 +192,7 @@ lemma gidneyControlledUnitMultiplication_native_bounds (outerWidth width : Nat)
       outerWidth width address modulus coefficient
     have coordinates := length_eq_multiplicity_sums
       (controlledGates outerWidth width address modulus coefficient)
-    simp only [controlledToffoliBound, if_pos small]
+    simp only [controlledToffoliBound, ite_eq_left small]
     omega
   · exact (gidneyControlledUnitMultiplication_coordinate_bounds_large
       outerWidth width (by omega) address modulus coefficient).2
@@ -279,11 +279,11 @@ lemma controlledTimeBound_le_eventBound (width : Nat) :
           192 * width * Addition.Gidney.constantOffsetEventBound (1 + width) +
           12 * width ^ 2 + 15 * width := by
       simp only [controlledTimeBound, controlledCnotBound, controlledToffoliBound,
-        ControlPushdown.twoStageCnotBound, if_neg small,
+        ControlPushdown.twoStageCnotBound, ite_eq_right small,
         ControlPushdown.twoPivotCnotBound, ControlPushdown.twoPivotToffoliBound]
       nlinarith
     unfold eventBound Accumulate.Gidney.stageEventBound
-    rw [if_neg small]
+    rw [ite_eq_right small]
     unfold Addition.Gidney.modularOffsetEventBound Addition.Gidney.pivotEventBound
       Addition.Gidney.biFlipEventBound Addition.Gidney.comparisonEventBound
     nlinarith

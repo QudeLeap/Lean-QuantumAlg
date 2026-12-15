@@ -111,7 +111,7 @@ lemma ket_injective : Function.Injective (ket (R := R)) := by
   intro x y hxy
   by_contra hne
   have h := congrArg (fun ψ : NormalizedVector R => ψ x) hxy
-  rw [ket_apply, ket_apply, if_pos rfl, if_neg hne] at h
+  rw [ket_apply, ket_apply, ite_eq_left rfl, ite_eq_right hne] at h
   exact one_ne_zero h
 
 @[simp]

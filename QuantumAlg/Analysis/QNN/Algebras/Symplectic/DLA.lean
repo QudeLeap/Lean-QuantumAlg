@@ -150,9 +150,10 @@ lemma spB_ortho (n : ℕ) [NeZero n] (i j : Fin (spDim n)) :
     rtNinv_mul_self, pauliMat_hsInner]
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl, if_pos rfl, one_div,
+    rw [ite_eq_left rfl, ite_eq_left rfl, one_div,
       inv_mul_cancel₀ (pow_ne_zero n (by norm_num : (2 : ℂ) ≠ 0))]
-  · rw [if_neg h, if_neg (fun he => h ((spEquiv n).injective (Subtype.ext he))), mul_zero]
+  · rw [ite_eq_right h, ite_eq_right (fun he => h ((spEquiv n).injective (Subtype.ext he))),
+      mul_zero]
 
 lemma spB_linearIndependent (n : ℕ) [NeZero n] : LinearIndependent ℂ (spB n) := by
   rw [Fintype.linearIndependent_iff]
@@ -306,8 +307,8 @@ public noncomputable def spHermBasis (n : ℕ) [NeZero n] : DLAHermBasis (spGens
 lemma spSign_eq_prod {n : ℕ} [NeZero n] (s : Fin n → Fin 4) :
     spSign s = ∏ k, (if k = 0 then -(ySign (s k) * yConjSign (s k)) else ySign (s k)) := by
   rw [← Finset.mul_prod_erase Finset.univ (fun k => if k = 0 then -(ySign (s k) * yConjSign (s k))
-        else ySign (s k)) (Finset.mem_univ (0 : Fin n)), if_pos rfl,
-    Finset.prod_congr rfl (fun k hk => if_neg (Finset.ne_of_mem_erase hk)),
+        else ySign (s k)) (Finset.mem_univ (0 : Fin n)), ite_eq_left rfl,
+    Finset.prod_congr rfl (fun k hk => ite_eq_right (Finset.ne_of_mem_erase hk)),
     spSign, ← prod_ySign_eq,
     ← Finset.mul_prod_erase Finset.univ (fun k => ySign (s k)) (Finset.mem_univ (0 : Fin n))]
   ring
@@ -322,7 +323,7 @@ lemma sum_spSign (n : ℕ) [NeZero n] : ∑ s : Fin n → Fin 4, spSign s = 2 ^ 
     intro k
     rcases eq_or_ne k 0 with hk | hk
     · subst hk; rw [Fin.sum_univ_four]; simp [ySign, yConjSign]; norm_num
-    · simp only [if_neg hk]; rw [Fin.sum_univ_four]; simp [ySign]; norm_num
+    · simp only [ite_eq_right hk]; rw [Fin.sum_univ_four]; simp [ySign]; norm_num
   rw [Finset.prod_congr rfl (fun k _ => hF k), Finset.prod_const,
     Finset.card_univ, Fintype.card_fin]
 

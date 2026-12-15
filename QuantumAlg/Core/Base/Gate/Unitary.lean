@@ -167,10 +167,10 @@ lemma ofPerm_applyVec_ket (σ : Equiv.Perm R.Index) (x : R.Index) :
   rw [ofPerm_applyVec, NormalizedVector.ket_apply,
     NormalizedVector.ket_apply]
   by_cases h : σ i = x
-  · rw [if_pos h, if_pos (by
+  · rw [ite_eq_left h, ite_eq_left (by
       rw [← h]
       exact (Equiv.symm_apply_apply σ i).symm)]
-  · rw [if_neg h, if_neg (fun hi => h (by
+  · rw [ite_eq_right h, ite_eq_right (fun hi => h (by
       rw [hi]
       exact Equiv.apply_symm_apply σ x))]
 

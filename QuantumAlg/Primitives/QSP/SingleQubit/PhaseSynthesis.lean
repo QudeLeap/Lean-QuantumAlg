@@ -1005,11 +1005,11 @@ lemma phaseCertificate_of_intervalSquareCompletionData {d : ℕ} {PRe : ℝ[X]}
     phaseCertificate_of_completion
       (RealPolynomialCompletion.ofIntervalSquareCompletionData h)
 
-/-- The exact handoff needed from the interval-square root-class proof:
-given the source hypotheses of real QSP and the degree/parity square
-certificate for `1 - P_re^2`, the reflection-QSP phase certificate follows.
-This isolates the remaining Gilyén Lemma-6-to-Corollary-10 existence work from
-the downstream QSVT proof path [GSLW19, BlockHam.tex:436-480,544-557]. -/
+/-- Given the source hypotheses of real QSP and a degree/parity square
+certificate for `1 - P_re^2`, construct a reflection-QSP phase certificate.
+The square certificate is an explicit input; this implication does not derive
+it from the boundedness and parity hypotheses alone
+[GSLW19, BlockHam.tex:436-480,544-557]. -/
 lemma phaseCertificate_of_degreeParityCertificate {d : ℕ} {PRe : ℝ[X]}
     (hP : RealBoundedMatchingParity d PRe)
     (cert : Complement.Interval.DegreeParityCertificate (1 - PRe ^ 2) d) :

@@ -34,10 +34,10 @@ public lemma kernelChoice_map_fst {C Outcome : Type} [Fintype C] [Fintype Outcom
   apply DensityOperator.ext
   rw [ExecutionState.mapClassical_block_matrix, Fintype.sum_prod_type]
   rw [Finset.sum_eq_single result]
-  · simp only [kernelChoice_block_matrix, if_true]
+  · simp only [kernelChoice_block_matrix, ite_true]
     rw [← Finset.sum_smul, finite_probability_sum, one_smul]
   · intro other _ different
-    simp only [if_neg different, Finset.sum_const_zero]
+    simp only [ite_eq_right different, Finset.sum_const_zero]
   · intro absent
     exact (absent (Finset.mem_univ result)).elim
 

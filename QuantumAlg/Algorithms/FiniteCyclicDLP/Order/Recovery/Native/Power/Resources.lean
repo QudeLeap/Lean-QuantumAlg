@@ -99,10 +99,8 @@ public lemma powerStep_eventTrace (bit : CInputRef ctx .bit)
     (result : CWriteRef ctx .bit) (path : (powerStep (oracles := oracles) P bit result).Path) :
     (powerStep (oracles := oracles) P bit result).eventTrace path =
       [groupOperationEvent (oracles := oracles) P] ++
-        (if path.2.1.toBool then [groupOperationEvent (oracles := oracles) P] else []) := by
-  rcases path with ⟨square, ⟨value, selected⟩⟩
-  cases value with
-  | bit value => cases value <;> rfl
+        (if path.2.isLeft then [groupOperationEvent (oracles := oracles) P] else []) := by
+  rcases path with ⟨square, selected | skipped⟩ <;> rfl
 
 public lemma powerStep_depth (bit : CInputRef ctx .bit)
     (result : CWriteRef ctx .bit)
@@ -110,10 +108,8 @@ public lemma powerStep_depth (bit : CInputRef ctx .bit)
     (path : (powerStep (oracles := oracles) P bit result).Path) :
     (powerStep (oracles := oracles) P bit result).depth duration path =
       duration (groupOperationEvent (oracles := oracles) P) +
-        (if path.2.1.toBool then duration (groupOperationEvent (oracles := oracles) P) else 0) := by
-  rcases path with ⟨square, ⟨value, selected⟩⟩
-  cases value with
-  | bit value => cases value <;> rfl
+        (if path.2.isLeft then duration (groupOperationEvent (oracles := oracles) P) else 0) := by
+  rcases path with ⟨square, selected | skipped⟩ <;> rfl
 
 public lemma powerStep_pool_le (bit : CInputRef ctx .bit)
     (result : CWriteRef ctx .bit) (path : (powerStep (oracles := oracles) P bit result).Path) :
@@ -177,37 +173,33 @@ public lemma powerCheck_depth_le {width : Nat}
 public lemma powerStep_resident_le (bit : CInputRef ctx .bit)
     (result : CWriteRef ctx .bit) (path : (powerStep (oracles := oracles) P bit result).Path) :
     (powerStep (oracles := oracles) P bit result).peakResidentSpace path ≤ ctx.residentSpace := by
-  rcases path with ⟨squarePath, ⟨value, selectedPath⟩⟩
-  unfold powerStep
-  rw [Circuit.peakResidentSpace_seq]
-  refine SpacePool.max_le (le_of_eq
-    (Circuit.peakResidentSpace_classicalQuery _ squarePath)) ?_
-  rw [Circuit.peakResidentSpace_branch]
-  cases value with
-  | bit value =>
-      cases value
-      · simpa only [multiplyChoice] using le_of_eq
-          (Circuit.peakResidentSpace_id (model := recoveryModel P oracles) selectedPath)
-      · simpa only [multiplyChoice, multiplyGeneratorQuery] using le_of_eq
-          (Circuit.peakResidentSpace_classicalQuery _ selectedPath)
+  rcases path with ⟨squarePath, selectedPath | skippedPath⟩
+  · unfold powerStep
+    rw [Circuit.peakResidentSpace_seq]
+    refine SpacePool.max_le (le_of_eq
+      (Circuit.peakResidentSpace_classicalQuery _ squarePath)) ?_
+    exact le_of_eq (Circuit.peakResidentSpace_classicalQuery _ selectedPath)
+  · unfold powerStep
+    rw [Circuit.peakResidentSpace_seq]
+    refine SpacePool.max_le (le_of_eq
+      (Circuit.peakResidentSpace_classicalQuery _ squarePath)) ?_
+    exact le_of_eq (Circuit.peakResidentSpace_id (model := recoveryModel P oracles) skippedPath)
 
 /-- The hidden power step likewise allocates no caller-visible auxiliary cell. -/
 public lemma powerStep_auxiliary_le (bit : CInputRef ctx .bit)
     (result : CWriteRef ctx .bit) (path : (powerStep (oracles := oracles) P bit result).Path) :
     (powerStep (oracles := oracles) P bit result).peakAuxiliarySpace path ≤ ctx.auxiliarySpace := by
-  rcases path with ⟨squarePath, ⟨value, selectedPath⟩⟩
-  unfold powerStep
-  rw [Circuit.peakAuxiliarySpace_seq]
-  refine SpacePool.max_le (le_of_eq
-    (Circuit.peakAuxiliarySpace_classicalQuery _ squarePath)) ?_
-  rw [Circuit.peakAuxiliarySpace_branch]
-  cases value with
-  | bit value =>
-      cases value
-      · simpa only [multiplyChoice] using le_of_eq
-          (Circuit.peakAuxiliarySpace_id (model := recoveryModel P oracles) selectedPath)
-      · simpa only [multiplyChoice, multiplyGeneratorQuery] using le_of_eq
-          (Circuit.peakAuxiliarySpace_classicalQuery _ selectedPath)
+  rcases path with ⟨squarePath, selectedPath | skippedPath⟩
+  · unfold powerStep
+    rw [Circuit.peakAuxiliarySpace_seq]
+    refine SpacePool.max_le (le_of_eq
+      (Circuit.peakAuxiliarySpace_classicalQuery _ squarePath)) ?_
+    exact le_of_eq (Circuit.peakAuxiliarySpace_classicalQuery _ selectedPath)
+  · unfold powerStep
+    rw [Circuit.peakAuxiliarySpace_seq]
+    refine SpacePool.max_le (le_of_eq
+      (Circuit.peakAuxiliarySpace_classicalQuery _ squarePath)) ?_
+    exact le_of_eq (Circuit.peakAuxiliarySpace_id (model := recoveryModel P oracles) skippedPath)
 
 /-- Reusing the result bit through the full scan leaves resident space unchanged. -/
 public lemma powerScan_resident_le {width : Nat}

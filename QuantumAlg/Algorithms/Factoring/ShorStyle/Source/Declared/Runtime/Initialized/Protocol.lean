@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.CompletionRefs
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Success
@@ -28,11 +30,13 @@ noncomputable section
 
 /-- Read the existing first-round latch and selected word and prescribe its full zero bank. -/
 def stateRequirement (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
-    (N : Nat) : StateRequirement base (Iteration.context (bank base noQuantum N) N) :=
-  .marginal Finset.univ (Round.resultRead (bank base noQuantum N) N (cells base noQuantum N))
+    (N : Nat) : StateRequirement base (Iteration.context (completionBank base noQuantum N) N) :=
+  .marginal Finset.univ
+    (Round.resultRead (completionBank base noQuantum N) N (completionCells base noQuantum N))
     (fun _ _ => .pure (NormalizedVector.ket
-      ((Iteration.context (bank base noQuantum N) N).quantumLayout.restrictSelectedBasis
-        Finset.univ (Iteration.context (bank base noQuantum N) N).quantumLayout.zeroLabel)))
+      ((Iteration.context (completionBank base noQuantum N) N).quantumLayout.restrictSelectedBasis
+        Finset.univ
+        (Iteration.context (completionBank base noQuantum N) N).quantumLayout.zeroLabel)))
 
 /-- One complete first declared-query attempt from the genuine original caller.
 
@@ -61,7 +65,7 @@ def stateRequirement (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires
 def problem (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
     (input : Input N) :
     Problem (executionModel N) base
-      (Iteration.context (bank base noQuantum N) N)
+      (Iteration.context (completionBank base noQuantum N) N)
       (.product .bit (.unsignedWord (modulusBits N))) where
   Witness := NumberTheory.Factoring.SemiprimeFactorModel N
   valid := fun actual _ _ => actual.quantum =
@@ -74,7 +78,8 @@ def problem (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N
   resources :=
     { events := firstEnvelope N
       resident := base.residentSpace + firstAdditionalSpace N
-      auxiliary := base.auxiliarySpace + firstAdditionalSpace N }
+      auxiliary := base.auxiliarySpace + firstAdditionalSpace N
+      codeSize := 14 + declaredRoundSize N }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (firstEnvelope N)
 
@@ -82,7 +87,7 @@ def problem (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N
 def algorithm (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
     (input : Input N) :
     Algorithm (executionModel N) base
-      (Iteration.context (bank base noQuantum N) N)
+      (Iteration.context (completionBank base noQuantum N) N)
       (.product .bit (.unsignedWord (modulusBits N))) where
   run := run base noQuantum N input
 

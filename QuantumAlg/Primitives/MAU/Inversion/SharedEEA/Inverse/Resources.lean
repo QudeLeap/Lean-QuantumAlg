@@ -146,10 +146,10 @@ lemma visitedContexts (modulus : Nat)
 private lemma native_pool (modulus : Nat) :
     (InverseRuntime.nativeProgram modulus).eventCost ≤ NativeBudget.xor modulus.size := by
   by_cases nontrivial : 1 < modulus
-  · simpa only [InverseRuntime.nativeProgram, dif_pos nontrivial,
+  · simpa only [InverseRuntime.nativeProgram, dite_eq_left nontrivial,
       NativeInverse.nativeInverse_nativeProgram_eventCost] using
       NativeBudget.xor_bound modulus nontrivial
-  · simp only [InverseRuntime.nativeProgram, dif_neg nontrivial,
+  · simp only [InverseRuntime.nativeProgram, dite_eq_right nontrivial,
       UnitaryCircuit.identity_eventCost]
     exact zero_le
 
@@ -217,10 +217,10 @@ private lemma native_count (modulus : Nat) :
     (InverseRuntime.nativeProgram modulus).eventCost.card ≤
       ForwardResources.xorBound modulus.size := by
   by_cases nontrivial : 1 < modulus
-  · simpa only [InverseRuntime.nativeProgram, dif_pos nontrivial,
+  · simpa only [InverseRuntime.nativeProgram, dite_eq_left nontrivial,
       NativeInverse.nativeInverse_nativeProgram_eventCost] using
       ForwardResources.xor_count modulus nontrivial
-  · simp only [InverseRuntime.nativeProgram, dif_neg nontrivial,
+  · simp only [InverseRuntime.nativeProgram, dite_eq_right nontrivial,
       UnitaryCircuit.identity_eventCost, Multiset.card_zero]
     exact Nat.zero_le _
 

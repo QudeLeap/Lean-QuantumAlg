@@ -453,7 +453,7 @@ public lemma residualBlockAt_eq_padding (b : PositiveGapExpansion N)
       have addressBelow : address.val < 2 ^ b.width :=
         (support.2.trans_le blockBound).trans_le orderFits
       exact (Nat.not_lt_of_ge addressLarge) addressBelow
-    rw [if_neg outside]
+    rw [ite_eq_right outside]
     simp [basisKetVec, NormalizedVector.ket_apply, highZero]
 
 end

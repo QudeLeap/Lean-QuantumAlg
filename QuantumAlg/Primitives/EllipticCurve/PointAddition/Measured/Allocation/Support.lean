@@ -64,11 +64,12 @@ lemma initialize_support {p : Nat} (E : PrimeFieldShortWeierstrass p) (Q : Affin
         exact (ContextPermutation.basis (body_entries p.size)).symm_apply_apply _
       rw [support (original, reference) originalOutside, mul_zero, mul_zero]
     · have amplitude : (InPlacePreparation.preparation p).normalized.vec auxiliary = 0 := by
-        simp only [BasisPreparation.normalized, NormalizedVector.ket_apply, if_neg auxiliaryFixed]
+        simp only [BasisPreparation.normalized, NormalizedVector.ket_apply,
+          ite_eq_right auxiliaryFixed]
       rw [amplitude, zero_mul, zero_mul, mul_zero]
   · have amplitude :
         (BasisPreparation.zero (selectorLayout p.size)).normalized.vec selector = 0 := by
-      simp only [BasisPreparation.normalized, NormalizedVector.ket_apply, if_neg selectorZero]
+      simp only [BasisPreparation.normalized, NormalizedVector.ket_apply, ite_eq_right selectorZero]
     rw [amplitude, zero_mul, zero_mul]
 
 end

@@ -334,50 +334,50 @@ public theorem su2HermBasis_schur :
   have hc21 : hsInner (su2B 2 ⊗ₖ su2B 1) X = 0 := by
     have h := heq 2 2 0
     simp only [Fin.sum_univ_three, su2B_lie_20, su2B_lie_21, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left su2_f_ne_zero
   have hc12 : hsInner (su2B 1 ⊗ₖ su2B 2) X = 0 := by
     have h := heq 2 0 2
     simp only [Fin.sum_univ_three, su2B_lie_20, su2B_lie_21, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left su2_f_ne_zero
   have hc02 : hsInner (su2B 0 ⊗ₖ su2B 2) X = 0 := by
     have h := heq 0 0 1
     simp only [Fin.sum_univ_three, su2B_lie_01, su2B_lie_02, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left su2_f_ne_zero
   have hc20 : hsInner (su2B 2 ⊗ₖ su2B 0) X = 0 := by
     have h := heq 0 1 0
     simp only [Fin.sum_univ_three, su2B_lie_01, su2B_lie_02, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left su2_f_ne_zero
   have hc10 : hsInner (su2B 1 ⊗ₖ su2B 0) X = 0 := by
     have h := heq 1 1 2
     simp only [Fin.sum_univ_three, su2B_lie_12, su2B_lie_10, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left su2_f_ne_zero
   have hc01 : hsInner (su2B 0 ⊗ₖ su2B 1) X = 0 := by
     have h := heq 1 2 1
     simp only [Fin.sum_univ_three, su2B_lie_12, su2B_lie_10, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left su2_f_ne_zero
   -- the diagonal coefficients are all equal
   have hc0011 : hsInner (su2B 0 ⊗ₖ su2B 0) X = hsInner (su2B 1 ⊗ₖ su2B 1) X := by
     have h := heq 2 0 1
     simp only [Fin.sum_univ_three, su2B_lie_20, su2B_lie_21, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact mul_left_cancel₀ su2_f_ne_zero (by linear_combination h)
   have hc1122 : hsInner (su2B 1 ⊗ₖ su2B 1) X = hsInner (su2B 2 ⊗ₖ su2B 2) X := by
     have h := heq 0 1 2
     simp only [Fin.sum_univ_three, su2B_lie_01, su2B_lie_02, lie_self,
-      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, su2B_ortho, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact mul_left_cancel₀ su2_f_ne_zero (by linear_combination h)
   -- assemble X = c₀₀ • C

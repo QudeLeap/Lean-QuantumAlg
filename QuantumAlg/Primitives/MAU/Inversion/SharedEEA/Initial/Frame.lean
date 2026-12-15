@@ -112,9 +112,9 @@ private lemma folded_value_fits (modulus : Nat) (input : Fin (2 ^ modulus.size))
     (bounded : input.val < modulus) :
     (NumberTheory.SharedEEA.foldInput modulus input.val).2 < 2 ^ modulus.size := by
   by_cases complemented : modulus / 2 < input.val
-  · simp only [NumberTheory.SharedEEA.foldInput, if_pos complemented]
+  · simp only [NumberTheory.SharedEEA.foldInput, ite_eq_left complemented]
     exact (Nat.sub_le modulus input.val).trans_lt (Nat.lt_size_self modulus)
-  · simp only [NumberTheory.SharedEEA.foldInput, if_neg complemented]
+  · simp only [NumberTheory.SharedEEA.foldInput, ite_eq_right complemented]
     exact (Nat.le_of_lt bounded).trans_lt (Nat.lt_size_self modulus)
 
 /-- Reading the actual low payload after folding gives the same complete folded residue. -/

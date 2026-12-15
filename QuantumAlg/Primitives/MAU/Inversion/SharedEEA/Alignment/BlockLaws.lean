@@ -63,7 +63,7 @@ lemma source_eq {width : Nat} (state : Registers width)
       some (remainderWindow width
         (state.coefficientLength.toNat + state.quotientLength.toNat + 1) state.shift.toNat bound)
       else none) = _
-    rw [dif_pos fits]
+    rw [dite_eq_left fits]
     rfl
   have retained := ArithmeticWindowPreservation.remainder_retained selected .subtractSigned state
   have coefficient : subtracted.coefficientLength = state.coefficientLength :=
@@ -95,7 +95,7 @@ lemma source_eq {width : Nat} (state : Registers width)
       some (remainderWindow width
         (subtracted.coefficientLength.toNat + subtracted.quotientLength.toNat + 1)
         subtracted.shift.toNat bound) else none) = _
-    rw [coefficient, quotient, shift, dif_pos fits]
+    rw [coefficient, quotient, shift, dite_eq_left fits]
     rfl
   rw [ArithmeticBlocks.remainderSource,
     RemainderBlockLaws.source_subtract selected state first divisor physical, marked,

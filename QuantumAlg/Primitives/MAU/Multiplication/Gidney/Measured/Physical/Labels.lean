@@ -35,7 +35,7 @@ lemma label_bit (width : Nat) (values : Port width → Bool) (port : Port width)
     values ((ports width).symm (WireAddress.littleEndianWire index))).toNat.testBit
       (WireAddress.bitIndex (ports width port)).val = values port
   rw [BitVec.testBit_toNat, BitVec.getLsbD_ofFnLE,
-    dif_pos (WireAddress.bitIndex (ports width port)).isLt]
+    dite_eq_left (WireAddress.bitIndex (ports width port)).isLt]
   change values ((ports width).symm
     (WireAddress.littleEndianWire (WireAddress.bitIndex (ports width port)))) = values port
   rw [WireAddress.littleEndianWire_bitIndex, Equiv.symm_apply_apply]

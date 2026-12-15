@@ -70,7 +70,7 @@ private lemma comparison_tensor_seed {Source Target Reference : Register}
   rw [block]
   simp only [Matrix.mul_apply, Matrix.submatrix_apply, Matrix.conjTranspose_apply,
     density, BasisReference.target_entry, ite_and, mul_ite, mul_zero, ite_mul, zero_mul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 private lemma comparison_embedding_target {Source Target Reference : Register}
     (embedding : Source.Index ↪ Target.Index) (seed : Source.Index)
@@ -86,7 +86,7 @@ private lemma comparison_embedding_target {Source Target Reference : Register}
       (left, leftRef) (right, rightRef) = _
   rw [BasisEmbedding.reference_matrix, comparison_tensor_seed, BasisReference.target_entry]
   by_cases first : left = embedding seed <;> by_cases second : right = embedding seed <;>
-    simp only [BasisEmbedding.matrix, first, second, eq_comm, if_true, if_false,
+    simp only [BasisEmbedding.matrix, first, second, eq_comm, ite_true, ite_false,
       star_one, star_zero, one_mul, mul_one, zero_mul, mul_zero, and_self, and_false, false_and]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])

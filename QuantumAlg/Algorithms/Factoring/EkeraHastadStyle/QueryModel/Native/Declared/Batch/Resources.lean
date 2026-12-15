@@ -11,6 +11,7 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample
 
 /-!
 # Resources of each actual declared sixteen-sample batch
@@ -50,7 +51,7 @@ def reusedSampleEventBudget (N : Nat) : ResourcePool (model N) :=
 /-- The first batch reserves one fresh sample and fifteen reset samples on the same bank. -/
 def firstEventBudget (N : Nat) : ResourcePool (model N) :=
   setupEventBudget N +
-    ((memberEventBudget N + ResourcePool.singleton (copyEvent N)) +
+    ((chargedMemberEventBudget N + ResourcePool.singleton (copyEvent N)) +
       15 • reusedSampleEventBudget N)
 
 /-- A later batch redraws once and reserves sixteen reset samples without another preparation. -/
@@ -71,7 +72,7 @@ def reusedSampleDurationBudget (N : Nat)
 def firstDurationBudget (N : Nat)
     (duration : Resource.Event (model N) → Nat) : Nat :=
   (sourceDurationBudget N duration + preparationDuration N duration) +
-    ((memberDuration N duration + duration (copyEvent N)) +
+    ((chargedMemberDuration N duration + duration (copyEvent N)) +
       15 * reusedSampleDurationBudget N duration)
 
 /-- A later batch keeps all sixteen actual reset/member/write dependencies in order. -/
@@ -186,7 +187,7 @@ private lemma reused_pool (index : Fin 16)
 
 private lemma first_pool (path : (firstBatch base noQuantum N).Path) :
     (firstBatch base noQuantum N).resourcePool path ≤
-      (memberEventBudget N + ResourcePool.singleton (copyEvent N)) +
+      (chargedMemberEventBudget N + ResourcePool.singleton (copyEvent N)) +
         15 • reusedSampleEventBudget N := by
   have tail := Circuit.forRange_pool_le_sum 15
     (fun index => reusedSample base noQuantum N index.succ)
@@ -200,7 +201,7 @@ private lemma first_pool (path : (firstBatch base noQuantum N).Path) :
       (fun index => reusedSample base noQuantum N index.succ)).resourcePool path.2 ≤ _
   exact add_le_add
     (add_le_add (declaredSample_body_resourcePool (storageContext base N)
-      (storage_empty base noQuantum N) N (parameter base N) path.1.1).le
+      (storage_empty base noQuantum N) N (parameter base N) path.1.1)
       (copy_pool base noQuantum N 0 path.1.2).le) tail
 
 private lemma redraw_pool (path : (redraw base noQuantum N).Path) :
@@ -247,7 +248,7 @@ private lemma reused_depth (index : Fin 16) (duration : Resource.Event (model N)
 private lemma first_depth (duration : Resource.Event (model N) → Nat)
     (path : (firstBatch base noQuantum N).Path) :
     (firstBatch base noQuantum N).depth duration path ≤
-      (memberDuration N duration + duration (copyEvent N)) +
+      (chargedMemberDuration N duration + duration (copyEvent N)) +
         15 * reusedSampleDurationBudget N duration := by
   have tail := Circuit.forRange_depth_le_sum 15
     (fun index => reusedSample base noQuantum N index.succ) duration
@@ -260,7 +261,7 @@ private lemma first_depth (duration : Resource.Event (model N) → Nat)
       (fun index => reusedSample base noQuantum N index.succ)).depth duration path.2 ≤ _
   exact Nat.add_le_add
     (Nat.add_le_add_right (declaredSample_body_depth (storageContext base N)
-      (storage_empty base noQuantum N) N (parameter base N) duration path.1.1).le _) tail
+      (storage_empty base noQuantum N) N (parameter base N) duration path.1.1) _) tail
 
 private lemma setup_depth (duration : Resource.Event (model N) → Nat)
     (path : (setup base noQuantum N).Path) :

@@ -44,7 +44,7 @@ lemma physicalIndex_source {width : Nat} (window : Window width)
   have within : window.length - 1 - index.val < window.length := by
     have bound := index.isLt
     omega
-  rw [physicalIndex, if_pos within]
+  rw [physicalIndex, ite_eq_left within]
   change width + 3 + window.above + (window.length - 1 - index.val) =
     width + 3 + (window.above + (window.length - 1 - index.val))
   omega
@@ -62,7 +62,7 @@ lemma physicalIndex_target {width : Nat} (window : Window width)
   have second : window.length + (window.length - 1 - index.val) < 2 * window.length := by
     have bound := index.isLt
     omega
-  rw [physicalIndex, if_neg initial, if_pos second, Nat.add_sub_cancel_left]
+  rw [physicalIndex, ite_eq_right initial, ite_eq_left second, Nat.add_sub_cancel_left]
   rfl
 
 /-- The native carry/borrow output is the existing Sign, not a newly allocated bit. -/
@@ -73,7 +73,7 @@ lemma physicalIndex_sign {width : Nat} (window : Window width) :
   rw [signBit_wire]
   have initial : ¬window.length + window.length < window.length := by omega
   have second : ¬window.length + window.length < 2 * window.length := by omega
-  rw [physicalIndex, if_neg initial, if_neg second]
+  rw [physicalIndex, ite_eq_right initial, ite_eq_right second]
 
 /-- No source, target, or output wire aliases another native operand address. -/
 lemma physicalIndex_injective {width : Nat} (window : Window width) :

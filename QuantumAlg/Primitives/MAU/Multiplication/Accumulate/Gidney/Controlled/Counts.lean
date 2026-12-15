@@ -31,10 +31,10 @@ lemma originalControlled_native_counts (outerWidth width : Nat)
     xCount (originalControlled outerWidth width address body) = 0 ∧
       cCount (originalControlled outerWidth width address body) = xCount body := by
   by_cases small : width ≤ 1
-  · simp only [originalControlled, dif_pos small, xCount, cCount, List.map_map,
+  · simp only [originalControlled, dite_eq_left small, xCount, cCount, List.map_map,
       Function.comp_def, controlSmall_xMultiplicity, controlSmall_cnotMultiplicity]
     simp
-  · simp only [originalControlled, dif_neg small]
+  · simp only [originalControlled, dite_eq_right small]
     exact ⟨(outerControl_counts outerWidth width (by omega) address body).1,
       (outerControl_counts outerWidth width (by omega) address body).2.1⟩
 
@@ -112,7 +112,7 @@ lemma twoStage_cCount_bound (outerWidth extra : Nat) (address : Fin outerWidth)
   have last := twoPivot_cCount_bound outerWidth extra address selector
     (offsetLastPivot modulus constant)
   simp only [twoStage, cCount_append, twoStageCnotBound,
-    if_neg (show ¬extra + 3 ≤ 2 by omega)]
+    ite_eq_right (show ¬extra + 3 ≤ 2 by omega)]
   omega
 
 /-- The source stage's zero-X count follows from its actual compiled program ledger. -/

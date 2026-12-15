@@ -73,7 +73,7 @@ lemma observeBorrowed_empty_entry_of_subsingleton {kind : ProblemKind} {ctx : Ru
   have sameRead (label : Store ctx × H) : label.1.readBorrowedClassical = value :=
     Subsingleton.elim _ _
   rw [observeBorrowed_entry]
-  simp only [sameRead, if_true]
+  simp only [sameRead, ite_true]
   change (∑ complement : ctx.quantumLayout.ComplementBasis ctx.borrowedSelection,
     ∑ label : Store ctx × H,
       (state.block label).matrix

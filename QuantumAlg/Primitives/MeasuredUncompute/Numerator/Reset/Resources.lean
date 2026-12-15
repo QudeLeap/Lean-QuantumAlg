@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset
+import all QuantumAlg.Core.Execution.QubitReadouts
 import all QuantumAlg.Core.Execution.Trace.Bounds
 import all QuantumAlg.Core.Execution.Time
 
@@ -36,8 +37,9 @@ def budget (width : Nat) : ResourcePool (.quantum AlgorithmGate.model .empty) :=
       width • ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
         (.gate .singleQubit))
 
-private lemma hadamard_cost (width : Nat) (path : (hadamard width).Path) :
-    (hadamard width).resourcePool path =
+private lemma hadamard_cost {allowAllocation : Bool} (width : Nat)
+    (path : (hadamard width allowAllocation).Path) :
+    (hadamard width allowAllocation).resourcePool path =
       width • ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
         (.gate .singleQubit) := by
   change ResourcePool.ofList (NumeratorRuntime.program width (hadamardMember width)).eventTrace = _
@@ -48,16 +50,34 @@ private lemma hadamard_cost (width : Nat) (path : (hadamard width).Path) :
     (Gate.HadamardLayer.circuit .empty width)).trans
       (Gate.HadamardLayer.hadamardLayer_circuit_eventCost .empty width)
 
+private abbrev measured (width : Nat) (allowAllocation : Bool) :
+    Circuit (.quantum AlgorithmGate.model .empty) (NumeratorMeasurement.context width)
+      (NumeratorMeasurement.context width) allowAllocation :=
+  Circuit.measurementSequence (NumeratorMeasurement.readouts width)
+
 /-- The exact actual trace satisfies the independent three-coordinate allowance. -/
-lemma code_budget (width : Nat) (path : (code width).Path) :
-    (code width).resourcePool path ≤ budget width := by
-  change ResourcePool.ofList ((hadamard width).eventTrace path.1 ++
-    ((NumeratorMeasurement.measure width).eventTrace path.2.1 ++
-      (reset width).eventTrace path.2.2)) ≤ _
+lemma code_budget_at (width : Nat) (allowAllocation : Bool)
+    (path : (code width allowAllocation).Path) :
+    (code width allowAllocation).resourcePool path ≤ budget width := by
+  change ResourcePool.ofList ((hadamard width allowAllocation).eventTrace path.1 ++
+    ((measured width allowAllocation).eventTrace path.2.1 ++
+      (reset width allowAllocation).eventTrace path.2.2)) ≤ _
   rw [ResourcePool.ofList_append, ResourcePool.ofList_append]
+  have writes : (measured width allowAllocation).resourcePool path.2.1 =
+      width • ResourcePool.singleton
+        (Circuit.zEvent (gates := AlgorithmGate.model) (oracles := .empty) 2 .empty .empty) :=
+    QubitReadouts.measurement_resources (allowAllocation := allowAllocation)
+      (gates := AlgorithmGate.model) (oracles := .empty) (operations := .empty)
+      (services := .empty)
+      (NumeratorMeasurement.wire width) (NumeratorMeasurement.wire_dimension width)
+      (NumeratorMeasurement.cell width) path.2.1
   exact add_le_add (hadamard_cost width path.1).le
-    (add_le_add (NumeratorMeasurement.measurement_resources width path.2.1).le
-      (reset_budget width path.2.2))
+    (add_le_add writes.le (reset_budget_at width allowAllocation path.2.2))
+
+/-- The default actual trace satisfies the independent three-coordinate allowance. -/
+lemma code_budget (width : Nat) (path : (code width).Path) :
+    (code width).resourcePool path ≤ budget width :=
+  code_budget_at width true path
 
 private lemma placement_depth (width : Nat)
     (body : UnitaryCircuit AlgorithmGate.model .empty (InverseRuntimeFrame.source width))
@@ -69,8 +89,9 @@ private lemma placement_depth (width : Nat)
   exact congrArg (DepthExpr.depthEval duration)
     (UnitaryCircuit.placeAt_eventDepth _ _ _ _ body)
 
-private lemma hadamard_depth (width : Nat) (path : (hadamard width).Path) :
-    (hadamard width).depth (fun _ => 1) path = if width = 0 then 0 else 1 := by
+private lemma hadamard_depth {allowAllocation : Bool} (width : Nat)
+    (path : (hadamard width allowAllocation).Path) :
+    (hadamard width allowAllocation).depth (fun _ => 1) path = if width = 0 then 0 else 1 := by
   change (NumeratorRuntime.program width (hadamardMember width)).evaluatedEventDepth
     (fun _ => 1) = _
   rw [placement_depth]
@@ -79,35 +100,41 @@ private lemma hadamard_depth (width : Nat) (path : (hadamard width).Path) :
   rw [UnitaryCircuit.unitaryCircuit_onBinarySuffix_evaluatedEventDepth]
   exact Gate.HadamardLayer.hadamardLayer_circuit_unit_depth .empty width
 
-private lemma reset_depth (width : Nat) (path : (reset width).Path) :
-    (reset width).depth (fun _ => 1) path ≤ if width = 0 then 0 else 1 := by
-  change (NumeratorRuntime.program width (member width path.1)).evaluatedEventDepth
-    (fun _ => 1) ≤ _
-  rw [placement_depth]
-  change (UnitaryCircuit.onCanonicalBinarySuffix (encoding width).width
-    (NumeratorResetParallel.program (outcome path.1))).evaluatedEventDepth
-      (fun _ => 1) ≤ _
-  rw [UnitaryCircuit.onCanonicalBinarySuffix_evaluatedEventDepth]
-  exact NumeratorResetParallel.program_unitDepth _
+private lemma reset_depth {allowAllocation : Bool} (width : Nat)
+    (path : (reset width allowAllocation).Path) :
+    (reset width allowAllocation).depth (fun _ => 1) path ≤ if width = 0 then 0 else 1 :=
+  Native.code_unitDepth width allowAllocation path
 
-/-- Generic unit duration still charges each actual Z write between the two native layers. -/
-lemma code_unitDepth (width : Nat) (path : (code width).Path) :
-    (code width).depth (fun _ => 1) path ≤ if width = 0 then 0 else width + 2 := by
-  change (hadamard width).depth (fun _ => 1) path.1 +
-    ((NumeratorMeasurement.measure width).depth (fun _ => 1) path.2.1 +
-      (reset width).depth (fun _ => 1) path.2.2) ≤ _
-  have measured : (NumeratorMeasurement.measure width).depth (fun _ => 1) path.2.1 = width :=
-    (Circuit.measurementSequence_unitDepth (NumeratorMeasurement.readouts width) path.2.1).trans
-      List.length_ofFn
-  rw [hadamard_depth, measured]
+/-- Unit duration charges each actual Z write between the two native layers. -/
+lemma code_unitDepth_at (width : Nat) (allowAllocation : Bool)
+    (path : (code width allowAllocation).Path) :
+    (code width allowAllocation).depth (fun _ => 1) path ≤ if width = 0 then 0 else width + 2 := by
+  change (hadamard width allowAllocation).depth (fun _ => 1) path.1 +
+    ((measured width allowAllocation).depth (fun _ => 1) path.2.1 +
+      (reset width allowAllocation).depth (fun _ => 1) path.2.2) ≤ _
+  have writes : (measured width allowAllocation).depth (fun _ => 1) path.2.1 = width :=
+    (Circuit.measurementSequence_unitDepth (allowAllocation := allowAllocation)
+      (NumeratorMeasurement.readouts width) path.2.1).trans List.length_ofFn
+  rw [hadamard_depth, writes]
   have resetBound := reset_depth width path.2.2
   split_ifs at * <;> omega
 
-/-- The earlier unit-duration allowance remains valid for the improved actual schedule. -/
-lemma code_depth (width : Nat) (path : (code width).Path) :
-    (code width).depth (fun _ => 1) path ≤ 1 + 2 * width := by
-  have actual := code_unitDepth width path
+/-- The default schedule obeys the same unit-duration allowance. -/
+lemma code_unitDepth (width : Nat) (path : (code width).Path) :
+    (code width).depth (fun _ => 1) path ≤ if width = 0 then 0 else width + 2 :=
+  code_unitDepth_at width true path
+
+/-- The earlier unit-duration allowance remains valid for every allocation mode. -/
+lemma code_depth_at (width : Nat) (allowAllocation : Bool)
+    (path : (code width allowAllocation).Path) :
+    (code width allowAllocation).depth (fun _ => 1) path ≤ 1 + 2 * width := by
+  have actual := code_unitDepth_at width allowAllocation path
   split_ifs at actual <;> omega
+
+/-- The earlier unit-duration allowance remains valid for the default schedule. -/
+lemma code_depth (width : Nat) (path : (code width).Path) :
+    (code width).depth (fun _ => 1) path ≤ 1 + 2 * width :=
+  code_depth_at width true path
 
 /-- Canonical quantum time charges the H and selected X layers, retaining all Z-write events. -/
 lemma code_quantumTime (width : Nat) (path : (code width).Path) :
@@ -132,12 +159,19 @@ lemma visited (width : Nat) (path : (code width).Path) :
       [NumeratorMeasurement.context width] ++
         (List.replicate (width + 1) (NumeratorMeasurement.context width) ++
           [NumeratorMeasurement.context width]) := by
-  change [_] ++ ((NumeratorMeasurement.measure width).visitedContexts path.2.1 ++ [_]) = _
-  have measured := Circuit.measurementSequence_visitedContexts
-    (NumeratorMeasurement.readouts width) path.2.1
-  change (NumeratorMeasurement.measure width).visitedContexts path.2.1 = _ at measured
-  rw [measured]
-  simp only [NumeratorMeasurement.readouts, QubitReadouts.readouts, List.length_ofFn]
+  let writes : (NumeratorMeasurement.measure width).Path := path.2.1
+  let correction : (Native.code width true).Path := path.2.2
+  have writesContexts : (NumeratorMeasurement.measure width).visitedContexts writes =
+      List.replicate (width + 1) (NumeratorMeasurement.context width) := by
+    have measured := Circuit.measurementSequence_visitedContexts (allowAllocation := true)
+      (gates := AlgorithmGate.model) (oracles := .empty) (operations := .empty)
+      (classicalOracles := .empty) (NumeratorMeasurement.readouts width) writes
+    simpa only [NumeratorMeasurement.measure, NumeratorMeasurement.readouts,
+      QubitReadouts.readouts, List.length_ofFn] using measured
+  change [_] ++ ((NumeratorMeasurement.measure width).visitedContexts writes ++
+    (Native.code width true).visitedContexts correction) = _
+  exact congrArg (fun tail => [NumeratorMeasurement.context width] ++ tail)
+    (congrArg₂ (· ++ ·) writesContexts (Native.code_visited width true correction))
 
 /-- Resident space includes all real finite results and keeps the entire physical frame. -/
 lemma code_resident (width : Nat) (path : (code width).Path) :

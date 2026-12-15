@@ -49,7 +49,7 @@ private lemma combined_step (width : Nat) (state : Data width) :
     cases high : (state.2.2.2 && decide
       (2 ^ ScanMetadata.addressWidth width + state.2.1.toNat ≤ width + 3)) <;>
     simp only [Bool.false_eq_true, Bool.false_xor, Bool.true_xor,
-      Bool.not_false, Bool.not_true, if_true, if_false, EncodedBit.flip_flip]
+      Bool.not_false, Bool.not_true, ite_true, ite_false, EncodedBit.flip_flip]
 
 /-- Every finite carrier is accepted or rejected by its exact untruncated physical length. -/
 lemma fullProgram_apply_encoded_ket (width : Nat) (environment : OracleModel.empty.Interpretation)

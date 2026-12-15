@@ -97,7 +97,7 @@ private lemma original_prefix_value (width length : Nat) (fits : length ≤ widt
       (CoefficientWindowCoordinates.wireEquiv (window width length fits))
       (Fin.castAdd (ArithmeticWindowEncoding.complementEncoding
         (window width length fits)).width index).val = _
-    exact (dif_pos (Fin.isLt _)).trans rfl
+    exact (dite_eq_left (Fin.isLt _)).trans rfl
   exact value.trans original
 
 private lemma template_operand_value (width length : Nat) (fits : length ≤ width + 3)
@@ -113,7 +113,7 @@ private lemma template_operand_value (width length : Nat) (fits : length ≤ wid
     (ArithmeticWindow.lowIndex width length fits index)).wire.val at placed
   rw [ArithmeticRotation.bit_value] at placed
   cases first <;>
-    simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true,
+    simpa only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true,
       ArithmeticWindow.lowIndex, FullPlacement.placeBit] using placed
 
 private lemma top_source_wire (width length : Nat) (fits : length ≤ width + 3)
@@ -152,7 +152,7 @@ lemma source_positions (width length : Nat) (fits : length ≤ width + 3)
         (ArithmeticTemplate.wordBit width false
           (ArithmeticWindow.lowIndex width length fits left)).wire).val = _
       rw [template_operand_value]
-      simp only [Bool.false_eq_true, if_false, zero_add]
+      simp only [Bool.false_eq_true, ite_false, zero_add]
       change length - 1 - left.val =
         CoefficientWindowCoordinates.physicalIndex (window width length fits) left.val
       have reflected : length - 1 - left.rev.val = left.val := by
@@ -214,7 +214,7 @@ lemma source_positions (width length : Nat) (fits : length ≤ width + 3)
         omega)
       change FullPlacement.wireAddress (encoding width) (encoding width)
         (CoefficientFrame.wires width) (ArithmeticTop.sign width).wire.val = _
-      exact (dif_pos (ArithmeticTop.sign width).wire.isLt).trans (congrArg Fin.val original)
+      exact (dite_eq_left (ArithmeticTop.sign width).wire.isLt).trans (congrArg Fin.val original)
     have original := CoefficientWindowCoordinates.physicalIndex_sign (window width length fits)
     have final : (SharedEEA.signBit width).wire.val =
         CoefficientWindowCoordinates.physicalIndex (window width length fits)

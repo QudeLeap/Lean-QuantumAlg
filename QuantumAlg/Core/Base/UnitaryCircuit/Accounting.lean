@@ -27,6 +27,21 @@ namespace QuantumAlg
 
 noncomputable section
 
+namespace UnitaryCircuit
+
+/-- Restrict a duration assignment to the same pure quantum event coordinates. -/
+public def classicalContextDuration {gates : GateModel} {oracles : OracleModel}
+    {operations : ClassicalOpModel} {services : ClassicalOracleModel}
+    (duration : Resource.Event (.quantum gates oracles operations services) → Nat) :
+    Resource.Event (.quantum gates oracles) → Nat
+  | .gate coordinate => duration (.gate coordinate)
+  | .oracle coordinate => duration (.oracle coordinate)
+  | .preparation dimension => duration (.preparation dimension)
+  | .measurement dimension => duration (.measurement dimension)
+  | .classicalOperation _ | .classicalQuery _ => 0
+
+end UnitaryCircuit
+
 namespace UnitarySequence
 
 variable {gates : GateModel} {oracles : OracleModel} {count : Nat}
@@ -104,6 +119,23 @@ private lemma unit_depth_in_classical_context (body : UnitarySequence gates orac
       simp [eventDepth, startIH, stepIH]
   | macroCall name body bodyIH => exact bodyIH
 
+private lemma duration_in_classical_context (body : UnitarySequence gates oracles layout)
+    (operations : ClassicalOpModel) (services : ClassicalOracleModel)
+    (duration : Resource.Event (.quantum gates oracles operations services) → Nat) :
+    DepthExpr.depthEval duration (body.eventDepth operations services) =
+      DepthExpr.depthEval (UnitaryCircuit.classicalContextDuration duration) body.eventDepth := by
+  induction body with
+  | id => rfl
+  | leaf value => cases value <;> rfl
+  | seq left right leftIH rightIH => simp [eventDepth, leftIH, rightIH]
+  | embed placement body bodyIH => exact bodyIH
+  | parallel left right leftPlacement rightPlacement disjoint leftIH rightIH =>
+      simp [eventDepth, leftIH, rightIH]
+  | iterate repetitions body bodyIH => simp [eventDepth, bodyIH]
+  | indexedProduct label steps start step startIH stepIH =>
+      simp [eventDepth, startIH, stepIH]
+  | macroCall name body bodyIH => exact bodyIH
+
 end UnitarySequence
 
 namespace UnitaryCircuit
@@ -132,6 +164,15 @@ public lemma unitaryCircuit_unit_depth_classical_context
     DepthExpr.depthEval (fun _ => 1) (body.eventDepth operations services) =
       body.evaluatedEventDepth (fun _ => 1) :=
   UnitarySequence.unit_depth_in_classical_context body.sequence operations services
+
+/-- Adding a classical context preserves the complete weighted native dependency. -/
+public lemma unitaryCircuit_duration_classical_context
+    (body : UnitaryCircuit gates oracles layout)
+    (operations : ClassicalOpModel) (services : ClassicalOracleModel)
+    (duration : Resource.Event (.quantum gates oracles operations services) → Nat) :
+    DepthExpr.depthEval duration (body.eventDepth operations services) =
+      body.evaluatedEventDepth (classicalContextDuration duration) :=
+  UnitarySequence.duration_in_classical_context body.sequence operations services duration
 
 end UnitaryCircuit
 

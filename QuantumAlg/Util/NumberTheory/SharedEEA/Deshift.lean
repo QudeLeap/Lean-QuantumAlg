@@ -195,7 +195,7 @@ lemma run_position (coefficient value places count : Nat) (iteration : Bool)
       · simp [position, first]
       · simp [position, first, beforeEnd, Nat.ne_of_lt beforeEnd]
     rw [run, inductionHypothesis (by omega), intermediate]
-    simpa only [position, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, if_false] using
+    simpa only [position, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false] using
       step_position coefficient value places count iteration payload positive beforeEnd lower upper
 
 /-- After all real shifts, the word is unrotated and the source phase/sign bits are zero. -/
@@ -206,8 +206,8 @@ lemma run_finish (coefficient value places : Nat) (iteration : Bool)
     (upper : value < 2 ^ places * coefficient) :
     run coefficient value places (start places iteration payload) =
       ⟨0, WordRotation.packRotatedWork2 0 payload, ⟨false, false, false, !iteration⟩⟩ := by
-  simpa only [position, Nat.sub_self, if_neg (Nat.ne_of_gt positive), Nat.lt_irrefl,
-    decide_false, if_true] using
+  simpa only [position, Nat.sub_self, ite_eq_right (Nat.ne_of_gt positive), Nat.lt_irrefl,
+    decide_false, ite_true] using
     run_position coefficient value places places iteration payload positive le_rfl lower upper
 
 /-- The fourth phase restores the actual bounded shared word produced by the third phase. -/

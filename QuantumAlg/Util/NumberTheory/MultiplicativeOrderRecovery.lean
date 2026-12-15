@@ -744,7 +744,7 @@ lemma multiplicativeOrderSlotTrace_accepts_iff
     refine ⟨hfit, hpositive, ?_⟩
     rw [modularPowerTrace_value (base : ZMod modulus)
       (boundedRecoveryExponent_lt phaseBits candidate)]
-    rw [boundedRecoveryExponent, if_pos hfit]
+    rw [boundedRecoveryExponent, ite_eq_left hfit]
     simpa using hzmod
 
 /-- A returned candidate came from an actually visited denominator slot and

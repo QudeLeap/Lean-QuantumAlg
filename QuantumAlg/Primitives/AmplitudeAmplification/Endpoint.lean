@@ -25,6 +25,8 @@ import all QuantumAlg.Primitives.AmplitudeAmplification.Specification
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Algorithm.Solves
+import all QuantumAlg.Primitives.AmplitudeAmplification.Endpoint.Size
+import all QuantumAlg.Components.Oracle.ZeroReflection.LiteralCounts
 import all QuantumAlg.Core.Execution.SelectionAll
 import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Core.Execution.State.Promise
@@ -82,10 +84,53 @@ phase and a restored helper; no controlled access to A is assumed.
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ source => [stateRequirement source k]
   resources :=
-    { events := eventBudget n k
-      resident := spaceBudget n k
-      auxiliary := spaceBudget n k }
-  quantumTimeLimit := depthBudget n k
+    { events :=
+        let one : Resource.Event (model n) → ResourcePool (model n) :=
+          fun event => ResourcePool.singleton (model := model n) event
+        let singles :=
+          if n = 0 then 0 else if n = 1 then 1 else if n = 2 then 4 else if n = 3 then 9
+          else 2 * n + 3
+        let cnot := if n = 2 then 1 else 0
+        let toffoli := if n = 3 then 1 else if n = 4 then 4 else if n = 5 then 10
+          else if 6 ≤ n then 8 * (n - 4) else 0
+        let reflection := singles • one (.gate .singleQubit) +
+          cnot • one (.gate .cnot) + toffoli • one (.gate .toffoli)
+        (n + (if k = 0 ∨ n ≤ 3 then 0 else 1)) • one (.preparation (2 : ℕ+)) +
+          (one (.oracle .preparation) + k •
+            (((one (.oracle .goodReflection) + one (.oracle .inversePreparation)) +
+              reflection) + one (.oracle .preparation)))
+      resident := SpacePool.ofCounts [(.quantumSystems 2, n + (if k = 0 ∨ n ≤ 3 then 0 else 1))]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, n + (if k = 0 ∨ n ≤ 3 then 0 else 1))]
+      codeSize := 20 * n + 27 }
+  quantumTimeLimit :=
+    let singles :=
+      if n = 0 then 0 else if n = 1 then 1 else if n = 2 then 4 else if n = 3 then 9
+      else 2 * n + 3
+    let cnot := if n = 2 then 1 else 0
+    let toffoli := if n = 3 then 1 else if n = 4 then 4 else if n = 5 then 10
+      else if 6 ≤ n then 8 * (n - 4) else 0
+    let reflection := singles + cnot + toffoli
+    2 + k * (3 + reflection)
+
+private lemma event_formula (n k : Nat) :
+    (problem n k).resources.events = eventBudget n k := by
+  unfold eventBudget Native.unitaryEventPool Native.stepEventPool
+    ZeroReflection.Workspace.totalQubits ZeroReflection.Workspace.helperWidth
+  rw [ZeroReflection.elementaryEventPool_eq_literals]
+  rfl
+
+private lemma space_formula (n k : Nat) :
+    spaceBudget n k =
+      SpacePool.ofCounts [(.quantumSystems 2, n + (if k = 0 ∨ n ≤ 3 then 0 else 1))] := by
+  ext axis
+  cases axis <;> simp [spaceBudget, SpacePool.spacePool_apply_ofCounts,
+    ZeroReflection.Workspace.totalQubits, ZeroReflection.Workspace.helperWidth]
+
+private lemma time_formula (n k : Nat) :
+    (problem n k).quantumTimeLimit = depthBudget n k := by
+  unfold depthBudget
+  rw [ZeroReflection.elementaryGateCount_eq_literals]
+  rfl
 
 /-- The single width-and-iteration program satisfies all seven obligations for every source. -/
 private lemma complete_correct (n k : Nat) :
@@ -117,17 +162,25 @@ private lemma complete_correct (n k : Nat) :
     apply congrArg (Execution.observeBorrowed _)
     exact ExecutionState.executionState_mapClassical_congr_decision _ _ _ (fun _ => rfl) _ _
   · intro _actual _source _Reference _supplied _valid _initialized path _supported
+    rw [event_formula]
     exact le_of_eq (code_events n k path)
   · intro _actual _source _Reference _supplied _valid _initialized path _supported
-    exact code_residentSpace n k path
+    have bounded := code_residentSpace n k path
+    rw [space_formula] at bounded
+    exact bounded
   · intro _actual _source _Reference _supplied _valid _initialized path _supported
-    exact code_auxiliarySpace n k path
+    have bounded := code_auxiliarySpace n k path
+    rw [space_formula] at bounded
+    exact bounded
   · intro _actual _source _Reference _supplied _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
+    rw [time_formula]
     exact code_depth n k path
+  · change (code n k).size ≤ 20 * n + 27
+    exact code_size_le n k
 
 /-- One fixed complete run solves the exact amplification problem at every source angle. -/
-public theorem main (n k : Nat) :
+@[entrypoint] public theorem main (n k : Nat) :
     ∃ candidate : Algorithm (.quantum AlgorithmGate.model
       (AmplitudeAmplificationSource.model n true false)) pre (post n k) .unit,
       Algorithm.Solves candidate (problem n k) :=

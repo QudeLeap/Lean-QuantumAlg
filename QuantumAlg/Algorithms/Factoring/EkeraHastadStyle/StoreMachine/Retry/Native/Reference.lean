@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Moments
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Reuse.Probability
 import all QuantumAlg.Util.PMF.VectorMass
@@ -61,7 +62,7 @@ private lemma reuseInput_product (N : Nat) {start : RuntimeCtx .quantum}
       input.underRetained (NativeBatchReuseRecovery.resultKey start N)
         (LatticeBatchRecoveryOutput.OutputShape N)
         (NativeBatchReuse.context start N).canonicalFreshKey_fresh)
-    (RuntimeRepetition.liftInput_product
+    (NativeBatchReuse.ProductDispatch.Repetition.liftInput_product
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
       (ShorStyle.Canonical.Sampler.Retained.liftInput (N := N) first)
       (ShorStyle.Canonical.Sampler.Retained.liftInput (N := N) second) 16)
@@ -210,7 +211,7 @@ lemma suffix_weighted_reference {N : Nat} (input : Input N) :
       exact aligned.trans (transported.trans (congrArg
         (fun read : Store start → ℂ => ExecutionState.referenceFiberSum state
           (fun entry _ => read entry.1) leftRef rightRef)
-        (funext fun store => (RuntimeRepetition.weighted_empty
+        (funext fun store => (NativeBatchReuse.ProductDispatch.Repetition.weighted_empty
           ((sampledBatchOutputPMF input).map LatticeBatchRecoveryOutput.outputValue)
           (weight (store.read previous))).symm)))
   | succ count induction =>

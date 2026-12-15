@@ -134,7 +134,7 @@ private lemma cycleProgram_apply_active (width : Nat) (enough : 2 ≤ width.size
   have actual := cycleProgram_apply_source width enough environment state
     prefixZero addressZero borrowZero (trajectory 0 (by omega))
   have orbit := cycleSource_eq_native_iterate width state.1.1 trajectory boundaryIdentity
-  simpa only [cycleStep, ControlledSource.step, selected, if_true, orbit] using actual
+  simpa only [cycleStep, ControlledSource.step, selected, ite_true, orbit] using actual
 
 /-- Repetition is symbolic in the public count and retains the same complete original trajectory. -/
 private lemma iterate_cycle_apply_active (width count : Nat) (enough : 2 ≤ width.size)

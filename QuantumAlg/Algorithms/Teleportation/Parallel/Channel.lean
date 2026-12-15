@@ -51,7 +51,7 @@ public lemma teleportation_correctedBankKraus_eq (count : Nat)
   by_cases same : row = column
   · subst column
     simp
-  · rw [if_neg same, mul_zero]
+  · rw [ite_eq_right same, mul_zero]
     have different : ∃ index, row index ≠ column index := by
       by_contra missing
       push Not at missing

@@ -61,7 +61,7 @@ private lemma originalValidityStep_self (width : Nat) (state : Scanned.Data widt
       ArithmeticGuard.valid width state := rfl
   cases selected : ArithmeticGuard.valid width state <;>
     simp only [ArithmeticGuard.validityStep, predicateFlip, selected, stable,
-      Bool.false_eq_true, if_false, if_true, EncodedBit.flip_flip]
+      Bool.false_eq_true, ite_false, ite_true, EncodedBit.flip_flip]
 
 /-- Independent selection changes only original Ctrl and restores arbitrary original Iter. -/
 def step (width : Nat) (signed coefficient : Bool) (state : ControlledFrame.Data width) :
@@ -75,7 +75,7 @@ private lemma conjunction_steps (width : Nat) (signed coefficient : Bool)
         (validityStep width (ControlledArithmeticPhase.step width signed coefficient
           (validityStep width state))) = step width signed coefficient state := by
   cases selected : state.2.1 <;>
-    simp only [phaseStep_eq, validityStep, selected, if_true, step]
+    simp only [phaseStep_eq, validityStep, selected, ite_true, step]
   · exact congrArg (fun source => (source, state.2)) (originalValidityStep_self width state.1)
   · exact congrArg (fun source => (source, state.2))
       (ArithmeticGuard.conjunction_steps width signed coefficient state.1)
@@ -145,7 +145,7 @@ lemma program_apply_encoded_ket (width : Nat) (signed coefficient : Bool)
 lemma step_disabled (width : Nat) (signed coefficient : Bool)
     (state : ControlledFrame.Data width) (disabled : state.2.1 = false) :
     step width signed coefficient state = state := by
-  simp only [step, disabled, Bool.false_eq_true, if_false, Prod.eta]
+  simp only [step, disabled, Bool.false_eq_true, ite_false, Prod.eta]
 
 /-- All actual temporary geometry and original prefixes return, including both high branches. -/
 lemma step_pool (width : Nat) (signed coefficient : Bool) (state : ControlledFrame.Data width) :

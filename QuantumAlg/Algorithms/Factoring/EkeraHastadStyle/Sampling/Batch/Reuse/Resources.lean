@@ -10,8 +10,10 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Space.Reset
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.RetainedSpace
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 
 /-!
 # Actual resource bounds for a later batch on the original bank
@@ -81,9 +83,7 @@ lemma nativeBatchReuse_resourcePool_le (path : (code base N sameWires originalCe
   exact add_le_add
     (ShorStyle.Canonical.Sampler.Retained.samplerRetained_pool_le
       (model := RuntimeRound.model) base N path.1)
-    (RuntimeRepetition.shortDLP_runtimeRepetition_resourcePool_le
-      (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-      (parameterUnit (N := N)) (parameterTarget (N := N))
+    (ProductDispatch.Repetition.codeFrom_pool_le N
       (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
       (parameter base N) (cells base N originalCells) 16 path.2)
 
@@ -93,9 +93,7 @@ lemma nativeBatchReuse_unitDepth_le (path : (code base N sameWires originalCells
   Nat.add_le_add
     (ShorStyle.Canonical.Sampler.Retained.samplerRetained_unit_depth_le
       (model := RuntimeRound.model) base N path.1)
-    (RuntimeRepetition.shortDLP_runtimeRepetition_unitDepth_le
-      (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-      (parameterUnit (N := N)) (parameterTarget (N := N))
+    (ProductDispatch.Repetition.codeFrom_unitDepth_le N
       (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
       (parameter base N) (cells base N originalCells) 16 path.2)
 
@@ -110,9 +108,7 @@ lemma nativeBatchReuse_resident_le (path : (code base N sameWires originalCells)
   · exact (ShorStyle.Canonical.Sampler.Retained.samplerRetained_resident_le
       (model := RuntimeRound.model) base N path.1).trans
         (samplerSpaceBound (modulusBits N) (measurementBits N) _)
-  · have repeated := RuntimeRepetition.shortDLP_runtimeRepetition_resident_le
-      (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-      (parameterUnit (N := N)) (parameterTarget (N := N))
+  · have repeated := ProductDispatch.Repetition.codeFrom_resident_le N
       (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
       (parameter base N) (cells base N originalCells) 16 path.2
     have sampled := ShorStyle.Canonical.Sampler.Retained.samplerRetained_context_resident base N
@@ -135,9 +131,7 @@ lemma nativeBatchReuse_auxiliary_le (path : (code base N sameWires originalCells
   · exact (ShorStyle.Canonical.Sampler.Retained.samplerRetained_auxiliary_le
       (model := RuntimeRound.model) base N path.1).trans
         (samplerSpaceBound (modulusBits N) (measurementBits N) _)
-  · have repeated := RuntimeRepetition.shortDLP_runtimeRepetition_auxiliary_le
-      (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-      (parameterUnit (N := N)) (parameterTarget (N := N))
+  · have repeated := ProductDispatch.Repetition.codeFrom_auxiliary_le N
       (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
       (parameter base N) (cells base N originalCells) 16 path.2
     have sampled := ShorStyle.Canonical.Sampler.Retained.samplerRetained_context_auxiliary base N

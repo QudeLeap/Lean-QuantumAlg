@@ -55,9 +55,9 @@ lemma program_apply_encoded_ket (prepare select : UnitaryCircuit AlgorithmGate.m
   rw [program, PredicateCompute.program, UnitaryCircuit.applyNormalized_seq,
     prepareActual.apply_encoded_ket, UnitaryCircuit.applyNormalized_seq, selectActual]
   cases selected
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     exact PredicateCompute.restore prepare prepared environment prepareActual state
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [← commute]
     exact PredicateCompute.restore prepare prepared environment prepareActual
       (Word.xorConstantStep output constant state)

@@ -93,9 +93,9 @@ lemma gidneyComparisonGates_step (width : Nat) (pivot : Fin (2 ^ width + 1))
     (state : Registers width) :
     stepList (comparisonGates width pivot) state = comparisonOutput pivot.val state := by
   by_cases zero : pivot.val = 0
-  · rw [comparisonGates, if_pos zero, zero]
+  · rw [comparisonGates, ite_eq_left zero, zero]
     exact (gidneyComparison_zero width state).symm
-  · rw [comparisonGates, if_neg zero]
+  · rw [comparisonGates, ite_eq_right zero]
     exact gidneyPositiveComparisonGates_step width pivot.val (by omega)
       (by have := pivot.isLt; omega) state
 

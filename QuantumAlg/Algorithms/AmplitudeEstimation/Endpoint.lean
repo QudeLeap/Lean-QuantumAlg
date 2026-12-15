@@ -30,6 +30,13 @@ import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Measure.Distribution
 import all QuantumAlg.Util.Real.PeriodicSinSq
+import all QuantumAlg.Algorithms.AmplitudeEstimation.Endpoint.Size
+import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Layout
+import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Resources
+import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.LiteralCounts
+import all QuantumAlg.Primitives.QFT.Native.Size
+import all QuantumAlg.Primitives.QFT.Source.Size
+import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-!
 # Complete native prepared-state amplitude estimation
@@ -89,21 +96,62 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 -/
 @[expose] public def problem (n : Nat) (eps η : Real) (nonnegative : 0 ≤ η) :
     Problem (model n) pre (post (selectedPhaseQubits eps η) n)
-      (.bits (selectedPhaseQubits eps η)) where
-  Witness := GeneralAmplitudeEstimationInput n
-  valid := fun environment E _ =>
-    environment.quantum = AmplitudeAmplificationSource.interpretation
-      E.source.preparation E.source.good true true ∧
-      0 < eps ∧ eps ≤ 1 ∧ 0 < η ∧ η ≤ 1
-  initialization := fun _ _ _ => True
-  accepts := fun _ E => accepts E eps
-  successLB := fun _ _ => successLB η nonnegative
-  states := fun _ _ => []
-  resources :=
-    { events := eventBudget n (selectedPhaseQubits eps η)
-      resident := spaceBudget (selectedPhaseQubits eps η) n
-      auxiliary := spaceBudget (selectedPhaseQubits eps η) n }
-  quantumTimeLimit := depthBudget (selectedPhaseQubits eps η) n
+      (.bits (selectedPhaseQubits eps η)) :=
+  let t := Nat.clog 2 (Nat.ceil (η⁻¹ / (eps / Real.pi)))
+  let total := t + ((if t = 1 ∧ 3 ≤ n then 1 else 0) + n)
+  let single := if n = 0 then 0 else if n = 1 then 2 else if n = 2 then 7 else 2 * n + 3
+  let cnot := if n = 1 then 1 else 0
+  let toffoli := if n = 2 then 1 else if n = 3 then 4 else if n = 4 then 10
+    else if 5 ≤ n then 8 * (n - 3) else 0
+  let one : Resource.Event (model n) → ResourcePool (model n) :=
+    fun event => ResourcePool.singleton (model := model n) event
+  let reflection := single • one (.gate .singleQubit) +
+    cnot • one (.gate .cnot) + toffoli • one (.gate .toffoli)
+  { Witness := GeneralAmplitudeEstimationInput n
+    valid := fun environment E _ =>
+      environment.quantum = AmplitudeAmplificationSource.interpretation
+        E.source.preparation E.source.good true true ∧
+        0 < eps ∧ eps ≤ 1 ∧ 0 < η ∧ η ≤ 1
+    initialization := fun _ _ _ => True
+    accepts := fun _ E => accepts E eps
+    successLB := fun _ _ => successLB η nonnegative
+    states := fun _ _ => []
+    resources :=
+      { events := total • one (.preparation (2 : ℕ+)) +
+          (one (.oracle .preparation) +
+            (t • one (.gate .singleQubit) +
+              ((2 ^ t - 1) • ((one (.oracle .controlledGoodReflection) +
+                one (.oracle .inversePreparation) + reflection) + one (.oracle .preparation)) +
+                ((t + 3 * t.choose 2) • one (.gate .singleQubit) +
+                  (2 * t.choose 2 + 3 * (t / 2)) • one (.gate .cnot))))) +
+          (t • one (.measurement (2 : ℕ+)) +
+            one (.classicalOperation (.nominalEncoding (.packFiniteBits t))))
+        resident := SpacePool.ofCounts [(.classicalBits, 2 * t), (.quantumSystems 2, total)]
+        auxiliary := SpacePool.ofCounts [(.classicalBits, 2 * t), (.quantumSystems 2, total)]
+        codeSize := 22 * (t * t + 4 * t + 2 * (t / 2) + 4) + 6 * t + 21 + t * (20 * n + 28) }
+    quantumTimeLimit := 1 + (1 + ((if t = 0 then 0 else 1) +
+      ((2 ^ t - 1) * (3 + (single + cnot + toffoli)) +
+        (t + 5 * t.choose 2 + (if t / 2 = 0 then 0 else 3))))) + t + 1 }
+
+private lemma events_eq (n : Nat) (eps η : Real) (nonnegative : 0 ≤ η) :
+    (problem n eps η nonnegative).resources.events =
+      eventBudget n (selectedPhaseQubits eps η) := by
+  unfold eventBudget unitaryBudget stepBudget readoutBudget Elementary.helperWidth
+  rw [ZeroReflection.controlledElementaryEventPool_eq_literals]
+  rfl
+
+private lemma space_eq (t n : Nat) :
+    spaceBudget t n = SpacePool.ofCounts [(.classicalBits, 2 * t),
+      (.quantumSystems 2, t + ((if t = 1 ∧ 3 ≤ n then 1 else 0) + n))] := by
+  ext axis
+  cases axis <;> simp [spaceBudget, SpacePool.spacePool_apply_ofCounts, Elementary.helperWidth]
+
+private lemma time_eq (n : Nat) (eps η : Real) (nonnegative : 0 ≤ η) :
+    (problem n eps η nonnegative).quantumTimeLimit =
+      depthBudget (selectedPhaseQubits eps η) n := by
+  unfold depthBudget Elementary.unitaryDepth Elementary.stepDepth
+  rw [ZeroReflection.controlledElementaryGateCount_eq_literals]
+  rfl
 
 /-- The named public execution satisfies its full independent input,
 state and resource contract for every admitted source interpretation. -/
@@ -132,17 +180,27 @@ private lemma complete_correct (n : Nat) (eps η : Real) (nonnegative : 0 ≤ η
     apply congrArg (Execution.observeBorrowed Reference)
     exact ExecutionState.executionState_mapClassical_congr_decision _ _ _ (fun _ => rfl) _ _
   · intro _environment _E _Reference _input _promised _initialized path _supported
+    rw [events_eq]
     exact le_of_eq (code_events n (selectedPhaseQubits eps η) path)
   · intro _environment _E _Reference _input _promised _initialized path _supported
-    exact code_residentSpace n (selectedPhaseQubits eps η) path
+    have bound := code_residentSpace n (selectedPhaseQubits eps η) path
+    rw [space_eq] at bound
+    exact bound
   · intro _environment _E _Reference _input _promised _initialized path _supported
-    exact code_auxiliarySpace n (selectedPhaseQubits eps η) path
+    have bound := code_auxiliarySpace n (selectedPhaseQubits eps η) path
+    rw [space_eq] at bound
+    exact bound
   · intro _environment _E _Reference _input _promised _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
+    rw [time_eq]
     exact code_depth n (selectedPhaseQubits eps η) path
+  · simpa only [problem, codeSizeLimit, QuantumFourierTransform.Native.inverseCodeSize,
+      QuantumFourierTransform.Source.codeSize, selectedPhaseQubits, precisionRadius] using
+      algorithm_codeSize_le n eps η
 
 /-- The original prepared-state amplitude-estimation problem is solved by one fixed execution
 for all source witnesses, with complete storage, joint reference preservation and native budgets. -/
+@[entrypoint precision:=[eps, η]]
 public theorem main (n : Nat) (eps η : Real) (nonnegative : 0 ≤ η) :
     ∃ candidate : Algorithm (model n) pre (post (selectedPhaseQubits eps η) n)
         (.bits (selectedPhaseQubits eps η)),

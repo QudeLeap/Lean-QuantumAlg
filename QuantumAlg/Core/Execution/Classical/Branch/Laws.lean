@@ -34,7 +34,7 @@ lemma selectClassical_comm [DecidableEq D] [DecidableEq E]
   intro label
   by_cases firstSelected : first label = left <;>
     by_cases secondSelected : second label = right <;>
-    simp only [selectClassical_block, firstSelected, secondSelected, if_true, if_false]
+    simp only [selectClassical_block, firstSelected, secondSelected, ite_true, ite_false]
 
 /-- Selection distributes over every complete density block in an admissible branch sum. -/
 lemma selectClassical_finiteSum_block_matrix [Fintype I] [DecidableEq D]
@@ -43,8 +43,8 @@ lemma selectClassical_finiteSum_block_matrix [Fintype I] [DecidableEq D]
     (((finiteSum states total).selectClassical read selected).block label).matrix =
       ∑ index, (((states index).selectClassical read selected).block label).matrix := by
   by_cases active : read label = selected
-  · simp only [selectClassical_block, active, if_true, finiteSum_block_matrix]
-  · simp only [selectClassical_block, active, if_false, DensityOperator.zero_matrix,
+  · simp only [selectClassical_block, active, ite_true, finiteSum_block_matrix]
+  · simp only [selectClassical_block, active, ite_false, DensityOperator.zero_matrix,
       Finset.sum_const_zero]
 
 end

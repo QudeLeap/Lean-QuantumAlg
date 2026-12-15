@@ -52,10 +52,9 @@ lemma scaled_lt_capacity (count : Nat) (input : CInputRef ctx (.unsignedWord sou
   have productFits : (store.read input).toNat * 2 ^ count < 2 ^ (sourceWidth + count) := by
     rw [pow_add]
     exact Nat.mul_lt_mul_of_pos_right sourceFits (by positivity)
-  have widthFits : 2 ^ (sourceWidth + count) ≤ 2 ^ width := by
-    gcongr
-    omega
-  exact productFits.trans_le widthFits
+  have widthFits : 2 ^ (sourceWidth + count) ≤ 2 ^ width :=
+    Nat.pow_le_pow_right (by decide) capacity
+  exact lt_of_lt_of_le productFits widthFits
 
 end Descriptor
 

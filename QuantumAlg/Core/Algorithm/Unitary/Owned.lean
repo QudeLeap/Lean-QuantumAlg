@@ -7,9 +7,11 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Algorithm.Unitary.Endpoint
-public import QuantumAlg.Core.Execution.Context.Layout.Unitary
+public import QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Base.Accounting.Context
 
@@ -49,19 +51,27 @@ public def program {layout : QuantumLayout width}
     UnitaryCircuit gates oracles (context layout).quantumLayout :=
   Execution.unitaryOfEqualWires layout (context layout).quantumLayout (sameWires layout) word
 
+/-- The actual owned placement contributes one embedding node. -/
+public lemma program_size {layout : QuantumLayout width}
+    (word : UnitaryCircuit gates oracles layout) :
+    (program word).size = 1 + word.size :=
+  Execution.unitaryOfEqualWires_size layout (context layout).quantumLayout (sameWires layout) word
+
 /-- **Input.** An arbitrary normalized state on the supplied owned quantum layout.
 **Output.** Every supplied system, transformed by the specified operator.
-**Resource budget.** Independent event and quantum time limits; exactly the supplied live layout.
+**Resource budget.** Independent event, static size and time limits;
+exactly the supplied live layout.
 **Success.** Exact action on the full joint state, including any external reference.
 **Source.** Complete-state unitary execution and equal-physical-wire placement. -/
 public def problem {layout : QuantumLayout width}
     (operator : oracles.Interpretation → UnitaryOperator layout.register)
-    (events : ResourcePool (.quantum gates oracles)) (limit : Nat) :
+    (events : ResourcePool (.quantum gates oracles)) (limit sizeLimit : Nat) :
     Problem (.quantum gates oracles) (context layout) (context layout) .unit :=
   UnitaryExecution.problem (fun environment => target (operator environment))
     { events := events
       resident := SpacePool.ofQuantumLayout layout
-      auxiliary := SpacePool.ofQuantumLayout layout }
+      auxiliary := SpacePool.ofQuantumLayout layout
+      codeSize := sizeLimit }
     limit
 
 /-- Complete output of the actual placed native construction. -/
@@ -70,15 +80,17 @@ public def algorithm {layout : QuantumLayout width} (word : UnitaryCircuit gates
   UnitaryExecution.algorithm (program word)
 
 /-- Exact operator equality and native bounds certify the whole owned-interface execution. -/
+@[entrypoint_exempt "Certifies a supplied circuit from its operator equality and resource bounds."]
 public theorem main {layout : QuantumLayout width}
     (operator : oracles.Interpretation → UnitaryOperator layout.register)
-    (events : ResourcePool (.quantum gates oracles)) (limit : Nat)
+    (events : ResourcePool (.quantum gates oracles)) (limit sizeLimit : Nat)
     (word : UnitaryCircuit gates oracles layout)
     (same : ∀ environment, word.matrix environment = operator environment)
     (cost : word.eventCost ≤ events)
-    (depth : word.evaluatedEventDepth (fun _ => 1) ≤ limit) :
-    Algorithm.Solves (algorithm word) (problem operator events limit) := by
-  apply UnitaryExecution.main
+    (depth : word.evaluatedEventDepth (fun _ => 1) ≤ limit)
+    (staticSize : 2 + word.size ≤ sizeLimit) :
+    Algorithm.Solves (algorithm word) (problem operator events limit sizeLimit) := by
+  apply UnitaryExecution.algorithm_solves
   · intro environment
     rw [program, Execution.unitaryOfEqualWires_matrix, same]
     rfl
@@ -90,6 +102,9 @@ public theorem main {layout : QuantumLayout width}
   · simp only [context, RuntimeCtx.auxiliarySpace_addOwnedLayout,
       RuntimeCtx.auxiliarySpace_empty, add_zero, le_refl]
   · exact (DepthExpr.depthEval_mono Resource.Event.quantumDuration_le_one _).trans depth
+  · change 1 + (program word).size ≤ sizeLimit
+    rw [program_size]
+    omega
 
 end
 end QuantumAlg.UnitaryExecution.Owned

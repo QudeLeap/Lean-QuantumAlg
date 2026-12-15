@@ -46,12 +46,8 @@ def resetRecord (store : Store ctx)
       (resultReadouts physical sameWires frame.result output)).Path) :
     Store ctx × (measuredResetWordCircuit (oracles := .empty) (services := services)
       physical sameWires frame.result frame.resultDistinct output mask).Path :=
-  let measured := Circuit.writeMeasurementPath (gates := AlgorithmGate.model) (oracles := .empty)
-    (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
-    (resultReadouts physical sameWires frame.result output) store path
-  let packed := MaskParity.instructionStep (oracles := .empty) (services := services)
-    (resultPackOp output mask) measured
-  (packed.1, ((), (path, (packed.2, ⟨packed.1.read (.storage mask.toCStorageRef), ()⟩))))
+  measuredWordStep (oracles := .empty) (services := services) physical sameWires
+    frame.result frame.resultDistinct output mask store path
 
 /-- Every outcome retains its actual reset path and subsequent paid-restoration path. -/
 def record (store : Store ctx)

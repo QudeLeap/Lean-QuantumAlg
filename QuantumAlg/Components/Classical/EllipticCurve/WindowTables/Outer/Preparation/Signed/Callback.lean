@@ -18,10 +18,10 @@ open QuantumAlg.ClassicalAlgorithms.EllipticCurve
 open QuantumAlg.ClassicalRoutines.Modular.NativePower
 
 noncomputable section
-variable {kind : ProblemKind} {ctx : RuntimeCtx kind} {width : Nat}
+variable {kind : ProblemKind} {ctx : RuntimeCtx kind} {width baseCount : Nat}
 
 /-- The four declared constant cells are outside all six table outputs. -/
-lemma outputFree_constant (frame : Frame ctx width) (index : Fin 10)
+lemma outputFree_constant (frame : Frame ctx width (2 * (baseCount + 1))) (index : Fin 10)
     (lower : 4 ≤ index.val) (upper : index.val < 8)
     {shape : CShape} (observed : CInputRef ctx shape)
     (support : observed.storageKeys = [frame.keyAt index]) :
@@ -49,7 +49,7 @@ attribute [local irreducible] callbackRecord callbackStore
 
 /-- The actual callback preserves all constants from its post-initialization source Store. -/
 lemma callback_constants {outer inner : RuntimeCtx model.kind}
-    (frame : Frame outer width) (curve : CurveSpec width)
+    (frame : Frame outer width (2 * (baseCount + 1))) (curve : CurveSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)
@@ -79,7 +79,7 @@ lemma callback_constants {outer inner : RuntimeCtx model.kind}
 
 /-- The two family values and constants refer to the actual caller Store after lexical release. -/
 lemma callback_restricted_post {outer inner : RuntimeCtx model.kind}
-    (frame : Frame outer width) (curve : CurveSpec width)
+    (frame : Frame outer width (2 * (baseCount + 1))) (curve : CurveSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)

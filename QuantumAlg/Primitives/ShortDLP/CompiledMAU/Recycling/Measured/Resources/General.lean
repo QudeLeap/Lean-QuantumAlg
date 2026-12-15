@@ -7,15 +7,23 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Resources.General
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.BankReset
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Context
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.ResourceBounds
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.SuffixResources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Budget
 
 /-!
-# Full-domain native event bounds of the same actual measured recycling round
+# Full-domain native event bounds of the original measured exponents
 
 The independent parity-independent multiplier pool is propagated through
-the unchanged H/arithmetic/feedback/H/MZ-reset chronology, both exponent
-streams, paid packing and complete reset/reload. The program syntax is
-unchanged and no modulus parity is required [G25, main.tex:199-295,354-360].
+the original H/arithmetic/feedback/H/MZ-reset chronology and both exponent streams.
+The round budget includes paid packing and complete reset/reload without a parity hypothesis
+[G25, main.tex:199-295,354-360].
 -/
 
 namespace QuantumAlg.ShortDLP.CompiledMAU.Recycling.Measured.Resources.General
@@ -130,37 +138,6 @@ lemma measuredGeneralMember_events (wide : 2 ≤ width) (modulus : BitVec width)
   refine full.trans_eq ?_
   simp only [memberBudget, resultBits, add_nsmul]
   ac_rfl
-
-/-- The same actual complete round obeys the general cap for every original parameter value. -/
-lemma measuredGeneralRound_events {shape : CShape}
-    (parameter : CInputRef (GeneralCtx base noQuantum m ell width) shape)
-    (wide : 2 ≤ width) (modulus : BitVec width)
-    (generator target : shape.Value → (ZMod modulus.toNat)ˣ)
-    (result : CWriteRef (GeneralCtx base noQuantum m ell width) (.bits (resultBits m ell)))
-    (path : (Round.code base noQuantum m ell width parameter wide modulus
-      generator target result).Path) :
-    (Round.code base noQuantum m ell width parameter wide modulus
-      generator target result).resourcePool path ≤ roundBudget m ell width modulus.toNat := by
-  have selected :
-      (Round.selected base noQuantum m ell width parameter wide modulus
-        generator target).resourcePool path.1.1 ≤ memberBudget m ell width := by
-    change (Circuit.embed (allowAllocation := true)
-      (ContextEmbedding.identity (GeneralCtx base noQuantum m ell width))
-      (member base noQuantum m ell width wide modulus (generator path.1.1.1)
-        (target path.1.1.1))).resourcePool path.1.1.2 ≤ _
-    rw [Circuit.resourcePool_embed]
-    exact measuredGeneralMember_events base noQuantum m ell width wide modulus
-      (generator path.1.1.1) (target path.1.1.1) path.1.1.2
-  have packing := Round.measuredRound_packing_events base noQuantum m ell width result path.1.2
-  have restart := Round.measuredRound_restart_events base noQuantum m ell width modulus path.2
-  have sampled :
-      (Round.sampled base noQuantum m ell width parameter wide modulus
-        generator target result).resourcePool path.1 ≤
-          memberBudget m ell width + Round.packingBudget m ell := by
-    simpa only [Round.sampled, Circuit.resourcePool, Circuit.eventTrace,
-      ResourcePool.ofList_append] using add_le_add selected packing.le
-  simpa only [Round.code, roundBudget, Circuit.resourcePool, Circuit.eventTrace,
-    ResourcePool.ofList_append] using add_le_add sampled restart
 
 end
 

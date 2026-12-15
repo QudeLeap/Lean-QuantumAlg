@@ -27,15 +27,18 @@ public def IsLocal : {allowAllocation : Bool} → {model : ExecutionModel} → {
   | _, _, _, _, .classical _ => False
   | _, _, _, _, .classicalQuery _ => False
   | _, _, _, _, .unitary _ => True
+  | _, _, _, _, .operandGate _ => True
+  | _, _, _, _, .wordQuery _ => True
   | _, _, _, _, .measureZ _ _ => True
   | _, _, _, _, .retain _ _ _ _ => False
   | _, _, _, _, .prepareZero _ _ _ _ _ => False
   | _, _, _, _, .seq first second => IsLocal first ∧ IsLocal second
-  | _, _, _, _, .branch _ body => ∀ value, IsLocal (body value)
+  | _, _, _, _, .ifBit _ first second => IsLocal first ∧ IsLocal second
+  | _, _, _, _, .ifOutcome _ _ first second => IsLocal first ∧ IsLocal second
   | _, _, _, _, .iterate _ body => IsLocal body
   | _, _, _, _, .workspace _ _ _ _ _ => False
   | _, _, _, _, .embed _ _ => False
-  | _, _, _, _, .ownedLayoutView _ _ => False
+  | _, _, _, _, .quantumLayoutView _ _ => False
   | _, _, _, _, .parallelClassical _ _ _ _ => False
   | _, _, _, _, .parallelQuantum _ _ _ _ => False
 
@@ -44,14 +47,14 @@ public lemma isLocal_endpoints {allowAllocation : Bool} {model : ExecutionModel}
     RuntimeCtx model.kind}
     (code : Circuit model pre post allowAllocation) (supported : IsLocal code) : pre = post := by
   induction code with
-  | id | unitary | measureZ => rfl
+  | id | unitary | operandGate | wordQuery | measureZ => rfl
   | classical | classicalQuery | retain | prepareZero | workspace
-  | embed | ownedLayoutView | parallelClassical | parallelQuantum =>
+  | embed | quantumLayoutView | parallelClassical | parallelQuantum =>
       exact False.elim supported
   | seq first second firstIH secondIH =>
       exact (firstIH supported.1).trans (secondIH supported.2)
-  | branch input body bodyIH =>
-      exact bodyIH (CShape.initialValue _) (supported _)
+  | ifBit _ _ _ firstIH _ => exact firstIH supported.1
+  | ifOutcome _ _ _ _ firstIH _ => exact firstIH supported.1
   | iterate => rfl
 
 end QuantumAlg.Circuit

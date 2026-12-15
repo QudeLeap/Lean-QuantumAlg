@@ -14,11 +14,13 @@ public import QuantumAlg.Algorithms.OrderFinding.Oracle.Canonical
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Projections
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.GateCounts
+public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Counts
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.ClassicalCounts
 public import QuantumAlg.Util.Nat.ChooseTwo
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
 import all QuantumAlg.Algorithms.OrderFinding.Probability
 import all QuantumAlg.Util.Order.Finding
 import all QuantumAlg.Util.Classical.OrderRecovery
@@ -27,8 +29,8 @@ import all QuantumAlg.Util.Classical.OrderRecovery
 # General order finding on signed inputs and canonical register widths
 
 The mathematical integer base is represented by its canonical residue in the
-original borrowed input cell. Both widths are fixed by the modulus, so the
-source window and the complete resource bounds need no extra access premise.
+original borrowed input cell, alongside the supplied modulus. Both widths are fixed
+by the modulus, so the source window and the complete resource bounds need no extra access premise.
 -/
 
 namespace QuantumAlg.OrderFinding.ShorSourceJoint.SourceNativeEndpoint.Canonical
@@ -39,13 +41,13 @@ noncomputable section
 public lemma valid_iff {N : Nat} (modulus : 2 ≤ N) (x : Int)
     (environment : (Sampling.Native.model (phaseWidth N) (targetWidth N)).Environment)
     (order : Nat)
-    (state : ExecutionState (Execution.Store (pre (targetWidth N)))
-      (pre (targetWidth N)).register) :
+    (state : ExecutionState (Execution.Store (SourceRuntimeEndpoint.inputContext (targetWidth N)))
+      (SourceRuntimeEndpoint.inputContext (targetWidth N)).register) :
     (problem modulus x).valid environment order state ↔
       ∃ hinput : OrderFinding.Input N (x : ZMod N).val order,
         environment.quantum = OrderFinding.Native.interpretation
           (sourceAccess (modulusSpec modulus) (x : ZMod N).val (phaseWidth N)) ∧
-        HasCanonicalBase hinput
+        SourceRuntimeEndpoint.SourceInputs hinput
           (sourceAccess (modulusSpec modulus) (x : ZMod N).val (phaseWidth N)) state := by
   constructor
   · rintro ⟨hinput, same, base, _⟩
@@ -60,7 +62,10 @@ public lemma canonicalOrderFinding_problem_successLB {N : Nat}
     (environment : (Sampling.Native.model (phaseWidth N) (targetWidth N)).Environment)
     (order : Nat) :
     ((problem modulus x).successLB environment order).value =
-      ENNReal.ofReal ((Nat.totient order : Real) / (3 * (order : Real))) := rfl
+      ENNReal.ofReal ((Nat.totient order : Real) / (3 * (order : Real))) := by
+  change (SourceRuntimeEndpoint.successLB order).value = _
+  unfold SourceRuntimeEndpoint.successLB orderFindingOutputSuccessLowerBound
+  rfl
 
 /-- The canonical-width execution satisfies the entire independent specification. -/
 public lemma canonicalOrderFinding_algorithm_solves {N : Nat}
@@ -72,7 +77,7 @@ public lemma canonicalOrderFinding_algorithm_solves {N : Nat}
 public lemma canonicalOrderFinding_accepts_iff {N r : Nat} {x : Int}
     (hinput : OrderFinding.Input N (x : ZMod N).val r)
     (environment : (Sampling.Native.model (phaseWidth N) (targetWidth N)).Environment)
-    (before : Execution.Store (pre (targetWidth N)))
+    (before : Execution.Store (SourceRuntimeEndpoint.inputContext (targetWidth N)))
     (word : Fin (2 ^ (phaseWidth N + 1))) :
     (problem hinput.modulus_ge_two x).accepts environment r
       before (.optionSome (.unsignedWord word)) ↔ word.val = r := by
@@ -115,15 +120,13 @@ public lemma canonicalOrderFinding_algorithm_classicalOperations_le {N : Nat}
     (modulus : 2 ≤ N) (path : (algorithm modulus).run.code.Path) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       ((algorithm modulus).run.code.resourcePool path) ≤
-      12 * (phaseWidth N) ^ 2 + 4 * targetWidth N * phaseWidth N +
-        64 * phaseWidth N + 4 * targetWidth N + 57 := by
+      12 * (phaseWidth N) ^ 2 + 62 * phaseWidth N + 55 := by
   have bounded := generalOrderFinding_algorithm_classicalOperations_le
     (modulusSpec modulus) (phaseWidth N) path
   have formula :
       4 * (phaseWidth N + 1) + 5 +
-          2 * (phaseWidth N + 1) * (2 * targetWidth N + 18 + 6 * (phaseWidth N + 1)) =
-        12 * (phaseWidth N) ^ 2 + 4 * targetWidth N * phaseWidth N +
-          64 * phaseWidth N + 4 * targetWidth N + 57 := by ring
+          2 * (phaseWidth N + 1) * (17 + 6 * (phaseWidth N + 1)) =
+        12 * (phaseWidth N) ^ 2 + 62 * phaseWidth N + 55 := by ring
   exact bounded.trans_eq formula
 
 /-- The actual canonical-width execution has the stated query and standard gate counts. -/

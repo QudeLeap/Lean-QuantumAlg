@@ -8,100 +8,108 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
 public import QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Success
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Restoration
+import QuantumAlg.Util.Entrypoint.Bootstrap
+import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Endpoint
+import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Resources
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Space
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
+import all QuantumAlg.Algorithms.OrderFinding.Native.Size
+import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Depth
+import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Size
+import all QuantumAlg.Components.Classical.TerminalDecode.Resources
+import all QuantumAlg.Primitives.QFT.Native.Size
+import all QuantumAlg.Primitives.QFT.Source.Size
+import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
 
-/-!
-# Complete native exact-dyadic order finding
-
-One connected source sampler and stored-bit decoder meet the independent
-exact-grid specification, with actual Born success, borrowed restoration, and
-pathwise event, depth and space bounds.
--/
+/-! # Complete exact-grid output from the stored-input implementation -/
 
 namespace QuantumAlg.OrderFinding.Exact.NativeEndpoint
 
 noncomputable section
 
-local instance {α : Type} : DecidableEq α := Classical.decEq α
+open Execution
 
-/-- The public result is produced by the connected native source and decoder. -/
-public def algorithm (t width : Nat) :
-    Algorithm (Sampling.Native.model t width)
-      Sampling.Native.pre (post t width) (.unsignedWord t) where
-  run := run t width
+/-- **Input.** The actual modulus and canonical base are borrowed at the stated
+capacity. The source order divides the positive phase register's cardinality.
 
-private lemma actual_success {N x t width r : Nat}
-    (access : ModExpOracleAccess N x t width)
-    (hinput : OrderFinding.Input N x r) (dyadic : r ∣ 2 ^ t)
-    {Reference : Register}
-    (input : Execution.OracleInput
-      (Sampling.Native.model t width).classicalOracles Sampling.Native.pre Reference) :
-    ((run t width).relationalDistribution (Sampling.Native.environment access) input).toOuterMeasure
-      {pair | SuccessfulOutcome r pair.2} = 1 := by
-  have projection :
-      ((run t width).relationalDistribution (Sampling.Native.environment access)
-        input).toOuterMeasure
-          {pair | SuccessfulOutcome r pair.2} =
-        ((run t width).outputDistribution (Sampling.Native.environment access) input).toOuterMeasure
-          {output | SuccessfulOutcome r output} := by
-    simp only [AlgorithmRun.relationalDistribution, AlgorithmRun.outputDistribution,
-      PMF.toOuterMeasure_map_apply]
-    rfl
-  rw [projection]
-  exact successProbability_eq_one access hinput dyadic input
+**Output.** The actual retained unsigned phase lies on the exact order grid.
 
-/-- The named public execution satisfies its full independent input,
-state and resource contract. -/
-public lemma algorithm_solves (N x t width : Nat) :
+**Resource budget.** The original sampler and paid decoder keep their native
+counts and depths. The supplied words are included in resident storage and
+the fixed circuit has an independent static size allowance.
+
+**Success.** The real measured index lies on the exact grid with probability one.
+
+**Source.** [dW19, qcnotes.tex:2243-2251]. -/
+@[expose] public def problem (N x t width : Nat) :
+    Problem (Sampling.Native.Framed.model t width)
+      (Runtime.inputContext width) (Runtime.resultContext t width)
+      (.unsignedWord t) where
+  Witness := Witness N x t width
+  valid := fun environment witness state =>
+    ∃ source : OrderFinding.Input N x witness.order,
+      Runtime.SourceInputs source witness.access state ∧
+      environment.quantum = OrderFinding.Native.interpretation witness.access ∧
+      0 < t ∧ witness.order ∣ 2 ^ t
+  initialization := fun _ _ _ => True
+  accepts := fun _ witness _ output => SuccessfulOutcome witness.order output
+  successLB := fun _ _ => ⟨1, le_rfl⟩
+  states := fun _ _ => []
+  resources :=
+    { events :=
+        let model := Sampling.Native.Framed.model t width
+        (t + width) • ResourcePool.singleton (model := model) (.preparation (2 : ℕ+)) +
+          ((2 * t + 3 * t.choose 2) • ResourcePool.singleton (model := model)
+              (.gate AlgorithmGate.Coordinate.singleQubit) +
+            (2 * t.choose 2 + 3 * (t / 2)) • ResourcePool.singleton (model := model)
+              (.gate AlgorithmGate.Coordinate.cnot) +
+            ResourcePool.singleton (model := model) (.oracle UnitarySource.Coordinate.ordinary)) +
+          (t • ResourcePool.singleton (model := model) (.measurement (2 : ℕ+)) +
+            ResourcePool.singleton (model := model)
+              (.classicalOperation
+                (Resource.ClassicalOpLabel.nominalEncoding (.packFiniteBits t)))) +
+          ResourcePool.scale t
+            (ResourcePool.singleton (model := model)
+                (.classicalOperation (Resource.ClassicalOpLabel.wordUnary .shiftLeft t)) +
+              ResourcePool.singleton (model := model)
+                (.classicalOperation (Resource.ClassicalOpLabel.wordUnary .increment t)))
+      resident := SpacePool.ofCounts (kind := .quantum)
+        [(.quantumSystems 2, t + width), (.classicalBits, 3 * t + 2 * width + 1)]
+      auxiliary := SpacePool.ofCounts (kind := .quantum)
+        [(.quantumSystems 2, t + width), (.classicalBits, 3 * t)]
+      codeSize :=
+        22 * (t * t + 4 * t + 2 * (t / 2) + 4) + 2 * t + 6 + 4 * t + 12 + 6 * t + 4 }
+  quantumTimeLimit :=
+    (if t + width = 0 then 0 else 1) +
+      ((if t = 0 then 0 else 1) + 1 +
+        (t + 5 * t.choose 2 + (if t / 2 = 0 then 0 else 3))) + t + 1 + 2 * t
+
+/-- The literal capacity ledgers preserve the correctness of the very same stored-input run. -/
+private lemma complete_correct (N x t width : Nat) :
     Algorithm.Solves (algorithm t width) (problem N x t width) := by
-  constructor
-  · intro environment witness Reference input valid _initialized
-    rcases valid with ⟨same, _positiveWidth, hinput, dyadic⟩
-    have canonical := Sampling.Native.environment_eq_of_quantum witness.access environment same
-    subst environment
-    simp only [Algorithm.relationalDistribution, algorithm]
-    exact le_of_eq (actual_success witness.access hinput dyadic input).symm
-  · intro _environment _witness _Reference _input _valid _initialized requirement present
-    exact False.elim (List.not_mem_nil present)
-  · intro environment _witness Reference input _valid _initialized
-    have restored := code_borrowedRestored t width environment
-      (input.state.mapClassical (fun value => (value.1, (value.2, value.1))))
-    have history := Execution.observeBorrowed_mapClassical input.state
-      (fun value => (value.1, (value.2, value.1))) (fun _ => rfl)
-    change (code t width).BorrowedRestored Reference input.state
-      ((code t width).execute environment Reference
-        (input.state.mapClassical (fun value => (value.1, (value.2, value.1)))))
-    unfold Circuit.BorrowedRestored at restored ⊢
-    rw [restored]
-    refine Eq.trans ?_ history
-    apply congrArg (Execution.observeBorrowed Reference)
-    exact ExecutionState.executionState_mapClassical_congr_decision _ _ _
-      (fun _ => rfl) _ _
-  · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact code_events_le t width path
-  · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact code_resident_le t width path
-  · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact code_auxiliary_le t width path
-  · intro _environment _witness _Reference _input _valid _initialized path _supported
-    apply (Circuit.quantumTime_le_unitDepth _ _).trans
-    exact code_depth_le t width path
+  have previous := Runtime.algorithm_solves N x t width
+  refine
+    { success := previous.success
+      states := previous.states
+      borrowed := previous.borrowed
+      events := previous.events
+      resident := ?_
+      auxiliary := ?_
+      time := previous.time
+      codeSize := previous.codeSize }
+  · intro environment witness reference input valid initialized path supported
+    have bounded := previous.resident environment witness reference input valid initialized
+      path supported
+    exact bounded.trans_eq (residentAllowance_literal t width)
+  · intro environment witness reference input valid initialized path supported
+    have bounded := previous.auxiliary environment witness reference input valid initialized
+      path supported
+    exact bounded.trans_eq (auxiliaryAllowance_literal t width)
 
-/-- One fixed source and decoder solve every admitted exact dyadic source interpretation. -/
+/-- Exact-grid correctness includes the declared oracle and the two actual source inputs. -/
+@[entrypoint]
 public theorem main (N x t width : Nat) :
-    ∃ candidate : Algorithm (Sampling.Native.model t width)
-        Sampling.Native.pre (post t width) (.unsignedWord t),
-      Algorithm.Solves candidate (problem N x t width) :=
-  ⟨algorithm t width, algorithm_solves N x t width⟩
+    ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate (problem N x t width) :=
+  ⟨algorithm t width, complete_correct N x t width⟩
 
 end
 

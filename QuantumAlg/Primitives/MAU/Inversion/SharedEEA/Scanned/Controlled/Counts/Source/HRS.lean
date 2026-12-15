@@ -78,15 +78,15 @@ lemma oneDirtyCount_eq (width : Nat) (constant : Fin (2 ^ width))
   induction width using Nat.strong_induction_on with
   | h width inductionHypothesis =>
       by_cases base : width ≤ 1
-      · rw [hrsOneDirty_native_count, if_pos base]
+      · rw [hrsOneDirty_native_count, ite_eq_left base]
         conv_rhs => rw [oneDirtyCount]
-        rw [dif_pos base]
+        rw [dite_eq_left base]
       · have decrease := hrsSplit_decreases width (by omega)
-        rw [hrsOneDirty_native_count, if_neg base, hrsRecursiveBridge_native_count,
+        rw [hrsOneDirty_native_count, ite_eq_right base, hrsRecursiveBridge_native_count,
           hrsControlledBorrowedIncrement_native_count, carryCount_eq,
           inductionHypothesis _ decrease.1, inductionHypothesis _ decrease.2]
         conv_rhs => rw [oneDirtyCount]
-        rw [dif_neg base]
+        rw [dite_eq_right base]
         rfl
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledCounts

@@ -76,11 +76,11 @@ private lemma projector_tensor_reference (wire : Fin ctx.systemCount)
   by_cases physical : row.1 = column.1
   · by_cases reference : row.2 = column.2
     · have same : row = column := Prod.ext physical reference
-      simp only [if_pos same, if_pos physical, if_pos reference, mul_one]
+      simp only [ite_eq_left same, ite_eq_left physical, ite_eq_left reference, mul_one]
     · have different : row ≠ column := fun same => reference (congrArg Prod.snd same)
-      simp only [if_neg different, if_pos physical, if_neg reference, mul_zero]
+      simp only [ite_eq_right different, ite_eq_left physical, ite_eq_right reference, mul_zero]
   · have different : row ≠ column := fun same => physical (congrArg Prod.fst same)
-    simp only [if_neg different, if_neg physical, zero_mul]
+    simp only [ite_eq_right different, ite_eq_right physical, zero_mul]
 
 private lemma tensor_referenceLift {Local Reference : Register} (operator : HilbertOperator Local) :
     operator ⊗ₖ (1 : HilbertOperator Reference) = Execution.Instrument.referenceLift Reference
@@ -88,8 +88,8 @@ private lemma tensor_referenceLift {Local Reference : Register} (operator : Hilb
   ext row column
   rw [Matrix.kroneckerMap_apply]
   by_cases same : row.2 = column.2
-  · simp only [Execution.Instrument.referenceLift, Matrix.one_apply, if_pos same]
-  · simp only [Execution.Instrument.referenceLift, Matrix.one_apply, if_neg same]
+  · simp only [Execution.Instrument.referenceLift, Matrix.one_apply, ite_eq_left same]
+  · simp only [Execution.Instrument.referenceLift, Matrix.one_apply, ite_eq_right same]
 
 /-- The same local correction follows the actual measured fiber projector. -/
 def resetLocalOperator (wire : Fin ctx.systemCount)
@@ -138,7 +138,7 @@ lemma window_sourceReset_local_blocks (wire : Fin ctx.systemCount)
   intro outcome _
   by_cases recorded : QuditShift.Recorded.record (operations := operations) (services := services)
       wire output realizations original outcome = result
-  · simp only [if_pos recorded]
+  · simp only [ite_eq_left recorded]
     rw [ExecutionState.measureZ_block]
     let projector : HilbertOperator (ctx.register.prod Reference) :=
       ZMeasurement.projector (R := ctx.register.prod Reference)
@@ -148,7 +148,7 @@ lemma window_sourceReset_local_blocks (wire : Fin ctx.systemCount)
     dsimp only [projector]
     rw [← window_sourceReset_referenceLift]
     simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
-  · simp only [if_neg recorded]
+  · simp only [ite_eq_right recorded]
 
 /-- The actual MZ/same-cell correction commutes with every external-reference unitary. -/
 lemma window_sourceReset_reference_unitary (wire : Fin ctx.systemCount)

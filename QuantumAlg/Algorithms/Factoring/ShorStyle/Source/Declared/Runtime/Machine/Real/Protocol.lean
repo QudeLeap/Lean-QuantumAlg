@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.State
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Success
@@ -76,7 +77,8 @@ def countProblem (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [
   resources :=
     { events := eventEnvelope N count
       resident := base.residentSpace + additionalSpace N count
-      auxiliary := base.auxiliarySpace + additionalSpace N count }
+      auxiliary := base.auxiliarySpace + additionalSpace N count
+      codeSize := declaredMachineSize N count }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (eventEnvelope N count)
 
@@ -88,7 +90,23 @@ def countAlgorithm (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires =
       (.option (.unsignedWord (modulusBits N))) where
   run := run base noQuantum N input count
 
-/-- Select the complete independent protocol at the real-target repetition count. -/
+/-- Declared-query factoring calibrated to a real failure target.
+
+**Input.**
+- A modulus $N > 1$, a real target $\eta > 0$ and the prescribed query interpretation.
+  The caller supplies no quantum bank. The two distinct prime factors are proof witnesses.
+**Output.**
+- Accept either prime in the optional word. Every output leaves a zero bank jointly
+  with the original reference.
+**Resource budget.**
+- The logarithmic repetition count sets the event, weighted time, resident and auxiliary
+  space and code bounds for initialization, complete attempts and the final pack.
+**Success.**
+- Require probability at least $\max(0, 1 - \eta)$. At $\eta = 1$ the count is zero.
+**Source.**
+- [Sho95, source.tex:1124-1169,1183-1245] gives the factoring reduction and sampling.
+  [dW19, qcnotes.tex:2203-2225] describes the function query used by the model.
+-/
 def problem (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
     (input : Input N) (η : Real) (positive : 0 < η) :=
   countProblem base noQuantum N input (repetitionCount N η) η positive

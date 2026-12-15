@@ -61,7 +61,7 @@ lemma program_xor_count (parity : CWriteRef ctx .bit)
       (.classicalOperation (.bit .xor))
       ((program parity inputs).resourcePool path) = inputs.length + 1 := by
   rw [Circuit.resourcePool, program_eventTrace, ResourcePool.count_ofList, List.count_replicate]
-  simp only [beq_self_eq_true, if_true]
+  simp only [beq_self_eq_true, ite_true]
 
 /-- Native classical processing consumes no quantum-duration step in the selected schedule. -/
 lemma foldProgram_quantumTime (parity : CWriteRef ctx .bit)

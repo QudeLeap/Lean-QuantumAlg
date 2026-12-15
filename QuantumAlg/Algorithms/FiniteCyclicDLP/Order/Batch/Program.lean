@@ -185,7 +185,7 @@ public lemma familyProgram_zero_amplitude (P : KnownOrderProblem G)
       intro basis
       rw [physicalIndependentState_apply]
       change (if basis = (layout P 0).zeroLabel then 1 else 0) = 1
-      rw [if_pos]
+      rw [ite_eq_left]
       funext index
       exact Fin.elim0 (Fin.cast (by simp) index)
   | succ count induction =>

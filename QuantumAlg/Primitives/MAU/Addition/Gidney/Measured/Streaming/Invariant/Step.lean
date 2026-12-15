@@ -45,23 +45,23 @@ lemma prefixInvariant_step (wide : 2 ≤ width) (count : Nat)
       change (((layout.target ⟨count, by omega⟩).get initial ^^
         (constant.getLsbD count && layout.control.get initial)) ^^
           (if 0 < count then layout.carryInto constant initial count else false)) = _
-      rw [if_pos (Nat.lt_succ_self count)]
+      rw [ite_eq_left (Nat.lt_succ_self count)]
       by_cases positive : 0 < count
-      · rw [if_pos positive]
+      · rw [ite_eq_left positive]
       · have zero : count = 0 := by omega
         have carryZero : layout.carryInto constant initial count = false := by
           rw [zero]
           rfl
-        rw [if_neg positive, carryZero]
+        rw [ite_eq_right positive, carryZero]
     · have nextDifferent : (layout.nextCarry wide index).wire ≠
           (layout.target observed).wire := by
-        rw [nextCarry, if_pos nonfinal]
+        rw [nextCarry, ite_eq_left nonfinal]
         exact (layout.target_clean_ne _ _).symm
       rw [streamingStep_target_other layout wide constant index observed
         (by dsimp [index]; omega) nextDifferent, invariant.target]
       by_cases before : observed.val < count
-      · rw [if_pos before, if_pos (by omega : observed.val < count + 1)]
-      · rw [if_neg before, if_neg (by omega : ¬ observed.val < count + 1)]
+      · rw [ite_eq_left before, ite_eq_left (by omega : observed.val < count + 1)]
+      · rw [ite_eq_right before, ite_eq_right (by omega : ¬ observed.val < count + 1)]
   · intro observed
     by_cases active : 0 < count ∧ observed.val + 1 = count
     · have positive : 0 < index.val := active.1
@@ -70,7 +70,7 @@ lemma prefixInvariant_step (wide : 2 ≤ width) (count : Nat)
       have previous : index.val - 1 + 1 = count := by dsimp [index]; omega
       rw [← outputEq, streamingStep_dirty layout wide constant index positive, invariant.dirty,
         prefixInvariant_incoming_helper invariant, previous,
-        if_neg (Nat.lt_irrefl count), if_pos (Nat.lt_succ_self count), Bool.xor_false]
+        ite_eq_right (Nat.lt_irrefl count), ite_eq_left (Nat.lt_succ_self count), Bool.xor_false]
     · have different : 0 < index.val → index.val - 1 ≠ observed.val := by
         intro positive equal
         apply active
@@ -85,15 +85,15 @@ lemma prefixInvariant_step (wide : 2 ≤ width) (count : Nat)
         apply active
         exact ⟨by omega, equal⟩
       by_cases before : observed.val + 1 < count
-      · rw [if_pos before, if_pos (by omega : observed.val + 1 < count + 1)]
-      · rw [if_neg before, if_neg (by omega : ¬ observed.val + 1 < count + 1)]
+      · rw [ite_eq_left before, ite_eq_left (by omega : observed.val + 1 < count + 1)]
+      · rw [ite_eq_right before, ite_eq_right (by omega : ¬ observed.val + 1 < count + 1)]
   · intro helper
     by_cases next : helper.val = (count + 1) % 2
     · have helperEq : layout.clean helper = layout.nextCarry wide index := by
-        rw [nextCarry, if_pos nonfinal, carryHelper]
+        rw [nextCarry, ite_eq_left nonfinal, carryHelper]
         congr 1
         exact Fin.ext next
-      rw [helperEq, prefixInvariant_next_carry wide index nonfinal invariant, if_pos next]
+      rw [helperEq, prefixInvariant_next_carry wide index nonfinal invariant, ite_eq_left next]
     · have currentHelper : helper.val = count % 2 := by
         have boundedHelper := helper.isLt
         omega
@@ -104,11 +104,11 @@ lemma prefixInvariant_step (wide : 2 ≤ width) (count : Nat)
       rw [helperEq]
       change (layout.carryHelper index.val).get
         (wordLabel (layout.streamingStep wide constant index) current) = _
-      rw [streamingStep_incoming layout wide constant index current, if_neg next]
+      rw [streamingStep_incoming layout wide constant index current, ite_eq_right next]
       by_cases positive : 0 < count
-      · rw [if_pos positive]
+      · rw [ite_eq_left positive]
       · have zero : count = 0 := by omega
-        rw [if_neg positive, prefixInvariant_incoming_helper invariant, zero]
+        rw [ite_eq_right positive, prefixInvariant_incoming_helper invariant, zero]
         rfl
 
 end

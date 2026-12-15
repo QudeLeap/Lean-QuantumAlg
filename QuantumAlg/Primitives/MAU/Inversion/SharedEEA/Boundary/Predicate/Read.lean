@@ -59,7 +59,7 @@ private lemma quotient_get (width : Nat) (withHigh : Bool) (index : Fin width.si
     (sourceBit width withHigh (quotientIndex width withHigh index)).get state =
       state.quotientLength.getMsbD index.val := by
   rw [sourceBit_get]
-  exact if_pos index.isLt
+  exact ite_eq_left index.isLt
 
 private lemma low_get (width : Nat) (withHigh : Bool) (index : Fin width.size)
     (state : Registers width) :
@@ -73,7 +73,7 @@ private lemma low_get (width : Nat) (withHigh : Bool) (index : Fin width.size)
   change (if width.size + index.val < width.size then _
     else if width.size + index.val < 2 * width.size then
       state.shift.getMsbD (width.size + index.val - width.size) else _) = _
-  rw [if_neg afterQuotient, if_pos beforeDivisor, Nat.add_sub_cancel_left]
+  rw [ite_eq_right afterQuotient, ite_eq_left beforeDivisor, Nat.add_sub_cancel_left]
 
 private lemma divisor_get (width : Nat) (withHigh : Bool) (index : Fin width.size)
     (state : Registers width) :
@@ -89,7 +89,8 @@ private lemma divisor_get (width : Nat) (withHigh : Bool) (index : Fin width.siz
     else if 2 * width.size + index.val < 2 * width.size then _
     else if 2 * width.size + index.val < 3 * width.size then
       state.divisorLength.getMsbD (2 * width.size + index.val - 2 * width.size) else _) = _
-  rw [if_neg afterQuotient, if_neg afterLow, if_pos beforeHigh, Nat.add_sub_cancel_left]
+  rw [ite_eq_right afterQuotient, ite_eq_right afterLow, ite_eq_left beforeHigh,
+    Nat.add_sub_cancel_left]
 
 private lemma high_get (width : Nat) (index : Fin 2) (state : Registers width) :
     (sourceBit width true (highIndex width index)).get state =
@@ -103,7 +104,8 @@ private lemma high_get (width : Nat) (index : Fin 2) (state : Registers width) :
     else if 3 * width.size + index.val < 3 * width.size then _
     else (NumberTheory.SharedEEA.PaddingClock.high state.firstWord).getMsbD
       (3 * width.size + index.val - 3 * width.size)) = _
-  rw [if_neg afterQuotient, if_neg afterLow, if_neg afterDivisor, Nat.add_sub_cancel_left]
+  rw [ite_eq_right afterQuotient, ite_eq_right afterLow, ite_eq_right afterDivisor,
+    Nat.add_sub_cancel_left]
 
 /-- Exact quantum-source equality of the actual three-field and four-region zero patterns. -/
 lemma source_zero_iff (width : Nat) (withHigh : Bool) (state : Registers width) :

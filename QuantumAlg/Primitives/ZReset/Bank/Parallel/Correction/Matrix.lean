@@ -104,7 +104,7 @@ private lemma last_entry (oracles : OracleModel)
       change (Gate.singleQubitAt (lastLayout width) oracles Gate.XOp 0
         (hadamardLayer_last_dimension width)).matrix
           environment row column = Gate.XOp (row 0) (column 0)
-      rw [Gate.singleQubitAt_matrix_entry, if_pos complement, mul_one]
+      rw [Gate.singleQubitAt_matrix_entry, ite_eq_left complement, mul_one]
       congr 1
 
 /-- Parallel construction retains the exact complete product matrix on the original positions. -/
@@ -149,15 +149,15 @@ lemma layer_reset_column (oracles : OracleModel)
     if rowBits = (fun _ => 0) then 1 else 0
   simp only [entry_measured]
   by_cases zero : rowBits = (fun _ => 0)
-  · rw [if_pos zero, zero]
+  · rw [ite_eq_left zero, zero]
     simp
-  · rw [if_neg zero]
+  · rw [ite_eq_right zero]
     obtain ⟨index, different⟩ : ∃ index, rowBits index ≠ 0 := by
       by_contra allZero
       push Not at allZero
       exact zero (funext allZero)
     apply Finset.prod_eq_zero (Finset.mem_univ index)
-    exact if_neg different
+    exact ite_eq_right different
 
 /-- Arbitrary physical qubit identities preserve the same exact selected reset column. -/
 lemma program_reset_column {count : Nat} (physical : QuantumLayout count)

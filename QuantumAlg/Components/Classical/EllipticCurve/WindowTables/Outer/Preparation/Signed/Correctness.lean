@@ -20,8 +20,8 @@ open QuantumAlg.ClassicalRoutines.Modular.NativePower
 noncomputable section
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
-private lemma InputFree.outputs {kind : ProblemKind} {ctx : RuntimeCtx kind} {width : Nat}
-    (frame : Frame ctx width) {shape : CShape} (input : CInputRef ctx shape)
+private lemma InputFree.outputs {kind : ProblemKind} {ctx : RuntimeCtx kind} {width rowCount : Nat}
+    (frame : Frame ctx width rowCount) {shape : CShape} (input : CInputRef ctx shape)
     (free : InputFree frame input) : OutputFree frame.coordinates input := by
   intro key member
   simp only [List.mem_cons, List.not_mem_nil, or_false] at member
@@ -34,12 +34,13 @@ private lemma InputFree.outputs {kind : ProblemKind} {ctx : RuntimeCtx kind} {wi
   · exact free 3
 
 variable {model : ExecutionModel} [BitWord.Selected model]
-  {ctx : RuntimeCtx model.kind} {width : Nat}
+  {ctx : RuntimeCtx model.kind} {width baseCount rowCount : Nat}
 
 attribute [local irreducible] callbackRecord callbackStore Frame.initializationRecord
 
 /-- Real lexical allocation and release return all proved rows in the caller's actual Store. -/
-lemma scope_actualRecord_post (frame : Frame ctx width) (curve : CurveSpec width)
+lemma scope_actualRecord_post (frame : Frame ctx width (2 * (baseCount + 1)))
+    (curve : CurveSpec width)
     (base target : CInputRef ctx (PointShape width))
     (environment : model.Environment)
     (first second : QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.AffinePoint curve.curve)
@@ -82,7 +83,7 @@ lemma scope_actualRecord_post (frame : Frame ctx width) (curve : CurveSpec width
     baseRep targetRep constants (baseFree.outputs frame base) (targetFree.outputs frame target)
 
 /-- The actual loaders and increment establish all four constants and preserve P and Q. -/
-lemma initializedStore_post (frame : Frame ctx width) (curve : CurveSpec width)
+lemma initializedStore_post (frame : Frame ctx width 34) (curve : CurveSpec width)
     (base target : CInputRef ctx (PointShape width)) (store : Store ctx)
     (widthPositive : 0 < width)
     (baseFree : InputFree frame base) (targetFree : InputFree frame target)
@@ -101,7 +102,7 @@ lemma initializedStore_post (frame : Frame ctx width) (curve : CurveSpec width)
       (targetFree 4) (targetFree 7) (targetFree 6)
 
 /-- Paid initialization and the exact signed callback establish the complete table postcondition. -/
-lemma prepare_actualRecord_post (frame : Frame ctx width) (curve : CurveSpec width)
+lemma prepare_actualRecord_post (frame : Frame ctx width 34) (curve : CurveSpec width)
     (base target : CInputRef ctx (PointShape width)) (environment : model.Environment)
     (first second : QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.AffinePoint curve.curve)
     (order : Nat) (prime : order.Prime) (large : 3 < order)
@@ -122,14 +123,15 @@ lemma prepare_actualRecord_post (frame : Frame ctx width) (curve : CurveSpec wid
         (before.1.read (.storage frame.zero.toCStorageRef)).toNat = 0 →
         (before.1.read (.storage frame.one.toCStorageRef)).toNat = 0 →
         Constants frame curve (step before).1.1 ∧
-          pairedRows curve frame first second (step before).1.1 ∧
+          pairedRows (baseCount := 16) curve frame first second (step before).1.1 ∧
           (step before).1.1.read base = before.1.read base ∧
           (step before).1.1.read target = before.1.read target := by
   rw [prepare_eq_named_callback]
-  obtain ⟨tail, tailEquation, tailCorrect⟩ := scope_actualRecord_post frame curve base target
+  obtain ⟨tail, tailEquation, tailCorrect⟩ :=
+    scope_actualRecord_post (baseCount := 16) frame curve base target
     environment first second order prime large firstOrder secondOrder baseFree targetFree
   let scope := withCells (model := model) ctx (scratchShapes width)
-    (callbackBody frame curve.field base target)
+    (callbackBody (baseCount := 16) frame curve.field base target)
   refine ⟨Circuit.sequenceRecord (frame.initializeConstants curve.field curve.curve.a.val)
     scope (frame.initializationRecord curve.field curve.curve.a.val) tail, ?_, ?_⟩
   · apply Circuit.execute_sequenceRecord

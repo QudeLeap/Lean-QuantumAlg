@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Order.Interval.Set.Infinite
 import all QuantumAlg.Util.Complex
@@ -916,7 +916,7 @@ lemma coeff_X_sq_mul (P : ℂ[X]) (n : ℕ) :
   rw [h, coeff_X_mul' (X * P) n]
   rcases n with - | m
   · simp
-  · rw [if_neg (Nat.succ_ne_zero m), Nat.succ_sub_one, coeff_X_mul' P m]
+  · rw [ite_eq_right (Nat.succ_ne_zero m), Nat.succ_sub_one, coeff_X_mul' P m]
     rcases m with - | l
     · simp
     · have h1 : ¬ (l + 2 < 2) := by omega
@@ -929,7 +929,7 @@ lemma HasParity.X_mul {P : ℂ[X]} {p : ℕ} (hP : HasParity P p) :
   rw [coeff_X_mul'] at hk
   by_cases hk0 : k = 0
   · simp [hk0] at hk
-  · rw [if_neg hk0] at hk
+  · rw [ite_eq_right hk0] at hk
     have := hP _ hk
     omega
 
@@ -942,7 +942,7 @@ lemma HasParity.one_sub_X_sq_mul {P : ℂ[X]} {p : ℕ} (hP : HasParity P p) :
   rw [coeff_X_sq_mul] at hk
   by_cases hk2 : k < 2
   · simp [hk2] at hk
-  · rw [if_neg hk2] at hk
+  · rw [ite_eq_right hk2] at hk
     have := hP _ hk
     omega
 
@@ -1063,7 +1063,7 @@ lemma oddSquareQuotient_eval_sq_of_hasParity {P : Polynomial Complex}
           rw [pow_succ]
           rw [mul_comm]
         _ = x ^ n := by rw [hn2]
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
       Polynomial.eval_X]
     calc
@@ -1164,9 +1164,9 @@ lemma reflect_succ {F : ℂ[X]} {L : ℕ} (hF : F.natDegree ≤ L) :
   ext k
   rw [Polynomial.coeff_reflect, coeff_X_mul']
   rcases Nat.eq_zero_or_pos k with rfl | hk
-  · rw [if_pos rfl, Polynomial.revAt_le (Nat.zero_le _)]
+  · rw [ite_eq_left rfl, Polynomial.revAt_le (Nat.zero_le _)]
     exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     rcases Nat.lt_or_ge k (L + 2) with hk2 | hk2
     · rw [Polynomial.revAt_le (by omega), Polynomial.coeff_reflect,
         Polynomial.revAt_le (by omega)]

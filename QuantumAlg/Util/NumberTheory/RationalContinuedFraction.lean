@@ -393,9 +393,7 @@ private lemma naturalOperandsLe_mono
     naturalOperandsLe right event := by
   cases event <;> simp only [naturalOperandsLe] at h ⊢
   all_goals
-    first
-    | contradiction
-    | exact ⟨h.1.trans hle, h.2.trans hle⟩
+    exact ⟨h.1.trans hle, h.2.trans hle⟩
 
 /-- A common natural-operand bound controls the event's binary width. -/
 private lemma operandWidth_le_size_of_naturalOperandsLe
@@ -404,10 +402,7 @@ private lemma operandWidth_le_size_of_naturalOperandsLe
     event.operandWidth ≤ Nat.size bound := by
   cases event <;> simp only [naturalOperandsLe] at h
   all_goals
-    first
-    | contradiction
-    | exact
-        max_le (Nat.size_le_size h.1) (Nat.size_le_size h.2)
+    exact max_le (Nat.size_le_size h.1) (Nat.size_le_size h.2)
 
 /-- Execute the positive reciprocal tail.  The proof arguments only establish
 the invariant needed by the private reduced representation; they do not affect
@@ -1256,7 +1251,6 @@ lemma dyadicContinuedFractionTrace_five_of_six_denominators :
   rw [show 2 ^ 6 = 64 by norm_num]
   rw [hdenominators, hlength, hlast]
   norm_num [dyadicFuel]
-  decide
 
 end RationalContinuedFraction
 end QuantumAlg

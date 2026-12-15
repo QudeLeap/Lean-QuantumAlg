@@ -51,11 +51,11 @@ lemma streamingStep_preserves (layout : Layout encoding width) (wide : 2 ≤ wid
   rw [streamingStep_label,
     finishCarryGates_preserves layout wide constant index project nextUntouched]
   by_cases positive : 0 < index.val
-  · rw [if_pos positive, reset_preserves (layout.carryHelper index.val) project
+  · rw [ite_eq_left positive, reset_preserves (layout.carryHelper index.val) project
       (helperUntouched positive),
       extractCarryGates_preserves layout index project targetUntouched dirtyUntouched,
       computeCarryGates_preserves layout wide constant index project nextUntouched]
-  · rw [if_neg positive,
+  · rw [ite_eq_right positive,
       extractCarryGates_preserves layout index project targetUntouched dirtyUntouched,
       computeCarryGates_preserves layout wide constant index project nextUntouched]
 
@@ -66,8 +66,8 @@ lemma streamingStep_incoming (layout : Layout encoding width) (wide : 2 ≤ widt
         (wordLabel (layout.streamingStep wide constant index) state) =
       if 0 < index.val then false else (layout.carryHelper index.val).get state := by
   by_cases positive : 0 < index.val
-  · rw [if_pos positive, streamingStep_incoming_zero layout wide constant index positive]
-  · rw [if_neg positive, streamingStep_label, if_neg positive,
+  · rw [ite_eq_left positive, streamingStep_incoming_zero layout wide constant index positive]
+  · rw [ite_eq_right positive, streamingStep_label, ite_eq_right positive,
       finishCarryGates_preserves layout wide constant index (layout.carryHelper index.val).get
         (get_flip_of_wire_ne (layout.nextCarry wide index) (layout.carryHelper index.val)
           (layout.carryHelper_nextCarry_ne wide index).symm),

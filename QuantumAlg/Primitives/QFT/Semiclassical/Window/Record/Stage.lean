@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Stage
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Core.Execution.Classical.MapLaws
 import all QuantumAlg.Core.Execution.Measurement.Effect
 
@@ -39,7 +39,10 @@ def stageStoreRecord (ports : Ports ctx totalBits (active + 1))
     (outcome : Fin (ctx.quantumLayout.wire (ports.wires 0)).dimension) :
     Store ctx × (stage (operations := operations) (services := services) ports).Path :=
   (store.write (ports.measuredOutput 0) (.finite outcome),
-    ((), (outcome, ⟨.finite outcome, ()⟩)))
+    ((), (outcome, Circuit.finiteSelectedPath (allowAllocation := false)
+      (operations := operations) (classicalOracles := services)
+      (.storage (ports.measuredOutput 0).toCStorageRef)
+      (fun value => afterHead ports (.finite value)) outcome)))
 
 /-- Original service state and incoming history are retained alongside the actual head Path. -/
 def stageRecord (ports : Ports ctx totalBits (active + 1)) {History : Type}
@@ -69,41 +72,12 @@ lemma window_stage_execute_record (ports : Ports ctx totalBits (active + 1))
             (fun entry => stageRecord (operations := operations) ports entry.1 entry.2) := by
   unfold stage
   rw [Circuit.execute_seq, Circuit.execute_unitary,
-    Circuit.execute_seq, Circuit.execute_measureZ, Circuit.selectedUnitary_execute]
+    Circuit.execute_seq, Circuit.execute_measureZ, Circuit.finiteSelectedUnitary_execute]
   simp only [State.mapHistory, ExecutionState.mapClassical_measureZ,
     ExecutionState.applyUnitary_mapClassical, Store.read_write_same,
-    ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-  have readBack :
-      (fun entry : (Store ctx × (services.HiddenState × History)) ×
-          Fin (ctx.quantumLayout.wire (ports.wires 0)).dimension =>
-        (show Store ctx × (services.HiddenState ×
-          (History × (stage (operations := operations) (services := services) ports).Path)) from
-          (entry.1.1.write (ports.measuredOutput 0) (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, ((), (entry.2,
-              ⟨(entry.1.1.write (ports.measuredOutput 0) (.finite entry.2)).read
-                (.storage (ports.measuredOutput 0).toCStorageRef), ()⟩))))))) =
-      (fun entry => stageRecord (operations := operations) ports entry.1 entry.2) := by
-    funext entry
-    exact congrArg
-      (fun value : (CShape.finite (ctx.quantumLayout.wire (ports.wires 0)).dimension).Value =>
-        (show Store ctx × (services.HiddenState ×
-          (History × (stage (operations := operations) (services := services) ports).Path)) from
-          (entry.1.1.write (ports.measuredOutput 0) (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, ((), (entry.2, ⟨value, ()⟩)))))))
-      (Store.read_write_same entry.1.1 (ports.measuredOutput 0) (.finite entry.2))
-  have updated := congrArg (fun update =>
-    ((ExecutionState.measureZ
-      (state.applyUnitary fun _ => UnitaryOperator.prodTensor
-        ((Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp (ports.wires 0)
-          (ports.qubits 0)).matrix environment.quantum) (1 : UnitaryOperator Reference))
-      (fun basis : (Register.prod ctx.register Reference).Index =>
-        basis.1 (ports.wires 0))).applyUnitary
-      fun entry => UnitaryOperator.prodTensor
-        ((afterHead ports (.finite entry.2)).matrix environment.quantum)
-        (1 : UnitaryOperator Reference)).mapClassical update) readBack
-  refine Eq.trans ?_ updated
-  congr 1
-  exact Subsingleton.elim _ _
+    CShape.Value.toFin_finite, ExecutionState.executionState_mapClassical_comp,
+    Function.comp_def, stageRecord, stageStoreRecord]
+  exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- Every full output record has precisely its original corrected Fourier Kraus branches. -/
 lemma window_stage_record_block_matrix (ports : Ports ctx totalBits (active + 1))

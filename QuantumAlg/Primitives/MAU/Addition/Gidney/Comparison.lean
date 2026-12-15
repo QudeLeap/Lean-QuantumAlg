@@ -90,11 +90,11 @@ lemma gidneyComparison_realizes (width : Nat) (pivot : Fin (2 ^ width + 1)) :
     UnitaryCircuit.Realizes (encoding width) (comparisonProgram width pivot) environment
       (comparisonOutput pivot.val) := by
   by_cases hzero : pivot.val = 0
-  · rw [comparisonProgram, if_pos hzero]
+  · rw [comparisonProgram, ite_eq_left hzero]
     exact (gidneyIdentity_realizes width).congrStep fun state => by
       change state = comparisonOutput pivot.val state
       simpa only [hzero] using (gidneyComparison_zero width state).symm
-  · rw [comparisonProgram, if_neg hzero]
+  · rw [comparisonProgram, ite_eq_right hzero]
     exact gidneyPositiveComparison_realizes width pivot.val (by omega)
       (by have := pivot.isLt; omega)
 

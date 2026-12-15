@@ -37,9 +37,9 @@ lemma phaseProgram_applyVec_encoded_ket (physical : QubitLayout encoding.width)
         (NormalizedVector.ket (R := physical.toQuantum.register)
           (physical.basisEquiv.symm (encoding.encode state))).vec := by
   by_cases selected : outcome = 1
-  · rw [Instruction.phaseProgram, if_pos selected, pauliZ_applyVec_encoded_ket]
+  · rw [Instruction.phaseProgram, ite_eq_left selected, pauliZ_applyVec_encoded_ket]
     cases target.get state <;> simp [MeasuredUncompute.character, selected]
-  · rw [Instruction.phaseProgram, if_neg selected, UnitaryCircuit.applyVec_identity]
+  · rw [Instruction.phaseProgram, ite_eq_right selected, UnitaryCircuit.applyVec_identity]
     simp [MeasuredUncompute.character, selected]
 
 /-- The actual selected phase has one native event exactly on outcome one. -/

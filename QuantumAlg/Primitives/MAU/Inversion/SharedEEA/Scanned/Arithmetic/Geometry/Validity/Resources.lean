@@ -16,6 +16,9 @@ noncomputable section
 
 open EncodedBit WindowLookup NumberTheory.SharedEEA
 
+/-- The complete P-256 high-carry tree has no native fork and no callback. -/
+lemma p256_highTree : highTree 256 = .skip 10 := highTree_skip 256 (by decide)
+
 /-- Each retained physical leaf pays one real CNOT, in addition to all actual selector forks. -/
 lemma program_native_count (width : Nat)
     (focus : Resource.Event (.quantum AlgorithmGate.model .empty)) :

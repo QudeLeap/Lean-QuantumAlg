@@ -115,9 +115,13 @@ lemma into_execute (parameter : CInputRef ctx (ParameterShape N)) (refs : Refs c
     (into parameter refs).execute environment Reference state = state.mapClassical (fun entry =>
       let actual := step parameter refs entry.1
       (actual.1, (entry.2.1, (entry.2.2, actual.2)))) :=
-  Circuit.execute_sequenceStoreRecord (environment := environment) _ _ _ _
+  Circuit.execute_sequenceStoreRecord
+    (BitWord.instruction (execution := model) (resizeOp parameter refs))
+    (FirstAccepted.circuit (selectionInputs parameter refs) refs.selection) environment
+    (BitWord.instructionStep (execution := model) (resizeOp parameter refs))
+    (FirstAccepted.step (selectionInputs parameter refs) refs.selection)
     (fun _reference _history _ current => BitWord.bitWord_instruction_execute
-      (environment := environment) _ current)
+      (environment := environment) (resizeOp parameter refs) current)
     (FirstAccepted.firstAccepted_execute (selectionInputs parameter refs) refs.selection)
     Reference state
 

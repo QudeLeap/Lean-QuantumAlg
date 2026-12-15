@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
@@ -35,7 +36,7 @@ def sourceValue {N : Nat} (input : Input N) (source : Fin (2 ^ residueSamplingBi
 
 /-- One uniform source followed by the existing conditional vector distribution. -/
 def sourceDistribution {N : Nat} (input : Input N) : PMF (resultShape N).Value :=
-  (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind fun source =>
+  (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind fun source =>
     (PMF.independentReplicateVector (selectedOutcomePMF (parameterValue input source)) 16).map
       (sourceValue input source)
 

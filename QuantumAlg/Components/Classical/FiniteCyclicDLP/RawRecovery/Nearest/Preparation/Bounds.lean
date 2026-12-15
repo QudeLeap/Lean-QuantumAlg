@@ -59,10 +59,10 @@ lemma preparationBody_pool_le (spec : ModulusSpec width)
   have loaded := congrArg ResourcePool.ofList (ConstantWord.constantFold_eventTrace (model :=
     model) refs.modulusWide
     (List.ofFn (ConstantWord.constantBits (width + 1) spec.modulus)) path.1.2.1)
-  have selected : ResourcePool.ofList (negateEvents model width path.2.2.2.2.1.toBool) ≤
+  have selected : ResourcePool.ofList (negateEvents model width (negateBranchZero path.2.2.2.2)) ≤
       ResourcePool.max (ResourcePool.ofList (negateEvents model width true))
         (ResourcePool.ofList (negateEvents model width false)) := by
-    cases path.2.2.2.2.1.toBool
+    cases negateBranchZero path.2.2.2.2
     · exact ResourcePool.le_max_right _ _
     · exact ResourcePool.le_max_left _ _
   change ResourcePool.ofList ((preparationBody (model := model) spec input refs half).eventTrace

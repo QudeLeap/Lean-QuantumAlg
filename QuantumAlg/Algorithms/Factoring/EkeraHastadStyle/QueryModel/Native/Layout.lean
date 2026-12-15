@@ -8,7 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 public import QuantumAlg.Primitives.ShortDLP.Layout
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Primitives.ShortDLP.Measurement
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs

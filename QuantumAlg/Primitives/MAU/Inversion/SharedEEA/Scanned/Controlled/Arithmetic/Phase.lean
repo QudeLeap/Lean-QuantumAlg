@@ -61,7 +61,7 @@ lemma program_realizes (width : Nat) (signed coefficient : Bool)
 lemma step_disabled (width : Nat) (signed coefficient : Bool)
     (state : ControlledFrame.Data width) (disabled : state.2.1 = false) :
     step width signed coefficient state = state := by
-  simp only [step, predicateFlip, disabled, Bool.false_and, Bool.false_eq_true, if_false]
+  simp only [step, predicateFlip, disabled, Bool.false_and, Bool.false_eq_true, ite_false]
 
 /-- Actual selection retains both the supplied control and its arbitrary lowering work. -/
 lemma step_external (width : Nat) (signed coefficient : Bool)

@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Circuit
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Accounting.Events
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
 
 /-!
 # Complete native event allowances for the original batch inversion
@@ -37,12 +38,13 @@ def reverseEnvelope (model : ExecutionModel) [BitWord.Selected model] (width len
 
 /-- Independent finite native pool for the original empty or nonempty batch. -/
 def envelope (model : ExecutionModel) [BitWord.Selected model] {width : Nat}
-    (length : Nat) (spec : ModulusSpec width) (count : Nat) : ResourcePool model :=
+    (length : Nat) (_spec : ModulusSpec width) (count : Nat) : ResourcePool model :=
   if count = 0 then 0 else
     ResourcePool.singleton (.classicalOperation (BitWord.selectedCoordinate (execution := model)
       (.wordResize width width))) +
       (count • forwardEnvelope model width length +
-        (Field.Native.coefficientEnvelope model spec + count • reverseEnvelope model width length))
+        (Field.Native.Shared.sharedCoefficientEnvelope model width +
+          count • reverseEnvelope model width length))
 
 variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {width length : Nat} (frame : BatchFrame ctx width length)
@@ -91,10 +93,10 @@ lemma circuit_pool_le (spec : ModulusSpec width) (count : Nat) (fits : count < l
         envelope model length spec count := by
   unfold circuit envelope
   by_cases empty : count = 0
-  · rw [if_pos empty, if_pos empty]
+  · rw [ite_eq_left empty, ite_eq_left empty]
     intro path
     exact le_rfl
-  · rw [if_neg empty, if_neg empty]
+  · rw [ite_eq_right empty, ite_eq_right empty]
     intro path
     have initialized :
         (BitWord.instruction (execution := model)
@@ -107,7 +109,7 @@ lemma circuit_pool_le (spec : ModulusSpec width) (count : Nat) (fits : count < l
     apply Accounting.seq_pool_le _ _ _ _ path.2
       (frame.forwardPass_pool_le count fits path.2.1)
     exact Accounting.seq_pool_le _ _ _ _ path.2.2
-      (Field.Native.coefficientIntoWord_pool_le spec _ _ path.2.2.1)
+      (Field.Native.Shared.sharedCoefficientIntoWord_pool_le _ _ _ path.2.2.1)
       (frame.reversePass_pool_le count fits path.2.2.2)
 
 end

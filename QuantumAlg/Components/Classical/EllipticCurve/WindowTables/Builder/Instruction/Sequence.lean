@@ -12,13 +12,14 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.In
 # Actual chronological sequences of table-row instructions
 
 The complete native row record feeds each actual returned Store and service
-state to the next slot. Its Store projection is exactly the total finite-word
-update sequence; all original histories and quantum-reference blocks remain.
+state to the next slot. Its Store projection agrees with the field update
+sequence when the actual retained modulus represents that field. All original
+histories and quantum-reference blocks remain.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.EllipticCurve.WindowTables.RowInstruction
 
-open Execution ClassicalAlgorithms.Modular
+open Execution Modular.NativePower ClassicalAlgorithms.Modular
 
 noncomputable section
 
@@ -47,11 +48,12 @@ def rangeRecord (spec : ModulusSpec width)
   Circuit.forRangeRecord count (fun index => (instructions index).circuit spec modulus)
     (fun index => (instructions index).record spec modulus environment)
 
-/-- No free field operation is substituted: these are exactly the actual slots' Store updates. -/
+/-- A paid retained modulus relates every chronological slot to the finite-word interpreter. -/
 lemma rangeRecord_store (spec : ModulusSpec width)
     (modulus : CWriteRef ctx (.unsignedWord (width + 1))) (environment : model.Environment)
     (count : Nat) (instructions : Fin count → RowInstruction ctx width length)
-    (before : Store ctx × model.HiddenState) :
+    (before : Store ctx × model.HiddenState)
+    (represents : (before.1.read (wordRead modulus)).toNat = spec.modulus) :
     (rangeRecord spec modulus environment count instructions before).1.1 =
       updates spec modulus count instructions before.1 := by
   induction count generalizing before with
@@ -59,7 +61,26 @@ lemma rangeRecord_store (spec : ModulusSpec width)
   | succ count ih =>
       change (rangeRecord spec modulus environment count (fun index => instructions index.succ)
         ((instructions 0).record spec modulus environment before).1).1.1 = _
-      rw [ih, record_store]
+      have retained := (instructions 0).record_read_modulus spec modulus environment before
+      have next := (congrArg CShape.Value.toNat retained).trans represents
+      rw [ih _ _ next, record_store _ _ _ _ _ represents]
+      rfl
+
+/-- Rows without coefficient slots retain their unconditional finite-word interpretation. -/
+lemma rangeRecord_store_of_coefficientFree (spec : ModulusSpec width)
+    (modulus : CWriteRef ctx (.unsignedWord (width + 1))) (environment : model.Environment)
+    (count : Nat) (instructions : Fin count → RowInstruction ctx width length)
+    (before : Store ctx × model.HiddenState)
+    (free : ∀ index, (instructions index).CoefficientFree) :
+    (rangeRecord spec modulus environment count instructions before).1.1 =
+      updates spec modulus count instructions before.1 := by
+  induction count generalizing before with
+  | zero => rfl
+  | succ count ih =>
+      change (rangeRecord spec modulus environment count (fun index => instructions index.succ)
+        ((instructions 0).record spec modulus environment before).1).1.1 = _
+      rw [ih _ _ (fun index => free index.succ),
+        record_store_of_coefficientFree _ _ _ _ _ (free 0)]
       rfl
 
 /-- Full actual execution of the original slots preserves arbitrary incoming quantum references. -/

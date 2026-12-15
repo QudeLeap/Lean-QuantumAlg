@@ -84,7 +84,7 @@ lemma ReverseInvariant.advance (frame : BatchFrame ctx width length) (spec : Mod
     (nonzero (remaining - 1) (by dsimp only [remaining] at *; omega))
   rw [← expanded] at reduction
   have currentDenominator := before.denominators index indexPositive indexBound
-  rw [if_pos (by omega)] at currentDenominator
+  rw [ite_eq_left (by omega)] at currentDenominator
   have selected :
       (((frame.reverseRecord (model := model) index current).1).read
         (rowRead frame.denominators index)).toNat =
@@ -116,13 +116,13 @@ lemma ReverseInvariant.advance (frame : BatchFrame ctx width length) (spec : Mod
   · intro observed observedPositive observedBound
     by_cases same : observed = index
     · subst observed
-      rw [selectedField, if_neg (by omega), indexAt]
+      rw [selectedField, ite_eq_right (by omega), indexAt]
     · rw [frame.reverseRecord_read_other_denominator index observed same current,
         before.denominators observed observedPositive observedBound]
       have different : observed.val ≠ index.val := fun equal => same (Fin.ext equal)
       by_cases original : observed.val ≤ count - processed
-      · rw [if_pos original, if_pos (by omega)]
-      · rw [if_neg original, if_neg (by omega)]
+      · rw [ite_eq_left original, ite_eq_left (by omega)]
+      · rw [ite_eq_right original, ite_eq_right (by omega)]
   · have shifted : count - (processed + 1) = remaining - 1 := by
       dsimp only [remaining]
       omega

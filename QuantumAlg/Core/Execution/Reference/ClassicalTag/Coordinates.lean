@@ -71,8 +71,8 @@ lemma decodeClassicalTag_selectClassical (state : ExecutionState C (Tag.prod R))
   ext row column
   rw [decodeClassicalTag_entry]
   by_cases selected : read label = value
-  · simp only [selectClassical_block, selected, if_true, decodeClassicalTag_entry]
-  · simp only [selectClassical_block, selected, if_false, DensityOperator.zero_matrix,
+  · simp only [selectClassical_block, selected, ite_true, decodeClassicalTag_entry]
+  · simp only [selectClassical_block, selected, ite_false, DensityOperator.zero_matrix,
       Matrix.zero_apply]
 
 /-- A finite sum of complete input blocks has exactly the sum of the same tag slices. -/

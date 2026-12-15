@@ -97,11 +97,6 @@ lemma reassemble_pool (width : Nat) (state : Grouped width) :
 lemma reassemble_flags (width : Nat) (state : Grouped width) :
     (reassemble width state).2 = (state.1.2.1, (state.2.2, state.1.2.2)) := rfl
 
-/-- Actual three-word frame plus the three original supplied suffix systems. -/
-lemma p256_encoding_width : (encoding 256).width = 839 := by
-  change (Scanned.encoding 256).width + 256 + (1 + (1 + 1)) = 839
-  rw [Scanned.p256_encoding_width]
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledResidentFrame

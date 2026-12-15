@@ -105,7 +105,7 @@ lemma maskedParityPhaseProgram_cnot_count (physical : QubitLayout encoding.width
   · rw [conjugatedParityPhaseProgram_cnot_count, parityFanInWord_size]
     have size := doublingWord_size target distinct height
     rw [Nat.min_eq_left ‹0 < count›, Nat.min_eq_right covered] at size
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     omega
   · have empty : count = 0 := by omega
     subst count
@@ -123,7 +123,7 @@ lemma maskedParityPhaseProgram_singleQubit_count (physical : QubitLayout encodin
         if count = 0 then 0 else 2 := by
   unfold maskedParityPhaseProgram
   split
-  · rw [conjugatedParityPhaseProgram_singleQubit_count, if_neg (by omega)]
+  · rw [conjugatedParityPhaseProgram_singleQubit_count, ite_eq_right (by omega)]
   · have empty : count = 0 := by omega
     subst count
     rfl

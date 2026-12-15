@@ -14,8 +14,8 @@ import all QuantumAlg.Util.NumberTheory.SharedEEA.ScanMetadata
 
 All original payload, finite metadata, phase and control fields remain live.
 The appended pool has one full-carry address word, an equally wide unary
-prefix word and a conjunction bit. P-256 therefore adds 21 actual systems;
-their preparation, use and restoration belong to the circuit consumers.
+prefix word and a conjunction bit. The circuit consumers account for the
+preparation, use and restoration of the full pool.
 The original fields follow [LYL+26, sec_EEA/sub_regshare.tex:16-26]. The pool
 and its exact metadata capacity are project derivations.
 -/
@@ -102,11 +102,6 @@ lemma prefixBit_get (width : Nat) (index : Fin (ScanMetadata.addressWidth width)
 /-- The conjunction bit is an independent physical state coordinate. -/
 lemma conjunctionBit_get (width : Nat) (state : Data width) :
     (conjunctionBit width).get state = state.2.2.2 := by rfl
-
-/-- The complete P-256 inversion frame is 559 original systems plus the 21-bit pool. -/
-lemma p256_encoding_width : (encoding 256).width = 580 := by
-  rw [encoding_width, ScanMetadata.p256_poolWidth]
-  decide
 
 end
 

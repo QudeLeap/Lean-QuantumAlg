@@ -80,10 +80,10 @@ lemma member_projection_reference_entry (positive : 0 < modulus.toNat)
   intro readout _
   by_cases selected : observation
       (memberReadoutStore base noQuantum m ell width original.1 readout) = observed
-  · simp only [selected, if_true]
+  · simp only [selected, ite_true]
     exact member_canonical_seed_reference_sum base noQuantum m ell width modulus generator target
       state original readout leftRef rightRef
-  · simp only [selected, if_false, Finset.sum_const_zero]
+  · simp only [selected, ite_false, Finset.sum_const_zero]
 
 /-- Arbitrary finite caller weights propagate through the actual member's conditional kernel. -/
 lemma member_projection_reference_kernel (positive : 0 < modulus.toNat)
@@ -136,7 +136,7 @@ lemma member_projection_reference_kernel (positive : 0 < modulus.toNat)
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro readout _
-      simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true, mul_assoc]
+      simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true, mul_assoc]
 
 end
 

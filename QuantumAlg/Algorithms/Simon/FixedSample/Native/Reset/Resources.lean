@@ -7,6 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset
+import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Resources
+import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Size
 import all QuantumAlg.Primitives.ZReset.Bank
 import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Execution.Trace.Boundary
@@ -24,78 +26,73 @@ the old additional one-bit reset workspace is absent.
 
 namespace QuantumAlg.SimonsProblem.FixedSample.Native.ReusedReset
 
-open Execution
+open Execution Gate.ClassicalMask
 
 noncomputable section
 
 variable {allowAllocation : Bool} {oracles : OracleModel}
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (n count : Nat)
 
-private lemma correction_eventCost (half : Fin 2)
-    (value : CShape.Value (.fixedVector n (.finite 2))) :
-    (correction (oracles := oracles) base noQuantum n count half value).eventCost =
-      ZReset.BankParallel.Correction.xCount n (QubitReadouts.mask value) •
-        ResourcePool.singleton (model := .quantum AlgorithmGate.model oracles)
-          (.gate .singleQubit) := by
-  rw [correction, UnitaryCircuit.placeAt_eventCost,
-    ZReset.BankParallel.Correction.layer_eventCost]
+/-- Count native X occurrences on the complete path of the fixed parallel tree. -/
+def selectedCount (half : Fin 2)
+    (path : (selected (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count half).Path) : Nat :=
+  (outcomeTree (target base noQuantum n count half) (cells base noQuantum n count)
+    (cells_distinct base noQuantum n count)).xCount oracles BitWord.model .empty path
 
-private lemma correction_eventCost_context (half : Fin 2)
-    (value : CShape.Value (.fixedVector n (.finite 2))) :
-    (correction (oracles := oracles) base noQuantum n count half value).eventCost
-      BitWord.model .empty =
-        ZReset.BankParallel.Correction.xCount n (QubitReadouts.mask value) •
-          ResourcePool.singleton (model := nativeModel oracles) (.gate .singleQubit) := by
-  apply Multiset.ext.mpr
-  intro event
-  change ResourcePool.count event
-    ((correction (oracles := oracles) base noQuantum n count half value).eventCost
-      BitWord.model .empty) =
-      ResourcePool.count event
-        (ZReset.BankParallel.Correction.xCount n (QubitReadouts.mask value) •
-          ResourcePool.singleton (model := nativeModel oracles) (.gate .singleQubit))
-  rw [UnitaryCircuit.unitaryCircuit_event_count_classical_context]
-  cases event with
-  | gate coordinate => cases coordinate <;> simp [correction_eventCost]
-  | oracle _ => simp [correction_eventCost]
-  | classicalOperation _ => simp
-  | classicalQuery _ => simp
-  | preparation _ => simp
-  | measurement _ => simp
+/-- Each real target contributes at most one native X occurrence. -/
+lemma selectedCount_le (half : Fin 2)
+    (path : (selected (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count half).Path) :
+    selectedCount base noQuantum n count half path ≤ n :=
+  (Tree.xCount_le_width oracles BitWord.model _ .empty path).trans_eq
+    (outcomeTree_width (target base noQuantum n count half) (cells base noQuantum n count)
+      (cells_distinct base noQuantum n count))
 
-/-- One actual batch retains all n measurements and exactly its stored one outcomes. -/
+/-- Direct outcome controls emit exactly the actual selected X gates and no classical copy. -/
+lemma selected_resourcePool (half : Fin 2)
+    (path : (selected (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count half).Path) :
+    (selected (allowAllocation := allowAllocation) base noQuantum n count half).resourcePool path =
+      selectedCount base noQuantum n count half path •
+        ResourcePool.singleton (model := nativeModel oracles) (.gate .singleQubit) :=
+  Tree.code_resourcePool oracles BitWord.model _ .empty path
+
+/-- One actual batch retains all n measurements and every selected native X occurrence. -/
 lemma batch_resourcePool (half : Fin 2)
     (path : (batch (allowAllocation := allowAllocation) (oracles := oracles)
       base noQuantum n count half).Path) :
     (batch (allowAllocation := allowAllocation) base noQuantum n count half).resourcePool path =
       n • ResourcePool.singleton (model := nativeModel oracles) (.measurement (2 : ℕ+)) +
-        ZReset.BankParallel.Correction.xCount n (QubitReadouts.mask path.2.1) •
+        selectedCount base noQuantum n count half path.2 •
           ResourcePool.singleton (model := nativeModel oracles) (.gate .singleQubit) := by
   change (measure (allowAllocation := allowAllocation) base noQuantum n count half).resourcePool
-    path.1 +
-      (Circuit.unitary (allowAllocation := allowAllocation) (operations := BitWord.model)
-        (classicalOracles := .empty)
-        (correction base noQuantum n count half path.2.1)).resourcePool path.2.2 = _
+    path.1 + (selected (allowAllocation := allowAllocation)
+      base noQuantum n count half).resourcePool path.2 = _
   have measured := QubitReadouts.measurement_resources (allowAllocation := allowAllocation)
     (gates := AlgorithmGate.model) (oracles := oracles) (operations := BitWord.model)
     (services := .empty) (positions base noQuantum n count half)
     (qubits base noQuantum n count half) (cells base noQuantum n count) path.1
-  have corrected := (UnitaryCircuit.ofList_eventTrace_eq_eventCost
-    (correction (oracles := oracles) base noQuantum n count half path.2.1)
-    BitWord.model .empty).trans (correction_eventCost_context base noQuantum n count half path.2.1)
-  exact congrArg₂ (· + ·) measured corrected
+  exact congrArg₂ (· + ·) measured (selected_resourcePool base noQuantum n count half path.2)
 
-private lemma correction_depth_le (half : Fin 2)
-    (value : CShape.Value (.fixedVector n (.finite 2))) :
-    (correction (oracles := oracles) base noQuantum n count half value).evaluatedEventDepth
-      (fun _ => 1) ≤ if n = 0 then 0 else 1 := by
-  rw [correction, UnitaryCircuit.placeAt_evaluatedEventDepth]
+private lemma selected_depth_le (half : Fin 2)
+    (path : (selected (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count half).Path) :
+    (selected (allowAllocation := allowAllocation) base noQuantum n count half).quantumTime path ≤
+      if n = 0 then 0 else 1 := by
+  have one :
+      (selected (allowAllocation := allowAllocation) base noQuantum n count half).quantumTime
+        path ≤ 1 := Tree.code_quantumTime_le oracles BitWord.model _ .empty path
   by_cases empty : n = 0
-  · subst n
-    change 0 ≤ 0
-    exact le_rfl
-  · rw [if_neg empty]
-    exact ZReset.BankParallel.Correction.layer_unitDepth_le oracles n _
+  · have countZero : selectedCount base noQuantum n count half path = 0 := by
+      have bounded := selectedCount_le base noQuantum n count half path
+      omega
+    have bounded := Circuit.depth_le_weightedCount_of_pool_le
+      (selected (allowAllocation := allowAllocation) (oracles := oracles)
+        base noQuantum n count half) Resource.Event.quantumDuration _ path le_rfl
+    rw [selected_resourcePool, countZero] at bounded
+    simpa [Circuit.quantumTime, empty] using bounded
+  · simpa only [ite_eq_right empty] using one
 
 /-- Each nonempty batch executes at most one actual conditional quantum layer. -/
 lemma batch_quantumTime_le (half : Fin 2)
@@ -113,15 +110,7 @@ lemma batch_quantumTime_le (half : Fin 2)
     path.1 + (selected (allowAllocation := allowAllocation)
       base noQuantum n count half).quantumTime path.2 ≤ _
   rw [measured, Nat.zero_add]
-  change (Circuit.unitary (allowAllocation := allowAllocation) (operations := BitWord.model)
-    (classicalOracles := .empty)
-    (correction base noQuantum n count half path.2.1)).quantumTime path.2.2 ≤ _
-  apply (Circuit.quantumTime_le_unitDepth _ _).trans
-  change DepthExpr.depthEval (fun _ => 1)
-    ((correction (oracles := oracles) base noQuantum n count half path.2.1).eventDepth
-      BitWord.model .empty) ≤ _
-  rw [UnitaryCircuit.unitaryCircuit_unit_depth_classical_context]
-  exact correction_depth_le base noQuantum n count half path.2.1
+  exact selected_depth_le base noQuantum n count half path.2
 
 /-- The same physical bank needs at most two correction layers, and zero at width zero. -/
 lemma code_quantumTime_le
@@ -134,9 +123,9 @@ lemma code_quantumTime_le
   have first := batch_quantumTime_le base noQuantum n count 0 path.1
   have second := batch_quantumTime_le base noQuantum n count 1 path.2
   by_cases empty : n = 0
-  · simp only [if_pos empty] at first second ⊢
+  · simp only [ite_eq_left empty] at first second ⊢
     omega
-  · simp only [if_neg empty] at first second ⊢
+  · simp only [ite_eq_right empty] at first second ⊢
     omega
 
 /-- Both batches retain exactly 2n measurements and their two actual selected X counts. -/
@@ -145,8 +134,8 @@ lemma code_resourcePool
       base noQuantum n count).Path) :
     (code (allowAllocation := allowAllocation) base noQuantum n count).resourcePool path =
       (2 * n) • ResourcePool.singleton (model := nativeModel oracles) (.measurement (2 : ℕ+)) +
-        (ZReset.BankParallel.Correction.xCount n (QubitReadouts.mask path.1.2.1) +
-          ZReset.BankParallel.Correction.xCount n (QubitReadouts.mask path.2.2.1)) •
+        (selectedCount base noQuantum n count 0 path.1.2 +
+          selectedCount base noQuantum n count 1 path.2.2) •
             ResourcePool.singleton (model := nativeModel oracles) (.gate .singleQubit) := by
   change (batch (allowAllocation := allowAllocation) base noQuantum n count 0).resourcePool path.1 +
     (batch (allowAllocation := allowAllocation) base noQuantum n count 1).resourcePool path.2 = _
@@ -163,8 +152,8 @@ lemma code_resourcePool_le
   intro event
   simp only [ZReset.Bank.envelope, ZReset.eventEnvelope, nsmul_add,
     ResourcePool.count_add, ResourcePool.count_nsmul]
-  have first := ZReset.BankParallel.Correction.xCount_le n (QubitReadouts.mask path.1.2.1)
-  have second := ZReset.BankParallel.Correction.xCount_le n (QubitReadouts.mask path.2.2.1)
+  have first := selectedCount_le base noQuantum n count 0 path.1.2
+  have second := selectedCount_le base noQuantum n count 1 path.2.2
   apply Nat.add_le_add_left
   apply Nat.mul_le_mul_right
   omega
@@ -219,6 +208,52 @@ lemma code_peakAuxiliarySpace
     intro visited present
     rw [code_visited base noQuantum n count path visited present]
   · exact Circuit.input_auxiliarySpace_le_peak _ path
+
+/-- Both fixed arms and the physical scope nodes contribute to the linear correction size. -/
+lemma selected_size (half : Fin 2) :
+    (selected (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count half).size = 6 * n + 3 :=
+  outcomeCorrection_size (target base noQuantum n count half) (cells base noQuantum n count)
+    (cells_distinct base noQuantum n count) oracles BitWord.model .empty
+
+private lemma measurements_size {ctx : RuntimeCtx .quantum} (items : List (ZReadout ctx)) :
+    (Circuit.measurementSequence (allowAllocation := allowAllocation) (gates := AlgorithmGate.model)
+      (oracles := oracles) (operations := BitWord.model) (classicalOracles := .empty)
+      items).size = 2 * items.length + 1 := by
+  induction items with
+  | nil => rfl
+  | cons head tail ih =>
+      change 1 + 1 + (Circuit.measurementSequence (allowAllocation := allowAllocation)
+        (gates := AlgorithmGate.model) (oracles := oracles) (operations := BitWord.model)
+        (classicalOracles := .empty) tail).size = 2 * (tail.length + 1) + 1
+      rw [ih]
+      omega
+
+/-- Ordered measurements and the fixed correction have a linear complete stored size. -/
+lemma batch_size (half : Fin 2) :
+    (batch (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count half).size = 8 * n + 5 := by
+  have measured :
+      (measure (allowAllocation := allowAllocation) (oracles := oracles)
+        base noQuantum n count half).size = 2 * n + 1 := by
+    simpa only [measure, readouts, QubitReadouts.readouts, List.length_ofFn] using
+      measurements_size (allowAllocation := allowAllocation) (oracles := oracles)
+        (readouts base noQuantum n count half)
+  change 1 + (measure (allowAllocation := allowAllocation) (oracles := oracles)
+    base noQuantum n count half).size +
+      (selected (allowAllocation := allowAllocation) base noQuantum n count half).size = _
+  rw [measured, selected_size]
+  omega
+
+/-- Both real reset batches retain every stored arm in a total size of sixteen nodes per qubit. -/
+lemma code_size :
+    (code (allowAllocation := allowAllocation) (oracles := oracles)
+      base noQuantum n count).size = 16 * n + 11 := by
+  change 1 + (batch (allowAllocation := allowAllocation) (oracles := oracles)
+    base noQuantum n count 0).size +
+      (batch (allowAllocation := allowAllocation) base noQuantum n count 1).size = _
+  rw [batch_size, batch_size]
+  omega
 
 end
 

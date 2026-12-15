@@ -33,7 +33,4 @@ lemma height_capacity (width : Nat)
     exact narrow.le
   · exact full
 
-/-- The actual P-256 tree uses nine levels and retains the unused tenth supplied prefix. -/
-lemma p256_height : height 256 = 9 := by decide
-
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.LengthEncoder

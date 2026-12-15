@@ -6,16 +6,11 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.Teleportation.Geometry
-public import QuantumAlg.Core.Algorithm.Problem
-public import QuantumAlg.Core.Execution.Measurement.Sequence
-public import QuantumAlg.Components.Gates.Construction
-public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
+public import QuantumAlg.Algorithms.Teleportation.Native.Words
+import all QuantumAlg.Algorithms.Teleportation.Native.Words
 import all QuantumAlg.Algorithms.Teleportation.Geometry
 import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.QubitReadouts
 import all QuantumAlg.Core.Execution.Output
 
 /-!
@@ -34,42 +29,27 @@ noncomputable section
 
 open Execution Gate
 
-/-- Standard native one-qubit and CNOT grants, without an oracle or classical service. -/
-public abbrev model : ExecutionModel := .quantum AlgorithmGate.model .empty
-
-/-- One canonical native CNOT on Alice's ordered two physical systems. -/
-def aliceCnot : UnitaryCircuit AlgorithmGate.model .empty
-    (QuantumSignature.qubits 2).canonicalPlacement.layout :=
-  .native (GateModel.Application.canonical AlgorithmGate.model .cnot)
-
-/-- Alice's native Bell measurement word before the actual Z readouts. -/
-public def aliceWord : UnitaryCircuit AlgorithmGate.model .empty layout :=
-  (UnitaryCircuit.onBinaryPrefix 1 aliceCnot).seq
-    (Gate.singleQubitAt layout .empty HOp 0 rfl)
-
-/-- The two selected corrections are emitted in the source's X-then-Z order. -/
-public def correctionWord (first second : Bool) :
-    UnitaryCircuit AlgorithmGate.model .empty layout :=
-  (if second then Gate.singleQubitAt layout .empty XOp 2 rfl
-    else .identity AlgorithmGate.model .empty layout).seq
-    (if first then Gate.singleQubitAt layout .empty ZOp 2 rfl
-      else .identity AlgorithmGate.model .empty layout)
-
-/-- Place a native word using equality of the complete physical wire list. -/
-def onContext (word : UnitaryCircuit AlgorithmGate.model .empty layout) :
+def correctionGate (operator : UnitaryOperator (Qubits 1)) :
     UnitaryCircuit AlgorithmGate.model .empty context.quantumLayout :=
-  unitaryOfEqualWires layout context.quantumLayout layout_wires_eq_context word
+  onContext (Gate.singleQubitAt layout .empty operator 2 rfl)
 
-/-- Bob's feedback reads each actual finite value just written by Alice's measurement. -/
-public def selectedCorrection (value : CShape.Value (.fixedVector 2 (.finite 2))) :
-    UnitaryCircuit AlgorithmGate.model .empty context.quantumLayout :=
-  onContext (correctionWord (QubitReadouts.mask value 0) (QubitReadouts.mask value 1))
+def correctionIdle : UnitaryCircuit AlgorithmGate.model .empty context.quantumLayout :=
+  onContext (.identity AlgorithmGate.model .empty layout)
 
-/-- One actual fixed-context program: native gates, Z writes and classical branch selection. -/
+/-- Read one actual finite observation and execute its fixed correction arm. -/
+def feedbackArm (index : Fin 2) (operator : UnitaryOperator (Qubits 1)) :
+    Circuit model context context false :=
+  .ifOutcome (.vectorGet resultInput index) 1
+    (.unitary (correctionGate operator)) (.unitary correctionIdle)
+
+/-- Bob executes the measured X arm before the measured Z arm on the same physical wire. -/
+def feedbackCode : Circuit model context context false :=
+  (feedbackArm 1 XOp).seq (feedbackArm 0 ZOp)
+
+/-- One actual fixed-context program with native gates, Z writes and fixed feedback. -/
 public def code : Circuit model context context false :=
   .seq (.unitary (onContext aliceWord))
-    (.seq (Circuit.measurementSequence readouts)
-      (.branch resultInput (fun value => .unitary (selectedCorrection value))))
+    (.seq (Circuit.measurementSequence readouts) feedbackCode)
 
 /-- Every system and stored result is retained; the classical output reads the measured cells. -/
 public def algorithm : Algorithm model context context (.fixedVector 2 (.finite 2)) false where

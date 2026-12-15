@@ -88,7 +88,7 @@ private lemma zeroAlgorithm_output_none {Reference : Register}
           Effect.one (Register.prod (zeroContext base N).register Reference)
         else Effect.zero (Register.prod (zeroContext base N).register Reference)).weight
           (original.state.block entry) = (original.state.block entry).mass
-    rw [if_pos (by rfl)]
+    rw [ite_eq_left (by rfl)]
     change (Effect.one (Register.prod base.register Reference)).weight
       (original.state.block entry) = (original.state.block entry).mass
     exact Effect.weight_one _
@@ -177,7 +177,7 @@ private lemma zeroAlgorithm_statePromise {Reference : Register}
             value = DensityOperator.zero _ := by
       apply DensityOperator.ext
       rw [ExecutionState.mapClassical_block_matrix]
-      simp only [Ne.symm empty, if_false, Finset.sum_const_zero, DensityOperator.zero_matrix]
+      simp only [Ne.symm empty, ite_false, Finset.sum_const_zero, DensityOperator.zero_matrix]
     rw [absent]
     exact StatePromise.holds_zero (.mixed original.state.quantumMarginal
       ((ExecutionState.quantumMarginal_mass original.state).trans original.normalized))
@@ -243,6 +243,7 @@ lemma zeroAlgorithm_solves (input : Input N) :
   · intro _environment _witness _Reference _original _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact Nat.le_refl 0
+  · exact le_rfl
 
 end
 

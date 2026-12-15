@@ -47,7 +47,7 @@ lemma basisSeeded_localDensity {kind : ProblemKind} {ctx : RuntimeCtx kind}
     apply Finset.sum_eq_zero
     intro stored _
     rw [store_matrix, seeded]
-    simp only [different, false_and, if_false]
+    simp only [different, false_and, ite_false]
   have mass : state.quantumMarginal.marginalLeft.mass = 1 := by
     rw [DensityOperator.marginalLeft_mass, ExecutionState.quantumMarginal_mass]
     exact normalized

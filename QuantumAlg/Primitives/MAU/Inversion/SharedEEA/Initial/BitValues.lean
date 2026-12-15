@@ -39,7 +39,7 @@ lemma firstWord_fixed (modulus : Nat) (input : Fin (2 ^ modulus.size))
   rw [firstWordBit_wire, firstWordBit_get]
   change fixedBit modulus index.val =
     (BitVec.ofNat (modulus.size + 3) (4 * 2 ^ modulus.size + modulus)).getMsbD index.val
-  rw [fixedBit, if_pos index.isLt]
+  rw [fixedBit, ite_eq_left index.isLt]
 
 /-- The actual coefficient-length field is initialized to the finite binary label one. -/
 lemma coefficientLength_fixed (modulus : Nat) (input : Fin (2 ^ modulus.size))
@@ -54,12 +54,12 @@ lemma coefficientLength_fixed (modulus : Nat) (input : Fin (2 ^ modulus.size))
         2 * (modulus.size + 3) + modulus.size.size := by omega
   change fixedBit modulus (2 * (modulus.size + 3) + index.val) =
     (BitVec.ofNat modulus.size.size 1).getMsbD index.val
-  rw [fixedBit, if_neg afterWord, if_pos within, Nat.add_sub_cancel_left]
+  rw [fixedBit, ite_eq_right afterWord, ite_eq_left within, Nat.add_sub_cancel_left]
 
 private lemma fixedBit_tail_zero (modulus wire : Nat)
     (afterCoefficient : 2 * (modulus.size + 3) + modulus.size.size ≤ wire) :
     fixedBit modulus wire = false := by
-  rw [fixedBit, if_neg (by omega), if_neg (by omega)]
+  rw [fixedBit, ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-- Every actual quotient-length bit is among the prepared fixed zeros. -/
 lemma quotientLength_fixed (modulus : Nat) (input : Fin (2 ^ modulus.size))
@@ -131,7 +131,7 @@ lemma secondWord_padding_fixed (modulus : Nat) (input : Fin (2 ^ modulus.size))
       modulus.size + 3 + index.val < 2 * (modulus.size + 3) + modulus.size.size) := by
     have bound := index.isLt
     omega
-  rw [fixedBit, if_neg afterWord, if_neg beforeLengths]
+  rw [fixedBit, ite_eq_right afterWord, ite_eq_right beforeLengths]
   rw [BitVec.getMsbD_eq_getLsbD]
   simp only [index.isLt, decide_true, Bool.true_and, BitVec.getLsbD,
     InitialFrame.initial_secondWord]

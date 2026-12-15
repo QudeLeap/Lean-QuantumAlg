@@ -110,6 +110,39 @@ def validationDepthLimit (rowCount width : Nat) (duration : Resource.Event model
   (∑ _row : Fin rowCount, validationRowDepthLimit width duration) +
     duration (validationOperationEvent (model := model) (.bit .and))
 
+private lemma parityCheck_pool_le (parity success : CWriteRef ctx .bit)
+    (path : (validationParityCheck parity success).Path) :
+    (validationParityCheck parity success).resourcePool path ≤
+      ResourcePool.ofList (decisionFailureEvents (model := model)) := by
+  cases path with
+  | inl child => exact choice_pool_le true success (.bit true) child
+  | inr child => exact choice_pool_le true success (.bit false) child
+
+private lemma parityCheck_depth_le (parity success : CWriteRef ctx .bit)
+    (duration : Resource.Event model → Nat)
+    (path : (validationParityCheck parity success).Path) :
+    (validationParityCheck parity success).depth duration path ≤
+      duration (decisionOperationEvent (model := model) (.bit .copy)) +
+        duration (decisionOperationEvent (model := model) (.bit .xor)) := by
+  cases path with
+  | inl child => exact choice_depth_le true success (.bit true) duration child
+  | inr child => exact choice_depth_le true success (.bit false) duration child
+
+private lemma parityCheck_duration (parity success : CWriteRef ctx .bit)
+    (duration : Resource.Event model → Nat)
+    (path : (validationParityCheck parity success).Path) :
+    (validationParityCheck parity success).depth duration path =
+      (((validationParityCheck parity success).eventTrace path).map duration).sum := by
+  cases path with
+  | inl child =>
+      change (decisionChoice true success (.bit true)).depth duration child =
+        (((decisionChoice true success (.bit true)).eventTrace child).map duration).sum
+      rw [choice_duration, gf2DecisionChoice_events]
+  | inr child =>
+      change (decisionChoice true success (.bit false)).depth duration child =
+        (((decisionChoice true success (.bit false)).eventTrace child).map duration).sum
+      rw [choice_duration, gf2DecisionChoice_events]
+
 private lemma rowBody_pool_le
     (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
     (candidate : CWriteRef ctx (.unsignedWord width))
@@ -120,25 +153,24 @@ private lemma rowBody_pool_le
   change (Circuit.seq (BitWord.instruction (execution := model) (pivotClearOp parity))
     (Circuit.seq (Circuit.forRange width
       (validationColumn (model := model) input candidate parity product row))
-      (Circuit.branch (.storage parity.toCStorageRef)
-        (decisionChoice (model := model) true success)))).Path at path
+      (validationParityCheck (model := model) parity success))).Path at path
   change ResourcePool.ofList
     ((BitWord.instruction (execution := model) (pivotClearOp parity)).eventTrace path.1 ++
       ((Circuit.forRange width
         (validationColumn input candidate parity product row)).eventTrace path.2.1 ++
-        (decisionChoice true success path.2.2.1).eventTrace path.2.2.2)) ≤ _
+        (validationParityCheck parity success).eventTrace path.2.2)) ≤ _
   rw [BitWord.bitWord_instruction_eventTrace]
   change ResourcePool.ofList
     (([validationOperationEvent (model := model) (.bit .xor)] : List (Resource.Event model)) ++
       ((Circuit.forRange width (validationColumn input candidate parity product row)).eventTrace
-        path.2.1 ++ (decisionChoice true success path.2.2.1).eventTrace path.2.2.2)) ≤ _
+        path.2.1 ++ (validationParityCheck parity success).eventTrace path.2.2)) ≤ _
   simp only [ResourcePool.ofList_append]
   exact add_le_add le_rfl (add_le_add
     (Circuit.forRange_pool_le width _ _ (fun column current => by
       change ResourcePool.ofList
         ((validationColumn input candidate parity product row column).eventTrace current) ≤ _
       rw [gf2ValidationColumn_events]) path.2.1)
-    (choice_pool_le true success path.2.2.1 path.2.2.2))
+    (parityCheck_pool_le parity success path.2.2))
 
 private lemma rowBody_depth_le
     (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
@@ -151,25 +183,24 @@ private lemma rowBody_depth_le
   change (Circuit.seq (BitWord.instruction (execution := model) (pivotClearOp parity))
     (Circuit.seq (Circuit.forRange width
       (validationColumn (model := model) input candidate parity product row))
-      (Circuit.branch (.storage parity.toCStorageRef)
-        (decisionChoice (model := model) true success)))).Path at path
+      (validationParityCheck (model := model) parity success))).Path at path
   change (BitWord.instruction (execution := model) (pivotClearOp parity)).depth
       duration path.1 +
     ((Circuit.forRange width
       (validationColumn input candidate parity product row)).depth duration path.2.1 +
-      (decisionChoice true success path.2.2.1).depth duration path.2.2.2) ≤ _
+      (validationParityCheck parity success).depth duration path.2.2) ≤ _
   rw [BitWord.bitWord_instruction_depth]
   change duration (validationOperationEvent (model := model) (.bit .xor)) +
     ((Circuit.forRange width
       (validationColumn input candidate parity product row)).depth duration path.2.1 +
-      (decisionChoice true success path.2.2.1).depth duration path.2.2.2) ≤ _
+      (validationParityCheck parity success).depth duration path.2.2) ≤ _
   exact Nat.add_le_add_left (Nat.add_le_add
     (Circuit.forRange_depth_le_sum width _ duration _ (fun column current => by
       rw [gf2ValidationColumn_duration_eventTrace, gf2ValidationColumn_events]
       simp only [validationColumnEvents, List.map_cons, List.map_nil, List.sum_cons,
         List.sum_nil, Nat.add_zero]
       exact le_rfl) path.2.1)
-    (choice_depth_le true success path.2.2.1 duration path.2.2.2)) _
+    (parityCheck_depth_le parity success duration path.2.2)) _
 
 private lemma rowBody_duration
     (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
@@ -183,29 +214,28 @@ private lemma rowBody_duration
   change (Circuit.seq (BitWord.instruction (execution := model) (pivotClearOp parity))
     (Circuit.seq (Circuit.forRange width
       (validationColumn (model := model) input candidate parity product row))
-      (Circuit.branch (.storage parity.toCStorageRef)
-        (decisionChoice (model := model) true success)))).Path at path
+      (validationParityCheck (model := model) parity success))).Path at path
   change (BitWord.instruction (execution := model) (pivotClearOp parity)).depth
       duration path.1 +
     ((Circuit.forRange width
       (validationColumn input candidate parity product row)).depth duration path.2.1 +
-      (decisionChoice true success path.2.2.1).depth duration path.2.2.2) =
+      (validationParityCheck parity success).depth duration path.2.2) =
     (((BitWord.instruction (execution := model)
         (pivotClearOp parity)).eventTrace path.1 ++
       ((Circuit.forRange width
         (validationColumn input candidate parity product row)).eventTrace path.2.1 ++
-        (decisionChoice true success path.2.2.1).eventTrace path.2.2.2)).map duration).sum
+        (validationParityCheck parity success).eventTrace path.2.2)).map duration).sum
   rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_eventTrace]
   change duration (validationOperationEvent (model := model) (.bit .xor)) +
     ((Circuit.forRange width (validationColumn input candidate parity product row)).depth
-      duration path.2.1 + (decisionChoice true success path.2.2.1).depth duration path.2.2.2) =
+      duration path.2.1 + (validationParityCheck parity success).depth duration path.2.2) =
     ((([validationOperationEvent (model := model) (.bit .xor)] : List (Resource.Event model)) ++
       ((Circuit.forRange width (validationColumn input candidate parity product row)).eventTrace
-        path.2.1 ++ (decisionChoice true success path.2.2.1).eventTrace path.2.2.2)).map
+        path.2.1 ++ (validationParityCheck parity success).eventTrace path.2.2)).map
           duration).sum
   rw [Circuit.forRange_duration_eventTrace width _ duration
     (gf2ValidationColumn_duration_eventTrace input candidate parity product row · duration),
-    choice_duration, gf2DecisionChoice_events]
+    parityCheck_duration]
   simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
     List.sum_cons, List.sum_nil, Nat.add_zero]
 
@@ -245,13 +275,9 @@ lemma gf2ValidationSample_pool_le
     (row : Fin rowCount) (path : (validationSample input candidate success row).Path) :
     (validationSample input candidate success row).resourcePool path ≤
       validationRowEnvelope (model := model) width := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (0 : ResourcePool model) ≤ _
-        exact zero_le
-      · exact gf2ValidationRow_pool_le input candidate success row path
+  cases path with
+  | inl child => exact gf2ValidationRow_pool_le input candidate success row child
+  | inr _ => exact zero_le
 
 /-- The current-success branch retains the original arbitrary-duration row allowance. -/
 lemma gf2ValidationSample_depth_le
@@ -261,12 +287,9 @@ lemma gf2ValidationSample_depth_le
     (path : (validationSample input candidate success row).Path) :
     (validationSample input candidate success row).depth duration path ≤
       validationRowDepthLimit width duration := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.zero_le _
-      · exact gf2ValidationRow_depth_le input candidate success row duration path
+  cases path with
+  | inl child => exact gf2ValidationRow_depth_le input candidate success row duration child
+  | inr _ => exact Nat.zero_le _
 
 /-- The actual success outcome selects the same path in both trace and duration. -/
 lemma gf2ValidationSample_duration_eventTrace
@@ -276,12 +299,10 @@ lemma gf2ValidationSample_duration_eventTrace
     (path : (validationSample input candidate success row).Path) :
     (validationSample input candidate success row).depth duration path =
       (((validationSample input candidate success row).eventTrace path).map duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact gf2ValidationRow_duration_eventTrace input candidate success row duration path
+  cases path with
+  | inl child =>
+      exact gf2ValidationRow_duration_eventTrace input candidate success row duration child
+  | inr _ => rfl
 
 /-- The complete actual row traversal charges its final real self-AND, even with no rows. -/
 lemma gf2ValidationSamples_pool_le

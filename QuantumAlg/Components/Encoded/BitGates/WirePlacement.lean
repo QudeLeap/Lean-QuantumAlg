@@ -78,10 +78,10 @@ def ofGrouping (grouping : Target ≃ Source)
     intro left right same
     apply wires.injective
     apply Fin.ext
-    simpa only [wireAddress, dif_pos left.isLt, dif_pos right.isLt] using same
+    simpa only [wireAddress, dite_eq_left left.isLt, dite_eq_left right.isLt] using same
   wire_within := by
     intro index
-    simpa only [wireAddress, dif_pos index.isLt] using (wires index).isLt
+    simpa only [wireAddress, dite_eq_left index.isLt] using (wires index).isLt
   wire_surjective := by
     intro index
     refine ⟨wires.symm index, ?_⟩
@@ -91,7 +91,7 @@ def ofGrouping (grouping : Target ≃ Source)
     intro label index
     have position :
         (⟨wireAddress source target wires index.val,
-          by simpa only [wireAddress, dif_pos index.isLt] using (wires index).isLt⟩ :
+          by simpa only [wireAddress, dite_eq_left index.isLt] using (wires index).isLt⟩ :
             Fin target.width) = wires index := by
       apply Fin.ext
       simp [wireAddress]
@@ -120,11 +120,11 @@ def ofWires (sourceOnto : Function.Surjective source.encode)
   wire_injective := by
     intro left right same
     have values : (wires left).val = (wires right).val := by
-      simpa only [wireAddress, dif_pos left.isLt, dif_pos right.isLt] using same
+      simpa only [wireAddress, dite_eq_left left.isLt, dite_eq_left right.isLt] using same
     exact wires.injective (Fin.ext values)
   wire_within := by
     intro index
-    simpa only [wireAddress, dif_pos index.isLt] using (wires index).isLt
+    simpa only [wireAddress, dite_eq_left index.isLt] using (wires index).isLt
   wire_surjective := by
     intro index
     refine ⟨wires.symm index, ?_⟩
@@ -134,7 +134,7 @@ def ofWires (sourceOnto : Function.Surjective source.encode)
     intro label index
     have position :
         (⟨wireAddress source target wires index.val,
-          by simpa only [wireAddress, dif_pos index.isLt] using (wires index).isLt⟩ :
+          by simpa only [wireAddress, dite_eq_left index.isLt] using (wires index).isLt⟩ :
             Fin target.width) = wires index := by
       apply Fin.ext
       simp [wireAddress]

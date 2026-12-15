@@ -62,7 +62,7 @@ lemma ttkPreXor_right (n : Nat) (s : Registers n) (i : Fin n) :
     (EncodedBit.Word.xorIntoStep (upperLeftWord n) (upperRightWord n)
       (fun j => ttkLeftRight_disjoint n (upperIndex j) (upperIndex j)) s) = _
   by_cases hi : i.val = 0
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     apply EncodedBit.Word.xorIntoStep_get_observed_of_target_ne
     intro j
     apply ttkRightRight_disjoint
@@ -70,7 +70,7 @@ lemma ttkPreXor_right (n : Nat) (s : Registers n) (i : Fin n) :
     have hval := congrArg Fin.val h
     change j.val + 1 = i.val at hval
     omega
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     let j : Fin (n - 1) := ⟨i.val - 1, by omega⟩
     have hj : upperIndex j = i := by
       apply Fin.ext

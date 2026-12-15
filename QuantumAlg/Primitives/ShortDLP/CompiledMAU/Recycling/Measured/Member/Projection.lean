@@ -118,7 +118,7 @@ lemma member_projection_blocks (positive : 0 < modulus.toNat) (environment : mod
       generator target) := agrees original.1 arithmetic readout
   by_cases selected : observation
       (memberReadoutStore base noQuantum m ell width original.1 readout) = observed
-  · rw [if_pos selected]
+  · rw [ite_eq_left selected]
     calc
       _ = ∑ _arithmetic : MemberArithmeticOutcomes base noQuantum m ell width modulus wide generator
           target,
@@ -127,13 +127,13 @@ lemma member_projection_blocks (positive : 0 < modulus.toNat) (environment : mod
               contribution original readout := by
         apply Finset.sum_congr rfl
         intro arithmetic _
-        apply if_pos
+        apply ite_eq_left
         exact (preserved arithmetic).trans selected
       _ = _ := by rw [← Finset.sum_smul, member_arithmetic_weights_sum, one_smul]
-  · rw [if_neg selected]
+  · rw [ite_eq_right selected]
     apply Finset.sum_eq_zero
     intro arithmetic _
-    apply if_neg
+    apply ite_eq_right
     intro hit
     exact selected ((preserved arithmetic).symm.trans hit)
 

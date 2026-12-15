@@ -124,7 +124,7 @@ private lemma subtract_window {width : Nat} (state : Registers width)
     some (remainderWindow width
       (state.coefficientLength.toNat + state.quotientLength.toNat + 1) state.shift.toNat bound)
     else none) = _
-  rw [dif_pos fits]
+  rw [dite_eq_left fits]
   rfl
 
 private lemma marked_divisor {width : Nat} (state : Registers width)
@@ -187,7 +187,7 @@ private lemma addback_window {width : Nat} (state : Registers width)
     some (remainderWindow width
       (subtracted.coefficientLength.toNat + subtracted.quotientLength.toNat + 1)
       subtracted.shift.toNat bound) else none) = _
-  rw [coefficientSame, quotientSame, shiftSame, dif_pos fits]
+  rw [coefficientSame, quotientSame, shiftSame, dite_eq_left fits]
   rfl
 
 private lemma source_eq_preSign {width : Nat} (state : Registers width)

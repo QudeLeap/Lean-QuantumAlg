@@ -61,8 +61,8 @@ private lemma selected_pool_le (input : CInputRef ctx (FiniteCyclicDLP.InputShap
     (withSelectedRecovery (model := model) input modulus success output).resourcePool path ≤
       ResourcePool.ofList (selectedRecoveryEvents model width true) := by
   rw [withSelectedRecovery_resourcePool]
-  cases selected : path.1.1.toBool
-  · simp only [selectedRecoveryEvents, Bool.false_eq_true, if_false, if_true, List.nil_append]
+  cases selected : optionalRecoverySelected path.1
+  · simp only [selectedRecoveryEvents, Bool.false_eq_true, ite_false, ite_true, List.nil_append]
     rw [ResourcePool.ofList_append]
     exact le_add_self
   · exact le_rfl
@@ -74,8 +74,8 @@ private lemma selected_depth_le (input : CInputRef ctx (FiniteCyclicDLP.InputSha
     (withSelectedRecovery (model := model) input modulus success output).depth duration path ≤
       selectedRecoveryDepthLimit width duration := by
   rw [withSelectedRecovery_durationDepth]
-  cases selected : path.1.1.toBool
-  · simp only [selectedRecoveryDepthLimit, Bool.false_eq_true, if_false, Nat.zero_add]
+  cases selected : optionalRecoverySelected path.1
+  · simp only [selectedRecoveryDepthLimit, Bool.false_eq_true, ite_false, Nat.zero_add]
     omega
   · exact le_rfl
 

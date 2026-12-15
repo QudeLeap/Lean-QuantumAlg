@@ -112,9 +112,9 @@ lemma window_sourceFeed_uniform (ports : Ports ctx totalBits active) (Reference 
       exact (congrArg (binaryEquiv active).symm equal).trans
         ((binaryEquiv active).symm_apply_apply (Partner.zeroBits active))
   by_cases selected : row.2.1 = binaryEquiv active (Partner.zeroBits active)
-  · simp only [uniformBankOutput, if_pos selected, if_pos (same.mpr selected)]
-  · simp only [uniformBankOutput, if_neg selected,
-      if_neg (fun equal => selected (same.mp equal))]
+  · simp only [uniformBankOutput, ite_eq_left selected, ite_eq_left (same.mpr selected)]
+  · simp only [uniformBankOutput, ite_eq_right selected,
+      ite_eq_right (fun equal => selected (same.mp equal))]
 
 /-- Every final positive contraction gives a positive contraction on the full virtual source. -/
 def feedObservation (ports : Ports ctx totalBits active) (Reference : Register)

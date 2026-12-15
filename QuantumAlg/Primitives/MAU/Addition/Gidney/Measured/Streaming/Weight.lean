@@ -50,10 +50,10 @@ lemma streamingRows_weight (layout : Layout encoding width) (wide : 2 ≤ width)
       rw [prefixInvariant_incoming_helper invariant]
       cases count with
       | zero =>
-          rw [dif_neg (by omega : ¬ 0 < 0)]
+          rw [dite_eq_right (by omega : ¬ 0 < 0)]
           simp only [List.ofFn_zero, List.prod_nil, mul_one]
       | succ count =>
-          rw [dif_pos (Nat.succ_pos count), List.ofFn_succ', List.prod_concat]
+          rw [dite_eq_left (Nat.succ_pos count), List.ofFn_succ', List.prod_concat]
           rfl
 
 /-- The complete actual streaming word has one common magnitude and the original carry sign. -/

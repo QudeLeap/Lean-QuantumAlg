@@ -104,8 +104,8 @@ private lemma selected_unit_word {exponentWidth width : Nat}
         0) := by
   rw [unitPowerStageEquiv_apply]
   cases selected : exponent.val.testBit bit.val
-  · simp only [selectedUnit, selected, Bool.false_eq_true, if_false, one_mul]
-  · simp only [selectedUnit, selected, if_true,
+  · simp only [selectedUnit, selected, Bool.false_eq_true, ite_false, one_mul]
+  · simp only [selectedUnit, selected, ite_true,
       unitMultiplicationPairEquiv_clean modulus positive _ _
         (unitResidueWord_valid modulus positive seed), unitProductWord_unitResidueWord]
 

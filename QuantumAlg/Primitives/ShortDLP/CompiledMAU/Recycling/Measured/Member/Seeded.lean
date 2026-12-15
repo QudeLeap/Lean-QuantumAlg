@@ -107,9 +107,9 @@ lemma member_seeded_observed_blocks (positive : 0 < modulus.toNat)
   have source := memberReadoutSource_canonical m ell width modulus generator target base noQuantum
     Reference original.1 readout
   by_cases selected : memberReadoutValue m ell readout = observed
-  · rw [if_pos selected, if_pos (resultValue.trans selected), source]
-  · rw [if_neg selected]
-    apply if_neg
+  · rw [ite_eq_left selected, ite_eq_left (resultValue.trans selected), source]
+  · rw [ite_eq_right selected]
+    apply ite_eq_right
     intro hit
     exact selected (resultValue.symm.trans hit)
 

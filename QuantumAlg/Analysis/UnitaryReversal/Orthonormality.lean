@@ -235,7 +235,7 @@ lemma quraPsiPerp_adjoint_self (d : ℕ) [NeZero d] (hd : 2 ≤ d)
           simp [hl0]
         · intro h
           exact False.elim (h (Finset.mem_univ s))
-      · rw [if_neg hst, zero_mul, zero_mul]
+      · rw [ite_eq_right hst, zero_mul, zero_mul]
         apply Finset.sum_eq_zero
         intro l hl
         by_cases hls : l = s

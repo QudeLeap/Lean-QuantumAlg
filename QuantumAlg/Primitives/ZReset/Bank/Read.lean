@@ -40,7 +40,7 @@ private lemma observed_mass {C D : Type} [Fintype C] [Fintype D] [DecidableEq D]
   apply Finset.sum_congr rfl
   intro entry _
   by_cases selected : read entry = value <;>
-    simp only [selected, if_true, if_false, Matrix.trace_zero, Complex.zero_re,
+    simp only [selected, ite_true, ite_false, Matrix.trace_zero, Complex.zero_re,
       DensityOperator.mass]
 
 private lemma observed_mass_filter {C D : Type} [Fintype C] [Fintype D] [DecidableEq D]

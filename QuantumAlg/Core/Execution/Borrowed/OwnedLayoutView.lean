@@ -10,6 +10,7 @@ public import QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 public import QuantumAlg.Core.Execution.Borrowed.State
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Borrowed
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
+import all QuantumAlg.Core.Execution.Borrowed.LayoutView
 import all QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 
 /-!
@@ -26,14 +27,6 @@ noncomputable section
 
 open Execution
 
-private lemma transportBorrowed_injective {sourceShape targetShape : CShape}
-    {sourceRegister targetRegister : Register} (Reference : Register)
-    (sameShape : sourceShape = targetShape) (sameRegister : sourceRegister = targetRegister) :
-    Function.Injective (transportBorrowed Reference sameShape sameRegister) := by
-  cases sameShape
-  cases sameRegister
-  exact fun _ _ same => same
-
 variable {gates : GateModel} {oracles : OracleModel}
   {operations : ClassicalOpModel} {services : ClassicalOracleModel}
   {original viewed : RuntimeCtx .quantum} {allowAllocation : Bool}
@@ -49,12 +42,8 @@ public lemma borrowedRestored_ownedLayoutView_iff
       Reference state ((Circuit.ownedLayoutView (allowAllocation := allowAllocation)
         view body).execute environment Reference state) ↔
       body.BorrowedRestored Reference (view.split state)
-        (body.execute environment Reference (view.split state)) := by
-  simp only [BorrowedRestored, observeBorrowedAfter_sameContext, execute_ownedLayoutView,
-    view.observeBorrowed_join]
-  rw [← view.observeBorrowed_split state]
-  exact (transportBorrowed_injective Reference view.borrowedShape_eq.symm
-    view.borrowedRegister_eq.symm).eq_iff
+        (body.execute environment Reference (view.split state)) :=
+  borrowedRestored_quantumLayoutView_iff view.toQuantumLayoutView body environment Reference state
 
 /-- Restoring the child restores the same physical borrowed interface at the caller boundary. -/
 lemma borrowedRestored_ownedLayoutView

@@ -66,11 +66,11 @@ lemma gidneyComparison_eventCost (width : Nat) (pivot : Fin (2 ^ width + 1)) :
               (.gate .singleQubit :
                 Resource.Event (.quantum AlgorithmGate.model .empty)) := by
   by_cases hzero : pivot.val = 0
-  · simp only [comparisonProgram, if_pos hzero, identityProgram,
+  · simp only [comparisonProgram, ite_eq_left hzero, identityProgram,
       UnitaryCircuit.identity_eventCost]
   · have hpacked := (gidneyPackedOffset_resources width
       (extendedNegatedPivot width pivot.val) (fun _ => 1)).1
-    simp only [comparisonProgram, if_neg hzero, positiveComparisonProgram,
+    simp only [comparisonProgram, ite_eq_right hzero, positiveComparisonProgram,
       UnitaryCircuit.seq_eventCost, hpacked, gidneyLowOffset_eventCost,
       gidneyFlagFlip_eventCost]
 
@@ -92,12 +92,12 @@ lemma gidneyComparison_depth_eq_events (width : Nat) (pivot : Fin (2 ^ width + 1
   rw [gidneyComparison_event_count]
   have hidentity : (identityProgram width).evaluatedEventDepth (fun _ => 1) = 0 := rfl
   by_cases hzero : pivot.val = 0
-  · rw [if_pos hzero]
-    simpa only [comparisonProgram, if_pos hzero] using hidentity
-  · rw [if_neg hzero]
+  · rw [ite_eq_left hzero]
+    simpa only [comparisonProgram, ite_eq_left hzero] using hidentity
+  · rw [ite_eq_right hzero]
     have hpacked := (gidneyPackedOffset_resources width
       (extendedNegatedPivot width pivot.val) (fun _ => 1)).2
-    simp only [comparisonProgram, if_neg hzero, positiveComparisonProgram,
+    simp only [comparisonProgram, ite_eq_right hzero, positiveComparisonProgram,
       UnitaryCircuit.evaluatedEventDepth_seq,
       hpacked, gidneyLowOffset_depth, gidneyFlagFlip_depth, HRS.hrsOneDirty_depth_eq_events]
 
@@ -106,9 +106,9 @@ lemma gidneyComparison_event_count_bound (width : Nat) (pivot : Fin (2 ^ width +
     (comparisonProgram width pivot).eventCost.card ≤ comparisonEventBound width := by
   rw [gidneyComparison_event_count]
   by_cases hzero : pivot.val = 0
-  · rw [if_pos hzero]
+  · rw [ite_eq_left hzero]
     exact Nat.zero_le _
-  · rw [if_neg hzero]
+  · rw [ite_eq_right hzero]
     have hextended := HRS.hrsOneDirty_event_count_bound (1 + width)
       (extendedNegatedPivot width pivot.val)
     have hlow := HRS.hrsOneDirty_event_count_bound width (pivotWord width pivot.val)

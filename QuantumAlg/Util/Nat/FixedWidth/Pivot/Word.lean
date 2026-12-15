@@ -55,7 +55,7 @@ lemma gidneyBiFlipWord_of_lt {width : Nat} (pivot : Fin (2 ^ width + 1))
     biFlipWordOutput pivot input = pivotWordOutput pivot input := by
   apply Fin.ext
   simp only [biFlipWordOutput, pivotWordOutput, biFlip,
-    pivotFlip, if_pos h]
+    pivotFlip, ite_eq_left h]
 
 lemma gidneyPivotWord_of_le {width : Nat} (pivot : Fin (2 ^ width + 1))
     (input : Fin (2 ^ width)) (h : pivot.val ≤ input.val) :
@@ -83,18 +83,18 @@ lemma gidneyBiFlip_four_steps {width : Nat} (pivot : Fin (2 ^ width + 1))
   have hcompare := gidneyBiFlipWord_compare pivot input
   cases flag <;> by_cases hlt : input.val < pivot.val
   · have hword := gidneyBiFlipWord_of_lt pivot input hlt
-    simp only [biFlipFlagStep, compareFlagStep, Bool.false_eq_true, if_false,
-      decide_eq_true hlt, Bool.false_xor, if_true, hcompare, Bool.xor_self]
+    simp only [biFlipFlagStep, compareFlagStep, Bool.false_eq_true, ite_false,
+      decide_eq_true hlt, Bool.false_xor, ite_true, hcompare, Bool.xor_self]
     exact congrArg (fun word => (false, word)) hword
   · have hword := gidneyPivotWord_of_le pivot input (by omega)
-    simp only [biFlipFlagStep, compareFlagStep, Bool.false_eq_true, if_false,
+    simp only [biFlipFlagStep, compareFlagStep, Bool.false_eq_true, ite_false,
       decide_eq_false hlt, Bool.false_xor, hword]
   · have hword := gidneyBiFlipWord_of_lt pivot input hlt
-    simp only [biFlipFlagStep, compareFlagStep, if_true, hcompare,
-      decide_eq_true hlt, Bool.xor_self, Bool.false_eq_true, if_false, Bool.false_xor]
+    simp only [biFlipFlagStep, compareFlagStep, ite_true, hcompare,
+      decide_eq_true hlt, Bool.xor_self, Bool.false_eq_true, ite_false, Bool.false_xor]
     exact congrArg (fun word => (true, word)) hword
   · have hword := gidneyPivotWord_of_le pivot input (by omega)
-    simp only [biFlipFlagStep, compareFlagStep, if_true, hcompare,
+    simp only [biFlipFlagStep, compareFlagStep, ite_true, hcompare,
       decide_eq_false hlt, Bool.xor_false, gidneyBiFlipWord_involutive, hword]
 
 
@@ -143,7 +143,7 @@ lemma gidneyModularWord_valid {width : Nat} (modulus : Fin (2 ^ width + 1))
     (hvalid : input.val < modulus.val) :
     (modularWordOutput modulus constant input).val =
       (input.val + constant.val) % modulus.val := by
-  rw [gidneyModularWord_val, if_pos hvalid]
+  rw [gidneyModularWord_val, ite_eq_left hvalid]
 
 /-- Every label outside the residue range is individually fixed. -/
 lemma gidneyModularWord_outside {width : Nat} (modulus : Fin (2 ^ width + 1))
@@ -151,7 +151,7 @@ lemma gidneyModularWord_outside {width : Nat} (modulus : Fin (2 ^ width + 1))
     (houtside : modulus.val ≤ input.val) :
     modularWordOutput modulus constant input = input := by
   unfold modularWordOutput
-  rw [dif_neg (by omega : ¬input.val < modulus.val)]
+  rw [dite_eq_right (by omega : ¬input.val < modulus.val)]
 
 /-- Zero constant is included without a nonzero-coefficient hypothesis. -/
 lemma gidneyModularWord_zero {width : Nat} (modulus : Fin (2 ^ width + 1))
@@ -160,8 +160,8 @@ lemma gidneyModularWord_zero {width : Nat} (modulus : Fin (2 ^ width + 1))
   apply Fin.ext
   rw [gidneyModularWord_val]
   by_cases hvalid : input.val < modulus.val
-  · simpa only [if_pos hvalid, hzero, Nat.add_zero] using Nat.mod_eq_of_lt hvalid
-  · rw [if_neg hvalid]
+  · simpa only [ite_eq_left hvalid, hzero, Nat.add_zero] using Nat.mod_eq_of_lt hvalid
+  · rw [ite_eq_right hvalid]
 
 /-- Modulus one fixes its unique valid residue and all remaining binary labels. -/
 lemma gidneyModularWord_modulus_one {width : Nat} (modulus : Fin (2 ^ width + 1))
@@ -170,10 +170,10 @@ lemma gidneyModularWord_modulus_one {width : Nat} (modulus : Fin (2 ^ width + 1)
   apply Fin.ext
   rw [gidneyModularWord_val]
   by_cases hvalid : input.val < modulus.val
-  · rw [if_pos hvalid]
+  · rw [ite_eq_left hvalid]
     have hzero : input.val = 0 := by omega
     simpa only [hone, Nat.mod_one] using hzero.symm
-  · rw [if_neg hvalid]
+  · rw [ite_eq_right hvalid]
 
 
 end QuantumAlg.Nat.FixedWidth

@@ -209,7 +209,7 @@ lemma spectralGap_nonneg [Nonempty R.Index] (H : Hamiltonian R) : 0 ≤ H.spectr
 lemma spectralGap_pos [Nonempty R.Index] (H : Hamiltonian R)
     (h : H.excitedIndices.Nonempty) : 0 < H.spectralGap := by
   unfold spectralGap
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨i, hi, hmin⟩ := Finset.exists_mem_eq_inf' h H.eigenvalues
   rw [hmin, sub_pos]
   exact (Finset.mem_filter.mp hi).2
@@ -221,7 +221,7 @@ lemma groundEnergy_add_spectralGap_le [Nonempty R.Index] (H : Hamiltonian R) (i 
   have hmem : i ∈ H.excitedIndices := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩
   have hne : H.excitedIndices.Nonempty := ⟨i, hmem⟩
   unfold spectralGap
-  rw [dif_pos hne, add_sub_cancel]
+  rw [dite_eq_left hne, add_sub_cancel]
   exact Finset.inf'_le _ hmem
 
 end Hamiltonian

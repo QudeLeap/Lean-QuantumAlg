@@ -24,6 +24,8 @@ prescribes a measurement result nor introduces another execution operation.
 
 namespace QuantumAlg.ShortDLP.CompiledMAU.RuntimeRound
 
+open Fixed
+
 noncomputable section
 
 variable {environment :

@@ -25,7 +25,7 @@ lemma activeGates_get (width : Nat) (state : Data width) :
   rw [activeGates_step]
   unfold predicateFlip
   cases selected : state.1.control && !(highBit width).get state <;>
-    simp only [selected, Bool.false_eq_true, if_false, if_true, Bool.xor_false,
+    simp only [selected, Bool.false_eq_true, ite_false, ite_true, Bool.xor_false,
       Bool.xor_true, EncodedBit.get_flip_self]
 
 /-- Every other actual physical position retains its full original value. -/

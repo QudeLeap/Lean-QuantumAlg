@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Util.Sum
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Predicates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.Length.Predicate
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.Length.Write
@@ -53,7 +54,7 @@ private lemma prefix_counts (width count : Nat) (within : count ≤ width)
             (InitialLengthPredicate.longLayout width tail within output)
           simpa only [InitialLengthPredicate.gates, prefixToffoli, prefixCnot,
             prefixSingleQubit, show ¬tail + 2 = 1 by omega,
-            show ¬tail + 2 ≤ 1 by omega, if_false] using actual
+            show ¬tail + 2 ≤ 1 by omega, ite_false] using actual
 
 private lemma flatMap_weight {Index Gate : Type} (indices : List Index)
     (word : Index → List Gate) (weight : Gate → Nat) :
@@ -94,15 +95,6 @@ private lemma initialLengthCount_sum (width : Nat) (prefixCount : Nat → Nat) :
   rw [initialLengthCount, List.map_ofFn, Fin.sum_ofFn]
   exact Fin.sum_univ_eq_sum_range (initialLengthTerm width prefixCount) width
 
-private lemma block_sum (value : Nat → Nat) (width blocks : Nat) :
-    (∑ index ∈ Finset.range (width * blocks), value index) =
-      ∑ block ∈ Finset.range blocks,
-        ∑ index ∈ Finset.range width, value (width * block + index) := by
-  induction blocks with
-  | zero => simp
-  | succ blocks inductionHypothesis =>
-      rw [Nat.mul_succ, Finset.sum_range_add, Finset.sum_range_succ, inductionHypothesis]
-
 /-- Every native occurrence follows the actual candidate traversal, independently of input. -/
 lemma initial_length_source_counts (width : Nat) :
     ((InitialLengthWrite.gates width).map GateSpec.toffoliMultiplicity).sum =
@@ -133,9 +125,9 @@ lemma p256_initial_length_source_counts :
       initialLengthCount 256 prefixCnot = 9 ∧
       initialLengthCount 256 prefixSingleQubit = 463098 := by
     simp only [initialLengthCount_sum]
-    rw [block_sum (initialLengthTerm 256 prefixToffoli) 32 8,
-      block_sum (initialLengthTerm 256 prefixCnot) 32 8,
-      block_sum (initialLengthTerm 256 prefixSingleQubit) 32 8]
+    rw [sumRangeBlocks (initialLengthTerm 256 prefixToffoli) 32 8,
+      sumRangeBlocks (initialLengthTerm 256 prefixCnot) 32 8,
+      sumRangeBlocks (initialLengthTerm 256 prefixSingleQubit) 32 8]
     decide
   simpa only [numeric.1, numeric.2.1, numeric.2.2] using actual
 

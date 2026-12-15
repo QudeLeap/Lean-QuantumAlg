@@ -44,21 +44,29 @@ def roundTrace (width : Nat) : List (Resource.Event model) :=
     .classicalOperation (BitWord.selectedCoordinate (execution := model)
       (.wordUnary .shiftRight width))]
 
+private lemma rootInto_events (refs : Refs ctx width)
+    (path : (rootInto (model := model) refs).Path) :
+    (rootInto (model := model) refs).eventTrace path =
+      [.classicalOperation (BitWord.selectedCoordinate (execution := model)
+        (.wordUnary .copy width))] := by
+  rcases path with selected | skipped
+  · exact BitWord.bitWord_instruction_eventTrace _ selected
+  · exact BitWord.bitWord_instruction_eventTrace _ skipped
+
 /-- Every actual branch path emits exactly the original six native operations. -/
 lemma roundInto_events (input : CInputRef ctx (.unsignedWord (width + width)))
     (refs : Refs ctx width) (path : (roundInto (model := model) input refs).Path) :
     (roundInto (model := model) input refs).eventTrace path = roundTrace (model := model) width :=
       by
-  rcases path with ⟨prefixPath, ⟨flag, selected⟩, shifted⟩
-  change (BitWord.instruction (execution := model) (rootOp refs flag.toBool)).Path at selected
+  rcases path with ⟨prefixPath, selected, shifted⟩
   change (BitWord.instruction (execution := model) (addOp refs)).eventTrace prefixPath.1 ++
     ((BitWord.instruction (execution := model) (squareOp refs)).eventTrace prefixPath.2.1 ++
       ((BitWord.instruction (execution := model) (compareOp input refs)).eventTrace
         prefixPath.2.2.1 ++
         (BitWord.instruction (execution := model) (takeOp refs)).eventTrace prefixPath.2.2.2)) ++
-    ((BitWord.instruction (execution := model) (rootOp refs flag.toBool)).eventTrace selected ++
+    ((rootInto (model := model) refs).eventTrace selected ++
       (BitWord.instruction (execution := model) (halfOp refs)).eventTrace shifted) = _
-  simp only [BitWord.bitWord_instruction_eventTrace]
+  simp only [BitWord.bitWord_instruction_eventTrace, rootInto_events]
   rfl
 
 /-- Native multiplicities come from that same actual path and independent operation formula. -/
@@ -78,13 +86,15 @@ lemma roundInto_eventCount (input : CInputRef ctx (.unsignedWord (width + width)
 /-- The exact native unit-duration depth includes all six original dependent operations. -/
 lemma roundInto_depth (input : CInputRef ctx (.unsignedWord (width + width)))
     (refs : Refs ctx width) (path : (roundInto (model := model) input refs).Path) :
-    (roundInto (model := model) input refs).depth (fun _ => 1) path = 6 := rfl
+    (roundInto (model := model) input refs).depth (fun _ => 1) path = 6 := by
+  rcases path with ⟨prefixPath, selected | skipped, shifted⟩ <;> rfl
 
 /-- The original context stays live through every actual operation, including the selected copy. -/
 lemma roundInto_visited (input : CInputRef ctx (.unsignedWord (width + width)))
     (refs : Refs ctx width) (path : (roundInto (model := model) input refs).Path) :
     (roundInto (model := model) input refs).visitedContexts path = [ctx, ctx, ctx, ctx, ctx, ctx]
-      := rfl
+      := by
+  rcases path with ⟨prefixPath, selected | skipped, shifted⟩ <;> rfl
 
 /-- All original classical entries and quantum dimensions remain counted throughout the round. -/
 lemma roundInto_resident_le (input : CInputRef ctx (.unsignedWord (width + width)))
@@ -123,10 +133,13 @@ lemma roundInto_borrowedRestored (input : CInputRef ctx (.unsignedWord (width + 
           (Circuit.borrowedRestored_classical (environment := environment)
           (BitWord.selectedApplication (execution := model) (takeOp refs)) _)
   · apply Circuit.borrowedRestored_seq (environment := environment)
-    · apply Circuit.borrowedRestored_branch (environment := environment)
-      intro value _history _ current
-      exact Circuit.borrowedRestored_classical (environment := environment)
-          (BitWord.selectedApplication (execution := model) (rootOp refs value.toBool)) current
+    · exact Circuit.borrowedRestored_ifBit (writeInput refs.take)
+        (BitWord.instruction (execution := model) (rootOp refs true))
+        (BitWord.instruction (execution := model) (rootOp refs false)) environment Reference
+        (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment)
+          (BitWord.selectedApplication (execution := model) (rootOp refs true)) current)
+        (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment)
+          (BitWord.selectedApplication (execution := model) (rootOp refs false)) current) _
     · exact Circuit.borrowedRestored_classical (environment := environment)
           (BitWord.selectedApplication (execution := model) (halfOp refs)) _
 

@@ -69,7 +69,7 @@ lemma secondWord_eq_output {capacity modulus constant input : Nat}
               congrArg (fun value => value % modulus) expanded
             _ = _ := by rw [Nat.add_mod_left, Nat.mod_eq_of_lt reducedBound]
         simp only [secondWord, secondFlag, firstWord, firstFlag, output, Bool.true_and,
-          decide_eq_false small, Bool.false_xor, Bool.false_eq_true, if_false, if_true]
+          decide_eq_false small, Bool.false_xor, Bool.false_eq_true, ite_false, ite_true]
         rw [packed, Nat.add_mod_left,
           Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le reducedBound modulusFits), remainder]
 

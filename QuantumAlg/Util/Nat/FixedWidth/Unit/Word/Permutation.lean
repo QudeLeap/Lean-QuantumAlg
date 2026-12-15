@@ -32,16 +32,17 @@ def unitProductWordPerm {width : Nat} (modulus : Fin (2 ^ width + 1))
   left_inv input := by
     dsimp only
     by_cases valid : input.val < modulus.val
-    · rw [if_pos valid, if_pos (unitProductWord_valid modulus positive coefficient input)]
+    · rw [ite_eq_left valid, ite_eq_left (unitProductWord_valid modulus positive coefficient input)]
       exact unitProductWord_inverse modulus positive coefficient input valid
-    · rw [if_neg valid, if_neg valid]
+    · rw [ite_eq_right valid, ite_eq_right valid]
   right_inv input := by
     dsimp only
     by_cases valid : input.val < modulus.val
-    · rw [if_pos valid, if_pos (unitProductWord_valid modulus positive coefficient⁻¹ input)]
+    · rw [ite_eq_left valid,
+        ite_eq_left (unitProductWord_valid modulus positive coefficient⁻¹ input)]
       simpa only [inv_inv] using
         unitProductWord_inverse modulus positive coefficient⁻¹ input valid
-    · rw [if_neg valid, if_neg valid]
+    · rw [ite_eq_right valid, ite_eq_right valid]
 
 /-- Canonical labels follow exactly the independent modular product. -/
 lemma unitProductWordPerm_valid {width : Nat} (modulus : Fin (2 ^ width + 1))
@@ -49,14 +50,14 @@ lemma unitProductWordPerm_valid {width : Nat} (modulus : Fin (2 ^ width + 1))
     (input : Fin (2 ^ width)) (valid : input.val < modulus.val) :
     unitProductWordPerm modulus positive coefficient input =
       unitProductWord modulus positive coefficient input :=
-  if_pos valid
+  ite_eq_left valid
 
 /-- The complete binary padding region is fixed, without discarding any finite label. -/
 lemma unitProductWordPerm_padding {width : Nat} (modulus : Fin (2 ^ width + 1))
     (positive : 0 < modulus.val) (coefficient : (ZMod modulus.val)ˣ)
     (input : Fin (2 ^ width)) (padding : ¬input.val < modulus.val) :
     unitProductWordPerm modulus positive coefficient input = input :=
-  if_neg padding
+  ite_eq_right padding
 
 /-- The actual inverse equivalence is multiplication by the inverse unit on the same domain. -/
 lemma unitProductWordPerm_symm {width : Nat} (modulus : Fin (2 ^ width + 1))

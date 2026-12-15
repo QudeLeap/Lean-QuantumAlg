@@ -91,7 +91,8 @@ public def jointLowerBound (first second : ProbabilityLowerBound) :
         resident := fun axis : SpaceAxis .classical =>
           first.resources.resident axis + second.resources.resident axis
         auxiliary := fun axis : SpaceAxis .classical =>
-          first.resources.auxiliary axis + second.resources.auxiliary axis }
+          first.resources.auxiliary axis + second.resources.auxiliary axis
+        codeSize := 1 + first.resources.codeSize + second.resources.codeSize }
     quantumTimeLimit := max first.quantumTimeLimit second.quantumTimeLimit }
 
 /-- Preserve both original quantum contracts on their disjoint, fully resident contexts. -/
@@ -154,7 +155,8 @@ public def jointLowerBound (first second : ProbabilityLowerBound) :
         resident := fun axis : SpaceAxis .quantum =>
           first.resources.resident axis + second.resources.resident axis
         auxiliary := fun axis : SpaceAxis .quantum =>
-          first.resources.auxiliary axis + second.resources.auxiliary axis }
+          first.resources.auxiliary axis + second.resources.auxiliary axis
+        codeSize := 1 + first.resources.codeSize + second.resources.codeSize }
     quantumTimeLimit := max first.quantumTimeLimit second.quantumTimeLimit }
 
 end

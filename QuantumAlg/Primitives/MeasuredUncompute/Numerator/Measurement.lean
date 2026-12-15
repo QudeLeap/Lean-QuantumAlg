@@ -50,7 +50,7 @@ private lemma suppliedWire_record (width : Nat) (index : Fin width) :
   apply actual.trans
   change QuantumWire.mk (InversePreparation.physicalIndex width (width + index.rev.val)) 2 = _
   have outside : ¬ width + index.rev.val < width := by omega
-  simp only [InversePreparation.physicalIndex, if_neg outside, Nat.add_sub_cancel_left]
+  simp only [InversePreparation.physicalIndex, ite_eq_right outside, Nat.add_sub_cancel_left]
 
 /-- The supplied numerator position survives the actual auxiliary preparation. -/
 def preparedWire (width : Nat) (index : Fin width) :

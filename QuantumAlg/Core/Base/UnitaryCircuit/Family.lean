@@ -70,9 +70,10 @@ private def member (single : UnitaryCircuit gates oracles layout) :
   | false => single
   | true => UnitaryCircuit.seq single single
 
-/-- A regression fixture whose members share their physical layout while the
-second member executes the supplied circuit twice. Both actual projections are
-proved below one envelope without constructing a raw gate in the Core layer. -/
+/-- A two-member regression fixture on one physical layout. One member executes
+`single` once and the other executes it twice. Both meet the common event and
+depth bounds, although their actual costs can differ. The proof uses the
+supplied circuit and introduces no raw gate. -/
 private def family (single : UnitaryCircuit gates oracles layout) :
     UnitaryCircuitFamily Bool gates oracles layout where
   member := member single

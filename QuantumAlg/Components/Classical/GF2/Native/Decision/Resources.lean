@@ -98,18 +98,23 @@ lemma gf2DecisionTest_events (reject : Bool)
     (path : (decisionTest reject left right success flag).Path) :
     (decisionTest reject left right success flag).eventTrace path =
       [decisionEqualityEvent (model := model) width] ++
-        decisionBranchEvents (model := model) reject path.2.1 := by
-  change (Circuit.seq (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success))).Path at path
-  change (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag)).eventTrace path.1 ++
-    (decisionChoice (model := model) reject success path.2.1).eventTrace path.2.2 = _
-  rw [BitWord.bitWord_instruction_eventTrace]
-  exact congrArg (fun events : List (Resource.Event model) =>
-    [decisionEqualityEvent (model := model) width] ++ events)
-    (gf2DecisionChoice_events reject success path.2.1 path.2.2)
+        (match path.2 with
+        | .inl _ => decisionBranchEvents (model := model) reject (.bit true)
+        | .inr _ => decisionBranchEvents (model := model) reject (.bit false)) := by
+  rcases path with ⟨first, selected⟩
+  cases selected with
+  | inl selected =>
+      change (BitWord.instruction (execution := model)
+        (decisionEqualityOp left right flag)).eventTrace first ++
+        (decisionChoice (model := model) reject success (.bit true)).eventTrace selected = _
+      rw [BitWord.bitWord_instruction_eventTrace, gf2DecisionChoice_events]
+      rfl
+  | inr selected =>
+      change (BitWord.instruction (execution := model)
+        (decisionEqualityOp left right flag)).eventTrace first ++
+        (decisionChoice (model := model) reject success (.bit false)).eventTrace selected = _
+      rw [BitWord.bitWord_instruction_eventTrace, gf2DecisionChoice_events]
+      rfl
 
 private lemma choice_duration (reject : Bool) (success : CWriteRef ctx .bit)
     (value : CShape.Value .bit) (duration : Resource.Event model → Nat)
@@ -141,25 +146,32 @@ lemma gf2DecisionTest_duration_eventTrace (reject : Bool)
     (path : (decisionTest reject left right success flag).Path) :
     (decisionTest reject left right success flag).depth duration path =
       (((decisionTest reject left right success flag).eventTrace path).map duration).sum := by
-  change (Circuit.seq (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success))).Path at path
-  change (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag)).depth duration path.1 +
-    (decisionChoice (model := model) reject success path.2.1).depth duration path.2.2 =
-      (((BitWord.instruction (execution := model)
-          (decisionEqualityOp left right flag)).eventTrace path.1 ++
-        (decisionChoice (model := model) reject success path.2.1).eventTrace path.2.2).map
-          duration).sum
-  rw [BitWord.bitWord_instruction_depth]
-  change duration (decisionEqualityEvent (model := model) width) +
-    (decisionChoice reject success path.2.1).depth duration path.2.2 = _
-  rw [choice_duration, BitWord.bitWord_instruction_eventTrace,
-    gf2DecisionChoice_events]
-  simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
-    List.sum_cons, List.sum_nil, Nat.add_zero]
-  rfl
+  rcases path with ⟨first, selected⟩
+  cases selected with
+  | inl selected =>
+      change (BitWord.instruction (execution := model)
+          (decisionEqualityOp left right flag)).depth duration first +
+        (decisionChoice (model := model) reject success (.bit true)).depth duration selected =
+          (((BitWord.instruction (execution := model)
+              (decisionEqualityOp left right flag)).eventTrace first ++
+            (decisionChoice (model := model) reject success (.bit true)).eventTrace selected).map
+              duration).sum
+      rw [BitWord.bitWord_instruction_depth, choice_duration,
+        BitWord.bitWord_instruction_eventTrace, gf2DecisionChoice_events]
+      simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
+        List.sum_cons, List.sum_nil, Nat.add_zero]
+  | inr selected =>
+      change (BitWord.instruction (execution := model)
+          (decisionEqualityOp left right flag)).depth duration first +
+        (decisionChoice (model := model) reject success (.bit false)).depth duration selected =
+          (((BitWord.instruction (execution := model)
+              (decisionEqualityOp left right flag)).eventTrace first ++
+            (decisionChoice (model := model) reject success (.bit false)).eventTrace selected).map
+              duration).sum
+      rw [BitWord.bitWord_instruction_depth, choice_duration,
+        BitWord.bitWord_instruction_eventTrace, gf2DecisionChoice_events]
+      simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
+        List.sum_cons, List.sum_nil, Nat.add_zero]
 
 /-- One real equality and its possible original two-instruction failure marker. -/
 def decisionTestEnvelope (width : Nat) : ResourcePool model :=
@@ -230,19 +242,22 @@ lemma gf2DecisionTest_pool_le (reject : Bool)
     (path : (decisionTest reject left right success flag).Path) :
     (decisionTest reject left right success flag).resourcePool path ≤
       decisionTestEnvelope (model := model) width := by
-  change (Circuit.seq (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success))).Path at path
-  change ResourcePool.ofList
-    ((BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag)).eventTrace path.1 ++
-      (decisionChoice (model := model) reject success path.2.1).eventTrace path.2.2) ≤ _
-  rw [BitWord.bitWord_instruction_eventTrace]
-  change ResourcePool.ofList ([decisionEqualityEvent (model := model) width] ++
-    (decisionChoice reject success path.2.1).eventTrace path.2.2) ≤ _
-  rw [ResourcePool.ofList_append]
-  exact add_le_add le_rfl (choice_pool_le reject success path.2.1 path.2.2)
+  rcases path with ⟨first, selected⟩
+  cases selected with
+  | inl selected =>
+      change ResourcePool.ofList
+        ((BitWord.instruction (execution := model)
+          (decisionEqualityOp left right flag)).eventTrace first ++
+          (decisionChoice (model := model) reject success (.bit true)).eventTrace selected) ≤ _
+      rw [BitWord.bitWord_instruction_eventTrace, ResourcePool.ofList_append]
+      exact add_le_add le_rfl (choice_pool_le reject success (.bit true) selected)
+  | inr selected =>
+      change ResourcePool.ofList
+        ((BitWord.instruction (execution := model)
+          (decisionEqualityOp left right flag)).eventTrace first ++
+          (decisionChoice (model := model) reject success (.bit false)).eventTrace selected) ≤ _
+      rw [BitWord.bitWord_instruction_eventTrace, ResourcePool.ofList_append]
+      exact add_le_add le_rfl (choice_pool_le reject success (.bit false) selected)
 
 /-- Every actual equality-test path retains its arbitrary-duration allowance. -/
 lemma gf2DecisionTest_depth_le (reject : Bool)
@@ -251,15 +266,20 @@ lemma gf2DecisionTest_depth_le (reject : Bool)
     (path : (decisionTest reject left right success flag).Path) :
     (decisionTest reject left right success flag).depth duration path ≤
       decisionTestDepthLimit (model := model) width duration := by
-  change (Circuit.seq (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success))).Path at path
-  change (BitWord.instruction (execution := model)
-      (decisionEqualityOp left right flag)).depth duration path.1 +
-    (decisionChoice (model := model) reject success path.2.1).depth duration path.2.2 ≤ _
-  rw [BitWord.bitWord_instruction_depth]
-  exact Nat.add_le_add_left (choice_depth_le reject success path.2.1 duration path.2.2) _
+  rcases path with ⟨first, selected⟩
+  cases selected with
+  | inl selected =>
+      change (BitWord.instruction (execution := model)
+          (decisionEqualityOp left right flag)).depth duration first +
+        (decisionChoice (model := model) reject success (.bit true)).depth duration selected ≤ _
+      rw [BitWord.bitWord_instruction_depth]
+      exact Nat.add_le_add_left (choice_depth_le reject success (.bit true) duration selected) _
+  | inr selected =>
+      change (BitWord.instruction (execution := model)
+          (decisionEqualityOp left right flag)).depth duration first +
+        (decisionChoice (model := model) reject success (.bit false)).depth duration selected ≤ _
+      rw [BitWord.bitWord_instruction_depth]
+      exact Nat.add_le_add_left (choice_depth_le reject success (.bit false) duration selected) _
 
 /-- The complete unique-free body charges both real tests after its decrement and mask. -/
 lemma gf2UniqueFreeBody_pool_le (free zero work : CWriteRef ctx (.unsignedWord width))

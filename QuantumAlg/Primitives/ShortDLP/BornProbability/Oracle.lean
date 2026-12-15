@@ -81,8 +81,8 @@ lemma oracleOperator_apply_preOracle {N : Nat} {params : RegisterParameters}
     rfl rfl]
   by_cases target : triple.2 = encodeUnit encoding
       (oracleValue g x triple.1.1.val triple.1.2.val)
-  · rw [if_pos target, if_pos target, mul_one]
-  · rw [if_neg target, if_neg target, mul_zero]
+  · rw [ite_eq_left target, ite_eq_left target, mul_one]
+  · rw [ite_eq_right target, ite_eq_right target, mul_zero]
 
 end
 

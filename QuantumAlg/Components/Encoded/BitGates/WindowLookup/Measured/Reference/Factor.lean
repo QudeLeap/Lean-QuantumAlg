@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Matrix
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Core.Base.Tensor.Reference
 
 /-!
@@ -56,11 +56,11 @@ lemma measurementPathProjector_tensor_reference (readouts : List (ZReadout ctx))
   by_cases physical : row.1 = column.1
   · by_cases reference : row.2 = column.2
     · have same : row = column := Prod.ext physical reference
-      simp only [if_pos same, if_pos physical, if_pos reference, mul_one]
+      simp only [ite_eq_left same, ite_eq_left physical, ite_eq_left reference, mul_one]
     · have different : row ≠ column := fun same => reference (congrArg Prod.snd same)
-      simp only [if_neg different, if_pos physical, if_neg reference, mul_zero]
+      simp only [ite_eq_right different, ite_eq_left physical, ite_eq_right reference, mul_zero]
   · have different : row ≠ column := fun same => physical (congrArg Prod.fst same)
-    simp only [if_neg different, if_neg physical, zero_mul]
+    simp only [ite_eq_right different, ite_eq_right physical, zero_mul]
 
 end Circuit
 

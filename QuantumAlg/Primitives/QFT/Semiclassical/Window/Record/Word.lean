@@ -49,8 +49,8 @@ private lemma empty_record_matrix
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases recorded : (original.1, (original.2.1, (original.2.2, ()))) = result
-  · simp only [if_pos recorded, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
-  · simp only [if_neg recorded]
+  · simp only [ite_eq_left recorded, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+  · simp only [ite_eq_right recorded]
 
 /-- Chronological actual branch records for all previous positions of one current wire. -/
 def atStoreRecord (ports : Ports ctx totalBits active) (current : Fin active) :

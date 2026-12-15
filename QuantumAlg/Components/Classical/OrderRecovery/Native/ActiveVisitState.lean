@@ -139,11 +139,11 @@ lemma nativeScan_activeVisit_source_decision {model : ExecutionModel} [BitWord.S
     (nativeScan_sourceReads_underWorkspace spec input base cells store source key shape fresh) fits
   split
   · rename_i accepted
-    rw [if_pos accepted] at actual
+    rw [ite_eq_left accepted] at actual
     exact nativeScan_chosenReads_popWorkspace cells key shape fresh _
       cursor.candidate.denominator actual
   · rename_i rejected
-    rw [if_neg rejected] at actual
+    rw [ite_eq_right rejected] at actual
     exact nativeScan_pendingReads_popWorkspace cells key shape fresh _ cursor.advance actual
 
 end

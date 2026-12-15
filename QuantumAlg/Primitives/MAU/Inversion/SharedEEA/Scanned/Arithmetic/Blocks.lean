@@ -89,12 +89,12 @@ lemma remainderProgram_apply_source (width : Nat) (positive : 1 ≤ width)
   have firstActual := RemainderGuard.program_apply_encoded_ket width positive true environment
     state clean zero addressZero control
   rw [RemainderGuard.step_eq_original] at firstActual
-  simp only [RemainderGuard.instruction, if_true] at firstActual
+  simp only [RemainderGuard.instruction, ite_true] at firstActual
   have middleActual := (remainderSignProgram_realizes width environment).apply_encoded_ket first
   have lastActual := RemainderGuard.program_apply_encoded_ket width positive false environment
     second clean zero addressZero secondControl
   rw [RemainderGuard.step_eq_original] at lastActual
-  simp only [RemainderGuard.instruction, Bool.false_eq_true, if_false] at lastActual
+  simp only [RemainderGuard.instruction, Bool.false_eq_true, ite_false] at lastActual
   rw [remainderProgram, UnitaryCircuit.applyNormalized_seq, firstActual,
     UnitaryCircuit.applyNormalized_seq, middleActual, lastActual]
   rfl
@@ -121,12 +121,12 @@ lemma coefficientProgram_apply_source (width : Nat) (positive : 1 ≤ width)
   have firstActual := CoefficientGuard.program_apply_encoded_ket width positive false environment
     state clean zero addressZero control
   rw [CoefficientGuard.step_eq_original] at firstActual
-  simp only [CoefficientGuard.instruction, Bool.false_eq_true, if_false] at firstActual
+  simp only [CoefficientGuard.instruction, Bool.false_eq_true, ite_false] at firstActual
   have middleActual := (coefficientSignProgram_realizes width environment).apply_encoded_ket first
   have lastActual := CoefficientGuard.program_apply_encoded_ket width positive true environment
     second clean zero addressZero secondControl
   rw [CoefficientGuard.step_eq_original] at lastActual
-  simp only [CoefficientGuard.instruction, if_true] at lastActual
+  simp only [CoefficientGuard.instruction, ite_true] at lastActual
   rw [coefficientProgram, UnitaryCircuit.applyNormalized_seq, firstActual,
     UnitaryCircuit.applyNormalized_seq, middleActual, lastActual]
   rfl

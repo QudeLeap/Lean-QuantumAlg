@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Exponent.Correctness
 
 /-!
@@ -63,7 +64,9 @@ lemma suffixInto_events (refs : Refs ctx width) (path : (suffixInto refs).Path) 
 lemma candidateExponentInto_events (refs : Refs ctx width)
     (path : (candidateExponentInto refs).Path) :
     (candidateExponentInto refs).eventTrace path =
-      exponentTrace (model := model) width path.1.2.1.toBool :=
+      exponentTrace (model := model) width
+      (magnitudeNegative (model := model) (candidateInput refs)
+        (writeInput refs.negative) refs.magnitude path.1.2) :=
   congrArg₂ List.append
     (normalizeMagnitude_events (candidateInput refs) refs.negative refs.magnitude path.1)
     (suffixInto_events refs path.2)
@@ -80,7 +83,9 @@ lemma candidateExponentInto_actualEvents (refs : Refs ctx width) (store : Store 
 lemma candidateExponentInto_resourcePool (refs : Refs ctx width)
     (path : (candidateExponentInto refs).Path) :
     (candidateExponentInto refs).resourcePool path =
-      ResourcePool.ofList (exponentTrace (model := model) width path.1.2.1.toBool) :=
+      ResourcePool.ofList (exponentTrace (model := model) width
+      (magnitudeNegative (model := model) (candidateInput refs)
+        (writeInput refs.negative) refs.magnitude path.1.2)) :=
   congrArg ResourcePool.ofList (candidateExponentInto_events refs path)
 
 /-- The actual suffix contains exactly seven native instructions. -/

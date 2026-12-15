@@ -12,7 +12,7 @@ import all QuantumAlg.Util.Polynomial.Complement.Interval.Roots
 /-!
 # Interval complement products
 
-Stage module for interval-complement grouped root-product data.
+Grouped root-product data for interval-complement factorizations.
 -/
 
 section

@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Forward.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Reverse.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient.Correctness
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Record
 
 /-!
 # The actual single XGCD coefficient initializes the decreasing batch invariant
@@ -41,8 +42,17 @@ lemma ForwardInvariant.after_coefficient (frame : BatchFrame ctx width length)
     (inverseModulusFree : frame.work.inverse.key ∉ frame.modulus.storageKeys)
     (hidden : model.HiddenState) :
     ReverseInvariant frame spec values count 0
-      (Field.Native.coefficientIntoWordStep (environment := environment) spec
-        (wordRead frame.work.product) frame.work.inverse (current, hidden)).1.1 := by
+      (Field.Native.Shared.coefficientIntoWordStep (environment := environment) spec
+        (wordRead frame.work.product) frame.modulus frame.work.inverse (current, hidden)).1.1 := by
+  have represents : (current.read frame.modulus).toNat = spec.modulus := by
+    rw [before.modulus]
+    rfl
+  have sameStore := (Field.Native.Shared.coefficientIntoWordStep_store
+    (environment := environment) spec (wordRead frame.work.product) frame.modulus
+      frame.work.inverse current hidden represents).trans
+        (Field.Native.coefficientIntoWordStep_store (environment := environment) spec
+          (wordRead frame.work.product) frame.work.inverse current hidden).symm
+  rw [sameStore]
   let _ : NeZero spec.modulus := ⟨Nat.ne_of_gt (modulusSpec_modulus_pos spec)⟩
   have representedProduct : (current.read (wordRead frame.work.product)).toNat =
       (BatchInverse.prefixProduct values count).val := by
@@ -72,7 +82,7 @@ lemma ForwardInvariant.after_coefficient (frame : BatchFrame ctx width length)
         change frame.work.inverse.key ∉ [frame.denominators.key]
         simpa only [List.mem_singleton] using
           word_array_key_ne frame.work.inverse frame.denominators) current hidden
-    rw [kept, before.denominators index, if_pos (by omega)]
+    rw [kept, before.denominators index, ite_eq_left (by omega)]
     exact represented index positive within
   · simpa only [Nat.sub_zero, Field.Native.coefficientRead, wordRead] using
       Field.Native.fieldCoefficient_output_inverse (environment := environment)

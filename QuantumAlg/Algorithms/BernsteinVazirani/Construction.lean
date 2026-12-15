@@ -95,17 +95,13 @@ def flipBit (x : Fin (2 ^ n)) (k : Fin n) : Fin (2 ^ n) :=
 
 lemma bit_flipBit (x : Fin (2 ^ n)) (k k' : Fin n) :
     bit (flipBit x k) k' = (bit x k' ^^ decide (k = k')) := by
-  change (x.val ^^^ 2 ^ k.val).testBit k'.val = (bit x k' ^^ decide (k = k'))
-  rw [Nat.testBit_xor, Nat.testBit_two_pow]
-  congr 1
-  rw [decide_eq_decide]
-  exact Fin.val_inj
+  simp only [bit, flipBit, Nat.testBit_xor, Nat.testBit_two_pow, Fin.ext_iff]
 
 lemma flipBit_flipBit (x : Fin (2 ^ n)) (k : Fin n) :
     flipBit (flipBit x k) k = x := by
   unfold flipBit
   ext
-  simp
+  simp [Nat.xor_assoc, Nat.xor_self]
 
 lemma flipBit_ne (x : Fin (2 ^ n)) (k : Fin n) : flipBit x k ≠ x := by
   intro h
@@ -227,12 +223,12 @@ lemma finalState_oracle (s : Fin (2 ^ n)) :
   rw [← Finset.mul_sum]
   by_cases hys : y = s
   · subst hys
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp only [walshSign_mul_self, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, mul_one]
     push_cast
     exact inv_mul_cancel₀ (pow_ne_zero n two_ne_zero)
-  · rw [if_neg hys, sum_walshSign_mul_walshSign hys, mul_zero]
+  · rw [ite_eq_right hys, sum_walshSign_mul_walshSign hys, mul_zero]
 
 /-- Running the shared Walsh-Hadamard circuit with the inner-product oracle
 recovers the hidden string in the input register. -/
@@ -300,7 +296,7 @@ lemma evolvedState_apply_prod (s : Fin (2 ^ n))
     (target : Fin (2 ^ 1)) :
     (evolvedState s).normalized (prodEquiv (s, target)) = ketMinus target := by
   rw [evolvedState_normalized, NormalizedVector.tensor_apply_prod,
-    NormalizedVector.ket_apply, if_pos rfl, one_mul]
+    NormalizedVector.ket_apply, ite_eq_left rfl, one_mul]
 
 /-- The actual Born PMF of the canonical partial terminal measurement returns
 the big-endian encoding of the hidden string with probability one. -/

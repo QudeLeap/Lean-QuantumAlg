@@ -162,7 +162,7 @@ public lemma VA_conjTranspose_mul_VA (P : Matrix.SymmetricStochastic (Fin (2 ^ n
     erw [← Complex.ofReal_sum]
     erw [P.rowSum_one x]
     rfl
-  · simp_rw [if_neg hxx']
+  · simp_rw [ite_eq_right hxx']
 
 /-- Each term `conj (VB[a,b;y]) * VB[a,b;y']` simplifies:
   - When `y = y'`: `|√(P y a)|² = P y a = P a y` (by symmetry) if `b = y`, else 0
@@ -197,7 +197,7 @@ public lemma VB_conjTranspose_mul_VB (P : Matrix.SymmetricStochastic (Fin (2 ^ n
     erw [← Complex.ofReal_sum]
     erw [P.rowSum_one y]
     rfl
-  · simp_rw [if_neg hyy']
+  · simp_rw [ite_eq_right hyy']
 
 /-! ### Step 4: Projectors `PA = VA·VA†`, `PB = VB·VB†` -/
 
@@ -296,7 +296,7 @@ public lemma inner_edgeBasis_eq_zero_of_ne (P : Matrix.SymmetricStochastic (Fin 
   simp only [edgeBasis_coe]
   rw [HilbertVector.inner_tensor_tensor]
   rw [inner_ket_ket x y]
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
   rw [zero_mul]
 
 /-- `⟨edgeBasis x | edgeBasis x⟩ = 1`. -/

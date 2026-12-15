@@ -34,10 +34,10 @@ private lemma retainedDescending_toffoli {length : Nat}
     (((if 1 < length then layout.descendingTop constant positive else []).map
       toffoliMultiplicity).sum) = if 1 < length then 1 else 0 := by
   by_cases upper : 1 < length
-  · rw [if_pos upper, if_pos upper]
+  · rw [ite_eq_left upper, ite_eq_left upper]
     unfold descendingTop
     apply affineToffoliGates_toffoliMultiplicity
-  · rw [if_neg upper, if_neg upper]
+  · rw [ite_eq_right upper, ite_eq_right upper]
     rfl
 
 private lemma retainedAscending_toffoli {length : Nat}
@@ -57,7 +57,7 @@ private lemma cleanLow_toffoli {length : Nat} (layout : CarryLayout encoding len
     (constant : BitVec length) (positive : 0 < length) :
     ((layout.lowGates constant).map toffoliMultiplicity).sum =
       (constant.getLsbD 0).toNat := by
-  rw [lowGates, dif_pos positive]
+  rw [lowGates, dite_eq_left positive]
   cases constant.getLsbD 0 <;> rfl
 
 /-- The clean-low source word has exactly one fewer native Toffoli for length at least two. -/
@@ -71,7 +71,7 @@ lemma cleanLowGates_toffoliMultiplicity :
   | succ length ih =>
       intro layout constant
       by_cases positive : 0 < length
-      · rw [cleanLowGates, dif_pos positive, List.map_append, List.map_append, List.map_append,
+      · rw [cleanLowGates, dite_eq_left positive, List.map_append, List.map_append, List.map_append,
           List.sum_append, List.sum_append, List.sum_append, retainedDescending_toffoli,
           ih, cleanOffset_toffoli, retainedAscending_toffoli]
         have low : (constant.setWidth length).getLsbD 0 = constant.getLsbD 0 := by
@@ -80,7 +80,7 @@ lemma cleanLowGates_toffoliMultiplicity :
         split_ifs <;> omega
       · have zero : length = 0 := by omega
         subst length
-        rw [cleanLowGates, dif_neg (by omega : ¬ 0 < 0), List.map_append, List.sum_append,
+        rw [cleanLowGates, dite_eq_right (by omega : ¬ 0 < 0), List.map_append, List.sum_append,
           cleanOffset_toffoli, cleanLow_toffoli _ _ (by omega)]
         omega
 
@@ -89,7 +89,7 @@ lemma cleanLowGates_toffoli_of_large {length : Nat} (layout : CarryLayout encodi
     (large : 2 ≤ length) (constant : BitVec length) :
     ((layout.cleanLowGates constant).map toffoliMultiplicity).sum =
       2 * length - 3 + (constant.getLsbD 0).toNat := by
-  rw [cleanLowGates_toffoliMultiplicity, if_pos (by omega : 1 < length)]
+  rw [cleanLowGates_toffoliMultiplicity, ite_eq_left (by omega : 1 < length)]
   congr 1
   omega
 

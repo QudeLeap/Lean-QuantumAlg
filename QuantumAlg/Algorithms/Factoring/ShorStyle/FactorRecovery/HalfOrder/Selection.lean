@@ -77,9 +77,8 @@ def right (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : C
 /-- The stored left comparison chooses the physical left result or the real right computation. -/
 def choose (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) : Circuit model ctx ctx :=
-  .branch (.storage cells.lower.toCStorageRef)
-    (fun value => if value.toBool then pack (model := model) cells output else right (model :=
-      model) halfPower cells output)
+  .ifBit (.storage cells.lower.toCStorageRef) (pack (model := model) cells output)
+    (right (model := model) halfPower cells output)
 
 /-- Actual left GCD, actual comparison and strict source-prescribed left-priority selection. -/
 def code (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : Cells ctx N)

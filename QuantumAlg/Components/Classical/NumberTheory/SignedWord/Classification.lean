@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification.Values
 import all QuantumAlg.Core.Execution.Classical.Composition
@@ -198,14 +199,58 @@ def magnitudeArmStep (raw : CInputRef ctx (.unsignedWord width))
 def selectMagnitude (raw : CInputRef ctx (.unsignedWord width))
     (negative : CInputRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width)) :
     Circuit model ctx ctx :=
-  .branch negative (magnitudeArm (model := model) raw work)
+  .ifBit negative (magnitudeArm (model := model) raw work (.bit true))
+    (magnitudeArm (model := model) raw work (.bit false))
 
 /-- The actual selected instruction path and its store result. -/
 def magnitudeStep (raw : CInputRef ctx (.unsignedWord width))
     (negative : CInputRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
     (store : Store ctx) : Store ctx × (selectMagnitude (model := model) raw negative work).Path :=
-  let chosen := magnitudeArmStep (model := model) raw work (store.read negative) store
-  (chosen.1, ⟨store.read negative, chosen.2⟩)
+  Circuit.ifBitStoreRecord negative
+    (magnitudeArm (model := model) raw work (.bit true))
+    (magnitudeArm (model := model) raw work (.bit false))
+    (magnitudeArmStep (model := model) raw work (.bit true))
+    (magnitudeArmStep (model := model) raw work (.bit false)) store
+
+/-- The actual fixed arm retains the original signed-magnitude store update. -/
+lemma magnitudeStep_store (raw : CInputRef ctx (.unsignedWord width))
+    (negative : CInputRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
+    (store : Store ctx) :
+    (magnitudeStep (model := model) raw negative work store).1 =
+      (magnitudeArmStep (model := model) raw work (store.read negative) store).1 := by
+  rw [magnitudeStep, Circuit.ifBitStoreRecord_store]
+  cases store.read negative with
+  | bit flag => cases flag <;> rfl
+
+/-- A fixed choice puts the branch for a set sign bit in the left summand. -/
+def selectedNegative {negative nonnegative : Type} : negative ⊕ nonnegative → Bool
+  | .inl _ => true
+  | .inr _ => false
+
+omit [BitWord.Selected model] in
+/-- The actual fixed conditional records exactly the supplied Store's sign bit. -/
+lemma ifBitStoreRecord_negative (input : CInputRef ctx .bit)
+    (whenNegative whenNonnegative : Circuit model ctx ctx)
+    (negativeStep : Store ctx → Store ctx × whenNegative.Path)
+    (nonnegativeStep : Store ctx → Store ctx × whenNonnegative.Path) (store : Store ctx) :
+    selectedNegative (Circuit.ifBitStoreRecord input whenNegative whenNonnegative
+      negativeStep nonnegativeStep store).2 = (store.read input).toBool := by
+  unfold Circuit.ifBitStoreRecord
+  cases (store.read input).toBool <;> rfl
+
+/-- Decode the sign choice from the actual magnitude path. -/
+def magnitudeNegative (raw : CInputRef ctx (.unsignedWord width))
+    (negative : CInputRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
+    (path : (selectMagnitude (model := model) raw negative work).Path) : Bool :=
+  selectedNegative path
+
+/-- An actual magnitude path records the stored sign before its selected instructions. -/
+lemma magnitudeStep_negative (raw : CInputRef ctx (.unsignedWord width))
+    (negative : CInputRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
+    (store : Store ctx) :
+    magnitudeNegative (model := model) raw negative work
+      (magnitudeStep (model := model) raw negative work store).2 = (store.read negative).toBool :=
+  ifBitStoreRecord_negative negative _ _ _ _ store
 
 private lemma magnitudeArm_execute (raw : CInputRef ctx (.unsignedWord width))
     (work : CWriteRef ctx (.unsignedWord width)) (flag : CShape.Value .bit)
@@ -233,12 +278,13 @@ lemma selectMagnitude_execute (raw : CInputRef ctx (.unsignedWord width))
       state.mapClassical (fun entry =>
         let actual := magnitudeStep (model := model) raw negative work entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) negative (magnitudeArm (model := model) raw work)
-    (fun flag before =>
-      let actual := magnitudeArmStep (model := model) raw work flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => magnitudeArm_execute raw work flag reference current)
+  refine (Circuit.execute_ifBitStoreRecord negative
+    (magnitudeArm (model := model) raw work (.bit true))
+    (magnitudeArm (model := model) raw work (.bit false)) environment
+    (magnitudeArmStep (model := model) raw work (.bit true))
+    (magnitudeArmStep (model := model) raw work (.bit false))
+    (fun reference {_} _ current => magnitudeArm_execute raw work (.bit true) reference current)
+    (fun reference {_} _ current => magnitudeArm_execute raw work (.bit false) reference current)
     Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
@@ -249,7 +295,7 @@ lemma rawWord_selectMagnitude_correct (raw : CInputRef ctx (.unsignedWord width)
     (correctSign : (store.read negative).toBool = rawIsNegative (store.read raw)) :
     (((magnitudeStep (model := model) raw negative work store).1).read (writeInput work)).toNat =
       rawMagnitude (store.read raw) := by
-  unfold magnitudeStep
+  rw [magnitudeStep_store]
   cases stored : store.read negative with
   | bit flag =>
       cases flag
@@ -280,7 +326,7 @@ lemma selectMagnitude_callerFrame (raw : CInputRef ctx (.unsignedWord width))
     (store : Store ctx) {shape : CShape} (other : CInputRef ctx shape)
     (separate : work.key ∉ other.storageKeys) :
     ((magnitudeStep (model := model) raw negative work store).1).read other = store.read other := by
-  unfold magnitudeStep
+  rw [magnitudeStep_store]
   cases value : store.read negative with
   | bit flag =>
       cases flag
@@ -305,24 +351,23 @@ lemma selectMagnitude_events (raw : CInputRef ctx (.unsignedWord width))
     (negative : CInputRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
     (path : (selectMagnitude (model := model) raw negative work).Path) :
     (selectMagnitude (model := model) raw negative work).eventTrace path = magnitudeTrace (model
-      := model) width path.1.toBool := by
-  rcases path with ⟨flag, armPath⟩
-  cases flag with
-  | bit flag =>
-      cases flag
-      · change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path at armPath
-        change (BitWord.instruction (execution := model)
-          (magnitudeCopyOp raw work)).eventTrace armPath = _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        rfl
-      · change ((BitWord.instruction (execution := model) (magnitudeComplementOp raw work)).Path ×
-          (BitWord.instruction (execution := model) (magnitudeIncrementOp work)).Path) at armPath
-        change (BitWord.instruction (execution := model)
-          (magnitudeComplementOp raw work)).eventTrace armPath.1 ++
-          (BitWord.instruction (execution := model)
-            (magnitudeIncrementOp work)).eventTrace armPath.2 = _
-        simp only [BitWord.bitWord_instruction_eventTrace]
-        rfl
+      := model) width (magnitudeNegative (model := model) raw negative work path) := by
+  cases path with
+  | inl path =>
+      change ((BitWord.instruction (execution := model) (magnitudeComplementOp raw work)).Path ×
+        (BitWord.instruction (execution := model) (magnitudeIncrementOp work)).Path) at path
+      change (BitWord.instruction (execution := model)
+        (magnitudeComplementOp raw work)).eventTrace path.1 ++
+        (BitWord.instruction (execution := model)
+          (magnitudeIncrementOp work)).eventTrace path.2 = _
+      simp only [BitWord.bitWord_instruction_eventTrace]
+      rfl
+  | inr path =>
+      change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path at path
+      change (BitWord.instruction (execution := model)
+        (magnitudeCopyOp raw work)).eventTrace path = _
+      rw [BitWord.bitWord_instruction_eventTrace]
+      rfl
 
 end
 

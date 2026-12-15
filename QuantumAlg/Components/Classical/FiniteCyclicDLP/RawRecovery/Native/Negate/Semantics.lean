@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Negate
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Model
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Exact actual modular negation through its zero-test branch
@@ -29,29 +30,6 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 variable {kind : ProblemKind} {ctx : RuntimeCtx kind} {width : Nat}
 
-private lemma negateChoice_execute {model : ExecutionModel}
-    {environment : model.Environment} [BitWord.Selected model]
-    {ctx : RuntimeCtx model.kind} (modulus right zero : CInputRef ctx (.unsignedWord width))
-    (output : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (negateChoice (model := model) modulus right zero output value).execute
-      environment Reference state =
-      state.mapClassical (fun entry =>
-        let result := negateChoiceStep (model := model) modulus right zero output value entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  cases value with
-  | bit bit =>
-      cases bit
-      · simp only [negateChoice, CShape.Value.toBool, negateChoiceStep]
-        exact BitWord.bitWord_instruction_execute (environment := environment)
-          (execution := model)
-          (negateSubtractOp modulus right output) state
-      · simp only [negateChoice, CShape.Value.toBool, negateChoiceStep]
-        exact BitWord.bitWord_instruction_execute (environment := environment)
-          (execution := model)
-          (negateCopyOp zero output) state
-
 /-- Equality and its selected native instruction preserve the complete service/reference record. -/
 lemma negateBody_execute {model : ExecutionModel}
     {environment : model.Environment} [BitWord.Selected model]
@@ -64,32 +42,53 @@ lemma negateBody_execute {model : ExecutionModel}
       state.mapClassical (fun entry =>
         let result := negateBodyStep (model := model) modulus right zero flag output entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
+  let whenTrue := BitWord.instruction (execution := model) (negateCopyOp zero output)
+  let whenFalse := BitWord.instruction (execution := model)
+    (negateSubtractOp modulus right output)
+  let firstStep : Store ctx × model.HiddenState →
+      (Store ctx × model.HiddenState) × whenTrue.Path := fun before =>
+    let result := BitWord.instructionStep (execution := model) (negateCopyOp zero output) before.1
+    ((result.1, before.2), result.2)
+  let secondStep : Store ctx × model.HiddenState →
+      (Store ctx × model.HiddenState) × whenFalse.Path := fun before =>
+    let result := BitWord.instructionStep (execution := model)
+      (negateSubtractOp modulus right output) before.1
+    ((result.1, before.2), result.2)
+  let selectedStep := fun before : Store ctx × model.HiddenState =>
+    Circuit.conditionalClassicalStep whenTrue whenFalse firstStep secondStep
+      (before.1.read (negateRead flag)).toBool before
   refine (Circuit.execute_seq_mapClassical (environment := environment)
     (BitWord.instruction (execution := model) (negateEqualOp right zero flag))
-    (.branch (negateRead flag) (negateChoice (model := model) modulus right zero output))
+    (.ifBit (negateRead flag) whenTrue whenFalse)
     (fun before =>
       let result := BitWord.instructionStep (execution := model) (negateEqualOp right zero flag)
         before.1
-      ((result.1, before.2), result.2))
-    (fun before =>
-      let choice := before.1.read (negateRead flag)
-      let result := negateChoiceStep (model := model) modulus right zero output choice before.1
-      ((result.1, before.2), ⟨choice, result.2⟩)) ?_ ?_ Reference state).trans ?_
+      ((result.1, before.2), result.2)) selectedStep ?_ ?_ Reference state).trans ?_
   · intro reference history _ initial
     exact (BitWord.bitWord_instruction_execute (environment := environment)
-      (execution := model)
-      (negateEqualOp right zero flag) initial).trans
+      (execution := model) (negateEqualOp right zero flag) initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
   · intro reference history _ initial
-    refine (Circuit.execute_branch_mapClassical (environment := environment) (negateRead flag) _
-      (fun value before =>
-        let result := negateChoiceStep (model := model) modulus right zero output value before.1
-        ((result.1, before.2), result.2)) ?_ reference initial).trans ?_
-    · intro value reference history _ initial
-      exact (negateChoice_execute (model := model) modulus right zero output value
-        reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
+    refine (Circuit.execute_ifBit_mapClassical (environment := environment) (negateRead flag)
+      whenTrue whenFalse firstStep secondStep ?_ ?_ reference initial).trans ?_
+    · intro reference history _ initial
+      exact (BitWord.bitWord_instruction_execute (environment := environment)
+        (execution := model) (negateCopyOp zero output) initial).trans
+          (ExecutionState.executionState_mapClassical_congr _ rfl)
+    · intro reference history _ initial
+      exact (BitWord.bitWord_instruction_execute (environment := environment)
+        (execution := model) (negateSubtractOp modulus right output) initial).trans
+          (ExecutionState.executionState_mapClassical_congr _ rfl)
     · exact ExecutionState.executionState_mapClassical_congr _ rfl
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
+  · apply ExecutionState.executionState_mapClassical_congr
+    funext entry
+    cases chosen :
+      (BitWord.instructionStep (execution := model) (negateEqualOp right zero flag)
+        entry.1).1.read (negateRead flag) with
+    | bit choice =>
+      cases choice <;>
+        simp only [selectedStep, Circuit.conditionalClassicalStep, firstStep, secondStep,
+          negateBodyStep, negateSelectedStep, chosen, CShape.Value.toBool] <;> rfl
 
 private lemma negateBodyStep_store {model : ExecutionModel}
     [BitWord.Selected model]
@@ -99,7 +98,7 @@ private lemma negateBodyStep_store {model : ExecutionModel}
       let checked := store.applyOp (negateEqualOp right zero flag)
       if (checked.read (negateRead flag)).toBool then checked.applyOp (negateCopyOp zero output)
         else checked.applyOp (negateSubtractOp modulus right output) := by
-  change (negateChoiceStep (model := model) modulus right zero output
+  change (negateSelectedStep (model := model) modulus right zero output
     ((store.applyOp (negateEqualOp right zero flag)).read (negateRead flag))
     (store.applyOp (negateEqualOp right zero flag))).1 = _
   cases chosen : (store.applyOp (negateEqualOp right zero flag)).read (negateRead flag) with
@@ -136,9 +135,9 @@ lemma negateBody_result {model : ExecutionModel}
     checked.applyOp (negateSubtractOp modulus right output)).read (negateRead output) = _
   rw [chosen]
   by_cases same : (store.read right).toNat = (store.read zero).toNat
-  · simp only [same, decide_true, CShape.Value.toBool, if_true]
+  · simp only [same, decide_true, CShape.Value.toBool, ite_true]
     exact (Store.read_applyOp_output checked (negateCopyOp zero output)).trans oldZero
-  · simp only [same, decide_false, CShape.Value.toBool, Bool.false_eq_true, if_false]
+  · simp only [same, decide_false, CShape.Value.toBool, Bool.false_eq_true, ite_false]
     exact (Store.read_applyOp_output checked (negateSubtractOp modulus right output)).trans
       (congrArg₂ (CShape.wordSub width) oldModulus oldRight)
 
@@ -321,12 +320,12 @@ lemma negateNatural_original (spec : ModulusSpec width) (modulus right : Nat)
     (orderValue : modulus = spec.modulus % 2 ^ width) (canonical : right < spec.modulus) :
     negateNatural width modulus right = (spec.modulus - right) % spec.modulus := by
   by_cases zero : right = 0
-  · simp only [negateNatural, zero, if_true, Nat.sub_zero, Nat.mod_self]
+  · simp only [negateNatural, zero, ite_true, Nat.sub_zero, Nat.mod_self]
   · have positive : 0 < right := Nat.pos_of_ne_zero zero
     have fits : spec.modulus ≤ 2 ^ width := spec.le_capacity
     have difference : spec.modulus - right < spec.modulus := by omega
     have differenceFits : spec.modulus - right < 2 ^ width := by omega
-    rw [negateNatural, if_neg zero, orderValue, Nat.mod_eq_of_lt difference]
+    rw [negateNatural, ite_eq_right zero, orderValue, Nat.mod_eq_of_lt difference]
     by_cases boundary : spec.modulus = 2 ^ width
     · rw [boundary, Nat.mod_self, Nat.zero_add]
       exact Nat.mod_eq_of_lt (by omega)

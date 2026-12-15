@@ -9,12 +9,12 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Util.Polynomial.Basic
 import all QuantumAlg.Util.Polynomial.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Interval complement problems
 
-Stage module for interval-complement source hypotheses.
+Real-polynomial parity, boundedness on the unit interval and complement hypotheses.
 -/
 
 section

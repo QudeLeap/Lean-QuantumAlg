@@ -44,8 +44,8 @@ private lemma hrs_count_zero (width : Nat) (constant : Fin (2 ^ width))
   | h width ih =>
       rw [hrsOneDirty_native_count]
       by_cases base : width ≤ 1
-      · rw [if_pos base, if_neg hx, Nat.mul_zero]
-      · rw [if_neg base]
+      · rw [ite_eq_left base, ite_eq_right hx, Nat.mul_zero]
+      · rw [ite_eq_right base]
         have decrease := hrsSplit_decreases width (by omega)
         have hincrement : ResourcePool.count focus
             (controlledBorrowedIncrementProgram (highWidth width)).eventCost = 0 :=
@@ -62,7 +62,7 @@ private lemma hrs_count_zero (width : Nat) (constant : Fin (2 ^ width))
         have hbridge : ResourcePool.count focus
             (recursiveBridgeProgram
               width ((splitWord width) constant).1).eventCost = 0 := by
-          rw [hrsRecursiveBridge_native_count, hincrement, hcarry, if_neg hc]
+          rw [hrsRecursiveBridge_native_count, hincrement, hcarry, ite_eq_right hc]
           omega
         rw [hbridge, ih (lowWidth width) decrease.1 ((splitWord width) constant).1,
           ih (highWidth width) decrease.2 ((splitWord width) constant).2]

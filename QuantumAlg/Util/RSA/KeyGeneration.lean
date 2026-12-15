@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform.Event
 import QuantumAlg.Init
 import all QuantumAlg.Util.NumberTheory.PrimeInterval
 public import Mathlib.Probability.Distributions.Uniform
@@ -412,7 +413,7 @@ noncomputable def independentExactBitPrimePairs
   classical
   letI : Nonempty (ExactBitPrime b) :=
     exactBitPrime_nonempty_of_keyPair h
-  exact PMF.uniformOfFintype (IndependentExactBitPrimePair b)
+  exact finiteUniformPMF (IndependentExactBitPrimePair b)
 
 /-- The accepted-carrier form of rejection sampling from two independent
 uniform exact-width prime draws. -/
@@ -422,7 +423,7 @@ noncomputable def conditionedAcceptedPrimePairs
   classical
   letI : Nonempty (AcceptedExactBitPrimePair b) :=
     acceptedExactBitPrimePair_nonempty_of_keyPair h
-  exact PMF.uniformOfFintype (AcceptedExactBitPrimePair b)
+  exact finiteUniformPMF (AcceptedExactBitPrimePair b)
 
 /-- The literal conditional law obtained by filtering the independent product
 distribution on the accepted RSA-key event. -/
@@ -445,16 +446,16 @@ noncomputable def independentPrimePairConditioning
 private lemma filter_uniformOfFintype_apply_of_mem
     {α : Type*} [Fintype α] [Nonempty α]
     (s : Set α) [Fintype s] (_hs : Nonempty s)
-    (hwitness : ∃ a ∈ s, a ∈ (PMF.uniformOfFintype α).support)
+    (hwitness : ∃ a ∈ s, a ∈ (finiteUniformPMF α).support)
     {a : α} (ha : a ∈ s) :
-    ((PMF.uniformOfFintype α).filter s hwitness) a =
+    ((finiteUniformPMF α).filter s hwitness) a =
       (Fintype.card s : ENNReal)⁻¹ := by
   classical
   let _ : Nonempty s := _hs
   rw [PMF.filter_apply]
-  simp only [Set.indicator_of_mem ha, PMF.uniformOfFintype_apply]
+  simp only [Set.indicator_of_mem ha, finiteUniformPMF_apply]
   rw [← PMF.toOuterMeasure_apply,
-    PMF.toOuterMeasure_uniformOfFintype_apply]
+    finiteUniformPMF_set]
   have hbaseZero : (Fintype.card α : ENNReal) ≠ 0 := by
     exact_mod_cast (Fintype.card_ne_zero : Fintype.card α ≠ 0)
   rw [ENNReal.inv_div
@@ -501,7 +502,7 @@ lemma independentPrimePairConditioning_eq_conditionedAccepted_map
         rw [PMF.map_apply, tsum_eq_single
           (⟨pair, hpair⟩ : AcceptedExactBitPrimePair b)]
         · simp only [conditionedAcceptedPrimePairs,
-            PMF.uniformOfFintype_apply]
+            finiteUniformPMF_apply]
           congr 1
         · intro other hne
           have hvalue : pair ≠ other.val := by
@@ -530,7 +531,7 @@ public noncomputable def RSAKeyGenBits (b : Nat) (h : Nonempty (RSAKeyPairBits b
     PMF (RSAKeyPairBits b) := by
   classical
   letI : Nonempty (RSAKeyPairBits b) := h
-  exact PMF.uniformOfFintype (RSAKeyPairBits b)
+  exact finiteUniformPMF (RSAKeyPairBits b)
 
 /-- Transporting the rejection-conditioned accepted carrier through its
 canonical equivalence gives exactly the uniform RSA key generator. -/
@@ -547,8 +548,8 @@ lemma conditionedAcceptedPrimePairs_map_eq_RSAKeyGenBits
   intro key
   rw [PMF.map_apply, tsum_eq_single
     ((acceptedExactBitPrimePairEquiv b).symm key)]
-  · simp only [Equiv.apply_symm_apply, if_true,
-      conditionedAcceptedPrimePairs, PMF.uniformOfFintype_apply,
+  · simp only [Equiv.apply_symm_apply, ite_true,
+      conditionedAcceptedPrimePairs, finiteUniformPMF_apply,
       RSAKeyGenBits]
     rw [Fintype.card_congr (acceptedExactBitPrimePairEquiv b)]
   · intro other hne

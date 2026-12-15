@@ -15,6 +15,8 @@ QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finit
 public import QuantumAlg.Core.Base.Model
 public import QuantumAlg.Core.Execution.Input.Oracle
 public import QuantumAlg.Util.PMF
+public import QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage.Facts
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage.Facts
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Success
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
@@ -59,11 +61,6 @@ variable {environment :
 open Execution EkeraHastadStyle.Canonical
 
 local instance {A : Type} : DecidableEq A := Classical.decEq A
-
-/-- The observed factor belongs to the same ordered key branch that generated its modulus. -/
-public def successEvent : Set (Nat × Nat × Option Nat) :=
-  {triple | ∃ factor, triple.2.2 = some factor ∧
-    (factor = triple.1 ∨ factor = triple.2.1)}
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (bitWidth : Nat) (nonempty : Nonempty (QuantumAlg.RSA.RSAKeyPairBits bitWidth))
@@ -197,23 +194,6 @@ lemma rsaMeasuredKeyAverage_failureMass_eq :
     (fun pair =>
       rsaMeasuredParent_run_none base noQuantum (inputOfKeyPair pair) count (inputs pair))
 
-/-- The one-time key exception is the original exact-width common-divisor tail. -/
-private def keyFailureBound (width : Nat) : ENNReal :=
-  ENNReal.ofReal (QuantumAlg.RSA.GeneratorOrder.keyFailureBound width)
-
-omit configuration in
-private lemma rsaMeasuredKeyAverage_goodKeyMass_ge
-    (effective : QuantumAlg.RSA.GeneratorOrder.effectiveCutoffBits ≤ bitWidth) :
-    1 - keyFailureBound bitWidth ≤
-      (QuantumAlg.RSA.RSAKeyGenBits bitWidth nonempty).toOuterMeasure
-        {pair | ¬ 2 ^ QuantumAlg.RSA.GeneratorOrder.gcdLossBits bitWidth ≤
-          Nat.gcd (pair.p - 1) (pair.q - 1)} := by
-  rw [PMF.eventProbability_eq_one_sub_complement]
-  simp only [not_not]
-  rw [QuantumAlg.RSA.GeneratorOrder.RSAKeyGenBits_commonDivisorBadMass_eq]
-  exact tsub_le_tsub_left (ENNReal.ofReal_le_ofReal
-    (QuantumAlg.RSA.GeneratorOrder.keyGenerationBadFraction_le_keyFailureBound effective)) 1
-
 private lemma rsaMeasuredKeyAverage_successMass_ge_goodKeyMass
     (effective : QuantumAlg.RSA.GeneratorOrder.effectiveCutoffBits ≤ bitWidth) :
     (QuantumAlg.RSA.RSAKeyGenBits bitWidth nonempty).toOuterMeasure
@@ -240,26 +220,6 @@ private lemma rsaMeasuredKeyAverage_successMass_ge_goodKeyMass
       (by have original := configuration.originalMembers;
           unfold membersPerBatch; omega)) count) (1 : ENNReal)
 
-omit configuration in
-private lemma rsaMeasuredKeyAverage_successFloor_of_goodMass_lower (keyLoss retryLoss goodMass
-    totalMass : ENNReal)
-    (goodLower : (1 : ENNReal) - keyLoss ≤ goodMass)
-    (conditionalLower : goodMass * ((1 : ENNReal) - retryLoss) ≤ totalMass) :
-    (1 : ENNReal) - (keyLoss + retryLoss) ≤ totalMass := by
-  have weighted :
-      ((1 : ENNReal) - keyLoss) * ((1 : ENNReal) - retryLoss) ≤
-        goodMass * ((1 : ENNReal) - retryLoss) :=
-    mul_le_mul_left (α := ENNReal) goodLower ((1 : ENNReal) - retryLoss)
-  exact le_trans
-    (a := (1 : ENNReal) - (keyLoss + retryLoss))
-    (b := ((1 : ENNReal) - keyLoss) * ((1 : ENNReal) - retryLoss))
-    (c := totalMass)
-    (PMF.one_sub_add_le_mul_one_sub keyLoss retryLoss)
-    (le_trans
-      (a := ((1 : ENNReal) - keyLoss) * ((1 : ENNReal) - retryLoss))
-      (b := goodMass * ((1 : ENNReal) - retryLoss))
-      (c := totalMass) weighted conditionalLower)
-
 /-- A bound on each original good key's actual configured batch failure
 is lifted through the original ordered-key law without resampling the key. -/
 lemma rsaMeasuredKeyAverage_success_ge_rounds_of_batchBound
@@ -273,7 +233,7 @@ lemma rsaMeasuredKeyAverage_success_ge_rounds_of_batchBound
       failure ^ count) ≤
       successMass (environment := environment) base noQuantum bitWidth nonempty count inputs := by
   apply rsaMeasuredKeyAverage_successFloor_of_goodMass_lower
-    (keyFailureBound bitWidth) (failure ^ count)
+    (ENNReal.ofReal (QuantumAlg.RSA.GeneratorOrder.keyFailureBound bitWidth)) (failure ^ count)
     ((QuantumAlg.RSA.RSAKeyGenBits bitWidth nonempty).toOuterMeasure
       {pair | ¬ 2 ^ QuantumAlg.RSA.GeneratorOrder.gcdLossBits bitWidth ≤
         Nat.gcd (pair.p - 1) (pair.q - 1)})
@@ -301,7 +261,7 @@ lemma rsaMeasuredKeyAverage_success_ge_rounds
       NativeFiniteRetry.Calibration.batchFailure bitWidth ^ count) ≤
       successMass (environment := environment) base noQuantum bitWidth nonempty count inputs := by
   exact rsaMeasuredKeyAverage_successFloor_of_goodMass_lower
-    (keyFailureBound bitWidth)
+    (ENNReal.ofReal (QuantumAlg.RSA.GeneratorOrder.keyFailureBound bitWidth))
     (NativeFiniteRetry.Calibration.batchFailure bitWidth ^ count)
     ((QuantumAlg.RSA.RSAKeyGenBits bitWidth nonempty).toOuterMeasure
       {pair | ¬ 2 ^ QuantumAlg.RSA.GeneratorOrder.gcdLossBits bitWidth ≤

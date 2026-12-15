@@ -12,6 +12,7 @@ import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Circuit.Restoration
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Size
 
 /-!
 # Complete all-positive-order finite-cyclic DLP correctness
@@ -181,6 +182,7 @@ public lemma algorithm_solves (P : KnownOrderProblem G) :
   resident := fun environment secret _ input => solves_resident P environment secret input
   auxiliary := fun environment secret _ input => solves_auxiliary P environment secret input
   time := fun environment secret _ input => solves_time P environment secret input
+  codeSize := ordered_code_size_le P
 
 end
 

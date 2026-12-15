@@ -7,8 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.PMF
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.Complex.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.Basic.Complex.BigOperators
 
 /-!
 # The finite original fiber of one mapped PMF point
@@ -34,8 +34,8 @@ lemma sum_toReal_map_indicator {A B : Type} [Fintype A] [DecidableEq B]
     · apply Finset.sum_congr rfl
       intro original _
       by_cases matching : selected = map original
-      · simp only [if_pos matching]
-      · simp only [if_neg matching, ENNReal.toReal_zero]
+      · simp only [ite_eq_left matching]
+      · simp only [ite_eq_right matching, ENNReal.toReal_zero]
     · intro original _
       split
       · exact distribution.apply_ne_top original
@@ -44,8 +44,9 @@ lemma sum_toReal_map_indicator {A B : Type} [Fintype A] [DecidableEq B]
   apply Finset.sum_congr rfl
   intro original _
   by_cases matching : map original = selected
-  · simp only [matching, if_true, mul_one]
-  · simp only [if_neg matching, if_neg (Ne.symm matching), Complex.ofReal_zero, mul_zero]
+  · simp only [matching, ite_true, mul_one]
+  · simp only [ite_eq_right matching, ite_eq_right (Ne.symm matching), Complex.ofReal_zero,
+      mul_zero]
 
 end
 

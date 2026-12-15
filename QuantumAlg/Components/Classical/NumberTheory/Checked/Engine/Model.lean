@@ -9,12 +9,12 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Model
 
 /-!
-# Original pure checked-inverse engine interpretation
+# Mathematical interpretation of the checked-inverse engine
 
-The original widened XGCD input, unit decision, canonical coefficient and
-checked-inverse acceptance proofs retain their exact names and bodies. This
-model has no retired machine interpreter dependency. Its modulus may equal
-the full operand capacity, and failure covers every nonunit denominator.
+The model specifies the widened XGCD input, unit decision, canonical coefficient
+and checked-inverse acceptance conditions independently of a machine interpreter.
+The modulus may equal the full operand capacity, and failure covers every
+nonunit denominator.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.NumberTheory.Checked.Engine

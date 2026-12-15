@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Basic.ENNReal.Basic
 
 import QuantumAlg.Init
 import Mathlib.Algebra.Order.Floor.Ring

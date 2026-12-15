@@ -27,14 +27,18 @@ lemma input_mem_visitedContexts (code : Circuit model pre post allowAllocation) 
     :
     pre ∈ code.visitedContexts path := by
   induction code with
-  | id | classical | classicalQuery | unitary | measureZ | retain | prepareZero =>
+  | id | classical | classicalQuery | unitary | operandGate | wordQuery
+  | measureZ | retain | prepareZero =>
       exact List.mem_cons_self
   | seq first second firstIH _ =>
       exact List.mem_append_left _ (firstIH path.1)
-  | branch input body bodyIH =>
-      exact bodyIH path.1 path.2
+  | ifBit _ first second firstIH secondIH
+  | ifOutcome _ _ first second firstIH secondIH =>
+      cases path with
+      | inl path => exact firstIH path
+      | inr path => exact secondIH path
   | iterate => exact List.mem_cons_self
-  | workspace | embed | ownedLayoutView | parallelClassical | parallelQuantum =>
+  | workspace | embed | quantumLayoutView | parallelClassical | parallelQuantum =>
       exact List.mem_cons_self
 
 /-- Every actual path visits its complete final live context. -/
@@ -42,15 +46,18 @@ lemma output_mem_visitedContexts (code : Circuit model pre post allowAllocation)
     code.Path) :
     post ∈ code.visitedContexts path := by
   induction code with
-  | id | classical | classicalQuery | unitary | measureZ =>
+  | id | classical | classicalQuery | unitary | operandGate | wordQuery | measureZ =>
       exact List.mem_cons_self
   | retain | prepareZero => exact List.mem_cons_of_mem _ List.mem_cons_self
   | seq first second _ secondIH =>
       exact List.mem_append_right _ (secondIH path.2)
-  | branch input body bodyIH =>
-      exact bodyIH path.1 path.2
+  | ifBit _ first second firstIH secondIH
+  | ifOutcome _ _ first second firstIH secondIH =>
+      cases path with
+      | inl path => exact firstIH path
+      | inr path => exact secondIH path
   | iterate => exact List.mem_cons_self
-  | workspace | embed | ownedLayoutView | parallelClassical | parallelQuantum =>
+  | workspace | embed | quantumLayoutView | parallelClassical | parallelQuantum =>
       exact List.mem_cons_self
 
 /-- The real supplied input storage is bounded by the same actual resident peak. -/

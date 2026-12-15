@@ -33,23 +33,19 @@ lemma withSelection_eventTrace (inputs : Inputs ctx width) (accepted : CWriteRef
     (selected : CWriteRef ctx (.unsignedWord width))
     (path : (withSelection (model := model) inputs accepted selected).Path) :
     (withSelection (model := model) inputs accepted selected).eventTrace path =
-      decisionEvents model ++ (if path.2.1.toBool then copyEvents model width else []) := by
+      decisionEvents model ++ (if path.2.isLeft then copyEvents model width else []) := by
   cases model with
   | classical operations services =>
       have same := BitWord.Selected.operations_eq (execution := .classical operations services)
       change operations = BitWord.model at same
       cases same
-      rcases path with ⟨decision, ⟨value, selectedPath⟩⟩
-      cases value with
-      | bit taken => cases taken <;> rfl
+      rcases path with ⟨decision, selectedPath | skippedPath⟩ <;> rfl
   | quantum gates oracles operations services =>
       have same := BitWord.Selected.operations_eq
         (execution := .quantum gates oracles operations services)
       change operations = BitWord.model at same
       cases same
-      rcases path with ⟨decision, ⟨value, selectedPath⟩⟩
-      cases value with
-      | bit taken => cases taken <;> rfl
+      rcases path with ⟨decision, selectedPath | skippedPath⟩ <;> rfl
 
 /-- The actual path's exact native pool comes from its own selected trace. -/
 lemma withSelection_resourcePool (inputs : Inputs ctx width) (accepted : CWriteRef ctx .bit)
@@ -57,7 +53,7 @@ lemma withSelection_resourcePool (inputs : Inputs ctx width) (accepted : CWriteR
     (path : (withSelection (model := model) inputs accepted selected).Path) :
     (withSelection (model := model) inputs accepted selected).resourcePool path =
       ResourcePool.ofList (decisionEvents model ++
-        (if path.2.1.toBool then copyEvents model width else [])) := by
+        (if path.2.isLeft then copyEvents model width else [])) := by
   rw [Circuit.resourcePool, withSelection_eventTrace]
 
 /-- The independent original four-operation allowance bounds every actual selected path. -/
@@ -78,9 +74,9 @@ lemma withSelection_eventCount (inputs : Inputs ctx width) (accepted : CWriteRef
     (selected : CWriteRef ctx (.unsignedWord width))
     (path : (withSelection (model := model) inputs accepted selected).Path) :
     ((withSelection (model := model) inputs accepted selected).eventTrace path).length =
-      if path.2.1.toBool then 4 else 2 := by
+      if path.2.isLeft then 4 else 2 := by
   rw [withSelection_eventTrace]
-  cases path.2.1.toBool <;> rfl
+  cases path.2.isLeft <;> rfl
 
 /-- Serial duration retains the original decision and selected copy instructions. -/
 lemma withSelection_depth (inputs : Inputs ctx width) (accepted : CWriteRef ctx .bit)
@@ -91,7 +87,7 @@ lemma withSelection_depth (inputs : Inputs ctx width) (accepted : CWriteRef ctx 
       duration (.classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit .not))) +
         duration (.classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit
           .and))) +
-          (if path.2.1.toBool then
+          (if path.2.isLeft then
             duration (.classicalOperation (BitWord.selectedCoordinate (execution := model)
               (.wordUnary .copy width))) +
               duration (.classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit
@@ -101,17 +97,13 @@ lemma withSelection_depth (inputs : Inputs ctx width) (accepted : CWriteRef ctx 
       have same := BitWord.Selected.operations_eq (execution := .classical operations services)
       change operations = BitWord.model at same
       cases same
-      rcases path with ⟨decision, ⟨value, selectedPath⟩⟩
-      cases value with
-      | bit taken => cases taken <;> rfl
+      rcases path with ⟨decision, selectedPath | skippedPath⟩ <;> rfl
   | quantum gates oracles operations services =>
       have same := BitWord.Selected.operations_eq
         (execution := .quantum gates oracles operations services)
       change operations = BitWord.model at same
       cases same
-      rcases path with ⟨decision, ⟨value, selectedPath⟩⟩
-      cases value with
-      | bit taken => cases taken <;> rfl
+      rcases path with ⟨decision, selectedPath | skippedPath⟩ <;> rfl
 
 /-- Every actual dependency duration is the sum over the same executed native trace. -/
 lemma withSelection_duration_eventTrace (inputs : Inputs ctx width)
@@ -122,7 +114,7 @@ lemma withSelection_duration_eventTrace (inputs : Inputs ctx width)
       (((withSelection (model := model) inputs accepted selected).eventTrace path).map
         duration).sum := by
   rw [withSelection_depth, withSelection_eventTrace]
-  cases path.2.1.toBool <;> simp [decisionEvents, copyEvents, Nat.add_assoc]
+  cases path.2.isLeft <;> simp [decisionEvents, copyEvents, Nat.add_assoc]
 
 /-- The original four native durations bound every actual selected path. -/
 lemma withSelection_depth_le (inputs : Inputs ctx width) (accepted : CWriteRef ctx .bit)
@@ -132,7 +124,7 @@ lemma withSelection_depth_le (inputs : Inputs ctx width) (accepted : CWriteRef c
     (withSelection (model := model) inputs accepted selected).depth duration path ≤
       ((decisionEvents model ++ copyEvents model width).map duration).sum := by
   rw [withSelection_depth]
-  cases path.2.1.toBool <;> simp [decisionEvents, copyEvents, Nat.add_assoc]
+  cases path.2.isLeft <;> simp [decisionEvents, copyEvents, Nat.add_assoc]
 
 /-- Both real lexical bits remain live through the original selector. -/
 def selectionScratchSpace (kind : ProblemKind) : SpacePool kind :=
@@ -150,11 +142,9 @@ private lemma withSelection_visitedContexts (inputs : Inputs ctx width)
     (path : (withSelection (model := model) inputs accepted selected).Path) :
     (withSelection (model := model) inputs accepted selected).visitedContexts path =
       [ctx, availableCtx ctx] ++
-        (if path.2.1.toBool then [takeCtx ctx, takeCtx ctx, takeCtx ctx, takeCtx ctx]
+        (if path.2.isLeft then [takeCtx ctx, takeCtx ctx, takeCtx ctx, takeCtx ctx]
           else [takeCtx ctx, takeCtx ctx, takeCtx ctx]) ++ [availableCtx ctx, ctx] := by
-  rcases path with ⟨decision, ⟨value, selectedPath⟩⟩
-  cases value with
-  | bit taken => cases taken <;> rfl
+  rcases path with ⟨decision, selectedPath | skippedPath⟩ <;> rfl
 
 /-- Resident peak includes exactly the original caller context and two lexical bits. -/
 lemma withSelection_resident (inputs : Inputs ctx width) (accepted : CWriteRef ctx .bit)
@@ -163,7 +153,7 @@ lemma withSelection_resident (inputs : Inputs ctx width) (accepted : CWriteRef c
     (withSelection (model := model) inputs accepted selected).peakResidentSpace path =
       selectionScratchSpace model.kind + ctx.residentSpace := by
   rw [Circuit.peakResidentSpace, withSelection_visitedContexts]
-  cases path.2.1.toBool <;> simp only [Bool.false_eq_true, if_false, if_true]
+  cases path.2.isLeft <;> simp only [Bool.false_eq_true, ite_false, ite_true]
   all_goals
     apply SpacePool.ext
     intro axis
@@ -177,7 +167,7 @@ lemma withSelection_auxiliary (inputs : Inputs ctx width) (accepted : CWriteRef 
     (withSelection (model := model) inputs accepted selected).peakAuxiliarySpace path =
       selectionScratchSpace model.kind + ctx.auxiliarySpace := by
   rw [Circuit.peakAuxiliarySpace, withSelection_visitedContexts]
-  cases path.2.1.toBool <;> simp only [Bool.false_eq_true, if_false, if_true]
+  cases path.2.isLeft <;> simp only [Bool.false_eq_true, ite_false, ite_true]
   all_goals
     apply SpacePool.ext
     intro axis

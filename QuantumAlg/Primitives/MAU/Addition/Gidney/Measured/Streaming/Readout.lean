@@ -83,11 +83,11 @@ lemma streamingStep_weight (layout : Layout encoding width) (wide : 2 ≤ width)
           (outcome ⟨index.val - 1, by omega⟩) ((layout.carryHelper index.val).get state)
       else 1 := by
   by_cases positive : 0 < index.val
-  · rw [streamingStep, dif_pos positive, dif_pos positive]
+  · rw [streamingStep, dite_eq_left positive, dite_eq_left positive]
     simp only [List.cons_append, List.nil_append, wordWeight, branchWeight,
       labelStep, one_mul, mul_one]
     rw [extractCarryGates_incoming, computeCarryGates_incoming]
-  · rw [streamingStep, dif_neg positive, dif_neg positive]
+  · rw [streamingStep, dite_eq_right positive, dite_eq_right positive]
     simp only [List.cons_append, List.nil_append, wordWeight, branchWeight, one_mul]
 
 end

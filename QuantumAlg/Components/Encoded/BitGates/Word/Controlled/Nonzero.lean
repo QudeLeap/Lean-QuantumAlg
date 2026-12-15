@@ -60,16 +60,16 @@ lemma controlledNonzeroGates_step (state : Data) :
   unfold controlledNonzeroStep controlledNonzero
   cases active : control.get state
   · simp [cnotStep, active]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     by_cases zero : layout.PatternMatches (fun _ => false) state
-    · rw [if_pos zero, decide_eq_true zero]
+    · rw [ite_eq_left zero, decide_eq_true zero]
       change layout.output.flip (cnotStep control layout.output state) = state
       unfold cnotStep
-      rw [active, if_pos rfl, flip_flip]
-    · rw [if_neg zero, decide_eq_false zero]
+      rw [active, ite_eq_left rfl, flip_flip]
+    · rw [ite_eq_right zero, decide_eq_false zero]
       change cnotStep control layout.output state = layout.output.flip state
       unfold cnotStep
-      rw [active, if_pos rfl]
+      rw [active, ite_eq_left rfl]
 
 include output in
 lemma controlledNonzero_flip_output (state : Data) :
@@ -84,9 +84,9 @@ lemma controlledNonzeroStep_step (state : Data) :
     layout.controlledNonzeroStep control (layout.controlledNonzeroStep control state) = state := by
   unfold controlledNonzeroStep
   cases selected : layout.controlledNonzero control state
-  · simp only [Bool.false_eq_true, if_false, selected]
-  · rw [if_pos rfl, controlledNonzero_flip_output layout control output,
-      selected, if_pos rfl, flip_flip]
+  · simp only [Bool.false_eq_true, ite_false, selected]
+  · rw [ite_eq_left rfl, controlledNonzero_flip_output layout control output,
+      selected, ite_eq_left rfl, flip_flip]
 
 /-- The literal inverse has the same total-label predicate action. -/
 lemma controlledNonzeroGates_reverse_step (state : Data) :
@@ -113,7 +113,7 @@ lemma controlledNonzeroStep_output (state : Data) :
       (layout.output.get state ^^ layout.controlledNonzero control state) := by
   unfold controlledNonzeroStep
   cases selected : layout.controlledNonzero control state <;>
-    simp only [Bool.false_eq_true, if_false, if_true, get_flip_self,
+    simp only [Bool.false_eq_true, ite_false, ite_true, get_flip_self,
       Bool.xor_false, Bool.xor_true]
 
 lemma controlledNonzeroGates_realizes (physical : QubitLayout encoding.width)

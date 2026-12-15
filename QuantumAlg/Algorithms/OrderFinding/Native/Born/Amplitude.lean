@@ -119,8 +119,8 @@ lemma oracleLayer_apply_initial {N x t width : Nat}
   by_cases htarget :
       (prodEquiv.symm basis).2 =
         modExpOracleTarget access (prodEquiv.symm basis).1 0
-  · rw [if_pos htarget, if_pos htarget, mul_one]
-  · rw [if_neg htarget, if_neg htarget, mul_zero]
+  · rw [ite_eq_left htarget, ite_eq_left htarget, mul_one]
+  · rw [ite_eq_right htarget, ite_eq_right htarget, mul_zero]
 
 /-- The source amplitude is the inverse Fourier sum over actual XOR-oracle fibers. -/
 def sourceAmplitude {N x t width : Nat}

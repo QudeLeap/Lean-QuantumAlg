@@ -74,14 +74,14 @@ lemma first_fork (higher lower : Tree Label) (marked : Label → Bool) :
   cases selected : higher.first marked with
   | none =>
       have zero := (higher.first_eq_none_iff marked).mp selected
-      simp only [first, selected, zero, if_true]
+      simp only [first, selected, zero, ite_true]
   | some label =>
       have nonzero : ¬higher.allZero marked = true := by
         intro zero
         have absent := (higher.first_eq_none_iff marked).mpr zero
         rw [selected] at absent
         cases absent
-      simp only [first, selected, if_neg nonzero]
+      simp only [first, selected, ite_eq_right nonzero]
 
 end Tree
 

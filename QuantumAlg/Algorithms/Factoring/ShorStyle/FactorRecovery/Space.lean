@@ -65,22 +65,16 @@ lemma reduce_resident_le (source : Input N) (cells : Cells ctx N)
 
 private lemma checkedBranch_resident_le (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (path : (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).Path) :
-    (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells
-            output))).peakResidentSpace path ≤
+    (path : (guardChoice (model := model) source cells output).Path) :
+    (guardChoice (model := model) source cells output).peakResidentSpace path ≤
       ctx.residentSpace + spaceBound model.kind N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact (Circuit.peakResidentSpace_classical (BitWord.selectedApplication (execution :=
-          model) (packOutputOp cells output)) path).le.trans
-          (fun _ => Nat.le_add_right _ _)
-      · exact reduce_resident_le source cells output path
+  cases path with
+  | inl path =>
+    exact reduce_resident_le source cells output path
+  | inr path =>
+    exact (Circuit.peakResidentSpace_classical (BitWord.selectedApplication (execution :=
+      model) (packOutputOp cells output)) path).le.trans
+      (fun _ => Nat.le_add_right _ _)
 
 /-- The real guard and selected reduction share the existing resident context. -/
 lemma checkedOrder_resident_le (source : Input N) (cells : Cells ctx N)
@@ -89,9 +83,7 @@ lemma checkedOrder_resident_le (source : Input N) (cells : Cells ctx N)
     (checkedOrder (model := model) source cells output).peakResidentSpace path ≤
       ctx.residentSpace + spaceBound model.kind N := by
   refine (Circuit.peakResidentSpace_seq (guardOrder (model := model) cells)
-    (.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))) path).le.trans
+    (guardChoice (model := model) source cells output) path).le.trans
             ?_
   apply SpacePool.max_le
   · exact (guardOrder_resident_le cells path.1).trans (fun _ => Nat.le_add_right _ _)
@@ -104,14 +96,13 @@ lemma dispatch_resident_le (source : Input N)
     (path : (dispatch (model := model) source parameter cells output).Path) :
     (dispatch (model := model) source parameter cells output).peakResidentSpace path ≤
       ctx.residentSpace + spaceBound model.kind N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact checkedOrder_resident_le source cells output path
-      · exact (Circuit.peakResidentSpace_classical (BitWord.selectedApplication (execution :=
-          model) (packEarlyOp parameter output)) path).le.trans
-          (fun _ => Nat.le_add_right _ _)
+  cases path with
+  | inl path =>
+    exact (Circuit.peakResidentSpace_classical (BitWord.selectedApplication (execution :=
+      model) (packEarlyOp parameter output)) path).le.trans
+      (fun _ => Nat.le_add_right _ _)
+  | inr path =>
+    exact checkedOrder_resident_le source cells output path
 
 /-- Every actual order-recovery cell remains included in the full resident peak. -/
 lemma recovered_resident_le (source : Input N)
@@ -196,12 +187,12 @@ lemma code_resident_le (source : Input N)
     by_cases exceptional : 2 < N ∧ Even N
     · have same : code (model := model) source parameter phase cells output = evenModulus (model
         := model) cells output :=
-        if_pos exceptional
+        ite_eq_left exceptional
       rw [same]
       intro selected
       exact (evenModulus_resident_le cells output selected).trans (fun _ => Nat.le_add_right _ _)
     · have same : code (model := model) source parameter phase cells output =
-          recovered (model := model) source parameter phase cells output := if_neg exceptional
+          recovered (model := model) source parameter phase cells output := ite_eq_right exceptional
       rw [same]
       exact recovered_resident_le source parameter phase cells output
   exact allPaths path
@@ -232,22 +223,16 @@ lemma reduce_auxiliary_le (source : Input N) (cells : Cells ctx N)
 
 private lemma checkedBranch_auxiliary_le (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (path : (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).Path) :
-    (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells
-            output))).peakAuxiliarySpace path ≤
+    (path : (guardChoice (model := model) source cells output).Path) :
+    (guardChoice (model := model) source cells output).peakAuxiliarySpace path ≤
       ctx.auxiliarySpace + spaceBound model.kind N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact (Circuit.peakAuxiliarySpace_classical (BitWord.selectedApplication (execution :=
-          model) (packOutputOp cells output)) path).le.trans
-          (fun _ => Nat.le_add_right _ _)
-      · exact reduce_auxiliary_le source cells output path
+  cases path with
+  | inl path =>
+    exact reduce_auxiliary_le source cells output path
+  | inr path =>
+    exact (Circuit.peakAuxiliarySpace_classical (BitWord.selectedApplication (execution :=
+      model) (packOutputOp cells output)) path).le.trans
+      (fun _ => Nat.le_add_right _ _)
 
 /-- The real guard and selected reduction share the existing auxiliary context. -/
 lemma checkedOrder_auxiliary_le (source : Input N) (cells : Cells ctx N)
@@ -256,9 +241,7 @@ lemma checkedOrder_auxiliary_le (source : Input N) (cells : Cells ctx N)
     (checkedOrder (model := model) source cells output).peakAuxiliarySpace path ≤
       ctx.auxiliarySpace + spaceBound model.kind N := by
   refine (Circuit.peakAuxiliarySpace_seq (guardOrder (model := model) cells)
-    (.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))) path).le.trans
+    (guardChoice (model := model) source cells output) path).le.trans
             ?_
   apply SpacePool.max_le
   · exact (guardOrder_auxiliary_le cells path.1).trans (fun _ => Nat.le_add_right _ _)
@@ -271,14 +254,13 @@ lemma dispatch_auxiliary_le (source : Input N)
     (path : (dispatch (model := model) source parameter cells output).Path) :
     (dispatch (model := model) source parameter cells output).peakAuxiliarySpace path ≤
       ctx.auxiliarySpace + spaceBound model.kind N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact checkedOrder_auxiliary_le source cells output path
-      · exact (Circuit.peakAuxiliarySpace_classical (BitWord.selectedApplication (execution :=
-          model) (packEarlyOp parameter output)) path).le.trans
-          (fun _ => Nat.le_add_right _ _)
+  cases path with
+  | inl path =>
+    exact (Circuit.peakAuxiliarySpace_classical (BitWord.selectedApplication (execution :=
+      model) (packEarlyOp parameter output)) path).le.trans
+      (fun _ => Nat.le_add_right _ _)
+  | inr path =>
+    exact checkedOrder_auxiliary_le source cells output path
 
 /-- Every actual order-recovery cell remains included in the full auxiliary peak. -/
 lemma recovered_auxiliary_le (source : Input N)
@@ -363,12 +345,12 @@ lemma code_auxiliary_le (source : Input N)
     by_cases exceptional : 2 < N ∧ Even N
     · have same : code (model := model) source parameter phase cells output = evenModulus (model
         := model) cells output :=
-        if_pos exceptional
+        ite_eq_left exceptional
       rw [same]
       intro selected
       exact (evenModulus_auxiliary_le cells output selected).trans (fun _ => Nat.le_add_right _ _)
     · have same : code (model := model) source parameter phase cells output =
-          recovered (model := model) source parameter phase cells output := if_neg exceptional
+          recovered (model := model) source parameter phase cells output := ite_eq_right exceptional
       rw [same]
       exact recovered_auxiliary_le source parameter phase cells output
   exact allPaths path

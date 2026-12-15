@@ -870,11 +870,11 @@ lemma fullRoundWorkActiveOddOddSelectorToCounterCarryInStep_eq_self_of_active_fa
     exact hwork
   have hfirst : EncodedBit.toffoliStep active uBit work x = x := by
     unfold EncodedBit.toffoliStep
-    rw [if_neg]
+    rw [ite_eq_right]
     simp [hactiveBit]
   have hmiddle : EncodedBit.toffoliStep work vBit target x = x := by
     unfold EncodedBit.toffoliStep
-    rw [if_neg]
+    rw [ite_eq_right]
     simp [hworkBit]
   change EncodedBit.toffoliStep active uBit work
       (EncodedBit.toffoliStep work vBit target
@@ -915,11 +915,11 @@ lemma fullRoundWorkActiveOddOddSelectorToCounterCarryInStep_eq_self_of_uLow_fals
     exact hwork
   have hfirst : EncodedBit.toffoliStep active uBit work x = x := by
     unfold EncodedBit.toffoliStep
-    rw [if_neg]
+    rw [ite_eq_right]
     simp [huBit]
   have hmiddle : EncodedBit.toffoliStep work vBit target x = x := by
     unfold EncodedBit.toffoliStep
-    rw [if_neg]
+    rw [ite_eq_right]
     simp [hworkBit]
   change EncodedBit.toffoliStep active uBit work
       (EncodedBit.toffoliStep work vBit target
@@ -965,7 +965,7 @@ lemma fullRoundWorkActiveOddOddSelectorToCounterCarryInStep_eq_self_of_vLow_fals
     exact hvBit
   have hmiddle : EncodedBit.toffoliStep work vBit target y = y := by
     unfold EncodedBit.toffoliStep
-    rw [if_neg]
+    rw [ite_eq_right]
     simp [hvY]
   change EncodedBit.toffoliStep active uBit work
       (EncodedBit.toffoliStep work vBit target y) = x
@@ -1043,7 +1043,7 @@ lemma fullRoundWorkActiveOddOddSelectorToCounterCarryInStep_eq_flip_of_active_ls
   have hmiddle :
       EncodedBit.toffoliStep work vBit target y = target.flip y := by
     unfold EncodedBit.toffoliStep
-    rw [if_pos]
+    rw [ite_eq_left]
     simp [hworkY, hvY]
   have hactiveFlip :
       active.get (target.flip y) = active.get y := by
@@ -1149,11 +1149,11 @@ lemma fullRoundWorkOddOddSelectorToCounterCarryInStep_coeffState
   change (EncodedBit.toffoliStep uBit vBit target x).1 = x.1
   unfold EncodedBit.toffoliStep
   by_cases hcontrols : uBit.get x && vBit.get x
-  · rw [if_pos hcontrols]
+  · rw [ite_eq_left hcontrols]
     simp [target, fullRoundWorkCounterCarryInBit,
       liftCounterIncrementWorkBitToFullRoundWork,
       BinaryLabelEncoding.prodRightBit]
-  · rw [if_neg hcontrols]
+  · rw [ite_eq_right hcontrols]
 
 /-- Latching the odd-odd selector into counter carry-in preserves each
 counter-increment source bit. -/
@@ -1231,7 +1231,7 @@ lemma fullRoundWorkOddOddSelectorToCounterCarryInStep_eq_self_of_uLow_false
       BinaryLabelEncoding.prodLeftBit] using huLow
   change EncodedBit.toffoliStep uBit vBit target x = x
   unfold EncodedBit.toffoliStep
-  rw [if_neg]
+  rw [ite_eq_right]
   simp [hu]
 
 /-- If the low `v` readout is false, the counter-work odd-odd selector latch
@@ -1258,7 +1258,7 @@ lemma fullRoundWorkOddOddSelectorToCounterCarryInStep_eq_self_of_vLow_false
       BinaryLabelEncoding.prodLeftBit] using hvLow
   change EncodedBit.toffoliStep uBit vBit target x = x
   unfold EncodedBit.toffoliStep
-  rw [if_neg]
+  rw [ite_eq_right]
   simp [hv]
 
 /-- If both low readouts are true, the counter-work odd-odd selector latch is
@@ -1292,7 +1292,7 @@ lemma fullRoundWorkOddOddSelectorToCounterCarryInStep_eq_flip_of_lsb_true
       BinaryLabelEncoding.prodLeftBit] using hvLow
   change EncodedBit.toffoliStep uBit vBit target x = target.flip x
   unfold EncodedBit.toffoliStep
-  rw [if_pos]
+  rw [ite_eq_left]
   simp [hu, hv]
 
 /-- Selected branch-code/history/aux-shift dispatch lifted to the full

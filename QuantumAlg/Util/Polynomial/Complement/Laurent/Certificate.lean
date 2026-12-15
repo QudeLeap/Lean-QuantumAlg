@@ -12,7 +12,7 @@ import all QuantumAlg.Util.Polynomial.Complement.Laurent.Product
 /-!
 # Laurent complement certificates
 
-Stage module for Laurent square-root and source-root complement certificates.
+Square-root factorization and complement certificates for Laurent polynomials.
 -/
 
 section

@@ -72,22 +72,30 @@ lemma rowCircuit_gate_count_le (physical : QubitLayout encoding.width)
       (.gate coordinate) ((rowCircuit physical sameWires measured parity temporary table target
         distinct
         selector outside height).resourcePool path) ≤ bound := by
-  dsimp only [rowCircuit, SelectorFrame.placedCircuit, Circuit.Path] at path
+  let paid := parityPath (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table target distinct selector outside
+    height path
+  let selected := phaseWord (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table target distinct selector outside height path
   have first := rowProgram_gate_count coordinate measured parity temporary table
-    (List.ofFn fun index : Fin columns => index) path.1
+    (List.ofFn fun index : Fin columns => index) paid
+  unfold Circuit.resourcePool
+  rw [rowCircuit_eventTrace (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table target distinct selector outside
+    height path]
   change ResourcePool.count
     (model := .quantum AlgorithmGate.model oracles BitWord.model services) (.gate coordinate)
     (ResourcePool.ofList
     ((rowProgram (oracles := oracles) (services := services) measured parity temporary table
-      (List.ofFn fun index : Fin columns => index)).eventTrace path.1 ++
+      (List.ofFn fun index : Fin columns => index)).eventTrace paid ++
         (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
           (wordMaskParityPhaseProgram physical oracles target distinct selector outside
-            (MaskParity.storedConstant path.2.1) height)).eventTrace BitWord.model services)) ≤ _
+            selected height)).eventTrace BitWord.model services)) ≤ _
   rw [ResourcePool.ofList_append, ResourcePool.count_add]
   change ResourcePool.count
     (model := .quantum AlgorithmGate.model oracles BitWord.model services) (.gate coordinate)
     ((rowProgram (oracles := oracles) (services := services) measured parity temporary table
-      (List.ofFn fun index : Fin columns => index)).resourcePool path.1) + _ ≤ _
+      (List.ofFn fun index : Fin columns => index)).resourcePool paid) + _ ≤ _
   rw [first, Nat.zero_add,
     UnitaryCircuit.ofList_eventTrace_eq_eventCost _ BitWord.model services,
     unitaryOfEqualWires_cost, UnitaryCircuit.unitaryCircuit_event_count_classical_context]

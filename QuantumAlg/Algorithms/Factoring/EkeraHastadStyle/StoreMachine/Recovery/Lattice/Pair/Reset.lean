@@ -142,9 +142,13 @@ lemma clearCells_execute (refs : LatticePairFactorRecovery.Refs ctx N) (selected
         (ExecutionState.executionState_mapClassical_congr _ rfl)
   | cons head tail ih =>
       intro Reference History _ state
-      exact Circuit.execute_sequenceStoreRecord (environment := environment) _ _ _ _
+      exact Circuit.execute_sequenceStoreRecord
+        (BitWord.instruction (execution := model) (clearOp refs head))
+        (clearCells refs tail) environment
+        (BitWord.instructionStep (execution := model) (clearOp refs head))
+        (clearCellsStep refs tail)
         (fun _reference _history _ current => BitWord.bitWord_instruction_execute
-          (environment := environment) _ current)
+          (environment := environment) (clearOp refs head) current)
         ih Reference state
 
 /-- The original thirteen-word reset always runs in full before another pair. -/

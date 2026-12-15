@@ -48,7 +48,7 @@ lemma local_conjugation_support (operator : HilbertOperator Local)
     · have unsupported : ¬allowed basis.2 := fun valid => absent (same.symm ▸ valid)
       rw [DensityOperator.row_zero_of_diagonal_zero state basis
         (supported basis unsupported) column, mul_zero]
-    · simp only [referenceLift, if_neg same, mul_zero, zero_mul]
+    · simp only [referenceLift, ite_eq_right same, mul_zero, zero_mul]
   rw [Matrix.mul_apply]
   apply Finset.sum_eq_zero
   intro column _
@@ -82,10 +82,10 @@ lemma retained_reference_support
   apply Finset.sum_eq_zero
   intro outcome _
   by_cases selected : record original outcome = result
-  · simp only [if_pos selected]
+  · simp only [ite_eq_left selected]
     exact local_conjugation_support (operators original outcome)
       (state.block original) allowed (supported original) basis absent
-  · simp only [if_neg selected, Matrix.zero_apply]
+  · simp only [ite_eq_right selected, Matrix.zero_apply]
 
 end
 

@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Algebra.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Twirl.Realization
 
 /-!
@@ -41,7 +41,7 @@ private lemma qubitClifford_commutant_scalar
   simp only [Quaternion.re_smul, Quaternion.imI_smul, Quaternion.imJ_smul,
     Quaternion.imK_smul] at hI01 hI10
   simp only [quaternionMatrix, Bool.false_eq_true, ↓reduceIte, quaternionBasis,
-    Fin.isValue, cons_val, smul_eq_mul, mul_zero, sqrtTwoEval_apply,
+    Fin.isValue, smul_eq_mul, mul_zero, sqrtTwoEval_apply,
     QuadraticAlgebra.re_zero, Rat.cast_zero, QuadraticAlgebra.im_zero, zero_mul,
     add_zero, Complex.ofReal_zero, mul_one, QuadraticAlgebra.re_one, Rat.cast_one,
     QuadraticAlgebra.im_one, Complex.ofReal_one, one_mul, zero_add, neg_zero,

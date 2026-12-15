@@ -7,6 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Suffix
+import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Store
+import all QuantumAlg.Core.Execution.Composition.Identity
 import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
@@ -510,11 +514,11 @@ private lemma controlled_blocks_of_entries (width : Nat) (Reference : Register) 
   by_cases sameControl : rowControl = columnControl
   · subst columnControl
     by_cases enabled : rowControl = controlLabel active
-    · simp only [ite_true, if_pos enabled]
+    · simp only [ite_true, ite_eq_left enabled]
       exact (congrArg (fun value : ℂ => value *
         (1 : HilbertOperator Reference) rowReference columnReference)
         (NumeratorRuntime.program_binary_matrix width source originalRow originalColumn)).symm
-    · simp only [ite_true, if_neg enabled]
+    · simp only [ite_true, ite_eq_right enabled]
       change (if NumeratorMeasurement.frameBasis width originalRow =
           NumeratorMeasurement.frameBasis width originalColumn then (1 : ℂ) else 0) *
         (if rowReference = columnReference then 1 else 0) =
@@ -523,7 +527,7 @@ private lemma controlled_blocks_of_entries (width : Nat) (Reference : Register) 
       by_cases sameOriginal : originalRow = originalColumn <;>
         by_cases sameReference : rowReference = columnReference <;>
         simp [sameOriginal, sameReference]
-  · simp only [if_neg sameControl, zero_mul]
+  · simp only [ite_eq_right sameControl, zero_mul]
 
 /-- The exact all-label action of an emitted member determines both coherent control sectors. -/
 lemma controlled_blocks (width : Nat) (Reference : Register) (active : Bool)
@@ -648,12 +652,12 @@ private lemma native_blocks_of_entries (width : Nat) (Reference : Register)
     rfl
   erw [placed, entries]
   by_cases sameControl : rowControl = columnControl
-  · simp only [if_pos sameControl]
+  · simp only [ite_eq_left sameControl]
     exact (congrArg (fun value : ℂ => value *
       (1 : HilbertOperator Reference) rowReference columnReference)
       (NumeratorRuntime.program_binary_matrix width (members rowControl)
         originalRow originalColumn)).symm
-  · rw [if_neg sameControl, zero_mul, if_neg sameControl]
+  · rw [ite_eq_right sameControl, zero_mul, ite_eq_right sameControl]
 
 private lemma uncontrolled_matrix (width : Nat)
     (program : UnitaryCircuit AlgorithmGate.model .empty (InverseRuntimeFrame.source width))
@@ -763,16 +767,16 @@ lemma prepared_column (operation : InPlaceTarget.Operation) (modulus : Nat)
   · subst rowControl
     simp only [ite_true]
     by_cases active : control = 1
-    · rw [if_pos active, if_pos active]
+    · rw [ite_eq_left active, ite_eq_left active]
       obtain ⟨positive, bounded, numeratorBound⟩ := domain active
       cases operation
       · exact InPlaceOperatorAgreement.multiplication_column modulus prime value numerator
           positive bounded numeratorBound stored reference (originalRow, rowReference)
       · exact InPlaceOperatorAgreement.division_column modulus prime value numerator
           positive bounded numeratorBound stored reference (originalRow, rowReference)
-    · rw [if_neg active, if_neg active]
+    · rw [ite_eq_right active, ite_eq_right active]
       exact inactive_column modulus value numerator stored reference (originalRow, rowReference)
-  · rw [if_neg sameControl, if_neg sameControl, mul_zero]
+  · rw [ite_eq_right sameControl, ite_eq_right sameControl, mul_zero]
 
 /-- Internal prepared support: the inactive input words remain completely unrestricted. -/
 def admissible (modulus : Nat) (original : (context modulus.size).register.Index) : Prop :=
@@ -934,8 +938,9 @@ private lemma join_store_matrix_of_subsingleton_frame {kind : ProblemKind}
   apply Finset.sum_congr rfl
   intro original _
   by_cases same : original.1 = (placement.store stored).1
-  · rw [if_pos ((condition original).mpr same), if_pos same, one_mul]
-  · rw [if_neg (fun actual => same ((condition original).mp actual)), if_neg same, zero_mul]
+  · rw [ite_eq_left ((condition original).mpr same), ite_eq_left same, one_mul]
+  · rw [ite_eq_right (fun actual => same ((condition original).mp actual)), ite_eq_right same,
+      zero_mul]
 
 /-- The real framed H/Z/write/read/X execution has the exact complete stored-block conjugation. -/
 lemma reset_matrix (width : Nat) {Reference : Register} {History : Type} [Fintype History]
@@ -1375,9 +1380,9 @@ private lemma beforeReset_blocks (operation : InPlaceTarget.Operation) (modulus 
     apply congrArg (controlBlocks modulus.size Reference)
     funext control
     by_cases active : control = 1
-    · rw [if_pos active, if_pos active, if_pos active]
+    · rw [ite_eq_left active, ite_eq_left active, ite_eq_left active]
       rfl
-    · rw [if_neg active, if_neg active, if_neg active, Matrix.mul_one]
+    · rw [ite_eq_right active, ite_eq_right active, ite_eq_right active, Matrix.mul_one]
 
 private lemma liftedInactiveWord_sign (width : Nat) (state : Frame width × Bool)
     (indices : List (Fin width)) :
@@ -1520,11 +1525,24 @@ lemma body_matrix (operation : InPlaceTarget.Operation) (modulus : Nat) (prime :
   have second := Circuit.seq_store_marginal measured selected environment
     (prefixCode.execute environment Reference state) stored
   refine (congrArg DensityOperator.matrix second).trans ?_
-  refine (Circuit.selectedUnitary_store_matrix (allowAllocation := allowAllocation) (resultInput
-    modulus.size)
-    (fun value => runtimeProgram modulus.size (suffix operation modulus prime value)) environment
-    (measured.execute environment Reference (prefixCode.execute environment Reference state))
-      stored).trans ?_
+  let original := measured.execute environment Reference
+    (prefixCode.execute environment Reference state)
+  let fixed := StoredSuffix.code operation modulus prime false
+  let operator (store : Store (context modulus.size)) :=
+    (runtimeProgram modulus.size (suffix operation modulus prime
+      (store.read (resultInput modulus.size)))).matrix environment.quantum
+  have matrix := Circuit.unitaryRecord_store_matrix fixed operator
+    (StoredSuffix.record operation modulus prime false) environment original
+    (StoredSuffix.code_realizes operation modulus prime false environment Reference original)
+      stored
+  have executeSuffix : selected.execute environment Reference original =
+      fixed.execute environment Reference original :=
+    Circuit.execute_identity_embed (allowAllocation := allowAllocation) fixed
+      environment Reference original
+  change (((selected.execute environment Reference original).filterClassical
+    (fun entry => entry.1 = stored)).quantumMarginal.matrix) = _
+  rw [executeSuffix]
+  refine matrix.trans ?_
   dsimp only [measured, prefixCode]
   have measuredBlock := reset_matrix (environment := environment) (allowAllocation :=
     allowAllocation) modulus.size
@@ -1534,7 +1552,7 @@ lemma body_matrix (operation : InPlaceTarget.Operation) (modulus : Nat) (prime :
   rw [DensityOperator.applyUnitary_matrix]
   erw [measuredBlock, nativeCode_marginal (allowAllocation := allowAllocation),
     DensityOperator.applyUnitary_matrix]
-  simp only [actualOperator, nativeJoint, Matrix.conjTranspose_mul, Matrix.mul_assoc]
+  simp only [actualOperator, nativeJoint, operator, Matrix.conjTranspose_mul, Matrix.mul_assoc]
 
 /-- Actual matrix composition identifies both coherent sectors with the already proved column
 chains. -/
@@ -1552,11 +1570,11 @@ lemma actualOperator_blocks (operation : InPlaceTarget.Operation) (modulus : Nat
   apply congrArg (controlBlocks modulus.size Reference)
   funext control
   by_cases active : control = 1
-  · simp only [if_pos active]
+  · simp only [ite_eq_left active]
     cases operation <;> simp only [activeAfter, activeBefore, activeOperator,
       InPlaceDivisionConjugation.operator, InPlaceMultiplicationConjugation.operator,
       InPlaceDivisionConjugation.native, InPlaceMultiplicationConjugation.native, Matrix.mul_assoc]
-  · simp only [if_neg active, inactiveOperator]
+  · simp only [ite_eq_right active, inactiveOperator]
 
 private lemma coefficient_normalized (width : Nat) :
     (Fintype.card (Store (context width)) : ℂ) *

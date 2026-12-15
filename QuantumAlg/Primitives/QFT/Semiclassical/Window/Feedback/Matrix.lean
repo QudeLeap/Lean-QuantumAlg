@@ -50,14 +50,14 @@ lemma phaseProgram_matrix_diagonal (ports : Ports ctx totalBits active)
   | finite bit =>
       dsimp only [phaseProgram]
       by_cases selected : bit.val = 1
-      · simp only [if_pos selected]
+      · simp only [ite_eq_left selected]
         rw [qftSemiclassical_nativePhase_diagonal]
         apply congrArg Matrix.diagonal
         funext basis
-        simp only [phaseScalar, CShape.Value.toFin, if_pos selected]
+        simp only [phaseScalar, CShape.Value.toFin, ite_eq_left selected]
         by_cases zero : (basis (ports.wires current)).val = 0 <;>
           simp [zero, Partner.rotation]
-      · simp only [if_neg selected]
+      · simp only [ite_eq_right selected]
         rw [UnitaryCircuit.identity_matrix]
         ext row column
         simp [phaseScalar, CShape.Value.toFin, selected, Matrix.diagonal_apply,
@@ -104,9 +104,9 @@ lemma oneOperator_diagonal (ports : Ports ctx totalBits active)
     oneOperator ports previous current environment Reference stored =
       Matrix.diagonal (fun basis => oneScalar ports previous current stored basis.1) := by
   by_cases prior : ports.past previous
-  · simp only [oneOperator, oneScalar, if_pos prior]
+  · simp only [oneOperator, oneScalar, ite_eq_left prior]
     exact phaseProgram_reference_diagonal ports previous current _ environment Reference
-  · simp only [oneOperator, oneScalar, if_neg prior]
+  · simp only [oneOperator, oneScalar, ite_eq_right prior]
     ext row column
     simp only [Matrix.one_apply, Matrix.diagonal_apply]
 
@@ -144,9 +144,10 @@ lemma one_store_matrix (ports : Ports ctx totalBits active)
   by_cases prior : ports.past previous
   · rw [one_of_past ports previous current prior, selected_store_matrix,
       DensityOperator.applyUnitary_matrix]
-    simp only [oneOperator, if_pos prior]
-  · rw [one, if_neg prior, identity_store_matrix]
-    simp only [oneOperator, if_neg prior, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+    simp only [oneOperator, ite_eq_left prior]
+  · rw [one, ite_eq_right prior, identity_store_matrix]
+    simp only [oneOperator, ite_eq_right prior, Matrix.conjTranspose_one, Matrix.one_mul,
+      Matrix.mul_one]
 
 end
 

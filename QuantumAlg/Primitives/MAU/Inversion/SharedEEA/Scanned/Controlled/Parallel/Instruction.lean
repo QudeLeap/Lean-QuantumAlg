@@ -47,7 +47,7 @@ private lemma sourceToggle_self (width : Nat) (signed coefficient : Bool)
     · exact CoefficientGuard.enabled_control_flip width signed state
   cases active : ControlledArithmeticToggle.enabled width signed coefficient state <;>
     simp only [sourceToggle, predicateFlip, active, stable, Bool.false_eq_true,
-      if_false, if_true, EncodedBit.flip_flip]
+      ite_false, ite_true, EncodedBit.flip_flip]
 
 private def sourceStep (width : Nat) (signed coefficient : Bool) :
     Scanned.Data width → Scanned.Data width :=
@@ -108,14 +108,14 @@ private lemma body_apply_before (width : Nat) (positive : 1 ≤ width)
             ((Scanned.encoding width).encode before))) =
           NormalizedVector.ket ((QubitLayout.canonical _).basisEquiv.symm
             ((Scanned.encoding width).encode after)) at middle
-        have firstToggle : sourceToggle width signed false state = before := if_pos active
+        have firstToggle : sourceToggle width signed false state = before := ite_eq_left active
         have finish := RemainderGuard.toggle_body_toggle width signed selected state active
         rw [RemainderGuard.toggle_active width signed state active] at finish
         have afterResult : sourceToggle width signed false after =
             sourceStep width signed false state := by
           change ArithmeticGuard.remainderToggleStep width signed after =
             RemainderGuard.step width signed state
-          rw [RemainderGuard.step, dif_pos active]
+          rw [RemainderGuard.step, dite_eq_left active]
           exact finish
         have afterEq : after = sourceToggle width signed false
             (sourceStep width signed false state) :=
@@ -129,8 +129,8 @@ private lemma body_apply_before (width : Nat) (positive : 1 ≤ width)
         exact middle.trans (congrArg (fun value : Scanned.Data width =>
           NormalizedVector.ket ((QubitLayout.canonical _).basisEquiv.symm
             ((Scanned.encoding width).encode value))) afterEq)
-      · have unchanged : sourceToggle width signed false state = state := if_neg active
-        have result : sourceStep width signed false state = state := dif_neg active
+      · have unchanged : sourceToggle width signed false state = state := ite_eq_right active
+        have result : sourceStep width signed false state = state := dite_eq_right active
         rw [unchanged, result, unchanged]
         exact body_apply_disabled width positive signed false environment state clean zero disabled
   | true =>
@@ -153,14 +153,14 @@ private lemma body_apply_before (width : Nat) (positive : 1 ≤ width)
             ((Scanned.encoding width).encode before))) =
           NormalizedVector.ket ((QubitLayout.canonical _).basisEquiv.symm
             ((Scanned.encoding width).encode after)) at middle
-        have firstToggle : sourceToggle width signed true state = before := if_pos active
+        have firstToggle : sourceToggle width signed true state = before := ite_eq_left active
         have finish := CoefficientGuard.toggle_body_toggle width signed selected state active
         rw [CoefficientGuard.toggle_active width signed state active] at finish
         have afterResult : sourceToggle width signed true after =
             sourceStep width signed true state := by
           change ArithmeticGuard.coefficientToggleStep width signed after =
             CoefficientGuard.step width signed state
-          rw [CoefficientGuard.step, dif_pos active]
+          rw [CoefficientGuard.step, dite_eq_left active]
           exact finish
         have afterEq : after = sourceToggle width signed true
             (sourceStep width signed true state) :=
@@ -173,8 +173,8 @@ private lemma body_apply_before (width : Nat) (positive : 1 ≤ width)
         exact middle.trans (congrArg (fun value : Scanned.Data width =>
           NormalizedVector.ket ((QubitLayout.canonical _).basisEquiv.symm
             ((Scanned.encoding width).encode value))) afterEq)
-      · have unchanged : sourceToggle width signed true state = state := if_neg active
-        have result : sourceStep width signed true state = state := dif_neg active
+      · have unchanged : sourceToggle width signed true state = state := ite_eq_right active
+        have result : sourceStep width signed true state = state := dite_eq_right active
         rw [unchanged, result, unchanged]
         exact body_apply_disabled width positive signed true environment state clean zero disabled
 
@@ -232,7 +232,7 @@ lemma instructionProgram_apply_encoded_ket (width : Nat) (positive : 1 ≤ width
           ((ControlledFrame.encoding width).encode state))) =
         NormalizedVector.ket ((QubitLayout.canonical _).basisEquiv.symm
           ((ControlledFrame.encoding width).encode state)) at actual
-      simpa only [instructionStep, selected, Bool.false_eq_true, if_false] using actual
+      simpa only [instructionStep, selected, Bool.false_eq_true, ite_false] using actual
   | true =>
       let result := sourceStep width signed coefficient state.1
       let after := sourceToggle width signed coefficient result
@@ -273,7 +273,7 @@ lemma instructionProgram_apply_encoded_ket (width : Nat) (positive : 1 ≤ width
           ((ControlledFrame.encoding width).encode
             (sourceStep width signed coefficient state.1, state.2))) at actual
       rw [sourceStep_original] at actual
-      simpa only [instructionStep, selected, if_true] using actual
+      simpa only [instructionStep, selected, ite_true] using actual
 
 lemma instructionStep_pool (width : Nat) (signed coefficient : Bool)
     (state : ControlledFrame.Data width) :

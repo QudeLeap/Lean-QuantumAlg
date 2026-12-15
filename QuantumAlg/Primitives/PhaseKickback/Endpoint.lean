@@ -18,6 +18,8 @@ import all QuantumAlg.Primitives.PhaseKickback.Basic
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
+import all QuantumAlg.Core.Execution.Circuit.Size.Composition
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Core.Execution.Owned.Qubits
 import all QuantumAlg.Core.Execution.Borrowed.Empty
@@ -55,7 +57,8 @@ by the source access model.
 exact XOR-oracle action tensor the identity on every reference. The
 classical result is unit. The exact source phase identity additionally covers
 every input basis value with a minus-state target.
-**Resource budget.** One XOR-oracle query and unit-query depth at most one.
+**Resource budget.** The complete syntax has three nodes.
+One XOR-oracle query and unit-query depth at most one.
 Resident and owned auxiliary space each count the same n + 1 supplied qubits.
 No new quantum or classical storage is allocated.
 **Success.** Probability one and exact full-operator action.
@@ -72,9 +75,21 @@ No new quantum or classical storage is allocated.
   resources :=
     { events := ResourcePool.singleton (model := model n)
         (.oracle XorOracle.Coordinate.xor)
-      resident := space (n + 1)
-      auxiliary := space (n + 1) }
+      resident := SpacePool.ofCounts [(.quantumSystems 2, n + 1)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, n + 1)]
+      codeSize := 3 }
   quantumTimeLimit := 1
+
+private lemma space_eq_literal (width : Nat) :
+    space width = SpacePool.ofCounts [(.quantumSystems 2, width)] := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
+
+private lemma code_size (n : Nat) : (code n).size = 3 := by
+  have placed : (program n).size = 1 + (circuit n).size :=
+    Execution.unitaryOfEqualWires_size _ _ (layout_wires (n + 1)) (circuit n)
+  have querySize : (circuit n).size = 1 := rfl
+  simp only [code, Circuit.circuit_unitary_size, placed, querySize]
 
 private lemma algorithm_solves (n : Nat) :
     Algorithm.Solves (algorithm n) (problem n) := by
@@ -101,15 +116,21 @@ private lemma algorithm_solves (n : Nat) :
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     exact le_of_eq (actual_events n path)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact actual_resident n path
+    have bounded := actual_resident n path
+    rw [space_eq_literal] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact actual_auxiliary n path
+    have bounded := actual_auxiliary n path
+    rw [space_eq_literal] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialization _path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact circuit_depth n
+  · change (code n).size ≤ 3
+    exact (code_size n).le
 
 /-- The actual complete query solves the independent phase-kickback problem. -/
-public theorem main (n : Nat) :
+@[entrypoint] public theorem main (n : Nat) :
     ∃ candidate : Algorithm (model n) (context (n + 1)) (context (n + 1)) .unit,
       Algorithm.Solves candidate (problem n) :=
   ⟨algorithm n, algorithm_solves n⟩

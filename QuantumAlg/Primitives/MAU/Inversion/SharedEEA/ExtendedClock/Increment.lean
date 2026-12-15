@@ -223,11 +223,11 @@ private lemma placed_step (width : Nat) (state : Registers width) :
         (((grouping width state).1.1.1,
           Addition.HRS.incrementWord (grouping width state).1.1.2), true) := by
       change (if state.flags.second then _ else _) = _
-      rw [if_pos chosen]
+      rw [ite_eq_left chosen]
       exact congrArg (fun control => (_, control)) (show state.flags.second = true from chosen)
     rw [action]
     unfold step
-    rw [if_pos chosen]
+    rw [ite_eq_left chosen]
     let current : BitVec (2 + width.size) :=
       PaddingClock.high state.firstWord ++ state.shift
     have value := increment_word current
@@ -248,8 +248,8 @@ private lemma placed_step (width : Nat) (state : Registers width) :
   · have action : Addition.HRS.bridgeIncrementStep (grouping width state).1 =
         (grouping width state).1 := by
       change (if state.flags.second then _ else _) = _
-      exact if_neg chosen
-    rw [action, (grouping width).symm_apply_apply, step, if_neg chosen]
+      exact ite_eq_right chosen
+    rw [action, (grouping width).symm_apply_apply, step, ite_eq_right chosen]
 
 /-- Exact full-frame action preserves all borrowed and complementary amplitudes and correlations. -/
 lemma program_realizes (width : Nat) :
@@ -270,12 +270,12 @@ def inverseStep {width : Nat} (state : Registers width) : Registers width :=
 private lemma step_inverseStep (width : Nat) (state : Registers width) :
     step (inverseStep state) = state := by
   by_cases chosen : state.flags.second
-  · simp only [step, inverseStep, chosen, if_true]
+  · simp only [step, inverseStep, chosen, ite_true]
     exact congrArg
       (fun pair : BitVec (width + 3) × BitVec width.size =>
         { state with firstWord := pair.1, shift := pair.2 })
       (PaddingClock.increment_decrement (state.firstWord, state.shift))
-  · simp only [step, inverseStep, chosen, Bool.false_eq_true, if_false]
+  · simp only [step, inverseStep, chosen, Bool.false_eq_true, ite_false]
 
 /-- The literal native dagger implements the full physical decrement and restores borrowed Work2. -/
 lemma inverse_realizes (width : Nat) :

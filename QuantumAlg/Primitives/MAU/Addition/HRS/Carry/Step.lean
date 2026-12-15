@@ -107,7 +107,7 @@ lemma hrsCarry_uncompute_lower (output : EncodedBit encoding)
   cases toggle with
   | false => simpa using stepList_reverse_stepList lower state
   | true =>
-      simp only [if_true]
+      simp only [ite_true]
       rw [stepList_flip_comm_of_bitDisjoint lower.reverse output
         (fun gate hgate => houtput gate (List.mem_reverse.mp hgate)),
         stepList_reverse_stepList]

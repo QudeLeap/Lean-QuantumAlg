@@ -221,13 +221,15 @@ lemma borrowedClassicalCells_preserved {model : ExecutionModel} {pre post : Runt
     (code : Circuit model pre post allowAllocation) : post.borrowedClassicalCells =
         pre.borrowedClassicalCells := by
   induction code with
-  | id | classical | classicalQuery | unitary | measureZ | iterate | workspace
-  | embed | ownedLayoutView | parallelClassical | parallelQuantum => rfl
+  | id | classical | classicalQuery | unitary | operandGate | wordQuery
+  | measureZ | iterate | workspace
+  | embed | quantumLayoutView | parallelClassical | parallelQuantum => rfl
   | retain ctx key shape fresh => exact ctx.borrowedClassicalCells_addRetained key shape fresh
   | prepareZero ctx key layout fresh disjoint =>
       exact ctx.borrowedClassicalCells_addOwnedLayout key layout fresh disjoint
   | seq first second firstIH secondIH => exact secondIH.trans firstIH
-  | branch input body bodyIH => exact bodyIH (CShape.initialValue _)
+  | ifBit _ _ _ firstIH _ => exact firstIH
+  | ifOutcome _ _ _ _ firstIH _ => exact firstIH
 
 /-- The borrowed classical observation has one common shape before and after execution. -/
 lemma borrowedClassicalShape_preserved {model : ExecutionModel} {pre post : RuntimeCtx model.kind}

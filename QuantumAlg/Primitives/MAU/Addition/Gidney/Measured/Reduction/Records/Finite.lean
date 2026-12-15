@@ -34,10 +34,10 @@ lemma modularWord_outcomes_card_if (layout : Layout encoding width) (wide : 2 鈮
     Fintype.card (WordOutcomes physical sameWires (layout.modularWord wide modulus constant)) =
       if constant = 0 then 1 else 2 ^ (2 * (width - 2)) := by
   by_cases zero : constant = 0
-  路 rw [modularWord, if_pos zero, if_pos zero]
+  路 rw [modularWord, ite_eq_left zero, ite_eq_left zero]
     change Fintype.card Unit = 1
     exact Fintype.card_unit
-  路 rw [if_neg zero]
+  路 rw [ite_eq_right zero]
     exact modularWord_outcomes_card layout wide modulus constant zero physical sameWires
 
 end

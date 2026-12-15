@@ -60,8 +60,8 @@ private lemma reductionPort_injective (selector : Fin width) :
   intro first second same
   rcases first with firstActive | firstTarget | firstDirty | firstHelper | firstFlag <;>
     rcases second with secondActive | secondTarget | secondDirty | secondHelper | secondFlag
-  all_goals first | fin_cases firstActive | skip
-  all_goals first | fin_cases secondActive | skip
+  all_goals try fin_cases firstActive
+  all_goals try fin_cases secondActive
   all_goals
     first
     | solve

@@ -40,7 +40,7 @@ lemma swapWordGates_sourceWord (layout : Layout encoding width) (state : Data) :
     congr 1
     funext observed
     have actual := (swapPrefixGates_readouts layout width le_rfl state observed).1
-    simpa only [swapWordGates, if_pos observed.isLt, chosen, Bool.false_eq_true, if_false]
+    simpa only [swapWordGates, ite_eq_left observed.isLt, chosen, Bool.false_eq_true, ite_false]
       using actual
   · change BitVec.ofFnLE (fun index =>
       (layout.source index).get (stepList layout.swapWordGates state)) =
@@ -48,7 +48,7 @@ lemma swapWordGates_sourceWord (layout : Layout encoding width) (state : Data) :
     congr 1
     funext observed
     have actual := (swapPrefixGates_readouts layout width le_rfl state observed).1
-    simpa only [swapWordGates, if_pos observed.isLt, chosen, if_true] using actual
+    simpa only [swapWordGates, ite_eq_left observed.isLt, chosen, ite_true] using actual
 
 /-- The actual target word is the original source on the selected branch. -/
 lemma swapWordGates_targetWord (layout : Layout encoding width) (state : Data) :
@@ -61,7 +61,7 @@ lemma swapWordGates_targetWord (layout : Layout encoding width) (state : Data) :
     congr 1
     funext observed
     have actual := (swapPrefixGates_readouts layout width le_rfl state observed).2
-    simpa only [swapWordGates, if_pos observed.isLt, chosen, Bool.false_eq_true, if_false]
+    simpa only [swapWordGates, ite_eq_left observed.isLt, chosen, Bool.false_eq_true, ite_false]
       using actual
   · change BitVec.ofFnLE (fun index =>
       (layout.target index).get (stepList layout.swapWordGates state)) =
@@ -69,7 +69,7 @@ lemma swapWordGates_targetWord (layout : Layout encoding width) (state : Data) :
     congr 1
     funext observed
     have actual := (swapPrefixGates_readouts layout width le_rfl state observed).2
-    simpa only [swapWordGates, if_pos observed.isLt, chosen, if_true] using actual
+    simpa only [swapWordGates, ite_eq_left observed.isLt, chosen, ite_true] using actual
 
 /-- The actual full controlled word exchange retains the same original global control. -/
 lemma swapWordGates_control (layout : Layout encoding width) (state : Data) :

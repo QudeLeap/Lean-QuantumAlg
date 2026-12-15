@@ -62,7 +62,7 @@ lemma referenceFiberSum_mapClassical {D : Type} [Fintype D] {decision : Decidabl
       (basis, left) (basis, right)) = _
   simp only [Matrix.sum_apply, Matrix.ite_apply, Matrix.zero_apply, Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- A local Z read supplies its actual value on both local diagonal coordinates. -/
 lemma referenceFiberSum_measureZ {Outcome : Type} [Fintype Outcome] [DecidableEq Outcome]
@@ -75,7 +75,7 @@ lemma referenceFiberSum_measureZ {Outcome : Type} [Fintype Outcome] [DecidableEq
   apply Finset.sum_congr rfl
   intro basis _
   simp only [Fintype.sum_prod_type, measureZ_block, ZMeasurement.branch_matrix, and_self,
-    mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- The full reference entry of an observed classical block is its exact local fiber. -/
 lemma mapClassical_block_referenceFiberSum {D : Type} [Fintype D] [DecidableEq D]

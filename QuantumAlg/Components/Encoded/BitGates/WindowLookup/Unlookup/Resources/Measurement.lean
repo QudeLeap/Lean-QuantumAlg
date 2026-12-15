@@ -94,19 +94,38 @@ private lemma halfCallback_measurement_count
       (.measurement (2 : ℕ+))
       ((frame.halfCallback physical sameWires measured parity table label).resourcePool path) =
         0 := by
-  dsimp only [halfCallback, MaskParity.rowCircuit, SelectorFrame.placedCircuit,
-    Circuit.Path] at path
+  let rowPath : (MaskParity.rowCircuit (oracles := .empty) (services := services)
+    physical sameWires measured parity (table label)
+    frame.lowWord frame.low.targetDistinct (frame.high.stack ⟨highRemaining, by omega⟩)
+    (frame.highStack_lowWord _) lowWidth).Path := path
+  let paid := MaskParity.parityPath (oracles := .empty) (services := services)
+    physical sameWires measured parity (table label)
+    frame.lowWord frame.low.targetDistinct (frame.high.stack ⟨highRemaining, by omega⟩)
+    (frame.highStack_lowWord _) lowWidth rowPath
+  let selected := MaskParity.phaseWord (oracles := .empty) (services := services)
+    physical sameWires measured parity (table label) frame.lowWord frame.low.targetDistinct
+    (frame.high.stack ⟨highRemaining, by omega⟩) (frame.highStack_lowWord _) lowWidth rowPath
   have first := rowProgram_measurement_count measured parity (table label)
-    (List.ofFn fun index : Fin (2 ^ lowWidth) => index) path.1
+    (List.ofFn fun index : Fin (2 ^ lowWidth) => index) paid
+  change ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model services)
+    (.measurement (2 : ℕ+)) (ResourcePool.ofList
+      ((MaskParity.rowCircuit (oracles := .empty) (services := services)
+        physical sameWires measured parity (table label)
+        frame.lowWord frame.low.targetDistinct (frame.high.stack ⟨highRemaining, by omega⟩)
+        (frame.highStack_lowWord _) lowWidth).eventTrace rowPath)) = 0
+  rw [MaskParity.rowCircuit_eventTrace (oracles := .empty) (services := services)
+    physical sameWires measured parity (table label)
+    frame.lowWord frame.low.targetDistinct (frame.high.stack ⟨highRemaining, by omega⟩)
+    (frame.highStack_lowWord _) lowWidth rowPath]
   change ResourcePool.count
     (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.measurement (2 : ℕ+))
     (ResourcePool.ofList
       ((MaskParity.rowProgram (oracles := .empty) (services := services) measured parity
-        (table label) (List.ofFn fun index : Fin (2 ^ lowWidth) => index)).eventTrace path.1 ++
+        (table label) (List.ofFn fun index : Fin (2 ^ lowWidth) => index)).eventTrace paid ++
       (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
         (wordMaskParityPhaseProgram physical .empty frame.lowWord frame.low.targetDistinct
           (frame.high.stack ⟨highRemaining, by omega⟩) (frame.highStack_lowWord _)
-          (MaskParity.storedConstant path.2.1) lowWidth)).eventTrace BitWord.model services)) = 0
+          selected lowWidth)).eventTrace BitWord.model services)) = 0
   dsimp only [lowWord] at first ⊢
   rw [ResourcePool.ofList_append, ResourcePool.count_add]
   change ResourcePool.count
@@ -114,7 +133,7 @@ private lemma halfCallback_measurement_count
     ((MaskParity.rowProgram (oracles := .empty) (services := services)
       measured parity (table label)
       (List.ofFn fun index : Fin (2 ^ lowWidth) => index)).resourcePool
-        path.1) + _ = 0
+        paid) + _ = 0
   rw [first, Nat.zero_add,
     UnitaryCircuit.ofList_eventTrace_eq_eventCost _ BitWord.model services,
     UnitaryCircuit.unitaryCircuit_event_count_classical_context]

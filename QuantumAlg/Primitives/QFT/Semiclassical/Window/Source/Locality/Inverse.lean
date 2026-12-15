@@ -89,7 +89,7 @@ lemma window_sourceInverse_referenceLift (ports : Ports ctx totalBits active)
       (bankCoordinates ports.wires ports.qubits column.1).2 <;>
     simp only [Execution.Instrument.referenceLift, inverseLocalOperator, Prod.mk.injEq, same,
       zero, saved,
-      and_self, and_true, and_false, if_true, if_false, mul_one, mul_zero]
+      and_self, and_true, and_false, ite_true, ite_false, mul_one, mul_zero]
 
 /-- Complete real records of the allocating or strict actual readout use these same local rows. -/
 lemma window_sourceInverse_local_blocks (ports : Ports ctx totalBits active)

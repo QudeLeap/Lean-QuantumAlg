@@ -175,11 +175,11 @@ lemma localB_ortho (i j : Fin (3 * n)) :
     by_cases hcomp : (finProdFinEquiv.symm i).1 = (finProdFinEquiv.symm j).1
     · have hij : i = j := by
         exact finProdFinEquiv.symm.injective (Prod.ext hcomp hsite)
-      rw [if_pos hcomp, if_pos hij]
+      rw [ite_eq_left hcomp, ite_eq_left hij]
     · have hij : i ≠ j := by
         intro hij
         exact hcomp (congrArg (fun k => (finProdFinEquiv.symm k).1) hij)
-      rw [if_neg hcomp, if_neg hij]
+      rw [ite_eq_right hcomp, ite_eq_right hij]
   · rw [localB, localB]
     have hzero :
         hsInner (embB (finProdFinEquiv.symm i).2 (finProdFinEquiv.symm i).1)
@@ -190,7 +190,7 @@ lemma localB_ortho (i j : Fin (3 * n)) :
     have hij : i ≠ j := by
       intro hij
       exact hsite (congrArg (fun k => (finProdFinEquiv.symm k).2) hij)
-    rw [if_neg hij]
+    rw [ite_eq_right hij]
 
 /-- Hermitian orthonormal basis of the product-local DLA `su(2)^n`, with
 dimension `3 * n`. -/
@@ -241,12 +241,12 @@ lemma localObs_productClifford_reductive_sum_closed_eq (hn : 0 < n) :
     intro j
     by_cases hj : j = ⟨0, hn⟩
     · subst hj
-      rw [gPurity_localState, gPurity_localObs_diag, if_pos rfl, su2EmbHermBasis_dim,
+      rw [gPurity_localState, gPurity_localObs_diag, ite_eq_left rfl, su2EmbHermBasis_dim,
         inv_mul_cancel₀ (pow_ne_zero n (two_ne_zero))]
       norm_num
-    · rw [gPurity_localObs_offdiag hn j hj, mul_zero, zero_div, if_neg hj]
+    · rw [gPurity_localObs_offdiag hn j hj, mul_zero, zero_div, ite_eq_right hj]
   rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_ite_eq',
-    if_pos (Finset.mem_univ _)]
+    ite_eq_left (Finset.mem_univ _)]
 
 /-- The genuine product-Clifford reductive witness for the local `su(2)^n` family. Its
 `secondMoment` is the full product single-qubit-Clifford doubled twirl of `localObs ⊗ localObs`;
@@ -287,13 +287,13 @@ noncomputable def rLocalProductClifford (hn : 0 < n) :
     intro j
     by_cases hj : j = ⟨0, hn⟩
     · subst hj
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact Submodule.smul_mem _ _ (casimir_mem_gTensorGInvariant (su2EmbHermBasis _))
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact Submodule.zero_mem _
   cross_block_exclusion := by
     rw [productQubitClifford_twirl_localObs hn, Finset.sum_ite_eq',
-      if_pos (Finset.mem_univ _)]
+      ite_eq_left (Finset.mem_univ _)]
   invariant_eq_spanC := su2EmbHermBasis_schur
   proj_orth := by
     let j0 : Fin n := ⟨0, hn⟩
@@ -307,7 +307,7 @@ noncomputable def rLocalProductClifford (hn : 0 < n) :
       ring
     · rw [gPurity_localObs_offdiag hn j hj,
         casimir_cross_aux su2EmbHermBasis (fun _ _ hij a b => emb_cross_ortho hij a b) j j0,
-        if_neg hj, mul_zero]
+        ite_eq_right hj, mul_zero]
 
 /-- Product-Clifford variance routed through the reductive g-sim capstone. -/
 lemma localObs_productClifford_reductive_sum_eq (hn : 0 < n) :
@@ -378,15 +378,15 @@ lemma localObs_productClifford_scaled_reductive_sum_closed_eq (hn : 0 < n) :
     intro j
     by_cases hj : j = ⟨0, hn⟩
     · subst hj
-      rw [gPurity_localState, gPurity_smul, gPurity_localObs_diag, if_pos rfl,
+      rw [gPurity_localState, gPurity_smul, gPurity_localObs_diag, ite_eq_left rfl,
         su2EmbHermBasis_dim]
       have hpow : (2 ^ n : ℂ) ≠ 0 := pow_ne_zero n (by norm_num : (2 : ℂ) ≠ 0)
       field_simp [hpow]
       norm_num [Complex.normSq]
     · rw [gPurity_smul, gPurity_localObs_offdiag hn j hj, mul_zero, mul_zero,
-        zero_div, if_neg hj]
+        zero_div, ite_eq_right hj]
   rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_ite_eq',
-    if_pos (Finset.mem_univ _)]
+    ite_eq_left (Finset.mem_univ _)]
 
 /-- The genuine product-Clifford reductive witness for the scaled local observable.
 The distinguished ideal has purity product `1/9`, yielding variance `1/27`;
@@ -431,13 +431,13 @@ noncomputable def rLocalProductCliffordScaled (hn : 0 < n) :
     intro j
     by_cases hj : j = ⟨0, hn⟩
     · subst hj
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact Submodule.smul_mem _ _ (casimir_mem_gTensorGInvariant (su2EmbHermBasis _))
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact Submodule.zero_mem _
   cross_block_exclusion := by
     rw [localObs_productClifford_scaled_secondMoment_eq hn, Finset.sum_ite_eq',
-      if_pos (Finset.mem_univ _)]
+      ite_eq_left (Finset.mem_univ _)]
   invariant_eq_spanC := su2EmbHermBasis_schur
   proj_orth := by
     let j0 : Fin n := ⟨0, hn⟩
@@ -456,7 +456,7 @@ noncomputable def rLocalProductCliffordScaled (hn : 0 < n) :
       ring
     · rw [gPurity_smul, gPurity_localObs_offdiag hn j hj,
         casimir_cross_aux su2EmbHermBasis (fun _ _ hij a b => emb_cross_ortho hij a b) j j0,
-        if_neg hj, mul_zero]
+        ite_eq_right hj, mul_zero]
       simp
 
 /-- Scaled product-Clifford variance routed through the reductive g-sim capstone. -/

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized
 import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
 
@@ -40,8 +41,8 @@ def liftWrite {shape : CShape} (ctx : RuntimeCtx .quantum) (N : Nat) (count : Na
   | count + 1 => liftWrite (Iteration.context ctx N) N count (Completion.liftWrite ctx N original)
 
 /-- The same four actual selector cells remain live throughout the finite loop. -/
-def cells (ctx : RuntimeCtx .quantum) (N count : Nat) (original : NativeFactorScan.Cells ctx N) :
-    NativeFactorScan.Cells (context ctx N count) N where
+def cells (ctx : RuntimeCtx .quantum) (N count : Nat) (original : LegacyScan.Cells ctx N) :
+    LegacyScan.Cells (context ctx N count) N where
   candidate := liftWrite ctx N count original.candidate
   accepted := liftWrite ctx N count original.accepted
   selected := liftWrite ctx N count original.selected
@@ -58,7 +59,7 @@ lemma quantumWires (ctx : RuntimeCtx .quantum) (N count : Nat) :
 /-- Repeat the real complete chronological body, with actual lifted persistent destinations. -/
 def body (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) :
     (count : Nat) → Circuit (executionModel N) ctx (context ctx N count)
   | 0 => Circuit.id (model := executionModel N) ctx
@@ -68,16 +69,16 @@ def body (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 
 /-- The sole terminal optional encoding is one real paid pack of the actual latches. -/
 def pack (ctx : RuntimeCtx .quantum) (N : Nat) (count : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) :
     Circuit (executionModel N) (context ctx N count) (context ctx N count) :=
   BitWord.instruction (execution := executionModel N)
-    (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result))
+    (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result))
 
 /-- The complete finite tail runs all real rounds before the one terminal pack. -/
 def code (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) :
     Circuit (executionModel N) ctx (context ctx N count) :=
   (body ctx N input sameWires original result count).seq (pack ctx N count original result)
@@ -86,7 +87,7 @@ def code (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 by the real initializer. -/
 lemma body_seeded (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     {environment : (executionModel N).Environment}
     {Reference : Register} {History : Type} [Fintype History]
@@ -114,7 +115,7 @@ lemma body_seeded (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 
 /-- Final real classical packing preserves every complete zero-bank/reference block. -/
 lemma pack_seeded (ctx : RuntimeCtx .quantum) (N : Nat) (count : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     {environment : (executionModel N).Environment}
     {Reference : Register} {History : Type} [Fintype History]
@@ -125,17 +126,17 @@ lemma pack_seeded (ctx : RuntimeCtx .quantum) (N : Nat) (count : Nat)
   rw [pack, BitWord.bitWord_instruction_execute]
   exact BasisSeeded.mapStore _ state seeded
     (fun store => (BitWord.instructionStep (execution := executionModel N)
-      (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result))
+      (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result))
         store).1)
     (fun entry => (entry.2.1, (entry.2.2,
       (BitWord.instructionStep (execution := executionModel N)
-        (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result))
+        (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result))
           entry.1).2)))
 
 /-- The finite complete tail and its final paid pack keep the same physical seed. -/
 lemma code_seeded (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     {environment : (executionModel N).Environment}
     {Reference : Register} {History : Type} [Fintype History]

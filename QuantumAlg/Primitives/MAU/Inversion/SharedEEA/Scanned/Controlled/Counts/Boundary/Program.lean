@@ -163,7 +163,7 @@ private lemma p256_predicate_counts (inverse : Bool) :
       ((predicateGates 256 (by decide) inverse).map GateSpec.xMultiplicity).sum = 148 := by
   cases inverse
   · exact ControlledCounts.p256_boundary_source_counts
-  · simpa only [predicateGates, if_true, List.map_reverse, List.sum_reverse] using
+  · simpa only [predicateGates, ite_true, List.map_reverse, List.sum_reverse] using
       ControlledCounts.p256_boundary_source_counts
 
 private lemma p256_predicate_toffoli_count (inverse : Bool) :

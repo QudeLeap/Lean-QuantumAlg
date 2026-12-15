@@ -10,139 +10,104 @@ public import QuantumAlg.Core.Algorithm.Problem
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Algorithms.EllipticCurve.Resources.Execution
 import all QuantumAlg.Algorithms.EllipticCurve.Resources.Execution
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Measured.Recovery.Input
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Measured.Recovery.Probability.FixedOffset
-import all QuantumAlg.Core.Algorithm.AlgorithmRun.Borrowed.NoQuantum
-public import QuantumAlg.Algorithms.EllipticCurve.Resources.Spec
-import all QuantumAlg.Algorithms.EllipticCurve.Resources.Spec
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.Equation
+import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Budget
+import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Caller
+import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Calibration
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.Measured.Window.Sampling.Recovery.Retry.Window.Success
+import QuantumAlg.Util.Entrypoint.Bootstrap
 
-/-!
-# The original measured ECDLP problem and one complete streaming solver
-
-The independent problem retains the original accepted equation, calibrated
-finite-retry success target and all native resource limits. The algorithm
-construction and mathematical field proofs are in implementation modules.
-The entry assembles their complete Solves record for the same actual run.
-Both resource storage roles and the full borrowed/reference state are retained.
--/
+/-! # A measured elliptic-curve discrete logarithm algorithm generated for a public prime -/
 
 namespace QuantumAlg.EllipticCurve.LogicalResources
 
 noncomputable section
 
-open QuantumAlg QuantumAlg.Execution
-open QuantumAlg.EllipticCurve QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass
-open FiniteCyclicDLP
-open QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.GenericPointAddition.InPlace
+open PrimeFieldShortWeierstrass.Arithmetic.Point.Window.Query.Sparse.Source
+  (solves_window_input calibrated_window_success sparse_scoped_checked)
 
-local instance {Label : Type} : DecidableEq Label := Classical.decEq Label
-
-variable {p : Nat} (E : PrimeFieldShortWeierstrass p) [Fact p.Prime]
-
-/-- Measured ECDLP with finite repetition and independent streaming resource budgets.
+/-- A discrete logarithm problem with a fixed prime and a borrowed curve record.
 
 **Input.**
-- A prime-field curve, an affine generator of known prime subgroup order and
-  an affine public target in that subgroup. The two borrowed classical point
-  encodings are fixed. The quantum bank is allocated internally; every external
-  reference extension of the public input is admitted.
+- A short Weierstrass curve over the specified prime field, an affine generator of
+  known prime order and an affine target in its subgroup. All positive input blocks
+  encode the same mathematical instance. The caller may keep a joint reference.
 **Output.**
-- An optional bounded scalar satisfying the original public group equation.
+- An optional scalar below the subgroup order satisfying the original point equation.
 **Resource budget.**
-- Native events: the complete initial quantum-bank preparation, then `count`
-  measured resets, converted Fourier samplers and checked native recovery
-  attempts, followed by one paid optional-result pack.
-- Resident and auxiliary space: the borrowed public points, the owned quantum
-  bank, seven persistent destinations and the maximum successive recovery
-  scratch scope. Repetition reuses this space without multiplying it by `count`.
-- Quantum time: the independent per-attempt reset and sampling gate/query
-  allowance multiplied by `count`. Preparation, measurement and classical work
-  remain in the native-event budget and carry zero quantum duration. Complete
-  unit-duration event depth is a separate resource theorem.
+- The generated arithmetic depends on the public prime and capacities. The budget
+  includes the paid order comparison, bounded classical scan, fresh random offsets,
+  window measurements, recovery, verification, resets and packing when executed.
+- Resident space includes the borrowed record. Auxiliary space counts the workspace.
+  Quantum time covers the entire run. The code size counts every stored branch.
 **Success.**
-- At least `1 - failure`, under the original affine-addend and fixed-offset
-  exceptional-error finite-repetition conditions.
-- No final purity or zero-state promise is imposed on the owned bank. All
-  borrowed data and their external-reference correlations are restored jointly.
+- At least one minus the requested positive failure probability. Zero rounds suffice
+  for a target of at least one. The owned bank ends in zero on every outcome.
+  The borrowed record and reference are jointly restored.
 **Source.**
-- [PZ03, ecc.tex:448-556] for group shifts, measured Fourier readout and the
-  exceptional addition cases; finite Fourier and classical recovery use the
-  original registered finite-cyclic DLP analysis.
+- [PZ03, ecc.tex:448-556] for the elliptic-curve group action and Fourier sampling.
 -/
-public def problem (I : ECDLPInstance E) (count : Nat) (failure : ℝ) :
-    Problem (.quantum AlgorithmGate.model .empty BitWord.model) (Execution.inputContext E I)
-      (Execution.outputContext E I)
-      (.option (.unsignedWord (orderWidth (ECDLP.Canonical.problem I)))) where
-  Witness := Unit
-  valid := fun _ _ => ECDLP.Measured.Recovery.PublicInput.Support.inputDomain E
-    (orderWidth (ECDLP.Canonical.problem I))
-    (ECDLP.Canonical.problem I)
+public def problem (p w s : Nat) (failure : ℝ)
+    (prime : p.Prime) (large : 3 < p) (fits : p < 2 ^ w) :
+    Problem (.quantum AlgorithmGate.model .empty BitWord.model)
+      (Execution.inputContext w s) (Execution.outputContext w s (rounds failure))
+      (.option (.unsignedWord (s + 4))) where
+  Witness := ClassicalRoutines.EllipticCurve.Input.Witness w s
+  valid := fun _ witness => FixedPrime.domain (FixedPrime.Field.mk p w prime large fits) s witness
   initialization := fun _ _ _ => True
-  accepts := fun _ _ _stored output => LogicalResources.AcceptedOutput E I output
-  successLB := fun _ _ => LogicalResources.successLowerBound failure
-  states := fun _ _ => []
-  resources := ECDLP.Measured.Recovery.ExecutionContract.ResourceContract.resourceBudget E I count
-  quantumTimeLimit :=
-    ECDLP.Measured.Recovery.ExecutionContract.ResourceContract.quantumTimeLimit E I count
+  accepts := fun _ witness _ => solves_window_input witness
+  successLB := fun _ _ => successLowerBound failure
+  states := fun _ _ => [FixedPrime.zeroRequirement
+    (FixedPrime.Field.mk p w prime large fits) s (rounds failure)]
+  resources := FixedPrime.budget (FixedPrime.Field.mk p w prime large fits) s (rounds failure)
+  quantumTimeLimit := FixedPrime.quantumTime
+    (FixedPrime.Field.mk p w prime large fits) s (rounds failure)
 
-private lemma complete_correct (fieldTail : Nat) (sameWidth : fieldTail.succ = p.size)
-    (fits : p < 2 ^ fieldTail.succ) (odd : Odd p) (I : ECDLPInstance E)
-    (points : Fin (2 * orderWidth (ECDLP.Canonical.problem I)) → AffinePoint E)
-    (seed : AffinePoint E) (addends : LogicalResources.AddendEncoding E I points)
-    (count : Nat) (failure : ℝ)
-    (calibrated : LogicalResources.RepetitionCondition E I points seed count failure) :
-    (algorithm E fieldTail sameWidth fits odd I points seed count).Solves
-      (problem E I count failure) where
-  success := fun environment witness Reference supplied valid _initialized =>
-    ECDLP.Measured.Recovery.ExecutionContract.FixedOffsetSuccess.actual_run_relational_success
-      (environment := environment)
-      E fieldTail sameWidth fits odd I points seed
-      addends count failure calibrated supplied valid
+private lemma complete_correct (p w s : Nat) (failure : ℝ)
+    (prime : p.Prime) (large : 3 < p) (fits : p < 2 ^ w) (positive : 0 < failure) :
+    (algorithm p w s failure prime large fits).Solves
+      (problem p w s failure prime large fits) where
+  success := by
+    intro env witness R input valid _
+    exact (calibrated_window_success positive).trans
+      (FixedPrime.quarter_success_of_law
+        (FixedPrime.Field.mk p w prime large fits) s env input witness valid
+        sparse_scoped_checked (rounds failure))
   states := by
-    intro environment witness Reference supplied valid initialized requirement member
-    cases member
-  borrowed := by
-    intro environment witness Reference supplied valid initialized
-    exact AlgorithmRun.restoresBorrowed_of_noBorrowedQuantum
-      (environment := environment)
-      (algorithm E fieldTail sameWidth fits odd I points seed count).run
-      (show
-        (Execution.inputContext E I).borrowedQuantumWires = []
-        from rfl) supplied
-  events := by
-    intro environment witness Reference supplied valid initialized path supported
-    exact (ECDLP.Measured.Recovery.ExecutionContract.ResourceContract.resourceObligations
-      E fieldTail I points seed I.subgroupOrder
-      (Semantics.radixUnit p fieldTail.succ odd) count path).1
-  resident := by
-    intro environment witness Reference supplied valid initialized path supported
-    exact (ECDLP.Measured.Recovery.ExecutionContract.ResourceContract.resourceObligations
-      E fieldTail I points seed I.subgroupOrder
-      (Semantics.radixUnit p fieldTail.succ odd) count path).2.1
-  auxiliary := by
-    intro environment witness Reference supplied valid initialized path supported
-    exact (ECDLP.Measured.Recovery.ExecutionContract.ResourceContract.resourceObligations
-      E fieldTail I points seed I.subgroupOrder
-      (Semantics.radixUnit p fieldTail.succ odd) count path).2.2.1
-  time := by
-    intro environment witness Reference supplied valid initialized path supported
-    exact (ECDLP.Measured.Recovery.ExecutionContract.ResourceContract.resourceObligations
-      E fieldTail I points seed I.subgroupOrder
-      (Semantics.radixUnit p fieldTail.succ odd) count path).2.2.2
+    intro env _ R input _ _ requirement member
+    change requirement ∈ [FixedPrime.zeroRequirement (FixedPrime.Field.mk p w prime large fits) s
+      (rounds failure)] at member
+    rcases List.mem_singleton.mp member with rfl
+    exact FixedPrime.output_requirement (FixedPrime.Field.mk p w prime large fits) s
+      (rounds failure) env input
+  borrowed := fun env _ _ input _ _ =>
+    FixedPrime.restores (FixedPrime.Field.mk p w prime large fits) s
+      (rounds failure) env input
+  events := fun _ _ _ _ _ _ path _ =>
+    FixedPrime.all_events (FixedPrime.Field.mk p w prime large fits) s
+      (rounds failure) path
+  resident := fun _ _ _ _ _ _ path _ =>
+    FixedPrime.resident_le (FixedPrime.Field.mk p w prime large fits) s
+      (rounds failure) path
+  auxiliary := fun _ _ _ _ _ _ path _ =>
+    FixedPrime.auxiliary_le (FixedPrime.Field.mk p w prime large fits) s
+      (rounds failure) path
+  time := fun _ _ _ _ _ _ path _ =>
+    (FixedPrime.native_bounds
+      (FixedPrime.Field.mk p w prime large fits) s (rounds failure)).clock path
+  codeSize := FixedPrime.static_size_le
+      (FixedPrime.Field.mk p w prime large fits) s (rounds failure)
 
-/-- The public conclusion is solely existence of an Algorithm solving the independent problem. -/
-public theorem main (fieldTail : Nat) (sameWidth : fieldTail.succ = p.size)
-    (fits : p < 2 ^ fieldTail.succ) (odd : Odd p) (I : ECDLPInstance E)
-    (points : Fin (2 * orderWidth (ECDLP.Canonical.problem I)) → AffinePoint E)
-    (seed : AffinePoint E) (addends : LogicalResources.AddendEncoding E I points)
-    (count : Nat) (failure : ℝ)
-    (calibrated : LogicalResources.RepetitionCondition E I points seed count failure) :
+/-- One generated solver serves every admitted input record for the same public parameters. -/
+@[entrypoint precision:=[failure]]
+public theorem main (p w s : Nat) (failure : ℝ)
+    (prime : p.Prime) (large : 3 < p) (fits : p < 2 ^ w) (positive : 0 < failure) :
     ∃ candidate : Algorithm (.quantum AlgorithmGate.model .empty BitWord.model)
-        (Execution.inputContext E I) (Execution.outputContext E I)
-        (.option (.unsignedWord (orderWidth (ECDLP.Canonical.problem I)))),
-      candidate.Solves (problem E I count failure) :=
-  ⟨algorithm E fieldTail sameWidth fits odd I points seed count,
-    complete_correct E fieldTail sameWidth fits odd I points seed addends count failure calibrated⟩
+        (Execution.inputContext w s) (Execution.outputContext w s (rounds failure))
+        (.option (.unsignedWord (s + 4))),
+      candidate.Solves (problem p w s failure prime large fits) :=
+  ⟨algorithm p w s failure prime large fits,
+    complete_correct p w s failure prime large fits positive⟩
 
 end
 

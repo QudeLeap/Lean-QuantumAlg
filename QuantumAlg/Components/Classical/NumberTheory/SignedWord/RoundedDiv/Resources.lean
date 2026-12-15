@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Execution
 
 /-!
@@ -41,33 +42,31 @@ def bodyTrace (width : Nat) (magnitudeNegative correctionNegative restoreNegativ
 /-- Every actual path charges exactly the instructions selected by its three recorded flags. -/
 lemma body_events (refs : BodyRefs ctx width) (path : (body (model := model) refs).Path) :
     (body (model := model) refs).eventTrace path = bodyTrace (model := model) width
-      path.1.1.2.1.toBool
-      path.2.1.2.1.1.toBool path.2.2.2.2.1.toBool := by
-  rcases path with ⟨⟨normalized, widened⟩, ⟨added, ⟨correctionFlag, correctionPath⟩, doubled⟩,
-    divided, resized, restoreFlag, restorePath⟩
+      (bodyMagnitudeNegative refs path) (bodyCorrectionNegative refs path)
+      (bodyRestoreNegative refs path) := by
+  rcases path with ⟨⟨normalized, widened⟩, ⟨added, correctionRecord, doubled⟩,
+    divided, resized, restoreRecord⟩
   change (SignedWord.normalizeMagnitude (model := model) refs.numerator refs.negative
     refs.magnitude).Path at normalized
   change (((BitWord.instruction (execution := model) (resizeMagnitudeOp refs)).Path ×
     (BitWord.instruction (execution := model) (doubleNumeratorOp refs)).Path) ×
     (BitWord.instruction (execution := model) (resizeDenominatorOp refs)).Path) at widened
   change (BitWord.instruction (execution := model) (divideOp refs)).Path at divided
-  cases correctionFlag with
-  | bit correctionFlag =>
-      cases restoreFlag with
-      | bit restoreFlag =>
-          cases correctionFlag <;> cases restoreFlag
-          all_goals
-            dsimp only [correctionChoice, restoreChoice, Circuit.Path] at correctionPath restorePath
-          all_goals simp only [body, prepare, widenMagnitude, widenDenominator, roundingArm,
-            divide, finish, Circuit.eventTrace, normalizeMagnitude, correctionChoice, restoreChoice,
-            BitWord.bitWord_instruction_eventTrace]
-          all_goals rw [SignedWord.normalizeMagnitude_events]
-          all_goals simp only [bodyTrace, CShape.Value.toBool, Bool.false_eq_true, if_false,
-            if_true, ClassicalOp.label, resizeMagnitudeOp, doubleNumeratorOp,
-            resizeDenominatorOp, addDenominatorOp, correctNumeratorOp, doubleDenominatorOp,
-            divideOp, resizeQuotientOp, complementOutputOp, incrementOutputOp,
-            List.append_assoc, List.cons_append, List.nil_append, List.append_nil,
-            List.map_cons, List.map_nil]
+  cases correctionRecord <;> cases restoreRecord
+  all_goals
+    rename_i correctionPath restorePath
+    dsimp only [correctionChoice, restoreChoice, Circuit.Path] at correctionPath restorePath
+  all_goals simp only [body, prepare, widenMagnitude, widenDenominator, roundingArm,
+    divide, finish, Circuit.eventTrace, normalizeMagnitude, correctionInto, restoreInto,
+    correctionChoice, restoreChoice, BitWord.bitWord_instruction_eventTrace]
+  all_goals rw [SignedWord.normalizeMagnitude_events]
+  all_goals simp only [bodyTrace, bodyMagnitudeNegative, bodyCorrectionNegative,
+    bodyRestoreNegative, SignedWord.selectedNegative, Bool.false_eq_true, ite_false,
+    ite_true, ClassicalOp.label, resizeMagnitudeOp, doubleNumeratorOp,
+    resizeDenominatorOp, addDenominatorOp, correctNumeratorOp, doubleDenominatorOp,
+    divideOp, resizeQuotientOp, complementOutputOp, incrementOutputOp,
+    List.append_assoc, List.cons_append, List.nil_append, List.append_nil,
+    List.map_cons, List.map_nil]
 
 /-- The actual store path uses the original numerator's sign in all three native selections. -/
 lemma body_actualEvents (refs : BodyRefs ctx width) (separation : Separation refs)
@@ -103,10 +102,16 @@ lemma body_actualEvents (refs : BodyRefs ctx width) (separation : Separation ref
     exact roundedSign
   rw [body_events]
   change bodyTrace (model := model) width
-    (((signStore refs.numerator refs.negative store).read (writeInput refs.negative)).toBool)
-    (((prepared.applyOp (addDenominatorOp refs)).read (writeInput refs.negative)).toBool)
-    (((divided.applyOp (resizeQuotientOp refs)).read (writeInput refs.negative)).toBool) = _
-  rw [rawWord_classifySign_correct, roundingSign, finishSign]
+    (SignedWord.magnitudeNegative (model := model) refs.numerator (writeInput refs.negative)
+      refs.magnitude
+      (magnitudeStep (model := model) refs.numerator (writeInput refs.negative) refs.magnitude
+        (signStore refs.numerator refs.negative store)).2)
+    (SignedWord.selectedNegative (selectCorrectionStep (model := model) refs
+      (prepared.applyOp (addDenominatorOp refs))).2)
+    (SignedWord.selectedNegative (selectRestoreStep (model := model) refs
+      (divided.applyOp (resizeQuotientOp refs))).2) = _
+  rw [magnitudeStep_negative, selectCorrectionStep_negative, selectRestoreStep_negative,
+    rawWord_classifySign_correct, roundingSign, finishSign]
 
 /-- The actual ordered trace has at most thirteen native instructions on every path. -/
 lemma body_eventCount_le (refs : BodyRefs ctx width) (path : (body (model := model) refs).Path) :
@@ -122,40 +127,33 @@ lemma body_depth_le (refs : BodyRefs ctx width) (path : (body (model := model) r
     (body (model := model) refs).depth (fun _ => 1) path ≤ 13 := by
   have normalizationBound := SignedWord.normalizeMagnitude_depth_le (model := model) refs.numerator
     refs.negative refs.magnitude path.1.1
-  rcases path with ⟨⟨normalized, widened⟩, ⟨added, ⟨correctionFlag, correctionPath⟩, doubled⟩,
-    divided, resized, restoreFlag, restorePath⟩
+  rcases path with ⟨⟨normalized, widened⟩, ⟨added, correctionRecord, doubled⟩,
+    divided, resized, restoreRecord⟩
   change (SignedWord.normalizeMagnitude (model := model) refs.numerator refs.negative
     refs.magnitude).Path at normalized
-  cases correctionFlag with
-  | bit correctionFlag =>
-      cases restoreFlag with
-      | bit restoreFlag =>
-          cases correctionFlag <;> cases restoreFlag <;>
-            simp only [body, prepare, widenMagnitude, widenDenominator, roundingArm,
-              divide, finish, correctionChoice, restoreChoice, normalizeMagnitude, Circuit.depth,
-              BitWord.instruction, Circuit.eventDepth, DepthExpr.depthEval] at * <;> omega
+  cases correctionRecord <;> cases restoreRecord <;>
+    simp only [body, prepare, widenMagnitude, widenDenominator, roundingArm,
+      divide, finish, correctionInto, restoreInto, correctionChoice, restoreChoice,
+      normalizeMagnitude, Circuit.depth, BitWord.instruction, Circuit.eventDepth,
+      DepthExpr.depthEval] at * <;> omega
 
 /-- Every visited context is the original complete caller context. -/
 lemma body_visited (refs : BodyRefs ctx width) (path : (body (model := model) refs).Path)
     (visited : RuntimeCtx model.kind) (present : visited ∈ (body (model := model)
       refs).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨⟨normalized, widened⟩, ⟨added, ⟨correctionFlag, correctionPath⟩, doubled⟩,
-    divided, resized, restoreFlag, restorePath⟩
+  rcases path with ⟨⟨normalized, widened⟩, ⟨added, correctionRecord, doubled⟩,
+    divided, resized, restoreRecord⟩
   change (SignedWord.normalizeMagnitude (model := model) refs.numerator refs.negative
     refs.magnitude).Path at normalized
-  cases correctionFlag with
-  | bit correctionFlag =>
-      cases restoreFlag with
-      | bit restoreFlag =>
-          cases correctionFlag <;> cases restoreFlag <;>
-            simp only [body, prepare, widenMagnitude, widenDenominator, roundingArm,
-              divide, finish, correctionChoice, restoreChoice, Circuit.visitedContexts,
-              normalizeMagnitude, BitWord.instruction] at present <;>
-            rw [SignedWord.normalizeMagnitude_visited] at present <;>
-            split at present <;>
-            simpa only [List.mem_append, List.mem_cons, List.not_mem_nil,
-              or_false, or_self] using present
+  cases correctionRecord <;> cases restoreRecord <;>
+    simp only [body, prepare, widenMagnitude, widenDenominator, roundingArm,
+      divide, finish, correctionInto, restoreInto, correctionChoice, restoreChoice,
+      Circuit.visitedContexts, normalizeMagnitude, BitWord.instruction] at present <;>
+    rw [SignedWord.normalizeMagnitude_visited] at present <;>
+    split at present <;>
+    simpa only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_self]
+      using present
 
 /-- Resident space includes every original classical cell and quantum system. -/
 lemma body_resident_le (refs : BodyRefs ctx width) (path : (body (model := model) refs).Path) :

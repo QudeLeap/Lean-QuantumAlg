@@ -11,46 +11,39 @@ public import QuantumAlg.Util.Order.Finding
 public import QuantumAlg.Algorithms.OrderFinding.Oracle
 public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Space
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Space
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Input
+import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Base.Accounting.Space
 
-/-!
-# Public coordinates of the independent native general-order budget
-
-The original borrowed base is resident and is excluded from auxiliary space.
-These are coordinates of the independent problem budget, rather than claims
-that every execution path attains the limit.
--/
+/-! # Independent resource coordinates of the actual general-order entrypoint -/
 
 namespace QuantumAlg.OrderFinding.ShorSourceJoint.SourceNativeEndpoint
 
 noncomputable section
 
-/-- Resident classical capacity includes the borrowed base and recovery scratch. -/
+/-- The original resident budget also covers the directly read modulus during recovery. -/
 public lemma generalOrderFinding_problem_resident_classical {width : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (x t : Nat) :
     (problem spec x t).resources.resident .classicalBits =
       12 * t + 3 * width + 15 + max (t + 1) (8 * width + 2) := by
-  simp [problem, spaceBudget, recoveryBits, Sampling.Native.spaceBudget, pre,
-    ClassicalRoutines.OrderRecovery.Native.extraClassicalBits, SpacePool.ofShape]
-  omega
+  simp [problem, SpacePool.spacePool_apply_ofCounts]
 
-/-- Auxiliary classical capacity omits the caller's borrowed base. -/
+/-- Auxiliary classical capacity omits both caller-owned input words. -/
 public lemma generalOrderFinding_problem_auxiliary_classical {width : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (x t : Nat) :
     (problem spec x t).resources.auxiliary .classicalBits =
       12 * t + 2 * width + 15 + max (t + 1) (8 * width + 2) := by
-  simp [problem, spaceBudget, recoveryBits, Sampling.Native.spaceBudget, pre,
-    ClassicalRoutines.OrderRecovery.Native.extraClassicalBits, SpacePool.ofShape]
-  omega
+  simp [problem, SpacePool.spacePool_apply_ofCounts]
 
-/-- The only resident quantum systems are the owned phase and target registers. -/
+/-- The complete run owns only the source phase and target quantum systems. -/
 public lemma generalOrderFinding_problem_resident_quantum {width : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (x t : Nat)
     (dimension : ℕ+) :
     (problem spec x t).resources.resident (.quantumSystems dimension) =
       if (2 : ℕ+) = dimension then t + width else 0 := by
-  simp [problem, spaceBudget, Sampling.Native.spaceBudget, pre, SpacePool.ofShape]
+  simp [problem, SpacePool.spacePool_apply_ofCounts]
 
 /-- All sample quantum systems are fresh and charged as auxiliary systems. -/
 public lemma generalOrderFinding_problem_auxiliary_quantum {width : Nat}
@@ -58,7 +51,7 @@ public lemma generalOrderFinding_problem_auxiliary_quantum {width : Nat}
     (dimension : ℕ+) :
     (problem spec x t).resources.auxiliary (.quantumSystems dimension) =
       if (2 : ℕ+) = dimension then t + width else 0 := by
-  simp [problem, spaceBudget, Sampling.Native.spaceBudget, pre, SpacePool.ofShape]
+  simp [problem, SpacePool.spacePool_apply_ofCounts]
 
 end
 

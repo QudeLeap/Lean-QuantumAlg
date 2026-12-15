@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Decode
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Decode
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Endpoint
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Endpoint
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
@@ -144,24 +146,27 @@ private lemma good_mass_times_floor_le
       (1 - ENNReal.ofReal (η / 2)) ≤
         completedKeygenSuccessMass base noQuantum bitWidth nonempty
           (NativeFiniteRetry.Calibration.retryCount η) inputs := by
-  change _ ≤ ((RSA.RSAKeyGenBits bitWidth nonempty).bind fun pair =>
-    ((completedAlgorithm base noQuantum (inputOfKeyPair pair)
+  let kernel : RSA.RSAKeyPairBits bitWidth → PMF (Nat × Nat × Option Nat) :=
+    fun pair => ((completedAlgorithm base noQuantum (inputOfKeyPair pair)
       (NativeFiniteRetry.Calibration.retryCount η)).run.outputDistribution
-      (sourceEnvironment (inputOfKeyPair pair)) (inputs pair)).map fun output =>
-        (pair.p, pair.q, NativeRetrySelection.decodeFactor output)).toOuterMeasure
-          keySuccessEvent
-  exact PMF.bind_eventProbability_ge_goodMass_mul
-    (RSA.RSAKeyGenBits bitWidth nonempty)
-    (fun pair => ((completedAlgorithm base noQuantum (inputOfKeyPair pair)
-      (NativeFiniteRetry.Calibration.retryCount η)).run.outputDistribution
-      (sourceEnvironment (inputOfKeyPair pair)) (inputs pair)).map fun output =>
-        (pair.p, pair.q, NativeRetrySelection.decodeFactor output))
-    (fun pair => 2 ^ RSA.GeneratorOrder.gcdLossBits bitWidth ≤
-      Nat.gcd (pair.p - 1) (pair.q - 1))
-    (fun triple => triple ∈ keySuccessEvent)
-    (1 - ENNReal.ofReal (η / 2))
+      (sourceEnvironment (inputOfKeyPair pair)) (inputs pair)).map
+      fun output => (pair.p, pair.q, NativeRetrySelection.decodeFactor output)
+  let exceptional : RSA.RSAKeyPairBits bitWidth → Prop :=
+    fun pair => 2 ^ RSA.GeneratorOrder.gcdLossBits bitWidth ≤ Nat.gcd (pair.p - 1) (pair.q - 1)
+  let floor : ENNReal := 1 - ENNReal.ofReal (η / 2)
+  have inherited := PMF.bind_eventProbability_ge_goodMass_mul
+    (RSA.RSAKeyGenBits bitWidth nonempty) kernel exceptional
+    (fun triple => triple ∈ keySuccessEvent) floor
     (fun pair pairGood => good_branch_floor base noQuantum bitWidth inputs pair
       effective pairGood η etaPositive)
+  exact inherited
+
+private lemma two_allowance_success {keyFailure conditionalFailure goodMass success : ENNReal}
+    (keyBound : 1 - keyFailure ≤ goodMass)
+    (conditionalBound : goodMass * (1 - conditionalFailure) ≤ success) :
+    1 - (keyFailure + conditionalFailure) ≤ success :=
+  (PMF.one_sub_add_le_mul_one_sub keyFailure conditionalFailure).trans
+    ((mul_le_mul_left keyBound (1 - conditionalFailure)).trans conditionalBound)
 
 /-- The one-time key exception and conditional half-target bound the actual completed average. -/
 lemma completedFinite_keygen_success_ge
@@ -171,19 +176,10 @@ lemma completedFinite_keygen_success_ge
       ENNReal.ofReal (η / 2)) ≤
       completedKeygenSuccessMass base noQuantum bitWidth nonempty
           (NativeFiniteRetry.Calibration.retryCount η) inputs := by
-  calc
-    1 - (ENNReal.ofReal (RSA.GeneratorOrder.keyFailureBound bitWidth) +
-        ENNReal.ofReal (η / 2)) ≤
-      (1 - ENNReal.ofReal (RSA.GeneratorOrder.keyFailureBound bitWidth)) *
-        (1 - ENNReal.ofReal (η / 2)) := PMF.one_sub_add_le_mul_one_sub _ _
-    _ ≤ (RSA.RSAKeyGenBits bitWidth nonempty).toOuterMeasure
-        {pair | ¬ 2 ^ RSA.GeneratorOrder.gcdLossBits bitWidth ≤
-          Nat.gcd (pair.p - 1) (pair.q - 1)} *
-        (1 - ENNReal.ofReal (η / 2)) := by
-      exact mul_le_mul_left (good_key_mass bitWidth nonempty effective)
-        (1 - ENNReal.ofReal (η / 2))
-    _ ≤ _ := good_mass_times_floor_le base noQuantum bitWidth nonempty inputs
-      effective η etaPositive
+  have keyMass := good_key_mass bitWidth nonempty effective
+  have conditional := good_mass_times_floor_le base noQuantum bitWidth nonempty inputs
+    effective η etaPositive
+  exact two_allowance_success keyMass conditional
 
 /-- When the original one-time key exception fits its half-budget, the full target follows. -/
 lemma completedFinite_keygen_success_ge_target

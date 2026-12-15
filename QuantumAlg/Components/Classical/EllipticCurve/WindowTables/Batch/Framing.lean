@@ -71,13 +71,14 @@ lemma nonemptyValueRecord_read_other (frame : BatchFrame ctx width length)
       observed = before.1.read observed := by
   let initialized := frame.initializeStore before.1
   let forward := frame.forwardPassRecord (model := model) count fits initialized
-  let inverted := Field.Native.coefficientIntoWordStep (environment := environment) spec
-    (wordRead frame.work.product) frame.work.inverse (forward.1, before.2)
+  let inverted := Field.Native.Shared.coefficientIntoWordStep (environment := environment) spec
+    (wordRead frame.work.product) frame.modulus frame.work.inverse (forward.1, before.2)
   change (frame.reversePassRecord (model := model) count fits inverted.1.1).1.read observed = _
   rw [frame.reversePassRecord_read_other count fits observed denominatorFree inverseFree
     temporaryFree]
-  rw [Field.Native.coefficientIntoWord_read_other (environment := environment) spec
-    (wordRead frame.work.product) frame.work.inverse observed inverseFree forward.1 before.2,
+  rw [Field.Native.Shared.coefficientIntoWordStep_read_other (environment := environment) spec
+    (wordRead frame.work.product) frame.modulus frame.work.inverse forward.1 before.2
+      observed inverseFree,
     frame.forwardPassRecord_read_other count fits observed prefixFree productFree initialized,
     frame.initializeStore_read_other observed productFree]
 

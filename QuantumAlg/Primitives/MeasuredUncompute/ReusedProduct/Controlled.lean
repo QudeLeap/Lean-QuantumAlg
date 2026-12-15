@@ -125,7 +125,7 @@ lemma reusedProductControlled_inactive (width : Nat) (modulus : Fin (2 ^ width +
         ((NativeFrameControl.encoding width).encode state))).vec =
       (NormalizedVector.ket (layout.basisEquiv.symm
         ((NativeFrameControl.encoding width).encode state))).vec := by
-  rw [reusedProductControlled_ket, phase, if_neg unselected, one_smul]
+  rw [reusedProductControlled_ket, phase, ite_eq_right unselected, one_smul]
 
 /-- Every arbitrary reference column retains the same full-state relative phase. -/
 lemma reusedProductControlled_reference (width : Nat) (modulus : Fin (2 ^ width + 1))

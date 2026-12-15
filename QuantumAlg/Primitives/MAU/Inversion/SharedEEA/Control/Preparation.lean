@@ -171,7 +171,7 @@ lemma execute_nonzero_control_row (width : Nat)
     apply nonzero
     exact (congrArg (fun basis : (controlLayout width).register.Index => basis 0) same).trans
       (prepared_control_zero width)
-  rw [execute_joined_entry, preparation_vec, if_neg different, zero_mul, zero_mul]
+  rw [execute_joined_entry, preparation_vec, ite_eq_right different, zero_mul, zero_mul]
 
 /-- Neither off-diagonal column support nor any reference coherence can hide a nonzero Ctrl. -/
 lemma execute_nonzero_control_column (width : Nat)
@@ -186,7 +186,7 @@ lemma execute_nonzero_control_column (width : Nat)
     apply nonzero
     exact (congrArg (fun basis : (controlLayout width).register.Index => basis 0) same).trans
       (prepared_control_zero width)
-  rw [execute_joined_entry, preparation_vec width newColumn, if_neg different, star_zero,
+  rw [execute_joined_entry, preparation_vec width newColumn, ite_eq_right different, star_zero,
     mul_zero, zero_mul]
 
 /-- The complete external-reference matrix is unchanged by the actual preparation instruction. -/

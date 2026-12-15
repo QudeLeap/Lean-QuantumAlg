@@ -61,7 +61,8 @@ private lemma currentEligible_store
     basePoint targetPoint eligible.1 eligible.2.1
   dsimp only at latches ⊢
   refine ⟨latches.1.mpr (Or.inr eligible.2.2.2), ?_⟩
-  simpa only [eligible.2.2.1, Bool.false_eq_true, if_false, if_pos eligible.2.2.2] using latches.2
+  simpa only [eligible.2.2.1, Bool.false_eq_true, ite_false,
+    ite_eq_left eligible.2.2.2] using latches.2
 
 private lemma persistentAttempt_store_support
     (curve : CurveSpec width) (modulus : ModulusSpec scalarWidth)

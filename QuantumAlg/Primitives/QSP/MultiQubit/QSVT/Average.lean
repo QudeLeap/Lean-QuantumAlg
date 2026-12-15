@@ -35,7 +35,7 @@ def liftSignalOperator {N : Nat} (U : UnitaryOperator (Qubits N)) :
   (1 : UnitaryOperator (Qubits 1)).tensor U
 
 /-- Relative metadata-free branch unitary used by a controlled direct sum. -/
-def phaseRelativeOperator {N : Nat} (V0 V1 : UnitaryOperator (Qubits N)) :
+noncomputable def phaseRelativeOperator {N : Nat} (V0 V1 : UnitaryOperator (Qubits N)) :
     UnitaryOperator (Qubits N) :=
   V1 * V0.dagger
 

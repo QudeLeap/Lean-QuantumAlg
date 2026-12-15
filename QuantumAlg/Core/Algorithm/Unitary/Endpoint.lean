@@ -32,7 +32,8 @@ variable {gates : GateModel} {oracles : OracleModel} {ctx : RuntimeCtx .quantum}
 
 /-- **Input.** Any normalized state on the supplied context and external reference.
 **Output.** The same live context after the specified mathematical unitary acts.
-**Resource budget.** Independently supplied event, resident, auxiliary and quantum time limits.
+**Resource budget.** Independent event, resident, auxiliary, static size
+and quantum time limits.
 **Success.** Exact full joint-state action with probability one and borrowed restoration.
 **Source.** The complete-state unitary semantics of the typed execution model. -/
 public def problem (operator : oracles.Interpretation → UnitaryOperator ctx.register)
@@ -54,7 +55,7 @@ public def algorithm (program : UnitaryCircuit gates oracles ctx.quantumLayout) 
   run := { code := .unitary program, output := Output.all ctx .unit }
 
 /-- An owned-interface implementation satisfies the complete independent unitary contract. -/
-theorem main (operator : oracles.Interpretation → UnitaryOperator ctx.register)
+lemma algorithm_solves (operator : oracles.Interpretation → UnitaryOperator ctx.register)
     (resources : ResourceBudget (.quantum gates oracles))
     (quantumTimeLimit : Nat)
     (program : UnitaryCircuit gates oracles ctx.quantumLayout)
@@ -64,7 +65,8 @@ theorem main (operator : oracles.Interpretation → UnitaryOperator ctx.register
     (events : program.eventCost ≤ resources.events)
     (resident : ctx.residentSpace ≤ resources.resident)
     (auxiliary : ctx.auxiliarySpace ≤ resources.auxiliary)
-    (timing : program.evaluatedEventDepth Resource.Event.quantumDuration ≤ quantumTimeLimit) :
+    (timing : program.evaluatedEventDepth Resource.Event.quantumDuration ≤ quantumTimeLimit)
+    (staticSize : 1 + program.size ≤ resources.codeSize) :
     Algorithm.Solves (algorithm program) (problem operator resources quantumTimeLimit) := by
   constructor
   · intro environment _witness Reference input _valid _initialization
@@ -94,6 +96,7 @@ theorem main (operator : oracles.Interpretation → UnitaryOperator ctx.register
     exact (le_of_eq (Nat.max_zero _)).trans (auxiliary axis)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     exact timing
+  · exact staticSize
 
 end
 end QuantumAlg.UnitaryExecution

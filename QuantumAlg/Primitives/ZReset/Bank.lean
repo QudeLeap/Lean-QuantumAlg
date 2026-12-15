@@ -197,9 +197,9 @@ private lemma correction_depth_le (qubits : ∀ wire : Fin ctx.systemCount,
     ((QuditShift.qubitShiftCircuit ctx.quantumLayout wire (qubits wire)
       oracles amount).eventDepth operations services) ≤ 1
   by_cases zero : amount = 0
-  · simp only [QuditShift.qubitShiftCircuit, if_pos zero]
+  · simp only [QuditShift.qubitShiftCircuit, ite_eq_left zero]
     exact Nat.zero_le 1
-  · simp only [QuditShift.qubitShiftCircuit, if_neg zero]
+  · simp only [QuditShift.qubitShiftCircuit, ite_eq_right zero]
     exact Nat.le_refl 1
 
 /-- A selected qubit correction emits either zero or one native X event. -/

@@ -37,28 +37,37 @@ variable {execution : ExecutionModel} [Selected execution]
 
 /-- One actual native leaf, admitted by the surrounding selection. -/
 @[expose, implicit_reducible]
-public def instruction (op : ClassicalOp input output ctx ctx) : Circuit execution ctx ctx :=
+public def instruction (op : ClassicalOp input output ctx ctx) (allowAllocation : Bool := true) :
+    Circuit execution ctx ctx allowAllocation :=
   .classical (selectedApplication (execution := execution) op)
 
 /-- The actual native path is precisely the declared output value. -/
-public def instructionPathEquiv (op : ClassicalOp input output ctx ctx) :
-    (instruction (execution := execution) op).Path ≃ output.Value :=
+public def instructionPathEquiv (op : ClassicalOp input output ctx ctx) (allowAllocation : Bool :=
+    true) :
+    (instruction (allowAllocation := allowAllocation) (execution := execution) op).Path ≃
+        output.Value :=
   Equiv.cast (congrArg CShape.Value (selectedApplication_output (execution := execution) op))
 
 /-- Complete deterministic caller update and actual returned native path. -/
-public def instructionStep (op : ClassicalOp input output ctx ctx) (store : Store ctx) :
-    Store ctx × (instruction (execution := execution) op).Path :=
-  (store.applyOp op, (instructionPathEquiv (execution := execution) op).symm
+public def instructionStep (op : ClassicalOp input output ctx ctx) (store : Store ctx)
+    (allowAllocation : Bool := true) :
+    Store ctx × (instruction (allowAllocation := allowAllocation) (execution := execution) op).Path
+        :=
+  (store.applyOp op, (instructionPathEquiv (allowAllocation := allowAllocation) (execution :=
+      execution) op).symm
     (op.eval (store.read op.inputRef)))
 
 /-- The selected leaf executes its fixed value semantics without changing the shared service. -/
 public lemma bitWord_instruction_execute (op : ClassicalOp input output ctx ctx)
     (environment : execution.Environment)
     {Reference : Register} {History : Type} [Fintype History]
-    (state : State ctx Reference (execution.HiddenState × History)) :
-    (instruction (execution := execution) op).execute environment Reference state =
+    (state : State ctx Reference (execution.HiddenState × History)) (allowAllocation : Bool := true)
+        :
+    (instruction (allowAllocation := allowAllocation) (execution := execution) op).execute
+        environment Reference state =
       state.mapClassical (fun entry =>
-        let result := instructionStep (execution := execution) op entry.1
+        let result := instructionStep (allowAllocation := allowAllocation) (execution := execution)
+            op entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
   cases execution with
   | classical operations services =>
@@ -80,8 +89,8 @@ public lemma bitWord_instruction_execute (op : ClassicalOp input output ctx ctx)
 
 /-- Every selected leaf emits its one width-indexed native event. -/
 public lemma bitWord_instruction_eventTrace (op : ClassicalOp input output ctx ctx)
-    (path : (instruction (execution := execution) op).Path) :
-    (instruction (execution := execution) op).eventTrace path =
+    (path : (instruction (execution := execution) op).Path) (allowAllocation : Bool := true) :
+    (instruction (allowAllocation := allowAllocation) (execution := execution) op).eventTrace path =
       [.classicalOperation (selectedCoordinate (execution := execution) op.label)] := by
   cases execution with
   | classical operations services =>
@@ -103,8 +112,9 @@ public lemma bitWord_instruction_eventTrace (op : ClassicalOp input output ctx c
 /-- The actual native duration is charged once in the dependency expression. -/
 public lemma bitWord_instruction_depth (op : ClassicalOp input output ctx ctx)
     (duration : Resource.Event execution → Nat)
-    (path : (instruction (execution := execution) op).Path) :
-    (instruction (execution := execution) op).depth duration path =
+    (path : (instruction (execution := execution) op).Path) (allowAllocation : Bool := true) :
+    (instruction (allowAllocation := allowAllocation) (execution := execution) op).depth duration
+        path =
       duration (.classicalOperation (selectedCoordinate (execution := execution) op.label)) := by
   cases execution with
   | classical operations services =>

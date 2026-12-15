@@ -73,9 +73,9 @@ lemma gPurity_eq (w : WeightStateData b ρ) (hρ : ρᴴ = ρ) :
       smul_eq_mul, smul_eq_mul, htr j k]
     rcases eq_or_ne j k with h | h
     · subst h
-      rw [if_pos rfl, if_pos rfl]
+      rw [ite_eq_left rfl, ite_eq_left rfl]
       ring
-    · rw [if_neg h, if_neg h]
+    · rw [ite_eq_right h, ite_eq_right h]
       ring
   rw [Finset.sum_congr rfl fun k _ => hk k, Finset.sum_ite_eq]
   simp
@@ -159,7 +159,7 @@ noncomputable def weightStateDataId :
   H := fun _ => 1
   H_herm := fun _ => conjTranspose_one
   H_ortho := fun i j => by
-    rw [Subsingleton.elim i j, if_pos rfl]
+    rw [Subsingleton.elim i j, ite_eq_left rfl]
     simp [hsInner, conjTranspose_one, Matrix.trace_one]
   lam := fun _ => 1
   proj_eq := by

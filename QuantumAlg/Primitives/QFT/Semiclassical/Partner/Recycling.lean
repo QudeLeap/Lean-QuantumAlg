@@ -19,11 +19,11 @@ import Mathlib.Tactic.FinCases
 /-!
 # One recycled control with a persistent arbitrary partner and reference
 
-Source-only candidate: no Lean acceptance is claimed. Each branch is the literal
-H/controlled-U/phase/H/Z-measure/reset matrix. Both sides retain the complete
-unnormalized partner/reference operator. The old measured bank and the new zero
-control have separate rectangular embeddings; their different Hilbert spaces
-are never equated. No per-bit or inter-stream partner reinitialization occurs.
+Each branch is the literal H/controlled-U/phase/H/Z-measure/reset matrix. Both
+sides retain the complete unnormalized partner/reference operator. The measured
+bank and the reset control use separate rectangular embeddings; their different
+Hilbert spaces are never equated. No per-bit or inter-stream partner
+reinitialization occurs.
 -/
 
 namespace QuantumAlg.QuantumFourierTransform.Semiclassical.Partner

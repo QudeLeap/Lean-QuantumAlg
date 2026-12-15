@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Reuse.Program
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Seed
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Record
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 

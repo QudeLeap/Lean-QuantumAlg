@@ -135,7 +135,7 @@ private lemma decrement_realizes (width : Nat) :
     cases control with
     | false => rfl
     | true =>
-        simp only [counterStep, if_true]
+        simp only [counterStep, ite_true]
         exact congrArg
           (fun pair : BitVec (width + 3) × BitVec width.size =>
             Registers.mk pair.1 word2 lengthT lengthQ lengthR pair.2 ⟨p1, p2, sign, iter⟩ true)

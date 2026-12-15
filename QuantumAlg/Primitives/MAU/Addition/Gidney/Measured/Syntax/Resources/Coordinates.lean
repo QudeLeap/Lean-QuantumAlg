@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Resources.Native
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement.Resources
@@ -113,26 +114,8 @@ lemma circuit_coordinates (physical : QubitLayout encoding.width)
         rw [second]
         simp [Circuit.zEvent]
   | phase target record =>
-      let pool : ResourcePool (.quantum AlgorithmGate.model oracles operations services) :=
-        ResourcePool.ofList ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (phaseProgram physical target path.1.toFin)).eventTrace operations services)
-      change ResourcePool.count
-        (model := .quantum AlgorithmGate.model oracles operations services)
-        (.gate .cnot) pool = 0 ∧
-        ResourcePool.count
-          (model := .quantum AlgorithmGate.model oracles operations services)
-          (.measurement (2 : ℕ+)) pool = 0 ∧
-          ResourcePool.count
-            (model := .quantum AlgorithmGate.model oracles operations services)
-            (.gate .singleQubit) pool ≤ 1
-      have traced : (phaseProgram (oracles := oracles) physical target path.1.toFin).eventTrace
-          operations services =
-        if path.1.toFin = 1 then [.gate .singleQubit] else [] := by
-        unfold phaseProgram
-        split_ifs <;> first | rfl | contradiction
-      dsimp only [pool]
-      rw [unitaryOfEqualWires_trace, traced]
-      split_ifs <;> simp
+      rw [Circuit.resourcePool, phase_eventTrace]
+      split_ifs <;> simp [cnotCount, measurementCount, singleQubitBound]
 
 end
 

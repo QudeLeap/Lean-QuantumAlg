@@ -9,7 +9,7 @@ module
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Physical
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Native
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
-import all QuantumAlg.Algorithms.Teleportation.Parallel.NativeMatrices
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource.Insertion
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource
@@ -87,17 +87,17 @@ lemma physicalInsertion_native_entry (count : Nat) (row : Fin count → Fin 8)
   rw [inputBellBasis_native, bellBank_apply]
   simp_rw [bellInsertion_entry]
   by_cases same : (fun block => (BinaryBasis.bigEndianEquiv 3).symm (row block) 0) = input
-  · rw [if_pos same]
+  · rw [ite_eq_left same]
     symm
     apply Finset.prod_congr rfl
     intro block _
-    exact if_pos (congrFun same block)
-  · rw [if_neg same]
+    exact ite_eq_left (congrFun same block)
+  · rw [ite_eq_right same]
     have missing : ¬(∀ block, (BinaryBasis.bigEndianEquiv 3).symm (row block) 0 = input block) :=
       fun matched => same (funext matched)
     obtain ⟨block, absent⟩ := not_forall.mp missing
     symm
-    exact Finset.prod_eq_zero (Finset.mem_univ block) (if_neg absent)
+    exact Finset.prod_eq_zero (Finset.mem_univ block) (ite_eq_right absent)
 
 end
 

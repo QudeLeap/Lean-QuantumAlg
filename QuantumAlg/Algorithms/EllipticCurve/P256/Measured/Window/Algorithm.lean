@@ -11,7 +11,7 @@ public import QuantumAlg.Components.GateModel.Algorithm
 public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Context
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Context
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Factory.Run
+import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Circuit
 
 /-!
 # One complete paid P-256 window algorithm
@@ -25,13 +25,11 @@ namespace QuantumAlg.EllipticCurve.P256.Measured.Window
 
 noncomputable section
 
-/-- One literal paid factory execution on the unchanged original public input frame. -/
-public def algorithm (I : DomainParameters.PublicKeyInstance) :
+/-- One common three-round algorithm reading all six fields at run time. -/
+public def algorithm :
     Algorithm (.quantum AlgorithmGate.model .empty BitWord.model)
-      (Pre I) (Post I) OutputShape where
-  run := Factory.paidRun (services := .empty)
-    (Factory.publicFrame I) (Factory.publicFrame_noQuantum I) I
-    (Factory.publicBaseRef I) (Factory.publicTargetRef I)
+      Pre Post OutputShape where
+  run := endpointRun
 
 end
 

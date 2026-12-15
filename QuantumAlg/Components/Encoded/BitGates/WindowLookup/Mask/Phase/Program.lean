@@ -131,7 +131,7 @@ lemma maskedParityPhaseProgram_applyVec (physical : QubitLayout encoding.width)
   · have empty : count = 0 := by omega
     subst count
     simp only [prefixBits, Nat.min_self, List.ofFn_zero, bitParity, Bool.false_eq_true,
-      and_false, if_false, one_smul, UnitaryCircuit.applyVec_identity]
+      and_false, ite_false, one_smul, UnitaryCircuit.applyVec_identity]
 
 end
 

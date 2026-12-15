@@ -111,7 +111,7 @@ private lemma carry_weight (width : Nat) (constant : Fin (2 ^ width))
       | zero => simp [carryLowerPrefix, highConstantCount]
       | succ n =>
           rw [carryLowerPrefix, hrsCarryPrefix_weight]
-          simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
+          simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel]
           ring
 
 /-- Every coordinate of the native event pool follows from the literal list. -/

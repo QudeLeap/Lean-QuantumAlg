@@ -55,14 +55,12 @@ private lemma guarded_resident (cells : Cells ctx (stateShapes width))
     (path : (guardedActive (model := model) cells zero).Path) :
     (guardedActive (model := model) cells zero).peakResidentSpace path ≤
       ((activeScratchShapes width).map SpacePool.ofShape).sum + ctx.residentSpace := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change SpacePool.max ctx.residentSpace 0 ≤ _
-        rw [SpacePool.max_zero]
-        exact le_add_of_nonneg_left zero_le
-      · exact xgcdNativeScopedActive_resident cells zero path
+  cases path with
+  | inl path => exact xgcdNativeScopedActive_resident cells zero path
+  | inr path =>
+    change SpacePool.max ctx.residentSpace 0 ≤ _
+    rw [SpacePool.max_zero]
+    exact le_add_of_nonneg_left zero_le
 
 private lemma loop_resident (cells : Cells ctx (stateShapes width))
     (zero : CInputRef ctx (.unsignedWord width)) (count : Nat)
@@ -180,14 +178,12 @@ private lemma guarded_auxiliary (cells : Cells ctx (stateShapes width))
     (path : (guardedActive (model := model) cells zero).Path) :
     (guardedActive (model := model) cells zero).peakAuxiliarySpace path ≤
       ((activeScratchShapes width).map SpacePool.ofShape).sum + ctx.auxiliarySpace := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change SpacePool.max ctx.auxiliarySpace 0 ≤ _
-        rw [SpacePool.max_zero]
-        exact le_add_of_nonneg_left zero_le
-      · exact xgcdNativeScopedActive_auxiliary cells zero path
+  cases path with
+  | inl path => exact xgcdNativeScopedActive_auxiliary cells zero path
+  | inr path =>
+    change SpacePool.max ctx.auxiliarySpace 0 ≤ _
+    rw [SpacePool.max_zero]
+    exact le_add_of_nonneg_left zero_le
 
 private lemma loop_auxiliary (cells : Cells ctx (stateShapes width))
     (zero : CInputRef ctx (.unsignedWord width)) (count : Nat)

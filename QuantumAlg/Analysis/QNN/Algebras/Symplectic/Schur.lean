@@ -106,7 +106,7 @@ lemma yCount_update_single (r : Fin n) (g : Fin 4) :
     yCount (Function.update (0 : Fin n → Fin 4) r g) = if g = 2 then 1 else 0 := by
   rw [yCount]
   by_cases hg : g = 2
-  · rw [if_pos hg]
+  · rw [ite_eq_left hg]
     have hset : (Finset.univ.filter fun k => Function.update (0 : Fin n → Fin 4) r g k = 2)
         = {r} := by
       ext k
@@ -118,7 +118,7 @@ lemma yCount_update_single (r : Fin n) (g : Fin 4) :
         exact absurd hk (by decide)
       · intro hk; subst hk; rw [Function.update_self]; exact hg
     rw [hset, Finset.card_singleton]
-  · rw [if_neg hg, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  · rw [ite_eq_right hg, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     intro k _
     by_cases hk : k = r
     · subst hk; rw [Function.update_self]; exact hg
@@ -128,8 +128,8 @@ lemma yCount_update_single (r : Fin n) (g : Fin 4) :
 lemma update_single_apply_zero [NeZero n] (r : Fin n) (g : Fin 4) :
     Function.update (0 : Fin n → Fin 4) r g 0 = if r = 0 then g else 0 := by
   by_cases hr : r = 0
-  · subst hr; rw [Function.update_self, if_pos rfl]
-  · rw [Function.update_of_ne (Ne.symm hr), Pi.zero_apply, if_neg hr]
+  · subst hr; rw [Function.update_self, ite_eq_left rfl]
+  · rw [Function.update_of_ne (Ne.symm hr), Pi.zero_apply, ite_eq_right hr]
 
 /-- `spSign` of a single-site Pauli in closed form. -/
 lemma spSign_update_single [NeZero n] (r : Fin n) (g : Fin 4) :
@@ -140,7 +140,7 @@ lemma spSign_update_single [NeZero n] (r : Fin n) (g : Fin 4) :
 /-- `X₀`, `Y₀`, `Z₀` are symplectic (any non-identity single Pauli on qubit `0`). -/
 lemma spSign_update_zero [NeZero n] {g : Fin 4} (hg : g ≠ 0) :
     spSign (Function.update (0 : Fin n → Fin 4) 0 g) = 1 := by
-  rw [spSign_update_single, if_pos rfl]
+  rw [spSign_update_single, ite_eq_left rfl]
   fin_cases g
   · exact absurd rfl hg
   all_goals simp [yConjSign]
@@ -148,13 +148,13 @@ lemma spSign_update_zero [NeZero n] {g : Fin 4} (hg : g ≠ 0) :
 /-- A single `Y` off qubit `0` is symplectic. -/
 lemma spSign_update_offzero_Y [NeZero n] {r : Fin n} (hr : r ≠ 0) :
     spSign (Function.update (0 : Fin n → Fin 4) r 2) = 1 := by
-  rw [spSign_update_single, if_neg hr, if_pos rfl]
+  rw [spSign_update_single, ite_eq_right hr, ite_eq_left rfl]
   simp [yConjSign]
 
 /-- A single `X` or `Z` off qubit `0` is **not** symplectic (`spSign = -1`). -/
 lemma spSign_update_offzero_XZ [NeZero n] {r : Fin n} (hr : r ≠ 0) {g : Fin 4}
     (hg : g = 1 ∨ g = 3) : spSign (Function.update (0 : Fin n → Fin 4) r g) = -1 := by
-  rw [spSign_update_single, if_neg hr]
+  rw [spSign_update_single, ite_eq_right hr]
   rcases hg with h | h <;> subst h <;> simp [yConjSign]
 
 /-! ### In-set separation: every nonzero string anticommutes with a symplectic string -/
@@ -176,7 +176,7 @@ lemma exists_sp_anticomm [NeZero n] {d : Fin n → Fin 4} (hd : d ≠ 0) :
           · decide
           · rename_i h; exact h
         have hb0 : Function.update (0 : Fin n → Fin 4) q 3 0 = 0 := by
-          rw [update_single_apply_zero, if_neg hq0]
+          rw [update_single_apply_zero, ite_eq_right hq0]
         have hab : pauliOmega (Function.update 0 (0 : Fin n) (if d 0 = 0 then 1 else d 0))
             (Function.update 0 q 3) = 0 := by
           rw [pauliOmega_update_single_left, hb0, omega4_comm, omega4_zero_left]
@@ -227,15 +227,15 @@ lemma spSign_siteY0 [NeZero n] : spSign (siteY0 n) = 1 := by
 lemma siteY0_apply [NeZero n] (k : Fin n) : siteY0 n k = if k = 0 then 2 else 0 := by
   rw [siteY0]
   by_cases hk : k = 0
-  · rw [hk, Function.update_self, if_pos rfl]
-  · rw [Function.update_of_ne hk, if_neg hk]
+  · rw [hk, Function.update_self, ite_eq_left rfl]
+  · rw [Function.update_of_ne hk, ite_eq_right hk]
 
 /-- The pairing of any string with the anchor `Y₀` sees only qubit `0`: `ω(x, Y₀) = ω₄(x₀, Y)`. -/
 lemma pauliOmega_siteY0 [NeZero n] (x : Fin n → Fin 4) :
     pauliOmega x (siteY0 n) = omega4 (x 0) 2 := by
   rw [pauliOmega, Finset.sum_eq_single 0
-    (fun k _ hk => by rw [siteY0_apply, if_neg hk, omega4_comm, omega4_zero_left])
-    (fun h => absurd (Finset.mem_univ 0) h), siteY0_apply, if_pos rfl]
+    (fun k _ hk => by rw [siteY0_apply, ite_eq_right hk, omega4_comm, omega4_zero_left])
+    (fun h => absurd (Finset.mem_univ 0) h), siteY0_apply, ite_eq_left rfl]
 
 /-- **In-set connectivity (constancy form).** Any function `T` constant across anticommuting
 *symplectic* strings is constant on all symplectic strings — because every symplectic string is at
@@ -275,7 +275,7 @@ lemma spAnticomm_const [NeZero n] {α : Type*} {T : (Fin n → Fin 4) → α}
         have hb0 :
             Function.update (0 : Fin n → Fin 4) q
                 (if x q = 3 then (1 : Fin 4) else 3) 0 = 0 := by
-          rw [update_single_apply_zero, if_neg hq0]
+          rw [update_single_apply_zero, ite_eq_right hq0]
         rw [spSign_xor, spSign_update_zero (by decide), spSign_update_offzero_XZ hq0 hhXZ,
           pauliOmega_update_single_left, hb0, omega4_comm, omega4_zero_left, negOnePow_zero]
         ring
@@ -287,7 +287,7 @@ lemma spAnticomm_const [NeZero n] {α : Type*} {T : (Fin n → Fin 4) → α}
       have hwY : pauliOmega (pauliXor (Function.update 0 (0 : Fin n) 1)
           (Function.update 0 q (if x q = 3 then (1 : Fin 4) else 3))) (siteY0 n) = 1 := by
         rw [pauliOmega_xor_left, pauliOmega_update_single_left, pauliOmega_update_single_left,
-          siteY0_apply, siteY0_apply, if_pos rfl, if_neg hq0, omega4_comm _ (0 : Fin 4),
+          siteY0_apply, siteY0_apply, ite_eq_left rfl, ite_eq_right hq0, omega4_comm _ (0 : Fin 4),
           omega4_zero_left]
         decide
       have e1 : T x = T _ := hT x _ hx hwsp (by rw [pauliOmega_comm]; exact hwx)
@@ -300,7 +300,7 @@ lemma spAnticomm_const [NeZero n] {α : Type*} {T : (Fin n → Fin 4) → α}
       have hwx : pauliOmega (Function.update (0 : Fin n → Fin 4) 0 1) x = 1 := by
         rw [pauliOmega_update_single_left, hxY]; decide
       have hwY : pauliOmega (Function.update (0 : Fin n → Fin 4) 0 1) (siteY0 n) = 1 := by
-        rw [pauliOmega_update_single_left, siteY0_apply, if_pos rfl]
+        rw [pauliOmega_update_single_left, siteY0_apply, ite_eq_left rfl]
         decide
       have e1 : T x = T _ := hT x _ hx hwsp (by rw [pauliOmega_comm]; exact hwx)
       have e2 : T (siteY0 n) = T _ := hT (siteY0 n) _ spSign_siteY0 hwsp (by

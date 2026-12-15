@@ -19,6 +19,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round
 import all
   QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.TailResources
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Attempt.Cardinality
+import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 
@@ -37,14 +38,6 @@ noncomputable section
 open ClassicalRoutines.EllipticCurve.CandidateCheck.Native
 
 variable {p : Nat} {E : PrimeFieldShortWeierstrass p}
-
-private lemma classical_weight_le_card {model : ExecutionModel} (pool : ResourcePool model) :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight pool ≤ pool.card := by
-  have bounded := Multiset.sum_map_le_sum_map Resource.Event.classicalOperationWeight
-    (fun _ : Resource.Event model => 1) (s := pool)
-    (fun event _ => by cases event <;> simp [Resource.Event.classicalOperationWeight])
-  simpa only [ResourcePool.weightedCount, Multiset.map_const', Multiset.sum_replicate,
-    Nat.nsmul_eq_mul, Nat.mul_one] using bounded
 
 /-- Both physical resets and the actual initialized word share one parameter-only event ceiling. -/
 public lemma reused_sampling_events_scalar (I : ECDLPInstance E)
@@ -124,7 +117,7 @@ public lemma whole_budget_classical_scalar (I : ECDLPInstance E)
     Resource.Event.classicalOperationWeight, mul_zero, zero_add]
   unfold Scalar.recoveryEvents
   exact Nat.add_le_add_right (Nat.mul_le_mul_left count
-    ((classical_weight_le_card _).trans
+    ((ResourcePool.classical_weight_le_card _).trans
       (attemptEnvelope_card_le (Sampling.executionModel I) (curve E) (modulus I nontrivial)))) 1
 
 end

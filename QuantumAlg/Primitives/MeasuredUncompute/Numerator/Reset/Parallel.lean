@@ -119,9 +119,9 @@ lemma program_unitDepth {width : Nat} (value : Fin (2 ^ width)) :
     (program value).evaluatedEventDepth (fun _ => 1) ≤ if width = 0 then 0 else 1 := by
   by_cases empty : width = 0
   · subst width
-    simp only [if_true]
+    simp only [ite_true]
     exact le_rfl
-  · rw [if_neg empty]
+  · rw [ite_eq_right empty]
     exact Correction.layer_unitDepth_le .empty width (selected value)
 
 end

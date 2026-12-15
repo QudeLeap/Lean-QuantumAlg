@@ -48,8 +48,8 @@ lemma nonemptyValueRecord_values (frame : BatchFrame ctx width length) (spec : M
       (frame.nonemptyValueRecord (environment := environment) spec count fits before).1.1 := by
   let initialized := frame.initializeStore before.1
   let forward := frame.forwardPassRecord (model := model) count fits initialized
-  let inverted := Field.Native.coefficientIntoWordStep (environment := environment) spec
-    (wordRead frame.work.product) frame.work.inverse (forward.1, before.2)
+  let inverted := Field.Native.Shared.coefficientIntoWordStep (environment := environment) spec
+    (wordRead frame.work.product) frame.modulus frame.work.inverse (forward.1, before.2)
   have loadedAfter : initialized.read frame.modulus = .unsignedWord spec.extendedWord :=
     (frame.initializeStore_read_other frame.modulus productModulusFree before.1).trans loaded
   have productOne : (initialized.read (wordRead frame.work.product)).toNat = 1 :=
@@ -107,7 +107,7 @@ lemma nonemptyValueRecord_denominator_inverse (frame : BatchFrame ctx width leng
     productModulusFree denominatorModulusFree inverseModulusFree temporaryModulusFree
     values before loaded one nonzero represented
   have fieldValue := actual.denominators index positive within
-  rw [Nat.sub_self, if_neg (by omega)] at fieldValue
+  rw [Nat.sub_self, ite_eq_right (by omega)] at fieldValue
   have canonical := actual.canonical index positive within (by omega)
   have value := congrArg ZMod.val fieldValue
   rw [ZMod.val_natCast, Nat.mod_eq_of_lt canonical] at value

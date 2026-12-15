@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Composition
+import all QuantumAlg.Core.Algorithm.ExecutionState.Map.Support
 import all QuantumAlg.Core.Execution.Probability
 import all QuantumAlg.Core.Execution.State.Promise
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
@@ -31,18 +32,8 @@ variable {C D : Type} [Fintype C] [Fintype D] [DecidableEq D] {R : Register}
 /-- Agreement on actual positive-mass inputs determines every complete output block. -/
 lemma mapClassical_eq_of_support (state : ExecutionState C R) (first second : C → D)
     (agree : ∀ entry, 0 < (state.block entry).mass → first entry = second entry) :
-    state.mapClassical first = state.mapClassical second := by
-  apply ExecutionState.ext
-  intro result
-  apply DensityOperator.ext
-  rw [mapClassical_block_matrix, mapClassical_block_matrix]
-  apply Finset.sum_congr rfl
-  intro entry _present
-  by_cases positive : 0 < (state.block entry).mass
-  · rw [agree entry positive]
-  · have zeroMass := le_antisymm (le_of_not_gt positive) (state.block entry).mass_nonneg
-    rw [state.block_eq_zero_of_mass_eq_zero entry zeroMass, DensityOperator.zero_matrix]
-    simp only [ite_self]
+    state.mapClassical first = state.mapClassical second :=
+  mapClassical_congr_on_positive state first second agree
 
 /-- A common normalized target remains the same after any finite classical grouping. -/
 lemma mapClassical_mixed (state : ExecutionState C R) (read : C → D)
@@ -56,9 +47,9 @@ lemma mapClassical_mixed (state : ExecutionState C R) (read : C → D)
   apply Finset.sum_congr rfl
   intro entry _present
   by_cases selected : read entry = result
-  · simp only [selected, if_true]
+  · simp only [selected, ite_true]
     exact holds entry
-  · simp only [selected, if_false, zero_smul]
+  · simp only [selected, ite_false, zero_smul]
 
 end ExecutionState
 

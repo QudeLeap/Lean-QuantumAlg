@@ -238,10 +238,10 @@ lemma attemptStore_preserves_soundness
   dsimp only at latches
   rw [latches.2]
   by_cases already : (before.read (.storage accepted.toCStorageRef)).toBool = true
-  · rw [if_pos already]
+  · rw [ite_eq_left already]
     exact priorSound already
   · have eligible := (latches.1.mp acceptedNow).resolve_left already
-    rw [if_neg already, if_pos eligible]
+    rw [ite_eq_right already, ite_eq_left eligible]
     exact eligible.1
 
 end

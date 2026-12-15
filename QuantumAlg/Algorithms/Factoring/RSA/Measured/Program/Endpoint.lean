@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Size
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Success
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.State
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Borrowed
@@ -69,7 +70,8 @@ def fixedRoundProblem (N count : Nat) :
   resources :=
     { events := eventBudget N count
       resident := base.residentSpace + spaceLimit N count
-      auxiliary := base.auxiliarySpace + spaceLimit N count }
+      auxiliary := base.auxiliarySpace + spaceLimit N count
+      codeSize := codeSizeLimit N count }
   quantumTimeLimit := quantumTimeLimit N count
 
 private lemma accepts_probability (specification : Input N) (key : GoodKeyModel N) (count : Nat)
@@ -121,7 +123,7 @@ lemma rsaMeasuredParent_relational_probability
     rfl
   exact projection.trans (accepts_probability base noQuantum specification key count input)
 
-/-- One actual algorithm meets all seven gates with independent budgets and no kernel premise. -/
+/-- The actual algorithm meets the independent budgets and original correctness obligations. -/
 lemma rsaMeasuredParent_algorithm_solves_fixedRound (specification : Input N) (count : Nat) :
     (algorithm base noQuantum specification count).Solves
       (fixedRoundProblem base noQuantum N count) := by
@@ -147,6 +149,7 @@ lemma rsaMeasuredParent_algorithm_solves_fixedRound (specification : Input N) (c
   · intro _environment key _Reference _input _valid _initialized path _supported
     exact rsaMeasuredParent_run_quantumTime_le base noQuantum specification
       (keyArithmeticWidth key) (keyOdd key) count path
+  · exact run_size_le base noQuantum N specification count
 
 end
 

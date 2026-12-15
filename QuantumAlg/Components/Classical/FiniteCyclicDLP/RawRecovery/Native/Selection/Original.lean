@@ -101,7 +101,7 @@ lemma selectedRecoveryValue_original (spec : ModulusSpec width)
   · rw [NumberTheory.Checked.Engine.checkedEngine_checkedInverse_of_unitDecision_true
       spec normalized.left unit]
     have chosen : success.toBool = true := by rw [statusValue, unit]; rfl
-    simp only [chosen, if_true, encodedRawOutput]
+    simp only [chosen, ite_true, encodedRawOutput]
     apply congrArg CShape.Value.optionSome
     exact recoveryValue_original spec
       (helperInput spec normalized (NumberTheory.Checked.Engine.inverseCoefficient
@@ -112,7 +112,7 @@ lemma selectedRecoveryValue_original (spec : ModulusSpec width)
     rw [NumberTheory.Checked.Engine.checkedEngine_checkedInverse_of_unitDecision_false
       spec normalized.left rejected]
     have chosen : success.toBool = false := by rw [statusValue, rejected]; rfl
-    simp only [chosen, Bool.false_eq_true, if_false, encodedRawOutput]
+    simp only [chosen, Bool.false_eq_true, ite_false, encodedRawOutput]
 
 end
 

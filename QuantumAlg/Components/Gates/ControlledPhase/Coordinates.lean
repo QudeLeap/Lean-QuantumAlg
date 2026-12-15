@@ -71,7 +71,7 @@ public lemma qftControlledPhaseOperator_coordinates {width : Nat}
   · have different : QuantumSignature.qubitsIndexEquiv width row ≠
         QuantumSignature.qubitsIndexEquiv width column :=
       fun equal => same ((QuantumSignature.qubitsIndexEquiv width).injective equal)
-    simp only [if_neg different, if_neg same]
+    simp only [ite_eq_right different, ite_eq_right same]
 
 end
 

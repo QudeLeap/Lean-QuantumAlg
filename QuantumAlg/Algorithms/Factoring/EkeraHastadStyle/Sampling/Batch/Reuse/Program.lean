@@ -8,8 +8,10 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Seed
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Seed
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Seed
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 
 /-!
 # Actual fresh sampling and sixteen more rounds on the same bank
@@ -36,15 +38,11 @@ variable (base : RuntimeCtx .quantum) (N : Nat)
 
 /-- The stored new parameter selects sixteen complete rounds on the existing physical bank. -/
 def rounds : Circuit RuntimeRound.model (sampledContext base N) (context base N) :=
-  RuntimeRepetition.code (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N))
-    (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
-    (parameter base N) (cells base N originalCells) 16
+  ProductDispatch.Repetition.rounds N base sameWires originalCells
 
 /-- Fresh actual sampling feeds the same bank, with no quantum allocation in this continuation. -/
 def code : Circuit RuntimeRound.model base (context base N) :=
-  .seq (ShorStyle.Canonical.Sampler.Retained.circuit (model := RuntimeRound.model) base N)
-    (rounds base N sameWires originalCells)
+  ProductDispatch.Repetition.code N base sameWires originalCells
 
 /-- Complete output lists the original bank and cells plus all newly retained source results. -/
 def run : AlgorithmRun RuntimeRound.model base (context base N) (NativeBatch.resultShape N) where
@@ -66,23 +64,8 @@ lemma nativeBatchReuse_code_seedBlocks (input : Input N)
     RuntimeRound.HasSeedBlocks (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
       (nativeBatchReuse_context_wires base N sameWires) N
       ((code base N sameWires originalCells).execute environment Reference state) := by
-  have sampled := nativeBatchReuse_sampler_seedBlocks (environment := environment)
-    input sameWires state seeded
-  have repeated := RuntimeRepetition.shortDLP_runtimeRepetition_seedBlocks (environment :=
-    environment)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N)) 16
-    (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
-    (parameter base N) (cells base N originalCells)
-    ((ShorStyle.Canonical.Sampler.Retained.circuit (model := RuntimeRound.model) base N).execute
-      environment
-      Reference state) sampled
-  exact BasisSeeded.seq (environment := environment)
-    (ShorStyle.Canonical.Sampler.Retained.circuit (model := RuntimeRound.model) base N)
-    (rounds base N sameWires originalCells)
-    ((RuntimePlacement.basisEquiv (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-      (nativeBatchReuse_context_wires base N sameWires)).symm
-      (reloadLabel (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N)) state repeated
+  exact ProductDispatch.Repetition.code_seeded input base sameWires originalCells
+    environment state seeded
 
 end
 

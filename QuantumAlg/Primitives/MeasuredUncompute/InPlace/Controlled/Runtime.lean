@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Native
-import all QuantumAlg.Core.Execution.Selected.Unitary
 import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Composition.Resources
 
@@ -67,29 +66,6 @@ def reset (width : Nat) (allowAllocation : Bool := true) :
     (controlContext width) (control_disjoint width))
       (NumeratorReset.code width (allowAllocation := false))
 
-/-- The same real finite cells select the suffix, without reading the quantum control. -/
-def selectedSuffix (operation : InPlaceTarget.Operation) (modulus : Nat)
-    (prime : Nat.Prime modulus) (allowAllocation : Bool := true) :
-    Circuit (.quantum AlgorithmGate.model .empty) (context modulus.size) (context modulus.size)
-      allowAllocation :=
-  .branch (resultInput modulus.size) (fun value =>
-    nativeCode modulus.size (suffix operation modulus prime value) allowAllocation)
-
-/-- One native prefix, one actual unconditional reset, and one actual stored-result suffix. -/
-def body (operation : InPlaceTarget.Operation) (modulus : Nat) (prime : Nat.Prime modulus)
-    (allowAllocation : Bool := true) :
-    Circuit (.quantum AlgorithmGate.model .empty) (context modulus.size) (context modulus.size)
-      allowAllocation :=
-  .seq (nativeCode modulus.size (beforeReset operation modulus prime) allowAllocation)
-    (.seq (reset modulus.size allowAllocation) (selectedSuffix operation modulus prime
-      allowAllocation))
-
-/-- All three original stages retain exactly the full already allocated caller context. -/
-lemma body_visited {allowAllocation : Bool} (operation : InPlaceTarget.Operation) (modulus : Nat)
-    (prime : Nat.Prime modulus) (path : (body operation modulus prime allowAllocation).Path) :
-    (body operation modulus prime allowAllocation).visitedContexts path =
-      [context modulus.size, context modulus.size, context modulus.size] := rfl
-
 /-- The complete output lists all live keys and reads the actual measurement cells. -/
 def output (width : Nat) : Output (context width) (.fixedVector width (.finite 2)) :=
   Output.all (context width) (.read (resultInput width))
@@ -100,25 +76,6 @@ lemma output_listing (width : Nat) : (output width).listing = (context width).ke
 lemma output_read (width : Nat) (store : Store (context width)) :
     (output width).eval store = store.read (resultInput width) :=
   Output.all_eval _ _ _
-
-variable {runtimeEnvironment : (ExecutionModel.quantum AlgorithmGate.model .empty).Environment}
-
-/-- Actual stored-result selection preserves all joint reference entries in its interpretation. -/
-lemma selectedSuffix_reference (operation : InPlaceTarget.Operation) (modulus : Nat)
-    (prime : Nat.Prime modulus) {Reference : Register} {History : Type} [Fintype History]
-    (state : State (context modulus.size) Reference
-      (ClassicalOracleModel.empty.HiddenState × History)) :
-    ((selectedSuffix operation modulus prime).execute runtimeEnvironment Reference
-      state).quantumMarginal =
-      (state.applyUnitary (fun entry => UnitaryOperator.prodTensor
-        ((runtimeProgram modulus.size
-          (suffix operation modulus prime (entry.1.read (resultInput modulus.size)))).matrix
-            runtimeEnvironment.quantum)
-        (1 : UnitaryOperator Reference))).quantumMarginal :=
-  Circuit.selectedUnitary_quantumMarginal (environment := runtimeEnvironment) (resultInput
-    modulus.size)
-    (fun value => runtimeProgram modulus.size (suffix operation modulus prime value))
-    state
 
 end
 

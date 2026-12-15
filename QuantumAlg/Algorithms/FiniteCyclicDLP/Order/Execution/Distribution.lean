@@ -105,8 +105,8 @@ public lemma code_block_mass (P : KnownOrderProblem G)
       apply Finset.sum_congr rfl
       intro basis _
       by_cases accepted : OrderBornBridge.readout P basis = outcome
-      · simp only [accepted, if_true, pure_diagonal_re]
-      · simp only [accepted, if_false, Complex.zero_re]
+      · simp only [accepted, ite_true, pure_diagonal_re]
+      · simp only [accepted, ite_false, Complex.zero_re]
 
 /-- The output of the complete single-cycle run has exactly the circuit's
 native-dimensional Born law. -/
@@ -143,8 +143,8 @@ public lemma run_outputDistribution (P : KnownOrderProblem G)
   apply Finset.sum_congr rfl
   intro basis _
   by_cases accepted : OrderBornBridge.readout P basis = outcome
-  · simp only [accepted, if_true]
-  · simp only [accepted, if_false, ENNReal.ofReal_zero]
+  · simp only [accepted, ite_true]
+  · simp only [accepted, ite_false, ENNReal.ofReal_zero]
 
 end
 

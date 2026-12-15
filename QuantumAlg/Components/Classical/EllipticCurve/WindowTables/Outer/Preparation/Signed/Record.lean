@@ -22,22 +22,22 @@ open QuantumAlg.ClassicalRoutines.EllipticCurve QuantumAlg.ClassicalAlgorithms.M
 noncomputable section
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 variable {model : ExecutionModel} [BitWord.Selected model]
-  {ctx : RuntimeCtx model.kind} {width : Nat}
+  {ctx : RuntimeCtx model.kind} {width baseCount : Nat}
 
 /-- The literal subtraction and paired-base tail of `prepare`'s callback. -/
-def signedTail (frame : WindowTables.Outer.Frame ctx width)
+def signedTail (frame : WindowTables.Outer.Frame ctx width (2 * (baseCount + 1)))
     (spec : ModulusSpec width) (scratch : Scratch ctx width) : Circuit model ctx ctx :=
   .seq
     (Field.Native.subIntoWord spec
       (.storage frame.zero.toCStorageRef)
       (rawY scratch.rawTarget) scratch.signedY)
-    (frame.preparePairedBases spec
+    (frame.preparePairedFamilies spec
       (rawX scratch.rawBase) (rawY scratch.rawBase)
       (rawX scratch.rawTarget)
       (.storage scratch.signedY.toCStorageRef))
 
 /-- Actual arithmetic and paired-base updates on the same intermediate state. -/
-def signedTailRecord (frame : WindowTables.Outer.Frame ctx width)
+def signedTailRecord (frame : WindowTables.Outer.Frame ctx width (2 * (baseCount + 1)))
     (spec : ModulusSpec width) (scratch : Scratch ctx width)
     (environment : model.Environment)
     (before : Store ctx × model.HiddenState) :
@@ -47,7 +47,7 @@ def signedTailRecord (frame : WindowTables.Outer.Frame ctx width)
     (Field.Native.subIntoWord (model := model) spec
       (.storage frame.zero.toCStorageRef)
       (rawY scratch.rawTarget) scratch.signedY)
-    (frame.preparePairedBases (model := model) spec
+    (frame.preparePairedFamilies (model := model) spec
       (rawX scratch.rawBase) (rawY scratch.rawBase)
       (rawX scratch.rawTarget)
       (.storage scratch.signedY.toCStorageRef))
@@ -55,13 +55,13 @@ def signedTailRecord (frame : WindowTables.Outer.Frame ctx width)
       (Field.Native.subIntoWordStep (model := model) (environment := environment)
         spec (.storage frame.zero.toCStorageRef)
         (rawY scratch.rawTarget) scratch.signedY))
-    (frame.pairedBasesRecord (model := model) spec
+    (frame.pairedFamiliesRecord (model := model) spec
       (rawX scratch.rawBase) (rawY scratch.rawBase)
       (rawX scratch.rawTarget)
       (.storage scratch.signedY.toCStorageRef) environment) before
 
 /-- The same two tail circuits preserve arbitrary input Reference and History. -/
-lemma signedTail_execute (frame : WindowTables.Outer.Frame ctx width)
+lemma signedTail_execute (frame : WindowTables.Outer.Frame ctx width (2 * (baseCount + 1)))
     (spec : ModulusSpec width) (scratch : Scratch ctx width)
     (environment : model.Environment) (Reference : Register)
     {History : Type} [Fintype History]
@@ -81,7 +81,7 @@ lemma signedTail_execute (frame : WindowTables.Outer.Frame ctx width)
       (rawY scratch.rawTarget) scratch.signedY reference initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
   · intro reference history _ initial
-    exact frame.preparePairedBases_execute spec
+    exact frame.preparePairedFamilies_execute spec
       (rawX scratch.rawBase) (rawY scratch.rawBase)
       (rawX scratch.rawTarget)
       (.storage scratch.signedY.toCStorageRef) environment reference initial
@@ -89,7 +89,7 @@ lemma signedTail_execute (frame : WindowTables.Outer.Frame ctx width)
 
 /-- The exact callback body of the existing paid signed-row preparation. -/
 def callbackBody {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1)))
     (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (_distinct : cells.Distinct)
@@ -107,27 +107,27 @@ def callbackBody {outer inner : RuntimeCtx model.kind}
         (Field.Native.subIntoWord spec
           (.storage localFrame.zero.toCStorageRef)
           (rawY scratch.rawTarget) scratch.signedY)
-        (localFrame.preparePairedBases spec
+        (localFrame.preparePairedFamilies spec
           (rawX scratch.rawBase) (rawY scratch.rawBase)
           (rawX scratch.rawTarget)
           (.storage scratch.signedY.toCStorageRef))))
 
 /-- The named body is definitionally the callback of the unchanged program. -/
 lemma prepare_eq_named_callback {ctx : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame ctx width)
+    (frame : WindowTables.Outer.Frame ctx width 34)
     (spec : ModulusSpec width) (coefficient : Nat)
     (base target : CInputRef ctx (PointShape width)) :
     prepare (model := model) frame spec coefficient base target =
       .seq (frame.initializeConstants spec coefficient)
         (withCells (model := model) ctx (scratchShapes width) fun
           {_inner} cells distinct lift separated =>
-            callbackBody (model := model) frame spec base target
+            callbackBody (model := model) (baseCount := 16) frame spec base target
               cells distinct lift separated) := by
   rfl
 
 /-- The callback's Store, service state and original right-associated path. -/
 def callbackRecord {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1)))
     (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
@@ -146,7 +146,7 @@ def callbackRecord {outer inner : RuntimeCtx model.kind}
 
 /-- Every quantum/reference block follows that same actual complete callback record. -/
 lemma callbackBody_execute {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1)))
     (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
@@ -174,7 +174,7 @@ lemma callbackBody_execute {outer inner : RuntimeCtx model.kind}
 
 /-- The actual callback uses the two real unpack updates and one paid signed-Y update. -/
 lemma callbackRecord_store {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width) (spec : ModulusSpec width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)
@@ -191,7 +191,7 @@ lemma callbackRecord_store {outer inner : RuntimeCtx model.kind}
         (rawY scratch.rawTarget) scratch.signedY unpacked).1
     (callbackRecord (model := model) frame spec base target cells distinct lift
       separated environment before).1.1 =
-      (localFrame.pairedBasesRecord spec
+      (localFrame.pairedFamiliesRecord spec
         (rawX scratch.rawBase) (rawY scratch.rawBase)
         (rawX scratch.rawTarget) (.storage scratch.signedY.toCStorageRef)
         environment (afterSub, before.2)).1.1 := by

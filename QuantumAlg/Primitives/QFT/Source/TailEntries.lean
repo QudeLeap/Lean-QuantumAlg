@@ -72,8 +72,9 @@ public lemma qftSource_tail_matrix_entry (oracles : OracleModel) (n : Nat)
       (layout (n + 1)).restrictComplementBasis
         (Finset.univ.map ⟨Fin.succ, Fin.succ_injective n⟩) column then 1 else 0) = _
   by_cases same : row 0 = column 0
-  · rw [if_pos ((tail_complement n row column).mpr same), if_pos same]
-  · rw [if_neg (fun equal => same ((tail_complement n row column).mp equal)), if_neg same]
+  · rw [ite_eq_left ((tail_complement n row column).mpr same), ite_eq_left same]
+  · rw [ite_eq_right (fun equal => same ((tail_complement n row column).mp equal)),
+      ite_eq_right same]
 
 /-- In leading-bit and tail coordinates, the placed word is identity tensor its original matrix. -/
 public lemma qftSource_tail_matrix_cons (oracles : OracleModel) (n : Nat)

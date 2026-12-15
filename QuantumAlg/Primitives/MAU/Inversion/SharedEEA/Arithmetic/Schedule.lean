@@ -113,7 +113,7 @@ private lemma fold_once (width : Nat) (instruction : Instruction)
   induction indices with
   | nil =>
       intro state _clean _unique
-      simp only [List.foldl_nil, List.not_mem_nil, if_false]
+      simp only [List.foldl_nil, List.not_mem_nil, ite_false]
   | cons selected rest ih =>
       intro state clean unique
       rw [List.foldl_cons]
@@ -130,7 +130,7 @@ private lemma fold_once (width : Nat) (instruction : Instruction)
           exact unique.notMem present
         rw [fold_inactive width instruction rest _
           ((ArithmeticInstruction.step_control width instruction _ state).trans clean) inactive,
-          if_pos List.mem_cons_self]
+          ite_eq_left List.mem_cons_self]
       · rw [ArithmeticInstruction.step_inactive width instruction selected state clean same,
           ih state clean unique.tail]
         simp only [List.mem_cons, Ne.symm same, false_or]
@@ -173,7 +173,7 @@ lemma step_prepared (width : Nat) (instruction : Instruction) (state : Registers
       (readKey width (includeSign instruction) state) state := by
   have actual := fold_once width instruction (keys width (includeSign instruction)) state clean
     (keys_nodup width (includeSign instruction))
-  rw [if_pos (key_mem width (includeSign instruction) _)] at actual
+  rw [ite_eq_left (key_mem width (includeSign instruction) _)] at actual
   exact actual
 
 /-- The actual complete schedule refines the independent current-field source instruction. -/

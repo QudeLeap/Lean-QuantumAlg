@@ -56,23 +56,23 @@ lemma replace_bit (word : BitVec wordWidth) (replacement : BitVec windowWidth)
       if index < windowWidth then replacement.getLsbD index else word.getMsbD index := by
   by_cases inWindow : index < windowWidth
   · simp only [replace, BitVec.getMsbD_cast, BitVec.getMsbD_append,
-      if_neg (Nat.not_le_of_lt inWindow), BitVec.getMsbD_reverse, if_pos inWindow]
+      ite_eq_right (Nat.not_le_of_lt inWindow), BitVec.getMsbD_reverse, ite_eq_left inWindow]
   · have afterWindow : windowWidth ≤ index := by omega
     have tailWithin : index - windowWidth < wordWidth - windowWidth := by omega
     have sourceWithin : 0 + (wordWidth - windowWidth) - (index - windowWidth) ≤
         wordWidth := by omega
     have sourceIndex : wordWidth -
         (0 + (wordWidth - windowWidth) - (index - windowWidth)) = index := by omega
-    simp only [replace, BitVec.getMsbD_cast, BitVec.getMsbD_append, if_pos afterWindow,
+    simp only [replace, BitVec.getMsbD_cast, BitVec.getMsbD_append, ite_eq_left afterWindow,
       BitVec.getMsbD_extractLsb', tailWithin, sourceWithin, sourceIndex,
-      decide_true, Bool.true_and, if_neg inWindow]
+      decide_true, Bool.true_and, ite_eq_right inWindow]
 
 /-- Every physical suffix bit, including wrapped low coefficient bits, is preserved exactly. -/
 lemma replace_outside (word : BitVec wordWidth) (replacement : BitVec windowWidth)
     (fits : windowWidth ≤ wordWidth) (index : Nat)
     (outside : windowWidth ≤ index) (within : index < wordWidth) :
     (replace word replacement fits).getMsbD index = word.getMsbD index := by
-  rw [replace_bit word replacement fits index within, if_neg (Nat.not_lt.mpr outside)]
+  rw [replace_bit word replacement fits index within, ite_eq_right (Nat.not_lt.mpr outside)]
 
 /-- Reading the replaced physical region recovers the complete arithmetic replacement word. -/
 lemma read_replace (word : BitVec wordWidth) (replacement : BitVec windowWidth)
@@ -81,7 +81,7 @@ lemma read_replace (word : BitVec wordWidth) (replacement : BitVec windowWidth)
   apply BitVec.eq_of_getLsbD_eq
   intro index within
   rw [read_bit _ fits index within,
-    replace_bit word replacement fits index (within.trans_le fits), if_pos within]
+    replace_bit word replacement fits index (within.trans_le fits), ite_eq_left within]
 
 /-- Replacing a physical region by its own extracted bits preserves the entire word. -/
 lemma replace_read (word : BitVec wordWidth) (fits : windowWidth ≤ wordWidth) :
@@ -90,8 +90,8 @@ lemma replace_read (word : BitVec wordWidth) (fits : windowWidth ≤ wordWidth) 
   intro index within
   rw [replace_bit word (read windowWidth word) fits index within]
   by_cases inWindow : index < windowWidth
-  · rw [if_pos inWindow, read_bit word fits index inWindow]
-  · rw [if_neg inWindow]
+  · rw [ite_eq_left inWindow, read_bit word fits index inWindow]
+  · rw [ite_eq_right inWindow]
 
 /-- The actual rotated physical window is exactly the prescribed coefficient bit slice. -/
 lemma read_rotated (shift : Nat)
@@ -107,7 +107,7 @@ lemma read_rotated (shift : Nat)
   have sourceWithin : shift + index < coefficientWidth + remainderWidth := by omega
   rw [read_bit _ windowFits index within, WordRotation.packRotatedWork2_bit]
   simp only [Nat.mod_eq_of_lt sourceWithin, physicalWithin, decide_true, Bool.true_and,
-    if_neg (Nat.not_le_of_lt coefficientWithin), BitVec.getLsbD_extractLsb', within]
+    ite_eq_right (Nat.not_le_of_lt coefficientWithin), BitVec.getLsbD_extractLsb', within]
 
 /-- No selected bits is a genuine empty window, and replacing it preserves the physical word. -/
 lemma replace_empty (word : BitVec wordWidth) :

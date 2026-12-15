@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Unitary.StoreFilter
+import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native.Record
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Stored.Projection
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Stored.Fibers
 
@@ -174,12 +175,12 @@ private lemma measured_density (width : Nat) (allowAllocation : Bool) {Reference
   rw [weights, constant]
   have agree := measurement_agrees width left right
   by_cases same : word width left = word width right
-  · rw [if_pos (agree.mpr same)]
+  · rw [ite_eq_left (agree.mpr same)]
     by_cases first : word width left = NumeratorReset.outcome (stored.read (input width))
-    · rw [if_pos first, if_pos ⟨first, same.symm.trans first⟩, one_mul]
-    · rw [if_neg first, if_neg (fun both => first both.1), zero_mul]
-  · rw [if_neg (fun actual => same (agree.mp actual)),
-      if_neg (fun both => same (both.1.trans both.2.symm))]
+    · rw [ite_eq_left first, ite_eq_left ⟨first, same.symm.trans first⟩, one_mul]
+    · rw [ite_eq_right first, ite_eq_right (fun both => first both.1), zero_mul]
+  · rw [ite_eq_right (fun actual => same (agree.mp actual)),
+      ite_eq_right (fun both => same (both.1.trans both.2.symm))]
 
 /-- Full conjugation is an equality of the actual retained-store block, not a separate execution. -/
 lemma actual_matrix (width : Nat) {Reference : Register} {History : Type} [Fintype History]
@@ -212,9 +213,9 @@ lemma actual_matrix (width : Nat) {Reference : Register} {History : Type} [Finty
       environment (NumeratorRuntime.program width (NumeratorReset.hadamardMember width)) state
   rw [NumeratorStoredFibers.source_eq_marginal]
   unfold NumeratorReset.code NumeratorReset.hadamard NumeratorReset.reset
-    NumeratorRuntime.selected NumeratorRuntime.code
+    NumeratorRuntime.code
   rw [Circuit.seq_store_marginal, Circuit.seq_store_marginal,
-    Circuit.selectedUnitary_store_matrix (allowAllocation := allowAllocation)]
+    NumeratorReset.Native.store_matrix width allowAllocation environment]
   refine (congrArg (fun density : DensityOperator ((context width).register.prod Reference) =>
     (DensityOperator.applyUnitary
       (UnitaryOperator.prodTensor

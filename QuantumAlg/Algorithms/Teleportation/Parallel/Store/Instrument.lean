@@ -73,8 +73,8 @@ lemma weighted_writtenStore {count : Nat} {Reference : Register} {History : Type
         if writtenStore count original.1 row = stored then (1 : ℂ) else 0) =
         (fun _ => (1 : ℂ)) := by
       funext original
-      exact if_pos (written original.1)
-    rw [weights, weightedMatrixEntry_const, if_pos matched, one_mul]
+      exact ite_eq_left (written original.1)
+    rw [weights, weightedMatrixEntry_const, ite_eq_left matched, one_mul]
   · have unwritten (original : Store (context count)) :
         writtenStore count original row ≠ stored := fun same =>
       matched ((writtenStore_eq_iff count original stored row).mp same)
@@ -82,8 +82,8 @@ lemma weighted_writtenStore {count : Nat} {Reference : Register} {History : Type
         if writtenStore count original.1 row = stored then (1 : ℂ) else 0) =
         (fun _ => (0 : ℂ)) := by
       funext original
-      exact if_neg (unwritten original.1)
-    rw [weights, weightedMatrixEntry_const, if_neg matched, zero_mul]
+      exact ite_eq_right (unwritten original.1)
+    rw [weights, weightedMatrixEntry_const, ite_eq_right matched, zero_mul]
 
 private lemma labelsAgree_iff_forall {ctx : RuntimeCtx .quantum}
     (items : List (ZReadout ctx)) (left right : ctx.register.Index) :
@@ -161,13 +161,13 @@ lemma measured_writtenStore_entry {count : Nat} {Reference : Register} {History 
   · by_cases matched : matchesStored count stored row
     · have both : matchesStored count stored row ∧ matchesStored count stored column :=
         paired.mp ⟨same, matched⟩
-      simp only [if_pos same, if_pos matched, if_pos both, Matrix.submatrix_apply]
+      simp only [ite_eq_left same, ite_eq_left matched, ite_eq_left both, Matrix.submatrix_apply]
     · have notBoth : ¬(matchesStored count stored row ∧ matchesStored count stored column) :=
         fun both => matched both.1
-      simp only [if_pos same, if_neg matched, if_neg notBoth]
+      simp only [ite_eq_left same, ite_eq_right matched, ite_eq_right notBoth]
   · have notBoth : ¬(matchesStored count stored row ∧ matchesStored count stored column) :=
       fun both => same (paired.mpr both).1
-    simp only [if_neg same, if_neg notBoth]
+    simp only [ite_eq_right same, ite_eq_right notBoth]
 
 /-- The same actual branch's correction, measurement projector and Alice native operator. -/
 def actualInstrument (environment : model.Environment) (count : Nat) (stored : Store (context

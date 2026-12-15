@@ -86,7 +86,7 @@ public lemma zReset_execute_selected_zero {allowAllocation : Bool}
       state).quantumMarginal.matrix
       (left, leftRef) (right, rightRef) = 0 := by
   rw [zReset_execute_entry (allowAllocation := allowAllocation)]
-  simp only [nonzero, false_and, if_false]
+  simp only [nonzero, false_and, ite_false]
 
 /-- Each complete store, service-state and path block has zero support away
 from the reset basis label, before any classical outcomes are summed. -/

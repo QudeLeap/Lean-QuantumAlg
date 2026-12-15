@@ -68,8 +68,8 @@ lemma modularWord_actual_record_mass (layout : Layout encoding width) (wide : 2 
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     modularWord_outcomes_card_if layout wide modulus constant physical sameWires]
   by_cases zero : constant = 0
-  · simp only [if_pos zero, Nat.cast_one, one_mul]
-  · rw [if_neg zero, if_neg zero, Nat.cast_pow, Nat.cast_ofNat,
+  · simp only [ite_eq_left zero, Nat.cast_one, one_mul]
+  · rw [ite_eq_right zero, ite_eq_right zero, Nat.cast_pow, Nat.cast_ofNat,
       ← mul_assoc, ← mul_pow]
     norm_num
 

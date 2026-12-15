@@ -60,7 +60,7 @@ lemma window_stageKraus_outside (ports : Ports ctx totalBits (active + 1))
       (tailPhysicalWires ports.wires) (fun index => ports.qubits index.succ)
         Reference outcome (shifted, row.2) column = 0
   rw [nativeStageKraus_bank_entry]
-  simp only [complement, false_and, and_false, if_false, mul_zero]
+  simp only [complement, false_and, and_false, ite_false, mul_zero]
 
 private lemma product_preserves_coordinate {Index Value : Type*} [Fintype Index]
     (coordinate : Index → Value) (trailing leading : Matrix Index Index ℂ)
@@ -90,7 +90,7 @@ lemma window_outcomeKraus_outside (environment : OracleModel.empty.Interpretatio
       have unequal : row ≠ column := fun same => different (congrArg (fun basis => basis.1 focus)
         same)
       change (1 : HilbertOperator (ctx.register.prod Reference)) row column = 0
-      simp only [Matrix.one_apply, if_neg unequal]
+      simp only [Matrix.one_apply, ite_eq_right unequal]
   | succ count ih =>
       rcases outcome with ⟨head, tail⟩
       change (outcomeKraus environment Reference count ports.tail tail *
@@ -148,11 +148,11 @@ lemma window_readout_store_zero_row
   apply Finset.sum_eq_zero
   intro outcome _
   by_cases written : outcomeStore count ports original outcome = stored
-  · rw [if_pos written]
+  · rw [ite_eq_left written]
     exact conjugation_zero_row _ _ row column
       (fun middle => window_outcomeKraus_zero_row environment.quantum Reference count ports
         outcome index row middle nonzero)
-  · rw [if_neg written]
+  · rw [ite_eq_right written]
 
 /-- Actual same-stream earlier-result feedback followed by readout resets the same entire bank. -/
 lemma window_inverseCode_store_zero_row

@@ -43,12 +43,12 @@ lemma signedGates_step (width : Nat) (coefficient : Bool) (state : Data width) :
       signedStep width coefficient state := by
   cases coefficient with
   | false =>
-      simp only [signedGates, Bool.false_eq_true, if_false]
+      simp only [signedGates, Bool.false_eq_true, ite_false]
       rw [nonzeroGates_step]
       simp only [nonzeroStep, flags_matches_one]
       cases first : state.1.flags.first <;> simp [signedStep, first]
   | true =>
-      simp only [signedGates, if_true]
+      simp only [signedGates, ite_true]
       rw [phaseGates_step]
       simp only [flags_matches_one]
       cases iteration : (flag width 3).get state <;>
@@ -69,7 +69,7 @@ lemma signedGates_length_le (width : Nat) (coefficient : Bool) :
       if coefficient then 21 else 21 + (10 * (width.size + 2) + 1) := by
   cases coefficient with
   | false =>
-      simp only [signedGates, Bool.false_eq_true, if_false]
+      simp only [signedGates, Bool.false_eq_true, ite_false]
       have actual := nonzeroGates_length_le width 1 (by decide) (fun _ => false)
       omega
   | true =>

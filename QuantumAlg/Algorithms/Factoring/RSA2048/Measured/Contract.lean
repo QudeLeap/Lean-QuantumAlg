@@ -66,5 +66,6 @@ lemma solves_refineProblem {allowAllocation : Bool} {model : ExecutionModel}
     complete.auxiliary environment (witness key) Reference input valid initialized path supported
   time := fun environment key Reference input valid initialized path supported =>
     complete.time environment (witness key) Reference input valid initialized path supported
+  codeSize := complete.codeSize
 
 end QuantumAlg.Factoring.RSA2048.Measured

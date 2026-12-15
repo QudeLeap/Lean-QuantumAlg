@@ -86,7 +86,7 @@ lemma program_apply_encoded_ket (width : Nat) (environment : OracleModel.empty.I
 
 lemma step_disabled (width : Nat) (state : Scanned.Data width)
     (disabled : state.1.control = false) : step width state = state := by
-  simp only [step, SelectionSpecification.selectedSource, disabled, Bool.false_eq_true, if_false]
+  simp only [step, SelectionSpecification.selectedSource, disabled, Bool.false_eq_true, ite_false]
 
 lemma step_pool (width : Nat) (state : Scanned.Data width) : (step width state).2 = state.2 := rfl
 

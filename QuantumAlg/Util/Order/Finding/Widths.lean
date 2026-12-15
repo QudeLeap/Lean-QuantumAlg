@@ -20,10 +20,10 @@ without asking a caller to supply a separate register-size certificate.
 namespace QuantumAlg.OrderFinding
 
 /-- The minimum number of target qubits that represents all residues. -/
-public def targetWidth (modulus : Nat) : Nat := Nat.clog 2 modulus
+@[expose] public def targetWidth (modulus : Nat) : Nat := Nat.clog 2 modulus
 
 /-- The minimum phase width in the general order-finding register window. -/
-public def phaseWidth (modulus : Nat) : Nat := Nat.clog 2 (modulus ^ 2)
+@[expose] public def phaseWidth (modulus : Nat) : Nat := Nat.clog 2 (modulus ^ 2)
 
 /-- The natural binary width is the real logarithm ceiling used in the statement. -/
 public lemma orderFinding_targetWidth_eq_logCeiling (N : Nat) :

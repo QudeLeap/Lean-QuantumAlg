@@ -49,9 +49,9 @@ lemma hrsOneDirty_realizes (width : Nat) (constant : Fin (2 ^ width)) :
   induction width using Nat.strong_induction_on with
   | h width ih =>
       by_cases hbase : width ≤ 1
-      · rw [oneDirtyProgram, dif_pos hbase]
+      · rw [oneDirtyProgram, dite_eq_left hbase]
         exact hrsOneDirtyBase_realizes width hbase constant
-      · rw [oneDirtyProgram, dif_neg hbase]
+      · rw [oneDirtyProgram, dite_eq_right hbase]
         have hdecrease := hrsSplit_decreases width (by omega)
         exact hrsRecursiveStep_realizes width constant _ _
           (ih (lowWidth width) hdecrease.1 ((splitWord width) constant).1)

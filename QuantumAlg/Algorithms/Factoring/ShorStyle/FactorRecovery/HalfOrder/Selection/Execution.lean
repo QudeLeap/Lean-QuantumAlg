@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Packing
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Execution
 
@@ -49,22 +50,27 @@ def rightStep (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells
   let next := checkedPackStep (model := model) cells output reduced.1
   (next.1, (reduced.2, next.2))
 
-/-- The selected branch records only the instructions that really execute. -/
-def chooseArmStep (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
-    (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) :
-    (value : CShape.Value .bit) → Store ctx → Store ctx ×
-      (if value.toBool then pack (model := model) cells output else right (model := model)
-          halfPower cells output).Path
-  | .bit false, store => rightStep (model := model) halfPower cells output store
-  | .bit true, store => packStep (model := model) cells output store
-
-/-- Read the real left decision and retain the selected path in the actual branch record. -/
+/-- The real left decision selects one fixed path and its actual output Store. -/
 def chooseStep (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) (store : Store ctx) :
     Store ctx × (choose (model := model) halfPower cells output).Path :=
-  let value := store.read (.storage cells.lower.toCStorageRef)
-  let next := chooseArmStep (model := model) halfPower cells output value store
-  (next.1, ⟨value, next.2⟩)
+  Circuit.ifBitStoreRecord (.storage cells.lower.toCStorageRef)
+    (pack (model := model) cells output) (right (model := model) halfPower cells output)
+    (packStep (model := model) cells output)
+    (rightStep (model := model) halfPower cells output) store
+
+/-- The original comparison bit selects the same complete output store. -/
+lemma chooseStep_store (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
+    (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
+    (store : Store ctx) :
+    (chooseStep (model := model) halfPower cells output store).1 =
+      if (store.read (.storage cells.lower.toCStorageRef)).toBool then
+        (packStep (model := model) cells output store).1
+      else (rightStep (model := model) halfPower cells output store).1 :=
+  Circuit.ifBitStoreRecord_store (.storage cells.lower.toCStorageRef)
+    (pack (model := model) cells output) (right (model := model) halfPower cells output)
+    (packStep (model := model) cells output)
+    (rightStep (model := model) halfPower cells output) store
 
 /-- The actual first comparison feeds its real stored bit into the left-priority branch. -/
 def checkedChooseStep (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
@@ -112,22 +118,6 @@ private lemma right_execute (halfPower : CInputRef ctx (.unsignedWord (modulusBi
     Function.comp_def]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-private lemma chooseArm_execute (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
-    (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (value : CShape.Value .bit) (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (if value.toBool then pack (model := model) cells output else right (model := model) halfPower
-        cells output).execute environment Reference state =
-      state.mapClassical (fun entry => ((chooseArmStep (model := model) halfPower cells output
-          value entry.1).1,
-        (entry.2.1, (entry.2.2, (chooseArmStep (model := model) halfPower cells output value
-            entry.1).2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact right_execute halfPower cells output Reference state
-      · exact pack_execute cells output Reference state
-
 private lemma choose_execute (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
     (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (Reference : Register) {History : Type} [Fintype History]
@@ -136,16 +126,14 @@ private lemma choose_execute (halfPower : CInputRef ctx (.unsignedWord (modulusB
       state.mapClassical (fun entry => ((chooseStep (model := model) halfPower cells output
           entry.1).1,
         (entry.2.1, (entry.2.2, (chooseStep (model := model) halfPower cells output entry.1).2))))
-            := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (.storage cells.lower.toCStorageRef)
-    (fun value => if value.toBool then pack (model := model) cells output
-      else right (model := model) halfPower cells output)
-    (fun value entry =>
-      let actual := chooseArmStep (model := model) halfPower cells output value entry.1
-      ((actual.1, entry.2), actual.2))
-    (chooseArm_execute (model := model) halfPower cells output) Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+            :=
+  Circuit.execute_ifBitStoreRecord (.storage cells.lower.toCStorageRef)
+    (pack (model := model) cells output) (right (model := model) halfPower cells output)
+    environment (packStep (model := model) cells output)
+    (rightStep (model := model) halfPower cells output)
+    (fun reference {_} _ current => pack_execute cells output reference current)
+    (fun reference {_} _ current => right_execute halfPower cells output reference current)
+    Reference state
 
 private lemma checkedChoose_execute (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
     (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))

@@ -1102,17 +1102,17 @@ lemma constantScheduleBitStep_of_zeroControl_false
       else x := by
   by_cases hbit : constant.val.testBit bit.val
   · simp only [constantScheduleBitGates]
-    rw [if_pos hbit]
+    rw [ite_eq_left hbit]
     simp only [GateSpec.stepList, GateSpec.step, id_eq]
     rw [EncodedBit.cnotStep_cnotStep zeroControl (target.bit bit)
       (hzeroTarget bit)]
     simp [hbit]
   · simp only [constantScheduleBitGates]
-    rw [if_neg hbit]
+    rw [ite_eq_right hbit]
     simp only [GateSpec.stepList, GateSpec.step, id_eq]
     rw [EncodedBit.cnotStep_cnotStep control (target.bit bit)
       (hcontrolTarget bit)]
-    simp only [EncodedBit.cnotStep, hzero, Bool.false_eq_true, if_false]
+    simp only [EncodedBit.cnotStep, hzero, Bool.false_eq_true, ite_false]
     simp [hbit]
 
 /-- On the clean subspace, the recursive fixed schedule is the ordinary fold

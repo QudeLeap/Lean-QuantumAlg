@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.FixedFuel.Program
 
 /-!
@@ -53,14 +54,14 @@ lemma firstAdvanceInto_execute (refs : Refs ctx width) (Reference : Register)
       state.mapClassical (fun entry =>
         let actual := firstAdvanceStep (model := model) refs entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment)
-    (.storage refs.first.lovasz.passes.toCStorageRef)
-    (firstAdvanceArm (model := model) refs)
-    (fun flag before =>
-      let actual := firstAdvanceArmStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current =>
-      firstAdvanceArm_execute refs flag reference current) Reference state).trans ?_
+  refine (Circuit.execute_ifBitStoreRecord (.storage refs.first.lovasz.passes.toCStorageRef)
+    (firstAdvanceArm (model := model) refs (.bit true))
+    (firstAdvanceArm (model := model) refs (.bit false))
+    environment (firstAdvanceArmStep (model := model) refs (.bit true))
+    (firstAdvanceArmStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => firstAdvanceArm_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => firstAdvanceArm_execute refs (.bit false) reference current)
+    Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- The actual first phase update and Gram refresh compose in the full state. -/
@@ -134,14 +135,14 @@ lemma secondAdvanceInto_execute (refs : Refs ctx width) (Reference : Register)
       state.mapClassical (fun entry =>
         let actual := secondAdvanceStep (model := model) refs entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment)
-    (.storage refs.second.branch.lovasz.passes.toCStorageRef)
-    (secondAdvanceArm (model := model) refs)
-    (fun flag before =>
-      let actual := secondAdvanceArmStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current =>
-      secondAdvanceArm_execute refs flag reference current) Reference state).trans ?_
+  refine (Circuit.execute_ifBitStoreRecord (.storage refs.second.branch.lovasz.passes.toCStorageRef)
+    (secondAdvanceArm (model := model) refs (.bit true))
+    (secondAdvanceArm (model := model) refs (.bit false))
+    environment (secondAdvanceArmStep (model := model) refs (.bit true))
+    (secondAdvanceArmStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => secondAdvanceArm_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => secondAdvanceArm_execute refs (.bit false) reference current)
+    Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- The actual second phase update and Gram refresh compose in the full state. -/
@@ -213,14 +214,14 @@ lemma nonDoneStepInto_execute (refs : Refs ctx width) (Reference : Register)
       state.mapClassical (fun entry =>
         let actual := nonDoneStep (model := model) refs entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (phaseInput refs.machine.secondPhase)
-    (nonDoneArm (model := model) refs)
-    (fun flag before =>
-      let actual := nonDoneArmStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current =>
-      nonDoneArm_execute refs flag reference current) Reference state).trans ?_
+  refine (Circuit.execute_ifBitStoreRecord (phaseInput refs.machine.secondPhase)
+    (nonDoneArm (model := model) refs (.bit true))
+    (nonDoneArm (model := model) refs (.bit false))
+    environment (nonDoneArmStep (model := model) refs (.bit true))
+    (nonDoneArmStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => nonDoneArm_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => nonDoneArm_execute refs (.bit false) reference current)
+    Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 private lemma stepArm_execute (refs : Refs ctx width) (flag : CShape.Value .bit)
@@ -245,14 +246,14 @@ lemma stepInto_execute (refs : Refs ctx width) (Reference : Register)
       state.mapClassical (fun entry =>
         let actual := step (model := model) refs entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (phaseInput refs.machine.done)
-    (stepArm (model := model) refs)
-    (fun flag before =>
-      let actual := stepArmStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current =>
-      stepArm_execute refs flag reference current) Reference state).trans ?_
+  refine (Circuit.execute_ifBitStoreRecord (phaseInput refs.machine.done)
+    (stepArm (model := model) refs (.bit true))
+    (stepArm (model := model) refs (.bit false))
+    environment (stepArmStep (model := model) refs (.bit true))
+    (stepArmStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => stepArm_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => stepArm_execute refs (.bit false) reference current)
+    Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 set_option maxHeartbeats 800000 in

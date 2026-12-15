@@ -340,7 +340,7 @@ lemma biFlip_xCount (extra : Nat) (pivot : Fin (2 ^ (extra + 3) + 1)) :
     xCount (Addition.Gidney.biFlipGates (extra + 3) pivot) = 0 := by
   have notSmall : ¬extra + 3 ≤ 2 := by omega
   change ((Addition.Gidney.biFlipGates (extra + 3) pivot).map xMultiplicity).sum = 0
-  rw [Addition.Gidney.biFlipGates, dif_neg notSmall, Addition.Gidney.largeBiFlipGates]
+  rw [Addition.Gidney.biFlipGates, dite_eq_right notSmall, Addition.Gidney.largeBiFlipGates]
   exact (controlRightList_native_counts _ _ _ _ _ _ _).1
 
 /-- Each native CNOT in the bi-flip is an actual X of its unselected arithmetic body. -/
@@ -350,7 +350,7 @@ lemma biFlip_cCount_eq_body_xCount (extra : Nat)
       xCount (Addition.Gidney.biFlipBodyGates (extra + 3) pivot) := by
   have notSmall : ¬extra + 3 ≤ 2 := by omega
   change ((Addition.Gidney.biFlipGates (extra + 3) pivot).map cnotMultiplicity).sum = _
-  rw [Addition.Gidney.biFlipGates, dif_neg notSmall, Addition.Gidney.largeBiFlipGates]
+  rw [Addition.Gidney.biFlipGates, dite_eq_right notSmall, Addition.Gidney.largeBiFlipGates]
   exact (controlRightList_native_counts _ _ _ _ _ _ _).2.1
 
 /-- The arithmetic body contains one HRS offset and exactly one X per target bit. -/

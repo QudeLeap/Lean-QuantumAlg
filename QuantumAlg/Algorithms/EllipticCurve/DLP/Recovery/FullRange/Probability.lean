@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.FullRange.Kernel
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.FullRange.Tail
+import all QuantumAlg.Util.EllipticCurve.FullRange.StrictWindow
 
 /-!
 # Full-range ideal success mass with the zero character excluded
@@ -25,16 +26,6 @@ open scoped BigOperators
 noncomputable section
 
 variable {order : Nat} [NeZero order]
-
-/-- The strict two-phase event of one cyclic character, with the negative
-right frequency required by recovery. -/
-def characterWindow (width : Nat) (secret frequency : ZMod order) (raw : Branch width) : Prop :=
-  qpePhaseDistance width ((frequency.val : ℝ) / order) raw.1 < 1 / (2 * order) ∧
-    qpePhaseDistance width (((-secret * frequency).val : ℝ) / order) raw.2 < 1 / (2 * order)
-
-/-- The observable union of all nonzero-character strict windows. -/
-def recoverableWindow (width : Nat) (secret : ZMod order) (raw : Branch width) : Prop :=
-  ∃ frequency : ZMod order, frequency ≠ 0 ∧ characterWindow width secret frequency raw
 
 /-- One character component's actual geometric mass on an arbitrary observable. -/
 def characterEventMass (width : Nat) (secret frequency : ZMod order)
@@ -62,9 +53,9 @@ lemma characterEventMass_mono (width : Nat) (secret frequency : ZMod order)
   apply Finset.sum_le_sum
   intro raw _
   by_cases inside : first raw
-  · simp only [if_pos inside, if_pos (subset raw inside)]
+  · simp only [ite_eq_left inside, ite_eq_left (subset raw inside)]
     exact le_rfl
-  · simp only [if_neg inside]
+  · simp only [ite_eq_right inside]
     split_ifs <;> positivity
 
 omit [NeZero order] in
@@ -87,9 +78,9 @@ lemma characterWindow_mass_eq (width : Nat) (secret frequency : ZMod order) :
   · by_cases rightGood :
         qpePhaseDistance width (((-secret * frequency).val : ℝ) / order) right <
           1 / (2 * order)
-    · simp only [leftGood, rightGood, and_self, if_true]
-    · simp only [leftGood, rightGood, and_false, if_true, if_false, mul_zero]
-  · simp only [leftGood, false_and, if_false, zero_mul]
+    · simp only [leftGood, rightGood, and_self, ite_true]
+    · simp only [leftGood, rightGood, and_false, ite_true, ite_false, mul_zero]
+  · simp only [leftGood, false_and, ite_false, zero_mul]
 
 /-- Full ideal Born mass of the observable nonzero-character window union. -/
 def idealRecoverableMass (width : Nat) (seed secret : ZMod order) : ℝ := by
@@ -114,9 +105,9 @@ lemma idealRecoverableMass_eq_mixture (width : Nat) (seed secret : ZMod order) :
       apply Finset.sum_congr rfl
       intro raw _
       by_cases accepted : recoverableWindow width secret raw
-      · simpa only [if_pos accepted] using
+      · simpa only [ite_eq_left accepted] using
           idealKernel_square_sum_eq_mixture width seed secret raw.1 raw.2
-      · simp only [if_neg accepted, Finset.sum_const_zero, mul_zero]
+      · simp only [ite_eq_right accepted, Finset.sum_const_zero, mul_zero]
     _ = _ := by rw [← Finset.mul_sum, Finset.sum_comm]
 
 /-- The exact ideal full-range distribution retains 55/64 minus at most one

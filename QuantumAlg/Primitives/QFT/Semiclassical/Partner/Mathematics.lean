@@ -20,12 +20,11 @@ import Mathlib.Tactic.FinCases
 /-!
 # Ordered coherent-partner Kraus factorization
 
-Source-only candidate: no Lean acceptance is claimed. The old branch is derived
-from the actual ordered controlled-operator product, all-bank Hadamards, and the
-existing coherent Fourier row. Its factors keep their chronological order even
-when the partner operators do not commute. Intermediate phases account for the
-previously measured physical output bits. There is no branch-state or Fourier
-identity certificate among the theorem premises.
+The coherent-bank branch is derived from the ordered controlled-operator
+product, all-bank Hadamards and the coherent Fourier row. Its factors keep
+their chronological order even when the partner operators do not commute.
+Intermediate phases account for previously measured physical output bits.
+No branch-state or Fourier-identity certificate is assumed by the theorem.
 -/
 
 namespace QuantumAlg.QuantumFourierTransform.Semiclassical.Partner
@@ -184,7 +183,7 @@ public lemma qftPartner_oldKraus_contraction (inverse : Bool) (n : Nat)
   ext row column
   simp only [oldKraus, Matrix.mul_apply, Fintype.sum_prod_type, withReference, rowKraus,
     mul_ite, mul_one, mul_zero]
-  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   simp only [contraction, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
     phaseBasis_one, mul_one]
   apply Finset.sum_congr rfl

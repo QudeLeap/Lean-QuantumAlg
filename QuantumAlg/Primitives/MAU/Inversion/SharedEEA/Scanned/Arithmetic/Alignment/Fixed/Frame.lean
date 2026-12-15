@@ -43,7 +43,7 @@ private lemma words_separate (width : Nat) (left right : Fin (width + 3)) :
   have values := congrArg Fin.val same
   rw [ArithmeticRotation.bit_value, ArithmeticRotation.bit_value] at values
   have within := left.isLt
-  simp only [if_true, Bool.false_eq_true, if_false, zero_add] at values
+  simp only [ite_true, Bool.false_eq_true, ite_false, zero_add] at values
   omega
 
 /-- Both original physical words have their unchanged most-significant-first coordinate order. -/
@@ -108,7 +108,7 @@ lemma frame_mapped_operand (width displacement : Nat)
       pairPermutation width displacement index := by
     apply Fin.ext
     change FullPlacement.wireAddress _ _ (pairPermutation width displacement) index.val = _
-    exact dif_pos index.isLt
+    exact dite_eq_left index.isLt
   exact (congrArg (operandsFrame width).mappedWire appended).trans
     (congrArg (fun selected => (operandsFrame width).mappedWire
       (Fin.castAdd (operands width).complementWidth selected)) position)

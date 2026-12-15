@@ -51,14 +51,14 @@ lemma gates_step (width : Nat) (signed coefficient : Bool) (state : Data width) 
       step width signed coefficient state := by
   cases signed with
   | false =>
-      simp only [gates, Bool.false_eq_true, if_false]
+      simp only [gates, Bool.false_eq_true, ite_false]
       rw [lowGates_step]
-      simp only [lowStep, step, predicateFlip, condition, Bool.false_eq_true, if_false]
+      simp only [lowStep, step, predicateFlip, condition, Bool.false_eq_true, ite_false]
       rw [Bool.and_comm]
   | true =>
-      simp only [gates, if_true]
+      simp only [gates, ite_true]
       rw [signedGates_step]
-      simp only [signedStep, step, predicateFlip, condition, if_true]
+      simp only [signedStep, step, predicateFlip, condition, ite_true]
       rw [Bool.and_comm]
 
 /-- Compile the same physical native phase predicate without adding any quantum system. -/

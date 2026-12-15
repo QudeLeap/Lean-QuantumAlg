@@ -20,6 +20,17 @@ namespace QuantumAlg
 
 open scoped BigOperators
 
+/-- Partition a range into consecutive equal blocks, retaining each summand once. -/
+private lemma sumRangeBlocks {M : Type*} [AddCommMonoid M] (value : Nat → M)
+    (width blocks : Nat) :
+    (∑ index ∈ Finset.range (width * blocks), value index) =
+      ∑ block ∈ Finset.range blocks,
+        ∑ index ∈ Finset.range width, value (width * block + index) := by
+  induction blocks with
+  | zero => simp
+  | succ blocks inductionHypothesis =>
+      rw [Nat.mul_succ, Finset.sum_range_add, Finset.sum_range_succ, inductionHypothesis]
+
 private lemma sumFinEightOfCard {n : Nat} [inst : Fintype (Fin n)]
     {M : Type*} [AddCommMonoid M] (f : Fin n → M) (h : n = 8) :
     ∑ i, f i =

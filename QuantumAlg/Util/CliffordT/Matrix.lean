@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 public import QuantumAlg.Util.CliffordT.Embedding
-public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Matrix.Basic
 
 /-!
 # Exact two-by-two matrices over dyadic cyclotomic numbers

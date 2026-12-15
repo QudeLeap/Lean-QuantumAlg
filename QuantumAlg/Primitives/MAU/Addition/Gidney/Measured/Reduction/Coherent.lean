@@ -121,7 +121,7 @@ lemma modularWord_recordCoherent_nonzero (layout : Layout encoding width) (wide 
   have complete := recordCoherent_append physical sameWires bank.output environment
     (first ++ second ++ middle ++ fourth) final (((1 * α) * 1) * α) 1
       layout.helpersClean layout.helpersClean throughFourth finalAction fourthFrame
-  rw [modularWord, if_neg nonzero, Nat.mul_comm 2 (width - 2), pow_mul]
+  rw [modularWord, ite_eq_right nonzero, Nat.mul_comm 2 (width - 2), pow_mul]
   simpa only [one_mul, mul_one, pow_two] using complete
 
 /-- The same actual record law includes literal zero-offset identity without extra measurements. -/
@@ -134,9 +134,9 @@ lemma modularWord_recordCoherent (layout : Layout encoding width) (wide : 2 ≤ 
         (if constant = 0 then 1 else NormalizedVector.invSqrt2 ^ (2 * (width - 2)))
           layout.helpersClean := by
   by_cases zero : constant = 0
-  · rw [modularWord, if_pos zero, if_pos zero]
+  · rw [modularWord, ite_eq_left zero, ite_eq_left zero]
     exact recordCoherent_nil physical sameWires bank.output environment layout.helpersClean
-  · rw [if_neg zero]
+  · rw [ite_eq_right zero]
     exact modularWord_recordCoherent_nonzero layout wide modulus constant zero
       physical sameWires bank environment
 

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Probability
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
@@ -51,7 +52,7 @@ lemma samplerRetained_run_distribution (ctx : RuntimeCtx model.kind) {N : Nat}
         (input : Execution.OracleInput model.classicalOracles ctx Reference) :
     (run (model := model) ctx N).executionDistribution environment input =
       (input.state.toPMF input.normalized).bind (fun original =>
-        (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+        (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
           (fun value => (resultStore specification original.1 value,
             (original.2, (original.1, resultPath (model := model) ctx N original.1 value))))) := by
   let entered : State ctx Reference (model.HiddenState × Store ctx) :=
@@ -81,7 +82,7 @@ lemma samplerRetained_run_distribution (ctx : RuntimeCtx model.kind) {N : Nat}
     enteredNormalized).trans ?_)
   let finish : Store ctx × (model.HiddenState × Store ctx) → PMF (run (model := model)
       ctx N).Record := fun original =>
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
       (fun value => (resultStore specification original.1 value,
         (original.2.1, (original.2.2, resultPath (model := model) ctx N original.1 value))))
   have mapped := congrArg (fun distribution : PMF (Store ctx × (model.HiddenState × Store ctx)) =>
@@ -95,27 +96,27 @@ lemma samplerRetained_run_outputDistribution (ctx : RuntimeCtx model.kind) {N : 
     (specification : Input N) {Reference : Register}
         (input : Execution.OracleInput model.classicalOracles ctx Reference) :
     (run (model := model) ctx N).outputDistribution environment input =
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
         (outputValue specification) := by
   have mapped := congrArg (fun distribution : PMF (run (model := model) ctx N).Record =>
     distribution.map (fun record => (output ctx N).eval record.1))
       (samplerRetained_run_distribution (environment := environment)
         (model := model) ctx specification input)
   refine mapped.trans ((PMF.map_bind (input.state.toPMF input.normalized)
-    (fun original => (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+    (fun original => (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
       (fun value => (resultStore specification original.1 value,
         (original.2, (original.1, resultPath (model := model) ctx N original.1 value)))))
     (fun record => (output ctx N).eval record.1)).trans ?_)
   have independent (original : Store ctx × model.HiddenState) :
-      ((PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+      ((finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
         (fun value => (resultStore specification original.1 value,
           (original.2, (original.1, resultPath (model := model) ctx N original.1 value))))).map
             (fun record => (output ctx N).eval record.1) =
-        (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+        (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
           (outputValue specification) := by
     rw [PMF.map_comp]
     apply congrArg (fun update =>
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map update)
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map update)
     funext value
     exact samplerRetained_output_resultStore ctx specification original.1 value
   refine (congrArg (fun continuation =>

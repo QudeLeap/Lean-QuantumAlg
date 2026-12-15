@@ -6,7 +6,14 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
+import all QuantumAlg.Primitives.ShortDLP.Layout
+import all QuantumAlg.Primitives.ZReset.Bank
+import all QuantumAlg.Components.Classical.Model.BitWord.Selection
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Depth.WeightedCost
 
@@ -89,42 +96,6 @@ lemma eventEnvelope_classicalWeight (m ell width N : Nat) :
       (eventEnvelope m ell width N) = 1 := by
   simp [eventEnvelope, compiled_classicalWeight, reset_classicalWeight,
     Resource.Event.classicalOperationWeight]
-
-variable {ctx : RuntimeCtx .quantum} (m ell width : Nat)
-  (sameWires : ctx.quantumWires = (runtimeLayout m ell width).wires)
-  {shape : CShape} (parameter : CInputRef ctx shape)
-  (N : Nat) (generator target : shape.Value → (ZMod N)ˣ)
-  (cells : Fin (resultBits m ell width) → CWriteRef ctx (.finite 2))
-  (result : CWriteRef ctx (.bits (resultBits m ell width)))
-  (path : (code m ell width sameWires parameter N generator target cells result).Path)
-
-/-- Every actual path's event cardinality obeys the complete native-coordinate allowance. -/
-lemma shortDLP_runtimeRound_eventCount_le :
-    ((code m ell width sameWires parameter N generator target cells result).resourcePool
-      path).card ≤
-      eventCountBound m ell width N :=
-  (Multiset.card_le_card (shortDLP_runtimeRound_resourcePool_le
-    m ell width sameWires parameter N generator target cells result path)).trans_eq
-      (eventEnvelope_card m ell width N)
-
-/-- The same actual path obeys the modulus-independent scalar ceiling. -/
-lemma shortDLP_runtimeRound_eventCount_le_widthBound :
-    ((code m ell width sameWires parameter N generator target cells result).resourcePool
-      path).card ≤
-      eventCountWidthBound m ell width :=
-  (shortDLP_runtimeRound_eventCount_le
-    m ell width sameWires parameter N generator target cells result path).trans
-      (eventCountBound_le_widthBound m ell width N)
-
-/-- The complete native path allowance permits at most the one real packing operation. -/
-lemma shortDLP_runtimeRound_classicalWeight_le :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-      ((code m ell width sameWires parameter N generator target cells result).resourcePool path) ≤
-      1 :=
-  (ResourcePool.weightedCount_mono Resource.Event.classicalOperationWeight
-    (shortDLP_runtimeRound_resourcePool_le
-      m ell width sameWires parameter N generator target cells result path)).trans_eq
-        (eventEnvelope_classicalWeight m ell width N)
 
 end
 

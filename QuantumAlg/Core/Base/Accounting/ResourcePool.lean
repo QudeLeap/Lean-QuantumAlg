@@ -12,9 +12,11 @@ import all QuantumAlg.Core.Base.Accounting.Event
 public import Mathlib.Data.Multiset.Defs
 import Mathlib.Data.Multiset.Count
 import Mathlib.Data.Multiset.Filter
-import Mathlib.Data.Multiset.OrderedMonoid
+import Mathlib.Algebra.Order.Monoid.Multiset
 import Mathlib.Data.Multiset.Replicate
 import Mathlib.Data.Multiset.UnionInter
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Data.List.Forall2
 
 /-!
 # Strict event resource pools
@@ -62,7 +64,7 @@ public def ofList {model : ExecutionModel}
 
 Repeated coordinates add their multiplicities, a zero multiplicity is inert,
 and list order has no semantic effect. -/
-def ofCounts {model : ExecutionModel} :
+@[expose] public def ofCounts {model : ExecutionModel} :
     List (Resource.Event model × Nat) → ResourcePool model
   | [] => 0
   | entry :: entries =>
@@ -72,7 +74,7 @@ def ofCounts {model : ExecutionModel} :
 
 Multiset union retains the larger multiplicity of each identical event rather
 than adding alternative paths together. -/
-def max {model : ExecutionModel}
+@[expose] public def max {model : ExecutionModel}
     (left right : ResourcePool model) : ResourcePool model :=
   left ∪ right
 
@@ -106,7 +108,7 @@ lemma count_singleton_of_ne {model : ExecutionModel}
     {left right : Resource.Event model} (hne : left ≠ right)
     (multiplicity : Nat) :
     count left (singleton right multiplicity) = 0 := by
-  rw [count, singleton, Multiset.count_replicate, if_neg (Ne.symm hne)]
+  rw [count, singleton, Multiset.count_replicate, ite_eq_right (Ne.symm hne)]
 
 @[simp] lemma count_add {model : ExecutionModel} (event : Resource.Event model)
     (left right : ResourcePool model) :
@@ -239,6 +241,40 @@ lemma ofList_replicate {model : ExecutionModel} (count : Nat)
 lemma le_iff_count {model : ExecutionModel} {left right : ResourcePool model} :
     left ≤ right ↔ ∀ event, count event left ≤ count event right := by
   simpa [count] using (Multiset.le_iff_count (s := left) (t := right))
+
+/-- The count at any native coordinate is the sum of its literal entries. -/
+public lemma resourcePool_count_ofCounts {model : ExecutionModel}
+    (event : Resource.Event model) (entries : List (Resource.Event model × Nat)) :
+    count event (ofCounts entries) =
+      (entries.map (fun entry => if entry.1 = event then entry.2 else 0)).sum := by
+  induction entries with
+  | nil => simp only [ofCounts_nil, count_zero, List.map_nil, List.sum_nil]
+  | cons entry entries induction =>
+      simp only [ofCounts_cons, count_add, count_singleton, List.map_cons,
+        List.sum_cons, induction]
+
+/-- A literal event budget is ordered exactly by its native-coordinate sums. -/
+public lemma resourcePool_ofCounts_le_iff {model : ExecutionModel}
+    (left right : List (Resource.Event model × Nat)) :
+    ofCounts left ≤ ofCounts right ↔
+      ∀ event,
+        (left.map (fun entry => if entry.1 = event then entry.2 else 0)).sum ≤
+          (right.map (fun entry => if entry.1 = event then entry.2 else 0)).sum := by
+  simp only [le_iff_count, resourcePool_count_ofCounts]
+
+/-- Increasing listed multiplicities at the same native coordinates increases the budget. -/
+public lemma resourcePool_ofCounts_le_ofCounts {model : ExecutionModel}
+    {left right : List (Resource.Event model × Nat)}
+    (bounds : List.Forall₂
+      (fun first second => first.1 = second.1 ∧ first.2 ≤ second.2) left right) :
+    ofCounts left ≤ ofCounts right := by
+  induction bounds with
+  | nil => exact le_refl _
+  | @cons first second left right bound _ induction =>
+      rw [ofCounts_cons, ofCounts_cons]
+      apply add_le_add _ induction
+      rw [bound.1]
+      exact Multiset.replicate_mono second.1 bound.2
 
 /-- Adding coordinatewise bounds preserves the bound. -/
 lemma add_mono {model : ExecutionModel}

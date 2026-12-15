@@ -103,7 +103,8 @@ public lemma preparedVec_unused (P : KnownOrderProblem G)
     refine ⟨OrderBornBridge.fullBasis (subgroupProblem P) left right 1, ?_⟩
     rw [sourceEmbedding_fullBasis, encodeGroup_one]
     exact congrArg (Fourier.fullBasis P left right) zero.symm
-  exact (Fourier.binaryFourier_preparedVec_apply P expansion left right tail).trans (if_neg nonzero)
+  exact (Fourier.binaryFourier_preparedVec_apply P expansion left right tail).trans
+    (ite_eq_right nonzero)
 
 /-- Preparation compatibility is a full-vector identity, not only agreement of measured weights. -/
 public lemma preparedVec_extension (P : KnownOrderProblem G)
@@ -207,7 +208,8 @@ public lemma inverseQFTs_unused_entry (P : KnownOrderProblem G)
       index)
     (sourceEmbedding_fullBasis P inputLeft inputRight inputTail)).trans
       ((Fourier.binaryFourier_inverseQFTs_matrix_fullBasis P
-        left right inputLeft inputRight tail (encodeGroup P inputTail)).trans (if_neg different))
+        left right inputLeft inputRight tail (encodeGroup P inputTail)).trans
+          (ite_eq_right different))
 
 /-- The actual two-QFT operator intertwines the entire encoded subspace. -/
 public lemma inverseQFTs_intertwines (P : KnownOrderProblem G) :
@@ -230,7 +232,7 @@ public lemma inverseQFTs_intertwines (P : KnownOrderProblem G) :
   · obtain ⟨source, rfl⟩ := valid
     refine (inverseQFTs_source_entry P source column).trans ?_
     simp only [(Oracle.sourceEmbedding P).injective.eq_iff,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   · refine (inverseQFTs_unused_entry P row column valid).trans ?_
     have different : ∀ source, Oracle.sourceEmbedding P source ≠ row :=
       fun source same => valid ⟨source, same⟩

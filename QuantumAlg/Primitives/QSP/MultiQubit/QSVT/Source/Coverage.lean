@@ -662,7 +662,7 @@ lemma singularValuePolynomial_applyVec_rightVec_of_even {N L : Nat}
         block.rightVec =
       P.eval (0 : Complex) • block.rightVec := by
   unfold singularValuePolynomial evenSingularValuePolynomial
-  rw [if_pos hL]
+  rw [ite_eq_left hL]
   rw [HilbertOperator.mul_applyVec, HilbertOperator.mul_applyVec, block.right_support,
     polynomialOperator_applyVec_of_eigenvector (evenSquareQuotient P)
       ((projectedUnitaryBlock left right U).conjTranspose *
@@ -685,7 +685,7 @@ lemma singularValuePolynomial_applyVec_rightVec_of_odd {N L : Nat}
       0 := by
   unfold singularValuePolynomial oddSingularValuePolynomial
   have hnot : ¬ L % 2 = 0 := by omega
-  rw [if_neg hnot]
+  rw [ite_eq_right hnot]
   rw [HilbertOperator.mul_applyVec,
     polynomialOperator_applyVec_of_eigenvector (oddSquareQuotient P)
       ((projectedUnitaryBlock left right U).conjTranspose *
@@ -719,10 +719,9 @@ structure SourceSingularInvariantBlockAssembly {N d : Nat} {P Q : Polynomial ℂ
     SourceProjectedQSVTBlockCorrectness U left right d P
       (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)
 
-/-- Once the invariant-block assembly proves the projected block equality, it
-feeds the source-level QSVT target directly.  The remaining hard work is to
-construct the assembly from the blockwise scalar-QSP proof, not from standard
-matrix entries [GSLW19, BlockHam.tex:655-736,768-849]. -/
+/-- Extract the projected QSVT block equality from an invariant-block assembly.
+The assembly is an explicit input; this implication does not construct it from
+the blockwise scalar-QSP proof [GSLW19, BlockHam.tex:655-736,768-849]. -/
 lemma sourceProjectedQSVTBlockCorrectness_of_invariantBlockAssembly {N d : Nat}
     {P Q : Polynomial ℂ} (U : UnitaryOperator (Qubits N))
     (left right : OrthogonalProjector N)
@@ -804,9 +803,9 @@ noncomputable def sourceProjectedQSVTSpanningFamilyOfBasisSpanFamily {N d : Nat}
       (family.combination i)
   action_eq := family.action_eq
 
-/-- Convert a source invariant-vector spanning family into the global projected
-QSVT block equality.  The remaining source work is to build this family from
-`lemma:singInvDec`'s unit, nontrivial, kernel, and complement sectors. -/
+/-- A supplied invariant-vector spanning family implies the global projected
+QSVT block equality. Constructing the family from the unit, nontrivial, kernel
+and complement sectors of `lemma:singInvDec` is a separate requirement. -/
 lemma sourceProjectedQSVTBlockCorrectness_of_spanningFamily {N d : Nat}
     {P : Polynomial ℂ} (U : UnitaryOperator (Qubits N)) (left right : OrthogonalProjector N)
     (phases : List ℝ)
@@ -896,7 +895,8 @@ inductive SourceSingularInvariantLocalVector {N : Nat} (U : UnitaryOperator (Qub
 namespace SourceSingularInvariantLocalVector
 
 /-- The source input vector represented by a local block tag. -/
-def vec {N : Nat} {U : UnitaryOperator (Qubits N)} {left right : OrthogonalProjector N} :
+noncomputable def vec {N : Nat} {U : UnitaryOperator (Qubits N)}
+    {left right : OrthogonalProjector N} :
     SourceSingularInvariantLocalVector U left right -> HilbertVector (Qubits N)
   | unit block => block.rightVec
   | twoRight block => block.rightVec

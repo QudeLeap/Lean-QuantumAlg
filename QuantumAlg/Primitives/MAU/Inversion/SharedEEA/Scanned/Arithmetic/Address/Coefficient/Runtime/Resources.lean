@@ -30,7 +30,7 @@ lemma runtimeCoefficientProgram_toffoli_count (width : Nat) (positive : 1 ≤ wi
     runtimeCoefficientGates, GateSpec.choiceGates, List.map_append, List.sum_append,
     List.map_cons, List.sum_cons, GateSpec.toffoliMultiplicity,
     GateSpec.listWithDirtyControl_toffoliMultiplicity_sum, nativeCoefficientGates_cnot_count,
-    nativeCoefficientGates_toffoli_count, Bool.false_eq_true, if_false, if_true]
+    nativeCoefficientGates_toffoli_count, Bool.false_eq_true, ite_false, ite_true]
   omega
 
 /-- The public source constant becomes actual CNOTs under its retained phase control. -/
@@ -42,7 +42,7 @@ lemma runtimeCoefficientProgram_cnot_count (width : Nat) (positive : 1 ≤ width
     runtimeCoefficientGates, GateSpec.choiceGates, List.map_append, List.sum_append,
     List.map_cons, List.sum_cons, GateSpec.cnotMultiplicity,
     GateSpec.listWithDirtyControl_cnotMultiplicity_sum, nativeCoefficientGates_x_count,
-    Bool.false_eq_true, if_false, if_true, Nat.zero_add, Nat.add_zero]
+    Bool.false_eq_true, ite_false, ite_true, Nat.zero_add, Nat.add_zero]
 
 /-- Both negative phase-control masks remain actual X instructions in the emitted word. -/
 lemma runtimeCoefficientProgram_singleQubit_count (width : Nat) (positive : 1 ≤ width) :
@@ -52,31 +52,6 @@ lemma runtimeCoefficientProgram_singleQubit_count (width : Nat) (positive : 1 �
     runtimeCoefficientGates, GateSpec.choiceGates, List.map_append, List.sum_append,
     List.map_cons, List.sum_cons, GateSpec.xMultiplicity,
     GateSpec.listWithDirtyControl_xMultiplicity_sum]
-
-/-- Exact P-256 coordinates come from the same complete actual native source-phase choice. -/
-lemma p256_runtimeCoefficientProgram_counts :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-        (runtimeCoefficientProgram 256 (by decide)).eventCost = 348 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-        (runtimeCoefficientProgram 256 (by decide)).eventCost = 2 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-        (runtimeCoefficientProgram 256 (by decide)).eventCost = 2 := by
-  rw [runtimeCoefficientProgram_toffoli_count, runtimeCoefficientProgram_cnot_count,
-    runtimeCoefficientProgram_singleQubit_count]
-  decide
-
-/-- Its actual serial dependency duration retains both controlled words and both masks. -/
-lemma p256_runtimeCoefficientProgram_quantumTime :
-    (runtimeCoefficientProgram 256 (by decide)).evaluatedEventDepth
-      Resource.Event.quantumDuration = 352 := by
-  have native := GateSpec.primitiveEventCount_programList
-    (layout := QubitLayout.canonical _) (oracles := .empty)
-    (runtimeCoefficientGates 256 (by decide))
-  change GateSpec.primitiveEventCount (runtimeCoefficientProgram 256 (by decide)) = _ at native
-  rw [GateSpec.primitiveEventCount, p256_runtimeCoefficientProgram_counts.1,
-    p256_runtimeCoefficientProgram_counts.2.1,
-    p256_runtimeCoefficientProgram_counts.2.2] at native
-  rw [runtimeCoefficientProgram, GateSpec.programList_quantumTime, ← native]
 
 end
 

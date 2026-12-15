@@ -94,36 +94,39 @@ def recordedWithCellsFrom {outer : RuntimeCtx .quantum}
     (shapes : List CShape)
     (body : ∀ {inner : RuntimeCtx .quantum} (cells : Cells inner shapes), cells.Distinct →
       (innerTransport : Transport outer inner) → cells.TransportSeparated innerTransport →
-      outer.quantumWires = inner.quantumWires →
+      outer.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
         Circuit (.quantum gates oracles operations services) inner inner true)
     (actual : ∀ {inner : RuntimeCtx .quantum} (cells : Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : outer.quantumWires = inner.quantumWires),
-      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame)
+      (innerSame : outer.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame extension)
         environment) :
     RecordedInstrument.Packed
       (withCellsWithQuantumWiresFrom transport same shapes body) environment := by
   induction shapes generalizing ctx with
-  | nil => exact actual _ _ _ _ _
+  | nil => exact actual _ _ _ _ _ (WorkspacePrefix.refl ctx)
   | cons shape shapes inductionHypothesis =>
       dsimp only [withCellsWithQuantumWiresFrom]
       apply inductionHypothesis
-      intro inner cells distinct innerTransport separated innerSame
+      intro inner cells distinct innerTransport separated innerSame extension
       exact packedWorkspace inner.canonicalFreshKey shape inner.canonicalFreshKey_fresh
-        (actual _ _ _ _ _)
+        (actual _ _ _ _ _
+          (extension.underWorkspace inner.canonicalFreshKey shape inner.canonicalFreshKey_fresh))
 
 /-- Begin with the same original context, storage identity and complete ordered quantum wires. -/
 def recordedWithCells (shapes : List CShape)
     (body : ∀ {inner : RuntimeCtx .quantum} (cells : Cells inner shapes), cells.Distinct →
       (innerTransport : Transport ctx inner) → cells.TransportSeparated innerTransport →
-      ctx.quantumWires = inner.quantumWires →
+      ctx.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
         Circuit (.quantum gates oracles operations services) inner inner true)
     (actual : ∀ {inner : RuntimeCtx .quantum} (cells : Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport ctx inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : ctx.quantumWires = inner.quantumWires),
-      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame)
+      (innerSame : ctx.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame extension)
         environment) :
     RecordedInstrument.Packed (withCellsWithQuantumWires
       (model := .quantum gates oracles operations services) ctx shapes body)

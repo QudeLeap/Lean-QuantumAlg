@@ -54,10 +54,10 @@ lemma offsetGates_prefixInvariant (layout : Layout encoding width) (constant : B
   · exact offsetGates_other layout constant layout.control
       (fun index => (layout.control_target_ne index).symm) initial
   · intro index
-    simp only [Nat.not_lt_zero, if_false, Bool.xor_false]
+    simp only [Nat.not_lt_zero, ite_false, Bool.xor_false]
     exact offsetGates_target layout constant initial index
   · intro index
-    simp only [Nat.not_lt_zero, if_false, Bool.xor_false]
+    simp only [Nat.not_lt_zero, ite_false, Bool.xor_false]
     exact offsetGates_other layout constant (layout.dirty index)
       (fun target => layout.target_dirty_ne target index) initial
   · intro helper

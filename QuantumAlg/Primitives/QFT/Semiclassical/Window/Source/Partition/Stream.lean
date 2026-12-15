@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Stream
+import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Stream.Labels
 
 /-! # Contiguous positions of each original mathematical source stream -/
 

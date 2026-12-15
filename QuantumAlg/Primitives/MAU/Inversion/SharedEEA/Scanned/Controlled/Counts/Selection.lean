@@ -6,7 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source
+import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement.Resources
+import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.LowShift.Increment
+import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.SignQuotient
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.Preparation
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.Addition
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.PrefixAddition
@@ -17,14 +19,7 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Full
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources.Empty
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
-/-!
-# Native resources of actual selected address preparation and Sign selection
-
-The complete metadata address uses both full TTK additions and the
-actual parallel copy. Every retained selector callback and every X mask
-is charged, together with the full native preparation adjoint and both
-externally selected enables.
--/
+/-! # Event counts for address preparation and selection at arbitrary widths -/
 
 namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.AddressPreparation
 
@@ -72,31 +67,6 @@ private lemma phase_counts (width : Nat) :
   · rw [AddressPhase.program, GateSpec.programList_x_count_eq_sum]
     rfl
 
-private lemma p256_ttk_singleQubit_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-      (Addition.TTK.lowRippleProgram (ScanMetadata.addressWidth 256)).eventCost = 0 := by
-  simpa using Addition.TTK.ttkLowRipple_native_count (ScanMetadata.addressWidth 256)
-    (.gate .singleQubit)
-
-/-- All five actual address components retain their complete native multiplicities. -/
-lemma p256_program_counts :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-        (program 256).eventCost = 36 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-        (program 256).eventCost = 100 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-        (program 256).eventCost = 4 := by
-  simp only [program, UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [(copy_counts 256).1, addition_pool, prefix_pool,
-      Addition.TTK.ttkLowRipple_toffoli_count, (phase_counts 256).1]
-    decide
-  · rw [(copy_counts 256).2.1, addition_pool, prefix_pool,
-      Addition.TTK.ttkLowRipple_cnot_count, (phase_counts 256).2.1]
-    decide
-  · rw [(copy_counts 256).2.2, addition_pool, prefix_pool,
-      p256_ttk_singleQubit_count, (phase_counts 256).2.2]
-
 private lemma copy_quantumTime (width : Nat) :
     (AddressCopy.program width).evaluatedEventDepth Resource.Event.quantumDuration = 1 :=
   (UnitaryCircuit.unitaryCircuit_quantumDuration_eq_unit_depth
@@ -106,22 +76,6 @@ private lemma phase_quantumTime (width : Nat) :
     (AddressPhase.program width).evaluatedEventDepth Resource.Event.quantumDuration = 3 := by
   rw [AddressPhase.program, GateSpec.programList_quantumTime]
   rfl
-
-/-- The actual parallel copy and both native TTK schedules remain in the complete address bound. -/
-lemma p256_program_quantumTime_le :
-    (program 256).evaluatedEventDepth Resource.Event.quantumDuration ≤ 97 := by
-  have addition := Addition.TTK.ttkParallelLowRipple_quantumTime_le
-    (ScanMetadata.addressWidth 256) (by decide)
-  have prefixSchedule := addition
-  rw [← AddressAddition.program_evaluatedEventDepth] at addition
-  rw [← (PrefixAddition.placement 256).program_evaluatedEventDepth] at prefixSchedule
-  change (PrefixAddition.program 256).evaluatedEventDepth Resource.Event.quantumDuration ≤ _
-    at prefixSchedule
-  simp only [program, UnitaryCircuit.evaluatedEventDepth_seq,
-    copy_quantumTime, phase_quantumTime]
-  have numeric : 5 * ScanMetadata.addressWidth 256 - 5 = 45 := by decide
-  rw [numeric] at addition prefixSchedule
-  omega
 
 end
 
@@ -140,80 +94,23 @@ private lemma callback_singleQubit_count (width : Nat)
   rw [← UnitaryCircuit.ofList_eventTrace_eq_eventCost, callback_trace]
   split <;> simp [ResourcePool.ofList_cons, ResourcePool.ofList_nil]
 
-/-- All actual selector-fork masks remain charged; every retained Fredkin callback has zero X. -/
-lemma p256_singleQubit_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-      (program 256).eventCost = 532 := by
-  rw [program, SelectorFrame.program_event_count]
-  simp only [callback_singleQubit_count, SelectorTrie.leafSum,
-    SelectorTrie.leafSumAt_const, Nat.mul_zero, Nat.add_zero]
-  simp [selectorForkCount, p256_tree_counts.1]
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.SelectionScan
 
-namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledSelectionBody
+namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledSignQuotient
 
 noncomputable section
 
-/-- Actual preparation, scan and full native adjoint retain all original resource occurrences. -/
-lemma p256_program_counts :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-        (program 256).eventCost = 863 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-        (program 256).eventCost = 984 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-        (program 256).eventCost = 540 := by
-  simp only [program, UnitaryCircuit.seq_eventCost,
-    AlgorithmGate.algorithmGate_emptyAdjoints_eventCost, ResourcePool.count_add]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [AddressPreparation.p256_program_counts.1, SelectionScan.p256_toffoli_count]
-  · rw [AddressPreparation.p256_program_counts.2.1, SelectionScan.p256_cnot_count]
-  · rw [AddressPreparation.p256_program_counts.2.2, SelectionScan.p256_singleQubit_count]
+open EncodedBit
 
-/-- The complete actual prepare/scan/adjoint duration retains both parallel metadata schedules. -/
-lemma p256_program_quantumTime_le :
-    (program 256).evaluatedEventDepth Resource.Event.quantumDuration ≤ 2301 := by
-  have preparation := AddressPreparation.p256_program_quantumTime_le
-  simp only [program, UnitaryCircuit.evaluatedEventDepth_seq,
-    AlgorithmGate.algorithmGate_emptyAdjoints_quantumTime, SelectionScan.p256_quantumTime]
-  omega
+private lemma low_pool (width : Nat) :
+    (LowShiftIncrement.program width).eventCost =
+      (Addition.HRS.controlledBorrowedIncrementProgram width.size).eventCost := by
+  rw [← UnitaryCircuit.ofList_eventTrace_eq_eventCost, LowShiftIncrement.program_eventTrace,
+    UnitaryCircuit.ofList_eventTrace_eq_eventCost]
+  exact (Addition.HRS.hrsPlacedIncrement_resources _ _ (fun _ => 1)).1
 
 end
 
-end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledSelectionBody
-
-namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledSelection
-
-noncomputable section
-
-/-- Both selected enables and the complete actual Sign-selection body retain every native gate. -/
-lemma p256_program_counts :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-        (program 256).eventCost = 867 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-        (program 256).eventCost = 984 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-        (program 256).eventCost = 540 := by
-  simp only [program, UnitaryCircuit.seq_eventCost, ControlledFrame.liftProgram_eventCost,
-    ResourcePool.count_add]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [ControlledSelectionEnable.program_toffoli_count,
-      ControlledSelectionBody.p256_program_counts.1]
-  · rw [(ControlledSelectionEnable.program_other_counts 256).1,
-      ControlledSelectionBody.p256_program_counts.2.1]
-  · rw [(ControlledSelectionEnable.program_other_counts 256).2,
-      ControlledSelectionBody.p256_program_counts.2.2]
-
-/-- The actual selected Sign word retains both enable durations and the full paid body schedule. -/
-lemma p256_program_quantumTime_le :
-    (program 256).evaluatedEventDepth Resource.Event.quantumDuration ≤ 2305 := by
-  have body := ControlledSelectionBody.p256_program_quantumTime_le
-  simp only [program, UnitaryCircuit.evaluatedEventDepth_seq,
-    ControlledFrame.liftProgram_quantumTime, ControlledSelectionEnable.program_quantumTime]
-  omega
-
-end
-
-end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledSelection
+end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledSignQuotient

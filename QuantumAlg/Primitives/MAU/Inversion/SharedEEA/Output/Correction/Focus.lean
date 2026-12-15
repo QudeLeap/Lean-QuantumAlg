@@ -87,7 +87,7 @@ lemma step_value (modulus : Nat) (iteration helper : Bool)
   cases iteration with
   | false =>
     change (Nat.FixedWidth.biFlipWordOutput (reflectionPivot modulus) word).val = _
-    simp only [Nat.FixedWidth.biFlipWordOutput, Nat.FixedWidth.biFlip, if_pos below]
+    simp only [Nat.FixedWidth.biFlipWordOutput, Nat.FixedWidth.biFlip, ite_eq_left below]
     change modulus + 1 - (word.val + 1) = modulus - word.val
     omega
   | true => rfl

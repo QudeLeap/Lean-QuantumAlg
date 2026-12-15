@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Execution.State.Requirement
+public import QuantumAlg.Util.Entrypoint.Bootstrap
 public import QuantumAlg.Core.Algorithm.AlgorithmRun
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
@@ -37,7 +38,7 @@ public structure ProbabilityLowerBound where
   /-- A success requirement cannot exceed total probability. -/
   le_one : value ≤ 1
 
-/-- Independently supplied native event and live-storage limits. -/
+/-- Independently supplied native event, live-storage and static syntax-size limits. -/
 public structure ResourceBudget (model : ExecutionModel) where
   /-- A separate bound at each declaration-owned native event coordinate. -/
   events : ResourcePool model
@@ -45,6 +46,8 @@ public structure ResourceBudget (model : ExecutionModel) where
   resident : SpacePool model.kind
   /-- Peak live storage whose declared role is auxiliary. -/
   auxiliary : SpacePool model.kind
+  /-- Independent upper bound for all stored branches and internal unitary syntax. -/
+  codeSize : Nat
 
 /-- An implementation-independent contract on exact input and output contexts. -/
 public structure Problem (model : ExecutionModel) (pre post : RuntimeCtx model.kind)
@@ -63,7 +66,7 @@ public structure Problem (model : ExecutionModel) (pre post : RuntimeCtx model.k
   successLB : model.Environment → Witness → ProbabilityLowerBound
   /-- Pure, mixed, marginal, joint or dirty state obligations on actual final observations. -/
   states : model.Environment → Witness → List (StateRequirement pre post)
-  /-- Explicit native event and space limits supplied by the specification. -/
+  /-- Explicit native event, space and static syntax-size limits supplied by the specification. -/
   resources : ResourceBudget model
   /-- Independent bound on the complete actual execution's quantum computation time. -/
   quantumTimeLimit : Nat

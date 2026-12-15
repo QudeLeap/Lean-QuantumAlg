@@ -61,8 +61,7 @@ def guardedRemainder {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (first second : CWriteRef ctx (.unsignedWord width))
     (zero : CInputRef ctx (.unsignedWord width)) (active : CWriteRef ctx .bit) :
     Circuit model ctx ctx :=
-  .branch (cellRead active) (fun value =>
-    if value.toBool then scopedRemainder (model := model) first second zero active else .id ctx)
+  .ifBit (cellRead active) (scopedRemainder (model := model) first second zero active) (.id ctx)
 
 /-- Initialize, execute the public Euclidean schedule, then copy the final previous word. -/
 def scheduledBody {model : ExecutionModel} [BitWord.Selected model]
@@ -124,13 +123,10 @@ lemma gcdGuardedRemainder_eventTrace {model : ExecutionModel} [BitWord.Selected 
     (zero : CInputRef ctx (.unsignedWord width)) (active : CWriteRef ctx .bit)
     (path : (guardedRemainder (model := model) first second zero active).Path) :
     (guardedRemainder (model := model) first second zero active).eventTrace path =
-      if path.1.toBool then remainderEvents model width else [] := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact gcdScopedRemainder_eventTrace first second zero active path
+      if Sum.isLeft path then remainderEvents model width else [] := by
+  cases path with
+  | inl selected => exact gcdScopedRemainder_eventTrace first second zero active selected
+  | inr selected => rfl
 
 end
 

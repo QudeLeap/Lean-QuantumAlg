@@ -961,11 +961,11 @@ lemma straightforwardOutputBitGates_fst_testBit (n : Nat)
   simp only [Fin.val_succ] at hflip
   by_cases heq : observed = bit.succ
   · subst observed
-    simp only [if_pos]
+    simp only [ite_eq_left]
     cases hcarry : straightforwardCarryToggle n constant state.1 bit <;>
       cases hconstant : constant.val.testBit bit.succ.val <;>
       simp [hflip]
-  · simp only [if_neg heq]
+  · simp only [ite_eq_right heq]
     split
     · exact EncodedBit.get_flip_of_wire_ne
         (straightforwardTargetBit n bit.succ)
@@ -1039,7 +1039,7 @@ lemma straightforwardHighGates_fst_testBit (n : Nat)
       rw [show straightforwardHighGates n constant 0 hcount = [] by rfl]
       change state.1.val.testBit observed.val =
         if 0 < observed.val ∧ observed.val ≤ 0 then _ else _
-      rw [if_neg houtside]
+      rw [ite_eq_right houtside]
   | succ count ih =>
       let top : Fin n := ⟨count, by omega⟩
       let afterTop := EncodedBit.GateSpec.stepList
@@ -1051,10 +1051,10 @@ lemma straightforwardHighGates_fst_testBit (n : Nat)
       rw [EncodedBit.GateSpec.stepList_append]
       rw [ih (by omega) afterTop]
       by_cases hinside : 0 < observed.val ∧ observed.val ≤ count
-      · rw [if_pos hinside]
+      · rw [ite_eq_left hinside]
         have houter : 0 < observed.val ∧ observed.val ≤ count + 1 :=
           ⟨hinside.1, by omega⟩
-        rw [if_pos houter]
+        rw [ite_eq_left houter]
         apply word_add_testBit_congr_left_of_testBit_eq_le
         intro inputBit hinputBit
         let selected : Fin n.succ := ⟨inputBit, by omega⟩
@@ -1064,18 +1064,18 @@ lemma straightforwardHighGates_fst_testBit (n : Nat)
           omega
         have hread := straightforwardOutputBitGates_fst_testBit n constant
           top state selected
-        simpa [afterTop, if_neg hselected] using hread
-      · rw [if_neg hinside]
+        simpa [afterTop, ite_eq_right hselected] using hread
+      · rw [ite_eq_right hinside]
         by_cases htop : observed.val = count + 1
         · have hselected : observed = top.succ := by
             apply Fin.ext
             simpa [top] using htop
           have houter : 0 < observed.val ∧ observed.val ≤ count + 1 := by
             omega
-          rw [if_pos houter]
+          rw [ite_eq_left houter]
           have hread := straightforwardOutputBitGates_fst_testBit n constant
             top state observed
-          rw [hread, if_pos hselected]
+          rw [hread, ite_eq_left hselected]
           simpa [straightforwardCarryToggle, top, Fin.val_succ, htop,
             Bool.xor_assoc, Bool.xor_comm, Bool.xor_left_comm,
             Nat.BinaryArithmetic.natAddCarry_comm] using
@@ -1084,14 +1084,14 @@ lemma straightforwardHighGates_fst_testBit (n : Nat)
         · have houter :
               ¬(0 < observed.val ∧ observed.val ≤ count + 1) := by
             omega
-          rw [if_neg houter]
+          rw [ite_eq_right houter]
           have hselected : observed ≠ top.succ := by
             apply Fin.ne_of_val_ne
             dsimp [top]
             omega
           have hread := straightforwardOutputBitGates_fst_testBit n constant
             top state observed
-          simpa [afterTop, if_neg hselected] using hread
+          simpa [afterTop, ite_eq_right hselected] using hread
 
 /-- The final low-bit layer is a single known X gate exactly when the
 least-significant constant bit is set. -/
@@ -1134,17 +1134,17 @@ lemma straightforwardLowGates_fst_testBit (n : Nat)
       (EncodedBit.get_flip_self (straightforwardTargetBit n 0) state)
   unfold straightforwardLowGates
   by_cases hconstant : constant.val.testBit 0
-  · rw [if_pos hconstant]
+  · rw [ite_eq_left hconstant]
     simp only [EncodedBit.GateSpec.stepList, EncodedBit.GateSpec.step, id_eq]
     by_cases hzero : observed = 0
     · subst observed
       simp [hconstant, hflip]
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
       exact EncodedBit.get_flip_of_wire_ne
         (straightforwardTargetBit n 0)
         (straightforwardTargetBit n observed)
         (straightforwardTargetBit_wire_ne n (Ne.symm hzero)) state
-  · rw [if_neg hconstant]
+  · rw [ite_eq_right hconstant]
     simp [EncodedBit.GateSpec.stepList, hconstant]
 
 /-- Literal HRS Fig. 2/3 gate schedule: process high bits first so each
@@ -1414,15 +1414,15 @@ lemma straightforwardGates_step (n : Nat)
     intro observed
     rw [straightforwardLowGates_fst_testBit]
     by_cases hzero : observed = 0
-    · rw [if_pos hzero]
+    · rw [ite_eq_left hzero]
       subst observed
       rw [straightforwardHighGates_fst_testBit]
-      rw [if_neg (by simp : ¬(0 < (0 : Fin n.succ).val ∧
+      rw [ite_eq_right (by simp : ¬(0 < (0 : Fin n.succ).val ∧
         (0 : Fin n.succ).val ≤ n))]
       simpa [Nat.BinaryArithmetic.natAddCarry] using
         (PlainAdder.Schedule.PowerOfTwo.word_add_val_testBit_eq_xor3
           n.succ constant state.1 0).symm
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
       rw [straightforwardHighGates_fst_testBit]
       have hpositive : 0 < observed.val := by
         have hval : observed.val ≠ 0 := by
@@ -1430,7 +1430,7 @@ lemma straightforwardGates_step (n : Nat)
           exact hzero (Fin.ext h)
         omega
       have hle : observed.val ≤ n := by omega
-      rw [if_pos ⟨hpositive, hle⟩]
+      rw [ite_eq_left ⟨hpositive, hle⟩]
   · rw [straightforwardLowGates_snd]
     exact straightforwardHighGates_snd n constant n le_rfl state
 

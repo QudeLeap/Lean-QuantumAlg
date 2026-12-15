@@ -188,7 +188,7 @@ noncomputable def overparamWitness :
     rw [Matrix.submatrix_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
     by_cases hij : i = j
     · subst hij; simp [Fin.val_castSucc]
-    · rw [if_neg hij, if_neg (mt Fin.castSucc_inj.mp hij)]
+    · rw [ite_eq_right hij, ite_eq_right (mt Fin.castSucc_inj.mp hij)]
 
 /-- The witness attains **positive** saturated rank: `R = 1 > 0`. -/
 lemma overparamWitness_saturatedRank_pos (μ : overparamWitness.ι) :

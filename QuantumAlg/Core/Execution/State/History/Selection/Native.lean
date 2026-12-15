@@ -41,8 +41,8 @@ lemma selectClassical_kernelChoice {C Outcome D : Type}
   rintro ⟨value, outcome⟩
   apply DensityOperator.ext
   by_cases same : read value = selected
-  · simp only [selectClassical_block, same, if_true, kernelChoice_block_matrix]
-  · simp only [selectClassical_block, same, if_false, kernelChoice_block_matrix,
+  · simp only [selectClassical_block, same, ite_true, kernelChoice_block_matrix]
+  · simp only [selectClassical_block, same, ite_false, kernelChoice_block_matrix,
       DensityOperator.zero_matrix, smul_zero]
 
 /-- Joint classical and quantum coordinates preserve the corresponding complete fiber. -/

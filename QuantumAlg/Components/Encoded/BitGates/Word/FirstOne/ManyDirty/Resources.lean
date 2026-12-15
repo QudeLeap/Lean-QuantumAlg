@@ -37,9 +37,9 @@ private lemma borrowedAnd_events {Data : Type} {encoding : BinaryLabelEncoding D
   constructor
   · rw [List.length_map]
     by_cases empty : tail = 0
-    · rw [Word.ZeroTestLayout.borrowedAndGates, if_pos empty, if_pos empty]
+    · rw [Word.ZeroTestLayout.borrowedAndGates, ite_eq_left empty, ite_eq_left empty]
       rfl
-    · rw [Word.ZeroTestLayout.borrowedAndGates, if_neg empty, if_neg empty]
+    · rw [Word.ZeroTestLayout.borrowedAndGates, ite_eq_right empty, ite_eq_right empty]
       exact Word.ZeroTestLayout.dirtyConjunctionGates_length layout (Nat.pos_of_ne_zero empty)
   · intro event member
     obtain ⟨gate, present, rfl⟩ := List.mem_map.mp member
@@ -75,11 +75,11 @@ lemma manyDirtyTest_events (labels : List (Fin count)) (unique : labels.Nodup)
         borrowedAnd_events, List.reverse_replicate]
       by_cases empty : rest.length = 0
       · simp only [manyDirtyTrace, List.length_cons, empty, Nat.zero_add, Nat.one_ne_zero,
-          if_false, if_true]
+          ite_false, ite_true]
       · have nonzero : rest.length + 1 ≠ 0 := by omega
         have notOne : rest.length + 1 ≠ 1 := by omega
-        simp only [manyDirtyTrace, List.length_cons, if_neg nonzero, if_neg notOne,
-          if_neg empty, Nat.add_sub_cancel]
+        simp only [manyDirtyTrace, List.length_cons, ite_eq_right nonzero, ite_eq_right notOne,
+          ite_eq_right empty, Nat.add_sub_cancel]
 
 /-- All exact native coordinates come from the same full actual bank-restoring encoder. -/
 lemma manyDirtyEncoder_eventCost (height : Nat) (capacity : count ≤ 2 ^ height)

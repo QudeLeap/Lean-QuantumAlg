@@ -84,8 +84,8 @@ lemma cnotStep_flip_control (control target : EncodedBit encoding) (state : Data
   unfold cnotStep
   rw [EncodedBit.get_flip_self]
   cases value : control.get state
-  · simp only [Bool.not_false, Bool.false_eq_true, if_true, if_false]
-  · simp only [Bool.not_true, Bool.false_eq_true, if_true, if_false]
+  · simp only [Bool.not_false, Bool.false_eq_true, ite_true, ite_false]
+  · simp only [Bool.not_true, Bool.false_eq_true, ite_true, ite_false]
     rw [EncodedBit.flip_comm control target, EncodedBit.flip_flip]
 
 

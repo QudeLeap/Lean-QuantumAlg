@@ -6,11 +6,12 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Distribution
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Moments.Sampled
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit
 import all QuantumAlg.Util.PMF.FiniteWeights
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 
 /-!
 # Exact finite weights of the original complete batch PMF
@@ -42,7 +43,7 @@ lemma nativeBatch_sourceDistribution_weighted {N : Nat} (input : Input N)
   rw [PMF.sum_bind_toReal_mul]
   apply Finset.sum_congr rfl
   intro source _
-  rw [PMF.sum_map_toReal_mul, PMF.uniformOfFintype_apply, Fintype.card_fin,
+  rw [PMF.sum_map_toReal_mul, finiteUniformPMF_apply, Fintype.card_fin,
     ENNReal.toReal_inv, ENNReal.toReal_natCast, Complex.ofReal_inv]
   have sourceLaw : selectedOutcomePMF (parameterValue input source) =
       (ShortDLP.measurement (ShortDLP.CompiledMAU.registerParameters
@@ -51,7 +52,7 @@ lemma nativeBatch_sourceDistribution_weighted {N : Nat} (input : Input N)
           (arithmeticBits N) N (parameterUnit (parameterValue input source))
           (parameterTarget (parameterValue input source))) := by
     unfold selectedOutcomePMF
-    rw [dif_pos (show 1 < N ∧ N < 2 ^ arithmeticBits N from
+    rw [dite_eq_left (show 1 < N ∧ N < 2 ^ arithmeticBits N from
       ⟨input.modulus_gt_one, modulus_lt_arithmeticCapacity N⟩)]
     exact (ShortDLP.CompiledMAU.outcomePMF_eq_ideal
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N

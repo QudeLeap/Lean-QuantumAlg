@@ -57,7 +57,7 @@ private lemma selected_mass {C : Type} [Fintype C] {R : Register}
   apply Finset.sum_congr rfl
   intro value _
   by_cases selected : read value = flag <;>
-    simp only [selected, if_true, if_false, Effect.weight_one, Effect.weight_zero]
+    simp only [selected, ite_true, ite_false, Effect.weight_one, Effect.weight_zero]
 
 private lemma storedWeight_seq {model : ExecutionModel} {environment : model.Environment}
     {origin middle final : RuntimeCtx model.kind}
@@ -143,7 +143,7 @@ private lemma execute_gated_weight {model : ExecutionModel} {environment : model
     intro flag
     exact gated_weight_supported _ readOutput flag wanted effects
       (preserves _ flag (selected_supported state readInput flag))
-  simp only [summands, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [summands, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 private lemma sampleUnderPersistent_acceptance_effectWeight
     {model : ExecutionModel} {environment : model.Environment} {ctx : RuntimeCtx model.kind}

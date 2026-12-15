@@ -62,9 +62,9 @@ private lemma postQueryCoefficient_selectedPointLabel (I : ECDLPInstance E)
   classical
   unfold postQueryCoefficient
   by_cases rightRange : right.val < I.subgroupOrder
-  · simp only [rightRange, if_true, dite_true]
+  · simp only [rightRange, ite_true, dite_true]
     by_cases leftRange : left.val < I.subgroupOrder
-    · simp only [leftRange, if_true]
+    · simp only [leftRange, ite_true]
       have pointEquality :
           selectedPointLabel I index =
             pointLabel ((problem I).toSourceScope.oracleMultiplier left.val right.val) ↔
@@ -90,8 +90,8 @@ private lemma postQueryCoefficient_selectedPointLabel (I : ECDLPInstance E)
         intro same
         exact leftRange (same ▸
           (fiberLeft (problem I) input index ⟨right.val, rightRange⟩).isLt)
-      simp only [leftRange, if_false, different]
-  · simp only [rightRange, if_false, dite_false]
+      simp only [leftRange, ite_false, different]
+  · simp only [rightRange, ite_false, dite_false]
 
 /-- The intrinsic source amplitude is the original hidden-line fiber sum. -/
 public lemma sourceAmplitude_selectedPointLabel_eq_sum (I : ECDLPInstance E)

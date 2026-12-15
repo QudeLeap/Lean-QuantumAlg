@@ -24,7 +24,7 @@ lemma xgcdRun_of_stopped (fuel : Nat) (state : State) (stopped : state.first = 0
     run fuel state = state := by
   cases fuel with
   | zero => rfl
-  | succ fuel => simp only [run, if_pos stopped]
+  | succ fuel => simp only [run, ite_eq_left stopped]
 
 /-- Splitting the original fuel schedule composes the same terminating mathematical run. -/
 lemma xgcdRun_add (first second : Nat) (state : State) :
@@ -33,9 +33,9 @@ lemma xgcdRun_add (first second : Nat) (state : State) :
   | zero => simp only [Nat.zero_add, run]
   | succ first ih =>
       by_cases stopped : state.first = 0
-      · simp only [Nat.succ_add, run, if_pos stopped]
+      · simp only [Nat.succ_add, run, ite_eq_left stopped]
         exact (xgcdRun_of_stopped second state stopped).symm
-      · simp only [Nat.succ_add, run, if_neg stopped]
+      · simp only [Nat.succ_add, run, ite_eq_right stopped]
         exact ih (step state)
 
 /-- One additional public slot advances precisely when the current prefix is still active. -/
@@ -56,13 +56,13 @@ lemma xgcdRun_prefix_mem (fuel index : Nat) (state : State) (within : index ≤ 
   | succ fuel ih =>
       by_cases stopped : state.first = 0
       · rw [xgcdRun_of_stopped index state stopped]
-        simp only [path, if_pos stopped, run, List.nil_append, List.mem_singleton]
+        simp only [path, ite_eq_left stopped, run, List.nil_append, List.mem_singleton]
       · cases index with
         | zero =>
-            simp only [run, path, if_neg stopped, List.cons_append,
+            simp only [run, path, ite_eq_right stopped, List.cons_append,
               List.mem_cons, true_or]
         | succ index =>
-            simp only [run, path, if_neg stopped, List.cons_append]
+            simp only [run, path, ite_eq_right stopped, List.cons_append]
             exact List.mem_cons_of_mem state (ih index (step state) (by omega))
 
 /-- A genuine next update with available fuel is another state of the same original trajectory. -/
@@ -70,7 +70,7 @@ lemma xgcdStep_run_mem (fuel index : Nat) (state : State) (within : index < fuel
     (active : (run index state).first ≠ 0) :
     step (run index state) ∈ path fuel state ++ [run fuel state] := by
   have member := xgcdRun_prefix_mem fuel (index + 1) state (by omega)
-  rw [xgcdRun_succ_last, if_neg active] at member
+  rw [xgcdRun_succ_last, ite_eq_right active] at member
   exact member
 
 /-- Every prefix of the original width-derived run lies in its original coefficient-bound domain. -/

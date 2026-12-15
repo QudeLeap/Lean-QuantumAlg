@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Result
 import all QuantumAlg.Core.Execution.Classical.Predicate
@@ -36,7 +37,7 @@ noncomputable section
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 variable (ctx : RuntimeCtx .quantum) (N : Nat) (count : Nat)
-  (original : NativeFactorScan.Cells ctx N)
+  (original : LegacyScan.Cells ctx N)
   (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
 
 /-- Exact encoding of the actual incoming success bit and selected word.
@@ -45,7 +46,7 @@ variable (ctx : RuntimeCtx .quantum) (N : Nat) (count : Nat)
 **Output.** The incoming success latch encoded in the existing optional result
 cell; every original live entry and borrowed observation is retained.
 **Resource budget.** One width-indexed native option pack, unchanged complete
-resident and auxiliary contexts, and unit dependency depth one.
+resident and auxiliary contexts, unit dependency depth one, and one static instruction.
 **Success.** The independently specified incoming latch encoding is returned
 with probability one, including an absent latch.
 **Source.** The closed `CShape.packOption` semantics and original actual
@@ -56,7 +57,7 @@ def packProblem : Problem (executionModel N) (context ctx N count) (context ctx 
   Witness := Unit
   valid := fun _ _ _ => True
   initialization := fun _ _ _ => True
-  accepts := fun _ _ before output => output = NativeFactorScan.latchValue
+  accepts := fun _ _ before output => output = LegacyScan.latchValue
     (cells ctx N count original) before
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => []
@@ -65,7 +66,8 @@ def packProblem : Problem (executionModel N) (context ctx N count) (context ctx 
         (BitWord.selectedCoordinate (execution := executionModel N)
           (.nominalEncoding (.packOption (modulusBits N)))))
       resident := (context ctx N count).residentSpace
-      auxiliary := (context ctx N count).auxiliarySpace }
+      auxiliary := (context ctx N count).auxiliarySpace
+      codeSize := 1 }
   quantumTimeLimit := 1
 
 /-- Observe the actual sole terminal destination while retaining its complete live manifest. -/
@@ -78,7 +80,7 @@ def packAlgorithm : Algorithm (executionModel N) (context ctx N count) (context 
 private def packRecord (entry : Store (context ctx N count) × (executionModel N).HiddenState) :
     (packAlgorithm ctx N count original result).run.Record :=
   let actual := BitWord.instructionStep (execution := executionModel N)
-    (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result)) entry.1
+    (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result)) entry.1
   (actual.1, (entry.2, (entry.1, actual.2)))
 
 variable {environment : (executionModel N).Environment}
@@ -90,7 +92,7 @@ private lemma pack_execute {Reference : Register}
       state.mapClassical (packRecord ctx N count original result) := by
   unfold AlgorithmRun.execute
   change (BitWord.instruction (execution := executionModel N)
-    (NativeFactorScan.packOp (cells ctx N count original)
+    (LegacyScan.packOp (cells ctx N count original)
       (liftWrite ctx N count result))).execute environment Reference
         (state.mapClassical (fun value => (value.1, (value.2, value.1)))) = _
   rw [BitWord.bitWord_instruction_execute]
@@ -102,7 +104,7 @@ private lemma pack_relational {Reference : Register}
       (context ctx N count) Reference) :
     (packAlgorithm ctx N count original result).relationalDistribution environment entered =
       (entered.state.toPMF entered.normalized).map (fun entry =>
-        (entry.1, NativeFactorScan.latchValue (cells ctx N count original) entry.1)) := by
+        (entry.1, LegacyScan.latchValue (cells ctx N count original) entry.1)) := by
   have mapped : (packAlgorithm ctx N count original result).run.executionDistribution environment
       entered = (entered.state.toPMF entered.normalized).map
         (packRecord ctx N count original result) := by
@@ -121,10 +123,10 @@ private lemma pack_relational {Reference : Register}
   rw [mapped, PMF.map_comp]
   apply congrArg ((entered.state.toPMF entered.normalized).map)
   funext entry
-  exact congrArg (Prod.mk entry.1) (NativeFactorScan.pack_result
+  exact congrArg (Prod.mk entry.1) (LegacyScan.pack_result
     (cells ctx N count original) (liftWrite ctx N count result) entry.1)
 
-/-- The original paid pack satisfies all seven independent classical protocol obligations. -/
+/-- The paid pack satisfies the original protocol and the independent static bound. -/
 lemma pack_solves : (packAlgorithm ctx N count original result).Solves
     (packProblem ctx N count original) := by
   constructor
@@ -140,23 +142,24 @@ lemma pack_solves : (packAlgorithm ctx N count original result).Solves
     intro reference history _ state
     exact Circuit.borrowedRestored_classical (environment := environment)
       (BitWord.selectedApplication (execution := executionModel N)
-        (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result)))
+        (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result)))
       state
   · intro _environment _witness _Reference _entered _valid _admitted path _supported
     exact le_rfl
   · intro _environment _witness _Reference _entered _valid _admitted path _supported
     exact (Circuit.peakResidentSpace_classical (model := executionModel N)
       (BitWord.selectedApplication (execution := executionModel N)
-        (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result)))
+        (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result)))
       path).le
   · intro _environment _witness _Reference _entered _valid _admitted path _supported
     exact (Circuit.peakAuxiliarySpace_classical (model := executionModel N)
       (BitWord.selectedApplication (execution := executionModel N)
-        (NativeFactorScan.packOp (cells ctx N count original) (liftWrite ctx N count result)))
+        (LegacyScan.packOp (cells ctx N count original) (liftWrite ctx N count result)))
       path).le
   · intro _environment _witness _Reference _entered _valid _admitted path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_rfl
+  · exact le_rfl
 
 /-- The actual sole pack emits only its genuine classical encoding event. -/
 lemma pack_onlyClassical : Circuit.IsClassical (pack ctx N count original result) := by

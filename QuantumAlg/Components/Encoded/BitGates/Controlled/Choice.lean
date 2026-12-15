@@ -53,12 +53,12 @@ lemma choiceGates_step (control work : EncodedBit encoding)
     (control.flip state), get_flip_self]
   cases selected : control.get state with
   | false =>
-      simp only [Bool.not_false, if_true]
+      simp only [Bool.not_false, ite_true]
       rw [stepList_flip_comm_of_bitDisjoint first control firstControl, flip_flip,
         listWithDirtyControl_step, stepList_get_of_bitDisjoint first control firstControl, selected]
       rfl
   | true =>
-      simp only [Bool.not_true, Bool.false_eq_true, if_false]
+      simp only [Bool.not_true, Bool.false_eq_true, ite_false]
       rw [flip_flip, listWithDirtyControl_step, selected]
       rfl
 

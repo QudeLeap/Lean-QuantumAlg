@@ -7,6 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
+import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual chronological Store and native paths of retained adder outcomes
@@ -54,11 +56,18 @@ def actualRecord (physical : QubitLayout encoding.width)
   match instruction with
   | .native _ => fun _ => (store, ())
   | .vent target record => fun outcome =>
-      (store.write (finiteOutput
+      let located := finiteOutput
         (EncodedBit.MeasuredUncompute.placedWire_qubit target physical ctx sameWires)
-        (output record)) (.finite outcome), ((), (outcome, ⟨.finite outcome, ()⟩)))
-  | .phase _ record => fun _ =>
-      (store, ⟨store.read (.storage (output record).toCStorageRef), ()⟩)
+        (output record)
+      (store.write located (.finite outcome), ((), (outcome,
+        Circuit.finiteSelectedPath (oracles := oracles) (allowAllocation := false)
+          (operations := operations) (classicalOracles := services) (.storage located.toCStorageRef)
+          (EncodedBit.MeasuredUncompute.placedCorrection target physical ctx sameWires) outcome)))
+  | .phase target record => fun _ =>
+      let input := CInputRef.storage (output record).toCStorageRef
+      (store, Circuit.finiteSelectedPath (oracles := oracles) (allowAllocation := false)
+        (operations := operations) (classicalOracles := services) input
+        (placedPhaseProgram physical sameWires target) (store.read input).toFin)
 
 /-- Exactly the physical outcomes of the supplied native instruction word, in source order. -/
 def WordOutcomes (physical : QubitLayout encoding.width)

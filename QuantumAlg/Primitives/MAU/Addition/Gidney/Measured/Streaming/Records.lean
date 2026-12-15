@@ -47,9 +47,9 @@ lemma streamingRows_ventIndices (layout : Layout encoding width) (wide : 2 ≤ w
       intro bounded
       rw [streamingRows, ventIndices_append, ih (by omega), streamingStep_ventIndices]
       cases count with
-      | zero => rw [dif_neg (by omega : ¬ 0 < 0)]; rfl
+      | zero => rw [dite_eq_right (by omega : ¬ 0 < 0)]; rfl
       | succ count =>
-          rw [dif_pos (Nat.succ_pos count), List.ofFn_succ', List.concat_eq_append]
+          rw [dite_eq_left (Nat.succ_pos count), List.ofFn_succ', List.concat_eq_append]
           rfl
 
 /-- The actual full stream writes all existing record cells exactly once in their original order. -/

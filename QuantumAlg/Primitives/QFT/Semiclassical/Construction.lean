@@ -7,12 +7,12 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Execution.Circuit
+public import QuantumAlg.Core.Execution.Selected.FiniteUnitary
 public import QuantumAlg.Core.Execution.Interpret
 public import QuantumAlg.Components.Gates.Construction
 public import QuantumAlg.Components.Gates.PhaseOperator
 public import QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Core.Execution.Circuit
-import all QuantumAlg.Core.Execution.Selected.Unitary
 import all QuantumAlg.Core.Execution.Store
 import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.PhaseOperator
@@ -77,8 +77,8 @@ public def feedbackCode (inverse : Bool) {n : Nat}
     (qubits : ∀ i, (ctx.quantumLayout.wire (wires i)).dimension = 2)
     {dimension : ℕ+} (result : CWriteRef ctx (.finite dimension)) :
     Circuit (.quantum AlgorithmGate.model .empty) ctx ctx false :=
-  .branch (.storage result.toCStorageRef)
-    (fun value => .unitary (selectedPhase inverse wires qubits value))
+  Circuit.finiteSelectedUnitary (.storage result.toCStorageRef)
+    (fun value => selectedPhase inverse wires qubits (.finite value))
 
 /-- The real stored value selects the exact joint operator on the bank and reference. -/
 public lemma qftSemiclassical_feedbackCode_actual_reference
@@ -93,9 +93,16 @@ public lemma qftSemiclassical_feedbackCode_actual_reference
       (state.applyUnitary (fun entry => UnitaryOperator.prodTensor
         ((selectedPhase inverse wires qubits
           (entry.1.read (.storage result.toCStorageRef))).matrix environment.quantum)
-        (1 : UnitaryOperator Reference))).quantumMarginal :=
-  Circuit.selectedUnitary_quantumMarginal (.storage result.toCStorageRef)
-    (selectedPhase inverse wires qubits) environment state
+        (1 : UnitaryOperator Reference))).quantumMarginal := by
+  have evaluated := Circuit.finiteSelectedUnitary_quantumMarginal (allowAllocation := false)
+    (.storage result.toCStorageRef)
+    (fun value => selectedPhase inverse wires qubits (.finite value))
+    environment state
+  refine evaluated.trans ?_
+  apply congrArg (fun operators => (state.applyUnitary operators).quantumMarginal)
+  funext entry
+  cases observed : entry.1.read (.storage result.toCStorageRef)
+  rfl
 
 /-- The complete native adaptive schedule on an existing bank and its writable outcome cells. -/
 public def code (inverse : Bool) :

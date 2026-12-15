@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Components.QuditShift.Reset.Circuit
 import all QuantumAlg.Components.QuditShift.Reset
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Full state of the actual stored-result reset circuit
@@ -51,7 +51,9 @@ def resetCircuitRecord {allowAllocation : Bool} {History : Type}
       (History × (resetCircuit (allowAllocation := allowAllocation) (services := services) wire
           output realizations).Path)) :=
   (entry.1.write output (.finite outcome),
-    (entry.2.1, (entry.2.2, (outcome, ⟨.finite outcome, ()⟩))))
+    (entry.2.1, (entry.2.2,
+      resetCircuitPath (allowAllocation := allowAllocation) wire output realizations
+      outcome .empty services)))
 
 /-- The complete interpreter state retains the actual store, history, result and reference. -/
 lemma resetCircuit_execute {allowAllocation : Bool} {Reference : Register} {History : Type}
@@ -72,47 +74,16 @@ lemma resetCircuit_execute {allowAllocation : Bool} {Reference : Register} {Hist
     (allowAllocation := allowAllocation)
     (Circuit.measureZ (allowAllocation := allowAllocation)
       (classicalOracles := services) (gates := gates) (oracles := oracles) wire output)
-    (Circuit.branch (.storage output.toCStorageRef) (fun value =>
-      Circuit.unitary (allowAllocation := allowAllocation)
-        (realizations (-value.toFin)).circuit)) state
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef)
+      (fun value => (realizations (-value)).circuit)) state
   refine sequential.trans ?_
-  simp only [Circuit.execute_measureZ, Circuit.selectedUnitary_execute,
-    ExecutionState.applyUnitary_mapClassical,
-    Store.read_write_same, CShape.Value.toFin_finite, State.mapHistory,
+  simp only [Circuit.execute_measureZ, Circuit.finiteSelectedUnitary_execute,
+    ExecutionState.applyUnitary_mapClassical, Store.read_write_same,
+    CShape.Value.toFin_finite, State.mapHistory,
     UnitaryCircuit.ExactRealization.matrix_eq,
-    ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-  have readBack :
-      (fun entry : (Store ctx × ((ExecutionModel.quantum gates oracles .empty services).HiddenState
-        × History)) ×
-          Fin (ctx.quantumLayout.wire wire).dimension =>
-        (show Store ctx × ((ExecutionModel.quantum gates oracles .empty services).HiddenState ×
-            (History × (resetCircuit (allowAllocation := allowAllocation) (services := services)
-                wire output realizations).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, (entry.2,
-            ⟨(entry.1.1.write output (.finite entry.2)).read
-              (.storage output.toCStorageRef), ()⟩)))))) =
-        (fun entry =>
-          resetCircuitRecord (allowAllocation := allowAllocation) (services := services)
-            wire output realizations entry.1 entry.2) := by
-    funext entry
-    exact congrArg
-      (fun value : (CShape.finite (ctx.quantumLayout.wire wire).dimension).Value =>
-        (show Store ctx × ((ExecutionModel.quantum gates oracles .empty services).HiddenState ×
-            (History × (resetCircuit (allowAllocation := allowAllocation) (services := services)
-                wire output realizations).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, (entry.2, ⟨value, ()⟩))))))
-        (Store.read_write_same entry.1.1 output (.finite entry.2))
-  have updated := congrArg (fun update =>
-    ((ExecutionState.measureZ state
-      (fun basis : (Register.prod ctx.register Reference).Index => basis.1 wire)).applyUnitary
-        fun entry => UnitaryOperator.prodTensor
-          (operator ctx.quantumLayout wire (-entry.2))
-          (1 : UnitaryOperator Reference)).mapClassical update) readBack
-  refine Eq.trans ?_ updated
-  congr 1
-  exact Subsingleton.elim _ _
+    ExecutionState.executionState_mapClassical_comp, Function.comp_def,
+    resetCircuitRecord, resetCircuitPath]
+  exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 private lemma operator_reference_permutation {systemCount : Nat}
     (layout : QuantumLayout systemCount) (selected : Fin systemCount)
@@ -189,9 +160,9 @@ lemma resetCircuit_block_entry {allowAllocation : Bool} {Reference : Register} {
   intro outcome _
   by_cases written : resetCircuitRecord (allowAllocation := allowAllocation) (services := services)
       wire output realizations entry outcome = result
-  · simp only [written, if_true]
+  · simp only [written, ite_true]
     exact resetCircuitBranch_entry wire outcome (state.block entry) left right refLeft refRight
-  · simp only [written, if_false]
+  · simp only [written, ite_false]
     rfl
 
 /-- Summing actual output records retains the original joint marginal of all other systems. -/

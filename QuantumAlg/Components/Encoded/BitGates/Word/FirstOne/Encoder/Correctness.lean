@@ -74,21 +74,21 @@ lemma encoderGates_step (height : Nat) (capacity : count ≤ 2 ^ height) (fits :
   unfold emitAt
   rw [sameSearch, ListPriority.Tree.first_eq_position tree (priorityTree_leaves capacity)]
   cases selected : (frame.stack.bit ⟨0, by omega⟩).get state
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     exact (frame.sentinelStep_selected state).trans (by simp only [selected, Bool.false_eq_true,
-      if_false])
-  · simp only [if_true]
+      ite_false])
+  · simp only [ite_true]
     have loadedValue : loaded =
         Word.xorConstantStep frame.output (BitVec.ofNat outputWidth count).toFin state :=
-      (frame.sentinelStep_selected state).trans (by simp only [selected, if_true])
+      (frame.sentinelStep_selected state).trans (by simp only [selected, ite_true])
     by_cases present : (ListPriority.Tree.position
         (fun label => (frame.source.bit label).get state)) < count
-    · rw [dif_pos present]
+    · rw [dite_eq_left present]
       dsimp only
       rw [loadedValue, leafMask, Word.xorConstantStep_xor _ _ _ frame.outputDistinct]
       rw [← BitVec.xor_assoc, BitVec.xor_self, BitVec.zero_xor]
       rfl
-    · rw [dif_neg present]
+    · rw [dite_eq_right present]
       dsimp only
       have sentinel : frame.firstPosition state = count :=
         Nat.le_antisymm (ListPriority.Tree.position_le _) (Nat.le_of_not_gt present)

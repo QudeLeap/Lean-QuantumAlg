@@ -165,7 +165,7 @@ private lemma lowTarget_eq_rangeVector_of_count_eq_one
       unfold WalshHadamard.invSqrtCard OrderPreparation.invSqrtOrder
       exact congrArg (fun cardinal : Nat =>
         (Real.sqrt (cardinal : Real) : Complex)⁻¹) orderEq.symm
-    rw [if_pos belowOrder]
+    rw [ite_eq_left belowOrder]
     simpa [NormalizedVector.ket_apply,
       WalshHadamard.uniformState_apply] using amplitude
   · have highVal : high.val ≠ 0 := by

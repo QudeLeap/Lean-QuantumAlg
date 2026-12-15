@@ -130,7 +130,7 @@ lemma ttkParallelLowRipple_depth_of_two_le (n : Nat) (width : 2 ≤ n) :
   rw [ttkParallelLowRipple_unitDepth]
   have positive : n ≠ 0 := by omega
   have more : n - 1 ≠ 0 := by omega
-  rw [if_neg positive, if_neg more]
+  rw [ite_eq_right positive, ite_eq_right more]
   omega
 
 /-- The canonical gate/query quantum-time model obeys the actual parallel depth bound. -/

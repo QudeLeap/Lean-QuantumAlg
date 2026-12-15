@@ -161,8 +161,8 @@ lemma shortLogFits (N m ell : Nat)
       apply LatticeOperandBounds.signedRepresentable_of_size_le_operandWidthBound
       by_cases hnegative : LatticeNearestPlaneThird.denominatorValue
           basis.first basis.second basis.third < 0
-      · simpa only [if_pos hnegative, Int.natAbs_neg] using hthirdNumeratorWidth
-      · simpa only [if_neg hnegative] using hthirdNumeratorWidth
+      · simpa only [ite_eq_left hnegative, Int.natAbs_neg] using hthirdNumeratorWidth
+      · simpa only [ite_eq_right hnegative] using hthirdNumeratorWidth
     · exact LatticeOperandBounds.nat_lt_wordModulus_of_size_le_operandWidthBound
         hthirdDenominatorWidth
     · exact LatticeOperandBounds.signedRepresentable_of_size_le_operandWidthBound

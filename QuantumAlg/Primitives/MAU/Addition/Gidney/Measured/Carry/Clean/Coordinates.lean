@@ -36,23 +36,23 @@ lemma cleanLowGates_cnot_bound : ∀ {length : Nat} (layout : CarryLayout encodi
   | succ length ih =>
       intro layout constant
       by_cases positive : 0 < length
-      · rw [cleanLowGates, dif_pos positive]
+      · rw [cleanLowGates, dite_eq_left positive]
         simp only [List.map_append, List.sum_append]
         have lower := ih layout.lower (constant.setWidth length)
         have ascending := (ascendingTop_coordinates layout constant positive).1
         have offset := (topOffsetGates_coordinates layout constant).1
         by_cases upper : 1 < length
-        · rw [if_pos upper]
+        · rw [ite_eq_left upper]
           have descending := (descendingTop_coordinates layout constant positive).1
-          rw [if_neg (by omega : ¬ length < 2)] at lower
-          rw [if_neg (by omega : ¬ length + 1 < 2)]
+          rw [ite_eq_right (by omega : ¬ length < 2)] at lower
+          rw [ite_eq_right (by omega : ¬ length + 1 < 2)]
           omega
-        · rw [if_neg upper]
+        · rw [ite_eq_right upper]
           have one : length = 1 := by omega
           subst length
           norm_num at lower ⊢
           omega
-      · rw [cleanLowGates, dif_neg positive]
+      · rw [cleanLowGates, dite_eq_right positive]
         simp only [List.map_append, List.sum_append]
         have offset := (topOffsetGates_coordinates layout constant).1
         have low := (lowGates_coordinates layout constant).1
@@ -71,13 +71,13 @@ lemma cleanLowGates_x_count : ∀ {length : Nat} (layout : CarryLayout encoding 
   | succ length ih =>
       intro layout constant
       by_cases positive : 0 < length
-      · rw [cleanLowGates, dif_pos positive]
+      · rw [cleanLowGates, dite_eq_left positive]
         have descending := (descendingTop_coordinates layout constant positive).2
         split <;>
           simp only [List.map_append, List.sum_append, List.map_nil, List.sum_nil,
             ih, descending, (topOffsetGates_coordinates layout constant).2,
             (ascendingTop_coordinates layout constant positive).2, Nat.add_zero]
-      · rw [cleanLowGates, dif_neg positive]
+      · rw [cleanLowGates, dite_eq_right positive]
         simp only [List.map_append, List.sum_append,
           (topOffsetGates_coordinates layout constant).2,
           (lowGates_coordinates layout constant).2, Nat.add_zero]

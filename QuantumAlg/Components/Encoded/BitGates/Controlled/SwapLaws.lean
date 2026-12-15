@@ -39,9 +39,9 @@ lemma controlledSwapStep_eq_if {Data : Type} {label : BinaryLabelEncoding Data}
   simp only [controlledSwapStep, controlledSwapGates, swapStep, swapGates,
     GateSpec.stepList, GateSpec.step, id_eq, toffoli_if]
   by_cases chosen : control.get state
-  · simp only [chosen, if_true, cnotStep_get_of_target_ne left right control cr.symm,
+  · simp only [chosen, ite_true, cnotStep_get_of_target_ne left right control cr.symm,
       cnotStep_get_of_target_ne right left control cl.symm]
-  · simp only [chosen, Bool.false_eq_true, if_false]
+  · simp only [chosen, Bool.false_eq_true, ite_false]
 
 end
 

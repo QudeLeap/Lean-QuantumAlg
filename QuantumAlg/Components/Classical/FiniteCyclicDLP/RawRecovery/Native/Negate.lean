@@ -84,24 +84,22 @@ def negateSubtractOp (modulus right : CInputRef ctx (.unsignedWord width))
       (.unsignedWord width) ctx ctx :=
   .wordBinary .sub width ctx (.product modulus right) output
 
-/-- A stored bit selects one of the two original native instructions. -/
-def negateChoice {model : ExecutionModel} [BitWord.Selected model]
-    {ctx : RuntimeCtx model.kind} (modulus right zero : CInputRef ctx (.unsignedWord width))
-    (output : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit) :
-    Circuit model ctx ctx :=
-  if value.toBool then BitWord.instruction (execution := model) (negateCopyOp zero output)
-    else BitWord.instruction (execution := model) (negateSubtractOp modulus right output)
-
-/-- Exact actual selected operation store and its one-instruction path. -/
-def negateChoiceStep {model : ExecutionModel} [BitWord.Selected model]
+/-- The actual child result retains whether the zero-copy or subtraction arm ran. -/
+def negateSelectedStep {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (modulus right zero : CInputRef ctx (.unsignedWord width))
     (output : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
     (store : Store ctx) :
-    Store ctx × (negateChoice (model := model) modulus right zero output value).Path :=
+    Store ctx ×
+      ((BitWord.instruction (execution := model) (negateCopyOp zero output)).Path ⊕
+        (BitWord.instruction (execution := model) (negateSubtractOp modulus right output)).Path) :=
   match value with
-  | .bit false => BitWord.instructionStep (execution := model)
-      (negateSubtractOp modulus right output) store
-  | .bit true => BitWord.instructionStep (execution := model) (negateCopyOp zero output) store
+  | .bit true =>
+      let result := BitWord.instructionStep (execution := model) (negateCopyOp zero output) store
+      (result.1, Sum.inl result.2)
+  | .bit false =>
+      let result := BitWord.instructionStep (execution := model)
+        (negateSubtractOp modulus right output) store
+      (result.1, Sum.inr result.2)
 
 /-- Actual equality followed by a structural read of the newly written flag. -/
 def negateBody {model : ExecutionModel} [BitWord.Selected model]
@@ -109,7 +107,9 @@ def negateBody {model : ExecutionModel} [BitWord.Selected model]
     (flag : CWriteRef ctx .bit) (output : CWriteRef ctx (.unsignedWord width)) :
     Circuit model ctx ctx :=
   .seq (BitWord.instruction (execution := model) (negateEqualOp right zero flag))
-    (.branch (negateRead flag) (negateChoice (model := model) modulus right zero output))
+    (.ifBit (negateRead flag)
+      (BitWord.instruction (execution := model) (negateCopyOp zero output))
+      (BitWord.instruction (execution := model) (negateSubtractOp modulus right output)))
 
 /-- Actual checked store, selected classical value and selected native instruction path. -/
 def negateBodyStep {model : ExecutionModel} [BitWord.Selected model]
@@ -118,8 +118,8 @@ def negateBodyStep {model : ExecutionModel} [BitWord.Selected model]
     Store ctx × (negateBody (model := model) modulus right zero flag output).Path :=
   let checked := BitWord.instructionStep (execution := model) (negateEqualOp right zero flag) store
   let choice := checked.1.read (negateRead flag)
-  let selected := negateChoiceStep (model := model) modulus right zero output choice checked.1
-  (selected.1, (checked.2, ⟨choice, selected.2⟩))
+  let selected := negateSelectedStep (model := model) modulus right zero output choice checked.1
+  (selected.1, (checked.2, selected.2))
 
 /-- The actual inner body uses the two fresh scratch cells and original caller references. -/
 def negatePlaced {model : ExecutionModel} [BitWord.Selected model]

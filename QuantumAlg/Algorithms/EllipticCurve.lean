@@ -18,6 +18,6 @@ public import QuantumAlg.Algorithms.EllipticCurve.Example.Endpoint
 /-!
 # Elliptic-curve algorithm endpoints
 
-This module exposes the proved generic ECDLP endpoint, the fixed P-256
-resource endpoint, and a complete concrete small-curve ECDLP example.
+This module exports generic ECDLP, the fixed-prime algorithm with a fresh random offset
+per attempt, its P-256 specialization and a concrete small-curve example.
 -/

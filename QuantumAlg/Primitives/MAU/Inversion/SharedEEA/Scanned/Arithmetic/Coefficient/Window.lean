@@ -105,7 +105,7 @@ lemma program_apply_window (width : Nat) (positive : 1 ≤ width) (signed : Bool
     CoefficientFrame.grouped_control width state
   rw [restoredInput, control] at placed
   cases selected : state.1.control <;>
-    simpa only [program, selected, Bool.false_eq_true, if_false, if_true, windowStep,
+    simpa only [program, selected, Bool.false_eq_true, ite_false, ite_true, windowStep,
       FullPlacement.step, grouped, Equiv.symm_apply_apply] using placed
 
 /-- Actual static placement preserves every native count of either original source body. -/

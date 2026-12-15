@@ -6,6 +6,11 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Program
+import all
+QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Probability
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Selected.Law
+public import QuantumAlg.Util.PMF.Uniform
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Setup.Probability
 import all
@@ -15,7 +20,7 @@ QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batc
 import all QuantumAlg.Core.Execution.Reference.Probability
 import all QuantumAlg.Util.PMF.FiniteWeights
 import all QuantumAlg.Util.PMF.VectorMass
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 import Mathlib.Probability.Distributions.Uniform
 
 /-!
@@ -53,7 +58,7 @@ def sourceValue {N : Nat} (input : Input N)
 
 /-- Pure same-source distribution, independent of the physical batch module. -/
 def sourceDistribution {N : Nat} (input : Input N) : PMF (resultShape N).Value :=
-  (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind fun source =>
+  (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind fun source =>
     (PMF.independentReplicateVector (selectedOutcomePMF (parameterValue input source)) 16).map
       (sourceValue input source)
 
@@ -91,8 +96,8 @@ private lemma vector_weight (count width : Nat)
         if samples = actual then 1 else 0 := by
     by_cases same : samples = actual
     · subst samples
-      simp only [represented, if_true, Finset.prod_const_one]
-    · rw [if_neg same]
+      simp only [represented, ite_true, Finset.prod_const_one]
+    · rw [ite_eq_right same]
       have different : ∃ index, values index ≠ .bits (samples.get index) := by
         by_contra none
         push Not at none
@@ -101,9 +106,9 @@ private lemma vector_weight (count width : Nat)
         intro index
         exact CShape.Value.bits.inj ((none index).symm.trans (represented index))
       obtain ⟨index, different⟩ := different
-      exact Finset.prod_eq_zero (Finset.mem_univ index) (if_neg different)
+      exact Finset.prod_eq_zero (Finset.mem_univ index) (ite_eq_right different)
   simp_rw [indicator]
-  simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   exact congrArg weight (congrArg CShape.Value.fixedVector (funext represented))
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
@@ -143,7 +148,7 @@ private lemma sourceDistribution_weighted (input : Input N)
   rw [PMF.sum_bind_toReal_mul]
   apply Finset.sum_congr rfl
   intro source _
-  rw [PMF.sum_map_toReal_mul, PMF.uniformOfFintype_apply, Fintype.card_fin,
+  rw [PMF.sum_map_toReal_mul, finiteUniformPMF_apply, Fintype.card_fin,
     ENNReal.toReal_inv, ENNReal.toReal_natCast, Complex.ofReal_inv]
 
 private lemma source_moment (input : Input N)

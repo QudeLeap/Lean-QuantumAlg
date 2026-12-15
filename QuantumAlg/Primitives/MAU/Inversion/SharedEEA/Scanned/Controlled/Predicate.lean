@@ -32,7 +32,7 @@ lemma selected_predicateFlip (width : Nat) (bit : EncodedBit (Scanned.encoding w
       (if state.2.1 then predicateFlip bit predicate state.1 else state.1, state.2) := by
   cases selected : state.2.1 <;> cases enabled : predicate state.1 <;>
     simp only [predicateFlip, selected, enabled, Bool.false_and, Bool.true_and,
-      Bool.false_eq_true, if_false, if_true, sourceBit_flip]
+      Bool.false_eq_true, ite_false, ite_true, sourceBit_flip]
 
 end
 

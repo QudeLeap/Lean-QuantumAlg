@@ -12,8 +12,8 @@ import Lean.Elab.Tactic.Omega
 /-!
 # Shared original-bank classical storage arithmetic
 
-The native and declared-query executions use the same sixteen sample slots
-and selector workspace. This scalar identity does not import either execution.
+Sixteen sample slots share one selector workspace. Recovery reads the stored
+modulus directly and allocates only the base and accumulator before multiplication.
 -/
 
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.OracleModel.Native.SpaceArithmetic
@@ -21,12 +21,12 @@ namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.OracleModel.Native.Spa
 /-- The independent classical bit allowance of the original shared bank. -/
 lemma bank_classical_arithmetic (M d A : Nat) :
     d + d * 1 + 0 + (1 + M + 16 * d + (18 * M + 1)) +
-        ((9 * M + 14).max 1).max (A + (8 * M + 2)) + (1 + M + (M + 1)) =
-      21 * M + 18 * d + 4 + max (9 * M + 14) (A + 8 * M + 2) := by
+        ((9 * M + 14).max 1).max (A + (7 * M + 1)) + (1 + M + (M + 1)) =
+      21 * M + 18 * d + 4 + max (9 * M + 14) (A + 7 * M + 1) := by
   change d + d * 1 + 0 + (1 + M + 16 * d + (18 * M + 1)) +
-    max (max (9 * M + 14) 1) (A + (8 * M + 2)) + (1 + M + (M + 1)) = _
+    max (max (9 * M + 14) 1) (A + (7 * M + 1)) + (1 + M + (M + 1)) = _
   rw [Nat.max_eq_left (by omega : 1 ≤ 9 * M + 14)]
-  rw [show A + (8 * M + 2) = A + 8 * M + 2 by omega]
+  rw [show A + (7 * M + 1) = A + 7 * M + 1 by omega]
   omega
 
 end QuantumAlg.Factoring.EkeraHastadStyle.Canonical.OracleModel.Native.SpaceArithmetic

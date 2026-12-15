@@ -63,24 +63,22 @@ lemma nativePower_bit_depth_le (base : CInputRef ctx (.unsignedWord width))
       output bit).Path) :
     (bitCircuit (model := model) base modulus output bit).depth duration path ≤
       2 * multiplyDepth width duration := by
-  rcases path with ⟨squarePath, value, selectedPath⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
-        output).depth
-          duration squarePath + 0 ≤ _
-        rw [nativePower_scopedMultiply_depth]
-        omega
-      · change (scopedMultiply (model := model) (wordRead output) base modulus
-          output).Path at selectedPath
-        change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
-          output).depth
-          duration squarePath + (scopedMultiply (model := model) (wordRead output) base modulus
-            output).depth
-            duration selectedPath ≤ _
-        rw [nativePower_scopedMultiply_depth, nativePower_scopedMultiply_depth]
-        omega
+  rcases path with ⟨squarePath, selectedPath⟩
+  cases selectedPath with
+  | inl multiplyPath =>
+      change (scopedMultiply (model := model) (wordRead output) base modulus output).Path
+        at multiplyPath
+      change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+        output).depth duration squarePath +
+        (scopedMultiply (model := model) (wordRead output) base modulus
+          output).depth duration multiplyPath ≤ _
+      rw [nativePower_scopedMultiply_depth, nativePower_scopedMultiply_depth]
+      omega
+  | inr idlePath =>
+      change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+        output).depth duration squarePath + 0 ≤ _
+      rw [nativePower_scopedMultiply_depth]
+      omega
 
 /-- The finite sequence adds the actual depth of every selected square-and-multiply step. -/
 lemma nativePower_fold_depth_le (base : CInputRef ctx (.unsignedWord width))

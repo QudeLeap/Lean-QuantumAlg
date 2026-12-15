@@ -277,7 +277,7 @@ public lemma unitaryCircuit_onBinaryMiddle_applyVec
   apply Finset.sum_congr rfl
   intro left _
   rw [Finset.sum_eq_single rowMiddle]
-  · simp only [if_pos]
+  · simp only [ite_eq_left]
     calc
       _ = ∑ right : Fin (2 ^ rightWidth),
           ((body.binaryMatrix environment) (prodEquiv (rowLeft, rowRight))

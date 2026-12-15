@@ -61,9 +61,9 @@ lemma workWire_ne_controlWire {t : Nat} (stage : Fin t) (wide : 2 ≤ t) :
   intro same
   have value := congrArg Fin.val same
   by_cases first : (controlWire stage).val = 0
-  · simp only [workWire, first, if_true] at value
+  · simp only [workWire, first, ite_true] at value
     omega
-  · simp only [workWire, first, if_false] at value
+  · simp only [workWire, first, ite_false] at value
     exact first value.symm
 
 /-- Embed the same phase position into the complete phase-first register. -/

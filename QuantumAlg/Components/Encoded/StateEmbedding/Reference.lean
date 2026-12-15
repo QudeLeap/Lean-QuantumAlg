@@ -41,12 +41,12 @@ lemma reference_sandwich_block (embedding : S.Index ↪ R.Index) (Reference : Re
   simp only [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.kroneckerMap_apply, Matrix.of_apply,
     Matrix.one_apply, Matrix.conjTranspose_apply, apply_ite star, star_zero,
     mul_ite, ite_mul, mul_zero, zero_mul, mul_one,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   refine (Fintype.sum_prod_type (fun index : S.Index × Reference.Index =>
     if right = index.2 then
       (∑ source : S.Index, matrix embedding row source * operator (source, left) index) *
         star (matrix embedding column index.1) else 0)).trans ?_
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- Tracing only the encoded local system retains every original reference matrix entry. -/
 lemma reference_sandwich_sum (embedding : S.Index ↪ R.Index) (Reference : Register)

@@ -76,10 +76,10 @@ lemma window_stage_store_blocks_matrix (ports : Ports ctx totalBits (active + 1)
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases written : original.write (ports.measuredOutput 0) (.finite outcome) = stored
-  · simp only [if_pos written]
+  · simp only [ite_eq_left written]
     rw [← Matrix.sum_mul, ← Matrix.mul_sum,
       ← _root_.QuantumAlg.QuantumFourierTransform.Semiclassical.stored_matrix_sum_history]
-  · simp only [if_neg written, Finset.sum_const_zero]
+  · simp only [ite_eq_right written, Finset.sum_const_zero]
 
 lemma window_stage_store_binary_blocks_matrix (ports : Ports ctx totalBits (active + 1))
     (environment : (ExecutionModel.quantum AlgorithmGate.model .empty operations
@@ -142,7 +142,7 @@ lemma window_readout_instrument_store_matrix
               (1 : HilbertOperator (ctx.register.prod Reference)).conjTranspose
         else 0
       simp only [Fintype.sum_unique, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   | succ count ih =>
       rw [window_readout_succ_store]
       refine (ih ports.tail ((stage ports).execute environment Reference state)).trans ?_

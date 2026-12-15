@@ -7,7 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Final.Correctness
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split.Reference
 
 /-!
 # The actual native runtime lookup reads the five words constructed in the same Store
@@ -78,11 +79,9 @@ lemma constructedLookup_coherent_reference (curve : CurveSpec wordWidth) (point 
           (physical.basisEquiv.symm (encoding.encode
             (splitLookupStep selector target (pointWordTable curve point column) (state label))),
               reference label)).vec := by
-  have actual := RuntimeTable.lookupBranch_coherent_reference (frame.runtimeSource column) store
-    selector target physical height covered environment state clean reference amplitude
-  have same := frame.runtimeTableValue_eq_pointWords curve point store values column
-  rw [same] at actual ⊢
-  exact actual
+  rw [frame.runtimeTableValue_eq_pointWords curve point store values column]
+  exact splitLookup_coherent_reference selector physical oracles target
+    (pointWordTable curve point column) height covered environment state clean reference amplitude
 
 end
 

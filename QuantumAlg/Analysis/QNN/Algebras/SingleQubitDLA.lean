@@ -239,8 +239,9 @@ lemma embB_ortho (j : Fin n) (i k : Fin 3) :
     ← mul_assoc, rtNinv_mul_self, pauliMat_hsInner]
   by_cases hik : i = k
   · subst hik
-    rw [if_pos rfl, if_pos rfl, one_div, inv_mul_cancel₀ (pow_ne_zero n (two_ne_zero))]
-  · rw [if_neg hik, if_neg (fun h => hik (Fin.succ_injective 3 (siteP_inj j h))), mul_zero]
+    rw [ite_eq_left rfl, ite_eq_left rfl, one_div, inv_mul_cancel₀ (pow_ne_zero n (two_ne_zero))]
+  · rw [ite_eq_right hik, ite_eq_right (fun h => hik (Fin.succ_injective 3 (siteP_inj j h))),
+      mul_zero]
 
 lemma emb_range_span (j : Fin n) :
     Submodule.span ℂ (Set.range (embB j)) = Submodule.span ℂ (embSet j) := by
@@ -302,7 +303,7 @@ lemma emb_cross_ortho {i j : Fin n} (hij : i ≠ j) (a b : Fin 3) :
     hsInner ((su2EmbHermBasis i).B a) ((su2EmbHermBasis j).B b) = 0 := by
   change hsInner (embB i a) (embB j b) = 0
   rw [embB, embB, hsInner_smul_left, hsInner_smul_right, pauliMat_hsInner,
-    if_neg (siteP_ne_cross hij (Fin.succ_ne_zero a)), mul_zero, mul_zero]
+    ite_eq_right (siteP_ne_cross hij (Fin.succ_ne_zero a)), mul_zero, mul_zero]
 
 /-- Pauli labels on distinct sites have zero symplectic pairing. -/
 lemma pauliOmega_siteP_cross {i j : Fin n} (hij : i ≠ j) (a b : Fin 4) :
@@ -481,50 +482,50 @@ lemma su2EmbHermBasis_schur (j : Fin n) :
   have hc21 : hsInner (embB j 2 ⊗ₖ embB j 1) X = 0 := by
     have h := heq 2 2 0
     simp only [Fin.sum_univ_three, embB_lie_20 j, embB_lie_21 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left emb_f_ne_zero
   have hc12 : hsInner (embB j 1 ⊗ₖ embB j 2) X = 0 := by
     have h := heq 2 0 2
     simp only [Fin.sum_univ_three, embB_lie_20 j, embB_lie_21 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left emb_f_ne_zero
   have hc02 : hsInner (embB j 0 ⊗ₖ embB j 2) X = 0 := by
     have h := heq 0 0 1
     simp only [Fin.sum_univ_three, embB_lie_01 j, embB_lie_02 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left emb_f_ne_zero
   have hc20 : hsInner (embB j 2 ⊗ₖ embB j 0) X = 0 := by
     have h := heq 0 1 0
     simp only [Fin.sum_univ_three, embB_lie_01 j, embB_lie_02 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left emb_f_ne_zero
   have hc10 : hsInner (embB j 1 ⊗ₖ embB j 0) X = 0 := by
     have h := heq 1 1 2
     simp only [Fin.sum_univ_three, embB_lie_12 j, embB_lie_10 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left emb_f_ne_zero
   have hc01 : hsInner (embB j 0 ⊗ₖ embB j 1) X = 0 := by
     have h := heq 1 2 1
     simp only [Fin.sum_univ_three, embB_lie_12 j, embB_lie_10 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, neg_mul] at h
     exact (mul_eq_zero.mp (neg_eq_zero.mp h)).resolve_left emb_f_ne_zero
   -- the diagonal coefficients are all equal
   have hc0011 : hsInner (embB j 0 ⊗ₖ embB j 0) X = hsInner (embB j 1 ⊗ₖ embB j 1) X := by
     have h := heq 2 0 1
     simp only [Fin.sum_univ_three, embB_lie_20 j, embB_lie_21 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact mul_left_cancel₀ emb_f_ne_zero (by linear_combination h)
   have hc1122 : hsInner (embB j 1 ⊗ₖ embB j 1) X = hsInner (embB j 2 ⊗ₖ embB j 2) X := by
     have h := heq 0 1 2
     simp only [Fin.sum_univ_three, embB_lie_01 j, embB_lie_02 j, lie_self,
-      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, if_true, if_false,
+      hsInner_smul_right, hsInner_zero_right, embB_ortho j, Fin.reduceEq, ite_true, ite_false,
       mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_mul] at h
     exact mul_left_cancel₀ emb_f_ne_zero (by linear_combination h)
   -- assemble X = c₀₀ • Cⱼ
@@ -626,7 +627,7 @@ lemma gPurity_localObs_offdiag (hn : 0 < n) (j : Fin n) (hj : j ≠ ⟨0, hn⟩)
     (su2EmbHermBasis j).gPurity (localObs hn) = 0 := by
   have h0 : ∀ a : Fin 3, hsInner (embB j a) (localObs hn) = 0 := fun a => by
     rw [embB, localObs, hsInner_smul_left, pauliMat_hsInner,
-      if_neg (siteP_ne_cross hj (Fin.succ_ne_zero a)), mul_zero]
+      ite_eq_right (siteP_ne_cross hj (Fin.succ_ne_zero a)), mul_zero]
   rw [gPurity_su2Emb, h0 0, h0 1, h0 2]
   simp
 
@@ -675,11 +676,12 @@ lemma localObs_totalVariance_eq (hn : 0 < n) :
       intro j
       by_cases hj : j = ⟨0, hn⟩
       · subst hj
-        rw [gPurity_localState, gPurity_localObs_diag, if_pos rfl, su2EmbHermBasis_dim,
+        rw [gPurity_localState, gPurity_localObs_diag, ite_eq_left rfl, su2EmbHermBasis_dim,
           inv_mul_cancel₀ (pow_ne_zero n (two_ne_zero))]
         norm_num
-      · rw [gPurity_localObs_offdiag hn j hj, mul_zero, zero_div, if_neg hj]
-    rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
+      · rw [gPurity_localObs_offdiag hn j hj, mul_zero, zero_div, ite_eq_right hj]
+    rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_ite_eq',
+      ite_eq_left (Finset.mem_univ _)]
   have hcast : ((rLocal hn).variance : ℂ) = ((1 / 3 : ℝ) : ℂ) := by
     rw [key]; push_cast; ring
   exact_mod_cast hcast

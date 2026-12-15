@@ -856,7 +856,7 @@ lemma sum_cos_mul_cos_psPoint2_of_lt (R p q : ℕ) (hR : 1 ≤ R)
         = if p = q then (R : ℝ) - 1 else -1 := by
   by_cases hpq : p = q
   · subst q
-    simp only [if_true]
+    simp only [ite_true]
     have hp_lt : p ≤ R - 1 := hqR
     have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R - 1),
         Real.cos ((p : ℝ) * psPoint2 R μ) * Real.cos ((p : ℝ) * psPoint2 R μ)
@@ -888,7 +888,7 @@ lemma sum_cos_mul_cos_psPoint2_of_lt (R p q : ℕ) (hR : 1 ≤ R)
     rw [hcard, Nat.cast_sub (by omega : 1 ≤ 2 * R)]
     push_cast
     ring
-  · rw [if_neg hpq]
+  · rw [ite_eq_right hpq]
     by_cases hpq_lt : p < q
     · have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R - 1),
           Real.cos ((p : ℝ) * psPoint2 R μ) * Real.cos ((q : ℝ) * psPoint2 R μ)
@@ -953,7 +953,7 @@ lemma sum_cos_mul_cos_top_psPoint2 (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (h
         = if p = R then 2 * (R : ℝ) - 1 else -1 := by
   by_cases hp : p = R
   · subst p
-    simp only [if_true]
+    simp only [ite_true]
     have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R - 1),
         Real.cos ((R : ℝ) * psPoint2 R μ) * Real.cos ((R : ℝ) * psPoint2 R μ)
           = (1 + Real.cos (((2 * R : ℕ) : ℝ) * psPoint2 R μ)) / 2 := by
@@ -984,7 +984,7 @@ lemma sum_cos_mul_cos_top_psPoint2 (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (h
     rw [hcard, Nat.cast_sub (by omega : 1 ≤ 2 * R)]
     push_cast
     ring
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hp_lt : p ≤ R - 1 := by omega
     have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R - 1),
         Real.cos ((p : ℝ) * psPoint2 R μ) * Real.cos ((R : ℝ) * psPoint2 R μ)
@@ -1268,11 +1268,11 @@ lemma sum_cos_mul_psWeight2_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR :
               rw [Finset.mul_sum]
               exact Finset.sum_congr rfl fun μ _ => by ring]
           rw [sum_cos_mul_cos_top_psPoint2 R ℓ hR hℓ1 (by omega)]
-          rw [if_neg (by omega : ¬ℓ = R)]
+          rw [ite_eq_right (by omega : ¬ℓ = R)]
           ring]
       rw [Finset.sum_neg_distrib, ← Finset.mul_sum]
       ring
-    rw [if_pos rfl, hinner, sum_sq_Icc_one_sub R]
+    rw [ite_eq_left rfl, hinner, sum_sq_Icc_one_sub R]
     field_simp [hR0]
     ring
   · have hp_lt : p ≤ R - 1 := by omega
@@ -1311,9 +1311,9 @@ lemma sum_cos_mul_psWeight2_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR :
           intro ℓ _
           by_cases hℓp : ℓ = p
           · subst ℓ
-            rw [if_pos rfl, if_pos rfl]
+            rw [ite_eq_left rfl, ite_eq_left rfl]
             ring
-          · rw [if_neg (by intro h; exact hℓp h.symm), if_neg hℓp]
+          · rw [ite_eq_right (by intro h; exact hℓp h.symm), ite_eq_right hℓp]
             ring
         _ = -(1 / (R : ℝ)) * (∑ ℓ ∈ Finset.Icc 1 (R - 1), (ℓ : ℝ) ^ 2)
               + (1 / (R : ℝ)) * (p : ℝ) ^ 2 * (R : ℝ) := by
@@ -1323,9 +1323,9 @@ lemma sum_cos_mul_psWeight2_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR :
                 if ℓ = p then (1 / (R : ℝ)) * (ℓ : ℝ) ^ 2 * (R : ℝ) else 0)
                 = (1 / (R : ℝ)) * (p : ℝ) ^ 2 * (R : ℝ) := by
             rw [Finset.sum_eq_single p]
-            · rw [if_pos rfl]
+            · rw [ite_eq_left rfl]
             · intro ℓ hℓ hℓp
-              rw [if_neg hℓp]
+              rw [ite_eq_right hℓp]
             · intro hp_not_mem
               exact False.elim (hp_not_mem hp_mem)
           rw [hcorr]
@@ -1333,7 +1333,7 @@ lemma sum_cos_mul_psWeight2_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR :
         _ = (p : ℝ) ^ 2 - (1 / (R : ℝ)) * ∑ ℓ ∈ Finset.Icc 1 (R - 1), (ℓ : ℝ) ^ 2 := by
           field_simp [hR0]
           ring
-    rw [if_neg hp, hinner, sum_sq_Icc_one_sub R]
+    rw [ite_eq_right hp, hinner, sum_sq_Icc_one_sub R]
     field_simp [hR0]
     ring
 
@@ -1425,7 +1425,7 @@ lemma sum_sin_mul_sin_psPoint_of_lt (R m n : ℕ) (hR : 1 ≤ R)
         = if m = n then (R : ℝ) else 0 := by
   by_cases hmn : m = n
   · subst n
-    simp only [if_true]
+    simp only [ite_true]
     have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R),
         Real.sin ((m : ℝ) * psPoint R μ) * Real.sin ((m : ℝ) * psPoint R μ)
           = (1 - Real.cos (((2 * m : ℕ) : ℝ) * psPoint R μ)) / 2 := by
@@ -1451,7 +1451,7 @@ lemma sum_sin_mul_sin_psPoint_of_lt (R m n : ℕ) (hR : 1 ≤ R)
       sub_zero]
     push_cast
     ring
-  · rw [if_neg hmn]
+  · rw [ite_eq_right hmn]
     by_cases hmn_lt : m < n
     · have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R),
           Real.sin ((m : ℝ) * psPoint R μ) * Real.sin ((n : ℝ) * psPoint R μ)
@@ -1516,7 +1516,7 @@ lemma sum_sin_mul_sin_top_psPoint (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hp
         = if p = R then 2 * (R : ℝ) else 0 := by
   by_cases hp : p = R
   · subst p
-    simp only [if_true]
+    simp only [ite_true]
     have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R),
         Real.sin ((R : ℝ) * psPoint R μ) * Real.sin ((R : ℝ) * psPoint R μ)
           = (1 - Real.cos (((2 * R : ℕ) : ℝ) * psPoint R μ)) / 2 := by
@@ -1541,7 +1541,7 @@ lemma sum_sin_mul_sin_top_psPoint (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hp
     simp only [Finset.sum_const, Nat.card_Icc, Nat.add_sub_cancel, nsmul_eq_mul, mul_one]
     push_cast
     ring
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hp_lt : p ≤ R - 1 := by omega
     have hprod : ∀ μ ∈ Finset.Icc 1 (2 * R),
         Real.sin ((p : ℝ) * psPoint R μ) * Real.sin ((R : ℝ) * psPoint R μ)
@@ -1669,9 +1669,9 @@ lemma sum_sin_mul_psWeight_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR : 
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun μ _ => by ring]
       rw [sum_sin_mul_sin_top_psPoint R ℓ hR hℓ1 (by omega)]
-      rw [if_neg (by omega : ¬ℓ = R)]
+      rw [ite_eq_right (by omega : ¬ℓ = R)]
       ring
-    rw [if_pos rfl, Finset.sum_congr rfl hinner, Finset.sum_const_zero]
+    rw [ite_eq_left rfl, Finset.sum_congr rfl hinner, Finset.sum_const_zero]
     ring
   · have hp_lt : p ≤ R - 1 := by omega
     have hR0 : (R : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
@@ -1689,7 +1689,7 @@ lemma sum_sin_mul_psWeight_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR : 
               Real.sin ((p : ℝ) * psPoint R μ) * Real.sin ((p : ℝ) * psPoint R μ) by
             rw [Finset.mul_sum]
             exact Finset.sum_congr rfl fun μ _ => by ring]
-        rw [sum_sin_mul_sin_psPoint_of_lt R p p hR hp1 hp_lt hp1 hp_lt, if_pos rfl]
+        rw [sum_sin_mul_sin_psPoint_of_lt R p p hR hp1 hp_lt hp1 hp_lt, ite_eq_left rfl]
         field_simp [hR0]
       · intro ℓ hℓ hℓp
         obtain ⟨hℓ1, hℓR⟩ := Finset.mem_Icc.mp hℓ
@@ -1701,11 +1701,11 @@ lemma sum_sin_mul_psWeight_eq (R p : ℕ) (hR : 1 ≤ R) (hp1 : 1 ≤ p) (hpR : 
             rw [Finset.mul_sum]
             exact Finset.sum_congr rfl fun μ _ => by ring]
         rw [sum_sin_mul_sin_psPoint_of_lt R p ℓ hR hp1 hp_lt hℓ1 hℓR]
-        rw [if_neg (by intro h; exact hℓp h.symm)]
+        rw [ite_eq_right (by intro h; exact hℓp h.symm)]
         ring
       · intro hp_not_mem
         exact False.elim (hp_not_mem hp_mem)
-    rw [if_neg hp, hinner]
+    rw [ite_eq_right hp, hinner]
     ring
 
 end QuantumAlg

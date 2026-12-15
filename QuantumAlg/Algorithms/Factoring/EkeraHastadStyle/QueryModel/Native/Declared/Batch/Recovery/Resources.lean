@@ -12,6 +12,13 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Space
 import all QuantumAlg.Components.Classical.Modular.NativePower.Full.Space
+import all
+QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset.Resources
+import all
+QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Resources
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.RecoveryScratch
 
 /-!
 # Actual original-bank sampling followed by complete native recovery
@@ -59,22 +66,39 @@ def recoverySpace (N : Nat) : SpacePool .quantum :=
   LatticeBatchRecoveryWorkspace.allocationSpace N +
     ClassicalRoutines.Modular.NativePower.powerSpace .quantum (modulusBits N)
 
-/-- Source, reset and recovery scratch occur in sequence beside the same fixed result storage. -/
+private def sourceAndResetSpace (N : Nat) : SpacePool .quantum :=
+  SpacePool.max (ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum (modulusBits N))
+    (resetSpace N)
+
+/-- The historical recovery allowance covers the new sequential observation scratch. -/
 def scratchSpace (N : Nat) : SpacePool .quantum :=
-  SpacePool.max (Batch.scratchSpace N) (recoverySpace N)
+  SpacePool.max (sourceAndResetSpace N) (recoverySpace N)
 
 /-- Every fixed result and the only bank remain live beside the largest temporary allowance. -/
 def additionalSpace (N : Nat) : SpacePool .quantum := Batch.retainedSpace N + scratchSpace N
 
+private lemma selectedScratch_le_recovery (N : Nat) :
+    StoredOperands.compatibleSelectedScratch N ≤ recoverySpace N :=
+  StoredOperands.compatibleSelectedScratch_le_recoveryWorkspace N
+
 private lemma sampler_allowance (N : Nat) (caller : SpacePool .quantum) :
-    Batch.additionalSpace N + caller ≤ additionalSpace N + caller :=
-  add_le_add (add_le_add (le_refl _) (SpacePool.le_max_left _ _)) (le_refl _)
+    Batch.additionalSpace N + caller ≤ additionalSpace N + caller := by
+  have source : ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum (modulusBits N) ≤
+      scratchSpace N :=
+    (SpacePool.le_max_left _ _).trans (SpacePool.le_max_left _ _)
+  have reset : resetSpace N ≤ scratchSpace N :=
+    (SpacePool.le_max_right _ _).trans (SpacePool.le_max_left _ _)
+  have observation : StoredOperands.compatibleSelectedScratch N ≤ scratchSpace N :=
+    (selectedScratch_le_recovery N).trans (SpacePool.le_max_right _ _)
+  have charged : Batch.scratchSpace N ≤ scratchSpace N :=
+    SpacePool.max_le source (SpacePool.max_le reset observation)
+  exact add_le_add (add_le_add le_rfl charged) le_rfl
 
 private lemma recovery_allowance (N : Nat) (caller : SpacePool .quantum) :
     recoverySpace N + (Batch.retainedSpace N + caller) ≤
       additionalSpace N + caller := by
   intro axis
-  have bounded := SpacePool.le_max_right (Batch.scratchSpace N)
+  have bounded := SpacePool.le_max_right (sourceAndResetSpace N)
     (recoverySpace N) axis
   change _ ≤ scratchSpace N axis at bounded
   change recoverySpace N axis +

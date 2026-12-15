@@ -82,7 +82,7 @@ public def liveSpace {N : Nat} {U : UnitaryOperator (Qubits N)}
     SpacePool.count (.quantumSystems 2) realization.liveSpace = 1 + N := by
   change (QuantumLayout.uniform (1 + N) 2 Fin.val Fin.val_injective).dimensionCount 2 = _
   exact (QuantumLayout.dimensionCount_uniform (1 + N) 2 2 Fin.val Fin.val_injective).trans
-    (if_pos rfl)
+    (ite_eq_left rfl)
 
 end RealProjectedQSVTRealization
 

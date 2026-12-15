@@ -235,8 +235,8 @@ public lemma code_block_mass (P : KnownOrderProblem G) (count : Nat)
       apply Finset.sum_congr rfl
       intro basis _
       by_cases accepted : observedBasisVector P count basis = outcome
-      · simp only [accepted, if_true, pure_diagonal_re]
-      · simp only [accepted, if_false, Complex.zero_re]
+      · simp only [accepted, ite_true, pure_diagonal_re]
+      · simp only [accepted, ite_false, Complex.zero_re]
 
 /-- The output of the complete actual batch run is the independent replicated
 one-cycle Born law. -/
@@ -279,17 +279,17 @@ public lemma run_outputDistribution (P : KnownOrderProblem G) (count : Nat)
       apply Finset.sum_congr rfl
       intro basis _
       by_cases accepted : observedBasisVector P count basis = outcome
-      · simp only [accepted, if_true]
+      · simp only [accepted, ite_true]
         exact physicalIndependentState_mass_eq P count expansion basis
-      · simp only [accepted, if_false, ENNReal.ofReal_zero]
+      · simp only [accepted, ite_false, ENNReal.ofReal_zero]
     _ = (physicalBasisPMF P count expansion).map
         (observedBasisVector P count) outcome := by
       rw [PMF.map_apply, tsum_fintype]
       apply Finset.sum_congr rfl
       intro basis _
       by_cases same : outcome = observedBasisVector P count basis
-      · rw [if_pos same, if_pos same.symm]
-      · rw [if_neg same, if_neg (Ne.symm same)]
+      · rw [ite_eq_left same, ite_eq_left same.symm]
+      · rw [ite_eq_right same, ite_eq_right (Ne.symm same)]
     _ = _ := congrArg
       (fun distribution : PMF (List.Vector
         (TerminalZMeasure.Outcome (OrderExecution.sampleWidth P)) count) =>

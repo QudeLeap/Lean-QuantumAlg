@@ -85,9 +85,9 @@ private lemma placed_permutation :
     refine Eq.trans ?_ (selected (qubitAction control left right basis)).symm
     rw [action_control control left right controlLeft controlRight]
     by_cases zero : basis control = 0
-    · simp only [qubitAction, zero, if_pos]
+    · simp only [qubitAction, zero, ite_eq_left]
       rfl
-    · simp only [qubitAction, zero, if_false, Equiv.swap_apply_left, Equiv.swap_apply_right]
+    · simp only [qubitAction, zero, ite_false, Equiv.swap_apply_left, Equiv.swap_apply_right]
       rfl
   · funext index
     have outside := Finset.mem_compl.mp index.property
@@ -103,7 +103,7 @@ private lemma placed_permutation :
       exact Finset.mem_map.mpr ⟨2, Finset.mem_univ _, rfl⟩
     change basis index.val = qubitAction control left right basis index.val
     by_cases zero : basis control = 0
-    · simp only [qubitAction, zero, if_pos]
+    · simp only [qubitAction, zero, ite_eq_left]
     · simp only [qubitAction, zero]
       exact (congrArg basis (Equiv.swap_apply_of_ne_of_ne notLeft notRight)).symm
 

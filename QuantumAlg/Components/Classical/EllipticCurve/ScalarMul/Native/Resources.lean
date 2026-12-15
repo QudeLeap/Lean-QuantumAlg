@@ -43,16 +43,14 @@ def scalarDepthLimit {model : ExecutionModel} [BitWord.Selected model]
     scalarWidth * (Add.Native.additionDepthLimit spec duration +
       Add.Native.additionDepthLimit spec duration)
 
-private lemma scalarBitArm_pool_le (spec : CurveSpec width)
+private lemma scalarSelected_pool_le (spec : CurveSpec width) (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
-    (value : CShape.Value .bit) (path : (scalarBitArm spec point accumulator value).Path) :
-    (scalarBitArm spec point accumulator value).resourcePool path ≤
+    (path : (scalarSelectedCode spec bit point accumulator).Path) :
+    (scalarSelectedCode spec bit point accumulator).resourcePool path ≤
       Add.Native.additionEnvelope model spec := by
-  cases value with
-  | bit flag =>
-      cases flag
-      · exact Multiset.zero_le _
-      · exact Add.Native.addInto_pool_le spec _ point accumulator path
+  cases path with
+  | inl selected => exact Add.Native.addInto_pool_le spec _ point accumulator selected
+  | inr _ => exact Multiset.zero_le _
 
 private lemma scalarSlot_pool_le (spec : CurveSpec width)
     (bits : CInputRef ctx (.fixedVector scalarWidth .bit))
@@ -63,7 +61,7 @@ private lemma scalarSlot_pool_le (spec : CurveSpec width)
   change ResourcePool.ofList (_ ++ _) ≤ _
   rw [ResourcePool.ofList_append]
   exact add_le_add (Add.Native.addInto_pool_le spec _ _ accumulator path.1)
-    (scalarBitArm_pool_le spec point accumulator path.2.1 path.2.2)
+    (scalarSelected_pool_le spec (.vectorGet bits index) point accumulator path.2)
 
 /-- Every real path meets the original two-call allowance of every declared scalar slot. -/
 lemma scalarInto_pool_le (spec : CurveSpec width)
@@ -87,17 +85,15 @@ lemma scalarRetained_pool_le (spec : CurveSpec width)
       scalarEnvelope model spec scalarWidth :=
   scalarInto_pool_le spec _ _ _ path.2
 
-private lemma scalarBitArm_depth_le (spec : CurveSpec width)
+private lemma scalarSelected_depth_le (spec : CurveSpec width) (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
-    (value : CShape.Value .bit) (duration : Resource.Event model → Nat)
-    (path : (scalarBitArm spec point accumulator value).Path) :
-    (scalarBitArm spec point accumulator value).depth duration path ≤
+    (duration : Resource.Event model → Nat)
+    (path : (scalarSelectedCode spec bit point accumulator).Path) :
+    (scalarSelectedCode spec bit point accumulator).depth duration path ≤
       Add.Native.additionDepthLimit spec duration := by
-  cases value with
-  | bit flag =>
-      cases flag
-      · exact Nat.zero_le _
-      · exact Add.Native.addInto_depth_le spec _ point accumulator duration path
+  cases path with
+  | inl selected => exact Add.Native.addInto_depth_le spec _ point accumulator duration selected
+  | inr _ => exact Nat.zero_le _
 
 private lemma scalarSlot_depth_le (spec : CurveSpec width)
     (bits : CInputRef ctx (.fixedVector scalarWidth .bit))
@@ -107,7 +103,7 @@ private lemma scalarSlot_depth_le (spec : CurveSpec width)
     (scalarSlot spec bits point accumulator index).depth duration path ≤
       Add.Native.additionDepthLimit spec duration + Add.Native.additionDepthLimit spec duration :=
   Nat.add_le_add (Add.Native.addInto_depth_le spec _ _ accumulator duration path.1)
-    (scalarBitArm_depth_le spec point accumulator path.2.1 duration path.2.2)
+    (scalarSelected_depth_le spec (.vectorGet bits index) point accumulator duration path.2)
 
 /-- Native durations compose along the same real scalar program, without parallel shortcuts. -/
 lemma scalarInto_depth_le (spec : CurveSpec width)
@@ -136,17 +132,17 @@ lemma scalarRetained_depth_le (spec : CurveSpec width)
   rw [zero_add]
   exact scalarInto_depth_le spec _ _ _ duration path.2
 
-private lemma scalarBitArm_duration_eventTrace (spec : CurveSpec width)
+private lemma scalarSelected_duration_eventTrace (spec : CurveSpec width)
+    (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
-    (value : CShape.Value .bit) (duration : Resource.Event model → Nat)
-    (path : (scalarBitArm spec point accumulator value).Path) :
-    (scalarBitArm spec point accumulator value).depth duration path =
-      (((scalarBitArm spec point accumulator value).eventTrace path).map duration).sum := by
-  cases value with
-  | bit flag =>
-      cases flag
-      · rfl
-      · exact Add.Native.addInto_duration_eventTrace spec _ point accumulator duration path
+    (duration : Resource.Event model → Nat)
+    (path : (scalarSelectedCode spec bit point accumulator).Path) :
+    (scalarSelectedCode spec bit point accumulator).depth duration path =
+      (((scalarSelectedCode spec bit point accumulator).eventTrace path).map duration).sum := by
+  cases path with
+  | inl selected =>
+    exact Add.Native.addInto_duration_eventTrace spec _ point accumulator duration selected
+  | inr _ => rfl
 
 private lemma scalarSlot_duration_eventTrace (spec : CurveSpec width)
     (bits : CInputRef ctx (.fixedVector scalarWidth .bit))
@@ -159,7 +155,8 @@ private lemma scalarSlot_duration_eventTrace (spec : CurveSpec width)
   rw [List.map_append, List.sum_append]
   exact congrArg₂ (· + ·)
     (Add.Native.addInto_duration_eventTrace spec _ _ accumulator duration path.1)
-    (scalarBitArm_duration_eventTrace spec point accumulator path.2.1 duration path.2.2)
+    (scalarSelected_duration_eventTrace spec (.vectorGet bits index) point accumulator
+      duration path.2)
 
 /-- Complete dependency depth equals the durations of precisely the same executed native events. -/
 lemma scalarInto_duration_eventTrace (spec : CurveSpec width)

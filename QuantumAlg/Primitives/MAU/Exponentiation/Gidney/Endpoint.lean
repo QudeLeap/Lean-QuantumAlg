@@ -33,6 +33,14 @@ import all QuantumAlg.Core.Execution.Preparation.Borrowed
 import all QuantumAlg.Core.Execution.Borrowed.Empty
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Requirement
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Resources
+import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Endpoint.Size
+import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Oracle.Resources
+import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Resources
+import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.CorrectedSizeSyntax
+import all QuantumAlg.Core.Base.Accounting.ResourcePool
+import all QuantumAlg.Core.Execution.Preparation.Resources
+import all QuantumAlg.Util.Entrypoint.Literal.Nat
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Counts
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Resources
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages
@@ -103,23 +111,79 @@ and inverse computation; its budgets follow the actual elementary event trace.
 -/
 public def problem (exponentWidth width : Nat) (modulus : Fin (2 ^ width + 1))
     (positive : 0 < modulus.val) (base : (ZMod modulus.val)ˣ) :
-    Problem model (context (exponentWidth + width)) (preparedContext exponentWidth width)
-      .unit where
-  Witness := Unit
-  valid := fun _ _ _ => True
-  initialization := fun _ _ _ => True
-  accepts := fun _ _ _ _ => True
-  successLB := fun _ _ => ⟨1, le_rfl⟩
-  states := fun _ _ => [preparedRequirement exponentWidth width modulus positive base]
-  resources :=
-    { events := arithmeticPreparedNativeBudget exponentWidth width
-      resident := space (exponentWidth + 3 * width)
-      auxiliary := space (2 * width) }
-  quantumTimeLimit := arithmeticPreparedNativeDepth exponentWidth width
+    Problem (.quantum AlgorithmGate.model .empty) (context (exponentWidth + width))
+      (preparedContext exponentWidth width) .unit :=
+  let accumulate : Nat := literalNatLeft% Inversion.SharedEEA.literal_gidneyAccumulateStage, width
+  let multiplier := 2 * (width * accumulate) + 3 * width
+  let stage := 4 * multiplier
+  let alphabet := ResourcePool.ofList (model := .quantum AlgorithmGate.model .empty)
+    [.gate .singleQubit, .gate .cnot, .gate .toffoli]
+  let identityLoad := ResourcePool.scale width alphabet
+  let power := ResourcePool.scale exponentWidth (ResourcePool.scale stage alphabet)
+  let copy := ResourcePool.scale width
+    (ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty) (.gate .cnot))
+  let prepare := ResourcePool.scale (width + width)
+    (ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty) (.preparation (2 : ℕ+)))
+  { Witness := Unit
+    valid := fun _ _ _ => True
+    initialization := fun _ _ _ => True
+    accepts := fun _ _ _ _ => True
+    successLB := fun _ _ => ⟨1, le_rfl⟩
+    states := fun _ _ => [preparedRequirement exponentWidth width modulus positive base]
+    resources :=
+      { events := prepare + (identityLoad + ((power + (copy + power)) + identityLoad))
+        resident := SpacePool.ofCounts [(.quantumSystems 2, exponentWidth + 3 * width)]
+        auxiliary := SpacePool.ofCounts [(.quantumSystems 2, 2 * width)]
+        codeSize := 17 + 3 * (exponentWidth * (2 * stage + 2)) + 6 * width }
+    quantumTimeLimit :=
+      (if width + width = 0 then 0 else 1) + (8 * exponentWidth * multiplier + 3 * width) }
 
-set_option maxHeartbeats 800000 in
--- The endpoint proof expands both the native execution trace and the borrowed-register
--- observation; the larger budget is confined to this theorem.
+private lemma literal_events (exponentWidth width : Nat) (modulus : Fin (2 ^ width + 1))
+    (positive : 0 < modulus.val) (base : (ZMod modulus.val)ˣ) :
+    (problem exponentWidth width modulus positive base).resources.events =
+      arithmeticPreparedNativeBudget exponentWidth width := by
+  rw [arithmeticPreparedNativeBudget, ZeroPreparation.zeroPreparation_uniform_cost
+    AlgorithmGate.model .empty (workLayout exponentWidth width) 2 (by intro index; rfl)]
+  have copy : ResourcePool.scale width
+      (ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)) =
+      copyNativeBudget width := by
+    ext event
+    change ResourcePool.count event _ = ResourcePool.count event _
+    by_cases isCnot : event =
+        (.gate .cnot : Resource.Event (.quantum AlgorithmGate.model .empty))
+    · subst event
+      simp [copyNativeBudget]
+    · simp [copyNativeBudget, List.count_replicate, Ne.symm isCnot]
+  simp only [problem, Inversion.SharedEEA.literal_gidneyAccumulateStage, copy,
+    identityNativeBudget, oracleNativeBudget, nativeBudget, stageNativeBudget,
+    stageEventBound, Multiplication.Gidney.eventBound]
+  rfl
+
+private lemma literal_space (width : Nat) :
+    SpacePool.ofCounts (kind := .quantum) [(.quantumSystems 2, width)] = space width := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
+
+private lemma actual_run_restores (exponentWidth width : Nat)
+    (modulus : Fin (2 ^ width + 1)) (positive : 0 < modulus.val)
+    (base : (ZMod modulus.val)ˣ) (environment : model.Environment) {Reference : Register}
+    (input : Execution.OracleInput model.classicalOracles
+      (context (exponentWidth + width)) Reference) :
+    (algorithm exponentWidth width modulus positive base).run.RestoresBorrowed
+      environment input := by
+  change Execution.observeBorrowedAfter
+    (arithmeticNativeCode exponentWidth width modulus positive base) Reference
+      ((arithmeticNativeCode exponentWidth width modulus positive base).execute
+        environment Reference
+        (input.state.mapClassical (fun value => (value.1, (value.2, value.1))))) =
+    Execution.observeBorrowed Reference input.state
+  refine (actual_borrowed exponentWidth width modulus positive base (environment := environment)
+    (input.state.mapClassical (fun value => (value.1, (value.2, value.1))))).trans ?_
+  refine Eq.trans ?_ (Execution.observeBorrowed_mapClassical input.state
+    (fun value => (value.1, (value.2, value.1))) (fun _ => rfl))
+  apply congrArg (Execution.observeBorrowed Reference)
+  exact ExecutionState.executionState_mapClassical_congr_decision _ _ _ (fun _ => rfl) _ _
+
 /-- Actual preparation and XOR exponentiation satisfy the complete independent native problem. -/
 private lemma complete_correct
     (exponentWidth width : Nat) (modulus : Fin (2 ^ width + 1))
@@ -140,29 +204,23 @@ private lemma complete_correct
     exact gidneyExponentPreparedRequirement_holds exponentWidth width modulus positive base
       (Output.all (preparedContext exponentWidth width) .unit)
       (environment := environment) input
-  · intro environment _witness Reference input _valid _initialization
-    change Execution.observeBorrowedAfter
-      (arithmeticNativeCode exponentWidth width modulus positive base) Reference
-        ((arithmeticNativeCode exponentWidth width modulus positive base).execute
-          environment Reference
-          (input.state.mapClassical (fun value => (value.1, (value.2, value.1))))) =
-      Execution.observeBorrowed Reference input.state
-    refine (actual_borrowed exponentWidth width modulus positive base (environment := environment)
-      (input.state.mapClassical (fun value => (value.1, (value.2, value.1))))).trans ?_
-    refine Eq.trans ?_ (Execution.observeBorrowed_mapClassical input.state
-      (fun value => (value.1, (value.2, value.1))) (fun _ => rfl))
-    apply congrArg (Execution.observeBorrowed Reference)
-    exact ExecutionState.executionState_mapClassical_congr_decision _ _ _
-      (fun _ => rfl) _ _
+  · intro environment _witness _Reference input _valid _initialization
+    exact actual_run_restores exponentWidth width modulus positive base environment input
   · intro _environment _witness _Reference _input _valid _initialization path _supported
+    rw [literal_events]
     exact arithmeticNativeCode_native_bound exponentWidth width modulus positive base path
   · intro _environment _witness _Reference _input _valid _initialization path _supported
+    change _ ≤ SpacePool.ofCounts [(.quantumSystems 2, exponentWidth + 3 * width)]
+    rw [literal_space]
     exact arithmeticNativeCode_resident_bound exponentWidth width modulus positive base path
   · intro _environment _witness _Reference _input _valid _initialization path _supported
+    change _ ≤ SpacePool.ofCounts [(.quantumSystems 2, 2 * width)]
+    rw [literal_space]
     exact arithmeticNativeCode_auxiliary_bound exponentWidth width modulus positive base path
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact arithmeticNativeCode_depth_bound exponentWidth width modulus positive base path
+  · exact algorithm_codeSize_le exponentWidth width modulus positive base
 
 /-- The actual native algorithm realizes the independently stated unit-base problem. -/
 lemma mainOfUnit (exponentWidth width : Nat) (modulus : Fin (2 ^ width + 1))
@@ -176,7 +234,7 @@ lemma mainOfUnit (exponentWidth width : Nat) (modulus : Fin (2 ^ width + 1))
 coprime natural base determine the complete reversible XOR implementation.
 The finite base representation is converted to a unit only from the stated
 coprimality witness. -/
-public theorem main (exponentWidth width N a : Nat) (positive : 0 < N)
+@[entrypoint] public theorem main (exponentWidth width N a : Nat) (positive : 0 < N)
     (fitted : N ≤ 2 ^ width) (_baseBound : a < N) (coprime : Nat.Coprime a N) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate
       (problem exponentWidth width

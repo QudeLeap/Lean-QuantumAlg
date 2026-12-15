@@ -143,7 +143,7 @@ lemma ttkComparison_resources_of_two_le (n : Nat) (hn : 2 ≤ n) :
   rw [ttkComparison_cnot_count, ttkComparison_toffoli_count,
     ttkComparison_event_count, ttkComparison_serial_depth]
   have hne : n ≠ 0 := by omega
-  simp only [if_pos hn, if_neg hne]
+  simp only [ite_eq_left hn, ite_eq_right hne]
   omega
 
 /-- The real interface has two words and its output bit, with no carry workspace. -/

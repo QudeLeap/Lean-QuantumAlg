@@ -40,7 +40,7 @@ lemma comparisonGates_toffoli_bound_general (layout : Layout encoding width) (wi
       cases (-threshold).getLsbD 0 <;> decide
     by_cases two : width = 2
     · subst width
-      rw [if_pos rfl, comparisonGates, if_neg zero]
+      rw [ite_eq_left rfl, comparisonGates, ite_eq_right zero]
       simp only [List.map_append, List.sum_append, List.map_reverse, List.sum_reverse,
         activePair_toffoli, CarryLayout.cleanLowGates_toffoliMultiplicity]
       have lower : (((-threshold).setWidth (2 - 1)).getLsbD 0).toNat =
@@ -49,9 +49,9 @@ lemma comparisonGates_toffoli_bound_general (layout : Layout encoding width) (wi
         rfl
       rw [lower]
       norm_num only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-        toffoliMultiplicity, if_true, if_false]
+        toffoliMultiplicity, ite_true, ite_false]
       omega
-    · rw [if_neg two, comparisonGates_toffoli layout wide (by omega) threshold zero]
+    · rw [ite_eq_right two, comparisonGates_toffoli layout wide (by omega) threshold zero]
       omega
 
 /-- The separate two-bit comparator and the larger native recurrence have independent CNOT caps. -/
@@ -61,7 +61,7 @@ lemma comparisonGates_cnot_bound_general (layout : Layout encoding width) (wide 
       if width = 2 then 12 else 14 * width - 18 := by
   by_cases two : width = 2
   · subst width
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     unfold comparisonGates
     split
     · exact Nat.zero_le _
@@ -75,7 +75,7 @@ lemma comparisonGates_cnot_bound_general (layout : Layout encoding width) (wide 
       change (((layout.comparisonLowerLayout wide).cleanLowGates
         ((-threshold).setWidth (2 - 1))).map cnotMultiplicity).sum ≤ 3 at lower
       omega
-  · rw [if_neg two]
+  · rw [ite_eq_right two]
     exact comparisonGates_cnot_bound layout wide (by omega) threshold
 
 /-- The row Toffoli cap includes all literal stages for arbitrary static constants and parity. -/
@@ -94,9 +94,9 @@ lemma modularWord_toffoli_bound_general (layout : Layout encoding width) (wide :
     have addLast := Measured.Layout.adderWord_toffoli_bound_general
       layout.adderLayout wide (constant - modulus)
     by_cases two : width = 2
-    · rw [if_pos two] at first last addFirst addLast ⊢
+    · rw [ite_eq_left two] at first last addFirst addLast ⊢
       omega
-    · rw [if_neg two] at first last addFirst addLast ⊢
+    · rw [ite_eq_right two] at first last addFirst addLast ⊢
       omega
 
 /-- CNOT and paid one-qubit allowances include every stage of the actual parity-independent row. -/
@@ -121,9 +121,9 @@ lemma modularWord_coordinate_bounds_general (layout : Layout encoding width) (wi
           wordCnotCount (layout.adderLayout.adderWord wide (constant - modulus)) +
             ((layout.comparisonGates wide constant).map cnotMultiplicity).sum ≤ _
       by_cases two : width = 2
-      · rw [if_pos two] at first last addFirst addLast ⊢
+      · rw [ite_eq_left two] at first last addFirst addLast ⊢
         omega
-      · rw [if_neg two] at first last addFirst addLast ⊢
+      · rw [ite_eq_right two] at first last addFirst addLast ⊢
         omega
     · have nativeSingle (gates : List (GateSpec encoding)) :
           wordSingleQubitBound (records := width - 2) [.native gates] =

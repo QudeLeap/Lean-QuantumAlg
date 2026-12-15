@@ -56,21 +56,19 @@ private lemma fixed_density (width : Nat)
   Circuit.unitary_store_filter (NumeratorRuntime.program width body) environment
     state (fun original => original = stored)
 
-private lemma selected_density (width : Nat)
-    (body : CShape.Value (.fixedVector width (.finite 2)) →
-      UnitaryCircuit AlgorithmGate.model .empty (InverseRuntimeFrame.source width))
+private lemma correction_density (width : Nat) (modulus : Fin (2 ^ width + 1))
     {Reference : Register} {History : Type} [Fintype History]
     (state : State (context width) Reference
       (ClassicalOracleModel.empty.HiddenState × History)) (stored : Store (context width)) :
     (ExecutionState.filterClassical
-      ((NumeratorRuntime.selected width body).execute environment Reference state)
+      ((NumeratorCorrection.code width modulus).execute environment Reference state)
       (fun entry => entry.1 = stored)).quantumMarginal =
-      DensityOperator.applyUnitary (native environment.quantum width Reference (body
-        (stored.read (input width))))
+      DensityOperator.applyUnitary (native environment.quantum width Reference
+        (NumeratorCorrection.member width modulus (stored.read (input width))))
         (state.filterClassical (fun entry => entry.1 = stored)).quantumMarginal := by
   apply DensityOperator.ext
-  exact Circuit.selectedUnitary_store_matrix (input width)
-    (fun value => NumeratorRuntime.program width (body value)) environment state stored
+  exact NumeratorCorrection.code_store_matrix (environment := environment) width modulus
+    state stored
 
 private lemma native_source (width : Nat)
     (body : UnitaryCircuit AlgorithmGate.model .empty (InverseRuntimeFrame.source width))
@@ -172,8 +170,7 @@ lemma body_matrix (modulus : Nat) (prime : Nat.Prime modulus)
     (fixed_density modulus.size (FrameSwap.program modulus.size) _ stored)).trans ?_
   unfold InPlaceMultiplication.backward
   erw [fixed_density]
-  unfold NumeratorCorrection.code
-  erw [selected_density]
+  erw [correction_density]
   unfold InPlaceMultiplication.forward
   erw [fixed_density]
   erw [NumeratorResetConjugation.actual_density]

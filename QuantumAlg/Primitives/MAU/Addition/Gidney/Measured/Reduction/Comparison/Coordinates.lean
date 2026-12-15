@@ -36,8 +36,8 @@ lemma comparisonGates_cnot_bound (layout : Layout encoding width) (wide : 2 ≤ 
     have full := CarryLayout.cleanLowGates_cnot_bound (layout.comparisonLayout wide) (-threshold)
     have lower := CarryLayout.cleanLowGates_cnot_bound (layout.comparisonLowerLayout wide)
       ((-threshold).setWidth (width - 1))
-    rw [if_neg (by omega : ¬ width < 2)] at full
-    rw [if_neg (by omega : ¬ width - 1 < 2)] at lower
+    rw [ite_eq_right (by omega : ¬ width < 2)] at full
+    rw [ite_eq_right (by omega : ¬ width - 1 < 2)] at lower
     change 0 + _ + _ + 1 + 0 ≤ _
     omega
 

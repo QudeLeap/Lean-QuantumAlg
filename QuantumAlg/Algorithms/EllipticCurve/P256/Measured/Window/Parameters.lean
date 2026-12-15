@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Cascade.Parameters
+import all QuantumAlg.Algorithms.EllipticCurve.P256.DomainParameters
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout.Curve
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Parameters
 

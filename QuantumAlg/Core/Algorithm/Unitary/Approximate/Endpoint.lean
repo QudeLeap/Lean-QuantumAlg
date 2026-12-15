@@ -22,7 +22,7 @@ import all QuantumAlg.Core.Execution.Trace
 
 All live systems and the external reference satisfy the independent unitary
 neighborhood target. The exact same run supplies the success, restoration,
-event, space and time obligations.
+event, static size, space and time obligations.
 -/
 
 namespace QuantumAlg.UnitaryExecution.Approximate
@@ -32,7 +32,7 @@ variable {gates : GateModel} {oracles : OracleModel} {ctx : RuntimeCtx .quantum}
 
 /-- **Input.** Any normalized joint state on the supplied context and external reference.
 **Output.** Every live system, transformed by a unitary within the given operator-norm error.
-**Resource budget.** Independent event, resident, auxiliary and quantum time limits.
+**Resource budget.** Independent event, static size, resident, auxiliary and quantum time limits.
 **Success.** Probability one, the full reference-aware neighborhood target and borrowed restoration.
 **Source.** Complete-state unitary semantics and full-phase operator-norm approximation. -/
 public def problem (operator : oracles.Interpretation → UnitaryOperator ctx.register)
@@ -50,7 +50,7 @@ public def problem (operator : oracles.Interpretation → UnitaryOperator ctx.re
   quantumTimeLimit := quantumTimeLimit
 
 /-- The actual unitary program satisfies every obligation of its independent approximate target. -/
-theorem main (operator : oracles.Interpretation → UnitaryOperator ctx.register)
+lemma algorithm_solves (operator : oracles.Interpretation → UnitaryOperator ctx.register)
     (error : ℝ) (nonnegative : 0 ≤ error)
     (resources : ResourceBudget (.quantum gates oracles)) (quantumTimeLimit : Nat)
     (program : UnitaryCircuit gates oracles ctx.quantumLayout)
@@ -62,7 +62,8 @@ theorem main (operator : oracles.Interpretation → UnitaryOperator ctx.register
     (events : program.eventCost ≤ resources.events)
     (resident : ctx.residentSpace ≤ resources.resident)
     (auxiliary : ctx.auxiliarySpace ≤ resources.auxiliary)
-    (timing : program.evaluatedEventDepth Resource.Event.quantumDuration ≤ quantumTimeLimit) :
+    (timing : program.evaluatedEventDepth Resource.Event.quantumDuration ≤ quantumTimeLimit)
+    (staticSize : 1 + program.size ≤ resources.codeSize) :
     Algorithm.Solves (UnitaryExecution.algorithm program)
       (problem operator error nonnegative resources quantumTimeLimit) := by
   constructor
@@ -94,6 +95,7 @@ theorem main (operator : oracles.Interpretation → UnitaryOperator ctx.register
     exact (le_of_eq (Nat.max_zero _)).trans (auxiliary axis)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     exact timing
+  · exact staticSize
 
 end
 end QuantumAlg.UnitaryExecution.Approximate

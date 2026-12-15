@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.CompletionRefs
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Admission
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Geometry
@@ -36,14 +37,15 @@ lemma relational_success (base : RuntimeCtx .quantum) (noQuantum : base.quantumW
         (environment (Probability.Input.ofSemiprimeModel model)) original).toOuterMeasure
           {pair | Round.accepts model pair.2} := by
   let input := Probability.Input.ofSemiprimeModel model
-  exact AlgorithmRun.relationalSuccess_after_prefix (ready base noQuantum N)
-    (Round.algorithm (bank base noQuantum N) N input (bank_wires base noQuantum N)
-      (cells base noQuantum N) (result base noQuantum N)).run (environment input) original
+  exact AlgorithmRun.relationalSuccess_after_prefix (completionReady base noQuantum N)
+    (Round.algorithm (completionBank base noQuantum N) N input (bank_wires base noQuantum N)
+      (completionCells base noQuantum N) (result base noQuantum N)).run (environment input) original
     {pair | Round.accepts model pair.2} {value | Round.accepts model value}
     (Probability.honestAttemptSuccessFloor N)
-    (Round.relational_success (bank base noQuantum N) model (bank_wires base noQuantum N)
-      (cells base noQuantum N) (result base noQuantum N) (Initialized.separated base noQuantum N)
-      ((ready base noQuantum N).nextInput (environment input) original)
+    (Round.relational_success (completionBank base noQuantum N) model (bank_wires base noQuantum N)
+      (completionCells base noQuantum N) (result base noQuantum N)
+      (Initialized.separated base noQuantum N)
+      ((completionReady base noQuantum N).nextInput (environment input) original)
       (Round.initialized_admitted (environment := environment input) base noQuantum model original))
     (fun _ accepted => accepted)
 

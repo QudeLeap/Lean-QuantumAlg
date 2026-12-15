@@ -70,8 +70,8 @@ public lemma qftSource_phase_binaryMatrix_entry (oracles : OracleModel) (n : Nat
   rw [Matrix.diagonal_apply] at entry
   by_cases same : row = column
   · subst row
-    simpa only [if_pos rfl, qftPhaseLayerFactor_eq] using entry
-  · simpa only [if_neg same] using entry
+    simpa only [ite_eq_left rfl, qftPhaseLayerFactor_eq] using entry
+  · simpa only [ite_eq_right same] using entry
 
 end
 

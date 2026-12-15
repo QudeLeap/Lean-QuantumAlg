@@ -67,7 +67,7 @@ lemma output_joint_entry (specification : Input N)
     base noQuantum specification count state
     (fun value => if value = selected then 1 else 0) leftRef rightRef
   have scalar := actual.trans (by
-    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     exact ExecutionState.referenceFiberSum_constant_eq state _ leftRef rightRef)
   exact observed.trans (congrArg (fun coefficient : ℂ =>
     if left = restoredSeed base noQuantum N count ∧ right = restoredSeed base noQuantum N count

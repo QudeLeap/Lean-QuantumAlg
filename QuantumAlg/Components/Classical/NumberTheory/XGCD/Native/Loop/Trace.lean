@@ -40,13 +40,13 @@ private lemma scheduled_events_eq_path {Event : Type} (events : List Event)
       rw [List.ofFn_succ, List.flatten_cons]
       by_cases stopped : state.first = 0
       · simp only [PureXGCD.run, PureXGCD.path,
-          ClassicalAlgorithms.NumberTheory.XGCD.path, if_pos stopped,
+          ClassicalAlgorithms.NumberTheory.XGCD.path, ite_eq_left stopped,
           ClassicalAlgorithms.NumberTheory.XGCD.xgcdRun_of_stopped _ state stopped,
           List.flatMap_nil, List.nil_append]
         simp
       · simp only [Fin.val_zero, Fin.val_succ, PureXGCD.run, PureXGCD.path,
           ClassicalAlgorithms.NumberTheory.XGCD.run,
-          ClassicalAlgorithms.NumberTheory.XGCD.path, if_neg stopped, List.flatMap_cons]
+          ClassicalAlgorithms.NumberTheory.XGCD.path, ite_eq_right stopped, List.flatMap_cons]
         rw [inductionHypothesis]
 
 /-- Every certified record of the real branch retains precisely its actual incoming active bit. -/
@@ -77,15 +77,11 @@ lemma xgcdNativeGuardedRecord_eventTrace {model : ExecutionModel}
     (xgcdNativeGuardedActive_execute cells zero scopedRecord scopedEquation)
   have events (path : (guardedActive (model := model) cells zero).Path) :
       (guardedActive (model := model) cells zero).eventTrace path =
-        if path.1.toBool then activeEvents model width else [] := by
-    rcases path with ⟨value, path⟩
-    cases value with
-    | bit bit =>
-        cases bit
-        · rfl
-        · exact xgcdNativeScopedActive_eventTrace cells zero path
-  rw [same, events]
-  rfl
+        if guardedBranchActive path then activeEvents model width else [] := by
+    cases path with
+    | inl path => exact xgcdNativeScopedActive_eventTrace cells zero path
+    | inr path => rfl
+  rw [same, events, xgcdNativeGuardedActive_record_active]
 
 /-- The same actual loop record emits precisely the original unpadded mathematical path events. -/
 lemma xgcdNativeLoop_record_eventTrace {model : ExecutionModel}
@@ -139,8 +135,8 @@ lemma xgcdNativeLoop_record_eventTrace {model : ExecutionModel}
         bodyRecord bodyEquation, currentReady.2, currentState]
       by_cases stopped : (PureXGCD.run index.val (PureXGCD.initialState input)).first = 0
       · simp only [stopped, ne_eq, not_true_eq_false, decide_false, Bool.false_eq_true,
-          if_false, if_true]
-      · simp only [stopped, ne_eq, not_false_eq_true, decide_true, if_true, if_false]
+          ite_false, ite_true]
+      · simp only [stopped, ne_eq, not_false_eq_true, decide_true, ite_true, ite_false]
     _ = _ := scheduled_events_eq_path (activeEvents model width) count (PureXGCD.initialState input)
 
 end

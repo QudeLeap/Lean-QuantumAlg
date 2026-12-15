@@ -79,23 +79,23 @@ private lemma native_pool (modulus : Nat) :
     (nativeProgram modulus).eventCost ≤ Accumulate.nativeBudget modulus.size := by
   by_cases nontrivial : 1 < modulus
   · have selected : nativeProgram modulus = extendedProgram modulus nontrivial :=
-      dif_pos nontrivial
+      dite_eq_left nontrivial
     have cost := (congrArg UnitaryCircuit.eventCost selected).trans
       (extended_pool modulus nontrivial)
     exact cost.le.trans (Accumulate.accumulateProgram_native_budget modulus nontrivial)
-  · simp only [nativeProgram, dif_neg nontrivial, UnitaryCircuit.identity_eventCost]
+  · simp only [nativeProgram, dite_eq_right nontrivial, UnitaryCircuit.identity_eventCost]
     exact zero_le
 
 private lemma native_count (modulus : Nat) :
     (nativeProgram modulus).eventCost.card ≤ Accumulate.eventBound modulus.size := by
   by_cases nontrivial : 1 < modulus
   · have selected : nativeProgram modulus = extendedProgram modulus nontrivial :=
-      dif_pos nontrivial
+      dite_eq_left nontrivial
     have cost := (congrArg UnitaryCircuit.eventCost selected).trans
       (extended_pool modulus nontrivial)
     exact (congrArg Multiset.card cost).le.trans
       (Accumulate.accumulateProgram_event_count modulus nontrivial)
-  · simp only [nativeProgram, dif_neg nontrivial,
+  · simp only [nativeProgram, dite_eq_right nontrivial,
       UnitaryCircuit.identity_eventCost, Multiset.card_zero]
     exact Nat.zero_le _
 

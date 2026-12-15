@@ -40,9 +40,9 @@ lemma window_source_recordEvent_forgetReference
   apply Finset.sum_congr rfl
   intro record _
   by_cases selected : event record = true
-  · simp only [Execution.recordEventEffect, if_pos selected, Effect.weight_one]
+  · simp only [Execution.recordEventEffect, ite_eq_left selected, Effect.weight_one]
     exact ExecutionState.forgetReferenceFrame_block_mass state record
-  · simp only [Execution.recordEventEffect, if_neg selected, Effect.weight_zero]
+  · simp only [Execution.recordEventEffect, ite_eq_right selected, Effect.weight_zero]
 
 /-- An auxiliary basis ket disappears under the same exact partial trace. -/
 lemma window_source_forget_ket_frame
@@ -61,14 +61,14 @@ lemma window_source_forget_ket_frame
   ext row column
   rw [ExecutionState.executionState_forgetReferenceFrame_entry]
   by_cases same : record = original
-  · simp only [ExecutionState.ofValue_block, if_pos same, DensityOperator.ofPure_matrix,
+  · simp only [ExecutionState.ofValue_block, ite_eq_left same, DensityOperator.ofPure_matrix,
       NormalizedVector.prodTensor_apply]
     rw [Finset.sum_eq_single frame]
-    · simp only [NormalizedVector.ket_apply, if_true, one_mul]
+    · simp only [NormalizedVector.ket_apply, ite_true, one_mul]
     · intro other _ different
       simp [different]
     · simp
-  · simp only [ExecutionState.ofValue_block, if_neg same, DensityOperator.zero_matrix,
+  · simp only [ExecutionState.ofValue_block, ite_eq_right same, DensityOperator.zero_matrix,
       Matrix.zero_apply, Finset.sum_const_zero]
 
 /-- Applying one named actual operator to a named pure record preserves its literal record. -/
@@ -83,8 +83,8 @@ lemma window_source_applyUnitary_pure_record
   rw [ExecutionState.applyUnitary_block, ExecutionState.ofValue_block,
     ExecutionState.ofValue_block]
   by_cases same : record = original
-  · rw [if_pos same, if_pos same, DensityOperator.ofPure_apply]
-  · rw [if_neg same, if_neg same]
+  · rw [ite_eq_left same, ite_eq_left same, DensityOperator.ofPure_apply]
+  · rw [ite_eq_right same, ite_eq_right same]
     apply DensityOperator.ext
     simp only [DensityOperator.applyUnitary_matrix, DensityOperator.zero_matrix,
       Matrix.mul_zero, Matrix.zero_mul]

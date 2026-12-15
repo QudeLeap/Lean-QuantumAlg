@@ -43,7 +43,7 @@ lemma doubleCircuit_eventCount_le (spec : ModulusSpec width) (source destination
       intro index selected
       fin_cases index <;> first
         | exact (Field.Native.Shared.sharedAddIntoWord_eventCount _ _ _ _ selected).le
-        | exact Accounting.coefficient_eventCount_le spec _ _ selected
+        | exact Accounting.sharedCoefficient_eventCount_le _ _ _ selected
         | exact (Accounting.multiply_eventCount _ _ _ _ selected).le
         | exact (Field.Native.Shared.sharedSubIntoWord_eventCount _ _ _ _ selected).le
         | exact (Accounting.instruction_eventCount _ selected).le

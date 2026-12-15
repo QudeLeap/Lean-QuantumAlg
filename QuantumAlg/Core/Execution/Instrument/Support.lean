@@ -59,9 +59,9 @@ lemma classical_reference_support {C D : Type} [Fintype C] [Fintype D]
   apply Finset.sum_eq_zero
   intro original _
   by_cases selected : update original = result
-  · simp only [if_pos selected]
+  · simp only [ite_eq_left selected]
     exact supported original basis absent
-  · simp only [if_neg selected, Matrix.zero_apply]
+  · simp only [ite_eq_right selected, Matrix.zero_apply]
 
 /-- The full actual finite local instrument retains every unsupported reference coordinate. -/
 lemma HasInstrument.reference_supported

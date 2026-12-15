@@ -120,9 +120,9 @@ lemma patternGates_reverse_step (expected : Fin controls → Bool) (state : Data
   have forward : GateSpec.stepList (layout.patternGates expected) toggled = state := by
     dsimp only [toggled]
     by_cases selected : layout.PatternMatches expected state
-    · rw [if_pos selected, patternGates_step,
-        if_pos ((layout.patternMatches_flip_output expected state).mpr selected), flip_flip]
-    · rw [if_neg selected, patternGates_step, if_neg selected]
+    · rw [ite_eq_left selected, patternGates_step,
+        ite_eq_left ((layout.patternMatches_flip_output expected state).mpr selected), flip_flip]
+    · rw [ite_eq_right selected, patternGates_step, ite_eq_right selected]
   calc
     GateSpec.stepList (layout.patternGates expected).reverse state =
         GateSpec.stepList (layout.patternGates expected).reverse

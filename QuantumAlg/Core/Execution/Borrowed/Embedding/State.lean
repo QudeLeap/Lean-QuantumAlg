@@ -64,10 +64,10 @@ private lemma borrowedQuantum_mapClassical {kind : ProblemKind} (ctx : RuntimeCt
   apply Finset.sum_congr rfl
   intro original _
   by_cases same : read original = value
-  · simp only [same, if_true]
+  · simp only [same, ite_true]
     exact (ctx.observeBorrowedWithReference_entry Reference (state.block original)
       row column refRow refColumn).symm
-  · simp only [same, if_false, Finset.sum_const_zero]
+  · simp only [same, ite_false, Finset.sum_const_zero]
 
 namespace ContextEmbedding
 

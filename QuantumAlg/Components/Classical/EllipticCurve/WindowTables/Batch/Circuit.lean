@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame
 import all QuantumAlg.Components.Classical.Modular.NativePower.Placement
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
@@ -55,14 +55,14 @@ def reversePass (count : Nat) (fits : count < length) : Circuit model ctx ctx :=
   Circuit.forRange count fun index => frame.reverseStep ⟨count - index.val, by omega⟩
 
 /-- One real coefficient computation is shared by all rows; an empty batch is identity. -/
-def circuit (spec : ModulusSpec width) (count : Nat) (fits : count < length) :
+def circuit (_spec : ModulusSpec width) (count : Nat) (fits : count < length) :
     Circuit model ctx ctx :=
   if count = 0 then .id ctx else
     .seq (BitWord.instruction (execution := model)
         (.wordResize width width ctx frame.one frame.work.product))
       (.seq (frame.forwardPass count fits)
-        (.seq (Field.Native.coefficientIntoWord spec (wordRead frame.work.product)
-            frame.work.inverse)
+        (.seq (Field.Native.Shared.coefficientIntoWord (wordRead frame.work.product)
+            frame.modulus frame.work.inverse)
           (frame.reversePass count fits)))
 
 end

@@ -16,6 +16,8 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Native
 import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Signal
 import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
+import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
@@ -54,10 +56,10 @@ private lemma step_time (n : Nat)
     (index : Nat) (angles : ℝ × ℝ) :
     (Native.step n index angles).evaluatedEventDepth Resource.Event.quantumDuration = 3 := by
   by_cases even : index % 2 = 0
-  · simp only [Native.step, Native.oracle, if_pos even,
+  · simp only [Native.step, Native.oracle, ite_eq_left even,
       UnitaryCircuit.evaluatedEventDepth_seq]
     rfl
-  · simp only [Native.step, Native.oracle, if_neg even,
+  · simp only [Native.step, Native.oracle, ite_eq_right even,
       UnitaryCircuit.evaluatedEventDepth_seq]
     rfl
 
@@ -80,6 +82,30 @@ public lemma qpp_word_quantumTime {L : Nat} (n : Nat)
     (word n source).evaluatedEventDepth Resource.Event.quantumDuration = 6 * L + 3 := by
   rw [word, Native.circuit, fold_time, List.length_zipIdx, (phases source).length_eq]
   change 3 * (2 * L) + 3 = 6 * L + 3
+  omega
+
+private lemma step_size (n index : Nat) (angles : ℝ × ℝ) :
+    (Native.step n index angles).size = 5 := by
+  unfold Native.step Native.oracle
+  split <;> rfl
+
+private lemma fold_size (n : Nat) (schedule : List ((ℝ × ℝ) × Nat))
+    (start : UnitaryCircuit AlgorithmGate.model (QPPOracle.model n) (Native.layout n)) :
+    (schedule.foldl (fun accumulated item => (Native.step n item.2 item.1).seq accumulated)
+      start).size = 6 * schedule.length + start.size := by
+  induction schedule generalizing start with
+  | nil => simp only [List.foldl_nil, List.length_nil, Nat.mul_zero, Nat.zero_add]
+  | cons item rest ih =>
+      rw [List.foldl_cons, ih, UnitaryCircuit.unitaryCircuit_seq_size, step_size,
+        List.length_cons]
+      omega
+
+/-- The same phase-selected fold retains its initial word and all sequential nodes. -/
+public lemma qpp_word_size {L : Nat} (n : Nat)
+    {coeff : Fin (2 * L + 1) → ℂ} (source : TrigonometricPolynomialBound L coeff) :
+    (word n source).size = 5 + 12 * L := by
+  rw [word, Native.circuit, fold_size, List.length_zipIdx, (phases source).length_eq]
+  change 6 * (2 * L) + 5 = 5 + 12 * L
   omega
 
 /-- The same native instructions placed on one owned ancilla and the supplied input. -/
@@ -112,7 +138,7 @@ lemma qpp_complete_execution (n : Nat) {L : Nat}
     (algorithm n source).Solves
       (UnitaryExecution.problem (fun environment => (program n source).matrix environment)
         (resources n L) (6 * L + 3)) := by
-  apply UnitaryExecution.main _ _ _ (program n source) (fun _ => rfl) rfl rfl
+  apply UnitaryExecution.algorithm_solves _ _ _ (program n source) (fun _ => rfl) rfl rfl
   · exact le_of_eq (qpp_word_events n source)
   · apply le_of_eq
     rw [context_resident]
@@ -123,6 +149,9 @@ lemma qpp_complete_execution (n : Nat) {L : Nat}
     funext axis
     cases axis <;> rfl
   · exact le_of_eq (qpp_word_quantumTime n source)
+  · change 1 + (program n source).size ≤ 7 + 12 * L
+    rw [program, QuantumAlg.Execution.unitaryOfEqualWires_size, qpp_word_size]
+    omega
 
 /-- The original source theorem, retaining exact phase and resources of the selected circuit. -/
 public lemma qpp_source_circuit {n L : Nat} (U : UnitaryOperator (Qubits n))

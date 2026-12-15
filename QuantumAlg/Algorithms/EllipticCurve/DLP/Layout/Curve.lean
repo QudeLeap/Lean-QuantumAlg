@@ -10,11 +10,10 @@ import all QuantumAlg.Util.Classical.EllipticCurve
 import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 
 /-!
-# Original fitted public elliptic-curve specification
+# Fitted elliptic-curve specification
 
-The original coordinate width, fitted field and ellipticity proof are pure
-mathematical data. Their names and bodies remain unchanged independently of
-the retired executable ECDLP layout and recovery backend.
+The coordinate width, fitted field and ellipticity proof are mathematical
+data independent of an executable ECDLP layout or recovery implementation.
 -/
 
 namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ECDLP.Canonical.Layout

@@ -10,6 +10,8 @@ public import QuantumAlg.Primitives.ZReset.Circuit
 public import QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Components.QuditShift.Reset.Circuit.Resources
+import all QuantumAlg.Components.QuditShift.Reset.Circuit
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Primitives.ZReset.Circuit
 import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.UnitaryCircuit
@@ -50,15 +52,16 @@ public def readOutcome {allowAllocation : Bool}
     (path : (circuit (allowAllocation := allowAllocation) (services := services) wire output
         realizations
   operations).Path) :
-    Fin (ctx.quantumLayout.wire wire).dimension := path.2.1.toFin
+    Fin (ctx.quantumLayout.wire wire).dimension :=
+  QuditShift.resetCircuitSelected wire output realizations operations services path
 
 /-- A path records the measurement and a matching read of its actual stored result. -/
 @[expose, implicit_reducible]
 public def pathFor {allowAllocation : Bool}
     (outcome : Fin (ctx.quantumLayout.wire wire).dimension) :
     (circuit (allowAllocation := allowAllocation) (services := services) wire output realizations
-        operations).Path := (outcome, ⟨.finite
-      outcome, ()⟩)
+        operations).Path :=
+  QuditShift.resetCircuitPath wire output realizations outcome operations services
 
 /-- Consistent measurement and read records select that same finite value. -/
 public lemma zReset_readOutcome_pathFor {allowAllocation : Bool}
@@ -66,7 +69,12 @@ public lemma zReset_readOutcome_pathFor {allowAllocation : Bool}
     readOutcome (allowAllocation := allowAllocation) (services := services) (operations :=
         operations) wire output realizations
       (pathFor (allowAllocation := allowAllocation) (services := services) wire output realizations
-          outcome) = outcome := rfl
+          outcome) = outcome := by
+  simpa only [readOutcome, pathFor, QuditShift.resetCircuitSelected,
+    QuditShift.resetCircuitPath] using
+    (Circuit.finiteSelectedValue_path (allowAllocation := allowAllocation)
+      (operations := operations) (classicalOracles := services)
+      (.storage output.toCStorageRef) (fun value => (realizations (-value)).circuit) outcome)
 
 /-- The ordered trace includes every actual correction operation after its Z measurement. -/
 public lemma zReset_eventTrace {allowAllocation : Bool}
@@ -238,8 +246,9 @@ public lemma zReset_depth_le_envelope {allowAllocation : Bool}
         realizations operations).Path) :
     (circuit (allowAllocation := allowAllocation) (services := services) wire output realizations
         operations).depth duration path ≤
-      depthEnvelope (ctx.quantumLayout.wire wire).dimension duration correctionDepth :=
-  Nat.add_le_add_left
+      depthEnvelope (ctx.quantumLayout.wire wire).dimension duration correctionDepth := by
+  rw [zReset_depth, depthEnvelope]
+  exact Nat.add_le_add_left
     (bounded (-(readOutcome (allowAllocation := allowAllocation) (services := services) (operations
         := operations) wire output
       realizations path))) _

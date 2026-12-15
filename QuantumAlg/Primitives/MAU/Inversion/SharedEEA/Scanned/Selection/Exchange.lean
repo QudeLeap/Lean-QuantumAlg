@@ -85,7 +85,7 @@ private lemma stack_succ (width : Nat) (index : Fin (ScanMetadata.addressWidth w
     (frame width).stack index.succ = prefixBit width index := by
   change stack width index.succ = _
   unfold stack
-  rw [dif_neg (by change index.val + 1 ≠ 0; omega)]
+  rw [dite_eq_right (by change index.val + 1 ≠ 0; omega)]
   rfl
 
 /-- Prefix flips commute with every ideal payload on complete arbitrary labels. -/

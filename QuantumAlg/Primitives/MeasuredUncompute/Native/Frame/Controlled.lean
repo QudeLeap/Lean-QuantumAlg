@@ -70,7 +70,7 @@ private lemma frameBits_wire (width : Nat) (position : Fin (frameEncoding width)
   rw [sourceBits_wire]
   change FullPlacement.wireAddress (sourceEncoding width) (frameEncoding width)
     (wires width) ((wires width).symm position).val = position.val
-  simp only [FullPlacement.wireAddress, dif_pos ((wires width).symm position).isLt]
+  simp only [FullPlacement.wireAddress, dite_eq_left ((wires width).symm position).isLt]
   exact congrArg Fin.val ((wires width).apply_symm_apply position)
 
 private def controlBits (_position : Fin BinaryLabelEncoding.bool.width) :
@@ -149,7 +149,7 @@ lemma nativeFrameControl_gates_step (width : Nat) (active : Bool)
       (stepList (positiveGates width source) ((control width).flip (frame, selected))) = _
     rw [positive_step]
     cases selected <;> rfl
-  · rw [gates, if_pos rfl, positive_step]
+  · rw [gates, ite_eq_left rfl, positive_step]
     cases selected <;> rfl
 
 /-- Reversing the emitted word realizes the exact inverse without recompiling borrowed blocks. -/

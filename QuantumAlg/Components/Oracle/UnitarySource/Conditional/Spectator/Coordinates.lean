@@ -34,7 +34,7 @@ private lemma position_right {width : Nat} (index : Fin width) :
     spectatorPositions width (Fin.natAdd 1 index) = Fin.natAdd 1 (Fin.natAdd 1 index) := by
   apply Fin.ext
   change (if 1 + index.val = 0 then 0 else 1 + (1 + index.val)) = 1 + (1 + index.val)
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- Exact local query arguments, independent of the intervening phase value. -/
 lemma spectator_selected_basis {width : Nat} (selector phase : Fin 2)
@@ -90,7 +90,7 @@ lemma spectator_only_complement (width : Nat) (index : Fin (1 + (1 + width)))
     apply Fin.ext
     change (if localIndex.val = 0 then 0 else 1 + localIndex.val) = index.val
     have positive : localIndex.val ≠ 0 := by dsimp [localIndex]; omega
-    rw [if_neg positive]
+    rw [ite_eq_right positive]
     dsimp [localIndex]
     omega
 

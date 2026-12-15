@@ -74,11 +74,12 @@ public lemma realParity_complete_execution (m n : Nat) {L : Nat} {P : Polynomial
         ∃ V : UnitaryOperator (Qubits ((1 + m) + n)),
           ExactBlockEncoding (1 + m) n V (polynomialOperator (realPolynomialToComplex P) A) ∧
           word.binaryMatrix (UnitarySource.interpretation U false true false) = V := by
-  obtain ⟨word, semantic, cost, depth, gates, toffoli⟩ :=
-    Execution.Selected.exists_real_target_execution m n source
-  refine ⟨word, ?_, cost, ?_, toffoli, ?_, ?_, ?_, ?_, ?_⟩
+  obtain ⟨word, semantic, cost, depth, gates, toffoli, staticSize⟩ :=
+    Execution.Selected.exists_real_target_execution_with_size m n source
+  have literalCost := cost.trans (literalEvents m n source).symm
+  refine ⟨word, ?_, literalCost, ?_, toffoli, ?_, ?_, ?_, ?_, ?_⟩
   · exact word_solves m n source word
-      (fun U A encoding hermitian => (semantic U A encoding hermitian).1) cost depth
+      (fun U A encoding hermitian => (semantic U A encoding hermitian).1) cost depth staticSize
   · simpa only [Gate.Toffoli.nativeGateCount, toffoli, Nat.add_zero] using gates
   · rw [cost]
     exact Execution.realBudget_source_queries m n L

@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
+import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 
 /-!
 # Indexed invariants of actual chronological sequence records

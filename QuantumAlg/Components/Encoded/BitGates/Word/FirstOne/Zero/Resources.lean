@@ -55,9 +55,9 @@ lemma zeroGates_events (layout : Word.OneDirtyLayout (encoding := encoding) coun
   have nonempty : count + 1 ≠ 0 := by omega
   by_cases empty : count = 0
   · subst count
-    simp only [nonempty, if_false]
+    simp only [nonempty, ite_false]
   · have notOne : count + 1 ≠ 1 := by omega
-    rw [if_neg nonempty, if_neg notOne, if_neg empty]
+    rw [ite_eq_right nonempty, ite_eq_right notOne, ite_eq_right empty]
 
 end
 

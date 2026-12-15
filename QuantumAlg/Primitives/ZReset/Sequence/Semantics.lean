@@ -180,7 +180,7 @@ lemma zReset_sequence_complete_entry {allowAllocation : Bool} (readouts : List (
           readouts wire (covers wire) state
         row column leftRef rightRef (Or.inr differs)
   by_cases bothZero : left = ctx.quantumLayout.zeroLabel ∧ right = ctx.quantumLayout.zeroLabel
-  · rw [if_pos bothZero, bothZero.1, bothZero.2]
+  · rw [ite_eq_left bothZero, bothZero.1, bothZero.2]
     have finalSum : (∑ basis : ctx.register.Index,
         ((sequence (allowAllocation := allowAllocation) (services := services) implementations
             readouts).execute environment Reference
@@ -197,7 +197,7 @@ lemma zReset_sequence_complete_entry {allowAllocation : Bool} (readouts : List (
     exact finalSum.symm.trans
       (zReset_sequence_reference_entry (allowAllocation := allowAllocation) implementations readouts
           state leftRef rightRef)
-  · rw [if_neg bothZero]
+  · rw [ite_eq_right bothZero]
     exact outside left right (not_and_or.mp bothZero)
 
 end

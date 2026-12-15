@@ -11,10 +11,12 @@ import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Execution.Circuit.Local
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Circuit.History
+import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 import all QuantumAlg.Core.Execution.Composition.History
 import all QuantumAlg.Core.Execution.Composition.Parallel
 import all QuantumAlg.Core.Execution.Composition.Embedding
 import all QuantumAlg.Core.Execution.Interpret.Preserving
+import all QuantumAlg.Core.Execution.Control
 import all QuantumAlg.Core.Execution.Circuit.ModelSelection
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Classical.Workspace
@@ -200,6 +202,20 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
           originalServices originalServices,
         fun _ => unitaryEventTrace_lift program.sequence,
         fun _ => HEq.rfl⟩
+  | @operandGate gateModel oracleModel ctx operations originalServices allocation
+      leftToken numeratorWidth denominatorWidth application =>
+      intro gates oracles services selected
+      cases selected
+      exact ⟨Circuit.operandGate (operations := model)
+        (classicalOracles := originalServices) application, Equiv.refl _, fun _ => trivial,
+        fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
+  | @wordQuery gateModel oracleModel ctx operations originalServices allocation tokenWidth arity
+      application =>
+      intro gates oracles services selected
+      cases selected
+      exact ⟨Circuit.wordQuery (operations := model)
+        (classicalOracles := originalServices) application, Equiv.refl _, fun _ => trivial,
+        fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
   | @measureZ gateModel oracleModel ctx operations originalServices allocation wire output =>
       intro gates oracles services selected
       cases selected
@@ -245,15 +261,48 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
           simp only [Circuit.visitedContexts, Equiv.prodCongr]
           exact heq_of_eq (congrArg₂ List.append
             (eq_of_heq (left.visited path.1)) (eq_of_heq (right.visited path.2)))⟩
-  | branch input body bodyIH =>
+  | ifBit input first second firstIH secondIH =>
       intro gates oracles services selected
       cases selected
-      exact ⟨Circuit.branch input (fun value => (bodyIH value rfl).code),
-        Equiv.sigmaCongrRight (fun value => (bodyIH value rfl).paths),
-        fun supported value => (bodyIH value rfl).preservesLocal (supported value),
-        fun path => (bodyIH path.1 rfl).eventCount path.2,
-        fun path => (bodyIH path.1 rfl).events path.2,
-        fun path => (bodyIH path.1 rfl).visited path.2⟩
+      let left := firstIH rfl
+      let right := secondIH rfl
+      exact ⟨Circuit.ifBit input left.code right.code,
+        Equiv.sumCongr left.paths right.paths,
+        fun supported => ⟨left.preservesLocal supported.1,
+          right.preservesLocal supported.2⟩,
+        fun path => by
+          cases path with
+          | inl path => exact left.eventCount path
+          | inr path => exact right.eventCount path,
+        fun path => by
+          cases path with
+          | inl path => exact left.events path
+          | inr path => exact right.events path,
+        fun path => by
+          cases path with
+          | inl path => exact left.visited path
+          | inr path => exact right.visited path⟩
+  | ifOutcome input target first second firstIH secondIH =>
+      intro gates oracles services selected
+      cases selected
+      let left := firstIH rfl
+      let right := secondIH rfl
+      exact ⟨Circuit.ifOutcome input target left.code right.code,
+        Equiv.sumCongr left.paths right.paths,
+        fun supported => ⟨left.preservesLocal supported.1,
+          right.preservesLocal supported.2⟩,
+        fun path => by
+          cases path with
+          | inl path => exact left.eventCount path
+          | inr path => exact right.eventCount path,
+        fun path => by
+          cases path with
+          | inl path => exact left.events path
+          | inr path => exact right.events path,
+        fun path => by
+          cases path with
+          | inl path => exact left.visited path
+          | inr path => exact right.visited path⟩
   | iterate count body bodyIH =>
       intro gates oracles services selected
       cases selected
@@ -296,11 +345,11 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       exact ⟨Circuit.embed placement inner.code, inner.paths,
         fun unsupported => False.elim unsupported,
         inner.eventCount, inner.events, fun _ => HEq.rfl⟩
-  | ownedLayoutView view body bodyIH =>
+  | quantumLayoutView view body bodyIH =>
       intro gates oracles services selected
       cases selected
       let inner := bodyIH rfl
-      exact ⟨Circuit.ownedLayoutView view inner.code, inner.paths,
+      exact ⟨Circuit.quantumLayoutView view inner.code, inner.paths,
         fun unsupported => False.elim unsupported,
         inner.eventCount, inner.events, fun _ => HEq.rfl⟩
   | parallelClassical join separate first second firstIH secondIH =>
@@ -338,14 +387,107 @@ private lemma mapHistory_eta {kind : ProblemKind} {ctx : RuntimeCtx kind}
     (fun entry => by cases entry; rfl) _ _).trans
   exact ExecutionState.mapClassical_id state
 
-private abbrev PathTransport {kind : ProblemKind} {ctx : RuntimeCtx kind}
+private abbrev PathTransport {kind : ProblemKind} {pre post : RuntimeCtx kind}
     {Hidden Path Other : Type} [Fintype Hidden] [Fintype Path] [Fintype Other]
     {Reference : Register}
-    (original : Execution.Preserving Hidden ctx ctx Reference Path)
-    (selected : Execution.Preserving Hidden ctx ctx Reference Other) (paths : Path → Other) :=
-  ∀ {H : Type} [Fintype H] (state : Execution.State ctx Reference (Hidden × H)),
+    (original : Execution.Preserving Hidden pre post Reference Path)
+    (selected : Execution.Preserving Hidden pre post Reference Other) (paths : Path → Other) :=
+  ∀ {H : Type} [Fintype H] (state : Execution.State pre Reference (Hidden × H)),
     (selected state).val = (original state).val.mapHistory
       (fun record => (record.1, (record.2.1, paths record.2.2)))
+
+private def pathConditionalPart {kind : ProblemKind} {pre post : RuntimeCtx kind}
+    {Hidden Left Right : Type} [Fintype Hidden] [Fintype Left] [Fintype Right]
+    {Reference : Register}
+    (first : Execution.Preserving Hidden pre post Reference Left)
+    (second : Execution.Preserving Hidden pre post Reference Right)
+    {H : Type} [Fintype H] (choice : Bool)
+    (part : Execution.State pre Reference (Hidden × H)) :
+    Execution.State post Reference (Hidden × (H × (Left ⊕ Right))) :=
+  match choice with
+  | true => (first part).val.mapHistory
+      (fun history => (history.1, (history.2.1, Sum.inl history.2.2)))
+  | false => (second part).val.mapHistory
+      (fun history => (history.1, (history.2.1, Sum.inr history.2.2)))
+
+private lemma conditionalPreserving_path_block {kind : ProblemKind}
+    {pre post : RuntimeCtx kind} {Hidden Left Right : Type}
+    [Fintype Hidden] [Fintype Left] [Fintype Right] {Reference : Register}
+    (read : Execution.Store pre → Bool)
+    (first : Execution.Preserving Hidden pre post Reference Left)
+    (second : Execution.Preserving Hidden pre post Reference Right)
+    {H : Type} [Fintype H] (state : Execution.State pre Reference (Hidden × H))
+    (label : Execution.Store post × (Hidden × (H × (Left ⊕ Right)))) :
+    ((Execution.conditionalPreserving read first second state).val.block label).matrix =
+      ∑ choice : Bool,
+        ((pathConditionalPart first second choice
+          (state.selectClassical (fun record => read record.1) choice)).block label).matrix := rfl
+
+private lemma conditionalPreserving_mapHistory_block {kind : ProblemKind}
+    {pre post : RuntimeCtx kind} {Hidden Left Right Result : Type}
+    [Fintype Hidden] [Fintype Left] [Fintype Right] [Fintype Result] {Reference : Register}
+    (read : Execution.Store pre → Bool)
+    (first : Execution.Preserving Hidden pre post Reference Left)
+    (second : Execution.Preserving Hidden pre post Reference Right)
+    {H : Type} [Fintype H] (state : Execution.State pre Reference (Hidden × H))
+    (update : Hidden × (H × (Left ⊕ Right)) → Result)
+    (label : Execution.Store post × Result) :
+    (((Execution.conditionalPreserving read first second state).val.mapHistory update).block
+        label).matrix =
+      ∑ choice : Bool,
+        (((pathConditionalPart first second choice
+          (state.selectClassical (fun record => read record.1) choice)).mapHistory update).block
+            label).matrix := by
+  simp only [Execution.State.mapHistory, ExecutionState.mapClassical_block_matrix,
+    conditionalPreserving_path_block]
+  conv_rhs => rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro original _
+  by_cases same : (original.1, update original.2) = label <;>
+    simp only [same, ite_true, ite_false, Finset.sum_const_zero]
+
+private lemma conditional_pathTransport {kind : ProblemKind}
+    {pre post : RuntimeCtx kind} {Reference : Register}
+    {Hidden Left Right LeftOther RightOther : Type}
+    [Fintype Hidden] [Fintype Left] [Fintype Right]
+    [Fintype LeftOther] [Fintype RightOther]
+    (read : Execution.Store pre → Bool)
+    (first : Execution.Preserving Hidden pre post Reference Left)
+    (second : Execution.Preserving Hidden pre post Reference Right)
+    (leftSelected : Execution.Preserving Hidden pre post Reference LeftOther)
+    (rightSelected : Execution.Preserving Hidden pre post Reference RightOther)
+    (leftPaths : Left → LeftOther) (rightPaths : Right → RightOther)
+    (leftSame : PathTransport first leftSelected leftPaths)
+    (rightSame : PathTransport second rightSelected rightPaths) :
+    PathTransport (Execution.conditionalPreserving read first second)
+      (Execution.conditionalPreserving read leftSelected rightSelected)
+      (Sum.map leftPaths rightPaths) := by
+  intro H _ state
+  let resultMap : Hidden × (H × (Left ⊕ Right)) →
+      Hidden × (H × (LeftOther ⊕ RightOther)) :=
+    fun record => (record.1, (record.2.1, Sum.map leftPaths rightPaths record.2.2))
+  have component (choice : Bool) :
+      pathConditionalPart leftSelected rightSelected choice
+          (state.selectClassical (fun entry => read entry.1) choice) =
+        (pathConditionalPart first second choice
+          (state.selectClassical (fun entry => read entry.1) choice)).mapHistory resultMap := by
+    cases choice with
+    | false =>
+        dsimp only [pathConditionalPart]
+        rw [rightSame]
+        simp only [Execution.State.mapHistory_comp, Function.comp_def]
+        rfl
+    | true =>
+        dsimp only [pathConditionalPart]
+        rw [leftSame]
+        simp only [Execution.State.mapHistory_comp, Function.comp_def]
+        rfl
+  apply ExecutionState.ext
+  intro label
+  apply DensityOperator.ext
+  rw [conditionalPreserving_path_block, conditionalPreserving_mapHistory_block]
+  exact Finset.sum_congr rfl (fun choice _ => congrArg
+    (fun part => (part.block label).matrix) (component choice))
 
 private lemma embed_pathTransport {kind : ProblemKind} {localCtx caller : RuntimeCtx kind}
     {Hidden Path Other : Type} [Fintype Hidden] [Fintype Path] [Fintype Other]
@@ -598,6 +740,34 @@ private lemma selectForCircuitAux_execute {source : ExecutionModel} {allowAlloca
           (fun record => (record.1, (record.2.1, record.2.2)))
       rw [mapHistory_eta]
       rfl
+  | @operandGate gateModel oracleModel ctx operations originalServices allocation
+      leftToken numeratorWidth denominatorWidth application =>
+      intro gates oracles services selected environment Reference H _ state
+      cases selected
+      change (Circuit.operandGate (allowAllocation := allocation) (operations := model)
+        (oracles := oracleModel) (classicalOracles := originalServices) application).execute
+          ⟨environment.quantum, environment.classical⟩ Reference state =
+        ((Circuit.operandGate (allowAllocation := allocation) (operations := .empty)
+          (oracles := oracleModel) (classicalOracles := originalServices) application).execute
+            ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, (record.2.1, record.2.2)))
+      rw [mapHistory_eta]
+      rfl
+  | @wordQuery gateModel oracleModel ctx operations originalServices allocation tokenWidth arity
+      application =>
+      intro gates oracles services selected environment Reference H _ state
+      cases selected
+      change (Circuit.wordQuery (allowAllocation := allocation) (gates := gateModel)
+        (operations := model) (oracles := oracleModel)
+        (classicalOracles := originalServices) application).execute
+          ⟨environment.quantum, environment.classical⟩ Reference state =
+        ((Circuit.wordQuery (allowAllocation := allocation) (gates := gateModel)
+          (operations := .empty) (oracles := oracleModel)
+          (classicalOracles := originalServices) application).execute
+            ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, (record.2.1, record.2.2)))
+      rw [mapHistory_eta]
+      rfl
   | @measureZ gateModel oracleModel actualCtx operations originalServices allocation wire output =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
@@ -681,105 +851,65 @@ private lemma selectForCircuitAux_execute {source : ExecutionModel} {allowAlloca
       rw [rightEq]
       simp only [Execution.State.mapHistory_comp, Function.comp_def]
       rfl
-  | @branch sourceModel sourcePre sourcePost shape allocation input body bodyIH =>
+  | @ifBit sourceModel sourcePre sourcePost allocation input first second firstIH secondIH =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
-      let compiled (value) : Circuit (.quantum gates oracles model services) sourcePre sourcePost
-        allocation :=
-        (selectForCircuitAux (body value) rfl).code
-      let pathMap (value) : (body value).Path ≃ (compiled value).Path :=
-        (selectForCircuitAux (body value) rfl).paths
-      let branchPaths : (Circuit.branch input body).Path ≃
-          (Circuit.branch (model := .quantum gates oracles model services) input compiled).Path :=
-        Equiv.sigmaCongrRight pathMap
-      let resultMap :
-          ((.quantum gates oracles .empty services : ExecutionModel).HiddenState ×
-            (H × (Circuit.branch input body).Path)) →
-          ((.quantum gates oracles model services : ExecutionModel).HiddenState ×
-            (H × (Circuit.branch (model := .quantum gates oracles model services) input
-              compiled).Path)) :=
-        fun record => (record.1, (record.2.1, branchPaths record.2.2))
-      let originalParts (value) : Execution.State _ Reference
-          ((.quantum gates oracles .empty services : ExecutionModel).HiddenState ×
-            (H × (Circuit.branch input body).Path)) :=
-        ((body value).execute ⟨environment.quantum, environment.classical⟩ Reference
-          (state.selectClassical (fun record => record.1.read input) value)).mapHistory
-            (fun record => (record.1, (record.2.1, ⟨value, record.2.2⟩)))
-      let compiledParts (value) : Execution.State _ Reference
-          ((.quantum gates oracles model services : ExecutionModel).HiddenState ×
-            (H × (Circuit.branch (model := .quantum gates oracles model services) input
-              compiled).Path)) :=
-        ((compiled value).execute ⟨environment.quantum, environment.classical⟩ Reference
-          (state.selectClassical (fun record => record.1.read input) value)).mapHistory
-            (fun record => (record.1, (record.2.1, ⟨value, record.2.2⟩)))
-      have partEq (value) : compiledParts value =
-          (originalParts value).mapHistory resultMap := by
-        have actual : (compiled value).execute ⟨environment.quantum, environment.classical⟩
-          Reference
-            (state.selectClassical (fun record => record.1.read input) value) =
-          ((body value).execute ⟨environment.quantum, environment.classical⟩ Reference
-            (state.selectClassical (fun record => record.1.read input) value)).mapHistory
-              (fun record => (record.1, (record.2.1,
-                pathMap value record.2.2))) := by
-          exact bodyIH value rfl environment Reference
-            (state.selectClassical (fun record => record.1.read input) value)
-        dsimp only [compiledParts, originalParts]
-        rw [actual]
-        dsimp only [Execution.State.mapHistory]
-        conv_lhs => rw [ExecutionState.executionState_mapClassical_comp_instances]
-        conv_rhs => rw [ExecutionState.executionState_mapClassical_comp_instances]
-        apply ExecutionState.executionState_mapClassical_congr_decision
-          ((body value).execute ⟨environment.quantum, environment.classical⟩ Reference
-            (state.selectClassical (fun record => record.1.read input) value))
-          _ _ (fun entry => by rfl) _ _
-      have originalTotal : ∑ value, (originalParts value).mass ≤ 1 := by
-        simp only [originalParts, Execution.State.mapHistory_mass, Circuit.execute_mass,
-          ExecutionState.sum_selectClassical_mass]
-        exact state.mass_le_one
-      have compiledTotal : ∑ value, (compiledParts value).mass ≤ 1 := by
-        calc
-          _ = ∑ value, (originalParts value).mass := by
-            apply Finset.sum_congr rfl
-            intro value _
-            rw [partEq, Execution.State.mapHistory_mass]
-          _ ≤ 1 := originalTotal
-      have mappedTotal : ∑ value, ((originalParts value).mapHistory resultMap).mass ≤ 1 := by
-        simpa only [Execution.State.mapHistory_mass] using originalTotal
-      change (Circuit.branch (model := .quantum gates oracles model services) input
-        compiled).execute ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.branch input body).execute ⟨environment.quantum, environment.classical⟩ Reference
-          state).mapHistory resultMap
-      calc
-        _ = ExecutionState.finiteSum compiledParts compiledTotal := rfl
-        _ = ExecutionState.finiteSum
-            (fun value => (originalParts value).mapHistory resultMap) mappedTotal := by
-          apply ExecutionState.ext
-          intro output
-          apply DensityOperator.ext
-          simp only [ExecutionState.finiteSum_block_matrix]
-          exact Finset.sum_congr rfl (fun value _ => congrArg
-            (fun part => (part.block output).matrix) (partEq value))
-        _ = Execution.State.mapHistory
-            (ExecutionState.finiteSum originalParts originalTotal) resultMap := by
-          convert (ExecutionState.mapClassical_finiteSum originalParts originalTotal
-            (fun record => (record.1, resultMap record.2))).symm using 1 <;>
-            dsimp only [Execution.State.mapHistory] <;>
-            congr! 2
-          apply ExecutionState.ext
-          intro label
-          apply DensityOperator.ext
-          simp only [ExecutionState.finiteSum, ExecutionState.mapClassical_block_matrix]
-          apply Finset.sum_congr rfl
-          intro index _
-          apply Finset.sum_congr rfl
-          intro entry _
-          split_ifs <;> rfl
-        _ = _ := congrArg (fun output : Execution.State sourcePost Reference
-            ((.quantum gates oracles .empty services : ExecutionModel).HiddenState ×
-              (H × (Circuit.branch input body).Path)) => output.mapHistory resultMap) (show
-          (Circuit.branch input body).execute ⟨environment.quantum, environment.classical⟩ Reference
-            state =
-            ExecutionState.finiteSum originalParts originalTotal from rfl).symm
+      let leftCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
+          allocation := (selectForCircuitAux first rfl).code
+      let rightCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
+          allocation := (selectForCircuitAux second rfl).code
+      let leftPaths : first.Path ≃ leftCode.Path := (selectForCircuitAux first rfl).paths
+      let rightPaths : second.Path ≃ rightCode.Path := (selectForCircuitAux second rfl).paths
+      change (Circuit.ifBit (model := .quantum gates oracles model services)
+        input leftCode rightCode).execute
+        ⟨environment.quantum, environment.classical⟩ Reference state =
+        ((Circuit.ifBit (model := .quantum gates oracles .empty services)
+          input first second).execute
+          ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, (record.2.1,
+            (Equiv.sumCongr leftPaths rightPaths) record.2.2)))
+      exact conditional_pathTransport (fun store => (store.read input).toBool)
+        (fun original => Execution.interpret first
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        (fun original => Execution.interpret second
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        (fun original => Execution.interpret leftCode
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        (fun original => Execution.interpret rightCode
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        leftPaths rightPaths
+        (fun {_} _ original => firstIH rfl environment Reference original)
+        (fun {_} _ original => secondIH rfl environment Reference original) state
+  | @ifOutcome sourceModel sourcePre sourcePost allocation dimension input target first second
+      firstIH secondIH =>
+      intro gates oracles services selected environment Reference H _ state
+      cases selected
+      let leftCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
+          allocation := (selectForCircuitAux first rfl).code
+      let rightCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
+          allocation := (selectForCircuitAux second rfl).code
+      let leftPaths : first.Path ≃ leftCode.Path := (selectForCircuitAux first rfl).paths
+      let rightPaths : second.Path ≃ rightCode.Path := (selectForCircuitAux second rfl).paths
+      change (Circuit.ifOutcome (model := .quantum gates oracles model services)
+        input target leftCode rightCode).execute
+        ⟨environment.quantum, environment.classical⟩ Reference state =
+        ((Circuit.ifOutcome (model := .quantum gates oracles .empty services)
+          input target first second).execute
+          ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, (record.2.1,
+            (Equiv.sumCongr leftPaths rightPaths) record.2.2)))
+      exact conditional_pathTransport (fun store => decide ((store.read input).toFin = target))
+        (fun original => Execution.interpret first
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        (fun original => Execution.interpret second
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        (fun original => Execution.interpret leftCode
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        (fun original => Execution.interpret rightCode
+          ⟨environment.quantum, environment.classical⟩ Reference original)
+        leftPaths rightPaths
+        (fun {_} _ original => firstIH rfl environment Reference original)
+        (fun {_} _ original => secondIH rfl environment Reference original) state
   | @iterate sourceModel ctx allocation count body bodyIH =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
@@ -830,7 +960,7 @@ private lemma selectForCircuitAux_execute {source : ExecutionModel} {allowAlloca
             ⟨environment.quantum, environment.classical⟩ _ state)
         (selectForCircuitAux body rfl).paths
         (fun {_} _ original => bodyIH rfl environment _ original) state
-  | ownedLayoutView view body bodyIH =>
+  | quantumLayoutView view body bodyIH =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
       have inner := bodyIH rfl environment Reference (view.split state)

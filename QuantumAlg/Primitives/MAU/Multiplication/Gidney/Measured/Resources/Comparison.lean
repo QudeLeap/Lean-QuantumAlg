@@ -34,13 +34,13 @@ lemma multiplicationBudget_le_general (oracles : OracleModel) (operations : Clas
     by_cases two : width = 2
     · subst width
       decide
-    · rw [if_neg two]
+    · rw [ite_eq_right two]
       omega
   · unfold generalCnotBound
     by_cases two : width = 2
     · subst width
       decide
-    · rw [if_neg two]
+    · rw [ite_eq_right two]
   · exact le_rfl
   · exact le_rfl
 

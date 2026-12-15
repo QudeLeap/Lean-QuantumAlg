@@ -4085,12 +4085,12 @@ lemma vZeroDetectorPrefixCopyUncompute_get_comparisonCarry
       carry.get x
   unfold EncodedBit.cnotStep
   by_cases hfinal : finalCarry.get z
-  · rw [if_pos hfinal, hcomm]
+  · rw [ite_eq_left hfinal, hcomm]
     rw [EncodedBit.get_flip_of_wire_ne compare carry
       (liftedCompare_liftedComparisonCarry_wire_ne tail.succ counterWidth
         workBit)]
     rw [EncodedBit.GateSpec.stepList_reverse_stepList]
-  · rw [if_neg hfinal]
+  · rw [ite_eq_right hfinal]
     rw [EncodedBit.GateSpec.stepList_reverse_stepList]
 
 /-- Full comparison-work-backed `v = 0` detector.  For nonempty words it flips
@@ -5463,7 +5463,7 @@ lemma detectorCounterIncrement_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               (detectorCounterIncrementLayout n counterWidth) x
@@ -5475,7 +5475,7 @@ lemma detectorCounterIncrement_carryStage_get_workCarry_natAddCarry
             detectorCounterCounterWord_get_testBit,
             detectorCounterIncrementCarryInBit_get, hcarryData,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
@@ -5518,7 +5518,7 @@ lemma detectorCounterIncrement_carryBeforeSum_get_natAddCarry
         x.2.1.val x.1.1.counter.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         (detectorCounterIncrementLayout n counterWidth) x
@@ -5528,7 +5528,7 @@ lemma detectorCounterIncrement_carryBeforeSum_get_natAddCarry
     simp [detectorCounterIncrementLayout,
       detectorCounterIncrementCarryInBit_get, hcarryData,
       Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : bit.val - 1 < counterWidth - 1 := by
       have hbit := bit.isLt
       omega

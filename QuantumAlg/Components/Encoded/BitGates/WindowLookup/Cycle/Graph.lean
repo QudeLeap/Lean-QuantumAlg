@@ -7,7 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Address
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Observation
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.AddressGraph
+
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split
 
 /-!
 # Actual lookup establishes the original split-table graph

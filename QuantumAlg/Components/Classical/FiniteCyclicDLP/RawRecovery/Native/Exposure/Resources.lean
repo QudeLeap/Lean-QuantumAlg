@@ -97,6 +97,10 @@ private lemma exposureCopy_duration
   simp only [BitWord.bitWord_instruction_depth]
   rfl
 
+private def exposureBranchSelected {α β : Type} : α ⊕ β → Bool
+  | .inl _ => true
+  | .inr _ => false
+
 /-- Actual status-selected recovery has its eight operations followed by the three copies. -/
 lemma withSelectedExposure_eventTrace
     (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
@@ -107,29 +111,27 @@ lemma withSelectedExposure_eventTrace
       inverseSuccess candidate reconstruction).Path) :
     (withSelectedExposure (model := model) input modulus success inverseSuccess candidate
       reconstruction).eventTrace
-      path = selectedExposureEvents model width path.1.1.toBool := by
-  rcases path with ⟨⟨value, chosen⟩, copied⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change [] ++ (exposureCopyBody (model := model) (underSelection success width)
-          (.first (scaleRead (selectionPayloadCell ctx width)))
-          (.second (scaleRead (selectionPayloadCell ctx width)))
-          (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
-          (writeUnderSelection reconstruction width)).eventTrace copied = _
-        rw [exposureCopy_eventTrace]
-        rfl
-      · change (withRecovery (model := model) (underSelection input width)
-          (underSelection modulus width) (selectionPayloadCell ctx width)).Path at chosen
-        change (withRecovery (model := model) (underSelection input width)
-          (underSelection modulus width) (selectionPayloadCell ctx width)).eventTrace chosen ++
-          (exposureCopyBody (model := model) (underSelection success width)
-          (.first (scaleRead (selectionPayloadCell ctx width)))
-          (.second (scaleRead (selectionPayloadCell ctx width)))
-          (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
-          (writeUnderSelection reconstruction width)).eventTrace copied = _
-        rw [withRecovery_eventTrace, exposureCopy_eventTrace]
-        rfl
+      path = selectedExposureEvents model width (exposureBranchSelected path.1) := by
+  rcases path with ⟨chosen, copied⟩
+  cases chosen with
+  | inl chosen =>
+    change (withRecovery (model := model) (underSelection input width)
+      (underSelection modulus width) (selectionPayloadCell ctx width)).eventTrace chosen ++
+      (exposureCopyBody (model := model) (underSelection success width)
+      (.first (scaleRead (selectionPayloadCell ctx width)))
+      (.second (scaleRead (selectionPayloadCell ctx width)))
+      (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
+      (writeUnderSelection reconstruction width)).eventTrace copied = _
+    rw [withRecovery_eventTrace, exposureCopy_eventTrace]
+    rfl
+  | inr chosen =>
+    change [] ++ (exposureCopyBody (model := model) (underSelection success width)
+      (.first (scaleRead (selectionPayloadCell ctx width)))
+      (.second (scaleRead (selectionPayloadCell ctx width)))
+      (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
+      (writeUnderSelection reconstruction width)).eventTrace copied = _
+    rw [exposureCopy_eventTrace]
+    rfl
 
 /-- The stored success branch emits eleven events, and the failed branch emits three. -/
 lemma withSelectedExposure_eventCount
@@ -141,9 +143,9 @@ lemma withSelectedExposure_eventCount
       inverseSuccess candidate reconstruction).Path) :
     ((withSelectedExposure (model := model) input modulus success inverseSuccess candidate
       reconstruction).eventTrace
-      path).length = if path.1.1.toBool then 11 else 3 := by
+      path).length = if exposureBranchSelected path.1 then 11 else 3 := by
   rw [withSelectedExposure_eventTrace]
-  cases path.1.1.toBool <;> rfl
+  cases exposureBranchSelected path.1 <;> rfl
 
 /-- Independent serial duration of successful normalized recovery and all three output copies. -/
 def selectedExposureDepthLimit (width : Nat) (duration : Resource.Event model → Nat) : Nat :=
@@ -165,34 +167,32 @@ lemma withSelectedExposure_durationDepth
     (withSelectedExposure (model := model) input modulus success inverseSuccess candidate
       reconstruction).depth
       duration path =
-        (if path.1.1.toBool then 2 * multiplyDepth width duration +
+        (if exposureBranchSelected path.1 then 2 * multiplyDepth width duration +
           duration (.classicalOperation (BitWord.selectedCoordinate (execution := model)
             (.wordBinary .equal width))) +
             duration (.classicalOperation (BitWord.selectedCoordinate (execution := model)
               (.nominalEncoding (.packProduct width 1)))) else 0) +
               ((exposureCopyEvents model width).map duration).sum := by
-  rcases path with ⟨⟨value, chosen⟩, copied⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change 0 + (exposureCopyBody (model := model) (underSelection success width)
-          (.first (scaleRead (selectionPayloadCell ctx width)))
-          (.second (scaleRead (selectionPayloadCell ctx width)))
-          (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
-          (writeUnderSelection reconstruction width)).depth duration copied = _
-        rw [exposureCopy_duration]
-        rfl
-      · change (withRecovery (model := model) (underSelection input width)
-          (underSelection modulus width) (selectionPayloadCell ctx width)).Path at chosen
-        change (withRecovery (model := model) (underSelection input width)
-          (underSelection modulus width) (selectionPayloadCell ctx width)).depth duration chosen +
-          (exposureCopyBody (model := model) (underSelection success width)
-          (.first (scaleRead (selectionPayloadCell ctx width)))
-          (.second (scaleRead (selectionPayloadCell ctx width)))
-          (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
-          (writeUnderSelection reconstruction width)).depth duration copied = _
-        rw [withRecovery_durationDepth, exposureCopy_duration]
-        rfl
+  rcases path with ⟨chosen, copied⟩
+  cases chosen with
+  | inl chosen =>
+    change (withRecovery (model := model) (underSelection input width)
+      (underSelection modulus width) (selectionPayloadCell ctx width)).depth duration chosen +
+      (exposureCopyBody (model := model) (underSelection success width)
+      (.first (scaleRead (selectionPayloadCell ctx width)))
+      (.second (scaleRead (selectionPayloadCell ctx width)))
+      (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
+      (writeUnderSelection reconstruction width)).depth duration copied = _
+    rw [withRecovery_durationDepth, exposureCopy_duration]
+    rfl
+  | inr chosen =>
+    change 0 + (exposureCopyBody (model := model) (underSelection success width)
+      (.first (scaleRead (selectionPayloadCell ctx width)))
+      (.second (scaleRead (selectionPayloadCell ctx width)))
+      (writeUnderSelection inverseSuccess width) (writeUnderSelection candidate width)
+      (writeUnderSelection reconstruction width)).depth duration copied = _
+    rw [exposureCopy_duration]
+    rfl
 
 private lemma selectedExposure_pool_le
     (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
@@ -205,8 +205,8 @@ private lemma selectedExposure_pool_le
       inverseSuccess candidate reconstruction).resourcePool path ≤
         ResourcePool.ofList (selectedExposureEvents model width true) := by
   rw [Circuit.resourcePool, withSelectedExposure_eventTrace]
-  cases selected : path.1.1.toBool
-  · simp only [selectedExposureEvents, Bool.false_eq_true, if_false, if_true, List.nil_append]
+  cases selected : exposureBranchSelected path.1
+  · simp only [selectedExposureEvents, Bool.false_eq_true, ite_false, ite_true, List.nil_append]
     rw [ResourcePool.ofList_append]
     exact le_add_self
   · exact le_rfl
@@ -222,8 +222,8 @@ private lemma selectedExposure_depth_le
       reconstruction).depth
       duration path ≤ selectedExposureDepthLimit width duration := by
   rw [withSelectedExposure_durationDepth]
-  cases selected : path.1.1.toBool
-  · simp only [selectedExposureDepthLimit, Bool.false_eq_true, if_false, Nat.zero_add]
+  cases selected : exposureBranchSelected path.1
+  · simp only [selectedExposureDepthLimit, Bool.false_eq_true, ite_false, Nat.zero_add]
     omega
   · exact le_rfl
 
@@ -251,14 +251,12 @@ private lemma exposureBody_resident_le
       inverseSuccess candidate reconstruction).peakResidentSpace path ≤
         recoveryScratchSpace width + ctx.residentSpace := by
   refine (Circuit.peakResidentSpace_seq _ _ path).le.trans (SpacePool.max_le ?_ ?_)
-  · rcases path.1 with ⟨value, chosen⟩
-    cases value with
-    | bit value =>
-        cases value
-        · change SpacePool.max ctx.residentSpace 0 ≤ _
-          rw [SpacePool.max_zero]
-          exact le_add_self
-        · exact (withRecovery_resident input modulus payload chosen).le
+  · cases path.1 with
+    | inl chosen => exact (withRecovery_resident input modulus payload chosen).le
+    | inr chosen =>
+        change SpacePool.max ctx.residentSpace 0 ≤ _
+        rw [SpacePool.max_zero]
+        exact le_add_self
   · exact (exposureCopy_resident _ _ _ _ _ _ path.2).le.trans le_add_self
 
 /-- The real payload and successful recovery scratch bound every resident exposure path. -/
@@ -276,7 +274,7 @@ lemma withSelectedExposure_resident_le
     (FiniteCyclicDLP.OutputShape width) ctx.canonicalFreshKey_fresh _ path).le.trans
       (SpacePool.max_le ?_ ?_)
   · exact le_add_self
-  · simpa only [selectedRecoveryScratchSpace, if_true,
+  · simpa only [selectedRecoveryScratchSpace, ite_true,
       RuntimeCtx.residentSpace_addWorkspace, add_assoc] using
         exposureBody_resident_le (underSelection input width) (underSelection modulus width)
           (underSelection success width) (selectionPayloadCell ctx width)
@@ -307,14 +305,12 @@ private lemma exposureBody_auxiliary_le
       inverseSuccess candidate reconstruction).peakAuxiliarySpace path ≤
         recoveryScratchSpace width + ctx.auxiliarySpace := by
   refine (Circuit.peakAuxiliarySpace_seq _ _ path).le.trans (SpacePool.max_le ?_ ?_)
-  · rcases path.1 with ⟨value, chosen⟩
-    cases value with
-    | bit value =>
-        cases value
-        · change SpacePool.max ctx.auxiliarySpace 0 ≤ _
-          rw [SpacePool.max_zero]
-          exact le_add_self
-        · exact (withRecovery_auxiliary input modulus payload chosen).le
+  · cases path.1 with
+    | inl chosen => exact (withRecovery_auxiliary input modulus payload chosen).le
+    | inr chosen =>
+        change SpacePool.max ctx.auxiliarySpace 0 ≤ _
+        rw [SpacePool.max_zero]
+        exact le_add_self
   · exact (exposureCopy_auxiliary _ _ _ _ _ _ path.2).le.trans le_add_self
 
 /-- The real payload and successful recovery scratch bound every auxiliary exposure path. -/
@@ -332,7 +328,7 @@ lemma withSelectedExposure_auxiliary_le
     (FiniteCyclicDLP.OutputShape width) ctx.canonicalFreshKey_fresh _ path).le.trans
       (SpacePool.max_le ?_ ?_)
   · exact le_add_self
-  · simpa only [selectedRecoveryScratchSpace, if_true,
+  · simpa only [selectedRecoveryScratchSpace, ite_true,
       RuntimeCtx.auxiliarySpace_addWorkspace, add_assoc] using
         exposureBody_auxiliary_le (underSelection input width) (underSelection modulus width)
           (underSelection success width) (selectionPayloadCell ctx width)
@@ -581,8 +577,6 @@ lemma singleIntoCells_depth_le (spec : ModulusSpec width)
       exact Nat.add_le_add (preparationBody_depth_le _ _ _ duration selected.1)
         (withCheckedExposure_depth_le _ _ _ _ _ duration selected.2)) path
 
-set_option maxHeartbeats 400000 in
--- Nested lexical-space maxima require normalization through both allocation scopes.
 /-- The complete actual raw exposure retains every stage and scope in its resident bound. -/
 lemma singleIntoCells_resident_le (spec : ModulusSpec width)
     (input : CInputRef ctx (.fixedVector (width + width) (.finite 2)))
@@ -608,8 +602,6 @@ lemma singleIntoCells_resident_le (spec : ModulusSpec width)
       · exact (withCheckedExposure_resident_le _ _ _ _ _ selected.2).trans
           (add_le_add (SpacePool.le_max_right _ _) le_rfl)) path
 
-set_option maxHeartbeats 400000 in
--- The auxiliary proof follows the same nested allocation expression as the resident bound.
 /-- The complete actual raw exposure retains every stage and scope in its auxiliary bound. -/
 lemma singleIntoCells_auxiliary_le (spec : ModulusSpec width)
     (input : CInputRef ctx (.fixedVector (width + width) (.finite 2)))

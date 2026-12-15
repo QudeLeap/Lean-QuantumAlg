@@ -55,7 +55,7 @@ lemma diagonalSum_mapClassical {D : Type} [Fintype D] [DecidableEq D]
     (∑ value : C, if update value = output then (state.block value).matrix else 0) basis basis) = _
   simp only [Matrix.sum_apply, Matrix.ite_apply, Matrix.zero_apply, Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- On each diagonal entry, the actual measurement outcome equals its readout value. -/
 lemma diagonalSum_measureZ {Outcome : Type} [Fintype Outcome] [DecidableEq Outcome]
@@ -67,7 +67,7 @@ lemma diagonalSum_measureZ {Outcome : Type} [Fintype Outcome] [DecidableEq Outco
   apply Finset.sum_congr rfl
   intro basis _
   simp only [Fintype.sum_prod_type, measureZ_block, ZMeasurement.branch_matrix, and_self,
-    mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- An observed classical block's mass is exactly its diagonal fiber sum. -/
 lemma mapClassical_block_mass_diagonalSum {D : Type} [Fintype D] [DecidableEq D]

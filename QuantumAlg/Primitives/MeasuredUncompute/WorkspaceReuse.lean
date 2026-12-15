@@ -63,14 +63,14 @@ def placement (width : Nat) :
 /-- Each original large-workspace address now names precisely the corresponding reset Y wire. -/
 lemma address_accumulator (width : Nat) (index : Fin width) :
     address width index.val = (SharedEEA.encoding width).width + index.val :=
-  if_pos index.isLt
+  ite_eq_left index.isLt
 
 /-- Complementary Y roles retain their old data at the corresponding original A positions. -/
 lemma address_numerator (width : Nat) (index : Fin width) :
     address width ((SharedEEA.encoding width).width + index.val) = index.val := by
   have shared := SharedEEA.encoding_width width
   unfold address
-  rw [if_neg (by omega), if_pos (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_left (by omega)]
   omega
 
 /-- X, the six padding positions and every small EEA field keep their original physical identity. -/
@@ -79,7 +79,7 @@ lemma address_retained (width index : Nat)
     (beforeNumerator : index < (SharedEEA.encoding width).width) :
     address width index = index := by
   unfold address
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 end
 

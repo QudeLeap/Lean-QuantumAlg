@@ -61,7 +61,7 @@ lemma streamingStep_dirty (layout : Layout encoding width) (wide : 2 ≤ width)
         (wordLabel (layout.streamingStep wide constant index) state) =
       ((layout.dirty ⟨index.val - 1, by omega⟩).get state ^^
         (layout.carryHelper index.val).get state) := by
-  rw [streamingStep_label, if_pos positive,
+  rw [streamingStep_label, ite_eq_left positive,
     finishCarryGates_preserves layout wide constant index (layout.dirty _).get
       (get_flip_of_wire_ne _ _ (layout.dirty_nextCarry_ne wide index _).symm)]
   have resetRead (current : Data) :

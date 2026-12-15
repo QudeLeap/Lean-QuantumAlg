@@ -38,7 +38,7 @@ private lemma block_diagonal_zero {kind : ProblemKind} {ctx : RuntimeCtx kind}
     (fun matrix : HilbertOperator (Register.prod ctx.register Reference) =>
       matrix (basis, reference) (basis, reference)) (store_matrix state entry.1)
   have absent := (seeded entry.1 basis basis reference reference).trans
-    (if_neg (fun same => outside same.1))
+    (ite_eq_right (fun same => outside same.1))
   have totalZero : (∑ original : Store ctx × History, if original.1 = entry.1 then
       (state.block original).matrix (basis, reference) (basis, reference) else 0) = 0 := by
     simpa only [ExecutionState.mapClassical_block_matrix, Matrix.sum_apply,
@@ -85,8 +85,8 @@ lemma retainedRecord {model : ExecutionModel} {ctx : RuntimeCtx model.kind}
   intro finalStore left right leftRef rightRef
   by_cases supported : left = seed ∧ right = seed
   · obtain ⟨rfl, rfl⟩ := supported
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · refine Eq.trans ?_ (if_neg supported).symm
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · refine Eq.trans ?_ (ite_eq_right supported).symm
     let update := fun entry : Store ctx × (model.HiddenState × History) =>
       let result := step (entry.1, entry.2.1)
       (result.1.1, (result.1.2, (entry.2.2, result.2)))

@@ -86,7 +86,8 @@ lemma packWork1_coefficient_bit
     (packWork1 payload).getMsbD index = payload.coefficientBits.getLsbD index := by
   have beforeHead : ¬ coefficientWidth + 1 ≤ index := by omega
   have beforeCoefficient : ¬ coefficientWidth ≤ index := by omega
-  simp only [packWork1, BitVec.getMsbD_append, if_neg beforeHead, if_neg beforeCoefficient,
+  simp only [packWork1, BitVec.getMsbD_append, ite_eq_right beforeHead,
+    ite_eq_right beforeCoefficient,
     BitVec.getMsbD_reverse]
 
 /-- The prescribed bit immediately after the coefficient is actually zero. -/
@@ -103,8 +104,8 @@ lemma packWork1_quotient_bit
       payload.quotientBits.getMsbD index := by
   have afterHead : coefficientWidth + 1 ≤ coefficientWidth + 1 + index := by omega
   have withinQuotient : ¬ quotientWidth ≤ index := by omega
-  simp only [packWork1, BitVec.getMsbD_append, if_pos afterHead, Nat.add_sub_cancel_left,
-    if_neg withinQuotient]
+  simp only [packWork1, BitVec.getMsbD_append, ite_eq_left afterHead, Nat.add_sub_cancel_left,
+    ite_eq_right withinQuotient]
 
 /-- The right physical segment reads the remainder in big-endian order. -/
 lemma packWork1_remainder_bit
@@ -115,7 +116,8 @@ lemma packWork1_remainder_bit
   have offset : coefficientWidth + 1 + quotientWidth + index - (coefficientWidth + 1) =
       quotientWidth + index := by omega
   have afterQuotient : quotientWidth ≤ quotientWidth + index := by omega
-  simp only [packWork1, BitVec.getMsbD_append, if_pos afterHead, offset, if_pos afterQuotient,
+  simp only [packWork1, BitVec.getMsbD_append, ite_eq_left afterHead, offset,
+    ite_eq_left afterQuotient,
     Nat.add_sub_cancel_left]
 
 /-- The two bounded segments of the unrotated second shared source word. -/
@@ -158,7 +160,7 @@ lemma packWork2_injective :
 lemma packWork2_coefficient_bit (payload : Work2Payload coefficientWidth remainderWidth)
     (index : Nat) (within : index < coefficientWidth) :
     (packWork2 payload).getMsbD index = payload.coefficientBits.getLsbD index := by
-  simp only [packWork2, BitVec.getMsbD_append, if_neg (Nat.not_le_of_lt within),
+  simp only [packWork2, BitVec.getMsbD_append, ite_eq_right (Nat.not_le_of_lt within),
     BitVec.getMsbD_reverse]
 
 /-- Its right physical segment retains the source's big-endian remainder. -/
@@ -166,7 +168,8 @@ lemma packWork2_remainder_bit (payload : Work2Payload coefficientWidth remainder
     (index : Nat) :
     (packWork2 payload).getMsbD (coefficientWidth + index) =
       payload.remainderBits.getMsbD index := by
-  simp only [packWork2, BitVec.getMsbD_append, if_pos (Nat.le_add_right coefficientWidth index),
+  simp only [packWork2, BitVec.getMsbD_append,
+    ite_eq_left (Nat.le_add_right coefficientWidth index),
     Nat.add_sub_cancel_left]
 
 /-- Empty effective segments still retain the one explicitly prescribed separator bit. -/

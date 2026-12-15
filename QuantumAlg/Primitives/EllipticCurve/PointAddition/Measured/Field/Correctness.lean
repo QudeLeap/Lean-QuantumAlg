@@ -38,7 +38,7 @@ lemma slope_eq_generic (P Q : AffinePoint E) (domain : GenericAddDomain P Q) :
 lemma secondDifference_eq (P Q : AffinePoint E) (domain : GenericAddDomain P Q) :
     secondDifference P.x P.y Q.x Q.y = Q.x - genericAddX E P Q := by
   have known := GenericPointAddition.InPlace.PointSemantics.secondDenominator_true_eq E P Q domain
-  rw [GenericPointAddition.InPlace.Semantics.secondDenominator, if_pos rfl,
+  rw [GenericPointAddition.InPlace.Semantics.secondDenominator, ite_eq_left rfl,
     GenericPointAddition.InPlace.PointSemantics.selectedSlope_true_eq_genericAddSlope
       E P Q domain] at known
   rw [secondDifference, slope_eq_generic E P Q domain, firstDifference]
@@ -142,7 +142,7 @@ lemma fieldOutput_false (Q : AffinePoint E) (x y : ZMod p) :
 lemma fieldOutput_true (P Q : AffinePoint E) (domain : GenericAddDomain P Q) :
     fieldOutput E Q true P.x P.y = (genericAddX E P Q, genericAddY E P Q) := by
   have outputY := GenericPointAddition.InPlace.PointSemantics.selectedOutputY_true E P Q domain
-  rw [GenericPointAddition.InPlace.Semantics.selectedOutputY, if_pos rfl,
+  rw [GenericPointAddition.InPlace.Semantics.selectedOutputY, ite_eq_left rfl,
     GenericPointAddition.InPlace.PointSemantics.selectedSlope_true_eq_genericAddSlope
       E P Q domain,
     GenericPointAddition.InPlace.PointSemantics.secondDenominator_true_eq E P Q domain] at outputY
@@ -155,11 +155,11 @@ lemma fieldOutput_true (P Q : AffinePoint E) (domain : GenericAddDomain P Q) :
       else secondDifference P.x P.y Q.x Q.y * slope P.x P.y Q.x Q.y) - Q.y =
       genericAddY E P Q := by
     by_cases zero : secondDifference P.x P.y Q.x Q.y = 0
-    · rw [if_pos zero, exceptional_slope E P Q domain zero, sub_self, zero_sub]
+    · rw [ite_eq_left zero, exceptional_slope E P Q domain zero, sub_self, zero_sub]
       rw [← slope_eq_generic E P Q domain, ← secondDifference_eq E P Q domain, zero,
         mul_zero, zero_sub] at outputY
       exact outputY
-    · rw [if_neg zero, secondDifference_eq E P Q domain, slope_eq_generic E P Q domain]
+    · rw [ite_eq_right zero, secondDifference_eq E P Q domain, slope_eq_generic E P Q domain]
       simpa only [mul_comm] using outputY
   exact Prod.ext xResult yResult
 

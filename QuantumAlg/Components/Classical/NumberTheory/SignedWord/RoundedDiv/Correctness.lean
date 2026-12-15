@@ -73,16 +73,16 @@ lemma body_outputRepresents (refs : BodyRefs ctx width) (separation : Separation
   rw [decodeRawSignedWord_eq_signedMagnitude widthPositive]
   cases flag : rawIsNegative (store.read refs.numerator) with
   | false =>
-      simp only [flag, Bool.false_eq_true, if_false] at output ⊢
+      simp only [flag, Bool.false_eq_true, ite_false] at output ⊢
       rw [nearestIntegerCoefficient_ofNat_formula _ _ denominatorPositive]
       exact output
   | true =>
       have magnitudePositive : 0 < rawMagnitude (store.read refs.numerator) := by
         have bounded : (store.read refs.numerator).toNat < CShape.wordModulus width :=
           (store.read refs.numerator).toNat_lt
-        simp only [rawMagnitude, flag, if_true]
+        simp only [rawMagnitude, flag, ite_true]
         omega
-      simp only [flag, if_true] at output ⊢
+      simp only [flag, ite_true] at output ⊢
       rw [nearestIntegerCoefficient_neg_ofNat_formula _ _ magnitudePositive denominatorPositive]
       exact output
 

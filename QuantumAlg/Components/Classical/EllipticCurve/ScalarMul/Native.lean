@@ -41,6 +41,13 @@ def scalarBitArm (spec : CurveSpec width) (point : CInputRef ctx (PointShape wid
     Add.Native.addInto spec (Add.Native.classifierRead accumulator) point accumulator
   else .id ctx
 
+/-- Read the original scalar bit and select one of the two fixed circuit arms. -/
+def scalarSelectedCode (spec : CurveSpec width) (bit : CInputRef ctx .bit)
+    (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width)) :
+    Circuit model ctx ctx :=
+  .ifBit bit (scalarBitArm spec point accumulator (.bit true))
+    (scalarBitArm spec point accumulator (.bit false))
+
 /-- Each original slot doubles first, then reads its actual indexed most-significant-first bit. -/
 def scalarSlot (spec : CurveSpec width)
     (bits : CInputRef ctx (.fixedVector scalarWidth .bit))
@@ -48,7 +55,7 @@ def scalarSlot (spec : CurveSpec width)
     (index : Fin scalarWidth) : Circuit model ctx ctx :=
   .seq (Add.Native.addInto spec (Add.Native.classifierRead accumulator)
     (Add.Native.classifierRead accumulator) accumulator)
-    (.branch (.vectorGet bits index) (scalarBitArm spec point accumulator))
+    (scalarSelectedCode spec (.vectorGet bits index) point accumulator)
 
 /-- Every declared scalar slot runs once in its original increasing finite-index order. -/
 def scalarFold (spec : CurveSpec width)

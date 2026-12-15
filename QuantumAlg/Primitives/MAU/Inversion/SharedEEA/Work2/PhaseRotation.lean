@@ -84,9 +84,9 @@ private lemma indices_step (width : Nat) (indices : List (Fin (width + 3 - 1)))
             (Work2Rotation.word_distinct width) index) state else state at selected
       rw [selected]
       by_cases chosen : (phase2Bit width).get state
-      · rw [if_pos chosen, ih, swap_control, if_pos chosen, if_pos chosen,
+      · rw [ite_eq_left chosen, ih, swap_control, ite_eq_left chosen, ite_eq_left chosen,
           List.flatMap_cons, GateSpec.stepList_append]
-      · rw [if_neg chosen, ih, if_neg chosen, if_neg chosen]
+      · rw [ite_eq_right chosen, ih, ite_eq_right chosen, ite_eq_right chosen]
 
 private lemma left_conditional (width : Nat) (state : Registers width) :
     GateSpec.stepList (leftGates width) state =
@@ -111,13 +111,13 @@ lemma right_step (width : Nat) (state : Registers width) :
   have forward : GateSpec.stepList (leftGates width) candidate = state := by
     by_cases chosen : state.flags.second
     · dsimp only [candidate]
-      rw [if_pos chosen, left_conditional]
+      rw [ite_eq_left chosen, left_conditional]
       have retained : (GateSpec.stepList (Work2Rotation.rightGates width) state).flags.second =
           state.flags.second := by
         rw [Work2Rotation.right_step]
-      rw [retained, if_pos chosen, Work2Rotation.left_right]
+      rw [retained, ite_eq_left chosen, Work2Rotation.left_right]
     · dsimp only [candidate]
-      rw [if_neg chosen, left_conditional, if_neg chosen]
+      rw [ite_eq_right chosen, left_conditional, ite_eq_right chosen]
   calc
     GateSpec.stepList (rightGates width) state =
         GateSpec.stepList (rightGates width) (GateSpec.stepList (leftGates width) candidate) :=
@@ -140,8 +140,8 @@ lemma gates_step (width : Nat) (state : Registers width) :
         else state.secondWord.rotateLeft 1 } := by
   rw [gates, GateSpec.stepList_append, GateSpec.stepList_append, Work2Rotation.left_step,
     right_step]
-  cases chosen : state.flags.second <;> simp only [chosen, Bool.false_eq_true, if_false,
-    if_true, right_step]
+  cases chosen : state.flags.second <;> simp only [chosen, Bool.false_eq_true, ite_false,
+    ite_true, right_step]
 
 /-- Compile exactly the ordered CNOT and phase-controlled Toffoli lists. -/
 def program (width : Nat) :

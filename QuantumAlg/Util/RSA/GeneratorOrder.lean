@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform.Event
 import QuantumAlg.Init
 import all QuantumAlg.Util.NumberTheory.DivisorBound
 import all QuantumAlg.Util.RSA.KeyGeneration
@@ -417,7 +418,7 @@ lemma RSAKeyGenBits_commonDivisorBadMass_eq (b : Nat)
       ENNReal.ofReal (keyGenerationBadFraction b) := by
   classical
   let _ : Nonempty (RSAKeyPairBits b) := h
-  rw [RSAKeyGenBits, PMF.toOuterMeasure_uniformOfFintype_apply]
+  rw [RSAKeyGenBits, finiteUniformPMF_set]
   unfold keyGenerationBadFraction
   rw [ENNReal.ofReal_div_of_pos (by
     exact_mod_cast Fintype.card_pos_iff.mpr h)]

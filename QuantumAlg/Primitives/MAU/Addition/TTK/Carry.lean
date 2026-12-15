@@ -65,13 +65,13 @@ private lemma carryInvariant_target (n : Nat) (original s : Registers n)
   have hsource : (leftBit n (carrySource k)).get s =
       (original.1.val.testBit k.val ^^
         natAddCarry original.1.val original.2.val k.val) := by
-    simpa only [carrySource, Nat.le_refl, if_true] using hs.1 (carrySource k)
+    simpa only [carrySource, Nat.le_refl, ite_true] using hs.1 (carrySource k)
   have hnle : ¬ k.val + 1 ≤ k.val := by omega
   have htarget : (leftBit n (carryTarget k)).get s =
       if 2 ≤ k.val + 1 then
         (original.1.val.testBit (k.val + 1) ^^ original.1.val.testBit k.val)
       else original.1.val.testBit (k.val + 1) := by
-    simpa only [carryTarget, if_neg hnle, Nat.add_sub_cancel]
+    simpa only [carryTarget, ite_eq_right hnle, Nat.add_sub_cancel]
       using hs.1 (carryTarget k)
   have hright : (rightBit n (carrySource k)).get s =
       if k.val = 0 then original.2.val.testBit k.val
@@ -79,8 +79,8 @@ private lemma carryInvariant_target (n : Nat) (original s : Registers n)
     hs.2 (carrySource k)
   by_cases hk : k.val = 0
   · have hlow : ¬ 2 ≤ k.val + 1 := by omega
-    rw [if_neg hlow] at htarget
-    rw [if_pos hk] at hright
+    rw [ite_eq_right hlow] at htarget
+    rw [ite_eq_left hk] at hright
     have hsource' : (leftBit n (carrySource k)).get s =
         original.1.val.testBit k.val := by
       simpa only [hk, natAddCarry, Bool.xor_false] using hsource
@@ -91,8 +91,8 @@ private lemma carryInvariant_target (n : Nat) (original s : Registers n)
     simp only [hk, natAddCarry]
     cases original.1.val.testBit 0 <;> cases original.2.val.testBit 0 <;> rfl
   · have hhigh : 2 ≤ k.val + 1 := by omega
-    rw [if_pos hhigh] at htarget
-    rw [if_neg hk] at hright
+    rw [ite_eq_left hhigh] at htarget
+    rw [ite_eq_right hk] at hright
     have h := ttkCarryGate_target
       (rightBit n (carrySource k)) (leftBit n (carrySource k))
       (leftBit n (carryTarget k))
@@ -112,7 +112,7 @@ private lemma carryInvariant_step (n : Nat) (original s : Registers n)
     by_cases hi : i = carryTarget k
     · subst i
       have hle : (carryTarget k).val ≤ k.val + 1 := Nat.le_refl _
-      rw [if_pos hle]
+      rw [ite_eq_left hle]
       exact carryInvariant_target n original s k hs
     · change (leftBit n i).get ((EncodedBit.GateSpec.toffoli
         (rightBit n (carrySource k)) (leftBit n (carrySource k))
@@ -121,15 +121,15 @@ private lemma carryInvariant_step (n : Nat) (original s : Registers n)
         (Ne.symm (ttkLeftRight_disjoint n _ _))
         (ttkLeftLeft_disjoint n _ _ (carrySource_ne_target k))).step s) = _
       rw [ttkToffoliRLL_left n (carrySource k) (carryTarget k) i
-        (carrySource_ne_target k), if_neg hi, hs.1 i]
+        (carrySource_ne_target k), ite_eq_right hi, hs.1 i]
       have hival : i.val ≠ k.val + 1 := by
         intro h
         exact hi (Fin.ext h)
       by_cases hle : i.val ≤ k.val
       · have hle' : i.val ≤ k.val + 1 := by omega
-        rw [if_pos hle, if_pos hle']
+        rw [ite_eq_left hle, ite_eq_left hle']
       · have hle' : ¬ i.val ≤ k.val + 1 := by omega
-        rw [if_neg hle, if_neg hle']
+        rw [ite_eq_right hle, ite_eq_right hle']
   · intro i
     change (rightBit n i).get ((EncodedBit.GateSpec.toffoli
       (rightBit n (carrySource k)) (leftBit n (carrySource k))
@@ -162,7 +162,7 @@ lemma ttkCarrySweep (n : Nat) (original s : Registers n)
       by_cases hi : i.val = 0
       · simpa [hi, natAddCarry] using hleft i
       · have hile : ¬ i.val ≤ 0 := by omega
-        simpa only [if_neg hile] using hleft i
+        simpa only [ite_eq_right hile] using hleft i
     · exact hright
   have h := ttkAscendingGateInduction (carrySweepGate (n := n))
     (carryInvariant n original) s hstart
@@ -171,7 +171,7 @@ lemma ttkCarrySweep (n : Nat) (original s : Registers n)
   constructor
   · intro i
     have hle : i.val ≤ n - 1 := by omega
-    simpa only [if_pos hle] using h.1 i
+    simpa only [ite_eq_left hle] using h.1 i
   · exact h.2
 
 end

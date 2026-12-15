@@ -80,8 +80,10 @@ private lemma used_choice_read (row : Fin rowCount) (column : Fin width)
   cases value with
   | bit value =>
     cases value
-    · exact matrix_choice_read matrix used rows columns found sink other matrixFree usedFree
-        rowsFree columnsFree foundFree sinkFree row column _ store
+    · dsimp only [pivotUsedChoiceStep]
+      rw [Circuit.ifBitStoreRecord_store]
+      split <;> exact matrix_choice_read matrix used rows columns found sink other
+        matrixFree usedFree rowsFree columnsFree foundFree sinkFree row column _ store
     · exact Store.read_applyOp_of_not_mem_storageKeys store (pivotRejectedOp sink) other sinkFree
 
 private lemma found_choice_read (row : Fin rowCount) (column : Fin width)
@@ -91,15 +93,19 @@ private lemma found_choice_read (row : Fin rowCount) (column : Fin width)
   cases value with
   | bit value =>
     cases value
-    · exact used_choice_read matrix used rows columns found sink other matrixFree usedFree
-        rowsFree columnsFree foundFree sinkFree row column _ store
+    · dsimp only [pivotFoundChoiceStep]
+      rw [Circuit.ifBitStoreRecord_store]
+      split <;> exact used_choice_read matrix used rows columns found sink other
+        matrixFree usedFree rowsFree columnsFree foundFree sinkFree row column _ store
     · rfl
 
 private lemma probe_read (row : Fin rowCount) (column : Fin width) (store : Store ctx) :
     (pivotProbeRowStep matrix used rows columns found sink row column store).1.read other =
-      store.read other :=
-  found_choice_read matrix used rows columns found sink other matrixFree usedFree rowsFree
-    columnsFree foundFree sinkFree row column _ store
+      store.read other := by
+  dsimp only [pivotProbeRowStep]
+  rw [Circuit.ifBitStoreRecord_store]
+  split <;> exact found_choice_read matrix used rows columns found sink other matrixFree usedFree
+    rowsFree columnsFree foundFree sinkFree row column _ store
 
 omit matrixFree usedFree rowsFree columnsFree foundFree in
 private lemma absent_read (value : CShape.Value .bit) (store : Store ctx) :
@@ -114,11 +120,13 @@ private lemma column_body_read (column : Fin width) (store : Store ctx) :
     (reduceColumnBodyStep matrix used rows columns found sink column store).1.read other =
       store.read other := by
   dsimp only [reduceColumnBodyStep, Circuit.sequenceStoreRecord]
-  refine (absent_read sink other sinkFree _ _).trans ?_
-  refine (range_read rowCount _ _ other (fun row current =>
-    probe_read matrix used rows columns found sink other matrixFree usedFree rowsFree
-      columnsFree foundFree sinkFree row column current) _).trans ?_
-  exact Store.read_applyOp_of_not_mem_storageKeys store (pivotClearOp found) other foundFree
+  rw [Circuit.ifBitStoreRecord_store]
+  split <;> refine (absent_read sink other sinkFree _ _).trans ?_
+  all_goals
+    refine (range_read rowCount _ _ other (fun row current =>
+      probe_read matrix used rows columns found sink other matrixFree usedFree rowsFree
+        columnsFree foundFree sinkFree row column current) _).trans ?_
+    exact Store.read_applyOp_of_not_mem_storageKeys store (pivotClearOp found) other foundFree
 
 end ColumnBody
 

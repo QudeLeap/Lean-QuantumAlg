@@ -141,20 +141,20 @@ lemma decisionAccepted_fields (shared : Proposal.SharedRefs ctx width)
         (store.read shared.modulus).toNat =
           (store.read (FirstAccepted.cellRead shared.selector.selected)).toNat) = true := by
       simpa only [decide_eq_true_eq] using same
-    rw [if_pos chosen]
+    rw [ite_eq_left chosen]
     refine (decisionUnit_fields shared scratch separated.candidateUnit
       separated.candidateFlag separated.unitFlag compared).trans ?_
     calc
       _ = CShape.Value.product (store.read (FirstAccepted.cellRead scratch.candidate))
           (.product (store.read (FirstAccepted.cellRead scratch.eligible))
             (CShape.wordOfNat width 0)) := by rw [candidateRead, flagRead]
-      _ = _ := (if_pos same).symm
+      _ = _ := (ite_eq_left same).symm
   · have rejected : ¬ (decide (Nat.gcd
         (store.read (FirstAccepted.cellRead scratch.candidate)).toNat
         (store.read shared.modulus).toNat =
           (store.read (FirstAccepted.cellRead shared.selector.selected)).toNat) = true) := by
       simpa only [decide_eq_true_eq] using same
-    rw [if_neg rejected]
+    rw [ite_eq_right rejected]
     refine (decisionFactor_fields shared scratch gcdResult separated.candidateUnit
       separated.unitFlag.symm separated.candidateFlag.symm compared).trans ?_
     calc
@@ -163,7 +163,7 @@ lemma decisionAccepted_fields (shared : Proposal.SharedRefs ctx width)
             (CShape.wordOfNat width
               (Nat.gcd (store.read (FirstAccepted.cellRead scratch.candidate)).toNat
                 (store.read shared.modulus).toNat))) := by rw [unitRead, flagRead, gcdValue]
-      _ = _ := (if_neg same).symm
+      _ = _ := (ite_eq_right same).symm
 
 end
 

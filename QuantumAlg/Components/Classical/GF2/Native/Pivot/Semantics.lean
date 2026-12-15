@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Semantics
 import all QuantumAlg.Components.Classical.GF2.Native.Eliminate.Semantics
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Complete records of the original ordered pivot search
@@ -135,9 +136,13 @@ def pivotUsedChoiceStep (row : Fin rowCount) (column : Fin width)
     Store ctx × (pivotUsedChoice matrix used rows columns found sink row column value).Path :=
   match value with
   | .bit false =>
-      let bit := store.read (eliminationBit matrix row column)
-      let actual := pivotMatrixChoiceStep matrix used rows columns found sink row column bit store
-      (actual.1, ⟨bit, actual.2⟩)
+      Circuit.ifBitStoreRecord (eliminationBit matrix row column)
+        (pivotMatrixChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+        (pivotMatrixChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
+        (pivotMatrixChoiceStep matrix used rows columns found sink row column (.bit true))
+        (pivotMatrixChoiceStep matrix used rows columns found sink row column (.bit false)) store
   | .bit true => BitWord.instructionStep (execution := model) (pivotRejectedOp sink) store
 
 private lemma pivotUsedChoice_execute (row : Fin rowCount) (column : Fin width)
@@ -155,13 +160,17 @@ private lemma pivotUsedChoice_execute (row : Fin rowCount) (column : Fin width)
     cases value with
     | bit bit =>
         cases bit
-        · exact Circuit.execute_branchStoreRecord (environment := environment) (model := model)
-            (eliminationBit matrix row column)
-            (pivotMatrixChoice (model := model) matrix used rows columns found sink row column)
-            (pivotMatrixChoiceStep matrix used rows columns found sink row column)
+        · exact Circuit.execute_ifBitStoreRecord (eliminationBit matrix row column)
+            (pivotMatrixChoice (model := model)
+              matrix used rows columns found sink row column (.bit true))
+            (pivotMatrixChoice (model := model)
+              matrix used rows columns found sink row column (.bit false)) environment
+            (pivotMatrixChoiceStep matrix used rows columns found sink row column (.bit true))
+            (pivotMatrixChoiceStep matrix used rows columns found sink row column (.bit false))
             (pivotMatrixChoice_execute (model := model)
-              matrix used rows columns found sink row column) Reference
-              state
+              matrix used rows columns found sink row column (.bit true))
+            (pivotMatrixChoice_execute (model := model)
+              matrix used rows columns found sink row column (.bit false)) Reference state
         · exact operation_execute (pivotRejectedOp sink) Reference state
 
 /-- A previously found pivot is unchanged; otherwise the actual used-bit branch is recorded. -/
@@ -170,9 +179,13 @@ def pivotFoundChoiceStep (row : Fin rowCount) (column : Fin width)
     Store ctx × (pivotFoundChoice matrix used rows columns found sink row column value).Path :=
   match value with
   | .bit false =>
-      let bit := store.read (pivotUsedBit used row)
-      let actual := pivotUsedChoiceStep matrix used rows columns found sink row column bit store
-      (actual.1, ⟨bit, actual.2⟩)
+      Circuit.ifBitStoreRecord (pivotUsedBit used row)
+        (pivotUsedChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+        (pivotUsedChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
+        (pivotUsedChoiceStep matrix used rows columns found sink row column (.bit true))
+        (pivotUsedChoiceStep matrix used rows columns found sink row column (.bit false)) store
   | .bit true => (store, ())
 
 private lemma pivotFoundChoice_execute (row : Fin rowCount) (column : Fin width)
@@ -191,21 +204,30 @@ private lemma pivotFoundChoice_execute (row : Fin rowCount) (column : Fin width)
     cases value with
     | bit bit =>
         cases bit
-        · exact Circuit.execute_branchStoreRecord
-            (environment := environment) (model := model) (pivotUsedBit used row)
-            (pivotUsedChoice (model := model) matrix used rows columns found sink row column)
-            (pivotUsedChoiceStep matrix used rows columns found sink row column)
+        · exact Circuit.execute_ifBitStoreRecord (pivotUsedBit used row)
+            (pivotUsedChoice (model := model)
+              matrix used rows columns found sink row column (.bit true))
+            (pivotUsedChoice (model := model)
+              matrix used rows columns found sink row column (.bit false)) environment
+            (pivotUsedChoiceStep matrix used rows columns found sink row column (.bit true))
+            (pivotUsedChoiceStep matrix used rows columns found sink row column (.bit false))
             (pivotUsedChoice_execute (model := model)
-              matrix used rows columns found sink row column) Reference state
+              matrix used rows columns found sink row column (.bit true))
+            (pivotUsedChoice_execute (model := model)
+              matrix used rows columns found sink row column (.bit false)) Reference state
         · refine (idle_execute (model := model) Reference state).trans ?_
           exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- The actual row-probe record begins with the current found latch. -/
 def pivotProbeRowStep (row : Fin rowCount) (column : Fin width) (store : Store ctx) :
     Store ctx × (pivotProbeRow matrix used rows columns found sink row column).Path :=
-  let value := store.read (.storage found.toCStorageRef)
-  let actual := pivotFoundChoiceStep matrix used rows columns found sink row column value store
-  (actual.1, ⟨value, actual.2⟩)
+  Circuit.ifBitStoreRecord (.storage found.toCStorageRef)
+    (pivotFoundChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+    (pivotFoundChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
+    (pivotFoundChoiceStep matrix used rows columns found sink row column (.bit true))
+    (pivotFoundChoiceStep matrix used rows columns found sink row column (.bit false)) store
 
 /-- All three original stored-bit decisions preserve their actual complete state correlations. -/
 lemma gf2PivotProbeRow_execute (row : Fin rowCount) (column : Fin width)
@@ -219,12 +241,18 @@ lemma gf2PivotProbeRow_execute (row : Fin rowCount) (column : Fin width)
           (entry.2.1, (entry.2.2,
             (pivotProbeRowStep matrix used rows columns found sink row column entry.1).2))))
             :=
-  Circuit.execute_branchStoreRecord
-    (environment := environment) (model := model) (.storage found.toCStorageRef)
-    (pivotFoundChoice (model := model) matrix used rows columns found sink row column)
-    (pivotFoundChoiceStep matrix used rows columns found sink row column)
-    (pivotFoundChoice_execute (model := model) matrix used rows columns found sink row column)
-    Reference state
+  Circuit.execute_ifBitStoreRecord (.storage found.toCStorageRef)
+    (pivotFoundChoice (model := model)
+          matrix used rows columns found sink row column (.bit true))
+    (pivotFoundChoice (model := model)
+          matrix used rows columns found sink row column (.bit false))
+    environment
+    (pivotFoundChoiceStep matrix used rows columns found sink row column (.bit true))
+    (pivotFoundChoiceStep matrix used rows columns found sink row column (.bit false))
+    (pivotFoundChoice_execute (model := model)
+      matrix used rows columns found sink row column (.bit true))
+    (pivotFoundChoice_execute (model := model)
+      matrix used rows columns found sink row column (.bit false)) Reference state
 
 /-- The final no-pivot record keeps the original real self-XOR only in the unfound branch. -/
 def pivotAbsentChoiceStep (sink : CWriteRef ctx .bit) (value : CShape.Value .bit)
@@ -255,20 +283,25 @@ def reduceColumnBodyStep (column : Fin width) (store : Store ctx) :
     (.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow (model := model)
         matrix used rows columns found sink row column))
-      (.branch (.storage found.toCStorageRef) (pivotAbsentChoice (model := model) sink)))
+      (.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false))))
     (BitWord.instructionStep (execution := model) (pivotClearOp found))
     (Circuit.sequenceStoreRecord (Circuit.forRange rowCount
       (fun row => pivotProbeRow (model := model)
         matrix used rows columns found sink row column))
-      (.branch (.storage found.toCStorageRef) (pivotAbsentChoice (model := model) sink))
+      (.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false)))
       (Circuit.forRangeStoreRecord rowCount
         (fun row => pivotProbeRow (model := model)
           matrix used rows columns found sink row column)
         (fun row => pivotProbeRowStep matrix used rows columns found sink row column))
-      (fun current =>
-        let value := current.read (.storage found.toCStorageRef)
-        let actual := pivotAbsentChoiceStep sink value current
-        (actual.1, ⟨value, actual.2⟩))) store
+      (Circuit.ifBitStoreRecord (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false))
+        (pivotAbsentChoiceStep sink (.bit true))
+        (pivotAbsentChoiceStep sink (.bit false)))) store
 
 /-- One complete column body retains its actual increasing-order scan and all old correlations. -/
 lemma gf2ReduceColumnBody_execute (column : Fin width) (Reference : Register)
@@ -289,11 +322,14 @@ lemma gf2ReduceColumnBody_execute (column : Fin width) (Reference : Register)
         (environment := environment) (model := model) rowCount _ _
         (fun row => gf2PivotProbeRow_execute (model := model)
           matrix used rows columns found sink row column))
-      (fun reference {_} _ current => Circuit.execute_branchStoreRecord
-        (environment := environment) (model := model)
-        (.storage found.toCStorageRef) (pivotAbsentChoice (model := model) sink)
-        (pivotAbsentChoiceStep sink)
-        (pivotAbsentChoice_execute (model := model) sink) reference current)) Reference state
+      (fun reference {_} _ current => Circuit.execute_ifBitStoreRecord
+        (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false)) environment
+        (pivotAbsentChoiceStep sink (.bit true)) (pivotAbsentChoiceStep sink (.bit false))
+        (pivotAbsentChoice_execute (model := model) sink (.bit true))
+        (pivotAbsentChoice_execute (model := model) sink (.bit false)) reference current))
+    Reference state
 
 /-- The first lexical exit removes only the actual found latch after the complete column body. -/
 def scopedPivotSearchStep (column : Fin width) (store : Store (pivotSinkContext ctx)) :

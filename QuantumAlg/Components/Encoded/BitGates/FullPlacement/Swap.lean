@@ -71,7 +71,7 @@ lemma prodSwap_mappedWire_left (index : Fin left.width) :
     change wireAddress (BinaryLabelEncoding.prod left right)
       (BinaryLabelEncoding.prod right left) (swapBlockWires left.width right.width)
         (Fin.castAdd right.width index).val = _
-    exact dif_pos (Fin.castAdd right.width index).isLt
+    exact dite_eq_left (Fin.castAdd right.width index).isLt
   exact actual.trans (swapBlockWires_left _ _ index)
 
 /-- Every source-right wire is the corresponding original target-left wire. -/
@@ -84,7 +84,7 @@ lemma prodSwap_mappedWire_right (index : Fin right.width) :
     change wireAddress (BinaryLabelEncoding.prod left right)
       (BinaryLabelEncoding.prod right left) (swapBlockWires left.width right.width)
         (Fin.natAdd left.width index).val = _
-    exact dif_pos (Fin.natAdd left.width index).isLt
+    exact dite_eq_left (Fin.natAdd left.width index).isLt
   exact actual.trans (swapBlockWires_right _ _ index)
 
 /-- The entire static grouping transports the full supplied action on both original blocks. -/

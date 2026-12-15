@@ -51,7 +51,7 @@ public lemma onOwnLayout_operator (occurrence : Occurrence model) :
     exact False.elim ((Finset.mem_compl.mp position.property)
       (Finset.mem_map_of_mem (onOwnLayout occurrence).embedding.position
         (Finset.mem_univ position.val)))
-  rw [selected row, selected column, if_pos complement, mul_one]
+  rw [selected row, selected column, ite_eq_left complement, mul_one]
   rfl
 
 end QuantumAlg.GateModel.Application

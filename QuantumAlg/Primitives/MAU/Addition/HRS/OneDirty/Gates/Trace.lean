@@ -23,12 +23,12 @@ lemma hrsOneDirtyGates_trace (width : Nat) (constant : Fin (2 ^ width)) :
   induction width using Nat.strong_induction_on with
   | h width ih =>
       by_cases base : width ≤ 1
-      · rw [oneDirtyGates, dif_pos base, oneDirtyProgram, dif_pos base,
+      · rw [oneDirtyGates, dite_eq_left base, oneDirtyProgram, dite_eq_left base,
           oneDirtyBaseProgram, programList_eventTrace]
-      · rw [oneDirtyGates, dif_neg base, hrsRecursiveStepGates_events]
+      · rw [oneDirtyGates, dite_eq_right base, hrsRecursiveStepGates_events]
         have decrease := hrsSplit_decreases width (by omega)
         rw [ih (lowWidth width) decrease.1, ih (highWidth width) decrease.2]
-        conv_rhs => rw [oneDirtyProgram, dif_neg base]
+        conv_rhs => rw [oneDirtyProgram, dite_eq_right base]
         rw [recursiveStepProgram, joinProgram,
           UnitaryCircuit.castCanonicalQubitWidth_eventTrace]
         change _ =

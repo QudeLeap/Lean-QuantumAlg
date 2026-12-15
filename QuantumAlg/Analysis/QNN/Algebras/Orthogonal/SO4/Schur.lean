@@ -115,9 +115,9 @@ noncomputable def so4HermBasis : DLAHermBasis so4FullGens where
       rtNinv_conj, ← mul_assoc, rtNinv_mul_self, pauliMat_hsInner]
     by_cases h : i = j
     · subst h
-      rw [if_pos rfl, if_pos rfl, one_div,
+      rw [ite_eq_left rfl, ite_eq_left rfl, one_div,
         inv_mul_cancel₀ (pow_ne_zero 2 (by norm_num : (2 : ℂ) ≠ 0))]
-    · rw [if_neg h, if_neg (fun he => h (by
+    · rw [ite_eq_right h, ite_eq_right (fun he => h (by
         exact so4Label_inj he)), mul_zero]
   span_eq := by
     apply le_antisymm
@@ -284,13 +284,13 @@ lemma adMatrix_so4_apply (k a i : Fin 6) :
 lemma adMatrix_so4_eq_zero {k a i : Fin 6}
     (h : so4Label a ≠ pauliXor (so4Label k) (so4Label i)) :
     adMatrix so4HermBasis k a i = 0 := by
-  rw [adMatrix_so4_apply, if_neg h, mul_zero]
+  rw [adMatrix_so4_apply, ite_eq_right h, mul_zero]
 
 lemma adMatrix_so4_ne_zero {k a i : Fin 6}
     (hsupp : so4Label a = pauliXor (so4Label k) (so4Label i))
     (hanti : pauliOmega (so4Label k) (so4Label i) = 1) :
     adMatrix so4HermBasis k a i ≠ 0 := by
-  rw [adMatrix_so4_apply, if_pos hsupp]
+  rw [adMatrix_so4_apply, ite_eq_left hsupp]
   refine mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_) ?_
   · exact rtNinv_ne_zero 2
   · exact rtNinv_ne_zero 2
@@ -515,7 +515,7 @@ lemma so4_gTensorGInvariant_le_span_twoCasimir :
   conv_rhs => rw [hcoord]
   simp only [Fin.sum_univ_two, Fin.sum_univ_six, so4IdealCasimir, so4ACasimir,
     so4BCasimir]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, if_true, Fin.isValue, if_false,
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ite_true, Fin.isValue, ite_false,
     Fin.reduceEq]
   rw [hoff6 (0 : Fin 6) (1 : Fin 6) (by decide),
     hoff6 (0 : Fin 6) (2 : Fin 6) (by decide),

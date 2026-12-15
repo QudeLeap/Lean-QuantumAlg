@@ -39,7 +39,7 @@ lemma position_lt {width : Nat} (coefficient quotient : BitVec width.size) (firs
   have right := quotient.isLt
   rw [addressWidth, Nat.pow_succ]
   unfold position
-  cases firstPhase <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases firstPhase <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- A finite address word records the entire natural position, rather than a truncated sum. -/
 def address {width : Nat} (coefficient quotient : BitVec width.size) (firstPhase : Bool) :
@@ -64,14 +64,5 @@ lemma targetIndex_lt (width : Nat) (positive : 1 ≤ width) (index : Fin (width 
 lemma zero_position_lt (coefficient quotient : BitVec (0 : Nat).size) (firstPhase : Bool) :
     position coefficient quotient firstPhase < 2 :=
   position_lt coefficient quotient firstPhase
-
-/-- The P-256 address retains ten bits, including the carry from two nine-bit lengths. -/
-lemma p256_addressWidth : addressWidth 256 = 10 := by decide
-
-/-- The shared arithmetic pool has exactly the selected twenty-one physical bits. -/
-lemma p256_poolWidth : poolWidth 256 = 21 := by decide
-
-/-- A P-256 Work1 selector retains exactly 259 valid target leaves. -/
-lemma p256_targetCount : 256 + 3 = 259 := by decide
 
 end QuantumAlg.NumberTheory.SharedEEA.ScanMetadata

@@ -65,7 +65,7 @@ lemma native_descending (width : Nat) (state : Registers width)
     GuardedShift.step false state =
       { state with secondWord := state.secondWord.rotateRight 1, shift := state.shift - 1 } := by
   rw [GuardedShift.step_eq_source width false state clean, GuardedShift.sourceStep,
-    first, if_pos rfl, second]
+    first, ite_eq_left rfl, second]
   change GuardedShift.descending (GuardedShift.ascending state) = _
   rw [GuardedShift.descending_ascending_eq_low state positive,
     WordRotation.rotateRight_rotateLeft]

@@ -7,19 +7,18 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Semantics
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.ParityVector
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Phase.Word
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Core.Execution.Selected.Store
 import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Paid row parity followed by its actual stored-mask phase
 
 Each low-address column computes the measured-mask dot product using the
-actual native XOR fold in a supplied classical parity cell. The real fixed
-vector read then selects the physical parity-phase program. That branch
-consumes the computed cells rather than recomputing their contents for free.
+actual native XOR fold in a supplied classical parity cell. The structural
+reads select the physical phase from those computed cells.
 The same classical cells may be reused by the next high-address row.
 -/
 
@@ -76,9 +75,76 @@ def rowCircuit (physical : QubitLayout encoding.width)
     (outside : ∀ index, selector.wire ≠ (target.bit index).wire) (height : Nat) :
     Circuit (.quantum AlgorithmGate.model oracles BitWord.model services) ctx ctx false :=
   (rowProgram measured parity table (List.ofFn fun index : Fin columns => index)).seq
-    (.branch (rowInput parity) fun value => SelectorFrame.placedCircuit physical sameWires
-      (wordMaskParityPhaseProgram physical oracles target distinct selector outside
-        (storedConstant value) height))
+    (RuntimeTable.ParityVector.code (rowInput parity) target distinct selector outside
+      physical sameWires height)
+
+section
+
+variable (physical : QubitLayout encoding.width)
+  (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
+  (measured : CInputRef ctx (.bits wordWidth)) (parity : Fin columns → CWriteRef ctx .bit)
+  (table : Fin columns → Fin (2 ^ wordWidth)) (target : Word encoding columns)
+  (distinct : Function.Injective (fun index => (target.bit index).wire))
+  (selector : EncodedBit encoding)
+  (outside : ∀ index, selector.wire ≠ (target.bit index).wire) (height : Nat)
+
+local notation "body" => rowCircuit (oracles := oracles) (services := services)
+  physical sameWires measured parity table target distinct selector outside height
+
+private def parityPath (path : (body).Path) :
+    (rowProgram (oracles := oracles) (services := services) measured parity table
+      (List.ofFn fun index : Fin columns => index)).Path := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  exact path.1
+
+/-- Every branch path determines one bounded parity word for the complete native phase. -/
+def phaseWord (path : (body).Path) : Fin (2 ^ columns) := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  exact RuntimeTable.ParityVector.pathWord (rowInput parity) target distinct selector outside
+    physical sameWires height path.2
+
+private abbrev placedPhase (path : (body).Path) :
+    UnitaryCircuit AlgorithmGate.model oracles ctx.quantumLayout :=
+  unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
+    (wordMaskParityPhaseProgram physical oracles target distinct selector outside
+      (phaseWord (oracles := oracles) (services := services)
+        physical sameWires measured parity table target distinct selector outside height path)
+      height)
+
+/-- Paid row events precede exactly the original phase selected along the same path. -/
+lemma rowCircuit_eventTrace (path : (body).Path) :
+    (body).eventTrace path =
+      ((rowProgram (oracles := oracles) (services := services) measured parity table
+        (List.ofFn fun index : Fin columns => index)).eventTrace (parityPath
+          physical sameWires measured parity table target distinct selector outside height path)) ++
+      (placedPhase (oracles := oracles) (services := services)
+        physical sameWires measured parity table target distinct selector outside height
+        path).eventTrace BitWord.model services := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  change _ ++ (RuntimeTable.ParityVector.code (rowInput parity) target distinct selector outside
+    physical sameWires height).eventTrace path.2 = _
+  rw [RuntimeTable.ParityVector.eventTrace_original,
+    RuntimeTable.ParityVector.nativeArm, unitaryOfEqualWires_trace]
+  rfl
+
+/-- The original phase dependency expression follows all paid parity instructions. -/
+lemma rowCircuit_eventDepth (path : (body).Path) :
+    (body).eventDepth path =
+      .seq ((rowProgram (oracles := oracles) (services := services) measured parity table
+        (List.ofFn fun index : Fin columns => index)).eventDepth (parityPath
+          physical sameWires measured parity table target distinct selector outside height path))
+      ((placedPhase (oracles := oracles) (services := services)
+        physical sameWires measured parity table target distinct selector outside height
+        path).eventDepth BitWord.model services) := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  change DepthExpr.seq _ ((RuntimeTable.ParityVector.code (rowInput parity)
+    target distinct selector outside
+    physical sameWires height).eventDepth path.2) = _
+  rw [RuntimeTable.ParityVector.eventDepth_original,
+    RuntimeTable.ParityVector.nativeArm, unitaryOfEqualWires_depth]
+  rfl
+
+end
 
 /-- Each actual classical row stage retains all native XOR outcomes and intermediate Stores. -/
 def rowRecord (measured : CInputRef ctx (.bits wordWidth))

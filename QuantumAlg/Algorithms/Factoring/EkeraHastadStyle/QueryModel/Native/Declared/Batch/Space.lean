@@ -11,14 +11,17 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset.Resources
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Resources
 
 /-!
 # Actual live storage of the declared original-bank batch
 
 The actual source cells, sixteen sample slots, factor result, measurement
 cells and working packed result remain in one context with the original bank.
-Redraw uses the original classical sampler scratch; a quantum reset uses
-one finite classical scratch cell per bank wire. These scopes run sequentially, so their
+The sampler, the original bank reset and the paid observation
+use their own classical working cells. The scopes run sequentially, so their
 uniform allowance is a maximum. Neither scratch nor the fixed slots are
 multiplied by the number of samples or later batches.
 -/
@@ -38,10 +41,15 @@ def retainedSpace (N : Nat) : SpacePool .quantum :=
           16 • SpacePool.ofShape (.bits (measurementBits N)) +
             ShorStyle.Canonical.Sampler.Retained.resultSpace .quantum (modulusBits N))
 
-/-- Sequential source computation and reset share the maximum of their actual scratch budgets. -/
+/-- Sequential sampling, reset and observation share their maximum actual scratch requirement. -/
 def scratchSpace (N : Nat) : SpacePool .quantum :=
   SpacePool.max (ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum (modulusBits N))
-    (resetSpace N)
+    (reuseScratchBudget N)
+
+private lemma selectedScratch_le (N : Nat) :
+    StoredOperands.compatibleSelectedScratch N ≤ scratchSpace N :=
+  (SpacePool.le_max_right (resetSpace N) (StoredOperands.compatibleSelectedScratch N)).trans
+    (SpacePool.le_max_right _ _)
 
 /-- A uniform first/later-batch allowance includes the fixed storage and live scratch maximum. -/
 def additionalSpace (N : Nat) : SpacePool .quantum := retainedSpace N + scratchSpace N
@@ -199,29 +207,28 @@ private lemma copy_resident (index : Fin 16)
   funext axis
   exact Nat.max_zero _
 
-/-- A reused sample has one live reset bit per wire beyond the complete fixed batch context. -/
+/-- The actual reused sample charges the maximum of its reset and observation workspace. -/
 lemma declaredBatch_reusedSample_peakResidentSpace (index : Fin 16)
     (path : (reusedSample base noQuantum N index).Path) :
-    (reusedSample base noQuantum N index).peakResidentSpace path =
-      resetSpace N + (context base noQuantum N).residentSpace := by
-  refine (Circuit.peakResidentSpace_seq _ _ path).trans ?_
-  refine (congrArg₂ SpacePool.max
-    (declaredReuse_peakResidentSpace (storageContext base N)
-      (storage_empty base noQuantum N) N (parameter base N) path.1)
-    (copy_resident base noQuantum N index path.2)).trans ?_
-  exact SpacePool.max_eq_left (fun axis => Nat.le_add_left _ _)
+    (reusedSample base noQuantum N index).peakResidentSpace path ≤
+      reuseScratchBudget N + (context base noQuantum N).residentSpace := by
+  refine (Circuit.peakResidentSpace_seq _ _ path).le.trans (SpacePool.max_le ?_ ?_)
+  · exact declaredReuse_peakResidentSpace (storageContext base N)
+      (storage_empty base noQuantum N) N (parameter base N) path.1
+  · exact (copy_resident base noQuantum N index path.2).trans_le
+      (le_add_of_nonneg_left zero_le)
 
 private lemma reused_resident (index : Fin 16)
     (path : (reusedSample base noQuantum N index).Path) :
     (reusedSample base noQuantum N index).peakResidentSpace path ≤
       (context base noQuantum N).residentSpace + scratchSpace N := by
   refine (declaredBatch_reusedSample_peakResidentSpace
-    base noQuantum N index path).le.trans ?_
+    base noQuantum N index path).trans ?_
   intro axis
   have scratch := SpacePool.le_max_right
     (ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum (modulusBits N))
-    (resetSpace N) axis
-  change resetSpace N axis +
+    (reuseScratchBudget N) axis
+  change reuseScratchBudget N axis +
     (context base noQuantum N).residentSpace axis ≤
       (context base noQuantum N).residentSpace axis + scratchSpace N axis
   change _ ≤ scratchSpace N axis at scratch
@@ -238,9 +245,9 @@ private lemma first_resident
     (fun index => reused_resident base noQuantum N index.succ) path.2
   refine (Circuit.peakResidentSpace_seq _ _ path).le.trans (SpacePool.max_le ?_ tail)
   refine (Circuit.peakResidentSpace_seq _ _ path.1).le.trans (SpacePool.max_le ?_ ?_)
-  · exact (declaredSample_body_peakResidentSpace (storageContext base N)
-      (storage_empty base noQuantum N) N (parameter base N) path.1.1).le.trans
-        (fun axis => Nat.le_add_right _ _)
+  · refine (declaredSample_body_peakResidentSpace (storageContext base N)
+      (storage_empty base noQuantum N) N (parameter base N) path.1.1).trans ?_
+    exact (add_comm _ _).le.trans (add_le_add le_rfl (selectedScratch_le N))
   · exact (copy_resident base noQuantum N 0 path.1.2).le.trans
       (fun axis => Nat.le_add_right _ _)
 
@@ -265,16 +272,21 @@ private lemma setup_resident
     (storage_empty base noQuantum N) N (parameter base N)
     (path.2.2.1, (path.2.2.2, bodyPath))
   simp only [Declared.code, Circuit.peakResidentSpace_seq] at core
+  have fullBudget : StoredOperands.compatibleSelectedScratch N +
+        (context base noQuantum N).residentSpace ≤
+      (context base noQuantum N).residentSpace + scratchSpace N :=
+    (add_comm _ _).le.trans (add_le_add le_rfl (selectedScratch_le N))
   have prepared :
       (Declared.prepare (storageContext base N)
         (storage_empty base noQuantum N) N).peakResidentSpace path.2.2.1 ≤
-          (context base noQuantum N).residentSpace :=
-    (SpacePool.le_max_left _ _).trans_eq core
+          (context base noQuantum N).residentSpace + scratchSpace N :=
+    ((SpacePool.le_max_left _ _).trans core).trans fullBudget
   have allocated :
       (Declared.allocate (storageContext base N)
         (storage_empty base noQuantum N) N).peakResidentSpace path.2.2.2 ≤
-          (context base noQuantum N).residentSpace :=
-    ((SpacePool.le_max_left _ _).trans (SpacePool.le_max_right _ _)).trans_eq core
+          (context base noQuantum N).residentSpace + scratchSpace N :=
+    ((SpacePool.le_max_left _ _).trans (SpacePool.le_max_right _ _)).trans
+      (core.trans fullBudget)
   have reserve : (context base noQuantum N).residentSpace ≤
       (context base noQuantum N).residentSpace + scratchSpace N :=
     fun axis => Nat.le_add_right _ _
@@ -282,7 +294,7 @@ private lemma setup_resident
   refine (Circuit.peakResidentSpace_seq _ _ path.2).le.trans
     (SpacePool.max_le (storage.trans reserve) ?_)
   exact (Circuit.peakResidentSpace_seq _ _ path.2.2).le.trans
-    (SpacePool.max_le (prepared.trans reserve) (allocated.trans reserve))
+    (SpacePool.max_le prepared allocated)
 
 private lemma redraw_resident
     (path : (redraw base noQuantum N).Path) :
@@ -354,29 +366,28 @@ private lemma copy_auxiliary (index : Fin 16)
   funext axis
   exact Nat.max_zero _
 
-/-- A reused sample has one live reset bit per wire beyond the complete fixed batch context. -/
+/-- The actual reused sample charges the maximum of its reset and observation workspace. -/
 lemma declaredBatch_reusedSample_peakAuxiliarySpace (index : Fin 16)
     (path : (reusedSample base noQuantum N index).Path) :
-    (reusedSample base noQuantum N index).peakAuxiliarySpace path =
-      resetSpace N + (context base noQuantum N).auxiliarySpace := by
-  refine (Circuit.peakAuxiliarySpace_seq _ _ path).trans ?_
-  refine (congrArg₂ SpacePool.max
-    (declaredReuse_peakAuxiliarySpace (storageContext base N)
-      (storage_empty base noQuantum N) N (parameter base N) path.1)
-    (copy_auxiliary base noQuantum N index path.2)).trans ?_
-  exact SpacePool.max_eq_left (fun axis => Nat.le_add_left _ _)
+    (reusedSample base noQuantum N index).peakAuxiliarySpace path ≤
+      reuseScratchBudget N + (context base noQuantum N).auxiliarySpace := by
+  refine (Circuit.peakAuxiliarySpace_seq _ _ path).le.trans (SpacePool.max_le ?_ ?_)
+  · exact declaredReuse_peakAuxiliarySpace (storageContext base N)
+      (storage_empty base noQuantum N) N (parameter base N) path.1
+  · exact (copy_auxiliary base noQuantum N index path.2).trans_le
+      (le_add_of_nonneg_left zero_le)
 
 private lemma reused_auxiliary (index : Fin 16)
     (path : (reusedSample base noQuantum N index).Path) :
     (reusedSample base noQuantum N index).peakAuxiliarySpace path ≤
       (context base noQuantum N).auxiliarySpace + scratchSpace N := by
   refine (declaredBatch_reusedSample_peakAuxiliarySpace
-    base noQuantum N index path).le.trans ?_
+    base noQuantum N index path).trans ?_
   intro axis
   have scratch := SpacePool.le_max_right
     (ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum (modulusBits N))
-    (resetSpace N) axis
-  change resetSpace N axis +
+    (reuseScratchBudget N) axis
+  change reuseScratchBudget N axis +
     (context base noQuantum N).auxiliarySpace axis ≤
       (context base noQuantum N).auxiliarySpace axis + scratchSpace N axis
   change _ ≤ scratchSpace N axis at scratch
@@ -393,9 +404,9 @@ private lemma first_auxiliary
     (fun index => reused_auxiliary base noQuantum N index.succ) path.2
   refine (Circuit.peakAuxiliarySpace_seq _ _ path).le.trans (SpacePool.max_le ?_ tail)
   refine (Circuit.peakAuxiliarySpace_seq _ _ path.1).le.trans (SpacePool.max_le ?_ ?_)
-  · exact (declaredSample_body_peakAuxiliarySpace (storageContext base N)
-      (storage_empty base noQuantum N) N (parameter base N) path.1.1).le.trans
-        (fun axis => Nat.le_add_right _ _)
+  · refine (declaredSample_body_peakAuxiliarySpace (storageContext base N)
+      (storage_empty base noQuantum N) N (parameter base N) path.1.1).trans ?_
+    exact (add_comm _ _).le.trans (add_le_add le_rfl (selectedScratch_le N))
   · exact (copy_auxiliary base noQuantum N 0 path.1.2).le.trans
       (fun axis => Nat.le_add_right _ _)
 
@@ -420,16 +431,21 @@ private lemma setup_auxiliary
     (storage_empty base noQuantum N) N (parameter base N)
     (path.2.2.1, (path.2.2.2, bodyPath))
   simp only [Declared.code, Circuit.peakAuxiliarySpace_seq] at core
+  have fullBudget : StoredOperands.compatibleSelectedScratch N +
+        (context base noQuantum N).auxiliarySpace ≤
+      (context base noQuantum N).auxiliarySpace + scratchSpace N :=
+    (add_comm _ _).le.trans (add_le_add le_rfl (selectedScratch_le N))
   have prepared :
       (Declared.prepare (storageContext base N)
         (storage_empty base noQuantum N) N).peakAuxiliarySpace path.2.2.1 ≤
-          (context base noQuantum N).auxiliarySpace :=
-    (SpacePool.le_max_left _ _).trans_eq core
+          (context base noQuantum N).auxiliarySpace + scratchSpace N :=
+    ((SpacePool.le_max_left _ _).trans core).trans fullBudget
   have allocated :
       (Declared.allocate (storageContext base N)
         (storage_empty base noQuantum N) N).peakAuxiliarySpace path.2.2.2 ≤
-          (context base noQuantum N).auxiliarySpace :=
-    ((SpacePool.le_max_left _ _).trans (SpacePool.le_max_right _ _)).trans_eq core
+          (context base noQuantum N).auxiliarySpace + scratchSpace N :=
+    ((SpacePool.le_max_left _ _).trans (SpacePool.le_max_right _ _)).trans
+      (core.trans fullBudget)
   have reserve : (context base noQuantum N).auxiliarySpace ≤
       (context base noQuantum N).auxiliarySpace + scratchSpace N :=
     fun axis => Nat.le_add_right _ _
@@ -437,7 +453,7 @@ private lemma setup_auxiliary
   refine (Circuit.peakAuxiliarySpace_seq _ _ path.2).le.trans
     (SpacePool.max_le (storage.trans reserve) ?_)
   exact (Circuit.peakAuxiliarySpace_seq _ _ path.2.2).le.trans
-    (SpacePool.max_le (prepared.trans reserve) (allocated.trans reserve))
+    (SpacePool.max_le prepared allocated)
 
 private lemma redraw_auxiliary
     (path : (redraw base noQuantum N).Path) :

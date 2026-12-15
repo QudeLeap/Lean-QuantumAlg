@@ -105,8 +105,8 @@ lemma program_matrix (oracles : OracleModel)
     rw [← tensorKet, UnitaryOperator.tensor_applyVec_tensor,
       UnitaryOperator.one_applyVec, zeroReflectionOperator_applyVec_ket]
     by_cases zero : source = 0
-    · rw [if_pos zero, if_pos zero]
-    · rw [if_neg zero, if_neg zero, HilbertVector.neg_tensor]
+    · rw [ite_eq_left zero, ite_eq_left zero]
+    · rw [ite_eq_right zero, ite_eq_right zero, HilbertVector.neg_tensor]
   have actual := congrArg (fun state => state (physical.basisEquiv.symm row))
     (program_applyVec_pair (environment := environment) oracles controls physical source work)
   have sourceEntry := congrArg (fun state => state row) expected
@@ -114,7 +114,7 @@ lemma program_matrix (oracles : OracleModel)
     HilbertOperator.applyVec_ket] at actual
   simp only [UnitaryOperator.applyVec, HilbertOperator.applyVec_ket] at sourceEntry
   by_cases zero : source = 0
-  · rw [if_pos zero] at actual sourceEntry
+  · rw [ite_eq_left zero] at actual sourceEntry
     change ((program oracles controls physical).matrix environment) (physical.basisEquiv.symm row)
         (physical.basisEquiv.symm (prodEquiv (source, work))) =
       ((NormalizedVector.ket (R := physical.toQuantum.register)
@@ -126,7 +126,7 @@ lemma program_matrix (oracles : OracleModel)
     rw [NormalizedVector.ket_apply] at actual sourceEntry
     simp only [Equiv.symm_apply_eq, Equiv.apply_symm_apply] at actual
     exact actual.trans sourceEntry.symm
-  · rw [if_neg zero] at actual sourceEntry
+  · rw [ite_eq_right zero] at actual sourceEntry
     change ((program oracles controls physical).matrix environment) (physical.basisEquiv.symm row)
         (physical.basisEquiv.symm (prodEquiv (source, work))) =
       -((NormalizedVector.ket (R := physical.toQuantum.register)

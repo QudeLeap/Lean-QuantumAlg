@@ -8,7 +8,9 @@ module
 
 public import QuantumAlg.Algorithms.Simon.FixedSample.Spec
 public import QuantumAlg.Core.Algorithm.Solves
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Algorithms.Simon.FixedSample.Spec
+import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Recovery.Size
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Resources
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Borrowed
@@ -57,8 +59,9 @@ attribute [local irreducible] Native.recoveryCode Native.code Native.sampleBatch
 
 /-- One physical-bank implementation meets the original fixed-sample Simon contract. -/
 private lemma algorithm_solves {n : Nat} (sampling : SamplingCircuit n)
-    (κ : SecurityParameter) :
-    (algorithm sampling κ).Solves (problem sampling κ) where
+    (κ : SecurityParameter) (samplingLimit : Nat)
+    (samplingBound : sampling.circuit.size ≤ samplingLimit) :
+    (algorithm sampling κ).Solves (problem sampling κ samplingLimit) where
   success := by
     intro environment secret Reference input promise initialization
     exact (Native.nativeSimon_recovery_success inputContext rfl n sampling secret κ promise
@@ -104,12 +107,20 @@ private lemma algorithm_solves {n : Nat} (sampling : SamplingCircuit n)
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact Native.nativeSimon_recovery_depth_le inputContext rfl n (sampleCount n κ)
       sampling path
+  codeSize := by
+    change (Native.recoveryRun inputContext rfl n (sampleCount n κ) sampling).code.size ≤
+      Native.recoverySizeLimit n (sampleCount n κ) samplingLimit
+    exact Native.recoveryRun_size_le inputContext rfl n (sampleCount n κ) sampling
+      samplingLimit samplingBound
 
 /-- One fixed sampler meets the complete contract for every admitted oracle and hidden word. -/
-public theorem main {n : Nat} (sampling : SamplingCircuit n) (κ : SecurityParameter) :
+@[entrypoint_exempt
+  "The fixed-sample guarantee depends on a supplied sampling circuit and its Born-law promise."]
+public theorem main {n : Nat} (sampling : SamplingCircuit n) (κ : SecurityParameter)
+    (samplingLimit : Nat) (samplingBound : sampling.circuit.size ≤ samplingLimit) :
     ∃ candidate : Algorithm (executionModel n) inputContext (outputContext n κ)
-      (.option (.unsignedWord n)), candidate.Solves (problem sampling κ) :=
-  ⟨algorithm sampling κ, algorithm_solves sampling κ⟩
+      (.option (.unsignedWord n)), candidate.Solves (problem sampling κ samplingLimit) :=
+  ⟨algorithm sampling κ, algorithm_solves sampling κ samplingLimit samplingBound⟩
 
 end
 

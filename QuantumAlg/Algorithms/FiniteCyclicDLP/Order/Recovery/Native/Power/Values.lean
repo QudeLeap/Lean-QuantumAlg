@@ -35,12 +35,12 @@ public lemma square_multiply_pow (generator : G) (exponent : Nat) (bit : Bool) :
         (if bit then generator else 1) =
       generator ^ (2 * exponent + bit.toNat) := by
   cases bit
-  · simp only [Bool.false_eq_true, if_false, mul_one, Bool.toNat_false, add_zero]
+  · simp only [Bool.false_eq_true, ite_false, mul_one, Bool.toNat_false, add_zero]
     calc
       (generator ^ exponent) ^ 2 = generator ^ (exponent * 2) :=
         (pow_mul generator exponent 2).symm
       _ = generator ^ (2 * exponent) := by rw [Nat.mul_comm]
-  · simp only [if_true, Bool.toNat_true]
+  · simp only [ite_true, Bool.toNat_true]
     calc
       (generator ^ exponent) ^ 2 * generator =
           generator ^ (exponent * 2) * generator ^ 1 := by

@@ -103,7 +103,7 @@ private lemma modularPowerStep_invariant {modulus exponent : Nat}
         else state.accumulator) *
         (state.power * state.power) ^ (state.remaining / 2) =
       base ^ exponent
-    rw [if_pos hbit]
+    rw [ite_eq_left hbit]
     calc
       (state.accumulator * state.power) *
           (state.power * state.power) ^ (state.remaining / 2) =
@@ -125,7 +125,7 @@ private lemma modularPowerStep_invariant {modulus exponent : Nat}
         else state.accumulator) *
         (state.power * state.power) ^ (state.remaining / 2) =
       base ^ exponent
-    rw [if_neg hbit]
+    rw [ite_eq_right hbit]
     calc
       state.accumulator *
           (state.power * state.power) ^ (state.remaining / 2) =
@@ -857,7 +857,7 @@ private lemma integerSquareRootFixedRun_maxOperandWidth_le
             (low + (1 <<< rounds)) + (1 <<< rounds) ≤
               1 <<< root := hendpoint
         have htail := ih (low + (1 <<< rounds)) (by omega) hnextInterval
-        simp only [integerSquareRootFixedRun, hsquare, if_pos,
+        simp only [integerSquareRootFixedRun, hsquare, ite_eq_left,
           arithmeticEventListMaxOperandWidth_append]
         exact max_le hslot htail
       · have htail := ih low (by omega) hmidBound

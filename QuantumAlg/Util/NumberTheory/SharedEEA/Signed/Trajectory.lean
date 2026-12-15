@@ -42,7 +42,7 @@ def retainedIteration : Nat → IterationState → Bool → Bool
 lemma retainedIteration_finished (fuel : Nat) (state : IterationState) (iteration : Bool)
     (finished : state.divisor = 0) :
     retainedIteration fuel state iteration = iteration := by
-  cases fuel <;> simp only [retainedIteration, if_pos finished]
+  cases fuel <;> simp only [retainedIteration, ite_eq_left finished]
 
 /-- Every actual active macro exchange preserves both congruences with its retained parity. -/
 lemma activeRun_holds (fuel modulus input : Nat) (state : IterationState) (iteration : Bool)
@@ -53,8 +53,9 @@ lemma activeRun_holds (fuel modulus input : Nat) (state : IterationState) (itera
   | zero => exact invariant
   | succ fuel inductionHypothesis =>
     by_cases finished : state.divisor = 0
-    · simpa only [QuotientTrajectory.activeRun, retainedIteration, if_pos finished] using invariant
-    · simp only [QuotientTrajectory.activeRun, retainedIteration, if_neg finished]
+    · simpa only [QuotientTrajectory.activeRun, retainedIteration,
+        ite_eq_left finished] using invariant
+    · simp only [QuotientTrajectory.activeRun, retainedIteration, ite_eq_right finished]
       exact inductionHypothesis (IterationState.step state) (!iteration)
         (SignedInvariant.step modulus input state iteration invariant)
 

@@ -16,6 +16,77 @@ import all QuantumAlg.Components.Encoded.BitGates.Predicate.Compute.Resources
 
 /-! # Native coordinates of the actual selected arithmetic guard -/
 
+namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticGeometry
+
+noncomputable section
+
+open EncodedBit NumberTheory.SharedEEA
+
+/-- These exact P-256 native counts belong to the actual full metadata preparation. -/
+lemma p256_remainderProgram_counts :
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
+        (remainderProgram 256 (by decide)).eventCost = 60 ∧
+      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
+        (remainderProgram 256 (by decide)).eventCost = 147 := by
+  rw [remainderProgram_toffoli_count, remainderProgram_cnot_count]
+  decide
+
+/-- P-256 duration follows the actual parallel native metadata dependencies. -/
+lemma p256_remainderProgram_quantumTime_le :
+    (remainderProgram 256 (by decide)).evaluatedEventDepth Resource.Event.quantumDuration ≤
+      152 := by
+  have actual := remainderProgram_quantumTime_le 256 (by decide) (by decide)
+  have numeric : (Word.constantOneIndices (remainderConstant 256).toFin).length +
+      3 * (5 * (fullWidth 256) - 5) = 152 := by decide
+  exact numeric ▸ actual
+
+/-- P-256 metadata geometry uses exactly 387 Toffolis for this complete paid phase selection. -/
+lemma runtimeCoefficientProgram_p256_toffoli :
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
+        (runtimeCoefficientProgram 256 (by decide)).eventCost = 387 := by
+  rw [runtimeCoefficientProgram_toffoli_count]
+  rfl
+
+/-- The complete actual P-256 runtime coefficient geometry has four native CNOTs. -/
+lemma p256_runtimeCoefficientProgram_cnot_count :
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
+      (runtimeCoefficientProgram 256 (by decide)).eventCost = 4 := by
+  rw [runtimeCoefficientProgram, GateSpec.programList_cnot_count_eq_sum,
+    runtimeCoefficientGates_cnot_count]
+  decide
+
+/-- Both actual phase masks remain charged in the complete emitted program. -/
+lemma p256_runtimeCoefficientProgram_singleQubit_count :
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
+      (runtimeCoefficientProgram 256 (by decide)).eventCost = 2 := by
+  rw [runtimeCoefficientProgram, GateSpec.programList_x_count_eq_sum,
+    runtimeCoefficientGates_x_count]
+
+/-- The actual serial runtime geometry charges all three native coordinates. -/
+lemma p256_runtimeCoefficientProgram_quantumTime :
+    (runtimeCoefficientProgram 256 (by decide)).evaluatedEventDepth
+      Resource.Event.quantumDuration = 393 := by
+  have native := GateSpec.primitiveEventCount_programList
+    (layout := QubitLayout.canonical _) (oracles := .empty)
+    (runtimeCoefficientGates 256 (by decide))
+  change GateSpec.primitiveEventCount (runtimeCoefficientProgram 256 (by decide)) = _ at native
+  rw [GateSpec.primitiveEventCount, runtimeCoefficientProgram_p256_toffoli,
+    p256_runtimeCoefficientProgram_cnot_count,
+    p256_runtimeCoefficientProgram_singleQubit_count] at native
+  rw [runtimeCoefficientProgram, GateSpec.programList_quantumTime, ← native]
+
+/-- The complete three-subtraction remainder geometry retains the public loader's two X gates. -/
+lemma p256_remainderProgram_singleQubit_count :
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
+      (remainderProgram 256 (by decide)).eventCost = 2 := by
+  simp only [remainderProgram, UnitaryCircuit.seq_eventCost, ResourcePool.count_add,
+    subtractProgram_singleQubit_count, Nat.add_zero, constantProgram_singleQubit_count]
+  decide
+
+end
+
+end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticGeometry
+
 namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ControlledArithmeticToggle
 
 noncomputable section

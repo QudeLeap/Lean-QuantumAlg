@@ -82,7 +82,7 @@ lemma biFlip_source_counts (width : Nat) (large : 3 ≤ width)
           4 * oneDirtyCount width (Addition.Gidney.negatedPivot width pivot.val)
             (.gate .toffoli) := by
   have same : biFlipGates width pivot = largeBiFlipGates width large pivot := by
-    rw [biFlipGates, dif_neg (by omega : ¬width ≤ 2)]
+    rw [biFlipGates, dite_eq_right (by omega : ¬width ≤ 2)]
   have lowered :
       ((largeBiFlipGates width large pivot).map GateSpec.xMultiplicity).sum = 0 ∧
         ((largeBiFlipGates width large pivot).map GateSpec.cnotMultiplicity).sum =

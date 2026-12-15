@@ -95,7 +95,7 @@ lemma nativeScan_finite_source_selection {model : ExecutionModel} [BitWord.Selec
         have path := EuclideanContinuantCursor.actualCandidates_cons_of_active cursor stopped
         rw [Function.iterate_succ_apply]
         by_cases accepted : validateCandidate spec input cursor.candidate.denominator = true
-        · rw [if_pos accepted] at decision
+        · rw [ite_eq_left accepted] at decision
           have frozen := nativeScan_chosen_frozen (model := model)
             spec.modulusSpec base cells
             (scanSlotStep (model := model) spec.modulusSpec base cells store).1
@@ -109,8 +109,8 @@ lemma nativeScan_finite_source_selection {model : ExecutionModel} [BitWord.Selec
                 some cursor.candidate.denominator := nativeScan_observed_chosen cells _ _ frozen
             _ = (scanCandidates spec input cursor.actualCandidates).selection := by
               rw [path]
-              simp only [scanCandidates, accepted, if_pos]
-        · rw [if_neg accepted] at decision
+              simp only [scanCandidates, accepted, ite_eq_left]
+        · rw [ite_eq_right accepted] at decision
           have nextRemaining :
               cursor.advance.actualCandidates ⊆ finiteCandidates (decodedIndex input) := by
             intro candidate member
@@ -127,7 +127,7 @@ lemma nativeScan_finite_source_selection {model : ExecutionModel} [BitWord.Selec
               ih _ _ decision nextSource nextRemaining nextBound
             _ = (scanCandidates spec input cursor.actualCandidates).selection := by
               rw [path]
-              simp only [scanCandidates, if_neg accepted]
+              simp only [scanCandidates, ite_eq_right accepted]
 
 end
 

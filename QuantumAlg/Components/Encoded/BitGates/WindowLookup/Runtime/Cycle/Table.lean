@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Circuit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Store
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Observation
 
 /-!
 # Identical stored words in the actual loader and paid feedback table
@@ -42,6 +43,17 @@ lemma splitInputs_readTable (source : CInputRef ctx
     wordEncoding (store.read (.vectorGet source (index top (joinedAddress high low))))
   cases store.read (.vectorGet source (index top (joinedAddress high low)))
   rfl
+
+/-- The stored-array read identity transports the complete graph on any fixed frame and label. -/
+lemma splitInputs_graph {Data : Type} {encoding : BinaryLabelEncoding Data}
+    (frame : UnlookupFrame encoding wordWidth lowWidth highRemaining)
+    (source : CInputRef ctx
+      (.fixedVector (2 ^ (highRemaining + lowWidth + 1)) (.unsignedWord wordWidth)))
+    (store : Store ctx) (state : Data)
+    (graph : frame.Graph (splitTable (tableValue (store.read source))) state) :
+    frame.Graph (fun top high => RuntimeRow.readTable (splitInputs source top high) store) state :=
+  Eq.mpr (congrArg (fun table => frame.Graph table state)
+    (splitInputs_readTable source store)) graph
 
 end
 

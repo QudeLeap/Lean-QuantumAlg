@@ -26,12 +26,12 @@ noncomputable section
 
 /-- Independent allowances in the literal fifteen-slot doubling order. -/
 def doubleSlotEnvelope (model : ExecutionModel) [BitWord.Selected model]
-    {width : Nat} (length : Nat) (spec : ModulusSpec width) : Fin 15 → ResourcePool model :=
+    {width : Nat} (length : Nat) (_spec : ModulusSpec width) : Fin 15 → ResourcePool model :=
   let add := ResourcePool.ofList (Field.Native.Shared.addTrace model width)
   let sub := ResourcePool.ofList (Field.Native.Shared.subTrace model width)
   let multiply := multiplyEnvelope model width
   let write := Accounting.rowWriteEnvelope model width length
-  ![add, Field.Native.coefficientEnvelope model spec, multiply, add, add, add,
+  ![add, Field.Native.Shared.sharedCoefficientEnvelope model width, multiply, add, add, add,
     multiply, add, multiply, sub, sub, multiply, sub, write, write]
 
 /-- All native labels of one doubling, independent of records and storage placement. -/
@@ -58,7 +58,7 @@ lemma doubleCircuit_pool_le (spec : ModulusSpec width) (source destination : Fin
   intro index selected
   fin_cases index <;> first
     | exact (Field.Native.Shared.sharedAddIntoWord_resourcePool _ _ _ _ selected).le
-    | exact Field.Native.coefficientIntoWord_pool_le spec _ _ selected
+    | exact Field.Native.Shared.sharedCoefficientIntoWord_pool_le _ _ _ selected
     | exact (nativePower_scopedMultiply_pool _ _ _ _ selected).le
     | exact (Field.Native.Shared.sharedSubIntoWord_resourcePool _ _ _ _ selected).le
     | exact (Accounting.rowWrite_pool _ _ _ selected).le

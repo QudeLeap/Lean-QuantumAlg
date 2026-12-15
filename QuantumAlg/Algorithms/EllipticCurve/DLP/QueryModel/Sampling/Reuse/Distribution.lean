@@ -183,9 +183,9 @@ public lemma ecdlpReuse_code_outcome_mass {allowAllocation : Bool}
   apply Finset.sum_congr rfl
   intro basis _
   by_cases selected : basisOutcome I basis = outcome
-  · simp only [selected, if_true, Matrix.smul_apply, Complex.smul_re, smul_eq_mul,
+  · simp only [selected, ite_true, Matrix.smul_apply, Complex.smul_re, smul_eq_mul,
       pure_diagonal_re]
-  · simp only [selected, if_false, Complex.zero_re, mul_zero]
+  · simp only [selected, ite_false, Complex.zero_re, mul_zero]
 
 /-- The actual full round returns the source probabilities after both physical resets. -/
 public lemma ecdlpReuse_run_outputProbability (I : ECDLPInstance E) (A : Access I)

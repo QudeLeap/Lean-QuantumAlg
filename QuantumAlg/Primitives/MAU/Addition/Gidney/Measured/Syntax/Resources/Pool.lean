@@ -84,9 +84,9 @@ lemma circuit_count_other (physical : QubitLayout encoding.width)
       intro value present
       obtain ⟨gate, _, rfl⟩ := List.mem_map.mp present
       cases gate with
-      | x => exact if_neg (Ne.symm notSingle)
-      | cnot => exact if_neg (Ne.symm notCnot)
-      | toffoli => exact if_neg (Ne.symm notToffoli)
+      | x => exact ite_eq_right (Ne.symm notSingle)
+      | cnot => exact ite_eq_right (Ne.symm notCnot)
+      | toffoli => exact ite_eq_right (Ne.symm notToffoli)
   | vent target record =>
       change ResourcePool.count focus (ResourcePool.ofList
         ((EncodedBit.MeasuredUncompute.placedCircuit target physical ctx sameWires
@@ -100,17 +100,8 @@ lemma circuit_count_other (physical : QubitLayout encoding.width)
       · rw [second]
         simp [Circuit.zEvent, Ne.symm notSingle, Ne.symm notMeasured]
   | phase target record =>
-      change ResourcePool.count focus (ResourcePool.ofList
-        ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (phaseProgram physical target path.1.toFin)).eventTrace operations services)) = 0
-      rw [unitaryOfEqualWires_trace]
-      unfold phaseProgram
-      split
-      · have paid : (target.pauliZ physical oracles).eventTrace operations services =
-            [.gate .singleQubit] := rfl
-        rw [paid]
-        simp [Ne.symm notSingle]
-      · exact ResourcePool.count_zero focus
+      rw [Circuit.resourcePool, phase_eventTrace]
+      split <;> simp [Ne.symm notSingle]
 
 /-- Chronological source composition introduces no coordinate outside the actual four kinds. -/
 lemma wordCircuit_count_other (physical : QubitLayout encoding.width)

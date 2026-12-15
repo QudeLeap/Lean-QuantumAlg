@@ -28,7 +28,8 @@ variable {model : ExecutionModel} {outer ctx : RuntimeCtx model.kind}
     (shapes : List CShape)
     (body : ∀ {inner : RuntimeCtx model.kind} (cells : Cells inner shapes), cells.Distinct →
       (innerTransport : Transport outer inner) → cells.TransportSeparated innerTransport →
-      outer.quantumWires = inner.quantumWires → Circuit model inner inner)
+      outer.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
+        Circuit model inner inner)
 
 /-- The same actual body's native budget bounds the real classical allocation scopes. -/
 public lemma withCellsWithQuantumWiresFrom_pool_le (budget : ResourcePool model)
@@ -36,8 +37,9 @@ public lemma withCellsWithQuantumWiresFrom_pool_le (budget : ResourcePool model)
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
       (innerSame : outer.quantumWires = inner.quantumWires)
-      (path : (body cells distinct innerTransport separated innerSame).Path),
-      (body cells distinct innerTransport separated innerSame).resourcePool path ≤ budget)
+      (extension : WorkspacePrefix ctx inner)
+      (path : (body cells distinct innerTransport separated innerSame extension).Path),
+      (body cells distinct innerTransport separated innerSame extension).resourcePool path ≤ budget)
     (path : (withCellsWithQuantumWiresFrom transport same shapes body).Path) :
     (withCellsWithQuantumWiresFrom transport same shapes body).resourcePool path ≤ budget := by
   have bound := withCellsWithQuantumWiresFrom_property transport same shapes body
@@ -52,9 +54,11 @@ public lemma withCellsWithQuantumWiresFrom_weightedCount_le
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
       (innerSame : outer.quantumWires = inner.quantumWires)
-      (path : (body cells distinct innerTransport separated innerSame).Path),
+      (extension : WorkspacePrefix ctx inner)
+      (path : (body cells distinct innerTransport separated innerSame extension).Path),
       ResourcePool.weightedCount weight
-        ((body cells distinct innerTransport separated innerSame).resourcePool path) ≤ budget)
+        ((body cells distinct innerTransport separated innerSame extension).resourcePool path) ≤
+          budget)
     (path : (withCellsWithQuantumWiresFrom transport same shapes body).Path) :
     ResourcePool.weightedCount weight
       ((withCellsWithQuantumWiresFrom transport same shapes body).resourcePool path) ≤ budget := by
@@ -71,8 +75,10 @@ public lemma withCellsWithQuantumWiresFrom_depth_le
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
       (innerSame : outer.quantumWires = inner.quantumWires)
-      (path : (body cells distinct innerTransport separated innerSame).Path),
-      (body cells distinct innerTransport separated innerSame).depth duration path ≤ budget)
+      (extension : WorkspacePrefix ctx inner)
+      (path : (body cells distinct innerTransport separated innerSame extension).Path),
+      (body cells distinct innerTransport separated innerSame extension).depth duration path ≤
+        budget)
     (path : (withCellsWithQuantumWiresFrom transport same shapes body).Path) :
     (withCellsWithQuantumWiresFrom transport same shapes body).depth duration path ≤ budget := by
   have bound := withCellsWithQuantumWiresFrom_property transport same shapes body
@@ -87,11 +93,13 @@ public lemma withCellsWithQuantumWiresFrom_borrowedRestored (environment : model
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
       (innerSame : outer.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner)
       {History : Type} [Fintype History]
       (state : State inner Reference (model.HiddenState × History)),
-      (body cells distinct innerTransport separated innerSame).BorrowedRestored Reference state
-        ((body cells distinct innerTransport separated innerSame).execute environment Reference
-          state))
+      (body cells distinct innerTransport separated innerSame extension).BorrowedRestored
+        Reference state
+        ((body cells distinct innerTransport separated innerSame extension).execute
+          environment Reference state))
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (withCellsWithQuantumWiresFrom transport same shapes body).BorrowedRestored Reference state
       ((withCellsWithQuantumWiresFrom transport same shapes body).execute environment Reference

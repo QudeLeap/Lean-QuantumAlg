@@ -88,8 +88,7 @@ public def decisionBody {model : ExecutionModel} [BitWord.Selected model]
 public def conditionalCopy {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (inputs : Inputs ctx width) (refs : Refs ctx width) : Circuit
       model ctx ctx :=
-  .branch (cellRead refs.take) (fun value =>
-    if value.toBool then copyBody (model := model) inputs refs else .id ctx)
+  .ifBit (cellRead refs.take) (copyBody (model := model) inputs refs) (.id ctx)
 
 /-- One complete native selector step, with no storage allocation. -/
 public def circuit {model : ExecutionModel} [BitWord.Selected model]

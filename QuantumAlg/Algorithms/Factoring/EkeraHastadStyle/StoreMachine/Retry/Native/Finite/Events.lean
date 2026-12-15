@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Resources
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
@@ -137,7 +138,7 @@ private lemma reloadLabel_zero_or_power (m ell width N : Nat) :
     UnitaryCircuit.prodEquiv_value]
   by_cases positive : 0 < N
   · by_cases fitted : N ≤ 2 ^ width
-    · simp only [cleanWorkspace, dif_pos positive, dif_pos fitted, Fin.val_zero,
+    · simp only [cleanWorkspace, dite_eq_left positive, dite_eq_left fitted, Fin.val_zero,
         Nat.zero_add, Nat.FixedWidth.unitResidueWord_one_val]
       have residue : 1 % N = 0 ∨ 1 % N = 1 := by
         have bounded := Nat.mod_le 1 N

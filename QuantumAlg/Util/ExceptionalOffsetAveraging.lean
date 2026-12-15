@@ -198,7 +198,7 @@ lemma prefixMultiplier_pairedBigEndian (width : Nat)
         simp only [List.foldl_cons, List.foldl_nil]
         rw [← previous]
         simp only [pairedBigEndianSelected, pairedBigEndianAddend, leftUpdate]
-        rw [dif_pos processedLt, dif_pos processedLt]
+        rw [dite_eq_left processedLt, dite_eq_left processedLt]
   have takeLeft : (List.finRange width).take width = List.finRange width := by
     simpa only [List.length_finRange] using
       (List.take_length (l := List.finRange width))
@@ -239,7 +239,7 @@ lemma prefixMultiplier_pairedBigEndian (width : Nat)
         have notFirst : ¬ width + processed < width := by omega
         have subtractWidth : width + processed - width = processed := by omega
         simp only [pairedBigEndianSelected, pairedBigEndianAddend, rightUpdate]
-        rw [dif_neg notFirst, dif_neg notFirst, subtractWidth]
+        rw [dite_eq_right notFirst, dite_eq_right notFirst, subtractWidth]
         rw [inv_pow]
   have takeRight : (List.finRange width).take width = List.finRange width :=
     takeLeft

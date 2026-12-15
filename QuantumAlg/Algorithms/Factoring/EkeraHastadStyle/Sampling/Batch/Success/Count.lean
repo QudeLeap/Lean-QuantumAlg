@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Sampled
 import all QuantumAlg.Util.PMF.PairCount
 
@@ -162,7 +163,7 @@ lemma sampled_ge_of_count_ge {N sampleCount : Nat} (model : GoodKeyModel N)
     successFloor model.bitWidth ≤
       (sampledBatchOutputPMFAtCount model.input sampleCount).toOuterMeasure (accepts model) := by
   have conditional := PMF.bind_eventProbability_ge_goodMass_mul
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N)))
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N)))
     (fun sample => fixedBatchOutputPMFAtCount model.input sample sampleCount)
     (fun sample => RSA.FixedWidthSampling.SamplerExceptional model.pair
       (model.bitWidth / 64) (modulusBits N) residueProposalCount sample)
@@ -271,7 +272,7 @@ lemma sampled_twenty_ge {N : Nat} (model : GoodKeyModel N)
     twentySuccessFloor model.bitWidth ≤
       (sampledBatchOutputPMFAtCount model.input 20).toOuterMeasure (accepts model) := by
   have conditional := PMF.bind_eventProbability_ge_goodMass_mul
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N)))
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N)))
     (fun sample => fixedBatchOutputPMFAtCount model.input sample 20)
     (fun sample => RSA.FixedWidthSampling.SamplerExceptional model.pair
       (model.bitWidth / 64) (modulusBits N) residueProposalCount sample)

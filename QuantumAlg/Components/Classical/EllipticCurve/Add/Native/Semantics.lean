@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
@@ -148,7 +149,7 @@ private lemma classifierStore_preserves (left right : CInputRef ctx (PointShape 
   have z := separated classifier.yZero.key (by simp [Classifier.keys])
   unfold classifierStore
   repeat rw [Store.read_applyOp_of_not_mem_storageKeys]
-  all_goals first | rfl | exact l | exact r | exact x | exact y | exact z
+  all_goals first | exact l | exact r | exact x | exact y | exact z
 
 private lemma read_product (store : Store ctx) {first second : CShape}
     (left : CInputRef ctx first) (right : CInputRef ctx second) :

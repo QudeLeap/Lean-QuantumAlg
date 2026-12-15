@@ -148,7 +148,7 @@ private lemma packed_coordinates (extra : Nat) (state : CanonicalRegisters extra
       have targetPosition : targetIndex = Fin.natAdd ((extra + 2) + 1) position := by
         apply Fin.ext
         simp only [targetIndex, packedPosition, packHelperWire,
-          if_neg prefixPart, if_pos targetPart, Fin.val_natAdd, position]
+          ite_eq_right prefixPart, ite_eq_left targetPart, Fin.val_natAdd, position]
         omega
       rw [sourcePosition, targetPosition]
       exact (bigEndianEquiv_prod_right (prodEquiv (prefixWord, helper)) target position).trans

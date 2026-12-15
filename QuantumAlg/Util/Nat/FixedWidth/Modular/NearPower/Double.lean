@@ -48,9 +48,9 @@ lemma doubleIntermediate_eq_twice_of_wrap {modulus capacity value : Nat}
     (wrapped : modulus ≤ doubleIntermediate modulus capacity value) :
     doubleIntermediate modulus capacity value = 2 * value := by
   by_cases high : capacity ≤ 2 * value
-  · simp only [doubleIntermediate, if_pos high] at wrapped
+  · simp only [doubleIntermediate, ite_eq_left high] at wrapped
     omega
-  · exact if_neg high
+  · exact ite_eq_right high
 
 /-- The second correction's actual input has low bit zero whenever its flag is set. -/
 lemma doubleIntermediate_even_of_wrap {modulus capacity value : Nat}

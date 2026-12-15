@@ -237,8 +237,12 @@ def scopedActive {model : ExecutionModel} [BitWord.Selected model]
 def guardedActive {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (cells : Cells ctx (stateShapes width))
     (zero : CInputRef ctx (.unsignedWord width)) : Circuit model ctx ctx :=
-  .branch (GCD.cellRead (activeCell cells)) fun value =>
-    if value.toBool then scopedActive (model := model) cells zero else .id ctx
+  .ifBit (GCD.cellRead (activeCell cells)) (scopedActive (model := model) cells zero) (.id ctx)
+
+/-- The left sum arm is the actual active update; the right arm is identity. -/
+def guardedBranchActive {left right : Type} : left ⊕ right → Bool
+  | .inl _ => true
+  | .inr _ => false
 
 end
 

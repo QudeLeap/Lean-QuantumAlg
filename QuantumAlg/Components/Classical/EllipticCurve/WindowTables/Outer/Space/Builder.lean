@@ -35,7 +35,7 @@ private lemma row_bound (instruction : RowInstruction ctx width length)
   | add left right output => exact add _ _ _ _
   | sub left right output => exact sub _ _ _ _
   | multiply left right output => exact multiply _ _ _ _
-  | coefficient input output => exact coefficient _ _ _
+  | coefficient input output => exact sharedCoefficient _ _ _
   | write array index input => exact (LiveSpace.instruction _).mono zero_le
 
 /-- The actual empty branch allocates nothing; every nonempty batch reuses one inverse scope. -/
@@ -45,11 +45,11 @@ lemma batch (frame : BatchFrame ctx width length) (spec : ModulusSpec width)
       (frame.circuit (model := model) spec count fits) := by
   unfold BatchFrame.circuit
   by_cases empty : count = 0
-  · rw [if_pos empty]
+  · rw [ite_eq_left empty]
     intro path
     rw [Circuit.peakResidentSpace_id, Circuit.peakAuxiliarySpace_id]
     exact ⟨le_add_of_nonneg_left zero_le, le_add_of_nonneg_left zero_le⟩
-  · rw [if_neg empty]
+  · rw [ite_eq_right empty]
     apply seq
     · exact (instruction _).mono zero_le
     · apply seq
@@ -59,7 +59,7 @@ lemma batch (frame : BatchFrame ctx width length) (spec : ModulusSpec width)
         · exact (instruction _).mono zero_le
         · exact multiply _ _ _ _
       · apply seq
-        · exact coefficient _ _ _
+        · exact sharedCoefficient _ _ _
         · apply range
           intro index
           apply seq
@@ -116,9 +116,9 @@ private lemma prepare_bound (spec : ModulusSpec width) (level : Fin window) :
       (frame.prepareSeed (model := model) spec level) := by
   unfold TableFrame.prepareSeed
   by_cases first : level.val = 0
-  · rw [if_pos first]
+  · rw [ite_eq_left first]
     exact seed_bound frame _
-  · rw [if_neg first]
+  · rw [ite_eq_right first]
     exact double_bound frame _ _ _
 
 private lemma layer_bound (spec : ModulusSpec width) (level : Fin window) :

@@ -41,7 +41,7 @@ private lemma gates_step (width : Nat) (prepare middle : List (GateSpec (SharedE
     ControlledSourceWord.selectedGates_step]
   cases selected : state.2.1 with
   | false =>
-      simp only [selected, Bool.false_eq_true, if_false, step]
+      simp only [selected, Bool.false_eq_true, ite_false, step]
       exact congrArg (fun source => ((source, state.1.2), state.2))
         (GateSpec.stepList_reverse_stepList prepare state.1.1)
   | true =>

@@ -39,7 +39,7 @@ lemma targetWord_bit (layout : Layout encoding width) (state : Data)
     (index : Nat) (inside : index < width) :
     (layout.targetWord state).toNat.testBit index =
       (layout.target ⟨index, inside⟩).get state := by
-  rw [BitVec.testBit_toNat, targetWord, BitVec.getLsbD_ofFnLE, dif_pos inside]
+  rw [BitVec.testBit_toNat, targetWord, BitVec.getLsbD_ofFnLE, dite_eq_left inside]
 
 /-- The selected finite offset reads exactly the static bit conjoined with the quantum control. -/
 lemma selectedOffsetWord_bit (layout : Layout encoding width) (constant : BitVec width)
@@ -76,7 +76,7 @@ lemma carryValues_eq_carryInto (layout : Layout encoding width) (constant : BitV
   | succ count ih =>
       intro bounded
       have inside : count < width - 2 := by omega
-      rw [CarryLayout.carryValues, dif_pos inside, ih (by omega),
+      rw [CarryLayout.carryValues, dite_eq_left inside, ih (by omega),
         carryInto_succ _ _ _ count (by omega), BitVec.getLsbD_setWidth]
       simp only [decide_eq_true inside, Bool.true_and, carryLayout]
 

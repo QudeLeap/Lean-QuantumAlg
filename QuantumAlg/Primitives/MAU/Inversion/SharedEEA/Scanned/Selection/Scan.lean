@@ -53,7 +53,7 @@ private lemma final_control (width : Nat) :
   have nonzero : ScanMetadata.addressWidth width ≠ 0 := by
     unfold ScanMetadata.addressWidth
     omega
-  rw [dif_neg nonzero]
+  rw [dite_eq_right nonzero]
   rfl
 
 private lemma callback_realizes (width : Nat)
@@ -100,9 +100,9 @@ private lemma selected_action (width : Nat) (state : Data width) :
   change (if decide ((label width state).val < width + 3) = true then
     action width (label width state) state else state) = _
   by_cases within : (label width state).val < width + 3
-  · simp only [within, decide_true, if_true]
-  · simp only [within, decide_false, Bool.false_eq_true, if_false]
-    rw [action, dif_neg within]
+  · simp only [within, decide_true, ite_true]
+  · simp only [within, decide_false, Bool.false_eq_true, ite_false]
+    rw [action, dite_eq_right within]
     rfl
 
 /-- The actual unitary traversal uses the original full source-plus-pool frame. -/

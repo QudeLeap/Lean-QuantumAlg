@@ -119,7 +119,7 @@ lemma doubleControlledAdderGates_step (tail : Nat) (pivot : Fin tail.succ)
       GateSpec.stepList (liftedSourceControlledAdderGates tail pivot constant) state
     else state) = _
   by_cases selected : state.1
-  · rw [if_pos selected]
+  · rw [ite_eq_left selected]
     rw [show GateSpec.stepList
         (liftedSourceControlledAdderGates tail pivot constant) state =
         (state.1, sourceControlledAdderStep tail pivot constant state.2) by
@@ -127,7 +127,7 @@ lemma doubleControlledAdderGates_step (tail : Nat) (pivot : Fin tail.succ)
         (sourceControlledAdderGates tail pivot constant) state]
     rw [sourceControlledAdderStep_eq]
     simp [doubleControlledAdd, selected]
-  · rw [if_neg selected]
+  · rw [ite_eq_right selected]
     simp [doubleControlledAdd, selected]
 
 /-- Canonical circuit compiled from the emitted elementary gate list. -/

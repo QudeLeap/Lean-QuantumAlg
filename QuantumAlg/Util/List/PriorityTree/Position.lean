@@ -49,10 +49,10 @@ lemma first_eq_position (tree : ListPriority.Tree (Fin count))
       some ⟨position marked, present⟩ else none := by
   rw [first_eq_find, ordered, List.find?_eq_getElem?_findIdx]
   by_cases present : position marked < count
-  · rw [dif_pos present, List.getElem?_eq_getElem
+  · rw [dite_eq_left present, List.getElem?_eq_getElem
       (by simpa only [position, List.length_finRange] using present)]
     simp only [position, List.getElem_finRange, Fin.cast_mk]
-  · rw [dif_neg present, List.getElem?_eq_none]
+  · rw [dite_eq_right present, List.getElem?_eq_none]
     simpa only [position, List.length_finRange] using Nat.le_of_not_gt present
 
 end QuantumAlg.ListPriority.Tree

@@ -6,8 +6,9 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Members
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Batch
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Formula
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Recovery.Batch.Values
 import all QuantumAlg.Util.PMF.FiniteWeights
@@ -49,13 +50,13 @@ def recoveredValue {N : Nat} (_input : Input N)
 
 private lemma rsaMeasuredProbability_batchDistribution_bind {N : Nat} (input : Input N) :
     batchDistribution input =
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind fun sample =>
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind fun sample =>
         (PMF.independentReplicateVector
           (selectedOutcomePMF (parameterValue input sample)) membersPerBatch).map
             (recoveredValue input sample) := by
   unfold batchDistribution sampledBatchOutputPMFAtCount
   rw [PMF.map_bind]
-  apply congrArg (PMF.bind (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))))
+  apply congrArg (PMF.bind (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))))
   funext sample
   unfold fixedBatchOutputPMFAtCount fixedBatchInputPMFAtCount fixedPreparedSamplePMF
   rw [← PMF.independentReplicateVector_map, PMF.map_comp, PMF.map_comp]
@@ -74,7 +75,7 @@ lemma rsaMeasuredProbability_batchDistribution_weighted {N : Nat} (input : Input
   rw [rsaMeasuredProbability_batchDistribution_bind, PMF.sum_bind_toReal_mul]
   apply Finset.sum_congr rfl
   intro sample _
-  rw [PMF.sum_map_toReal_mul, PMF.uniformOfFintype_apply, Fintype.card_fin,
+  rw [PMF.sum_map_toReal_mul, finiteUniformPMF_apply, Fintype.card_fin,
     ENNReal.toReal_inv, ENNReal.toReal_natCast]
   push_cast
   rfl

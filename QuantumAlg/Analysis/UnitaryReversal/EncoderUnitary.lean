@@ -68,16 +68,16 @@ lemma quraDecoder_mulVec_ket00 [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) :
             ((X[d])⁻¹ ^ a.1.val * (Z[d])⁻¹ ^ a.2.1.val * U *
               (X[d])⁻¹ ^ a.1.val * Z[d] ^ a.2.1.val) a.2.2 s
           else 0) = (if a.1 = 0 ∧ a.2.1 = 0 then U a.2.2 s else 0)
-        rw [if_pos h0]
-        rw [if_pos h0]
+        rw [ite_eq_left h0]
+        rw [ite_eq_left h0]
         rw [ha1, ha2]
         simp
       · change (if a.1 = 0 ∧ a.2.1 = 0 then
             ((X[d])⁻¹ ^ a.1.val * (Z[d])⁻¹ ^ a.2.1.val * U *
               (X[d])⁻¹ ^ a.1.val * Z[d] ^ a.2.1.val) a.2.2 s
           else 0) = (if a.1 = 0 ∧ a.2.1 = 0 then U a.2.2 s else 0)
-        rw [if_neg h0]
-        rw [if_neg h0]
+        rw [ite_eq_right h0]
+        rw [ite_eq_right h0]
     have hL : quraLambda0 d (0, (0, s)) s = 1 := by
       simp [quraLambda0]
     have hR : (∑ j : Fin d, quraLambda0 d a j * U j s) = quraLambda0 d a a.2.2 * U a.2.2 s := by
@@ -96,7 +96,7 @@ lemma quraDecoder_mulVec_ket00 [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) :
     by_cases h0 : a.1 = 0 ∧ a.2.1 = 0
     · have ha1 : (a.1.val : ℕ) = 0 := congrArg Fin.val h0.1
       have ha2 : (a.2.1.val : ℕ) = 0 := congrArg Fin.val h0.2
-      rw [if_pos h0]
+      rw [ite_eq_left h0]
       change U a.2.2 s * 1 = (if a.1.val = 0 ∧ a.2.1.val = 0 then 1 else 0) *
         (if a.2.2 = a.2.2 then 1 else 0) * U a.2.2 s
       rw [ha1, ha2]
@@ -108,9 +108,9 @@ lemma quraDecoder_mulVec_ket00 [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) :
           exact ⟨Fin.ext hh.1, Fin.ext hh.2⟩
         simp only [quraLambda0]
         dsimp
-        rw [if_neg hnot]
+        rw [ite_eq_right hnot]
         simp
-      rw [if_neg h0, hL0]
+      rw [ite_eq_right h0, hL0]
       simp
   · -- h₀: other b: D(a,b)·Λ₀(b,s) = 0
     intro b hb hne
@@ -129,7 +129,7 @@ lemma quraDecoder_mulVec_ket00 [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) :
     · have hL : quraLambda0 d b s = 0 := by
         simp only [quraLambda0]
         dsimp
-        rw [if_neg h00]
+        rw [ite_eq_right h00]
         simp
       rw [hL]
       simp
@@ -266,7 +266,7 @@ lemma quraTensorT_conjTranspose (d : ℕ) :
   · have h' : b.2.2 = a.2.2 := h.symm
     simp [h']
   · have h' : ¬(b.2.2 = a.2.2) := fun hh => h hh.symm
-    rw [if_neg h, if_neg h']
+    rw [ite_eq_right h, ite_eq_right h']
     simp
 
 /-- The Fourier tensor `T = FT†⊗FT†⊗I` is unitary. -/
@@ -297,12 +297,12 @@ lemma quraT_mem_unitaryGroup (d : ℕ) :
           intro c2 hc2
           rw [Finset.sum_eq_single a.2.2]
           · by_cases hab : a.2.2 = b.2.2
-            · rw [if_pos rfl, if_pos hab]
+            · rw [ite_eq_left rfl, ite_eq_left hab]
               ring
-            · rw [if_pos rfl, if_neg hab]
+            · rw [ite_eq_left rfl, ite_eq_right hab]
               simp
           · intro t ht hne
-            rw [if_neg (fun hh => hne hh.symm)]
+            rw [ite_eq_right (fun hh => hne hh.symm)]
             simp
           · intro h
             exact False.elim (h (Finset.mem_univ a.2.2))
@@ -310,7 +310,7 @@ lemma quraT_mem_unitaryGroup (d : ℕ) :
           (∑ c2 : Fin d, (FT[d]).conjTranspose a.2.1 c2 * FT[d] c2 b.2.1) *
           (if a.2.2 = b.2.2 then 1 else 0) := by
           by_cases hab : a.2.2 = b.2.2
-          · rw [if_pos hab]
+          · rw [ite_eq_left hab]
             simp only [mul_one]
             rw [show (∑ c1 : Fin d, ∑ c2 : Fin d,
                   (FT[d]).conjTranspose a.1 c1 * (FT[d]).conjTranspose a.2.1 c2 *
@@ -325,7 +325,7 @@ lemma quraT_mem_unitaryGroup (d : ℕ) :
               intro c2 hc2
               ring]
             rw [← Finset.sum_mul]
-          · rw [if_neg hab]
+          · rw [ite_eq_right hab]
             simp
     _ = (1 : Matrix (Fin d × (Fin d × Fin d)) (Fin d × (Fin d × Fin d)) ℂ) a b := by
           have hf : (∑ c1 : Fin d, (FT[d]).conjTranspose a.1 c1 * FT[d] c1 b.1) =
@@ -358,11 +358,11 @@ lemma quraT_mem_unitaryGroup (d : ℕ) :
                     intro h
                     apply h1'
                     exact ⟨h1, h2, h⟩
-                  rw [if_pos h1, if_pos h2, if_neg h3', if_neg hab]
+                  rw [ite_eq_left h1, ite_eq_left h2, ite_eq_right h3', ite_eq_right hab]
                   norm_num
-                · rw [if_pos h1, if_neg h2, if_neg hab]
+                · rw [ite_eq_left h1, ite_eq_right h2, ite_eq_right hab]
                   simp
-              · rw [if_neg h1, if_neg hab]
+              · rw [ite_eq_right h1, ite_eq_right hab]
                 simp
           have h1ab : (if a = b then 1 else 0) =
               (1 : Matrix (Fin d × (Fin d × Fin d)) (Fin d × (Fin d × Fin d)) ℂ) a b := by

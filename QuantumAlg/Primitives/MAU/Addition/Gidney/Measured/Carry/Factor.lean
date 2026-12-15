@@ -112,7 +112,7 @@ lemma gates_top_factor {length : Nat} (layout : CarryLayout encoding (length + 1
       stepList (layout.ascendingTop constant positive)
         (stepList (layout.topOffsetGates constant)
           (stepList lower (flipWhen top descending state))) := by
-    rw [gates, dif_pos positive, stepList_append, stepList_append, stepList_append,
+    rw [gates, dite_eq_left positive, stepList_append, stepList_append, stepList_append,
       descendingTop_step]
     rfl
   have offsetEquation : stepList (layout.topOffsetGates constant)
@@ -139,7 +139,7 @@ lemma gates_top_factor {length : Nat} (layout : CarryLayout encoding (length + 1
     rfl
   have nextCarry : layout.carryValues constant state (length + 1) =
       Bool.carry source offset incoming := by
-    rw [carryValues, dif_pos (Nat.lt_succ_self length)]
+    rw [carryValues, dite_eq_left (Nat.lt_succ_self length)]
     rfl
   have combined : ((descending ^^ offset) ^^ ascending) =
       layout.carryValues constant state (length + 1) := by

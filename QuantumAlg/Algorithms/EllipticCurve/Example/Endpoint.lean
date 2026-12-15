@@ -101,7 +101,7 @@ def problem (budget : FailureBudget) (wellFormed : budget.WellFormed) :=
 /-- Every original well-formed failure budget applies to the actual fixed example. -/
 lemma mainForBudget (budget : FailureBudget) (wellFormed : budget.WellFormed) :
     (algorithm budget).Solves (problem budget wellFormed) :=
-  (ECDLP.main ecdLPInstance orderExpansion budget wellFormed).1
+  ECDLP.algorithm_solves ecdLPInstance orderExpansion budget wellFormed
 
 /-- The actual fixed example meets its original one-percent failure contract. -/
 theorem main : (algorithm publishedFailureBudget).Solves

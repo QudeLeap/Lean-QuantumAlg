@@ -7,6 +7,13 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Phase
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Suffix
+import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Stored.Resources
+import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
+import all QuantumAlg.Core.Base.Accounting.Weighted
+import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Division.Resources
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Resources
@@ -307,7 +314,7 @@ private lemma correction_cost_bound (modulus : Nat)
     ReusedProduct.Controlled.reusedProductControlled_cost, inactiveCorrection,
     Word.PhaseCorrection.Controlled.program,
     Word.PhaseCorrection.Controlled.controlledPhaseCorrection_sequence_cost]
-  simp only [if_true, add_zero, ResourcePool.ofList, Multiset.coe_reverse]
+  simp only [ite_true, add_zero, ResourcePool.ofList, Multiset.coe_reverse]
   convert bound using 1
   · rfl
   · rw [correctionBudget, two_nsmul, two_nsmul]
@@ -357,39 +364,133 @@ private lemma native_pool {allowAllocation : Bool} (width : Nat)
   change ResourcePool.ofList (runtimeProgram width program).eventTrace = _
   rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost, runtimeProgram_cost]
 
-private lemma numeratorReset_budget (width : Nat)
-    (path : (NumeratorReset.code width false).Path) :
-    (NumeratorReset.code width false).resourcePool path ≤ NumeratorReset.budget width := by
-  have first := NumeratorReset.hadamard_cost width path.1
-  change ResourcePool.ofList
-    (NumeratorRuntime.program width (NumeratorReset.hadamardMember width)).eventTrace = _ at first
-  have measured := Circuit.measurementSequence_qubit_resourcePool (allowAllocation := false)
-    (gates := AlgorithmGate.model) (oracles := .empty)
-    (operations := .empty) (classicalOracles := .empty) (NumeratorMeasurement.readouts width)
-    (by
-      intro item present
-      obtain ⟨index, rfl⟩ := List.mem_ofFn.mp present
-      exact NumeratorMeasurement.wire_dimension width index) path.2.1
-  have measuredExact :
-      (Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
-        (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
-        (NumeratorMeasurement.readouts width)).resourcePool path.2.1 =
-      width • ResourcePool.singleton
-        (Circuit.zEvent (gates := AlgorithmGate.model) (oracles := .empty) 2 .empty .empty) := by
-    simpa only [NumeratorMeasurement.readouts, QubitReadouts.readouts, List.length_ofFn]
-      using measured
-  have last := NumeratorReset.reset_budget width path.2.2
-  change ResourcePool.ofList
-    (NumeratorRuntime.program width (NumeratorReset.member width path.2.2.1)).eventTrace ≤ _
-      at last
-  change ResourcePool.ofList
-    ((NumeratorRuntime.program width (NumeratorReset.hadamardMember width)).eventTrace ++
-      ((Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
-        (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
-        (NumeratorMeasurement.readouts width)).eventTrace path.2.1 ++
-        (NumeratorRuntime.program width (NumeratorReset.member width path.2.2.1)).eventTrace)) ≤ _
-  rw [ResourcePool.ofList_append, ResourcePool.ofList_append]
-  exact add_le_add first.le (add_le_add measuredExact.le last)
+namespace StoredSuffix
+
+private abbrev Pool := ResourcePool (.quantum AlgorithmGate.model .empty)
+private abbrev single : Pool := ResourcePool.singleton (.gate .singleQubit)
+
+private lemma seq_pool_le {width : Nat} {allowAllocation : Bool}
+    (first second : Code width allowAllocation) (path : (first.seq second).Path)
+    {lhs rhs : Pool} (firstBound : first.resourcePool path.1 ≤ lhs)
+    (secondBound : second.resourcePool path.2 ≤ rhs) :
+    (first.seq second).resourcePool path ≤ lhs + rhs := by
+  change ResourcePool.ofList (first.eventTrace path.1 ++ second.eventTrace path.2) ≤ _
+  rw [ResourcePool.ofList_append]
+  exact add_le_add firstBound secondBound
+
+private lemma phase_pool {allowAllocation : Bool} (width : Nat)
+    (word : EncodedBit.Word (NativeFrameControl.encoding width) width)
+    (safe : ∀ index, (NativeFrameControl.control width).wire ≠ (word.bit index).wire)
+    (path : (StoredPhase.code width word safe allowAllocation).Path) :
+    (StoredPhase.code width word safe allowAllocation).resourcePool path ≤ maskBudget width := by
+  let atom : Pool := 2 • single + ResourcePool.singleton
+    (model := .quantum AlgorithmGate.model .empty) (.gate AlgorithmGate.Coordinate.cnot)
+  let step := fun index => runtimeProgram width (StoredPhase.nativeStep width word safe index)
+  have perPosition (index : Fin width) : (step index).eventCost ≤ atom := by
+    dsimp only [step, atom]
+    rw [runtimeProgram_cost, StoredPhase.nativeStep, controlledZ_eventCost]
+  have bounded := Word.PhaseCorrection.Stored.code_resourcePool_le (resultInput width)
+    step atom perPosition (List.finRange width) path
+  change (Word.PhaseCorrection.Stored.code (resultInput width) step
+    (List.finRange width)).resourcePool path ≤ width • atom
+  simpa only [List.length_finRange] using bounded
+
+private lemma zero_pool {allowAllocation : Bool} (width : Nat)
+    (path : (inactivePhase width allowAllocation).Path) :
+    (inactivePhase width allowAllocation).resourcePool path ≤ maskBudget width + 2 • single := by
+  let flip := nativeCode width (StoredPhase.controlFlip width) allowAllocation
+  let middle := StoredPhase.code width (liftedInactiveWord width) (inactive_separated width)
+    allowAllocation
+  change ((flip.seq middle).seq flip).resourcePool path ≤ _
+  have flipped (p : flip.Path) : flip.resourcePool p ≤ single := by
+    rw [native_pool (program := StoredPhase.controlFlip width)]
+    change single ≤ single
+    exact le_rfl
+  have middleBound := phase_pool width (liftedInactiveWord width) (inactive_separated width)
+    path.1.2
+  have actual := seq_pool_le (flip.seq middle) flip path
+    (seq_pool_le flip middle path.1 (flipped path.1.1) middleBound) (flipped path.2)
+  convert actual using 1
+  rw [two_nsmul]
+  abel
+
+private lemma product_pool {allowAllocation : Bool} (modulus : Nat) (reverse : Bool)
+    (path : (nativeCode modulus.size (productWord modulus reverse) allowAllocation).Path) :
+    (nativeCode modulus.size (productWord modulus reverse) allowAllocation).resourcePool path ≤
+      VariableGidney.nativeBudget modulus.size := by
+  rw [native_pool, productWord, programList_eventCost]
+  cases reverse
+  · exact correction_compute_budget _ _
+  · simpa only [ite_true, List.map_reverse, ResourcePool.ofList, Multiset.coe_reverse] using
+      correction_compute_budget modulus.size (InPlaceArithmetic.modulusWord modulus)
+
+private lemma correction_pool {allowAllocation : Bool} (modulus : Nat)
+    (path : (correctionCode modulus allowAllocation).Path) :
+    (correctionCode modulus allowAllocation).resourcePool path ≤ correctionBudget modulus.size := by
+  let width := modulus.size
+  let compute := nativeCode width (productWord modulus false) allowAllocation
+  let uncompute := nativeCode width (productWord modulus true) allowAllocation
+  let middle := activePhase width allowAllocation
+  let last := inactivePhase width allowAllocation
+  change ((compute.seq (middle.seq uncompute)).seq last).resourcePool path ≤ _
+  have first := product_pool modulus false path.1.1
+  have reverse := product_pool modulus true path.1.2.2
+  have phase := phase_pool width (ReusedProduct.Controlled.word width)
+    (ReusedProduct.Controlled.different width) path.1.2.1
+  have finish := zero_pool width path.2
+  have actual := seq_pool_le (compute.seq (middle.seq uncompute)) last path
+    (seq_pool_le compute (middle.seq uncompute) path.1 first
+      (seq_pool_le middle uncompute path.1.2 phase reverse)) finish
+  convert actual using 1
+  rw [correctionBudget, two_nsmul, two_nsmul]
+  abel
+
+attribute [local irreducible] correctionCode productWord activePhase inactivePhase
+  StoredPhase.code StoredPhase.zeroCode backward reusedForward swap
+
+/-- Every syntactic path of the actual fixed suffix meets the old coordinate allowances. -/
+lemma resourcePool_le (operation : InPlaceTarget.Operation) (modulus : Nat)
+    (prime : Nat.Prime modulus) {allowAllocation : Bool}
+    (path : (code operation modulus prime allowAllocation).Path) :
+    (code operation modulus prime allowAllocation).resourcePool path ≤
+      afterBudget operation modulus.size := by
+  let width := modulus.size
+  let back := nativeCode width (backward modulus prime) allowAllocation
+  let forward := nativeCode width (reusedForward modulus prime) allowAllocation
+  let finish := nativeCode width (swap width) allowAllocation
+  let correct := correctionCode modulus allowAllocation
+  let arithmetic := controlledBudget (ForwardResources.inPlaceBound width) true
+  let swapPool : Pool := (3 * width) • ResourcePool.singleton
+    (model := .quantum AlgorithmGate.model .empty) (.gate AlgorithmGate.Coordinate.cnot)
+  have backBound (p : back.Path) : back.resourcePool p ≤ arithmetic :=
+    (native_pool width (backward modulus prime) p).le.trans (backward_cost_bound modulus prime)
+  have forwardBound (p : forward.Path) : forward.resourcePool p ≤ arithmetic :=
+    (native_pool width (reusedForward modulus prime) p).le.trans (reused_cost_bound modulus prime)
+  have finishBound (p : finish.Path) : finish.resourcePool p ≤ swapPool :=
+    (native_pool width (swap width) p).le.trans (swap_cost_bound width)
+  cases operation with
+  | division =>
+      exact seq_pool_le back (correct.seq finish) path (backBound path.1)
+        (seq_pool_le correct finish path.2 (correction_pool modulus path.2.1)
+          (finishBound path.2.2))
+  | multiplication =>
+      exact seq_pool_le forward (correct.seq (back.seq finish)) path (forwardBound path.1)
+        (seq_pool_le correct (back.seq finish) path.2 (correction_pool modulus path.2.1)
+          (seq_pool_le back finish path.2.2 (backBound path.2.2.1)
+            (finishBound path.2.2.2)))
+
+end StoredSuffix
+
+private lemma suffix_pool {allowAllocation : Bool} (operation : InPlaceTarget.Operation)
+    (modulus : Nat) (prime : Nat.Prime modulus)
+    (path : (selectedSuffix operation modulus prime allowAllocation).Path) :
+    (selectedSuffix operation modulus prime allowAllocation).resourcePool path ≤
+      afterBudget operation modulus.size := by
+  let child := StoredSuffix.code operation modulus prime false
+  let childPath : child.Path := path
+  have exactPool := Circuit.resourcePool_embed (allowAllocation := allowAllocation)
+    (ContextEmbedding.identity (context modulus.size)) child childPath
+  exact exactPool.le.trans (StoredSuffix.resourcePool_le operation modulus prime childPath)
 
 private lemma reset_budget {allowAllocation : Bool} (width : Nat) (path : (reset width
     allowAllocation).Path) :
@@ -398,7 +499,7 @@ private lemma reset_budget {allowAllocation : Bool} (width : Nat) (path : (reset
     (ContextEmbedding.alongUnion (NumeratorMeasurement.context width)
       (controlContext width) (control_disjoint width))
     (NumeratorReset.code width false) path).le.trans
-      (numeratorReset_budget width path)
+      (NumeratorReset.code_budget_at width false path)
 
 /-- Each path of the actual emitted body pays its complete controlled and measured event pool. -/
 lemma body_budget {allowAllocation : Bool} (operation : InPlaceTarget.Operation) (modulus : Nat)
@@ -416,8 +517,7 @@ lemma body_budget {allowAllocation : Bool} (operation : InPlaceTarget.Operation)
   exact add_le_add ((native_pool (allowAllocation := allowAllocation) _ _ _).le.trans
     (beforeReset_budget operation modulus prime))
     (add_le_add (reset_budget (allowAllocation := allowAllocation) modulus.size path.2.1)
-      ((native_pool (allowAllocation := allowAllocation) _ _ _).le.trans (suffix_budget operation
-        modulus prime path.2.2.1)))
+      (suffix_pool (allowAllocation := allowAllocation) operation modulus prime path.2.2))
 
 private lemma native_depth {allowAllocation : Bool} (width : Nat)
     (program : NativeCircuit width)
@@ -428,49 +528,21 @@ private lemma native_depth {allowAllocation : Bool} (width : Nat)
   rw [runtimeProgram, UnitaryCircuit.placeAt_evaluatedEventDepth, Nat.add_zero]
   exact ShiftResources.unitDepth_le_count program
 
-private lemma numeratorReset_unitDepth (width : Nat)
-    (path : (NumeratorReset.code width false).Path) :
-    (NumeratorReset.code width false).depth (fun _ => 1) path ≤ 1 + 2 * width := by
-  have first :
-      (NumeratorRuntime.program width (NumeratorReset.hadamardMember width)).evaluatedEventDepth
-        (fun _ => 1) = if width = 0 then 0 else 1 := by
-    rw [NumeratorReset.placement_depth]
-    change (UnitaryCircuit.onBinarySuffix (encoding width).width
-      (Gate.HadamardLayer.circuit .empty width)).evaluatedEventDepth (fun _ => 1) = _
-    rw [UnitaryCircuit.unitaryCircuit_onBinarySuffix_evaluatedEventDepth]
-    exact Gate.HadamardLayer.hadamardLayer_circuit_unit_depth .empty width
-  have measured :
-      (Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
-        (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
-        (NumeratorMeasurement.readouts width)).depth (fun _ => 1) path.2.1 = width :=
-    (Circuit.measurementSequence_unitDepth (allowAllocation := false) (gates := AlgorithmGate.model)
-      (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
-      (NumeratorMeasurement.readouts width)
-      path.2.1).trans List.length_ofFn
-  have last :
-      (NumeratorRuntime.program width (NumeratorReset.member width path.2.2.1)).evaluatedEventDepth
-        (fun _ => 1) ≤ if width = 0 then 0 else 1 := by
-    rw [NumeratorReset.placement_depth]
-    change (UnitaryCircuit.onCanonicalBinarySuffix (encoding width).width
-      (NumeratorResetParallel.program (NumeratorReset.outcome path.2.2.1))).evaluatedEventDepth
-        (fun _ => 1) ≤ _
-    rw [UnitaryCircuit.onCanonicalBinarySuffix_evaluatedEventDepth]
-    exact NumeratorResetParallel.program_unitDepth _
-  change (NumeratorRuntime.program width (NumeratorReset.hadamardMember width)).evaluatedEventDepth
-      (fun _ => 1) +
-    ((Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
-        (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
-      (NumeratorMeasurement.readouts width)).depth (fun _ => 1) path.2.1 +
-      (NumeratorRuntime.program width (NumeratorReset.member width path.2.2.1)).evaluatedEventDepth
-        (fun _ => 1)) ≤ _
-  rw [first, measured]
-  split_ifs at * <;> omega
-
 private lemma reset_depth {allowAllocation : Bool} (width : Nat) (path : (reset width
     allowAllocation).Path) :
     (reset width allowAllocation).depth (fun _ => 1) path ≤ 1 + 2 * width := by
   change (NumeratorReset.code width false).depth (fun _ => 1) path ≤ _
-  exact numeratorReset_unitDepth width path
+  exact NumeratorReset.code_depth_at width false path
+
+private lemma weighted_unit_eq_card {model : ExecutionModel} (pool : ResourcePool model) :
+    ResourcePool.weightedCount (fun _ => 1) pool = pool.card := by
+  induction pool using Multiset.induction_on with
+  | empty => rfl
+  | cons event rest ih =>
+      change (Multiset.map (fun _ => (1 : Nat)) (event ::ₘ rest)).sum = (event ::ₘ rest).card
+      rw [Multiset.map_cons, Multiset.sum_cons, Multiset.card_cons]
+      change 1 + ResourcePool.weightedCount (fun _ => 1) rest = rest.card + 1
+      rw [ih, Nat.add_comm]
 
 /-- The actual serial execution meets its independent native and feed-forward depth allowance. -/
 lemma body_depth {allowAllocation : Bool} (operation : InPlaceTarget.Operation) (modulus : Nat)
@@ -481,15 +553,19 @@ lemma body_depth {allowAllocation : Bool} (operation : InPlaceTarget.Operation) 
   change (nativeCode modulus.size (beforeReset operation modulus prime) allowAllocation).depth
     (fun _ => 1) path.1 +
     ((reset modulus.size allowAllocation).depth (fun _ => 1) path.2.1 +
-      (nativeCode modulus.size (suffix operation modulus prime path.2.2.1) allowAllocation).depth
-        (fun _ => 1) path.2.2.2) ≤ _
+      (selectedSuffix operation modulus prime allowAllocation).depth
+        (fun _ => 1) path.2.2) ≤ _
+  have after := Circuit.depth_le_weightedCount_of_pool_le
+    (selectedSuffix operation modulus prime allowAllocation) (fun _ => 1)
+    (afterBudget operation modulus.size) path.2.2
+    (suffix_pool (allowAllocation := allowAllocation) operation modulus prime path.2.2)
+  rw [weighted_unit_eq_card] at after
   exact Nat.add_le_add
     ((native_depth (allowAllocation := allowAllocation) _ _ _).trans (Multiset.card_le_card
       (beforeReset_budget operation modulus
       prime)))
     (Nat.add_le_add (reset_depth (allowAllocation := allowAllocation) modulus.size path.2.1)
-      ((native_depth (allowAllocation := allowAllocation) _ _ _).trans
-        (Multiset.card_le_card (suffix_budget operation modulus prime path.2.2.1))))
+      after)
 
 /-- Actual event multiplicities also give the complete event-count allowance. -/
 lemma body_event_count {allowAllocation : Bool} (operation : InPlaceTarget.Operation) (modulus :

@@ -99,11 +99,11 @@ lemma window_priorPhases_prefix (ports : Ports ctx totalBits active) (stored : S
   by_cases selected : tupleCoordinates ports.start (storedPrefix ports stored) previous = 1
   · have value : (tupleCoordinates ports.start (storedPrefix ports stored) previous).val = 1 :=
       congrArg Fin.val selected
-    simp only [if_pos value, if_pos selected]
+    simp only [ite_eq_left value, ite_eq_left selected]
     rfl
   · have value : (tupleCoordinates ports.start (storedPrefix ports stored) previous).val ≠ 1 :=
       fun equality => selected (Fin.ext equality)
-    simp only [if_neg value, if_neg selected]
+    simp only [ite_eq_right value, ite_eq_right selected]
 
 /-- The same actual retained cells instantiate the old structural suffix-phase recurrence. -/
 lemma window_priorPhases_suffix (ports : Ports ctx totalBits active) (stored : Store ctx)

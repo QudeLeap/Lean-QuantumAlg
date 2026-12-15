@@ -64,7 +64,7 @@ lemma layerInvertedRecord_inverse (curve : CurveSpec width) (level : Fin window)
   have nonzero : ∀ position < layerCount level, values position ≠ 0 := by
     intro position within
     dsimp only [values]
-    rw [dif_pos within]
+    rw [dite_eq_left within]
     exact sub_ne_zero.mpr (layer_coordinate_x_ne curve frame level ⟨position, within⟩ before.1
       point large seedValue (oldValue ⟨position, within⟩))
   have represented : ∀ row : Fin (2 ^ window), 1 ≤ row.val → row.val ≤ layerCount level →
@@ -83,7 +83,7 @@ lemma layerInvertedRecord_inverse (curve : CurveSpec width) (level : Fin window)
       (before.1.read (rowRead frame.arrays.x (layerSeed window level)))
       (before.1.read (rowRead frame.arrays.x (oldRow level selected)))
       (oldValue selected).xCanonical
-    simpa only [values, oldRow, selected, Nat.add_sub_cancel, dif_pos bound] using actual
+    simpa only [values, oldRow, selected, Nat.add_sub_cancel, dite_eq_left bound] using actual
   have actual := frame.batchRecord_denominator_inverse curve.field environment (layerCount level)
     (layerFits level) values denominators (retained.modulus.trans loaded)
     (by rw [retained.inputs frame.one (by simp)]; exact one) nonzero represented
@@ -94,7 +94,7 @@ lemma layerInvertedRecord_inverse (curve : CurveSpec width) (level : Fin window)
       omega)
   have cast := congrArg (fun value : Nat => (value : ZMod curve.field.modulus)) actual
   rw [ZMod.natCast_zmod_val] at cast
-  simpa only [values, oldRow, Nat.add_sub_cancel, dif_pos index.isLt] using cast
+  simpa only [values, oldRow, Nat.add_sub_cancel, dite_eq_left index.isLt] using cast
 
 end
 

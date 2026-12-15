@@ -97,9 +97,9 @@ lemma gates_step (frame : PermutationFrame encoding size)
       split
       next selected =>
         rw [ih, swapStep_get_observed_of_swap_ne _ _ _ (frame.targets_ne exchange)
-          (frame.separate _).symm (frame.separate _).symm, if_pos selected]
+          (frame.separate _).symm (frame.separate _).symm, ite_eq_left selected]
         rfl
-      next inactive => rw [ih, if_neg inactive]
+      next inactive => rw [ih, ite_eq_right inactive]
 
 /-- Complete ket semantics follow from the actual emitted elementary instructions. -/
 lemma realizes (frame : PermutationFrame encoding size)

@@ -43,7 +43,9 @@ def record {History : Type}
     Store ctx × (services.HiddenState ×
       (History × (resetCircuit wire output realizations operations services false).Path)) :=
   (entry.1.write output (.finite outcome),
-    (entry.2.1, (entry.2.2, (outcome, ⟨.finite outcome, ()⟩))))
+    (entry.2.1, (entry.2.2,
+      resetCircuitPath (allowAllocation := false) wire output realizations outcome
+      operations services)))
 
 /-- Actual execution keeps arbitrary Store overwrites, service history and Reference. -/
 lemma execute
@@ -64,42 +66,16 @@ lemma execute
     (Circuit.measureZ (allowAllocation := false)
       (classicalOracles := services) (operations := operations)
       (gates := gates) (oracles := oracles) wire output)
-    (Circuit.branch (.storage output.toCStorageRef) (fun value =>
-      Circuit.unitary (allowAllocation := false) (realizations (-value.toFin)).circuit)) state
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef)
+      (fun value => (realizations (-value)).circuit)) state
   refine sequential.trans ?_
-  simp only [Circuit.execute_measureZ, Circuit.selectedUnitary_execute,
+  simp only [Circuit.execute_measureZ, Circuit.finiteSelectedUnitary_execute,
     ExecutionState.applyUnitary_mapClassical, Store.read_write_same,
     CShape.Value.toFin_finite, State.mapHistory,
     UnitaryCircuit.ExactRealization.matrix_eq,
-    ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-  have readBack :
-      (fun entry : (Store ctx × (services.HiddenState × History)) ×
-          Fin (ctx.quantumLayout.wire wire).dimension =>
-        (show Store ctx × (services.HiddenState ×
-          (History × (resetCircuit wire output realizations operations services false).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, (entry.2,
-              ⟨(entry.1.1.write output (.finite entry.2)).read
-                (.storage output.toCStorageRef), ()⟩)))))) =
-      (fun entry => record (operations := operations) wire output realizations
-        entry.1 entry.2) := by
-    funext entry
-    exact congrArg
-      (fun value : (CShape.finite (ctx.quantumLayout.wire wire).dimension).Value =>
-        (show Store ctx × (services.HiddenState ×
-          (History × (resetCircuit wire output realizations operations services false).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, (entry.2, ⟨value, ()⟩))))))
-      (Store.read_write_same entry.1.1 output (.finite entry.2))
-  have updated := congrArg (fun update =>
-    ((ExecutionState.measureZ state
-      (fun basis : (Register.prod ctx.register Reference).Index => basis.1 wire)).applyUnitary
-      fun entry => UnitaryOperator.prodTensor
-        (operator ctx.quantumLayout wire (-entry.2))
-        (1 : UnitaryOperator Reference)).mapClassical update) readBack
-  refine Eq.trans ?_ updated
-  congr 1
-  exact Subsingleton.elim _ _
+    ExecutionState.executionState_mapClassical_comp, Function.comp_def,
+    record, resetCircuitPath]
+  exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- Every actual record has physical zero on this wire and retains its exact other entries. -/
 lemma block_entry
@@ -128,9 +104,9 @@ lemma block_entry
   intro outcome _
   by_cases written : record (operations := operations) wire output realizations
       entry outcome = result
-  · simp only [written, if_true]
+  · simp only [written, ite_true]
     exact resetCircuitBranch_entry wire outcome (state.block entry) left right refLeft refRight
-  · simp only [written, if_false]
+  · simp only [written, ite_false]
     rfl
 
 end

@@ -166,7 +166,7 @@ lemma range_contained (width : Nat) :
       omega⟩
     exact List.mem_ofFn.mpr ⟨index, by
       change (if wire < prefixWidth width then wire else width + wire) = wire
-      rw [if_pos beforeInput]⟩
+      rw [ite_eq_left beforeInput]⟩
   · by_cases inInput : wire < prefixWidth width + width
     · apply List.mem_append.mpr
       right
@@ -182,7 +182,7 @@ lemma range_contained (width : Nat) :
       exact List.mem_ofFn.mpr ⟨index, by
         change (if wire - width < prefixWidth width then wire - width
           else width + (wire - width)) = wire
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
         omega⟩
 
 /-- Fixed source initialization at a physical identity; no input value enters this function. -/

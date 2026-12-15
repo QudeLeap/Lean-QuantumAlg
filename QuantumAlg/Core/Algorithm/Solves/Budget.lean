@@ -22,7 +22,7 @@ namespace QuantumAlg.Algorithm.Solves
 noncomputable section
 
 /-- Increasing independently supplied ceilings preserves every same-run obligation. -/
-lemma enlargeBudgets {allowAllocation : Bool} {model : ExecutionModel}
+public lemma weaken_budget {allowAllocation : Bool} {model : ExecutionModel}
     {pre post : RuntimeCtx model.kind} {shape : CShape}
     {algorithm : Algorithm model pre post shape allowAllocation}
     {problem : Problem model pre post shape}
@@ -31,7 +31,8 @@ lemma enlargeBudgets {allowAllocation : Bool} {model : ExecutionModel}
     (events : problem.resources.events ≤ resources.events)
     (resident : problem.resources.resident ≤ resources.resident)
     (auxiliary : problem.resources.auxiliary ≤ resources.auxiliary)
-    (limit : problem.quantumTimeLimit ≤ quantumTimeLimit) :
+    (limit : problem.quantumTimeLimit ≤ quantumTimeLimit)
+    (size : problem.resources.codeSize ≤ resources.codeSize) :
     Algorithm.Solves algorithm
       { problem with resources := resources, quantumTimeLimit := quantumTimeLimit } where
   success := solves.success
@@ -49,6 +50,7 @@ lemma enlargeBudgets {allowAllocation : Bool} {model : ExecutionModel}
   time := fun environment witness reference input valid initialized path supported =>
     (solves.time environment witness
       reference input valid initialized path supported).trans limit
+  codeSize := solves.codeSize.trans size
 
 end
 

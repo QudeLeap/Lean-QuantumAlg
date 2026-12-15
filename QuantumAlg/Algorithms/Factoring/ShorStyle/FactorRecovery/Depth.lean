@@ -45,20 +45,15 @@ lemma guardOrder_unitDepth (cells : Cells ctx N) (path : (guardOrder (model := m
 
 private lemma checkedBranch_unitDepth_le (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (path : (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).Path) :
-    (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).depth (fun _
+    (path : (guardChoice (model := model) source cells output).Path) :
+    (guardChoice (model := model) source cells output).depth (fun _
             => 1) path ≤
       max 1 (reduceDepth N) := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.le_max_left _ _
-      · exact (reduce_unitDepth_le source cells output path).trans (Nat.le_max_right _ _)
+  cases path with
+  | inl path =>
+    exact (reduce_unitDepth_le source cells output path).trans (Nat.le_max_right _ _)
+  | inr path =>
+    exact Nat.le_max_left _ _
 
 /-- The real guard precedes either actual reduction or actual none packaging. -/
 lemma checkedOrder_unitDepth_le (source : Input N) (cells : Cells ctx N)
@@ -76,12 +71,11 @@ lemma dispatch_unitDepth_le (source : Input N)
     (path : (dispatch (model := model) source parameter cells output).Path) :
     (dispatch (model := model) source parameter cells output).depth (fun _ => 1) path ≤
         dispatchDepth N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact (checkedOrder_unitDepth_le source cells output path).trans (Nat.le_max_right _ _)
-      · exact Nat.le_max_left _ _
+  cases path with
+  | inl path =>
+    exact Nat.le_max_left _ _
+  | inr path =>
+    exact (checkedOrder_unitDepth_le source cells output path).trans (Nat.le_max_right _ _)
 
 /-- The complete real recovery includes both nominal conversions and all serial native work. -/
 lemma recovered_unitDepth_le (source : Input N)
@@ -124,13 +118,13 @@ lemma code_unitDepth_le (source : Input N)
     by_cases exceptional : 2 < N ∧ Even N
     · have same : code (model := model) source parameter phase cells output = evenModulus (model
         := model) cells output :=
-        if_pos exceptional
+        ite_eq_left exceptional
       rw [same]
-      simpa only [depthBound, if_pos exceptional] using evenModulus_unitDepth_le cells output
+      simpa only [depthBound, ite_eq_left exceptional] using evenModulus_unitDepth_le cells output
     · have same : code (model := model) source parameter phase cells output =
-          recovered (model := model) source parameter phase cells output := if_neg exceptional
+          recovered (model := model) source parameter phase cells output := ite_eq_right exceptional
       rw [same]
-      simpa only [depthBound, if_neg exceptional] using
+      simpa only [depthBound, ite_eq_right exceptional] using
         recovered_unitDepth_le source parameter phase cells output
   exact allPaths path
 

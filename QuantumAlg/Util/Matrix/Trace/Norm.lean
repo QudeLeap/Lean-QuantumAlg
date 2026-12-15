@@ -783,11 +783,11 @@ instance : AddCommGroup (TraceNormedMatrix n) :=
   (equiv n).addCommGroup
 
 instance : Module ℂ (TraceNormedMatrix n) :=
-  (equiv n).module ℂ
+  (Equiv.addEquiv (equiv n)).module ℂ
 
 /-- Forget the trace-normed wrapper as a linear equivalence. -/
 def linearEquiv (n : Type*) : TraceNormedMatrix n ≃ₗ[ℂ] Matrix n n ℂ :=
-  (equiv n).linearEquiv ℂ
+  (Equiv.addEquiv (equiv n)).linearEquiv ℂ
 
 @[simp]
 lemma val_add (A B : TraceNormedMatrix n) :
@@ -800,10 +800,7 @@ lemma val_add (A B : TraceNormedMatrix n) :
 @[simp]
 lemma val_smul (c : ℂ) (A : TraceNormedMatrix n) :
     ((c • A : TraceNormedMatrix n) : Matrix n n ℂ) = c • (A : Matrix n n ℂ) :=
-  by
-    change (equiv n) (c • A) = c • (equiv n) A
-    rw [Equiv.smul_def]
-    simp [equiv]
+  (linearEquiv n).map_smul c A
 
 @[simp]
 lemma val_zero : ((0 : TraceNormedMatrix n) : Matrix n n ℂ) = 0 :=

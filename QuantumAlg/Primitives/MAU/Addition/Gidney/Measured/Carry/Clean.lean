@@ -51,8 +51,8 @@ private lemma descending_low_identity (layout : CarryLayout encoding 2) (constan
 private lemma cleanLow_two (layout : CarryLayout encoding 2) (constant : BitVec 2)
     (state : Data) (clean : (layout.output 0).get state = false) :
     stepList (layout.cleanLowGates constant) state = stepList (layout.gates constant) state := by
-  rw [cleanLowGates, gates, dif_pos (by omega : 0 < 1), dif_pos (by omega : 0 < 1),
-    if_neg (by omega : ¬ 1 < 1)]
+  rw [cleanLowGates, gates, dite_eq_left (by omega : 0 < 1), dite_eq_left (by omega : 0 < 1),
+    ite_eq_right (by omega : ¬ 1 < 1)]
   simp only [List.nil_append, stepList_append]
   rw [descending_low_identity layout constant state clean]
   rfl
@@ -81,7 +81,7 @@ lemma cleanLowGates_step : ∀ {length : Nat} (layout : CarryLayout encoding len
         have lowClean : (layout.lower.output ⟨0, positive⟩).get before = false := by
           change (layout.output 0).get before = false
           exact retained.trans clean
-        rw [cleanLowGates, gates, dif_pos positive, dif_pos positive, if_pos upper]
+        rw [cleanLowGates, gates, dite_eq_left positive, dite_eq_left positive, ite_eq_left upper]
         simp only [stepList_append]
         rw [ih layout.lower (constant.setWidth length) before positive lowClean]
       · have small : length = 0 ∨ length = 1 := by omega

@@ -13,7 +13,7 @@ import all QuantumAlg.Util.Complex
 /-!
 # Interval complement root classes
 
-Stage module for interval-complement root multiplicity and orbit facts.
+Root-multiplicity and symmetry assumptions, with their induced pair-count identities.
 -/
 
 section

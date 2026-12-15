@@ -56,12 +56,12 @@ def extendWirePermutation {width : Nat} (permutation : Equiv.Perm (Fin width))
 lemma binaryExtendWirePermutation_apply {width : Nat}
     (permutation : Equiv.Perm (Fin width)) (wire : Fin width) :
     extendWirePermutation permutation wire.val = (permutation wire).val := by
-  simp only [extendWirePermutation, dif_pos wire.isLt]
+  simp only [extendWirePermutation, dite_eq_left wire.isLt]
 
 lemma binaryExtendWirePermutation_outside {width : Nat}
     (permutation : Equiv.Perm (Fin width)) (wire : Nat) (outside : width ≤ wire) :
     extendWirePermutation permutation wire = wire := by
-  exact dif_neg (by omega)
+  exact dite_eq_right (by omega)
 
 lemma binaryExtendWirePermutation_inverse {width : Nat}
     (permutation : Equiv.Perm (Fin width)) (wire : Nat) :
@@ -85,7 +85,7 @@ lemma binaryExtendWirePermutation_injective {width : Nat}
 lemma binaryExtendWirePermutation_range {width : Nat}
     (permutation : Equiv.Perm (Fin width)) (wire : Nat) (inside : wire < width) :
     extendWirePermutation permutation wire < width := by
-  rw [extendWirePermutation, dif_pos inside]
+  rw [extendWirePermutation, dite_eq_left inside]
   exact (permutation ⟨wire, inside⟩).isLt
 
 end QuantumAlg.BinaryBasis

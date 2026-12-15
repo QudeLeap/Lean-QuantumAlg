@@ -59,7 +59,7 @@ lemma majoranaAt_car {n : ℕ} (j k : Fin n × Fin 2) :
         if j = k then (2 : ℂ) • 1 else 0 := by
   by_cases h : j = k
   · subst k
-    rw [if_pos rfl, majoranaAt_square]
+    rw [ite_eq_left rfl, majoranaAt_square]
     ext a b
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     ring

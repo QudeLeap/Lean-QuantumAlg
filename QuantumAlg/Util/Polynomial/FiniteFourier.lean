@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Complex.BigOperators
+import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Tactic
 
 /-!
@@ -43,7 +43,7 @@ private lemma sparse_trig_sum (A B : ℝ) (p R : ℕ)
             (if q = p then B else 0) * Real.sin ((q : ℝ) * x)) =
       A * Real.cos ((p : ℝ) * x) + B * Real.sin ((p : ℝ) * x) := by
   have hp0 : 0 ≠ p := by have := (Finset.mem_Icc.mp hp).1; omega
-  rw [if_neg hp0, zero_add, Finset.sum_eq_single p]
+  rw [ite_eq_right hp0, zero_add, Finset.sum_eq_single p]
   · simp
   · intro q _ hqp
     simp [hqp]

@@ -141,8 +141,8 @@ lemma repacked_outside (state : IterationState) (modulus count : Nat)
   by_cases inDivisor : CoefficientCapacity.work2CoefficientWidth state modulus ≤
       (count + index) %
         (CoefficientCapacity.work2CoefficientWidth state modulus + state.divisor.size)
-  · simp only [if_pos inDivisor, CoefficientCapacity.work2Payload]
-  · simp only [if_neg inDivisor]
+  · simp only [ite_eq_left inDivisor, CoefficientCapacity.work2Payload]
+  · simp only [ite_eq_right inDivisor]
     change (CoefficientWindow.current state (count + 1)).value.testBit
         ((count + index) %
           (CoefficientCapacity.work2CoefficientWidth state modulus + state.divisor.size)) =

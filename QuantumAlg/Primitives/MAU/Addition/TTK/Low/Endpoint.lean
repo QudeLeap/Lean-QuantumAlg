@@ -19,12 +19,18 @@ import all QuantumAlg.Core.Execution.Borrowed.Empty
 import all QuantumAlg.Core.Execution.Output
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
+import all QuantumAlg.Primitives.MAU.Addition.TTK.NativeSize
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Low.Semantics
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Parallel
+
+public import QuantumAlg.Primitives.MAU.Addition.TTK.Low.Endpoint.Execution
+import all QuantumAlg.Primitives.MAU.Addition.TTK.Low.Endpoint.Execution
 
 /-!
 # Complete native TTK low-word addition
@@ -41,56 +47,9 @@ open QuantumAlg.MAU.Addition.TTK
 
 noncomputable section
 
-variable {interpretation : OracleModel.empty.Interpretation}
-
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 open Execution.OwnedQubits
-
-private def semanticOperator (width : Nat) : UnitaryOperator (context (width + width)).register :=
-  UnitaryOperator.reindex (basisEquiv (width + width)).symm (lowOperator width)
-
-private lemma supplied_wires (width : Nat) :
-    (QubitLayout.canonical (encoding width).width).toQuantum.wires =
-      (context (width + width)).quantumLayout.wires := by
-  rw [ttkEncoding_width, two_mul]
-  exact Execution.OwnedQubits.canonical_wires (width + width)
-
-private def program (width : Nat) :
-    UnitaryCircuit AlgorithmGate.model .empty (context (width + width)).quantumLayout :=
-  Execution.unitaryOfEqualWires
-    (QubitLayout.canonical (encoding width).width).toQuantum
-    (context (width + width)).quantumLayout (supplied_wires width)
-      (parallelLowRippleProgram width)
-
-private lemma program_matrix (width : Nat) :
-    ((program width).matrix interpretation) = semanticOperator width := by
-  unfold semanticOperator
-  have sourceMatrix : ((lowRippleProgram width).matrix interpretation) =
-      UnitaryOperator.reindex
-        (QubitLayout.canonical (encoding width).width).basisEquiv.symm
-          (lowOperator width) := by
-    have binary := congrArg
-      (UnitaryOperator.reindex
-        (QubitLayout.canonical (encoding width).width).basisEquiv.symm)
-      (ttkLowRipple_matrix (environment := interpretation) width)
-    change UnitaryOperator.reindex
-        (QubitLayout.canonical (encoding width).width).basisEquiv.symm
-          (UnitaryOperator.reindex
-            (QubitLayout.canonical (encoding width).width).basisEquiv
-            ((lowRippleProgram width).matrix interpretation)) = _ at binary
-    rw [UnitaryOperator.unitaryOperator_reindex_cancel] at binary
-    exact binary
-  rw [program, Execution.unitaryOfEqualWires_matrix,
-    ttkParallelLowRipple_matrix, sourceMatrix]
-  apply Subtype.ext
-  ext row column
-  rfl
-
-private def code (width : Nat) :
-    Circuit (.quantum AlgorithmGate.model .empty)
-      (context (width + width)) (context (width + width)) :=
-  .unitary (program width)
 
 /-- Independent complete two-word addition contract.
 
@@ -103,6 +62,7 @@ phase on every joint input; the classical result is unit.
 and 2*(width-1) Toffolis, with truncated natural subtraction. Resident and owned
 auxiliary coordinates are both 2*width qubits, describing the same supplied
 operands. No extra qubits, other dimensions or classical cells are allocated.
+Static size is at most `14 * width + 9`.
 Unit-duration depth is `5*width-5` for width at least two. The independent
 first and final CNOT stages execute as actual parallel layers.
 **Success.** Probability one with exact joint-state action. The zero-width
@@ -128,16 +88,11 @@ public def problem (width : Nat) :
         (2 * (width - 1)) •
           ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
             (.gate .toffoli)
-      resident := space (width + width)
-      auxiliary := space (width + width) }
+      resident := SpacePool.ofCounts [(.quantumSystems 2, width + width)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, width + width)]
+      codeSize := 14 * width + 9 }
   quantumTimeLimit := (if width - 1 = 0 then 0 else 1) +
     (3 * (width - 1) + 2 * (width - 2)) + (if width = 0 then 0 else 1)
-
-/-- Execute the physically rescheduled low-word ripple and retain both supplied operands. -/
-public def algorithm (width : Nat) :
-    Algorithm (.quantum AlgorithmGate.model .empty)
-      (context (width + width)) (context (width + width)) .unit where
-  run := { code := code width, output := Output.all (context (width + width)) .unit }
 
 private lemma actual_events (width : Nat) (path : (code width).Path) :
     (code width).resourcePool path = (problem width).resources.events := by
@@ -177,8 +132,13 @@ private lemma actual_depth (width : Nat) (path : (code width).Path) :
   rw [program, Execution.unitaryOfEqualWires_depth]
   exact ttkParallelLowRipple_unitDepth width
 
+private lemma literal_space (width : Nat) :
+    space width = SpacePool.ofCounts [(.quantumSystems 2, width)] := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
+
 /-- The actual ancilla-free ripple solves the independent all-state addition problem. -/
-public theorem main (width : Nat) :
+@[entrypoint] public theorem main (width : Nat) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate (problem width) := by
   refine ⟨algorithm width, ?_⟩
   constructor
@@ -201,12 +161,22 @@ public theorem main (width : Nat) :
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     exact le_of_eq (actual_events width path)
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_resident width path
+    have bounded := actual_resident width path
+    rw [literal_space] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_auxiliary width path
+    have bounded := actual_auxiliary width path
+    rw [literal_space] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (actual_depth width path)
+  · have placed : (program width).size = 1 + (parallelLowRippleProgram width).size := by
+      unfold program
+      exact Execution.unitaryOfEqualWires_size _ _ _ _
+    have stored := lowSize width
+    change 1 + (program width).size ≤ 14 * width + 9
+    omega
 
 end
 

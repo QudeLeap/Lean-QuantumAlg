@@ -651,7 +651,7 @@ lemma firstSuffix_field {width : Nat} (window : Window width)
     change physicalIndex window
       (2 * window.length + 1 + window.above + index) =
         window.above + window.length + index
-    rw [physicalIndex, if_neg (by omega)]
+    rw [physicalIndex, ite_eq_right (by omega)]
     unfold complementPhysicalIndex
     split_ifs <;> omega
   have actual := EncodedBit.FullPlacement.ofWires_read
@@ -705,7 +705,7 @@ lemma secondSuffix_field {width : Nat} (window : Window width)
       (2 * window.length + 1 + window.above + window.below +
         window.above + index) =
         width + 3 + (window.above + window.length + index)
-    rw [physicalIndex, if_neg (by omega)]
+    rw [physicalIndex, ite_eq_right (by omega)]
     unfold complementPhysicalIndex
     split_ifs <;> omega
   have actual := EncodedBit.FullPlacement.ofWires_read

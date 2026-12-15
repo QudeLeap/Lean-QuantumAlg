@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent
+import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Context
 import all QuantumAlg.Core.Execution.Trace.Boundary
 
 /-!

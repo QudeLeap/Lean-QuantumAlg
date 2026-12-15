@@ -7,8 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.PMF
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.Complex.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.Basic.Complex.BigOperators
 
 /-!
 # Finite complex weights of existing probability mass functions
@@ -42,7 +42,7 @@ lemma sum_map_toReal_mul (distribution : PMF A) (map : A → B) (weight : B → 
   simp only [Complex.ofReal_sum, apply_ite, Complex.ofReal_zero, Finset.sum_mul,
     ite_mul, zero_mul]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- Finite conditional sampling sums the original and conditional weights without approximation. -/
 lemma sum_bind_toReal_mul (distribution : PMF A) (conditional : A → PMF B)
@@ -66,7 +66,7 @@ lemma sum_bind_toReal_mul (distribution : PMF A) (conditional : A → PMF B)
 lemma sum_toReal_indicator (distribution : PMF A) [DecidableEq A] (selected : A) :
     (∑ value : A, ((distribution value).toReal : ℂ) *
       (if value = selected then 1 else 0)) = ((distribution selected).toReal : ℂ) := by
-  simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 end
 

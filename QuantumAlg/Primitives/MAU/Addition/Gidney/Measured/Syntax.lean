@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
 import all QuantumAlg.Components.Encoded.BitGates.PauliZ
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual native gates, carry measurements and stored phase instructions
@@ -49,6 +50,14 @@ def phaseProgram (physical : QubitLayout encoding.width) (target : EncodedBit en
   if outcome = 1 then target.pauliZ physical oracles
   else UnitaryCircuit.identity AlgorithmGate.model oracles physical.toQuantum
 
+/-- Physically place either native phase arm on the complete original wire list. -/
+def placedPhaseProgram (physical : QubitLayout encoding.width)
+    (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
+    (target : EncodedBit encoding) (outcome : Fin 2) :
+    UnitaryCircuit AlgorithmGate.model oracles ctx.quantumLayout :=
+  unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
+    (phaseProgram physical target outcome)
+
 /-- Compile one instruction on the same complete physical systems and existing record cells. -/
 def circuit (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
@@ -62,9 +71,9 @@ def circuit (physical : QubitLayout encoding.width)
         (finiteOutput (EncodedBit.MeasuredUncompute.placedWire_qubit target physical ctx sameWires)
           (output record)) operations services false
   | .phase target record =>
-      .branch (.storage (output record).toCStorageRef) fun value =>
-        .unitary (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (phaseProgram physical target value.toFin))
+      Circuit.finiteSelectedUnitary (oracles := oracles) (allowAllocation := false)
+        (operations := operations) (classicalOracles := services)
+        (.storage (output record).toCStorageRef) (placedPhaseProgram physical sameWires target)
 
 /-- A static word executes its actual instructions in chronological source order. -/
 def wordCircuit (physical : QubitLayout encoding.width)

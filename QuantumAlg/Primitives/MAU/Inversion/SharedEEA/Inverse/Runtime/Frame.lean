@@ -59,7 +59,7 @@ private lemma input_subset (width : Nat) :
   refine List.mem_ofFn.mpr ⟨⟨index.val, by have bound := index.isLt; omega⟩, ?_⟩
   change (if index.val < width then InputPreparation.prefixWidth width + index.val
     else (encoding width).width + (index.val - width)) = wire
-  rw [if_pos index.isLt]
+  rw [ite_eq_left index.isLt]
   exact position
 
 private lemma original_subset (width : Nat) :
@@ -89,7 +89,7 @@ lemma range_contained (width : Nat) :
     refine List.mem_ofFn.mpr ⟨index, ?_⟩
     change (if width + (wire - (encoding width).width) < width then _
       else (encoding width).width + (width + (wire - (encoding width).width) - width)) = wire
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     omega
 
 /-- The source native word retains its original physical addresses. -/
@@ -320,7 +320,7 @@ lemma selected_input (width : Nat)
     change (if index.val < width then InputPreparation.prefixWidth width + index.val
       else (encoding width).width + (index.val - width)) =
         (InverseAssembly.inputPosition width index).val
-    rw [if_pos index.isLt]
+    rw [ite_eq_left index.isLt]
     rfl
   rw [← located, selected_old]
   have bit := old_value_combined_bit width old oldIndex
@@ -349,7 +349,7 @@ lemma selected_target (width : Nat)
     change (if width + index.val < width then InputPreparation.prefixWidth width +
       (width + index.val) else (encoding width).width + (width + index.val - width)) =
         (encoding width).width + index.val
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     omega
   rw [← located, selected_old]
   have bit := old_value_combined_bit width old oldIndex
@@ -395,7 +395,7 @@ lemma selectedWord_assembly (width : Nat)
       apply Fin.ext
       change (if wire.val < InputPreparation.prefixWidth width then wire.val
         else width + wire.val) = wire.val
-      rw [if_pos beforeInput]
+      rw [ite_eq_left beforeInput]
     rw [← located, selectedWord_bit, InverseAssembly.basisEquiv_auxiliary]
     exact congrArg finTwoEquiv (Fin.ext (selected_auxiliary width fresh old auxiliary))
   · by_cases inInput : wire.val < InputPreparation.prefixWidth width + width
@@ -424,7 +424,7 @@ lemma selectedWord_assembly (width : Nat)
           apply Fin.ext
           change (if wire.val - width < InputPreparation.prefixWidth width then
             wire.val - width else width + (wire.val - width)) = wire.val
-          rw [if_neg (by omega)]
+          rw [ite_eq_right (by omega)]
           omega
         rw [← located, selectedWord_bit, InverseAssembly.basisEquiv_auxiliary]
         exact congrArg finTwoEquiv

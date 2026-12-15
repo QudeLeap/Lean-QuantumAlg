@@ -38,8 +38,7 @@ lemma gf2CandidatePivotRow_read_other
     (separate : candidate.key ∉ other.storageKeys) :
     (candidatePivotRowStep matrix rows free candidate zero row column store).1.read other =
       store.read other := by
-  change (candidatePivotChoiceStep matrix free candidate zero row column
-    (store.read (eliminationBit rows column row)) store).1.read other = _
+  rw [candidatePivotRow_store]
   cases store.read (eliminationBit rows column row) with
   | bit value =>
       cases value
@@ -62,8 +61,7 @@ lemma gf2CandidatePivotRow_candidate
           (store.read (.storage candidate.toCStorageRef)).toNat else
           (store.read (.storage candidate.toCStorageRef)).toNat ||| 2 ^ (Fin.rev column).val
       else (store.read (.storage candidate.toCStorageRef)).toNat := by
-  change ((candidatePivotChoiceStep matrix free candidate zero row column
-    (store.read (eliminationBit rows column row)) store).1.read _).toNat = _
+  rw [candidatePivotRow_store]
   cases store.read (eliminationBit rows column row) with
   | bit value =>
       cases value

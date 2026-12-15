@@ -6,12 +6,13 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Core.Algorithm
-public import QuantumAlg.Components.Classical.Model.BitWord.Execution
+public import QuantumAlg.Algorithms.Classical.Arithmetic.MulFull.Program
+import all QuantumAlg.Algorithms.Classical.Arithmetic.MulFull.Program
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Execution.Circuit.Restoration
+import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Algorithm.RelationalLaws
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
@@ -44,67 +45,6 @@ noncomputable section
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
-/-- Two unsigned words with independently declared widths. -/
-public abbrev inputShape (leftWidth rightWidth : Nat) : CShape :=
-  .product (.unsignedWord leftWidth) (.unsignedWord rightWidth)
-
-/-- The full product uses the sum of the operand widths. -/
-public abbrev outputShape (leftWidth rightWidth : Nat) : CShape :=
-  .unsignedWord (leftWidth + rightWidth)
-
-/-- The actual borrowed input is stored under key zero. -/
-@[reducible] public def inputContext (leftWidth rightWidth : Nat) : RuntimeCtx .classical :=
-  RuntimeCtx.empty.addBorrowedInput ⟨0⟩ (inputShape leftWidth rightWidth) (by decide)
-
-private lemma resultFresh (leftWidth rightWidth : Nat) :
-    (⟨1⟩ : StorageKey) ∉ (inputContext leftWidth rightWidth).keys := by
-  change (⟨1⟩ : StorageKey) ∉ [⟨0⟩]
-  decide
-
-/-- The complete final context retains the input and the allocated result. -/
-@[reducible] public def outputContext (leftWidth rightWidth : Nat) : RuntimeCtx .classical :=
-  (inputContext leftWidth rightWidth).addRetained ⟨1⟩ (outputShape leftWidth rightWidth)
-    (resultFresh leftWidth rightWidth)
-
-/-- Read both actual input words without materializing another cell. -/
-public def inputRef (leftWidth rightWidth : Nat) : CInputRef (inputContext leftWidth rightWidth)
-  (inputShape leftWidth rightWidth) :=
-  .storage (CStorageRef.borrowedInputHead RuntimeCtx.empty ⟨0⟩ (inputShape leftWidth rightWidth)
-    (by decide))
-
-private def resultWrite (leftWidth rightWidth : Nat) :
-    CWriteRef (outputContext leftWidth rightWidth) (outputShape leftWidth rightWidth) :=
-  CWriteRef.retainedHead (inputContext leftWidth rightWidth) ⟨1⟩ (outputShape leftWidth
-    rightWidth) (resultFresh leftWidth rightWidth)
-
-private def resultRead (leftWidth rightWidth : Nat) :
-    CInputRef (outputContext leftWidth rightWidth) (outputShape leftWidth rightWidth) :=
-  .storage (resultWrite leftWidth rightWidth).toCStorageRef
-
-private def mulFullOp (leftWidth rightWidth : Nat) :
-    ClassicalOp (inputShape leftWidth rightWidth) (outputShape leftWidth rightWidth)
-      (outputContext leftWidth rightWidth) (outputContext leftWidth rightWidth) :=
-  .mulFull leftWidth rightWidth (outputContext leftWidth rightWidth)
-    ((inputRef leftWidth rightWidth).underRetained ⟨1⟩ (outputShape leftWidth rightWidth)
-      (resultFresh leftWidth rightWidth))
-    (resultWrite leftWidth rightWidth)
-
-private def code (leftWidth rightWidth : Nat) :
-    Circuit (.classical BitWord.model .empty)
-      (inputContext leftWidth rightWidth) (outputContext leftWidth rightWidth) :=
-  .seq (.retain (model := .classical BitWord.model .empty)
-    (inputContext leftWidth rightWidth) ⟨1⟩ (outputShape leftWidth rightWidth) (resultFresh
-      leftWidth rightWidth))
-    (BitWord.instruction (execution := .classical BitWord.model .empty)
-      (mulFullOp leftWidth rightWidth))
-
-/-- The full result equals the product of the actual initial operands. -/
-@[expose] public def accepts (leftWidth rightWidth : Nat)
-    (store : Execution.Store (inputContext leftWidth rightWidth))
-    (output : (outputShape leftWidth rightWidth).Value) : Prop :=
-  let input := store.read (inputRef leftWidth rightWidth)
-  output.toNat = input.first.toNat * input.second.toNat
-
 /-- Independent full-width multiplication specification.
 
 **Input.** An unsigned `leftWidth`-bit factor and an unsigned `rightWidth`-bit
@@ -130,21 +70,11 @@ input retains all joint correlations with any external reference.
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => []
   resources :=
-    { events := ResourcePool.singleton (model := .classical BitWord.model .empty)
-        (.classicalOperation (.mulFull leftWidth rightWidth))
-      resident := fun .classicalBits => 2 * (leftWidth + rightWidth)
-      auxiliary := fun .classicalBits => leftWidth + rightWidth }
+    { events := ResourcePool.singleton (.classicalOperation (.mulFull leftWidth rightWidth))
+      resident := SpacePool.ofCounts [(.classicalBits, 2 * (leftWidth + rightWidth))]
+      auxiliary := SpacePool.ofCounts [(.classicalBits, leftWidth + rightWidth)]
+      codeSize := 3 }
   quantumTimeLimit := 0
-
-/-- Allocate the full product, multiply the actual factors, and list every live key. -/
-public def algorithm (leftWidth rightWidth : Nat) :
-    Algorithm (.classical BitWord.model .empty) (inputContext leftWidth rightWidth) (outputContext
-      leftWidth rightWidth)
-      (outputShape leftWidth rightWidth) where
-  run :=
-    { code := code leftWidth rightWidth
-      output := Output.all (outputContext leftWidth rightWidth) (.read (resultRead leftWidth
-        rightWidth)) }
 
 private def finalStore (leftWidth rightWidth : Nat) (store : Execution.Store (inputContext
   leftWidth rightWidth)) :
@@ -201,7 +131,8 @@ private lemma actual_events (leftWidth rightWidth : Nat) (path : (code leftWidth
 private lemma actual_resident (leftWidth rightWidth : Nat)
     (path : (code leftWidth rightWidth).Path) :
     (code leftWidth rightWidth).peakResidentSpace path ≤
-      (fun .classicalBits => 2 * (leftWidth + rightWidth) : SpacePool .classical) := by
+      (SpacePool.ofCounts [(.classicalBits, 2 * (leftWidth + rightWidth))]
+        : SpacePool .classical) := by
   intro axis
   cases axis
   change Nat.max (leftWidth + rightWidth)
@@ -214,7 +145,7 @@ private lemma actual_resident (leftWidth rightWidth : Nat)
 private lemma actual_auxiliary (leftWidth rightWidth : Nat)
     (path : (code leftWidth rightWidth).Path) :
     (code leftWidth rightWidth).peakAuxiliarySpace path ≤
-      (fun .classicalBits => leftWidth + rightWidth : SpacePool .classical) := by
+      (SpacePool.ofCounts [(.classicalBits, leftWidth + rightWidth)] : SpacePool .classical) := by
   intro axis
   cases axis
   change Nat.max 0 (Nat.max (leftWidth + rightWidth)
@@ -287,7 +218,7 @@ private lemma restores_borrowed (leftWidth rightWidth : Nat)
 
 /-- The concrete native multiplication run solves the independent arithmetic
 and storage contract. -/
-public theorem main (leftWidth rightWidth : Nat) :
+@[entrypoint] public theorem main (leftWidth rightWidth : Nat) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate
   (problem leftWidth rightWidth) := by
   refine ⟨algorithm leftWidth rightWidth, ?_⟩
@@ -306,6 +237,8 @@ public theorem main (leftWidth rightWidth : Nat) :
     exact actual_auxiliary leftWidth rightWidth path
   · intro _environment _witness _Reference _input _valid _initialization _path _supported
     exact le_of_eq (Circuit.quantumTime_classicalModel _ _)
+  · change (code leftWidth rightWidth).size ≤ 3
+    exact Nat.le_refl 3
 
 end
 

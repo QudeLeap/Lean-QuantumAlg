@@ -34,7 +34,7 @@ lemma comparisonSourceWord_bit (layout : Layout encoding width) (state : Data)
     (index : Nat) (inside : index < width) :
     (layout.sourceWord state).toNat.testBit index =
       (layout.target ⟨index, inside⟩).get state := by
-  rw [BitVec.testBit_toNat, sourceWord, BitVec.getLsbD_ofFnLE, dif_pos inside]
+  rw [BitVec.testBit_toNat, sourceWord, BitVec.getLsbD_ofFnLE, dite_eq_left inside]
 
 private lemma selectedOffset_bit (layout : Layout encoding width) (constant : BitVec width)
     (state : Data) (index : Nat) :
@@ -54,7 +54,7 @@ lemma comparisonCarryValues_eq_nat (layout : Layout encoding width) (wide : 2 �
   | succ count ih =>
       intro bounded
       have inside : count < width := by omega
-      rw [CarryLayout.carryValues, dif_pos inside, ih (by omega),
+      rw [CarryLayout.carryValues, dite_eq_left inside, ih (by omega),
         Nat.BinaryArithmetic.natAddCarry, comparisonSourceWord_bit _ _ _ inside,
         selectedOffset_bit]
       rfl

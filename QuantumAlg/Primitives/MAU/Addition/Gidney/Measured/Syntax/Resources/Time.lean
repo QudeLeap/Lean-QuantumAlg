@@ -64,17 +64,9 @@ lemma circuit_quantumWeight_bound (physical : QubitLayout encoding.width)
       · rw [second]
         simp [Circuit.zEvent]
   | phase target record =>
-      change ResourcePool.weightedCount Resource.Event.quantumDuration
-        (ResourcePool.ofList ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (phaseProgram physical target path.1.toFin)).eventTrace operations services)) ≤ 1
-      rw [unitaryOfEqualWires_trace]
-      unfold phaseProgram
-      split
-      · have paid : (target.pauliZ physical oracles).eventTrace operations services =
-            [.gate .singleQubit] := rfl
-        rw [paid]
-        simp
-      · exact Nat.zero_le 1
+      rw [Circuit.resourcePool, phase_eventTrace]
+      change ResourcePool.weightedCount Resource.Event.quantumDuration _ ≤ 1
+      split <;> simp
 
 /-- Every actual chronological path retains the sum of its original paid native bounds. -/
 lemma wordCircuit_quantumWeight_bound (physical : QubitLayout encoding.width)

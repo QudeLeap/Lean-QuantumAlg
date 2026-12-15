@@ -88,10 +88,10 @@ public lemma singleQubitAt_first_matrix_entry (oracles : OracleModel) (width : N
     (0 : Fin (1 + width)) rfl row column environment).trans ?_
   by_cases same : (fun index : Fin width => row (Fin.natAdd 1 index)) =
       (fun index : Fin width => column (Fin.natAdd 1 index))
-  · rw [if_pos ((first_complement width operator row column).mpr same), if_pos same]
+  · rw [ite_eq_left ((first_complement width operator row column).mpr same), ite_eq_left same]
     rfl
-  · rw [if_neg (fun equal => same ((first_complement width operator row column).mp equal)),
-      if_neg same]
+  · rw [ite_eq_right (fun equal => same ((first_complement width operator row column).mp equal)),
+      ite_eq_right same]
     rfl
 
 end

@@ -55,7 +55,7 @@ lemma measureZ_reference_entry {count : Nat} (layout : QuantumLayout count)
     ∑ basis : layout.Basis, (∑ value : C, (state.block value).matrix)
       (basis, refLeft) (basis, refRight)
   simp only [Matrix.sum_apply, Fintype.sum_prod_type, ZMeasurement.branch_matrix,
-    and_self, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    and_self, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end ExecutionState
 

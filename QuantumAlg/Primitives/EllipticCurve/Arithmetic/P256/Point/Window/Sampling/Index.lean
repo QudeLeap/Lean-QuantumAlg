@@ -58,10 +58,10 @@ lemma lowCapacity (index : WindowIndex) : 2 ^ index.lowWidth ≤ 256 := by
 
 lemma within (index : WindowIndex) : index.start + (index.lowerWidth + 1) ≤ 260 := by
   by_cases full : index.full
-  · simp only [start, lowerWidth, if_pos full]
+  · simp only [start, lowerWidth, ite_eq_left full]
     have bound : index.logical.val < 16 := full
     omega
-  · simp only [start, lowerWidth, if_neg full]
+  · simp only [start, lowerWidth, ite_eq_right full]
     decide
 
 end WindowIndex

@@ -81,9 +81,9 @@ private lemma bodySource_eq_native (width : Nat) (state : Registers width)
   have coefficient := SharedEEA.ArithmeticBlocks.coefficientStep_eq_source width
     (SharedEEA.SignQuotient.sourceStep width
       (arithmeticSource width false (GuardedShift.step false state))) thirdControl
-  simp only [arithmeticSource, Bool.false_eq_true, if_false] at sign coefficient
+  simp only [arithmeticSource, Bool.false_eq_true, ite_false] at sign coefficient
   unfold bodySource NativeMicrostep.bodyStep
-  simp only [arithmeticSource, Bool.false_eq_true, if_false, if_true]
+  simp only [arithmeticSource, Bool.false_eq_true, ite_false, ite_true]
   rw [remainder, sign, coefficient]
 
 lemma bodyStep_control (width : Nat) (state : ControlledFrame.Data width)

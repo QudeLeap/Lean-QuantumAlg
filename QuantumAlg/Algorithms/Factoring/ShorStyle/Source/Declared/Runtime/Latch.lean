@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Joint.Weight
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Supported
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Geometry
@@ -28,7 +29,7 @@ noncomputable section
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 /-- Read the actual two persistent latch cells as one closed structural input. -/
-def latchInput (ctx : RuntimeCtx .quantum) (N : Nat) (cells : NativeFactorScan.Cells ctx N) :
+def latchInput (ctx : RuntimeCtx .quantum) (N : Nat) (cells : LegacyScan.Cells ctx N) :
     CInputRef ctx (.product .bit (.unsignedWord (modulusBits N))) :=
   .product (.storage cells.accepted.toCStorageRef) (.storage cells.selected.toCStorageRef)
 
@@ -68,18 +69,18 @@ private lemma iterationInput_product {first second : CShape} (ctx : RuntimeCtx .
     observation_liftInput_product]
 
 private lemma lifted_latch (ctx : RuntimeCtx .quantum) (N : Nat)
-    (cells : NativeFactorScan.Cells ctx N) (store : Store (Iteration.context ctx N)) :
+    (cells : LegacyScan.Cells ctx N) (store : Store (Iteration.context ctx N)) :
     CShape.packOption (store.read (iterationInput ctx N (latchInput ctx N cells))) =
-      NativeFactorScan.latchValue (Completion.cells ctx N cells) store := by
+      LegacyScan.latchValue (Completion.cells ctx N cells) store := by
   unfold latchInput
   rw [iterationInput_product, completion_liftWrite_input, completion_liftWrite_input]
   rfl
 
 /-- Full actual complete-round weights follow the original source and first-present feedback. -/
 lemma completion_latch_reference (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated cells result)
+    (separated : LegacyScan.Separated cells result)
     {Reference : Register} {History : Type} [Fintype History]
     (state : State ctx Reference ((executionModel N).HiddenState × History))
     (seeded : BasisSeeded.Holds ctx.quantumLayout.zeroLabel state)
@@ -89,20 +90,20 @@ lemma completion_latch_reference (ctx : RuntimeCtx .quantum) (N : Nat) (input : 
     ExecutionState.referenceFiberSum
       ((Completion.code ctx N input sameWires cells result).execute
         (environment input) Reference state)
-      (fun entry _ => weight (NativeFactorScan.latchValue (Completion.cells ctx N cells) entry.1))
+      (fun entry _ => weight (LegacyScan.latchValue (Completion.cells ctx N cells) entry.1))
       left right =
     ExecutionState.referenceFiberSum state
       (fun entry _ => SourceWeights.one input (fun outcome => weight
-        (NativeFactorScan.firstPresent (NativeFactorScan.latchValue cells entry.1)
+        (NativeFactorScan.firstPresent (LegacyScan.latchValue cells entry.1)
           (NativeFactorScan.sourceResult input outcome)))) left right := by
   let sampled := (Iteration.code ctx N sameWires).execute (environment input) Reference state
   have actual := Completion.code_reference
     (environment := environment input) ctx N input sameWires cells result state
-    (fun store => weight (NativeFactorScan.latchValue (Completion.cells ctx N cells) store))
+    (fun store => weight (LegacyScan.latchValue (Completion.cells ctx N cells) store))
       left right
   have consistent :
       ExecutionState.referenceFiberSum sampled
-        (fun entry _ => weight (NativeFactorScan.latchValue (Completion.cells ctx N cells)
+        (fun entry _ => weight (LegacyScan.latchValue (Completion.cells ctx N cells)
           (Completion.feedbackStep ctx N input cells result entry.1).1)) left right =
         ExecutionState.referenceFiberSum sampled
           (fun entry _ => weight (NativeFactorScan.firstPresent

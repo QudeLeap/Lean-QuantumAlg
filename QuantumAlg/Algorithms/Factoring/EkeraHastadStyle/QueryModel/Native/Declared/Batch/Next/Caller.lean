@@ -6,6 +6,13 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Program
+import all
+QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Probability
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Frame
+import all
+QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Redraw.Observation
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Selected.Law
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Next.Probability
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Caller
@@ -82,9 +89,6 @@ lemma nextBatch_caller_joint_reference
       (caller_slot_separated base noQuantum N observed index)
       (fun present => terminal_source_ne base noQuantum N index
         (List.mem_singleton.mp present))
-  have separated : RedrawSeparated base noQuantum N oldRead :=
-    ⟨caller_source_separated base noQuantum N observed,
-      caller_parameter_separated base noQuantum N observed⟩
   have split := Circuit.referenceFiberSum_execute_seq (environment := sourceEnvironment input)
     (redraw base noQuantum N)
     (Circuit.forRange 16 (reusedSample base noQuantum N)) state
@@ -98,7 +102,9 @@ lemma nextBatch_caller_joint_reference
     ((redraw base noQuantum N).execute (sourceEnvironment input) Reference state)
     (fun parameter previous => weight previous.first parameter previous.second)
     outcomes left right
-  have drawn := redraw_frame_reference base noQuantum N input oldRead separated state
+  have drawn := redraw_frame_reference base noQuantum N input oldRead
+    ⟨caller_source_separated base noQuantum N observed,
+      caller_parameter_separated base noQuantum N observed⟩ state
     (fun previous parameter source => weight previous parameter source *
       ∏ index : Fin 16, Declared.sourceWeight N input parameter (outcomes index))
     left right

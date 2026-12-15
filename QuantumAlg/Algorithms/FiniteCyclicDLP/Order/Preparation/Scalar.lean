@@ -62,7 +62,7 @@ public lemma orderPreparation_gapWidths_sum (expansion : OrderExpansion N) :
       apply Finset.sum_congr rfl
       intro index member
       have bounded : index < expansion.gaps := Finset.mem_range.mp member
-      simp only [dif_pos bounded]
+      simp only [dite_eq_left bounded]
       change gapWidth expansion ⟨index, bounded⟩ = _
       simp [gapWidth, leftIndex, rightIndex, clampedEll,
         Nat.min_eq_left (Nat.le_of_lt bounded),
@@ -171,7 +171,7 @@ public lemma orderPreparation_scalarBounds_of_last_lt
   · omega
   · omega
 
-/-- Actual preparation costs depend only on the symbolic reviewed register width. -/
+/-- Preparation costs depend only on the symbolic exponent-register width. -/
 public lemma orderPreparation_scalarBounds
     {G : Type*} [Group G] (P : KnownOrderProblem G)
     (expansion : OrderExpansion P.order) :

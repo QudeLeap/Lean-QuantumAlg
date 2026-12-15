@@ -70,7 +70,7 @@ lemma hadamard_entry (width : Nat) (row column : (context width).register.Index)
     (word width row) (word width column)
   refine (congrArg₂ (fun left right : ℂ => left * right) identityEntry hadamardEntry).trans ?_
   by_cases same : framePrefix width row = framePrefix width column <;>
-    simp only [amplitude, same, if_true, if_false, one_mul, zero_mul]
+    simp only [amplitude, same, ite_true, ite_false, one_mul, zero_mul]
 
 /-- The actual Hadamard preserves classical stores while acting on their full reference blocks. -/
 lemma hadamard_weighted_entry (width : Nat) {Reference : Register} {History : Type}
@@ -129,7 +129,7 @@ lemma measured_entry (width : Nat) {Reference : Register} {History : Type}
       else 0 := by
   rw [NumeratorMeasuredSupport.matrix_entry]
   by_cases same : word width left = word width right
-  · rw [if_pos same, if_pos same]
+  · rw [ite_eq_left same, ite_eq_left same]
     exact hadamard_weighted_entry width state
       (fun original => if Circuit.writeMeasurementPath (allowAllocation := true)
         (gates := AlgorithmGate.model)
@@ -139,7 +139,7 @@ lemma measured_entry (width : Nat) {Reference : Register} {History : Type}
           (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
           (readouts width) left) = stored then 1 else 0)
       left right leftRef rightRef
-  · simp only [same, if_false]
+  · simp only [same, ite_false]
 
 end
 

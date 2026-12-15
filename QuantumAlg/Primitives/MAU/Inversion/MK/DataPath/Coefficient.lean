@@ -259,7 +259,7 @@ lemma coefficientAddRIntoS_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               (coefficientAddRIntoSLayout n counterWidth) x
@@ -267,7 +267,7 @@ lemma coefficientAddRIntoS_carryStage_get_workCarry_natAddCarry
           simp [coefficientAddRIntoSLayout, coeffAdderRCoeffValueWord_get_testBit,
             coeffAdderSCoeffValueWord_get_testBit, hcarry,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
@@ -309,14 +309,14 @@ lemma coefficientAddRIntoS_carryBeforeSum_get_natAddCarry
         x.1.1.rCoeff.val x.1.1.sCoeff.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         (coefficientAddRIntoSLayout n counterWidth) x
     rw [hdata]
     simp [coefficientAddRIntoSLayout, hcarry,
       Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : bit.val - 1 < (n + 1) - 1 := by
       have hbit := bit.isLt
       omega
@@ -859,7 +859,7 @@ lemma coefficientAddSIntoR_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               (coefficientAddSIntoRLayout n counterWidth) x
@@ -867,7 +867,7 @@ lemma coefficientAddSIntoR_carryStage_get_workCarry_natAddCarry
           simp [coefficientAddSIntoRLayout, coeffAdderSCoeffValueWord_get_testBit,
             coeffAdderRCoeffValueWord_get_testBit, hcarry,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
@@ -909,14 +909,14 @@ lemma coefficientAddSIntoR_carryBeforeSum_get_natAddCarry
         x.1.1.sCoeff.val x.1.1.rCoeff.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         (coefficientAddSIntoRLayout n counterWidth) x
     rw [hdata]
     simp [coefficientAddSIntoRLayout, hcarry,
       Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : bit.val - 1 < (n + 1) - 1 := by
       have hbit := bit.isLt
       omega
@@ -2621,7 +2621,7 @@ lemma coeffWorkAddVIntoU_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               (coeffWorkAddVIntoULayout n counterWidth) x
@@ -2629,7 +2629,7 @@ lemma coeffWorkAddVIntoU_carryStage_get_workCarry_natAddCarry
           simp [coeffWorkAddVIntoULayout, coeffAdderVWord_get_testBit,
             coeffAdderUWord_get_testBit, hcarry,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
@@ -2670,14 +2670,14 @@ lemma coeffWorkAddVIntoU_carryBeforeSum_get_natAddCarry
       Nat.BinaryArithmetic.natAddCarry x.1.1.v.val x.1.1.u.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         (coeffWorkAddVIntoULayout n counterWidth) x
     rw [hdata]
     simp [coeffWorkAddVIntoULayout, hcarry,
       Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : bit.val - 1 < n - 1 := by
       have hbit := bit.isLt
       omega
@@ -3969,7 +3969,7 @@ lemma coeffWorkAddUIntoV_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               (coeffWorkAddUIntoVLayout n counterWidth) x
@@ -3977,7 +3977,7 @@ lemma coeffWorkAddUIntoV_carryStage_get_workCarry_natAddCarry
           simp [coeffWorkAddUIntoVLayout, coeffAdderUWord_get_testBit,
             coeffAdderVWord_get_testBit, hcarry,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
@@ -4019,14 +4019,14 @@ lemma coeffWorkAddUIntoV_carryBeforeSum_get_natAddCarry
         x.1.1.u.val x.1.1.v.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         (coeffWorkAddUIntoVLayout n counterWidth) x
     rw [hdata]
     simp [coeffWorkAddUIntoVLayout, hcarry,
       Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : bit.val - 1 < n - 1 := by
       have hbit := bit.isLt
       omega
@@ -7936,7 +7936,7 @@ private lemma coefficientAdd_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               layout x
@@ -7952,7 +7952,7 @@ private lemma coefficientAdd_carryStage_get_workCarry_natAddCarry
           rw [hleft, hright, hcarry]
           simp [PlainAdder.Schedule.CarryWorkLayout.lowIndex,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let previous :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex
               (n := n + 1) j hzero
@@ -8005,13 +8005,13 @@ private lemma coefficientAdd_carryBeforeSum_get_natAddCarry
       Nat.BinaryArithmetic.natAddCarry left.val right.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         layout x
     rw [hdata]
     simp [hcarry, Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hworkLt : bit.val - 1 < n := by
       have hbit := bit.isLt
       omega
@@ -9126,7 +9126,7 @@ private lemma sourceAdd_carryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : workBit.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               layout x
@@ -9142,7 +9142,7 @@ private lemma sourceAdd_carryStage_get_workCarry_natAddCarry
           rw [hleft, hright, hcarry]
           simp [PlainAdder.Schedule.CarryWorkLayout.lowIndex,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let previous :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex workBit hzero
           have hpreviousLt : previous.val < m := by
@@ -9197,13 +9197,13 @@ private lemma sourceAdd_carryBeforeSum_get_natAddCarry
       Nat.BinaryArithmetic.natAddCarry left.val right.val bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         layout x
     rw [hdata]
     simp [hcarry, Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hworkLt : bit.val - 1 < n - 1 := by
       have hbit := bit.isLt
       omega
@@ -12553,7 +12553,7 @@ lemma activeOddVLeControlStep_eq_self_of_predicate_false
       simpa only [pathBit_get, compareBit_get] using hpredicate
     cases hp : x.shared.path <;> cases hc : x.core.compare <;>
       simp [hp, hc] at hpredicate' ⊢
-  rw [if_neg hcondition]
+  rw [ite_eq_right hcondition]
   exact EncodedBit.flip_flip (compareBit n counterWidth) x
 
 lemma activeOddVLeControlStep_eq_controlFlip_of_predicate_true
@@ -12585,7 +12585,7 @@ lemma activeOddVLeControlStep_eq_controlFlip_of_predicate_true
       simpa only [pathBit_get, compareBit_get] using hpredicate
     cases hp : x.shared.path <;> cases hc : x.core.compare <;>
       simp [hp, hc] at hpredicate' ⊢
-  rw [if_pos hcondition]
+  rw [ite_eq_left hcondition]
   rw [EncodedBit.flip_comm (compareBit n counterWidth)
     (controlBit n counterWidth)]
   rw [EncodedBit.flip_flip]

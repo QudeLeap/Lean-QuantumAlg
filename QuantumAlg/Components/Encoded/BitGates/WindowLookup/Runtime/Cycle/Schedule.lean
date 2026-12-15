@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Parameters
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Report
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Schedule
 import all QuantumAlg.Core.Base.Accounting.OracleWeight
 

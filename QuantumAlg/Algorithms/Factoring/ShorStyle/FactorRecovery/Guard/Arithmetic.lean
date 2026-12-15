@@ -42,4 +42,12 @@ lemma evenOrder_eval {width : Nat} (value : CShape.Word (width + 1)) :
     rw [Nat.add_sub_cancel, Nat.sub_self]
     exact not_testBit_zero value.val
 
+/-- The native conjunction returns the conjunction of both bits. -/
+lemma and_toBool (left right : CShape.Value .bit) :
+    (Resource.BitOpcode.eval .and (.product left right)).toBool =
+      (left.toBool && right.toBool) := by
+  cases left
+  cases right
+  rfl
+
 end QuantumAlg.Factoring.ShorStyle.Canonical.FactorRecovery.NativeFactorTail

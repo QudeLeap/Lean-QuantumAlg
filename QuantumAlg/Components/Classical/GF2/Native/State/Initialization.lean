@@ -46,7 +46,7 @@ private lemma load_rows
   induction count generalizing store with
   | zero =>
       change store.read (.storage matrix.toCStorageRef) = _
-      simp only [List.ofFn_zero, List.not_mem_nil, if_false]
+      simp only [List.ofFn_zero, List.not_mem_nil, ite_false]
       cases store.read (.storage matrix.toCStorageRef)
       rfl
   | succ count ih =>
@@ -70,12 +70,12 @@ private lemma load_rows
       apply congrArg CShape.Value.fixedVector
       funext row
       by_cases later : row ∈ List.ofFn (fun index => indices index.succ)
-      · simp only [later, List.mem_cons, or_true, if_true]
+      · simp only [later, List.mem_cons, or_true, ite_true]
       · by_cases current : row = indices 0
         · subst row
-          simp only [later, List.mem_cons, true_or, if_true, if_false,
+          simp only [later, List.mem_cons, true_or, ite_true, ite_false,
             CShape.vectorWrite, CShape.Value.get, Function.update_self]
-        · simp only [later, current, List.mem_cons, or_self, if_false,
+        · simp only [later, current, List.mem_cons, or_self, ite_false,
             CShape.vectorWrite, CShape.Value.get, Function.update_of_ne current]
 
 private lemma load_matrix
@@ -88,7 +88,7 @@ private lemma load_matrix
     (loadMatrixStep input matrix store).1.read (.storage matrix.toCStorageRef) =
       .fixedVector (fun row => .unsignedWord (samples row)) := by
   have loaded := load_rows input matrix separate rowCount id store samples inputValues
-  simpa only [loadMatrixStep, List.mem_ofFn, id_eq, exists_eq, if_true] using loaded
+  simpa only [loadMatrixStep, List.mem_ofFn, id_eq, exists_eq, ite_true] using loaded
 
 /-- The original allocator supplies input separation for every actual matrix-row decode. -/
 lemma gf2LoadMatrix_cellRows {outer : RuntimeCtx model.kind}
@@ -159,7 +159,7 @@ private lemma clear_rows
   induction count generalizing store with
   | zero =>
       change store.read (.storage rows.toCStorageRef) = _
-      simp only [List.ofFn_zero, List.not_mem_nil, if_false]
+      simp only [List.ofFn_zero, List.not_mem_nil, ite_false]
       cases store.read (.storage rows.toCStorageRef)
       rfl
   | succ count ih =>
@@ -172,12 +172,12 @@ private lemma clear_rows
       apply congrArg CShape.Value.fixedVector
       funext column
       by_cases later : column ∈ List.ofFn (fun index => indices index.succ)
-      · simp only [later, List.mem_cons, or_true, if_true]
+      · simp only [later, List.mem_cons, or_true, ite_true]
       · by_cases current : column = indices 0
         · subst column
-          simp only [later, List.mem_cons, true_or, if_true, if_false,
+          simp only [later, List.mem_cons, true_or, ite_true, ite_false,
             CShape.vectorWrite, CShape.Value.get, Function.update_self]
-        · simp only [later, current, List.mem_cons, or_self, if_false,
+        · simp only [later, current, List.mem_cons, or_self, ite_false,
             CShape.vectorWrite, CShape.Value.get, Function.update_of_ne current]
 
 private lemma clear_rows_other
@@ -220,7 +220,7 @@ lemma gf2ClearPivotRows_read
       ctx.canonicalFreshKey_fresh)).1.read
         (.storage (rows.underWorkspace ctx.canonicalFreshKey (.unsignedWord rowCount)
           ctx.canonicalFreshKey_fresh).toCStorageRef) = _
-  simpa only [pivotRowsClearBodyStep, List.mem_ofFn, id_eq, exists_eq, if_true] using cleared
+  simpa only [pivotRowsClearBodyStep, List.mem_ofFn, id_eq, exists_eq, ite_true] using cleared
 
 /-- The original real row initialization preserves every other caller read through its scope. -/
 lemma gf2ClearPivotRows_read_other

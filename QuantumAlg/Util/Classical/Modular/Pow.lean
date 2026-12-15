@@ -177,7 +177,7 @@ lemma modularPow_msbStep_partialEval {width exponentWidth : Nat}
             (exponentPrefix input.exponent index.val)
         [MOD spec.modulus] := by
     by_cases bitSet : exponentBit input.exponent index = true
-    · simp only [msbStep, if_pos bitSet]
+    · simp only [msbStep, ite_eq_left bitSet]
       calc
         (Mul.eval spec
             { left := Square.eval spec (partialEval spec input index.val)
@@ -198,7 +198,7 @@ lemma modularPow_msbStep_partialEval {width exponentWidth : Nat}
           rw [bitSet, Nat.bit_true_apply, pow_succ]
     · have bitClear : exponentBit input.exponent index = false :=
         Bool.eq_false_of_not_eq_true bitSet
-      simp only [msbStep, if_neg bitSet]
+      simp only [msbStep, ite_eq_right bitSet]
       simpa only [bitClear, Nat.bit_false_apply] using squaredEquivalent
   have stepAtNextPrefix :
       (msbStep spec input.base (partialEval spec input index.val)

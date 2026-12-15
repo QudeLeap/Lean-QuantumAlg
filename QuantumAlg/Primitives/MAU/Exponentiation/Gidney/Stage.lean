@@ -122,8 +122,8 @@ lemma gidneyExponentStage_clean (exponentWidth width : Nat)
   apply congrArg (encoding exponentWidth width).encode
   unfold stageOutput
   cases selected : exponent.val.testBit bit.val
-  · simp only [Bool.false_eq_true, if_false]
-  · simp only [if_true,
+  · simp only [Bool.false_eq_true, ite_false]
+  · simp only [ite_true,
       unitMultiplicationPairEquiv_clean modulus positive (stageUnit base bit) power valid]
 
 /-- The complete source layout has the exponent and the original two words. -/

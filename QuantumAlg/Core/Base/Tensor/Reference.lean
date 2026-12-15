@@ -62,8 +62,8 @@ lemma kronecker_identity_diagonal_transport {Source Target Reference : Register}
       (operator (coordinates row.1) (coordinates column.1) *
         (if row.2 = column.2 then (1 : ℂ) else 0))
   by_cases same : row.2 = column.2
-  · simpa only [if_pos same, mul_one] using entry
-  · rw [if_neg same, mul_zero, zero_mul, mul_zero]
+  · simpa only [ite_eq_left same, mul_one] using entry
+  · rw [ite_eq_right same, mul_zero, zero_mul, mul_zero]
 
 end HilbertOperator
 

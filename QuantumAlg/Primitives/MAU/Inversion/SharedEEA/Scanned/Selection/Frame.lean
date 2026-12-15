@@ -91,7 +91,7 @@ lemma clean_of_prefix_zero (width : Nat) (state : Data width)
   intro index _present
   rw [stack_get]
   have nonzero : index.succ.val ≠ 0 := by change index.val + 1 ≠ 0; omega
-  rw [if_neg nonzero, zero, BitVec.getMsbD_zero]
+  rw [ite_eq_right nonzero, zero, BitVec.getMsbD_zero]
 
 end
 

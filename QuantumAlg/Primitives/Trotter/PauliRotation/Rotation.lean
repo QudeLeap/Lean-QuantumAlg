@@ -53,7 +53,7 @@ lemma rotationAt_matrix {n : ℕ} (t : Fin n) (θ : ℝ) :
       Matrix.diagonal (fun a : Fin 2 => if j = t then
         cosine θ + sine θ * (if a = 1 then -1 else 1) else 1) := by
     by_cases hj : j = t
-    · simp only [hj, if_true]
+    · simp only [hj, ite_true]
       ext a b
       fin_cases a <;> fin_cases b <;>
         simp [NativeCircuit.binaryOperator_single, rotZOp, cosine, sine, Complex.cosh, Complex.sinh,
@@ -61,12 +61,12 @@ lemma rotationAt_matrix {n : ℕ} (t : Fin n) (θ : ℝ) :
     · simp [hj, idle]
   rw [tensorOp_diagonal _ _ hlocal]
   ext x y
-  simp only [Finset.prod_ite_eq', Finset.mem_univ, if_true,
+  simp only [Finset.prod_ite_eq', Finset.mem_univ, ite_true,
     Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.diagonal_apply,
     Matrix.one_apply]
   by_cases hxy : x = y
   · subst y
-    simp only [if_true, mul_one]
+    simp only [ite_true, mul_one]
     unfold sign digit
     cases bit x t <;> simp
   · simp [hxy]

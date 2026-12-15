@@ -9,7 +9,7 @@ module
 public import QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Algorithm.ExecutionState
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
-import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
 
 /-!
 # Probability distributions derived from actual execution blocks
@@ -74,8 +74,8 @@ lemma toPMF_mapClassical [DecidableEq D] (state : ExecutionState C R)
   apply Finset.sum_congr rfl
   intro input _
   by_cases matched : f input = value
-  · simp only [matched, if_true, toPMF_apply]
-  · simp only [matched, Ne.symm matched, if_false, ENNReal.ofReal_zero]
+  · simp only [matched, ite_true, toPMF_apply]
+  · simp only [matched, Ne.symm matched, ite_false, ENNReal.ofReal_zero]
 
 end
 

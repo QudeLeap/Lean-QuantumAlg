@@ -6,6 +6,10 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
+import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
+import all QuantumAlg.Core.Execution.Control
+
 import all QuantumAlg.Core.Execution.State.Effect
 import all QuantumAlg.Core.Execution.Preparation.Effect
 import all QuantumAlg.Core.Execution.Classical.Step.Effect
@@ -17,7 +21,7 @@ import all QuantumAlg.Core.Execution.Composition.Effect
 import all QuantumAlg.Core.Execution.Composition.Parallel
 import all QuantumAlg.Core.Execution.Composition.Embedding
 import all QuantumAlg.Core.Execution.Interpret.Preserving
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Effect
+import all QuantumAlg.Core.Execution.Context.Layout.View.Effect
 
 /-!
 # Certified observations of the actual finite circuit
@@ -34,6 +38,8 @@ namespace QuantumAlg
 
 noncomputable section
 
+local instance {α : Type} : DecidableEq α := Classical.decEq α
+
 namespace Circuit
 
 open Execution
@@ -42,6 +48,24 @@ open Execution
 abbrev EffectFamily {kind : ProblemKind} (ctx : RuntimeCtx kind)
     (Reference : Register) (History : Type) :=
   Store ctx × History → Effect (Register.prod ctx.register Reference)
+
+private def conditionalEffectPullback {kind : ProblemKind} {pre post : RuntimeCtx kind}
+    {Reference : Register} {Hidden LeftPath RightPath : Type}
+    (read : Store pre → Bool)
+    (first : ∀ {History : Type},
+      EffectFamily post Reference (Hidden × (History × LeftPath)) →
+        EffectFamily pre Reference (Hidden × History))
+    (second : ∀ {History : Type},
+      EffectFamily post Reference (Hidden × (History × RightPath)) →
+        EffectFamily pre Reference (Hidden × History))
+    {History : Type}
+    (effects : EffectFamily post Reference (Hidden × (History × (LeftPath ⊕ RightPath)))) :
+    EffectFamily pre Reference (Hidden × History) := fun original =>
+  match read original.1 with
+  | true => first (fun result => effects
+      (result.1, (result.2.1, (result.2.2.1, Sum.inl result.2.2.2)))) original
+  | false => second (fun result => effects
+      (result.1, (result.2.1, (result.2.2.1, Sum.inr result.2.2.2)))) original
 
 private def repeatEffectPullback {kind : ProblemKind} {ctx : RuntimeCtx kind}
     {Reference : Register} {Hidden Path : Type}
@@ -80,6 +104,14 @@ def effectPullback {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
       (UnitaryOperator.prodTensor (program.matrix environment.quantum)
         (1 : UnitaryOperator Reference))
       (effects (original.1, (original.2.1, (original.2.2, ()))))
+  | .operandGate application => fun original => Effect.pullbackUnitary
+      (UnitaryOperator.prodTensor (application.localOperator original.1)
+        (1 : UnitaryOperator Reference))
+      (effects (application.record original))
+  | .wordQuery application => fun original => Effect.pullbackUnitary
+      (UnitaryOperator.prodTensor (application.localOperator environment original.1)
+        (1 : UnitaryOperator Reference))
+      (effects (application.record original))
   | .measureZ wire output => fun original => ZMeasurement.pullbackEffect
       (fun basis => basis.1 wire) (fun outcome =>
         effects (original.1.write output (.finite outcome),
@@ -97,10 +129,14 @@ def effectPullback {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
       effectPullback first environment Reference
         (effectPullback second environment Reference (fun result =>
         effects (result.1, (result.2.1, (result.2.2.1.1, (result.2.2.1.2, result.2.2.2))))))
-  | .branch input body => fun original =>
-      effectPullback (body (original.1.read input)) environment Reference (fun result =>
-        effects (result.1, (result.2.1,
-          (result.2.2.1, ⟨original.1.read input, result.2.2.2⟩)))) original
+  | .ifBit input first second =>
+      conditionalEffectPullback (fun store => (store.read input).toBool)
+        (effectPullback first environment Reference) (effectPullback second environment Reference)
+        effects
+  | .ifOutcome input target first second =>
+      conditionalEffectPullback (fun store => decide ((store.read input).toFin = target))
+        (effectPullback first environment Reference) (effectPullback second environment Reference)
+        effects
   | .iterate count body =>
       repeatEffectPullback (effectPullback body environment Reference) count effects
   | .workspace _ctx key shape fresh body => fun original =>
@@ -110,7 +146,7 @@ def effectPullback {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
   | .embed placement body =>
       embedEffectPullback placement Reference
         (effectPullback body environment (Register.prod placement.frame.register Reference)) effects
-  | .ownedLayoutView view body =>
+  | .quantumLayoutView view body =>
       view.splitEffectPullback Reference
         (effectPullback body environment Reference (view.joinEffectPullback Reference effects))
   | .parallelClassical join separate first second =>
@@ -175,37 +211,109 @@ namespace Circuit
 
 open Execution
 
-private lemma effectWeight_branch {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
-    {allowAllocation : Bool}
-    {shape : CShape} (input : CInputRef pre shape)
-    (body : shape.Value → Circuit model pre post allowAllocation)
-    (environment : model.Environment)
-    (Reference : Register)
-    (bodyEquation : ∀ value {H : Type} [Fintype H]
+private def effectConditionalPart {kind : ProblemKind} {pre post : RuntimeCtx kind}
+    {Hidden Left Right : Type} [Fintype Hidden] [Fintype Left] [Fintype Right]
+    {Reference : Register}
+    (first : Preserving Hidden pre post Reference Left)
+    (second : Preserving Hidden pre post Reference Right)
+    {H : Type} [Fintype H] (choice : Bool) (part : State pre Reference (Hidden × H)) :
+    State post Reference (Hidden × (H × (Left ⊕ Right))) :=
+  match choice with
+  | true => (first part).val.mapHistory
+      (fun history => (history.1, (history.2.1, Sum.inl history.2.2)))
+  | false => (second part).val.mapHistory
+      (fun history => (history.1, (history.2.1, Sum.inr history.2.2)))
+
+private lemma conditionalPreserving_effect_block {kind : ProblemKind}
+    {pre post : RuntimeCtx kind} {Hidden Left Right : Type}
+    [Fintype Hidden] [Fintype Left] [Fintype Right] {Reference : Register}
+    (read : Store pre → Bool)
+    (first : Preserving Hidden pre post Reference Left)
+    (second : Preserving Hidden pre post Reference Right)
+    {H : Type} [Fintype H] (state : State pre Reference (Hidden × H))
+    (label : Store post × (Hidden × (H × (Left ⊕ Right)))) :
+    ((conditionalPreserving read first second state).val.block label).matrix =
+      ∑ choice : Bool,
+        ((effectConditionalPart first second choice
+          (state.selectClassical (fun record => read record.1) choice)).block label).matrix := rfl
+
+private lemma conditionalPreserving_effect_sum {kind : ProblemKind}
+    {pre post : RuntimeCtx kind} {Hidden Left Right : Type}
+    [Fintype Hidden] [Fintype Left] [Fintype Right] {Reference : Register}
+    (read : Store pre → Bool)
+    (first : Preserving Hidden pre post Reference Left)
+    (second : Preserving Hidden pre post Reference Right)
+    {H : Type} [Fintype H] (state : State pre Reference (Hidden × H))
+    (effects : EffectFamily post Reference (Hidden × (H × (Left ⊕ Right)))) :
+    (conditionalPreserving read first second state).val.effectWeight effects =
+      ∑ choice : Bool,
+        (effectConditionalPart first second choice
+          (state.selectClassical (fun record => read record.1) choice)).effectWeight effects := by
+  simp only [ExecutionState.effectWeight, Effect.weight, conditionalPreserving_effect_block,
+    Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
+  rw [Finset.sum_comm]
+
+private lemma effectWeight_interpret_mapPath {model : ExecutionModel}
+    {pre post : RuntimeCtx model.kind} {allowAllocation : Bool}
+    (body : Circuit model pre post allowAllocation)
+    (environment : model.Environment) (Reference : Register)
+    (bodyEquation : ∀ {H : Type} [Fintype H]
       (state : State pre Reference (model.HiddenState × H))
-      (effects : EffectFamily post Reference (model.HiddenState × (H × (body value).Path))),
-      ((body value).execute environment Reference state).effectWeight effects =
-        state.effectWeight (effectPullback (body value) environment Reference effects))
+      (effects : EffectFamily post Reference (model.HiddenState × (H × body.Path))),
+      (body.execute environment Reference state).effectWeight effects =
+        state.effectWeight (effectPullback body environment Reference effects))
+    {H Result : Type} [Fintype H] [Fintype Result]
+    (state : State pre Reference (model.HiddenState × H)) (update : body.Path → Result)
+    (effects : EffectFamily post Reference (model.HiddenState × (H × Result))) :
+    ((interpret body environment Reference state).val.mapHistory
+      (fun history => (history.1, (history.2.1, update history.2.2)))).effectWeight effects =
+      state.effectWeight (effectPullback body environment Reference (fun result =>
+        effects (result.1, (result.2.1, (result.2.2.1, update result.2.2.2))))) := by
+  rw [State.effectWeight_mapHistory]
+  change (body.execute environment Reference state).effectWeight (fun result =>
+      effects (result.1, (result.2.1, (result.2.2.1, update result.2.2.2)))) = _
+  exact bodyEquation state _
+
+/-- The Boolean store partition pulls back through its two complete stored bodies. -/
+private lemma effectWeight_conditional {model : ExecutionModel}
+    {pre post : RuntimeCtx model.kind} {allowAllocation : Bool}
+    (read : Store pre → Bool) (first second : Circuit model pre post allowAllocation)
+    (environment : model.Environment) (Reference : Register)
+    (firstEquation : ∀ {H : Type} [Fintype H]
+      (state : State pre Reference (model.HiddenState × H))
+      (effects : EffectFamily post Reference (model.HiddenState × (H × first.Path))),
+      (first.execute environment Reference state).effectWeight effects =
+        state.effectWeight (effectPullback first environment Reference effects))
+    (secondEquation : ∀ {H : Type} [Fintype H]
+      (state : State pre Reference (model.HiddenState × H))
+      (effects : EffectFamily post Reference (model.HiddenState × (H × second.Path))),
+      (second.execute environment Reference state).effectWeight effects =
+        state.effectWeight (effectPullback second environment Reference effects))
     {H : Type} [Fintype H] (state : State pre Reference (model.HiddenState × H))
-    (effects : EffectFamily post Reference (model.HiddenState ×
-      (H × (Circuit.branch input body).Path))) :
-    ((Circuit.branch input body).execute environment Reference state).effectWeight effects =
-      state.effectWeight
-        (effectPullback (Circuit.branch input body) environment Reference effects) := by
+    (effects : EffectFamily post Reference
+      (model.HiddenState × (H × (first.Path ⊕ second.Path)))) :
+    (conditionalPreserving read (interpret first environment Reference)
+      (interpret second environment Reference) state).val.effectWeight effects =
+      state.effectWeight (conditionalEffectPullback read
+        (effectPullback first environment Reference)
+        (effectPullback second environment Reference) effects) := by
   classical
-  unfold ExecutionState.effectWeight Effect.weight
-  simp only [execute_branch_block_matrix, Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
-  rw [Finset.sum_comm]
-  change (∑ value : shape.Value,
-    (((body value).execute environment Reference
-      (state.selectClassical (fun original => original.1.read input) value)).mapHistory
-        (fun history => (history.1, (history.2.1,
-          (⟨value, history.2.2⟩ : (Circuit.branch input body).Path))))).effectWeight effects) = _
-  simp_rw [State.effectWeight_mapHistory, bodyEquation,
-    ExecutionState.effectWeight_selectClassical]
-  rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
-  rfl
+  rw [conditionalPreserving_effect_sum]
+  simp only [Fintype.sum_bool, effectConditionalPart]
+  rw [effectWeight_interpret_mapPath first environment Reference firstEquation
+    (state.selectClassical (fun entry => read entry.1) true)
+    (Sum.inl : first.Path → first.Path ⊕ second.Path) effects]
+  rw [effectWeight_interpret_mapPath second environment Reference secondEquation
+    (state.selectClassical (fun entry => read entry.1) false)
+    (Sum.inr : second.Path → first.Path ⊕ second.Path) effects]
+  rw [ExecutionState.effectWeight_selectClassical, ExecutionState.effectWeight_selectClassical]
+  unfold ExecutionState.effectWeight
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro original _
+  cases condition : read original.1 <;>
+    simp only [conditionalEffectPullback, condition, Bool.false_eq_true,
+      Bool.true_eq_false, ite_true, ite_false, zero_add, add_zero]
 
 private lemma effectWeight_iterate {model : ExecutionModel} {ctx : RuntimeCtx model.kind}
     {allowAllocation : Bool}
@@ -258,6 +366,16 @@ lemma effectWeight_execute {model : ExecutionModel} {pre post : RuntimeCtx model
       rw [execute_unitary, ExecutionState.effectWeight_mapClassical_decision,
         ExecutionState.effectWeight_applyUnitary]
       rfl
+  | operandGate application =>
+      dsimp only [execute, interpret, GateModel.Operands.execute]
+      rw [ExecutionState.effectWeight_mapClassical_decision,
+        ExecutionState.effectWeight_applyUnitary]
+      rfl
+  | wordQuery application =>
+      dsimp only [execute, interpret, OracleModel.WordQuery.execute]
+      rw [ExecutionState.effectWeight_mapClassical_decision,
+        ExecutionState.effectWeight_applyUnitary]
+      rfl
   | measureZ wire output =>
       dsimp only [execute, interpret, preserveService]
       rw [State.effectWeight_mapHistory, State.effectWeight_measureZ]
@@ -272,9 +390,14 @@ lemma effectWeight_execute {model : ExecutionModel} {pre post : RuntimeCtx model
   | seq first second firstEquation secondEquation =>
       rw [execute_seq, State.effectWeight_mapHistory, secondEquation, firstEquation]
       rfl
-  | branch input body bodyEquation =>
-      exact effectWeight_branch input body environment Reference
-        (fun value => bodyEquation value environment Reference) state effects
+  | ifBit input first second firstEquation secondEquation =>
+      exact effectWeight_conditional (fun store => (store.read input).toBool)
+        first second environment Reference
+        (firstEquation environment Reference) (secondEquation environment Reference) state effects
+  | ifOutcome input target first second firstEquation secondEquation =>
+      exact effectWeight_conditional (fun store => decide ((store.read input).toFin = target))
+        first second environment Reference
+        (firstEquation environment Reference) (secondEquation environment Reference) state effects
   | iterate count body bodyEquation =>
       exact effectWeight_iterate body environment Reference
         (bodyEquation environment Reference) count state effects
@@ -291,7 +414,7 @@ lemma effectWeight_execute {model : ExecutionModel} {pre post : RuntimeCtx model
         (effectPullback body environment _)
         (fun {_} _ original effects => bodyEquation environment _ original effects)
         state effects
-  | ownedLayoutView view body bodyEquation =>
+  | quantumLayoutView view body bodyEquation =>
       change (view.join (body.execute environment Reference (view.split state))).effectWeight _ = _
       rw [view.effectWeight_join, bodyEquation, view.effectWeight_split]
       rfl

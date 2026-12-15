@@ -105,7 +105,7 @@ lemma wires_coordinate (width : Nat) (coordinate : MeasuredPointAddition.Coordin
       have bound := index.isLt
       omega⟩).val = coordinateStart width coordinate + index.val := by
   change portAddress width (coordinateStart width coordinate) index.val = _
-  simp only [portAddress, if_pos index.isLt]
+  simp only [portAddress, ite_eq_left index.isLt]
 
 /-- Every native auxiliary-word bit addresses the already resident A word at
 physical offset zero. -/
@@ -119,7 +119,7 @@ lemma wires_auxiliary (width : Nat) (coordinate : MeasuredPointAddition.Coordina
     cases coordinate <;> simp only [coordinateStart] <;> omega
   have bound := index.isLt
   change portAddress width (coordinateStart width coordinate) (width + index.val) = _
-  rw [portAddress, if_neg (by omega), if_pos (by omega)]
+  rw [portAddress, ite_eq_right (by omega), ite_eq_left (by omega)]
   omega
 
 /-- Grouping reads exactly the corresponding real physical bit for every complete input. -/

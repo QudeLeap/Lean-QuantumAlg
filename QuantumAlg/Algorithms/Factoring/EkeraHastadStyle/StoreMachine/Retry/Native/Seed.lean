@@ -9,7 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Recovery.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Reuse.Seed
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Seed
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 

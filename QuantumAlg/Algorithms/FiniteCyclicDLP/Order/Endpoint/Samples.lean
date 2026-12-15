@@ -41,7 +41,7 @@ public lemma observed_rawSample (P : KnownOrderProblem G)
   funext index
   cases value : outcome index <;>
     simp only [OrderExecution.observedOutcome, rawSample, CShape.Value.get,
-      CShape.Value.toFin, value, Bool.false_eq_true, if_false, if_true]
+      CShape.Value.toFin, value, Bool.false_eq_true, ite_false, ite_true]
   all_goals rfl
 
 omit [Fintype G] in

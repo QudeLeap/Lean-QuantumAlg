@@ -91,7 +91,7 @@ private lemma zero_output_statePromise {Reference : Register}
             DensityOperator.zero _ := by
       apply DensityOperator.ext
       rw [ExecutionState.mapClassical_block_matrix]
-      simp only [Ne.symm empty, if_false, Finset.sum_const_zero, DensityOperator.zero_matrix]
+      simp only [Ne.symm empty, ite_false, Finset.sum_const_zero, DensityOperator.zero_matrix]
     rw [absent]
     exact StatePromise.holds_zero (.mixed input.state.quantumMarginal
       ((ExecutionState.quantumMarginal_mass input.state).trans input.normalized))

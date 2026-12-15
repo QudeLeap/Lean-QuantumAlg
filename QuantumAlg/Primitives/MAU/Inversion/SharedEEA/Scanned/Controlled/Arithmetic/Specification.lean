@@ -88,7 +88,7 @@ private lemma complete_steps (width : Nat) (coefficient : Bool)
       step width coefficient state := by
   cases coefficient <;> cases selected : state.2.1 <;>
     simp only [instructionStep, instruction, signStep, signSource, step, sourceStep,
-      selected, Bool.false_eq_true, if_false, if_true, Bool.not_false, Bool.not_true,
+      selected, Bool.false_eq_true, ite_false, ite_true, Bool.not_false, Bool.not_true,
       RemainderGuard.instruction, CoefficientGuard.instruction,
       SharedEEA.ArithmeticBlocks.remainderSource, SharedEEA.ArithmeticBlocks.coefficientSource]
 

@@ -9,7 +9,7 @@ module
 public import QuantumAlg.Init
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Symmetric stochastic matrices

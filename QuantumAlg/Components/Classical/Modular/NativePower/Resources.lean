@@ -75,29 +75,32 @@ lemma nativePower_bit_pool_le (base : CInputRef ctx (.unsignedWord width))
     (path : (bitCircuit (model := model) base modulus output bit).Path) :
     (bitCircuit (model := model) base modulus output bit).resourcePool path ≤ bitEnvelope model
       width := by
-  rcases path with ⟨squarePath, value, selectedPath⟩
-  change ResourcePool.ofList
-    ((scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
-      output).eventTrace squarePath ++
-      (multiplyChoice (model := model) base modulus output value).eventTrace selectedPath) ≤ _
-  rw [ResourcePool.ofList_append]
-  cases value with
-  | bit value =>
-      cases value
-      · change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
-        output).resourcePool
-          squarePath + 0 ≤ _
-        rw [nativePower_scopedMultiply_pool, add_zero]
-        exact le_self_add
-      · change (scopedMultiply (model := model) (wordRead output) base modulus
-          output).Path at selectedPath
-        change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
-          output).resourcePool
-          squarePath + (scopedMultiply (model := model) (wordRead output) base modulus
-            output).resourcePool
-            selectedPath ≤ _
-        rw [nativePower_scopedMultiply_pool, nativePower_scopedMultiply_pool]
-        exact le_rfl
+  rcases path with ⟨squarePath, selectedPath⟩
+  cases selectedPath with
+  | inl multiplyPath =>
+      change (scopedMultiply (model := model) (wordRead output) base modulus output).Path
+        at multiplyPath
+      change ResourcePool.ofList
+        ((scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+          output).eventTrace squarePath ++
+          (scopedMultiply (model := model) (wordRead output) base modulus
+            output).eventTrace multiplyPath) ≤ _
+      rw [ResourcePool.ofList_append]
+      change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+        output).resourcePool squarePath +
+        (scopedMultiply (model := model) (wordRead output) base modulus
+          output).resourcePool multiplyPath ≤ _
+      rw [nativePower_scopedMultiply_pool, nativePower_scopedMultiply_pool]
+      exact le_rfl
+  | inr idlePath =>
+      change ResourcePool.ofList
+        ((scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+          output).eventTrace squarePath ++ []) ≤ _
+      rw [ResourcePool.ofList_append]
+      change (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+        output).resourcePool squarePath + 0 ≤ _
+      rw [nativePower_scopedMultiply_pool, add_zero]
+      exact le_self_add
 
 /-- All actual branches of the finite fold fit the explicit per-slot coordinate allowance. -/
 lemma nativePower_fold_pool_le (base : CInputRef ctx (.unsignedWord width))
@@ -154,20 +157,24 @@ lemma nativePower_bit_visited (base : CInputRef ctx (.unsignedWord width))
     (present : visited ∈ (bitCircuit (model := model) base modulus output bit).visitedContexts
       path) :
     visited ∈ [ctx, productCtx ctx width, divisionCtx ctx width] := by
-  rcases path with ⟨squarePath, value, selectedPath⟩
-  change visited ∈
-    (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
-      output).visitedContexts
-        squarePath ++
-      (multiplyChoice (model := model) base modulus output value).visitedContexts selectedPath
-        at present
-  rcases List.mem_append.mp present with square | selected
-  · exact nativePower_scopedMultiply_visited _ _ _ _ squarePath visited square
-  · cases value with
-    | bit value =>
-        cases value
-        · exact List.mem_cons.mpr (Or.inl (List.mem_singleton.mp selected))
-        · exact nativePower_scopedMultiply_visited _ _ _ _ selectedPath visited selected
+  rcases path with ⟨squarePath, selectedPath⟩
+  cases selectedPath with
+  | inl multiplyPath =>
+      change visited ∈
+        (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+          output).visitedContexts squarePath ++
+          (scopedMultiply (model := model) (wordRead output) base modulus
+            output).visitedContexts multiplyPath at present
+      rcases List.mem_append.mp present with square | selected
+      · exact nativePower_scopedMultiply_visited _ _ _ _ squarePath visited square
+      · exact nativePower_scopedMultiply_visited _ _ _ _ multiplyPath visited selected
+  | inr idlePath =>
+      change visited ∈
+        (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus
+          output).visitedContexts squarePath ++ [ctx] at present
+      rcases List.mem_append.mp present with square | selected
+      · exact nativePower_scopedMultiply_visited _ _ _ _ squarePath visited square
+      · exact List.mem_cons.mpr (Or.inl (List.mem_singleton.mp selected))
 
 /-- No iteration retains a prior iteration's scratch cells. -/
 lemma nativePower_fold_visited (base : CInputRef ctx (.unsignedWord width))
@@ -199,7 +206,8 @@ private lemma resident_of_multiply_context {kind : ProblemKind}
   all_goals
     intro axis
     cases axis <;> simp [additionalSpace, productCtx, divisionCtx, divisionShape,
-      SpacePool.ofShape] <;> omega
+      SpacePool.ofShape]
+  all_goals omega
 
 private lemma auxiliary_of_multiply_context {kind : ProblemKind}
     (ctx : RuntimeCtx kind) (width : Nat) (visited : RuntimeCtx kind)
@@ -210,7 +218,8 @@ private lemma auxiliary_of_multiply_context {kind : ProblemKind}
   all_goals
     intro axis
     cases axis <;> simp [additionalSpace, productCtx, divisionCtx, divisionShape,
-      SpacePool.ofShape] <;> omega
+      SpacePool.ofShape]
+  all_goals omega
 
 /-- Peak resident capacity includes both actual scratch cells and every parent entry. -/
 lemma nativePower_fold_resident_le (base : CInputRef ctx (.unsignedWord width))

@@ -277,9 +277,9 @@ lemma satisfies_eliminateStep {rowCount width : Nat} (pivot : Fin rowCount)
   by_cases same : target = pivot
   · simp [eliminateStep, same]
   by_cases active : testBit (samples target) column = true
-  · simp only [eliminateStep, if_neg same, if_pos active]
+  · simp only [eliminateStep, ite_eq_right same, ite_eq_left active]
     exact satisfies_rowXorAt samples pivot target candidate
-  · simp only [eliminateStep, if_neg same, if_neg active]
+  · simp only [eliminateStep, ite_eq_right same, ite_eq_right active]
 
 /-- The independent update of one target row for a selected pivot column. -/
 def eliminateRow {rowCount width : Nat} (pivot : Fin rowCount)
@@ -311,11 +311,11 @@ lemma testBit_eliminateRows_other {rowCount width : Nat}
     {target : Fin rowCount} (targetNe : target ≠ pivot) :
     testBit (eliminateRows samples pivot column target) column = false := by
   unfold eliminateRows eliminateRow
-  rw [if_neg targetNe]
+  rw [ite_eq_right targetNe]
   by_cases targetBit : testBit (samples target) column = true
-  · rw [if_pos targetBit, testBit_rowXor, targetBit, pivotBit]
+  · rw [ite_eq_left targetBit, testBit_rowXor, targetBit, pivotBit]
     rfl
-  · rw [if_neg targetBit]
+  · rw [ite_eq_right targetBit]
     exact Bool.eq_false_of_not_eq_true targetBit
 
 /-- A zero retained-pivot coefficient preserves another logical column. -/
@@ -327,11 +327,11 @@ lemma testBit_eliminateRows_preserves {rowCount width : Nat}
   unfold eliminateRows eliminateRow
   by_cases targetPivot : target = pivot
   · subst target
-    rw [if_pos rfl]
-  · rw [if_neg targetPivot]
+    rw [ite_eq_left rfl]
+  · rw [ite_eq_right targetPivot]
     by_cases targetBit : testBit (samples target) column = true
-    · rw [if_pos targetBit, testBit_rowXor, pivotZero, Bool.xor_false]
-    · rw [if_neg targetBit]
+    · rw [ite_eq_left targetBit, testBit_rowXor, pivotZero, Bool.xor_false]
+    · rw [ite_eq_right targetBit]
 
 /-- A finite sequence of elementary row XORs preserves every solution. -/
 lemma satisfies_foldl_eliminate {rowCount width : Nat}
@@ -369,7 +369,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                 rowXor (samples pivot) (samples pivot)
               else samples pivot)
             candidate = 0 at afterPivot
-      rw [if_pos rfl] at afterPivot
+      rw [ite_eq_left rfl] at afterPivot
       exact afterPivot
     · by_cases active : testBit (samples row) column = true
       · have changed :
@@ -383,7 +383,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                     rowXor (samples row) (samples pivot)
                   else samples row)
                 candidate = 0 at afterRow
-          rw [if_neg rowPivot, if_pos active] at afterRow
+          rw [ite_eq_right rowPivot, ite_eq_left active] at afterRow
           exact afterRow
         have pivotEquation : dot (samples pivot) candidate = 0 := by
           have afterPivot := after pivot
@@ -394,7 +394,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                     rowXor (samples pivot) (samples pivot)
                   else samples pivot)
                 candidate = 0 at afterPivot
-          rw [if_pos rfl] at afterPivot
+          rw [ite_eq_left rfl] at afterPivot
           exact afterPivot
         rw [dot_rowXor, pivotEquation] at changed
         simpa using changed
@@ -407,7 +407,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                   rowXor (samples row) (samples pivot)
                 else samples row)
               candidate = 0 at afterRow
-        rw [if_neg rowPivot, if_neg active] at afterRow
+        rw [ite_eq_right rowPivot, ite_eq_right active] at afterRow
         exact afterRow
   · intro before row
     by_cases rowPivot : row = pivot
@@ -419,7 +419,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                 rowXor (samples pivot) (samples pivot)
               else samples pivot)
             candidate = 0
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact before pivot
     · by_cases active : testBit (samples row) column = true
       · change (samples row).val.testBit (Fin.rev column).val = true at active
@@ -430,7 +430,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                   rowXor (samples row) (samples pivot)
                 else samples row)
               candidate = 0
-        rw [if_neg rowPivot, if_pos active]
+        rw [ite_eq_right rowPivot, ite_eq_left active]
         calc
           dot (rowXor (samples row) (samples pivot)) candidate =
               dot (samples row) candidate + dot (samples pivot) candidate :=
@@ -445,7 +445,7 @@ lemma satisfies_eliminateRows {rowCount width : Nat}
                   rowXor (samples row) (samples pivot)
                 else samples row)
               candidate = 0
-        rw [if_neg rowPivot, if_neg active]
+        rw [ite_eq_right rowPivot, ite_eq_right active]
         exact before row
 
 /-- A chosen pivot position. -/
@@ -1133,7 +1133,7 @@ lemma stepColumn_preserves_recorded_pivot_column {rowCount width : Nat}
         simpa [same] using recordedUsed
       have pivotZero : testBit (state.rows pivot) recorded.column = false := by
         rw [invariant.pivotColumns_unit recorded recordedMem pivot,
-          if_neg pivotNeRecorded]
+          ite_eq_right pivotNeRecorded]
       simpa [stepColumn, choice] using
         (testBit_eliminateRows_preserves state.rows pivot column recorded.column
           pivotZero target)
@@ -1462,14 +1462,14 @@ lemma rowVector_eliminateRows_mem_rowSpan {rowCount width : Nat}
     rowVector (eliminateRows samples pivot column target) ∈ rowSpan samples := by
   unfold eliminateRows eliminateRow
   by_cases targetPivot : target = pivot
-  · rw [if_pos targetPivot]
+  · rw [ite_eq_left targetPivot]
     exact rowVector_mem_rowSpan samples target
-  · rw [if_neg targetPivot]
+  · rw [ite_eq_right targetPivot]
     by_cases active : testBit (samples target) column = true
-    · rw [if_pos active, rowVector_rowXor]
+    · rw [ite_eq_left active, rowVector_rowXor]
       exact Submodule.add_mem _ (rowVector_mem_rowSpan samples target)
         (rowVector_mem_rowSpan samples pivot)
-    · rw [if_neg active]
+    · rw [ite_eq_right active]
       exact rowVector_mem_rowSpan samples target
 
 /-- Over GF(2), adding a vector to itself gives the zero vector. -/
@@ -1505,7 +1505,7 @@ lemma rowVector_mem_rowSpan_eliminateRows {rowCount width : Nat}
           eliminateRows samples pivot column target =
             rowXor (samples target) (samples pivot) := by
         unfold eliminateRows eliminateRow
-        rw [if_neg targetPivot, if_pos active]
+        rw [ite_eq_right targetPivot, ite_eq_left active]
       have pivotRow :
           eliminateRows samples pivot column pivot = samples pivot :=
         eliminateRows_pivot samples pivot column
@@ -1531,7 +1531,7 @@ lemma rowVector_mem_rowSpan_eliminateRows {rowCount width : Nat}
     · have targetRow :
           eliminateRows samples pivot column target = samples target := by
         unfold eliminateRows eliminateRow
-        rw [if_neg targetPivot, if_neg active]
+        rw [ite_eq_right targetPivot, ite_eq_right active]
       rw [← targetRow]
       exact rowVector_mem_rowSpan (eliminateRows samples pivot column) target
 
@@ -1846,11 +1846,11 @@ lemma finalPivotFamily_unit {rowCount width : Nat}
         testBit ((finalState samples).rows left.val.row) left.val.column = true := by
       have unit :=
         finalState_pivotColumn_unit samples left.val leftMember left.val.row
-      rw [if_pos rfl] at unit
+      rw [ite_eq_left rfl] at unit
       exact unit
     change bitValue ((finalState samples).rows left.val.row) left.val.column =
       if left = left then 1 else 0
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact bitValue_eq_one_of_testBit_eq_true _ _ bit
   · have rowNe : left.val.row ≠ right.val.row := by
       intro sameRow
@@ -1863,11 +1863,11 @@ lemma finalPivotFamily_unit {rowCount width : Nat}
     have bit :
         testBit ((finalState samples).rows left.val.row) right.val.column = false := by
       have unit := finalState_pivotColumn_unit samples right.val rightMember left.val.row
-      rw [if_neg rowNe] at unit
+      rw [ite_eq_right rowNe] at unit
       exact unit
     change bitValue ((finalState samples).rows left.val.row) right.val.column =
       if left = right then 1 else 0
-    rw [if_neg same]
+    rw [ite_eq_right same]
     exact bitValue_eq_zero_of_testBit_eq_false _ _ bit
 
 /-- Distinct pivot columns make the retained final pivot rows linearly independent. -/
@@ -1883,7 +1883,7 @@ lemma finalPivotFamily_linearIndependent {rowCount width : Nat}
         pivot.val.column) = 0 := by
     simpa only [Finset.sum_apply, Pi.zero_apply] using coordinate
   simpa only [Pi.smul_apply, smul_eq_mul, finalPivotFamily_unit, mul_ite,
-    mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] using coordinateSum
+    mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true] using coordinateSum
 
 /-- The final row space is generated exactly by the retained pivot-row family. -/
 lemma rowSpan_finalState_eq_finalPivotSpan {rowCount width : Nat}
@@ -1986,7 +1986,7 @@ lemma testBit_backSubstitute_pivotColumn {rowCount width : Nat}
     pivotColumn_ne_of_lookup_none columnsNodup member freeLookup
   rw [testBit_backSubstitute]
   unfold backSubstituteBit
-  rw [if_neg different, pivotForColumn?_eq_some_of_mem columnsNodup member]
+  rw [ite_eq_right different, pivotForColumn?_eq_some_of_mem columnsNodup member]
 
 /-- Back substitution always carries a one at its distinguished coordinate,
 and is therefore nonzero. -/
@@ -2012,7 +2012,7 @@ lemma reduce_pivotRow_other_pivotColumn_eq_false {rowCount width : Nat}
       (reduce_pivotRows_nodup samples) pivotMember otherMember sameRow
     apply different
     exact (congrArg Pivot.column samePivot).symm
-  rw [reduce_pivotColumn_unit samples other otherMember pivot.row, if_neg rowDifferent]
+  rw [reduce_pivotColumn_unit samples other otherMember pivot.row, ite_eq_right rowDifferent]
 
 /-- Every summand outside a pivot coordinate and a selected free coordinate
 vanishes in that pivot row. -/

@@ -9,11 +9,10 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Model
 
 /-!
-# Original pure signed-correction arithmetic
+# Signed-correction arithmetic
 
-The original widened subtraction and zero-remainder normalization proofs
-are independent of machine execution. Their original names and bodies are
-preserved, including the full-capacity modulus boundary.
+Widened subtraction and zero-remainder normalization are independent of machine
+execution. The identities include the full-capacity modulus case.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.NumberTheory.Checked.SignedReduction

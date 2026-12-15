@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Size
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Cycle.Batch
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Soundness
 
@@ -105,7 +106,22 @@ namespace FirstBatch
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
 
-/-- One actual first batch, with no good-key or caller-bank premise. -/
+/-- First native batch for any admissible modulus.
+
+**Input.**
+- A modulus $N > 1$ and a caller with no quantum wires. No good-key hypothesis is needed.
+**Output.**
+- Accept an optional word containing a divisor strictly between $1$ and $N$. Each result
+  leaves the full bank in its prescribed seed state with the original reference.
+**Resource budget.**
+- Charge initial sampling and recovery, including their combined depth, caller storage,
+  new bank, recovery workspace and first-batch code size.
+**Success.**
+- The success probability is $1 - q$, where $q$ is the source batch's empty-output mass.
+**Source.**
+- [EH17, source.tex:878-966] describes the RSA reduction and [E23, arxiv-v5.tex:329-355]
+  the lattice method. The native proof relates this batch to its input-specific law.
+-/
 def problem (input : Input N) :
     Problem RuntimeRound.model base (NativeBatchRecovery.context base noQuantum N)
       (LatticeBatchRecoveryOutput.OutputShape N) where
@@ -120,7 +136,8 @@ def problem (input : Input N) :
   resources :=
     { events := NativeBatchRecovery.eventEnvelope N
       resident := base.residentSpace + NativeBatchRecovery.additionalSpace N
-      auxiliary := base.auxiliarySpace + NativeBatchRecovery.additionalSpace N }
+      auxiliary := base.auxiliarySpace + NativeBatchRecovery.additionalSpace N
+      codeSize := NativeFiniteRetry.firstLimit N }
   quantumTimeLimit := NativeBatchRecovery.depthBound N
 
 /-- Actual first-batch output, joint state, cleanup and budgets meet the source-law contract. -/
@@ -156,6 +173,7 @@ lemma solves (input : Input N) :
   · intro _environment _witness _Reference _original _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact NativeBatchRecovery.code_depth_le base noQuantum input path
+  · exact NativeFiniteRetry.first_size_le base noQuantum input
 
 end FirstBatch
 
@@ -166,7 +184,23 @@ variable (base : RuntimeCtx .quantum)
     (runtimeLayout (shortLogBits N) (tradeoffBits N) (arithmeticBits N)).wires)
   (cells : Fin (measurementBits N) → CWriteRef base (.finite 2))
 
-/-- A completed later batch on the locally established seed domain. -/
+/-- One later batch on the bank left by its predecessor.
+
+**Input.**
+- A modulus $N > 1$ and a bank in the prescribed seed state. The reuse proof requires
+  distinct measurement cells and no borrowed quantum wires.
+**Output.**
+- Accept a divisor $d$ with $1 < d < N$. Every optional result restores the seed jointly
+  with the original reference.
+**Resource budget.**
+- Charge fresh sampling and recovery on the existing bank. Both space bounds include
+  the retained output and scratch. The depth and code bounds cover this reuse step.
+**Success.**
+- Require $1 - q$ for the same source failure mass $q$ as in the first batch.
+**Source.**
+- [E23, arxiv-v5.tex:329-355] describes lattice recovery. The native reuse proof
+  establishes the new sample law and the final bank state.
+-/
 def problem (input : Input N) :
     Problem RuntimeRound.model base (NativeBatchReuseRecovery.context base N)
       (LatticeBatchRecoveryOutput.OutputShape N) where
@@ -181,7 +215,8 @@ def problem (input : Input N) :
   resources :=
     { events := NativeBatchReuseRecovery.eventEnvelope N
       resident := base.residentSpace + NativeBatchReuseRecovery.additionalSpace N
-      auxiliary := base.auxiliarySpace + NativeBatchReuseRecovery.additionalSpace N }
+      auxiliary := base.auxiliarySpace + NativeBatchReuseRecovery.additionalSpace N
+      codeSize := NativeFiniteRetry.reuseLimit N }
   quantumTimeLimit := NativeBatchReuseRecovery.depthBound N
 
 attribute [local irreducible] NativeBatchReuseRecovery.code
@@ -240,6 +275,7 @@ lemma solves (input : Input N)
   · intro _environment _witness _Reference _original _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact NativeBatchReuseRecovery.code_depth_le base sameWires cells input path
+  · exact NativeFiniteRetry.reuse_size_le input base sameWires cells
 
 end ReuseBatch
 

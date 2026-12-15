@@ -30,13 +30,13 @@ lemma raw_sign_of_represents {width : Nat} (raw : CShape.Word width) (value : In
   rw [RoundedDiv.decodeRawSignedWord_eq_signedMagnitude positive] at decoded
   cases sign : rawIsNegative raw with
   | false =>
-    simp only [sign, Bool.false_eq_true, if_false] at decoded
+    simp only [sign, Bool.false_eq_true, ite_false] at decoded
     have nonnegative : 0 ≤ value := by omega
     simp [not_lt_of_ge nonnegative]
   | true =>
-    simp only [sign, if_true] at decoded
+    simp only [sign, ite_true] at decoded
     have magnitudePositive : 0 < rawMagnitude raw := by
-      simp only [rawMagnitude, sign, if_true]
+      simp only [rawMagnitude, sign, ite_true]
       exact Nat.sub_pos_of_lt raw.toNat_lt
     have negative : value < 0 := by omega
     simp [negative]
@@ -50,11 +50,11 @@ lemma raw_magnitude_of_represents {width : Nat} (raw : CShape.Word width) (value
   rw [RoundedDiv.decodeRawSignedWord_eq_signedMagnitude positive] at decoded
   cases sign : rawIsNegative raw with
   | false =>
-    simp only [sign, Bool.false_eq_true, if_false] at decoded
+    simp only [sign, Bool.false_eq_true, ite_false] at decoded
     rw [← decoded]
     exact (Int.natAbs_natCast _).symm
   | true =>
-    simp only [sign, if_true] at decoded
+    simp only [sign, ite_true] at decoded
     rw [← decoded, Int.natAbs_neg, Int.natAbs_natCast]
 
 /-- Simultaneously normalizing both signs preserves the original rounded coefficient. -/
@@ -67,12 +67,12 @@ lemma nearestIntegerCoefficient_sign_normalize_denominator
   by_cases denominatorNegative : denominator < 0
   · have magnitude : (denominator.natAbs : Int) = -denominator := by
       simp only [Int.natCast_natAbs, abs_of_neg denominatorNegative]
-    rw [if_pos denominatorNegative, magnitude]
+    rw [ite_eq_left denominatorNegative, magnitude]
     simp only [NumberTheory.nearestIntegerCoefficient, Int.cast_neg, neg_div_neg_eq]
   · have denominatorNonnegative : 0 ≤ denominator := le_of_not_gt denominatorNegative
     have magnitude : (denominator.natAbs : Int) = denominator := by
       simp only [Int.natCast_natAbs, abs_of_nonneg denominatorNonnegative]
-    rw [if_neg denominatorNegative, magnitude]
+    rw [ite_eq_right denominatorNegative, magnitude]
 
 end
 

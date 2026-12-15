@@ -88,7 +88,7 @@ lemma rsaMeasured2048_model_additionalSpace_eq {N : Nat} (model : NativeRSA2048.
       · change RSA.Measured.Program.liveSpace N 4 (.quantumSystems dimension) +
           RSA.Measured.Program.temporarySpace N (.quantumSystems dimension) =
             if dimension = 2 then qubitBound else 0
-        rw [if_neg same]
+        rw [ite_eq_right same]
         rw [RSA.Measured.Program.temporarySpace_quantum]
         simp only [RSA.Measured.Program.liveSpace, Pi.add_apply,
           RSA.Recycling.ClassicalFrame.rsaRecyclingFrame_frameSpace_eq,
@@ -96,7 +96,7 @@ lemma rsaMeasured2048_model_additionalSpace_eq {N : Nat} (model : NativeRSA2048.
           RSA.Measured.Program.readoutSpace, add_zero]
         change (MAU.Multiplication.Gidney.Measured.Physical.qubits
           (arithmeticBits N)).toQuantumLayout.dimensionCount dimension = 0
-        rw [QubitLayout.toQuantumLayout_dimensionCount, if_neg (Ne.symm same)]
+        rw [QubitLayout.toQuantumLayout_dimensionCount, ite_eq_right (Ne.symm same)]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) {N : Nat}
 

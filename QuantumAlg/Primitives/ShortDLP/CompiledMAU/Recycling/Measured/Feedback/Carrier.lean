@@ -49,12 +49,12 @@ lemma feedbackProgram_intertwines (inverse : Bool) (separation : Nat)
   cases value with
   | finite bit =>
       by_cases selected : bit.val = 1
-      · simp only [feedbackProgram, CShape.Value.toFin_finite, selected, if_true,
+      · simp only [feedbackProgram, CShape.Value.toFin_finite, selected, ite_true,
           Recycling.FeedbackCarrier.selectedScalar, Recycling.FeedbackCarrier.selectedAngle]
         rw [← Recycling.ControlKraus.phase_matrix
           (⟨modulus.toNat, Nat.lt_succ_of_lt modulus.isLt⟩ : Fin (2 ^ width + 1))]
         exact Placement.phase_intertwines base noQuantum m ell width modulus _ environment
-      · simp only [feedbackProgram, CShape.Value.toFin_finite, selected, if_false,
+      · simp only [feedbackProgram, CShape.Value.toFin_finite, selected, ite_false,
           Recycling.FeedbackCarrier.selectedScalar, Recycling.FeedbackCarrier.selectedAngle,
           Complex.ofReal_zero, zero_mul, Complex.exp_zero, UnitaryCircuit.identity_matrix,
           Recycling.FeedbackCarrier.phaseBlock_one, Submonoid.coe_one, Matrix.one_mul,

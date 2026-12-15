@@ -59,8 +59,8 @@ private lemma visit_borrowed (spec : ModulusSpec modulusWidth)
     (visitWithDivisionStep (model := model) spec base cells division
       store).1.readBorrowedClassical =
       store.readBorrowedClassical := by
-  simp only [visitWithDivisionStep, selection_borrowed, nativeValidation_borrowed_values,
-    prefix_borrowed]
+  simp only [visitWithDivisionStep, selectCandidateRecord, selection_borrowed,
+    nativeValidation_borrowed_values, prefix_borrowed]
 
 private lemma active_borrowed (spec : ModulusSpec modulusWidth)
     (base : CInputRef ctx (.canonicalResidue modulusWidth))

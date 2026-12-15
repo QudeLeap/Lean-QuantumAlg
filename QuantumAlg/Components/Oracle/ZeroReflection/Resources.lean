@@ -152,7 +152,7 @@ lemma program_eventCost (oracles : OracleModel) (controls : Nat)
   have actual := (layout (extra + 3)).zeroReflectionProgram_eventCost physical oracles
   change (program oracles (extra + 3) physical).eventCost =
     _ at actual
-  rw [gatePool, if_neg (by omega), if_neg (by omega)] at actual
+  rw [gatePool, ite_eq_right (by omega), ite_eq_right (by omega)] at actual
   exact actual
 
 lemma program_unitDepth (oracles : OracleModel) (controls : Nat)

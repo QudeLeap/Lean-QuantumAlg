@@ -88,9 +88,9 @@ lemma step_prefix_clean (width : Nat) (state : Data width)
 lemma step_step (width : Nat) (state : Data width) :
     step width (step width state) = state := by
   by_cases chosen : (phase width).get state
-  · simp only [step, chosen, if_true]
+  · simp only [step, chosen, ite_true]
   · have preserved := get_flip_of_wire_ne (work width) (phase width) (separate width).symm state
-    simp only [step, chosen, Bool.false_eq_true, if_false, preserved, EncodedBit.flip_flip]
+    simp only [step, chosen, Bool.false_eq_true, ite_false, preserved, EncodedBit.flip_flip]
 
 /-- The three native gates run on the unchanged full source-plus-pool frame. -/
 def program (width : Nat) : UnitaryCircuit AlgorithmGate.model .empty

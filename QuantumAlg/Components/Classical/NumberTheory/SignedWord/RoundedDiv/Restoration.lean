@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Execution
 
 /-!
@@ -49,13 +50,13 @@ lemma rounding_borrowedRestored (refs : BodyRefs ctx width) (Reference : Registe
   apply Circuit.borrowedRestored_seq (environment := environment)
   · exact Circuit.borrowedRestored_classical (environment := environment) _ _
   · apply Circuit.borrowedRestored_seq (environment := environment)
-    · apply Circuit.borrowedRestored_branch (environment := environment)
-      intro value _history _ current
-      cases value with
-      | bit flag =>
-          cases flag
-          · exact Circuit.borrowedRestored_id (environment := environment) current
-          · exact Circuit.borrowedRestored_classical (environment := environment) _ current
+    · exact Circuit.borrowedRestored_conditional
+        (fun store => (store.read (writeInput refs.negative)).toBool)
+        (correctionChoice (model := model) refs (.bit true))
+        (correctionChoice (model := model) refs (.bit false)) environment Reference
+        (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment) _
+          current)
+        (fun {_} _ current => Circuit.borrowedRestored_id (environment := environment) current) _
     · exact Circuit.borrowedRestored_classical (environment := environment) _ _
 
 /-- The final stored-sign dispatch also preserves all borrowed correlations. -/
@@ -65,16 +66,14 @@ lemma finish_borrowedRestored (refs : BodyRefs ctx width) (Reference : Register)
       ((finish (model := model) refs).execute environment Reference state) := by
   apply Circuit.borrowedRestored_seq (environment := environment)
   · exact Circuit.borrowedRestored_classical (environment := environment) _ _
-  · apply Circuit.borrowedRestored_branch (environment := environment)
-    intro value _history _ current
-    cases value with
-    | bit flag =>
-        cases flag
-        · exact Circuit.borrowedRestored_id (environment := environment) current
-        · exact Circuit.borrowedRestored_seq (environment := environment) _ _ current
-            (Circuit.borrowedRestored_classical
-              (environment := environment) _ _) (Circuit.borrowedRestored_classical (environment
-              := environment) _ _)
+  · exact Circuit.borrowedRestored_conditional
+      (fun store => (store.read (writeInput refs.negative)).toBool)
+      (restoreChoice (model := model) refs (.bit true))
+      (restoreChoice (model := model) refs (.bit false)) environment Reference
+      (fun {_} _ current => Circuit.borrowedRestored_seq (environment := environment) _ _ current
+        (Circuit.borrowedRestored_classical (environment := environment) _ _)
+        (Circuit.borrowedRestored_classical (environment := environment) _ _))
+      (fun {_} _ current => Circuit.borrowedRestored_id (environment := environment) current) _
 
 /-- Complete actual signed division restores the joint borrowed state for every reference input. -/
 lemma body_borrowedRestored (refs : BodyRefs ctx width) (Reference : Register)

@@ -90,7 +90,7 @@ lemma preparedDensity_basis_support (key : StorageKey) (layout : QuantumLayout c
   · have oldOutside : ¬admissible oldBasis := fun allowed => absent ⟨same, allowed⟩
     rw [support oldBasis oldOutside, mul_zero]
   · have amplitude : (NormalizedVector.ket (R := layout.register) seed).vec newBasis = 0 := by
-      simp only [NormalizedVector.ket_apply, if_neg same]
+      simp only [NormalizedVector.ket_apply, ite_eq_right same]
     rw [amplitude, zero_mul, zero_mul]
 
 /-- A local unitary that loads one fixed fresh ket transports the entire old

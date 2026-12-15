@@ -25,15 +25,13 @@ variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {rowCount width : Nat}
 
 private lemma coefficient_resident (candidate : CWriteRef ctx (.unsignedWord width))
-    (column : Fin width) (value : CShape.Value .bit)
-    (path : (candidateCoefficientChoice candidate column value).Path) :
-    (candidateCoefficientChoice candidate column value).peakResidentSpace path ≤
+    (column : Fin width) (flag : CWriteRef ctx .bit)
+    (path : (candidateCoefficient candidate column flag).Path) :
+    (candidateCoefficient candidate column flag).peakResidentSpace path ≤
       SpacePool.ofShape (.unsignedWord width) + ctx.residentSpace := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact gf2MaterializePivotColumn_resident_le candidate column path
-      · exact (SpacePool.max_zero _).le.trans (fun _axis => Nat.le_add_left _ _)
+  cases path with
+  | inl selected => exact (SpacePool.max_zero _).le.trans (fun _axis => Nat.le_add_left _ _)
+  | inr selected => exact gf2MaterializePivotColumn_resident_le candidate column selected
 
 private lemma rowBody_resident
     (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
@@ -47,13 +45,13 @@ private lemma rowBody_resident
   refine (Circuit.peakResidentSpace_seq
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (.seq (BitWord.instruction (execution := model) (decisionEqualityOp work zero flag))
-      (.branch (.storage flag.toCStorageRef) (candidateCoefficientChoice candidate column)))
+      (candidateCoefficient (model := model) candidate column flag))
     path).le.trans ?_
   unfold BitWord.instruction
   rw [Circuit.peakResidentSpace_classical, Circuit.peakResidentSpace_seq,
     Circuit.peakResidentSpace_classical]
   exact SpacePool.max_le entry (SpacePool.max_le entry
-    (coefficient_resident candidate column path.2.2.1 path.2.2.2))
+    (coefficient_resident candidate column flag path.2.2))
 
 /-- A selected row charges both original outer cells and the possible inner column mask. -/
 lemma gf2CandidateRowSelected_resident_le
@@ -96,17 +94,14 @@ lemma gf2CandidatePivotRow_resident_le
       SpacePool.ofShape (.unsignedWord width) +
         (SpacePool.ofShape .bit + (SpacePool.ofShape (.unsignedWord width) + ctx.residentSpace))
       := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · refine (SpacePool.max_zero _).le.trans ?_
-        intro axis
-        change ctx.residentSpace axis ≤ SpacePool.ofShape (.unsignedWord width) axis +
-          (SpacePool.ofShape .bit axis +
-            (SpacePool.ofShape (.unsignedWord width) axis + ctx.residentSpace axis))
-        omega
-      · exact gf2CandidateRowSelected_resident_le matrix free candidate zero row column path
+  rcases path with selected | selected
+  · exact gf2CandidateRowSelected_resident_le matrix free candidate zero row column selected
+  · refine (SpacePool.max_zero _).le.trans ?_
+    intro axis
+    change ctx.residentSpace axis ≤ SpacePool.ofShape (.unsignedWord width) axis +
+      (SpacePool.ofShape .bit axis +
+        (SpacePool.ofShape (.unsignedWord width) axis + ctx.residentSpace axis))
+    omega
 
 /-- Both actual traversals reuse the original scopes without multiplying live workspace. -/
 lemma gf2BuildCandidate_resident_le
@@ -138,15 +133,13 @@ lemma gf2BuildCandidate_resident_le
     (fun row => gf2CandidatePivotRow_resident_le matrix rows free candidate zero row column) current
 
 private lemma coefficient_auxiliary (candidate : CWriteRef ctx (.unsignedWord width))
-    (column : Fin width) (value : CShape.Value .bit)
-    (path : (candidateCoefficientChoice candidate column value).Path) :
-    (candidateCoefficientChoice candidate column value).peakAuxiliarySpace path ≤
+    (column : Fin width) (flag : CWriteRef ctx .bit)
+    (path : (candidateCoefficient candidate column flag).Path) :
+    (candidateCoefficient candidate column flag).peakAuxiliarySpace path ≤
       SpacePool.ofShape (.unsignedWord width) + ctx.auxiliarySpace := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact gf2MaterializePivotColumn_auxiliary_le candidate column path
-      · exact (SpacePool.max_zero _).le.trans (fun _axis => Nat.le_add_left _ _)
+  cases path with
+  | inl selected => exact (SpacePool.max_zero _).le.trans (fun _axis => Nat.le_add_left _ _)
+  | inr selected => exact gf2MaterializePivotColumn_auxiliary_le candidate column selected
 
 private lemma rowBody_auxiliary
     (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
@@ -160,13 +153,13 @@ private lemma rowBody_auxiliary
   refine (Circuit.peakAuxiliarySpace_seq
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (.seq (BitWord.instruction (execution := model) (decisionEqualityOp work zero flag))
-      (.branch (.storage flag.toCStorageRef) (candidateCoefficientChoice candidate column)))
+      (candidateCoefficient (model := model) candidate column flag))
     path).le.trans ?_
   unfold BitWord.instruction
   rw [Circuit.peakAuxiliarySpace_classical, Circuit.peakAuxiliarySpace_seq,
     Circuit.peakAuxiliarySpace_classical]
   exact SpacePool.max_le entry (SpacePool.max_le entry
-    (coefficient_auxiliary candidate column path.2.2.1 path.2.2.2))
+    (coefficient_auxiliary candidate column flag path.2.2))
 
 /-- A selected row charges both original outer cells and the possible inner column mask. -/
 lemma gf2CandidateRowSelected_auxiliary_le
@@ -209,17 +202,14 @@ lemma gf2CandidatePivotRow_auxiliary_le
       SpacePool.ofShape (.unsignedWord width) +
         (SpacePool.ofShape .bit + (SpacePool.ofShape (.unsignedWord width) + ctx.auxiliarySpace))
       := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · refine (SpacePool.max_zero _).le.trans ?_
-        intro axis
-        change ctx.auxiliarySpace axis ≤ SpacePool.ofShape (.unsignedWord width) axis +
-          (SpacePool.ofShape .bit axis +
-            (SpacePool.ofShape (.unsignedWord width) axis + ctx.auxiliarySpace axis))
-        omega
-      · exact gf2CandidateRowSelected_auxiliary_le matrix free candidate zero row column path
+  rcases path with selected | selected
+  · exact gf2CandidateRowSelected_auxiliary_le matrix free candidate zero row column selected
+  · refine (SpacePool.max_zero _).le.trans ?_
+    intro axis
+    change ctx.auxiliarySpace axis ≤ SpacePool.ofShape (.unsignedWord width) axis +
+      (SpacePool.ofShape .bit axis +
+        (SpacePool.ofShape (.unsignedWord width) axis + ctx.auxiliarySpace axis))
+    omega
 
 /-- Both actual traversals reuse the original scopes without multiplying live workspace. -/
 lemma gf2BuildCandidate_auxiliary_le

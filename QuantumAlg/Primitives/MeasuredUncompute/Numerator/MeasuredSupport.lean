@@ -59,7 +59,7 @@ lemma matrix_entry (width : Nat) {Reference : Register} {History : Type} [Fintyp
       else 0 := by
   rw [density, NumeratorMeasurement.measure,
     Circuit.measurementSequence_store_matrix_entry, measurement_agrees]
-  by_cases same : word width left = word width right <;> simp only [same, if_true, if_false]
+  by_cases same : word width left = word width right <;> simp only [same, ite_true, ite_false]
 
 /-- A branch's entire row is zero unless its numerator equals that branch's actual stored result. -/
 lemma row_zero (width : Nat) {Reference : Register} {History : Type} [Fintype History]
@@ -83,7 +83,7 @@ lemma row_zero (width : Nat) {Reference : Register} {History : Type} [Fintype Hi
     · have result := stored_outcome width original.1 left
       rw [actual] at result
       exact False.elim (different result.symm)
-    · exact mul_eq_zero_of_left (if_neg actual) _
+    · exact mul_eq_zero_of_left (ite_eq_right actual) _
   · rfl
 
 /-- The locally observable support restriction is inherited from the same full reference rows. -/

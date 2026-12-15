@@ -9,10 +9,12 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Restart
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Readout
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Counts
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Space
 public import QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Core.Execution.State.Requirement
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 
 /-!
 # Independent complete-sample protocols for sequential finite-cyclic DLP
@@ -93,7 +95,8 @@ at least `N phi(N)/(4q^2)`.
   resources := {
     events := roundEventBudget P expansion
     resident := (context P count).residentSpace
-    auxiliary := (context P count).auxiliarySpace }
+    auxiliary := (context P count).auxiliarySpace
+    codeSize := roundCodeSize P expansion }
   quantumTimeLimit := roundUnitDepth P expansion
 
 /-- The sole candidate executes the same actual native, measured and reset round. -/

@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent
 import all QuantumAlg.Core.Execution.Classical.Workspace
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Complete store execution of the actual adjacent-word instructions
@@ -29,19 +30,19 @@ variable {model : ExecutionModel}
   {environment : model.Environment} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
   {width : Nat}
 
-/-- The actual selected arm leaves the word alone or performs its real self-XOR. -/
-def trimArmStep (output : CWriteRef ctx (.unsignedWord (width + 1))) :
-    (value : CShape.Value .bit) → Store ctx →
-      Store ctx × (trimArm (model := model) output value).Path
-  | .bit false, store => (store, ())
-  | .bit true, store => BitWord.instructionStep (execution := model) (clearOp output) store
-
-/-- Record the actual bit read, the selected path and its true store update. -/
+/-- Record the path and true update selected by the actual stored highest bit. -/
 def trimStep (output : CWriteRef ctx (.unsignedWord (width + 1))) (store : Store ctx) :
     Store ctx × (trim (model := model) output).Path :=
-  let value := store.read (highBit output)
-  let next := trimArmStep (model := model) output value store
-  (next.1, ⟨value, next.2⟩)
+  Circuit.ifBitStoreRecord (highBit output)
+    (BitWord.instruction (execution := model) (clearOp output)) (.id ctx)
+    (BitWord.instructionStep (execution := model) (clearOp output))
+    (fun current => (current, ())) store
+
+/-- Trimming changes the entire store only on an actual underflow. -/
+lemma trimStep_store (output : CWriteRef ctx (.unsignedWord (width + 1))) (store : Store ctx) :
+    (trimStep (model := model) output store).1 =
+      if (store.read (highBit output)).toBool then store.applyOp (clearOp output) else store :=
+  Circuit.ifBitStoreRecord_store _ _ _ _ _ _
 
 /-- The two compile-time directions use their actual atomic or sequential paths. -/
 def tailStep (output : CWriteRef ctx (.unsignedWord (width + 1))) :
@@ -60,22 +61,6 @@ def step (successor : Bool) (input : CInputRef ctx (.unsignedWord width))
   let next := tailStep (model := model) output successor widened.1
   (next.1, (widened.2, next.2))
 
-private lemma trimArm_execute (output : CWriteRef ctx (.unsignedWord (width + 1)))
-    (value : CShape.Value .bit) (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (trimArm (model := model) output value).execute environment Reference state =
-      state.mapClassical (fun entry => ((trimArmStep (model := model) output value entry.1).1,
-        (entry.2.1, (entry.2.2, (trimArmStep (model := model) output value entry.1).2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · refine (Circuit.execute_id_mapClassical
-        (environment := environment) Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · refine (BitWord.bitWord_instruction_execute
-        (environment := environment) (clearOp output) state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-
 /-- The actual stored highest bit chooses the same complete store-reference execution. -/
 lemma trim_execute (output : CWriteRef ctx (.unsignedWord (width + 1)))
     (Reference : Register) {History : Type} [Fintype History]
@@ -83,11 +68,17 @@ lemma trim_execute (output : CWriteRef ctx (.unsignedWord (width + 1)))
     (trim (model := model) output).execute environment Reference state =
       state.mapClassical (fun entry => ((trimStep (model := model) output entry.1).1,
         (entry.2.1, (entry.2.2, (trimStep (model := model) output entry.1).2)))) := by
-  exact Circuit.execute_branch_mapClassical (environment := environment) (highBit output) _
-    (fun value entry =>
-      let next := trimArmStep (model := model) output value entry.1
-      ((next.1, entry.2), next.2))
-    (trimArm_execute output) Reference state
+  exact Circuit.execute_ifBitStoreRecord (highBit output)
+    (BitWord.instruction (execution := model) (clearOp output)) (.id ctx) environment
+    (BitWord.instructionStep (execution := model) (clearOp output)) (fun current => (current, ()))
+    (fun reference {_} _ current =>
+      (BitWord.bitWord_instruction_execute (environment := environment) (clearOp output)
+        (Reference := reference) current).trans
+        (ExecutionState.executionState_mapClassical_congr _ rfl))
+    (fun reference {_} _ current => by
+      have idle := Circuit.execute_id_mapClassical (environment := environment)
+        (allowAllocation := true) reference current
+      exact idle.trans (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state
 
 /-- Both actual adjacent tails preserve every original quantum-reference matrix block. -/
 lemma tail_execute (successor : Bool) (output : CWriteRef ctx (.unsignedWord (width + 1)))

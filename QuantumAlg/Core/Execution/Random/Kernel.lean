@@ -91,6 +91,18 @@ public lemma kernelChoice_block_matrix
       (transition value outcome).toReal • (state.block value).matrix :=
   kernelChoice_block_matrix_proof state transition value outcome
 
+/-- Positive mass of an actual sampled block implies positive mass of its source. -/
+public lemma kernelChoice_source_mass_pos {C O : Type} [Fintype C] [Fintype O] {R : Register}
+    (state : ExecutionState C R) (transition : C → PMF O) (original : C) (sample : O)
+    (positive : 0 < ((kernelChoice state transition).block (original, sample)).mass) :
+    0 < (state.block original).mass := by
+  change 0 < (weightBlock (state.block original) (transition original) sample).mass
+    at positive
+  rw [weightBlock_mass] at positive
+  by_contra absent
+  exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos ENNReal.toReal_nonneg
+    (le_of_not_gt absent))) positive
+
 /-- Stochastic classical execution preserves the complete subnormalized mass. -/
 public lemma kernelChoice_mass
     {C Outcome : Type} [Fintype C] [Fintype Outcome] {R : Register}

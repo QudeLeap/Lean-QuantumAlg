@@ -27,7 +27,7 @@ lemma nativeFieldGates_cnot_count (width : Nat) (positive : 1 ≤ width) (field 
   have source := Addition.TTK.ttkLowRipple_cnot_count (fullWidth width)
   rw [Addition.TTK.lowRippleProgram, GateSpec.programList_cnot_count_eq_sum] at source
   cases subtract <;>
-    simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true,
+    simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_reverse, List.sum_reverse] using placed.trans source
 
 /-- Native subtraction is actual gate reversal, with the same precise source Toffoli count. -/
@@ -40,7 +40,7 @@ lemma nativeFieldGates_toffoli_count (width : Nat) (positive : 1 ≤ width) (fie
   have source := Addition.TTK.ttkLowRipple_toffoli_count (fullWidth width)
   rw [Addition.TTK.lowRippleProgram, GateSpec.programList_toffoli_count_eq_sum] at source
   cases subtract <;>
-    simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true,
+    simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_reverse, List.sum_reverse] using placed.trans source
 
 /-- Actual constant loading adds no CNOT to the source geometry word. -/
@@ -59,7 +59,7 @@ lemma nativeCoefficientGates_cnot_count (width : Nat) (positive : 1 ≤ width) (
       (if deshift then 2 else 1) *
         (fullWidth width + 2 * (fullWidth width - 1) + 2 * (fullWidth width - 2)) := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, nativeConstantGates_cnot_count,
       nativeFieldGates_cnot_count] <;> omega
 
@@ -68,7 +68,7 @@ lemma nativeCoefficientGates_toffoli_count (width : Nat) (positive : 1 ≤ width
     ((nativeCoefficientGates width positive deshift).map GateSpec.toffoliMultiplicity).sum =
       (if deshift then 2 else 1) * (2 * (fullWidth width - 1)) := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, nativeConstantGates_toffoli_count,
       nativeFieldGates_toffoli_count] <;> omega
 

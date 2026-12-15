@@ -873,7 +873,7 @@ lemma exponentFiberPhaseSum_eq_global_mul_characterSum
   apply Finset.sum_congr rfl
   intro b _hb
   by_cases hfiber : oracleExponent secret a.val b.val = exponent
-  · rw [if_pos hfiber, if_pos hfiber,
+  · rw [ite_eq_left hfiber, ite_eq_left hfiber,
       fiberPhase_eq_global_mul_character secret exponent j k a b hfiber]
   · simp [hfiber]
 
@@ -1383,7 +1383,7 @@ lemma inverseQFT_exponentFiberSecondRegisterVector_apply
           exponent + ((b.val * secret : Nat) : Int) <
             ((2 ^ firstBits params : Nat) : Int) :=
       (fiberBValid_iff_int_interval secret exponent b).mp hvalid
-    rw [if_pos hvalid, if_pos hinter]
+    rw [ite_eq_left hvalid, ite_eq_left hinter]
     have hscale :
         ω params.ell ^ (-((b.val : Int) * (k.val : Int))) =
           ω (firstBits params) ^
@@ -1423,7 +1423,7 @@ lemma inverseQFT_exponentFiberSecondRegisterVector_apply
           exponent + ((b.val * secret : Nat) : Int) <
             ((2 ^ firstBits params : Nat) : Int)) := fun h =>
       hvalid ((fiberBValid_iff_int_interval secret exponent b).mpr h)
-    rw [if_neg hvalid, if_neg hinter]
+    rw [ite_eq_right hvalid, ite_eq_right hinter]
     simp
 
 /-- Parseval identity for one exponent fiber: summing the squared interval
@@ -1557,7 +1557,7 @@ lemma exponentFiberCharacterSum_eq_geometricSum
   apply Finset.sum_congr rfl
   intro b _hb
   by_cases hvalid : FiberBValid secret exponent b
-  · rw [if_pos hvalid]
+  · rw [ite_eq_left hvalid]
     obtain ⟨a₀, ha₀⟩ := hvalid
     rw [Finset.sum_eq_single a₀]
     · simp [ha₀]
@@ -1567,7 +1567,7 @@ lemma exponentFiberCharacterSum_eq_geometricSum
         exact hne (fiberA_unique secret exponent b ha ha₀)
       simp [hnot]
     · simp
-  · rw [if_neg hvalid]
+  · rw [ite_eq_right hvalid]
     apply Finset.sum_eq_zero
     intro a _ha
     have hnot : ¬ oracleExponent secret a.val b.val = exponent := by
@@ -1669,13 +1669,13 @@ lemma fourierFiberSum_at_exponentIndex_eq_exponentFiberPhaseSum
       encodeUnit encoding (g ^ oracleExponentAtIndex params secret index) =
         encodeUnit encoding (oracleValue g x a.val b.val)
   · have hexponent := hgroupIff.mp hencoded
-    rw [if_pos hencoded, if_pos hexponent.symm]
+    rw [ite_eq_left hencoded, ite_eq_left hexponent.symm]
   · have hnotExponent :
         ¬ oracleExponent secret a.val b.val =
           oracleExponentAtIndex params secret index := by
       intro hexponent
       exact hencoded (hgroupIff.mpr hexponent.symm)
-    rw [if_neg hencoded, if_neg hnotExponent]
+    rw [ite_eq_right hencoded, ite_eq_right hnotExponent]
 
 /-- The circuit amplitude is the source-shaped Fourier fiber sum multiplied by
 its single common normalization.  In particular, the resource-bearing Circuit
@@ -1699,7 +1699,7 @@ lemma circuitAmplitude_eq_fourierNormalization_mul_fiberSum
   intro b _hb
   by_cases hfiber :
       y = encodeUnit encoding (oracleValue g x a.val b.val)
-  · simp only [hfiber, if_pos, star_mul, star_invSqrtN]
+  · simp only [hfiber, ite_eq_left, star_mul, star_invSqrtN]
     ring
   · simp [hfiber]
 

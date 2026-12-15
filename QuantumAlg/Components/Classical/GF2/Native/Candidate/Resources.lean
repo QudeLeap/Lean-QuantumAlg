@@ -62,26 +62,23 @@ def candidateDepthLimit (rowCount width : Nat) (duration : Resource.Event model 
     ∑ column : Fin width, ∑ _row : Fin rowCount, candidateRowDepthLimit width column duration
 
 private lemma coefficient_events (candidate : CWriteRef ctx (.unsignedWord width))
-    (column : Fin width) (value : CShape.Value .bit)
-    (path : (candidateCoefficientChoice candidate column value).Path) :
-    (candidateCoefficientChoice candidate column value).eventTrace path =
-      candidateCoefficientEvents (model := model) width column value := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact gf2MaterializePivotColumn_events candidate column path
-      · rfl
+    (column : Fin width) (flag : CWriteRef ctx .bit)
+    (path : (candidateCoefficient candidate column flag).Path) :
+    (candidateCoefficient candidate column flag).eventTrace path =
+      candidateCoefficientEvents (model := model) width column (.bit path.isLeft) := by
+  cases path with
+  | inl selected => rfl
+  | inr selected => exact gf2MaterializePivotColumn_events candidate column selected
 
 private lemma coefficient_duration (candidate : CWriteRef ctx (.unsignedWord width))
-    (column : Fin width) (value : CShape.Value .bit) (duration : Resource.Event model → Nat)
-    (path : (candidateCoefficientChoice candidate column value).Path) :
-    (candidateCoefficientChoice candidate column value).depth duration path =
-      ((candidateCoefficientEvents (model := model) width column value).map duration).sum := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact gf2MaterializePivotColumn_depth candidate column duration path
-      · rfl
+    (column : Fin width) (flag : CWriteRef ctx .bit) (duration : Resource.Event model → Nat)
+    (path : (candidateCoefficient candidate column flag).Path) :
+    (candidateCoefficient candidate column flag).depth duration path =
+      ((candidateCoefficientEvents (model := model) width column (.bit path.isLeft)).map
+        duration).sum := by
+  cases path with
+  | inl selected => rfl
+  | inr selected => exact gf2MaterializePivotColumn_depth candidate column duration selected
 
 /-- Both real unconditional operations precede exactly the selected coefficient events. -/
 lemma gf2CandidateRowBody_events
@@ -92,23 +89,22 @@ lemma gf2CandidateRowBody_events
     (candidateRowBody matrix free candidate zero work flag row column).eventTrace path =
       [candidateOperationEvent (model := model) (.wordBinary .bitAnd width),
         candidateOperationEvent (model := model) (.wordBinary .equal width)] ++
-          candidateCoefficientEvents (model := model) width column path.2.2.1 := by
+          candidateCoefficientEvents (model := model) width column (.bit path.2.2.isLeft) := by
   change (Circuit.seq
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (Circuit.seq (BitWord.instruction (execution := model)
       (decisionEqualityOp work zero flag))
-      (Circuit.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)))).Path at path
+      (candidateCoefficient (model := model) candidate column flag))).Path at path
   change (BitWord.instruction (execution := model)
       (candidateMaskOp matrix free work row)).eventTrace path.1 ++
     ((BitWord.instruction (execution := model)
       (decisionEqualityOp work zero flag)).eventTrace path.2.1 ++
-      (candidateCoefficientChoice candidate column path.2.2.1).eventTrace path.2.2.2) = _
+      (candidateCoefficient candidate column flag).eventTrace path.2.2) = _
   rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
   exact congrArg (fun events : List (Resource.Event model) =>
     [candidateOperationEvent (model := model) (.wordBinary .bitAnd width),
       candidateOperationEvent (model := model) (.wordBinary .equal width)] ++ events)
-    (coefficient_events candidate column path.2.2.1 path.2.2.2)
+    (coefficient_events candidate column flag path.2.2)
 
 /-- The selected-row body has the exact duration sum of its actual emitted event trace. -/
 lemma gf2CandidateRowBody_duration_eventTrace
@@ -124,29 +120,25 @@ lemma gf2CandidateRowBody_duration_eventTrace
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (Circuit.seq (BitWord.instruction (execution := model)
       (decisionEqualityOp work zero flag))
-      (Circuit.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)))).Path at path
+      (candidateCoefficient (model := model) candidate column flag))).Path at path
   change (BitWord.instruction (execution := model)
       (candidateMaskOp matrix free work row)).depth duration path.1 +
     ((BitWord.instruction (execution := model)
       (decisionEqualityOp work zero flag)).depth duration path.2.1 +
-      (candidateCoefficientChoice candidate column path.2.2.1).depth
-        duration path.2.2.2) =
+      (candidateCoefficient candidate column flag).depth duration path.2.2) =
     (((BitWord.instruction (execution := model)
         (candidateMaskOp matrix free work row)).eventTrace path.1 ++
       ((BitWord.instruction (execution := model)
           (decisionEqualityOp work zero flag)).eventTrace path.2.1 ++
-        (candidateCoefficientChoice candidate column path.2.2.1).eventTrace
-          path.2.2.2)).map duration).sum
+        (candidateCoefficient candidate column flag).eventTrace path.2.2)).map duration).sum
   rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
     BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
   change duration (candidateOperationEvent (model := model) (.wordBinary .bitAnd width)) +
     (duration (candidateOperationEvent (model := model) (.wordBinary .equal width)) +
-      (candidateCoefficientChoice candidate column path.2.2.1).depth duration path.2.2.2) =
+      (candidateCoefficient candidate column flag).depth duration path.2.2) =
     (([candidateOperationEvent (model := model) (.wordBinary .bitAnd width),
       candidateOperationEvent (model := model) (.wordBinary .equal width)] ++
-      (candidateCoefficientChoice candidate column path.2.2.1).eventTrace
-        path.2.2.2).map duration).sum
+      (candidateCoefficient candidate column flag).eventTrace path.2.2).map duration).sum
   rw [coefficient_duration, coefficient_events]
   simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
     List.sum_cons, List.sum_nil, Nat.add_zero, Nat.add_assoc]
@@ -162,31 +154,25 @@ private lemma rowBody_pool_le
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (Circuit.seq (BitWord.instruction (execution := model)
       (decisionEqualityOp work zero flag))
-      (Circuit.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)))).Path at path
+      (candidateCoefficient (model := model) candidate column flag))).Path at path
   change ResourcePool.ofList
     ((BitWord.instruction (execution := model)
         (candidateMaskOp matrix free work row)).eventTrace path.1 ++
       ((BitWord.instruction (execution := model)
           (decisionEqualityOp work zero flag)).eventTrace path.2.1 ++
-        (candidateCoefficientChoice candidate column path.2.2.1).eventTrace
-          path.2.2.2)) ≤ _
+        (candidateCoefficient candidate column flag).eventTrace path.2.2)) ≤ _
   rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
   change ResourcePool.ofList
     ([candidateOperationEvent (model := model) (.wordBinary .bitAnd width)] ++
       (([candidateOperationEvent (model := model) (.wordBinary .equal width)] :
           List (Resource.Event model)) ++
-        (candidateCoefficientChoice candidate column path.2.2.1).eventTrace path.2.2.2)) ≤ _
+        (candidateCoefficient candidate column flag).eventTrace path.2.2)) ≤ _
   rw [coefficient_events]
   simp only [ResourcePool.ofList_append]
   refine add_le_add le_rfl (add_le_add le_rfl ?_)
-  rcases path.2.2 with ⟨value, _path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact le_rfl
-      · change (0 : ResourcePool model) ≤ _
-        exact zero_le
+  rcases path.2.2 with selected | selected
+  · exact zero_le
+  · exact le_rfl
 
 private lemma rowBody_depth_le
     (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
@@ -200,26 +186,21 @@ private lemma rowBody_depth_le
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (Circuit.seq (BitWord.instruction (execution := model)
       (decisionEqualityOp work zero flag))
-      (Circuit.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)))).Path at path
+      (candidateCoefficient (model := model) candidate column flag))).Path at path
   change (BitWord.instruction (execution := model)
       (candidateMaskOp matrix free work row)).depth duration path.1 +
     ((BitWord.instruction (execution := model)
         (decisionEqualityOp work zero flag)).depth duration path.2.1 +
-      (candidateCoefficientChoice candidate column path.2.2.1).depth
-        duration path.2.2.2) ≤ _
+      (candidateCoefficient candidate column flag).depth duration path.2.2) ≤ _
   rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
   change duration (candidateOperationEvent (model := model) (.wordBinary .bitAnd width)) +
     (duration (candidateOperationEvent (model := model) (.wordBinary .equal width)) +
-      (candidateCoefficientChoice candidate column path.2.2.1).depth duration path.2.2.2) ≤ _
+      (candidateCoefficient candidate column flag).depth duration path.2.2) ≤ _
   rw [coefficient_duration]
   refine Nat.add_le_add_left (Nat.add_le_add_left ?_ _) _
-  rcases path.2.2 with ⟨value, _path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact le_rfl
-      · exact Nat.zero_le _
+  rcases path.2.2 with selected | selected
+  · exact Nat.zero_le _
+  · exact le_rfl
 
 variable (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
   (rows : CWriteRef ctx (.fixedVector width (.unsignedWord rowCount)))
@@ -230,13 +211,10 @@ lemma gf2CandidatePivotRow_pool_le (row : Fin rowCount) (column : Fin width)
     (path : (candidatePivotRow matrix rows free candidate zero row column).Path) :
     (candidatePivotRow matrix rows free candidate zero row column).resourcePool path ≤
       candidateRowEnvelope (model := model) width column := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (0 : ResourcePool model) ≤ _
-        exact zero_le
-      · exact rowBody_pool_le _ _ _ _ _ _ row column path
+  rcases path with selected | selected
+  · exact rowBody_pool_le _ _ _ _ _ _ row column selected
+  · change (0 : ResourcePool model) ≤ _
+    exact zero_le
 
 /-- Both outer scopes preserve the original duration allowance selected by the actual pivot bit. -/
 lemma gf2CandidatePivotRow_depth_le (row : Fin rowCount) (column : Fin width)
@@ -244,12 +222,9 @@ lemma gf2CandidatePivotRow_depth_le (row : Fin rowCount) (column : Fin width)
     (path : (candidatePivotRow matrix rows free candidate zero row column).Path) :
     (candidatePivotRow matrix rows free candidate zero row column).depth duration path ≤
       candidateRowDepthLimit width column duration := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.zero_le _
-      · exact rowBody_depth_le _ _ _ _ _ _ row column duration path
+  rcases path with selected | selected
+  · exact rowBody_depth_le _ _ _ _ _ _ row column duration selected
+  · exact Nat.zero_le _
 
 /-- Every pivot-record branch preserves the exact serial sum of its actual emitted events. -/
 lemma gf2CandidatePivotRow_duration_eventTrace (row : Fin rowCount) (column : Fin width)
@@ -258,12 +233,9 @@ lemma gf2CandidatePivotRow_duration_eventTrace (row : Fin rowCount) (column : Fi
     (candidatePivotRow matrix rows free candidate zero row column).depth duration path =
       (((candidatePivotRow matrix rows free candidate zero row column).eventTrace path).map
         duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact gf2CandidateRowBody_duration_eventTrace _ _ _ _ _ _ row column duration path
+  rcases path with selected | selected
+  · exact gf2CandidateRowBody_duration_eventTrace _ _ _ _ _ _ row column duration selected
+  · rfl
 
 /-- The actual free-mask copy and every original column-major invocation remain charged. -/
 lemma gf2BuildCandidate_pool_le (path : (buildCandidate matrix rows free candidate zero).Path) :

@@ -191,7 +191,7 @@ lemma sourceResults_successfulSamples {N : Nat}
     | nil => exact False.elim (nonempty listed)
     | cons head rest => exact sourceResults_of_even model even head rest
   · apply sourceResults_of_contains_good model samples.toList
-    simpa only [Probability.SuccessfulSamples, if_neg even] using successful
+    simpa only [Probability.SuccessfulSamples, ite_eq_right even] using successful
 
 end
 

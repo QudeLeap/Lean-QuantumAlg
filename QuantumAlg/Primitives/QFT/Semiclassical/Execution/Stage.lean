@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
-import all QuantumAlg.Core.Execution.Measured.Stage
+import all QuantumAlg.Core.Execution.Measured.FiniteStage
 import all QuantumAlg.Core.Measure.Instrument
 
 /-!
@@ -81,7 +81,7 @@ lemma nativeStage_store_matrix {environment : (ExecutionModel.quantum AlgorithmG
                   Reference outcome).conjTranspose
           else 0 := by
   unfold feedbackCode nativeStageKraus
-  exact Circuit.unitary_measureZ_selected_store_matrix
+  exact Circuit.unitary_measureZ_finiteSelected_store_matrix
     (gates := AlgorithmGate.model) (oracles := .empty)
     (operations := .empty) (services := .empty)
     (Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp head headQubit)

@@ -183,7 +183,7 @@ private lemma checked_recovery {kind : ProblemKind} (width : Nat) :
     RawRecovery.Native.checkedRecoveryActiveSpace kind width =
       SpacePool.ofShape (.bits (8 * width + 9 * signedWidth width + 9)) := by
   rw [RawRecovery.Native.checkedRecoveryActiveSpace, checked_active]
-  simp only [RawRecovery.Native.selectedRecoveryScratchSpace, if_true,
+  simp only [RawRecovery.Native.selectedRecoveryScratchSpace, ite_true,
     NormalizedRecovery.Native.recoveryScratchSpace_eq_bits]
   ext axis
   cases axis with

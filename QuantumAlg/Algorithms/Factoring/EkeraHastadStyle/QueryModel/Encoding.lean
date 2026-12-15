@@ -95,19 +95,19 @@ lemma pairBornProbability_encoding_independent
   apply Finset.sum_congr rfl
   intro b _bMember
   by_cases equal : unit = ShortDLP.oracleValue g x a.val b.val
-  · rw [if_pos (congrArg
+  · rw [ite_eq_left (congrArg
         (ShortDLP.encodeUnit
           (params := { m := m, ell := ell, workspaceBits := leftBits })
           leftEncoding) equal),
-      if_pos (congrArg
+      ite_eq_left (congrArg
         (ShortDLP.encodeUnit
           (params := { m := m, ell := ell, workspaceBits := rightBits })
           rightEncoding) equal)]
-  · rw [if_neg (fun encoded => equal
+  · rw [ite_eq_right (fun encoded => equal
         (ShortDLP.encodeUnit_injective
           (params := { m := m, ell := ell, workspaceBits := leftBits })
           leftEncoding encoded)),
-      if_neg (fun encoded => equal
+      ite_eq_right (fun encoded => equal
         (ShortDLP.encodeUnit_injective
           (params := { m := m, ell := ell, workspaceBits := rightBits })
           rightEncoding encoded))]

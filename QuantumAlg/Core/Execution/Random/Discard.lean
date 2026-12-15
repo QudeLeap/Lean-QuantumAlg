@@ -35,10 +35,10 @@ lemma uniformChoice_map_fst {C : Type} [Fintype C] [DecidableEq C] {R : Register
   apply DensityOperator.ext
   rw [ExecutionState.mapClassical_block_matrix, Fintype.sum_prod_type]
   rw [Finset.sum_eq_single result]
-  · simp only [uniformChoice_block_matrix, if_true]
+  · simp only [uniformChoice_block_matrix, ite_true]
     rw [← Finset.sum_smul, coefficient, one_smul]
   · intro other _ different
-    simp only [if_neg different, Finset.sum_const_zero]
+    simp only [ite_eq_right different, Finset.sum_const_zero]
   · intro absent
     exact False.elim (absent (Finset.mem_univ result))
 

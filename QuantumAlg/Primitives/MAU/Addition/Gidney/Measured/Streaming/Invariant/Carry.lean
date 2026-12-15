@@ -30,7 +30,7 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data} {width : Nat}
 lemma prefixInvariant_incoming_helper {count : Nat}
     (invariant : layout.PrefixInvariant constant initial current count) :
     (layout.carryHelper count).get current = layout.carryInto constant initial count := by
-  rw [carryHelper, invariant.clean, if_pos rfl]
+  rw [carryHelper, invariant.clean, ite_eq_left rfl]
 
 /-- The next untouched source bit still has only the original selected offset xor. -/
 lemma prefixInvariant_source (index : Fin (width - 1))
@@ -38,7 +38,7 @@ lemma prefixInvariant_source (index : Fin (width - 1))
     (layout.target ⟨index.val, by omega⟩).get current =
       ((layout.target ⟨index.val, by omega⟩).get initial ^^
         (constant.getLsbD index.val && layout.control.get initial)) := by
-  rw [invariant.target, if_neg (Nat.lt_irrefl index.val), Bool.xor_false]
+  rw [invariant.target, ite_eq_right (Nat.lt_irrefl index.val), Bool.xor_false]
 
 /-- Before the final high-target row, the next actual helper starts at physical zero. -/
 lemma prefixInvariant_next_zero (wide : 2 ≤ width) (index : Fin (width - 1))
@@ -46,7 +46,7 @@ lemma prefixInvariant_next_zero (wide : 2 ≤ width) (index : Fin (width - 1))
     (invariant : layout.PrefixInvariant constant initial current index.val) :
     (layout.nextCarry wide index).get current = false := by
   have different : (index.val + 1) % 2 ≠ index.val % 2 := by omega
-  rw [nextCarry, if_pos nonfinal, carryHelper, invariant.clean, if_neg different]
+  rw [nextCarry, ite_eq_left nonfinal, carryHelper, invariant.clean, ite_eq_right different]
 
 /-- The complete actual nonfinal row computes the next original arithmetic carry. -/
 lemma prefixInvariant_next_carry (wide : 2 ≤ width) (index : Fin (width - 1))
@@ -65,9 +65,9 @@ lemma prefixInvariant_next_carry (wide : 2 ≤ width) (index : Fin (width - 1))
       (layout.carryInto constant initial index.val ^^
         (constant.getLsbD index.val && layout.control.get initial)) := by
     by_cases first : index.val = 0
-    · rw [if_pos first, first]
+    · rw [ite_eq_left first, first]
       simp only [carryInto, Nat.BinaryArithmetic.natAddCarry, Bool.false_xor]
-    · rw [if_neg first]
+    · rw [ite_eq_right first]
   rw [firstChoice, carry_eq_affine_toffoli]
   exact (carryInto_succ layout constant initial index.val (by omega)).symm
 

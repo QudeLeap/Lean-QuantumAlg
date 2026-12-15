@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Round
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Protocol
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Borrowed
@@ -32,9 +34,9 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 variable (ctx : RuntimeCtx .quantum) {N : Nat}
   (model : NumberTheory.Factoring.SemiprimeFactorModel N)
-  (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+  (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
   (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-  (separated : NativeFactorScan.Separated cells result)
+  (separated : LegacyScan.Separated cells result)
 
 include separated in
 /-- The actual joint initial/output distribution attains the original one-attempt threshold. -/
@@ -54,7 +56,7 @@ lemma relational_success {Reference : Register}
       (BasisSeeded.oracleInput_of_local_support (model := executionModel N)
         ctx.quantumLayout.zeroLabel original admitted.1) id (fun entry => (entry.2, entry.1))
   have enteredSound : ∀ record, 0 < (entered.block record).mass →
-      SoundLatch model (NativeFactorScan.latchValue cells record.1) := by
+      SoundLatch model (LegacyScan.latchValue cells record.1) := by
     intro record positive
     obtain ⟨previous, same, present⟩ :=
       (ExecutionState.mapClassical_block_mass_pos_iff original.state
@@ -130,6 +132,7 @@ lemma shorDeclared_round_solves (input : Input N)
       (Completion.code ctx N input sameWires cells result)
       Resource.Event.quantumDuration (completionEnvelope N) path
       (Completion.code_pool_le ctx N input sameWires cells result path)
+  · exact Completion.code_size_le ctx N input sameWires cells result
 
 end
 

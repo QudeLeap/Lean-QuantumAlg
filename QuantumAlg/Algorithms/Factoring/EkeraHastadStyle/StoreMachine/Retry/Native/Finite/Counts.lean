@@ -6,10 +6,11 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Events
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Counts
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Counts
-import Mathlib.Algebra.Order.BigOperators.Group.Multiset
+import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 
 /-!
 # Closed scalar counts for the complete native finite retry
@@ -94,15 +95,10 @@ lemma eventCountBound_le_scalar (N totalRounds : Nat) :
 private lemma sampler_classicalWeight_le (N : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       (ShorStyle.Canonical.Sampler.Retained.nativeEnvelope RuntimeRound.model N) ≤
-      44 * modulusBits N + 163 := by
-  have weighted := Multiset.sum_map_le_sum_map Resource.Event.classicalOperationWeight
-    (fun _ : Resource.Event RuntimeRound.model => 1)
-    (s := ShorStyle.Canonical.Sampler.Retained.nativeEnvelope RuntimeRound.model N)
-    (fun event _ => by cases event <;> simp [Resource.Event.classicalOperationWeight])
-  simpa only [ResourcePool.weightedCount, Multiset.map_const',
-    Multiset.sum_replicate,
-    Nat.nsmul_eq_mul, Nat.mul_one,
-    ShorStyle.Canonical.Sampler.Retained.samplerRetainedEnvelope_card, modulusBits] using weighted
+      44 * modulusBits N + 163 :=
+  (ResourcePool.classical_weight_le_card
+    (ShorStyle.Canonical.Sampler.Retained.nativeEnvelope RuntimeRound.model N)).trans_eq
+      (ShorStyle.Canonical.Sampler.Retained.samplerRetainedEnvelope_card RuntimeRound.model N)
 
 /-- Every repeated classical instruction obeys the closed scalar ceiling for every batch count. -/
 lemma classicalOperationBound_le_scalar (N totalRounds : Nat) :

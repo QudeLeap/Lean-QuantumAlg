@@ -81,9 +81,9 @@ lemma withSpectator_binaryMatrix {width : Nat} (U : UnitaryOperator (Qubits widt
           (Finset.univ.map (spectatorPositions width)) (spectatorBasis t q y)
         then (1 : ℂ) else 0) = (if p = q then 1 else 0) := by
     by_cases same : p = q
-    · rw [if_pos ((complement_eq_iff s t p q x y).mpr same), if_pos same]
+    · rw [ite_eq_left ((complement_eq_iff s t p q x y).mpr same), ite_eq_left same]
     · have different := mt (complement_eq_iff s t p q x y).mp same
-      rw [if_neg different, if_neg same]
+      rw [ite_eq_right different, ite_eq_right same]
   rw [indicator]
   simp only [UnitaryOperator.coe_reindex, Matrix.reindex_apply, Matrix.submatrix_apply,
     Equiv.symm_symm, Equiv.apply_symm_apply, UnitaryOperator.coe_controlledQubits,

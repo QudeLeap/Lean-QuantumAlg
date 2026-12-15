@@ -97,7 +97,7 @@ lemma productGateStr_one :
     simp [productGateStr, Matrix.one_apply]
   · have hne : ∃ j, x j ≠ y j := Function.ne_iff.mp hxy
     obtain ⟨j, hj⟩ := hne
-    rw [productGateStr, Matrix.of_apply, Matrix.one_apply, if_neg hxy]
+    rw [productGateStr, Matrix.of_apply, Matrix.one_apply, ite_eq_right hxy]
     exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj])
 
 lemma productGate_one :
@@ -130,8 +130,8 @@ lemma singleSiteGate_pauli (j : Fin n) (a : Fin 4) :
   simp only [Matrix.submatrix_apply, singleSiteGateStr, productGateStr, pauliStr, Matrix.of_apply]
   refine Finset.prod_congr rfl fun k _ => ?_
   by_cases hkj : k = j
-  · rw [if_pos hkj, hkj, siteP_same]
-  · rw [if_neg hkj, siteP_ne a hkj, pauli1_zero]
+  · rw [ite_eq_left hkj, hkj, siteP_same]
+  · rw [ite_eq_right hkj, siteP_ne a hkj, pauli1_zero]
 
 /-- Split product-function data into the distinguished site and all remaining sites. -/
 noncomputable def piAtEquiv (j : Fin n) (α : Type*) :
@@ -184,9 +184,9 @@ lemma singleSiteGate_apply (j : Fin n) (M : Matrix (Fin 2) (Fin 2) ℂ)
         (finFunctionFinEquiv.symm p k) (finFunctionFinEquiv.symm q k))
       (Finset.mem_univ j)]
   congr 1
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
   · refine Finset.prod_congr rfl fun k hk => ?_
-    rw [if_neg (Finset.ne_of_mem_erase hk)]
+    rw [ite_eq_right (Finset.ne_of_mem_erase hk)]
 
 lemma singleSiteGate_smul (j : Fin n) (c : ℂ) (M : Matrix (Fin 2) (Fin 2) ℂ) :
     singleSiteGate j (c • M) = c • singleSiteGate j M := by
@@ -257,7 +257,7 @@ lemma productGate_conj_singleSite (U : Fin n → Matrix (Fin 2) (Fin 2) ℂ)
   by_cases hkj : k = j
   · subst hkj
     simp
-  · rw [if_neg hkj, if_neg hkj]
+  · rw [ite_eq_right hkj, ite_eq_right hkj]
     simp [mul_eq_one_comm.mp (hunit k)]
 
 lemma doubledConj_product_singleSite

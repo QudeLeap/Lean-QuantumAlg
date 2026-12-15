@@ -86,7 +86,7 @@ lemma run_decoded_none (specification : Input N) (totalRounds : Nat)
         NativeRetrySelection.decodeFactor none = _
       rw [NativeRetryEmpty.run_outputDistribution, PMF.pure_map]
       change (PMF.pure (none : Option Nat)) none = _
-      simp only [PMF.pure_apply, if_true, pow_zero]
+      simp only [PMF.pure_apply, ite_true, pow_zero]
   | succ count =>
       exact NativeRetrySelection.run_decoded_none base noQuantum specification count input
 

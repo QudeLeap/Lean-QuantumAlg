@@ -79,15 +79,16 @@ public lemma complex_complete_execution (m n : Nat) {L : Nat}
           ExactBlockEncoding (Execution.Selected.complexAncillas m L) n V
             ((1 / 4 : ℂ) • polynomialOperator P A) ∧
           word.binaryMatrix (UnitarySource.interpretation U true true false) = V := by
-  obtain ⟨word, semantic, cost, depth, gates, toffoli⟩ :=
-    Execution.Selected.exists_complex_target_execution m n P degree bounded
+  obtain ⟨word, semantic, cost, depth, gates, toffoli, staticSize⟩ :=
+    Execution.Selected.exists_complex_target_execution_with_size m n P degree bounded
   have width := Execution.Selected.complexTarget_width m L
   have lower : m ≤ Execution.Selected.complexAncillas m L := by
     rw [width]; split_ifs <;> omega
   have upper : Execution.Selected.complexAncillas m L ≤ m + 3 := by
     rw [width]; split_ifs <;> omega
-  refine ⟨word, lower, upper, ?_, cost, ?_, toffoli, ?_, ?_, ?_, ?_, ?_⟩
-  · exact word_solves m n P degree bounded word semantic cost depth
+  have literalCost := cost.trans (literalEvents m n P degree bounded).symm
+  refine ⟨word, lower, upper, ?_, literalCost, ?_, toffoli, ?_, ?_, ?_, ?_, ?_⟩
+  · exact word_solves m n P degree bounded word semantic cost depth staticSize
   · simpa only [Gate.Toffoli.nativeGateCount, toffoli, Nat.add_zero] using gates
   · rw [cost]
     exact Execution.complexBudget_source_queries m n L

@@ -43,7 +43,7 @@ lemma modularWord_label_injective_clean (layout : Layout encoding width) (wide :
     (same : wordLabel (layout.modularWord wide modulus constant) first =
       wordLabel (layout.modularWord wide modulus constant) second) : first = second := by
   by_cases zero : constant = 0
-  · rw [modularWord, if_pos zero] at same
+  · rw [modularWord, ite_eq_left zero] at same
     exact same
   · rw [modularWord_label_stages layout wide modulus constant zero first,
       modularWord_label_stages layout wide modulus constant zero second] at same

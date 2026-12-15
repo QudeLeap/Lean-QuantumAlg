@@ -68,13 +68,13 @@ private lemma source_coefficient (width : Nat) (state : Registers width)
     ((layout width).source.bit (coefficientIndex width index)).get state =
       state.coefficientLength.getMsbD index.val := by
   have initial : (coefficientIndex width index).val < width.size := index.isLt
-  rw [layout_source_get, sourceBit_get, if_pos initial]
+  rw [layout_source_get, sourceBit_get, ite_eq_left initial]
   rfl
 
 private lemma pattern_coefficient (width : Nat) (selected : Key width) (index : Fin width.size) :
     pattern selected (coefficientIndex width index) = selected.1.getMsbD index.val := by
   have initial : (coefficientIndex width index).val < width.size := index.isLt
-  rw [pattern, if_pos initial]
+  rw [pattern, ite_eq_left initial]
   rfl
 
 private lemma source_quotient (width : Nat) (state : Registers width) (index : Fin width.size) :
@@ -87,7 +87,7 @@ private lemma source_quotient (width : Nat) (state : Registers width) (index : F
     change width.size + index.val < 2 * width.size
     have within := index.isLt
     omega
-  rw [layout_source_get, sourceBit_get, if_neg notInitial, if_pos second]
+  rw [layout_source_get, sourceBit_get, ite_eq_right notInitial, ite_eq_left second]
   change state.quotientLength.getMsbD (width.size + index.val - width.size) = _
   rw [Nat.add_sub_cancel_left]
 
@@ -100,7 +100,7 @@ private lemma pattern_quotient (width : Nat) (selected : Key width) (index : Fin
     change width.size + index.val < 2 * width.size
     have within := index.isLt
     omega
-  rw [pattern, if_neg notInitial, if_pos second]
+  rw [pattern, ite_eq_right notInitial, ite_eq_left second]
   change selected.2.1.getMsbD (width.size + index.val - width.size) = _
   rw [Nat.add_sub_cancel_left]
 
@@ -112,7 +112,7 @@ private lemma source_first (width : Nat) (state : Registers width) :
     omega
   have notSecond : ¬(firstIndex width).val < 2 * width.size := Nat.lt_irrefl _
   have first : (firstIndex width).val = 2 * width.size := rfl
-  rw [if_neg notInitial, if_neg notSecond, if_pos first]
+  rw [ite_eq_right notInitial, ite_eq_right notSecond, ite_eq_left first]
 
 private lemma pattern_first (width : Nat) (selected : Key width) :
     pattern selected (firstIndex width) = selected.2.2 := by
@@ -121,7 +121,7 @@ private lemma pattern_first (width : Nat) (selected : Key width) :
     omega
   have notSecond : ¬(firstIndex width).val < 2 * width.size := Nat.lt_irrefl _
   have first : (firstIndex width).val = 2 * width.size := rfl
-  rw [pattern, if_neg notInitial, if_neg notSecond, if_pos first]
+  rw [pattern, ite_eq_right notInitial, ite_eq_right notSecond, ite_eq_left first]
 
 private lemma source_second (width : Nat) (state : Registers width) :
     ((layout width).source.bit (secondIndex width)).get state = state.flags.second := by
@@ -135,7 +135,7 @@ private lemma source_second (width : Nat) (state : Registers width) :
   have notFirst : (secondIndex width).val ≠ 2 * width.size := by
     change 2 * width.size + 1 ≠ 2 * width.size
     omega
-  rw [if_neg notInitial, if_neg notSecond, if_neg notFirst]
+  rw [ite_eq_right notInitial, ite_eq_right notSecond, ite_eq_right notFirst]
 
 private lemma pattern_second (width : Nat) (selected : Key width) :
     pattern selected (secondIndex width) = !selected.2.2 := by
@@ -148,7 +148,7 @@ private lemma pattern_second (width : Nat) (selected : Key width) :
   have notFirst : (secondIndex width).val ≠ 2 * width.size := by
     change 2 * width.size + 1 ≠ 2 * width.size
     omega
-  rw [pattern, if_neg notInitial, if_neg notSecond, if_neg notFirst]
+  rw [pattern, ite_eq_right notInitial, ite_eq_right notSecond, ite_eq_right notFirst]
 
 /-- The native bit-equality predicate is exactly equality of both complete lengths and phases. -/
 lemma matches_fields_iff (width : Nat) (selected : Key width) (state : Registers width) :

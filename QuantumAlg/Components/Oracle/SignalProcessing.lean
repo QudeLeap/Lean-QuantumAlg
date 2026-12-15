@@ -238,13 +238,13 @@ lemma diagonalScalarDilationOp_mem_unitaryGroup {ι : Type*}
       rw [Finset.sum_eq_single r.2]
       · unfold diagonalScalarDilationOp
         rw [Matrix.star_apply]
-        rw [Matrix.of_apply, Matrix.of_apply, if_pos rfl, if_pos hsr]
+        rw [Matrix.of_apply, Matrix.of_apply, ite_eq_left rfl, ite_eq_left hsr]
         rw [hsr]
         rw [Matrix.star_apply]
       · intro y _ hy
         have hyr : ¬r.2 = y := fun h => hy h.symm
         unfold diagonalScalarDilationOp
-        rw [Matrix.of_apply, if_neg hyr, zero_mul]
+        rw [Matrix.of_apply, ite_eq_right hyr, zero_mul]
       · intro hmissing
         exact False.elim (hmissing (Finset.mem_univ r.2))
     have hone :
@@ -271,10 +271,10 @@ lemma diagonalScalarDilationOp_mem_unitaryGroup {ι : Type*}
       · have hsy : ¬s.2 = y := fun h => hrs (hyr.trans h.symm)
         unfold diagonalScalarDilationOp
         rw [Matrix.star_apply]
-        rw [Matrix.of_apply, Matrix.of_apply, if_pos hyr, if_neg hsy,
+        rw [Matrix.of_apply, Matrix.of_apply, ite_eq_left hyr, ite_eq_right hsy,
           star_zero, mul_zero]
       · unfold diagonalScalarDilationOp
-        rw [Matrix.of_apply, if_neg hyr, zero_mul]
+        rw [Matrix.of_apply, ite_eq_right hyr, zero_mul]
 
 /-- Reindexing both axes by one equivalence preserves unitarity. -/
 lemma reindex_mem_unitaryGroup {ι κ : Type*}

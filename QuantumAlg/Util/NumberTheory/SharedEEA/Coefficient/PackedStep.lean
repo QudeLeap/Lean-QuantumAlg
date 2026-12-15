@@ -136,8 +136,8 @@ lemma original_digit (state : IterationState) (modulus count : Nat)
         CoefficientPhase.lowBit (CoefficientWindow.current state count).remaining := by
   have inTail : work1RemainderWidth state modulus count <
       (state.quotient.size - count) + work1RemainderWidth state modulus count := by omega
-  rw [WordPacking.packWork1, BitVec.getLsbD_append, if_pos inTail,
-    BitVec.getLsbD_append, if_neg (Nat.lt_irrefl _), Nat.sub_self]
+  rw [WordPacking.packWork1, BitVec.getLsbD_append, ite_eq_left inTail,
+    BitVec.getLsbD_append, ite_eq_right (Nat.lt_irrefl _), Nat.sub_self]
   change (CoefficientWindow.current state count).remaining.testBit 0 = _
   exact Nat.testBit_zero _
 

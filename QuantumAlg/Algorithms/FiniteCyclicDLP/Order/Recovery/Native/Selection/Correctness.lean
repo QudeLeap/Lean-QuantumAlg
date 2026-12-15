@@ -227,7 +227,7 @@ private lemma selected_initialized {width : Nat}
                   simp only [selectorRefs, Cells.head, Cells.tail,
                     FirstAccepted.selectedOption, FirstAccepted.cellRead,
                     initialized.2.2.2.1, CShape.initialValue, CShape.Value.toBool,
-                    Bool.false_eq_true, if_false]
+                    Bool.false_eq_true, ite_false]
 
 private lemma pack_store {width : Nat}
     (refs : FirstAccepted.Refs ctx width)
@@ -241,7 +241,7 @@ private lemma pack_store {width : Nat}
   | bit accepted =>
       cases accepted <;>
         simp only [FirstAccepted.selectedOption, value, CShape.Value.toBool,
-          optionValue, CShape.packOption, Bool.false_eq_true, eq_self, if_false, if_true]
+          optionValue, CShape.packOption, Bool.false_eq_true, eq_self, ite_false, ite_true]
 
 private def packStep (P : KnownOrderProblem G) {width : Nat}
     (refs : FirstAccepted.Refs ctx width)

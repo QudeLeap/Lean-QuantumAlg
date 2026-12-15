@@ -117,18 +117,18 @@ lemma hrsOneDirty_native_bounds (width : Nat) (constant : Fin (2 ^ width)) :
       rcases high with ⟨hx, hc, ht⟩
       rcases carry with ⟨cx, cc, ct⟩
       constructor
-      · rw [hrsOneDirty_native_count, if_neg base, hrsRecursiveBridge_x_count]
+      · rw [hrsOneDirty_native_count, ite_eq_right base, hrsRecursiveBridge_x_count]
         conv_rhs => rw [oneDirtyXBound]
-        simp only [dif_neg base]
+        simp only [dite_eq_right base]
         omega
       constructor
-      · rw [hrsOneDirty_native_count, if_neg base, hrsRecursiveBridge_cnot_count]
+      · rw [hrsOneDirty_native_count, ite_eq_right base, hrsRecursiveBridge_cnot_count]
         conv_rhs => rw [oneDirtyCnotBound]
-        simp only [dif_neg base]
+        simp only [dite_eq_right base]
         omega
-      · rw [hrsOneDirty_native_count, if_neg base, hrsRecursiveBridge_toffoli_count]
+      · rw [hrsOneDirty_native_count, ite_eq_right base, hrsRecursiveBridge_toffoli_count]
         conv_rhs => rw [oneDirtyToffoliBound]
-        simp only [dif_neg base]
+        simp only [dite_eq_right base]
         omega
 
 /-- The three independent carry allowances fit the existing linear event envelope. -/
@@ -157,7 +157,7 @@ lemma hrsOneDirty_bounds_sum_le (width : Nat) :
     have total := hrsSplit_width_sum w
     conv_lhs =>
       rw [oneDirtyXBound, oneDirtyCnotBound, oneDirtyToffoliBound]
-    simp only [dif_neg base]
+    simp only [dite_eq_right base]
     omega
 
 end QuantumAlg.MAU.Addition.HRS

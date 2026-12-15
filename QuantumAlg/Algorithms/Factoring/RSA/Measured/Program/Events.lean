@@ -12,7 +12,8 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Resources
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Resources
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Accounting
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Budget
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Resources
 
 /-!
@@ -159,17 +160,11 @@ private lemma events_member_pool_le (input : Input N) (large : 5 ≤ arithmeticB
     (path : (member base noQuantum N input count batch index).Path) :
     (member base noQuantum N input count batch index).resourcePool path ≤
       roundEventBudget (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N := by
-  have bounded := ShortDLP.CompiledMAU.Recycling.Measured.Round.measuredRound_events
-    (Recycling.ClassicalFrame.context base N count)
-    (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-    (FirstAccepted.cellRead (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.parameterRef base N count batch)))
-    (measuredRSA_arithmeticBits_atLeastTwo input) large (modulusWord N)
-    (by rw [measuredRSA_modulusWord_toNat]; have nontrivial := input.modulus_gt_one; omega)
-    (measuredRSA_modulusWord_lowBit odd) (parameterGenerator N) (parameterTargetWord N)
-    (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.packedRef base N count batch index)) path
+  have positive : 0 < (modulusWord N).toNat := by
+    rw [measuredRSA_modulusWord_toNat]
+    exact Nat.zero_lt_of_lt input.modulus_gt_one
+  have bounded := ProductDispatch.Member.events base noQuantum N count input batch index
+    large positive (measuredRSA_modulusWord_lowBit odd) path
   exact bounded.trans_eq (congrArg
     (ShortDLP.CompiledMAU.Recycling.Measured.Round.eventBudget
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N))

@@ -168,8 +168,8 @@ lemma leadingQubitWeight_ket0_tensor_add_ket1_tensor {n : ℕ}
     Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg ‖α i‖)]
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [PiLp.add_apply, HilbertVector.tensor_apply_prod, HilbertVector.tensor_apply_prod,
-    ket0, ket1, ket_apply, ket_apply, if_pos rfl,
-    if_neg (show (0 : Fin (2 ^ 1)) ≠ 1 by decide), one_mul, zero_mul,
+    ket0, ket1, ket_apply, ket_apply, ite_eq_left rfl,
+    ite_eq_right (show (0 : Fin (2 ^ 1)) ≠ 1 by decide), one_mul, zero_mul,
     add_zero]
 
 /-- The leading-`1` weight of `|0> ⊗ alpha + |1> ⊗ beta` is `‖beta‖^2`. -/
@@ -183,8 +183,8 @@ lemma leadingQubitWeight_one_ket0_tensor_add_ket1_tensor {n : ℕ}
     Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg ‖β i‖)]
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [PiLp.add_apply, HilbertVector.tensor_apply_prod, HilbertVector.tensor_apply_prod,
-    ket0, ket1, ket_apply, ket_apply, if_pos rfl,
-    if_neg (show (1 : Fin (2 ^ 1)) ≠ 0 by decide), one_mul, zero_mul,
+    ket0, ket1, ket_apply, ket_apply, ite_eq_left rfl,
+    ite_eq_right (show (1 : Fin (2 ^ 1)) ≠ 0 by decide), one_mul, zero_mul,
     zero_add]
 
 end

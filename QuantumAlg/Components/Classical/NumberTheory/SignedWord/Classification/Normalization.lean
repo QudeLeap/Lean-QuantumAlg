@@ -106,15 +106,14 @@ lemma selectMagnitude_borrowedRestored (raw : CInputRef ctx (.unsignedWord width
     (selectMagnitude (model := model) raw negative work).BorrowedRestored Reference state
       ((selectMagnitude (model := model) raw negative work).execute environment
         Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment)
-  intro value _history _ current
-  cases value with
-  | bit flag =>
-      cases flag
-      · exact Circuit.borrowedRestored_classical (environment := environment) _ current
-      · exact Circuit.borrowedRestored_seq (environment := environment) _ _ current
-          (Circuit.borrowedRestored_classical (environment := environment) _ current)
-          (Circuit.borrowedRestored_classical (environment := environment) _ _)
+  exact Circuit.borrowedRestored_conditional (fun store => (store.read negative).toBool)
+    (magnitudeArm (model := model) raw work (.bit true))
+    (magnitudeArm (model := model) raw work (.bit false)) environment Reference
+    (fun {_} _ current => Circuit.borrowedRestored_seq (environment := environment) _ _ current
+      (Circuit.borrowedRestored_classical (environment := environment) _ current)
+      (Circuit.borrowedRestored_classical (environment := environment) _ _))
+    (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment) _ current)
+    state
 
 /-- Sign classification and selected magnitude jointly restore every borrowed correlation. -/
 lemma normalizeMagnitude_borrowedRestored (raw : CInputRef ctx (.unsignedWord width))
@@ -133,8 +132,8 @@ lemma normalizeMagnitude_events (raw : CInputRef ctx (.unsignedWord width))
     (negative : CWriteRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
     (path : (normalizeMagnitude (model := model) raw negative work).Path) :
     (normalizeMagnitude (model := model) raw negative work).eventTrace path =
-      signTrace (model := model) width ++ magnitudeTrace (model := model) width path.2.1.toBool :=
-        by
+      signTrace (model := model) width ++ magnitudeTrace (model := model) width
+        (magnitudeNegative (model := model) raw (writeInput negative) work path.2) := by
   change (classifySign (model := model) raw negative).eventTrace path.1 ++
     (selectMagnitude (model := model) raw (writeInput negative) work).eventTrace path.2 = _
   rw [classifySign_events, selectMagnitude_events]
@@ -149,19 +148,19 @@ lemma normalizeMagnitude_actualEvents (raw : CInputRef ctx (.unsignedWord width)
           (store.read raw)) := by
   rw [normalizeMagnitude_events]
   change signTrace (model := model) width ++ magnitudeTrace (model := model) width
-    ((signStore raw negative store).read (writeInput negative)).toBool = _
-  rw [rawWord_classifySign_correct]
+    (magnitudeNegative (model := model) raw (writeInput negative) work
+      (magnitudeStep (model := model) raw (writeInput negative) work
+        (signStore raw negative store)).2) = _
+  rw [magnitudeStep_negative, rawWord_classifySign_correct]
 
 /-- Unit native durations retain the dependence from sign write to selected arithmetic. -/
 lemma normalizeMagnitude_depth_le (raw : CInputRef ctx (.unsignedWord width))
     (negative : CWriteRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
     (path : (normalizeMagnitude (model := model) raw negative work).Path) :
     (normalizeMagnitude (model := model) raw negative work).depth (fun _ => 1) path ≤ 3 := by
-  rcases path with ⟨signRecord, flag, armRecord⟩
-  cases flag with
-  | bit flag =>
-      cases width <;> cases flag
-      all_goals first | exact (by decide : 2 ≤ 3) | exact (by decide : 3 ≤ 3)
+  rcases path with ⟨signRecord, armRecord⟩
+  cases armRecord <;> cases width
+  all_goals first | exact (by decide : 2 ≤ 3) | exact (by decide : 3 ≤ 3)
 
 /-- The complete real normalization uses at most three native classical instructions. -/
 lemma normalizeMagnitude_eventCount_le (raw : CInputRef ctx (.unsignedWord width))
@@ -178,10 +177,10 @@ lemma normalizeMagnitude_visited (raw : CInputRef ctx (.unsignedWord width))
     (negative : CWriteRef ctx .bit) (work : CWriteRef ctx (.unsignedWord width))
     (path : (normalizeMagnitude (model := model) raw negative work).Path) :
     (normalizeMagnitude (model := model) raw negative work).visitedContexts path =
-      if path.2.1.toBool then [ctx, ctx, ctx] else [ctx, ctx] := by
-  rcases path with ⟨signRecord, flag, armRecord⟩
-  cases flag with
-  | bit flag => cases width <;> cases flag <;> rfl
+      if magnitudeNegative (model := model) raw (writeInput negative) work path.2 then
+        [ctx, ctx, ctx] else [ctx, ctx] := by
+  rcases path with ⟨signRecord, armRecord⟩
+  cases armRecord <;> cases width <;> rfl
 
 /-- Resident space includes both output cells and every pre-existing quantum dimension. -/
 lemma normalizeMagnitude_resident_le (raw : CInputRef ctx (.unsignedWord width))

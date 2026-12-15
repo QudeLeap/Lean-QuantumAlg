@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Decision
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Semantics
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Actual raw-gcd decision and selected signed coefficient
@@ -46,7 +47,8 @@ def checkedCoefficientSelection {model : ExecutionModel} [BitWord.Selected model
     (success : CWriteRef ctx .bit) (inverse : CWriteRef ctx (.unsignedWord width)) :
     Circuit model ctx ctx :=
   .seq (withUnitDecision (model := model) gcd success)
-    (.branch (decisionRead success) (checkedCoefficientChoice (model := model) raw modulus inverse))
+    (.ifBit (decisionRead success)
+      (SignedReduction.Native.withSignedReduction (model := model) raw modulus inverse) (.id ctx))
 
 /-- Each real branch has a complete execution record with exact success and failure behavior. -/
 lemma checkedCoefficientChoice_actualRecord {model : ExecutionModel}
@@ -131,13 +133,20 @@ lemma checkedCoefficientSelection_actualRecord {model : ExecutionModel}
             := by
   choose choiceRecord choiceEquation choiceCorrect using
     (fun value => checkedCoefficientChoice_actualRecord raw modulus inverse spec value)
-  let branch := Circuit.branch (decisionRead success) (checkedCoefficientChoice (model := model)
-    raw modulus inverse)
+  let branch := Circuit.ifBit (decisionRead success)
+    (SignedReduction.Native.withSignedReduction (model := model) raw modulus inverse) (.id ctx)
   let branchRecord : Store ctx × model.HiddenState →
       (Store ctx × model.HiddenState) × branch.Path := fun before =>
-    let value := before.1.read (decisionRead success)
-    let chosen := choiceRecord value before
-    (chosen.1, ⟨value, chosen.2⟩)
+    Circuit.conditionalClassicalStep
+      (SignedReduction.Native.withSignedReduction (model := model) raw modulus inverse) (.id ctx)
+      (choiceRecord (.bit true)) (choiceRecord (.bit false))
+      (before.1.read (decisionRead success)).toBool before
+  have branchResult (before : Store ctx × model.HiddenState) :
+      (branchRecord before).1 = (choiceRecord (before.1.read (decisionRead success)) before).1 := by
+    cases value : before.1.read (decisionRead success) with
+    | bit flag =>
+      cases flag <;>
+        simp only [branchRecord, value, CShape.Value.toBool, Circuit.conditionalClassicalStep]
   refine ⟨Circuit.sequenceRecord (withUnitDecision (model := model) gcd success) branch
     (fun before =>
       let result := withUnitDecisionStep (model := model) gcd success before.1
@@ -152,8 +161,10 @@ lemma checkedCoefficientSelection_actualRecord {model : ExecutionModel}
       exact (withUnitDecision_execute (model := model) gcd success reference initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
     · intro reference history _ initial
-      exact (Circuit.execute_branch_mapClassical (environment := environment) (decisionRead success)
-        (checkedCoefficientChoice (model := model) raw modulus inverse) choiceRecord choiceEquation
+      exact (Circuit.execute_ifBit_mapClassical (environment := environment) (decisionRead success)
+        (SignedReduction.Native.withSignedReduction (model := model) raw modulus inverse) (.id ctx)
+        (choiceRecord (.bit true)) (choiceRecord (.bit false))
+        (choiceEquation (.bit true)) (choiceEquation (.bit false))
           reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
     · exact ExecutionState.executionState_mapClassical_congr _ rfl
   · intro before
@@ -171,6 +182,7 @@ lemma checkedCoefficientSelection_actualRecord {model : ExecutionModel}
       withUnitDecision_read_other gcd success raw rawFree before.1
     have oldModulus : decided.read modulus = before.1.read modulus :=
       withUnitDecision_read_other gcd success modulus modulusFree before.1
+    simp only [Circuit.sequenceRecord, branchResult]
     change (∀ {shape : CShape} (other : CInputRef ctx shape),
       success.key ∉ other.storageKeys → inverse.key ∉ other.storageKeys →
         final.read other = before.1.read other) ∧ _

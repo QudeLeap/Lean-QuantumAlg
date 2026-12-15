@@ -133,8 +133,8 @@ lemma circuit_binaryMatrix {n : Nat} (marked : Fin (2 ^ n) → Bool) (k : Nat) :
         (1 : UnitaryOperator (Qubits (helperWidth n k))) := by
   by_cases zero : k = 0
   · subst k
-    rw [circuit, dif_pos rfl, hadamards_binaryMatrix, pow_zero, one_mul]
-  · rw [circuit, dif_neg zero,
+    rw [circuit, dite_eq_left rfl, hadamards_binaryMatrix, pow_zero, one_mul]
+  · rw [circuit, dite_eq_right zero,
       UnitaryCircuit.unitaryCircuit_binaryMatrix_seq,
       UnitaryCircuit.unitaryCircuit_binaryMatrix_iterate,
       repeated_step_binaryMatrix, hadamards_binaryMatrix]

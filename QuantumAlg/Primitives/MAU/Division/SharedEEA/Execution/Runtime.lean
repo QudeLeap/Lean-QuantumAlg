@@ -76,7 +76,7 @@ lemma divisionExecution_program_trivial_ket (modulus : Nat) (trivial : ¬1 < mod
           (PayloadPreparation.frameEncoding modulus.size
             (payloadWidth modulus.size)).width).basisEquiv.symm
           (PayloadAssembly.basisEquiv modulus.size (payloadWidth modulus.size) basis)) := by
-    rw [nativeProgram, dif_neg trivial]
+    rw [nativeProgram, dite_eq_right trivial]
     change (1 : UnitaryOperator (PayloadRuntimeFrame.source modulus.size
       (payloadWidth modulus.size)).register).apply _ = _
     exact UnitaryOperator.one_apply _
@@ -178,7 +178,7 @@ private lemma nativeProgram_prepared (modulus : Nat) (nontrivial : 1 < modulus)
             (outputBasis modulus (by omega) old))) := by
   have positive := ExecutionSpecification.divisionSpecification_positive modulus nontrivial
     (inputBasisEquiv modulus.size old) allowed
-  rw [nativeProgram, dif_pos nontrivial, outputBasis,
+  rw [nativeProgram, dite_eq_left nontrivial, outputBasis,
     divisionPayload_prepared_initial, divisionPayload_prepared_initial]
   simp only [outputOld, Equiv.apply_symm_apply]
   exact divisionExecution_nontrivial_ket (environment := environment) modulus nontrivial

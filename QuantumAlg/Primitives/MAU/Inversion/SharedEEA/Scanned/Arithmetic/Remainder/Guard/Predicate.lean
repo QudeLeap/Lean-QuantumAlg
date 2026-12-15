@@ -78,16 +78,16 @@ lemma enabled_original (width : Nat) (signed : Bool)
     state.1.flags.second at second
   cases signed with
   | false =>
-      simp only [operation, Bool.false_eq_true, if_false] at coefficient quotient divisor
-      simp only [operation, Bool.false_eq_true, if_false] at shift first second
+      simp only [operation, Bool.false_eq_true, ite_false] at coefficient quotient divisor
+      simp only [operation, Bool.false_eq_true, ite_false] at shift first second
       have sign := ArithmeticWindowPreservation.remainder_sign selected .addLow state.1 rfl
       simp only [ArithmeticGuard.remainderEnabled, ArithmeticGuard.condition,
-        ArithmeticAddress.liftSource, operation, Bool.false_eq_true, if_false,
+        ArithmeticAddress.liftSource, operation, Bool.false_eq_true, ite_false,
         coefficient, quotient, divisor, shift, first, second, sign]
   | true =>
-      simp only [operation, if_true] at coefficient quotient divisor shift first second
+      simp only [operation, ite_true] at coefficient quotient divisor shift first second
       simp only [ArithmeticGuard.remainderEnabled, ArithmeticGuard.condition,
-        ArithmeticAddress.liftSource, operation, if_true,
+        ArithmeticAddress.liftSource, operation, ite_true,
         coefficient, quotient, divisor, shift, first, second]
 
 /-- Original full arithmetic commutes with toggling only its existing original Ctrl. -/

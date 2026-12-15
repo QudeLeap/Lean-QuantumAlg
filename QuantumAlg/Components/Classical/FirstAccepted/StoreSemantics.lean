@@ -144,13 +144,13 @@ lemma firstAccepted_latches {model : ExecutionModel} [BitWord.Selected model]
   dsimp only
   rw [firstAccepted_step_store]
   by_cases taken : (decision.read (cellRead refs.take)).toBool = true
-  · rw [if_pos taken]
+  · rw [ite_eq_left taken]
     refine ⟨?_, ?_⟩
     · rw [copyAccepted, decisionTake]
       exact latch_when_taken _ _ (decisionTake.symm.trans taken)
-    · rw [← decisionTake, if_pos taken]
+    · rw [← decisionTake, ite_eq_left taken]
       exact copySelected
-  · rw [if_neg taken]
+  · rw [ite_eq_right taken]
     refine ⟨?_, ?_⟩
     · rw [decisionAccepted]
       have skipped : ((!(store.read (cellRead refs.accepted)).toBool) &&
@@ -158,7 +158,7 @@ lemma firstAccepted_latches {model : ExecutionModel} [BitWord.Selected model]
         rw [← decisionTake]
         exact taken
       exact latch_when_skipped _ _ skipped
-    · rw [← decisionTake, if_neg taken]
+    · rw [← decisionTake, ite_eq_right taken]
       exact decisionSelected
 
 end QuantumAlg.ClassicalRoutines.FirstAccepted

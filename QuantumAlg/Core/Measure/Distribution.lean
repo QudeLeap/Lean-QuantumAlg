@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Core.Measure
-import Mathlib.Data.ENNReal.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-!

@@ -9,7 +9,9 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Layout.Separation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Distribution.Weights
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Moments
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
+import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # A fresh source and sixteen reused-bank rounds retain the full joint reference law
@@ -76,10 +78,8 @@ private lemma rounds_weighted_reference
       (value : (CShape.product (.bits (residueSamplingBits N)) previousShape).Value) outcomes =>
     weight parameter value.first value.second outcomes
   let repeated := (rounds base N sameWires originalCells).execute environment Reference state
-  have repetitionLaw := RuntimeRepetition.shortDLP_runtimeRepetition_weighted_reference
-    (environment := environment)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N)) 16
+  have repetitionLaw := ProductDispatch.Repetition.codeFrom_weighted_reference
+    N environment 16
     (sampledContext base N) (nativeBatchReuse_sampled_wires base N sameWires)
     (parameter base N) joint (cells base N originalCells)
     (nativeBatchReuse_cells_distinct base N originalCells distinct)
@@ -87,8 +87,8 @@ private lemma rounds_weighted_reference
     state seeded jointWeight leftRef rightRef
   have jointRefs : finalInput base N joint =
       .product (finalSample base N) (callerInput base N previous) :=
-    RuntimeRepetition.liftInput_product (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-      sample earlier 16
+    ProductDispatch.Repetition.liftInput_product
+      (shortLogBits N) (tradeoffBits N) (arithmeticBits N) sample earlier 16
   have jointRead (store : Store (context base N)) :
       store.read (finalInput base N joint) =
         .product (store.read (finalSample base N)) (store.read (callerInput base N previous)) := by

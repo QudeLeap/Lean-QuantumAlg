@@ -73,7 +73,7 @@ lemma nativeScan_visit_read_other (spec : ModulusSpec modulusWidth)
     (separate : ∀ key ∈ cells.writeKeys, key ∉ other.storageKeys) (store : Store ctx) :
     (visitWithDivisionStep (model := model) spec base cells division store).1.read other =
       store.read other := by
-  unfold visitWithDivisionStep
+  unfold visitWithDivisionStep selectCandidateRecord
   rw [selection_read_other cells _ _ other separate]
   rw [nativeValidation_read_other spec base (cellRead cells.cursor.candidate) cells.zero cells.one
     cells.power cells.positive cells.valid other

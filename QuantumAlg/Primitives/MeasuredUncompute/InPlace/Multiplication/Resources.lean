@@ -211,8 +211,10 @@ private lemma body_visited (modulus : Nat) (prime : Nat.Prime modulus)
     (present : frame ∈ (body modulus prime).visitedContexts path) :
     frame = NumeratorMeasurement.context modulus.size := by
   change frame ∈ [_] ++ ((NumeratorReset.code modulus.size).visitedContexts path.2.1 ++
-    ([_] ++ ([_] ++ ([_] ++ [_])))) at present
-  rw [NumeratorReset.visited] at present
+    ([_] ++ ((NumeratorCorrection.code modulus.size
+      (InPlaceArithmetic.modulusWord modulus)).visitedContexts path.2.2.2.1 ++
+      ([_] ++ [_])))) at present
+  rw [NumeratorReset.visited, NumeratorCorrection.code_visitedContexts] at present
   simpa using present
 
 /-- Multiplication fits the same independently fixed three-word frame plus n retained cells. -/

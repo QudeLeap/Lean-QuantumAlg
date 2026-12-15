@@ -178,20 +178,20 @@ lemma physicalIndex_injective (width : Nat) :
   change physicalIndex width left.val = physicalIndex width right.val at same
   unfold physicalIndex at same
   by_cases leftFocus : left.val < clockWidth width + (width + 3) + 1
-  · rw [if_pos leftFocus] at same
+  · rw [ite_eq_left leftFocus] at same
     by_cases rightFocus : right.val < clockWidth width + (width + 3) + 1
-    · rw [if_pos rightFocus] at same
+    · rw [ite_eq_left rightFocus] at same
       exact congrArg (fun index : Fin (clockWidth width + (width + 3) + 1) => index.val)
         (focus_injective width (a₁ := ⟨left.val, leftFocus⟩) (a₂ := ⟨right.val, rightFocus⟩) same)
-    · rw [if_neg rightFocus] at same
+    · rw [ite_eq_right rightFocus] at same
       exact False.elim (focus_ne_complement width ⟨left.val, leftFocus⟩
         ⟨right.val - (clockWidth width + (width + 3) + 1), by omega⟩ same)
-  · rw [if_neg leftFocus] at same
+  · rw [ite_eq_right leftFocus] at same
     by_cases rightFocus : right.val < clockWidth width + (width + 3) + 1
-    · rw [if_pos rightFocus] at same
+    · rw [ite_eq_left rightFocus] at same
       exact False.elim (focus_ne_complement width ⟨right.val, rightFocus⟩
         ⟨left.val - (clockWidth width + (width + 3) + 1), by omega⟩ same.symm)
-    · rw [if_neg rightFocus] at same
+    · rw [ite_eq_right rightFocus] at same
       have values := congrArg
         (fun index : Fin (width + 1 + 3 * width.size + 4) => index.val)
         (complement_injective width
@@ -248,7 +248,7 @@ def wireEquiv (width : Nat) :
 lemma physicalIndex_focus (width : Nat)
     (index : Fin (clockWidth width + (width + 3) + 1)) :
     physicalIndex width index.val = ExtendedClockRegisters.physicalIndex width index.val :=
-  if_pos index.isLt
+  ite_eq_left index.isLt
 
 /-- Concrete actual-word grouping and placement for the existing generic native-body transport. -/
 def placement (width : Nat) :
@@ -292,7 +292,7 @@ lemma placement_work_bit (width : Nat) (index : Fin (width + 3))
         clockWidth width + (width + 3) + 1 := by
       have bound := index.isLt
       omega
-    rw [physicalIndex, if_pos inside,
+    rw [physicalIndex, ite_eq_left inside,
       ExtendedClockRegisters.physicalIndex_work]
   have actual := EncodedBit.FullPlacement.ofWires_read
     (groupedEncoding width) (encoding width)
@@ -339,7 +339,7 @@ lemma placement_clock_high (width : Nat) (index : Fin 2)
     have inside : selected.val < clockWidth width + (width + 3) + 1 := by
       have bound := selected.isLt
       omega
-    rw [physicalIndex, if_pos inside]
+    rw [physicalIndex, ite_eq_left inside]
     exact ExtendedClockRegisters.physicalIndex_high width index
   have actual := EncodedBit.FullPlacement.ofWires_read
     (groupedEncoding width) (encoding width)
@@ -363,7 +363,7 @@ lemma placement_clock_low (width : Nat) (index : Fin width.size)
     have inside : selected.val < clockWidth width + (width + 3) + 1 := by
       have bound := selected.isLt
       omega
-    rw [physicalIndex, if_pos inside]
+    rw [physicalIndex, ite_eq_left inside]
     exact ExtendedClockRegisters.physicalIndex_low width index
   have actual := EncodedBit.FullPlacement.ofWires_read
     (groupedEncoding width) (encoding width)
@@ -384,7 +384,7 @@ lemma placement_phase2 (width : Nat) (state : Registers width) :
     change physicalIndex width (clockWidth width + (width + 3)) = _
     have inside : clockWidth width + (width + 3) <
         clockWidth width + (width + 3) + 1 := by omega
-    rw [physicalIndex, if_pos inside]
+    rw [physicalIndex, ite_eq_left inside]
     exact ExtendedClockRegisters.physicalIndex_control width
   have actual := EncodedBit.FullPlacement.ofWires_read
     (groupedEncoding width) (encoding width)
@@ -425,10 +425,10 @@ lemma placement_main_bit (width : Nat) (index : Fin width)
     rw [mainBit_wire]
     have outside : ¬clockWidth width + (width + 3) + 1 + index.val <
         clockWidth width + (width + 3) + 1 := by omega
-    rw [physicalIndex, if_neg outside]
+    rw [physicalIndex, ite_eq_right outside]
     simp only [Nat.add_sub_cancel_left]
     have beforeMain : index.val < width := index.isLt
-    rw [complementPhysicalIndex, if_pos beforeMain]
+    rw [complementPhysicalIndex, ite_eq_left beforeMain]
     simpa only [target] using (firstWordBit_wire width ⟨index.val, by omega⟩).symm
   have actual := EncodedBit.FullPlacement.ofWires_read
     (groupedEncoding width) (encoding width)
@@ -465,10 +465,10 @@ lemma placement_last_bit (width : Nat) (state : Registers width) :
     rw [lastBit_wire]
     have outside : ¬clockWidth width + (width + 3) + 1 + width <
         clockWidth width + (width + 3) + 1 := by omega
-    rw [physicalIndex, if_neg outside]
+    rw [physicalIndex, ite_eq_right outside]
     simp only [Nat.add_sub_cancel_left]
     have notMain : ¬width < width := Nat.lt_irrefl width
-    rw [complementPhysicalIndex, if_neg notMain, if_pos rfl]
+    rw [complementPhysicalIndex, ite_eq_right notMain, ite_eq_left rfl]
     simpa only [target] using (firstWordBit_wire width ⟨width + 2, by omega⟩).symm
   have actual := EncodedBit.FullPlacement.ofWires_read
     (groupedEncoding width) (encoding width)
@@ -516,7 +516,7 @@ lemma placement_grouping_clock (width : Nat) (state : Registers width) :
         rfl
       rw [sameIndex] at read
       have source := clock_bit width index state
-      rw [if_pos high] at source
+      rw [ite_eq_left high] at source
       exact read.trans source.symm
     · let selected : Fin width.size := ⟨index.val - 2, by
         have bound := index.isLt
@@ -532,7 +532,7 @@ lemma placement_grouping_clock (width : Nat) (state : Registers width) :
         omega
       rw [sameIndex] at read
       have source := clock_bit width index state
-      rw [if_neg high] at source
+      rw [ite_eq_right high] at source
       have selectedVal : selected.val = index.val - 2 := rfl
       rw [selectedVal] at read
       exact read.trans source.symm
@@ -575,7 +575,7 @@ lemma placement_grouping_last (width : Nat) (state : Registers width) :
     have reassembled := NumberTheory.SharedEEA.WordUnloading.reassemble state.firstWord
     have indexed := congrArg
       (fun word : BitVec (width + 3) => word.getMsbD (width + 2)) reassembled
-    simpa only [BitVec.getMsbD_append, if_pos (le_refl (width + 2)),
+    simpa only [BitVec.getMsbD_append, ite_eq_left (le_refl (width + 2)),
       Nat.sub_self] using indexed
   exact actual.trans expected.symm
 
@@ -617,7 +617,7 @@ lemma placement_coefficient_bit (width : Nat) (index : Fin width.size)
     rw [coefficientBit_wire, coefficientLengthBit_wire]
     have outside : ¬clockWidth width + (width + 3) + 1 + (width + 1 + index.val) <
         clockWidth width + (width + 3) + 1 := by omega
-    rw [physicalIndex, if_neg outside]
+    rw [physicalIndex, ite_eq_right outside]
     simp only [Nat.add_sub_cancel_left]
     unfold complementPhysicalIndex
     have bound := index.isLt
@@ -662,7 +662,7 @@ lemma placement_quotient_bit (width : Nat) (index : Fin width.size)
     have outside : ¬clockWidth width + (width + 3) + 1 +
         (width + 1 + width.size + index.val) <
         clockWidth width + (width + 3) + 1 := by omega
-    rw [physicalIndex, if_neg outside]
+    rw [physicalIndex, ite_eq_right outside]
     simp only [Nat.add_sub_cancel_left]
     unfold complementPhysicalIndex
     have bound := index.isLt
@@ -709,7 +709,7 @@ lemma placement_divisor_bit (width : Nat) (index : Fin width.size)
     have outside : ¬clockWidth width + (width + 3) + 1 +
         (width + 1 + 2 * width.size + index.val) <
         clockWidth width + (width + 3) + 1 := by omega
-    rw [physicalIndex, if_neg outside]
+    rw [physicalIndex, ite_eq_right outside]
     simp only [Nat.add_sub_cancel_left]
     unfold complementPhysicalIndex
     have bound := index.isLt
@@ -769,7 +769,7 @@ private lemma retainedFlagBit_physical (width : Nat) (bit : EncodedBit flagEncod
   have outside : ¬clockWidth width + (width + 3) + 1 +
       (width + 1 + 3 * width.size + bit.wire.val) <
       clockWidth width + (width + 3) + 1 := by omega
-  rw [physicalIndex, if_neg outside]
+  rw [physicalIndex, ite_eq_right outside]
   simp only [Nat.add_sub_cancel_left]
   unfold complementPhysicalIndex
   have bound := bit.wire.isLt

@@ -34,6 +34,7 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Amplification.Model
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Events
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Time
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Accounting.Event
 import QuantumAlg.Util.Nat.ChooseTwo
@@ -112,7 +113,7 @@ public lemma source_initialized (I : ECDLPInstance E) (A : Canonical.Access I)
 /-- The exact local repeat count selected by the actual public algorithm. -/
 public abbrev repetitionCount (I : ECDLPInstance E) (η : Real) : Nat := realRepetitionCount I η
 
-/-- The field and sample widths are exactly the reviewed real logarithmic ceilings. -/
+/-- The field and sample widths equal the stated real logarithmic ceilings. -/
 public lemma ecdlpReal_widths (I : ECDLPInstance E) :
     fieldWidth E = ⌈Real.logb 2 p⌉₊ ∧
       scalarWidth I = ⌈Real.logb 2 (12 * I.subgroupOrder : Nat)⌉₊ := by
@@ -122,7 +123,7 @@ public lemma ecdlpReal_widths (I : ECDLPInstance E) :
   rw [field, scalar]
   exact ⟨rfl, rfl⟩
 
-/-- The original scalar allowance has the reviewed explicit logarithmic qubit count. -/
+/-- The scalar qubit allowance equals the stated explicit logarithmic expression. -/
 public lemma ecdlpReal_qubits_closed (I : ECDLPInstance E) :
     Scalar.qubits (fieldWidth E) (scalarWidth I) =
       2 * ⌈Real.logb 2 (12 * I.subgroupOrder : Nat)⌉₊ + 2 * ⌈Real.logb 2 p⌉₊ + 1 := by
@@ -130,7 +131,7 @@ public lemma ecdlpReal_qubits_closed (I : ECDLPInstance E) :
   unfold Scalar.qubits
   omega
 
-/-- Prime order gives the reviewed selected-family floor inside the direct logarithmic count. -/
+/-- Prime order yields the selected-event success floor in the logarithmic repeat count. -/
 public lemma ecdlpReal_repetitionCount_eq (I : ECDLPInstance E) (η : Real) :
     repetitionCount I η =
       ⌈Real.log η / Real.log (1 - (I.subgroupOrder : Real) * (I.subgroupOrder - 1) /
@@ -209,15 +210,7 @@ public lemma algorithm_sevenCoordinates (I : ECDLPInstance E)
     rw [real_single_closed] at ceiling
     exact ((ResourcePool.le_iff_count.mp pool) (.gate .singleQubit)).trans ceiling
   · apply (Circuit.quantumTime_le_unitDepth _ _).trans
-    have depth := Circuit.depth_le_weightedCount_of_pool_le
-      (code I expansion nontrivial (repetitionCount I η)) (fun _ => 1)
-      (eventBudget I expansion nontrivial (repetitionCount I η)) path pool
-    have ceiling : ResourcePool.weightedCount (fun _ => 1)
-        (eventBudget I expansion nontrivial (repetitionCount I η)) ≤
-        Scalar.wholeRunEvents (fieldWidth E) (scalarWidth I) (repetitionCount I η) := by
-      simpa [ResourcePool.weightedCount, Multiset.map_const'] using
-        whole_budget_events_scalar I expansion nontrivial (repetitionCount I η)
-    exact depth.trans ceiling
+    exact code_wholeRunDepth_scalar I expansion nontrivial (repetitionCount I η) path
   · exact ((resident .classicalBits).trans (whole_memory_classical_scalar I).1).trans_eq
       (real_resident_closed _ _)
   · have ceiling := whole_budget_classical_scalar I expansion nontrivial (repetitionCount I η)
@@ -244,17 +237,6 @@ noncomputable section
 
 /-! Closed complete-run time ceilings for the independent problem.
 The unit-event allowance conservatively bounds canonical quantum time. -/
-
-private lemma quantumWeight_le_card {model : ExecutionModel}
-    (pool : ResourcePool model) :
-    ResourcePool.weightedCount Resource.Event.quantumDuration pool ≤ pool.card := by
-  induction pool using Multiset.induction_on with
-  | empty => simp [ResourcePool.weightedCount]
-  | cons event rest ih =>
-      simp only [ResourcePool.weightedCount, Multiset.map_cons, Multiset.sum_cons,
-        Multiset.card_cons] at *
-      exact (Nat.add_le_add (Resource.Event.quantumDuration_le_one event) ih).trans_eq
-        (Nat.add_comm 1 rest.card)
 
 private lemma twice_choose_add (width : Nat) :
     2 * width.choose 2 + width = width ^ 2 := by
@@ -285,28 +267,15 @@ private lemma ecdlpReal_wholeRunEvents_eq_polynomial (f t count : Nat) :
   rw [ecdlpReal_roundEvents_eq_polynomial]
   ring
 
-/-- The bound is on the independent complete event specification, including count zero. -/
-private lemma ecdlpReal_wholeProblem_quantumTimeLimit_le
-    {p : Nat} {E : PrimeFieldShortWeierstrass p}
-    (I : ECDLPInstance E)
-    (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)
-    (nontrivial : 2 ≤ (ECDLP.Canonical.problem I).order) (count : Nat) :
-    (wholeProblem I expansion nontrivial count).quantumTimeLimit ≤
-      ecdlpRealQuantumTimeCeiling (fieldWidth E) (scalarWidth I) count := by
-  change ResourcePool.weightedCount Resource.Event.quantumDuration
-    (eventBudget I expansion nontrivial count) ≤ _
-  exact (quantumWeight_le_card _).trans
-    ((whole_budget_events_scalar I expansion nontrivial count).trans_eq
-      (ecdlpReal_wholeRunEvents_eq_polynomial _ _ _))
-
 public lemma ecdlpReal_problem_quantumTimeLimit_le {p : Nat} {E : PrimeFieldShortWeierstrass p}
     (I : ECDLPInstance E)
     (η : Real) (positive : 0 < η) :
     (ECDLP.RealTarget.problem I η positive).quantumTimeLimit ≤
       ecdlpRealQuantumTimeCeiling (fieldWidth E) (scalarWidth I)
         (ECDLP.RealTarget.repetitionCount I η) := by
-  exact ecdlpReal_wholeProblem_quantumTimeLimit_le I (ECDLP.RealTarget.sourceExpansion I)
-    I.subgroupOrder_prime.two_le _
+  change Scalar.wholeRunEvents (fieldWidth E) (scalarWidth I)
+    (ECDLP.RealTarget.repetitionCount I η) ≤ _
+  exact (ecdlpReal_wholeRunEvents_eq_polynomial _ _ _).le
 
 /-- The zero-round ceiling retains the original prefix allowance. -/
 public lemma ecdlpRealQuantumTimeCeiling_zero_count (f t : Nat) :

@@ -6,8 +6,10 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Projected
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Projected
 public import QuantumAlg.Primitives.QSP.SingleQubit.PhaseSynthesis
+import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Balanced
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
@@ -79,7 +81,8 @@ private lemma balanced_realization (N : Nat) {L : Nat} {P : Polynomial ℝ}
           singularValuePolynomial right L (realPolynomialToComplex P)
             (projectedUnitaryBlock left right U)) ∧
       word.eventCost = Native.Balanced.budget (width := N) false L ∧
-      word.evaluatedEventDepth (fun _ => 1) = 4 * L := by
+      word.evaluatedEventDepth (fun _ => 1) = 4 * L ∧
+      word.size = 1 + 9 * L := by
   let phases := realPhases source
   have length : phases.length = L := realPhases_length source
   have block (U : UnitaryOperator (Qubits N)) (left right : OrthogonalProjector N) :
@@ -92,7 +95,7 @@ private lemma balanced_realization (N : Nat) {L : Nat} {P : Polynomial ℝ}
       (ReflectionQSPPhaseSynthesis.chooseRealBoundedPhaseCertificateOfSourceHypotheses source)
       positive
   by_cases even : L % 2 = 0
-  · refine ⟨Native.circuit (width := N) false phases, ?_, ?_, ?_⟩
+  · refine ⟨Native.circuit (width := N) false phases, ?_, ?_, ?_, ?_⟩
     · intro U left right
       refine ⟨?_, block U left right⟩
       change _ = balancedOperator U left right phases
@@ -101,6 +104,7 @@ private lemma balanced_realization (N : Nat) {L : Nat} {P : Polynomial ℝ}
     · rw [Native.circuit_events, length,
         ← Native.Balanced.budget_eq_native_of_even (width := N) false L even]
     · rw [Native.circuit_depth, length]
+    · rw [Native.circuit_size, length]
   · cases phaseEq : phases with
     | nil => simp only [phaseEq, List.length_nil] at length; omega
     | cons angle tail =>
@@ -108,7 +112,7 @@ private lemma balanced_realization (N : Nat) {L : Nat} {P : Polynomial ℝ}
         using length
       have odd : (tail.length + 1) % 2 ≠ 0 := by omega
       have evenTail : tail.length % 2 = 0 := by omega
-      refine ⟨Native.Balanced.oddCircuit (width := N) false angle tail, ?_, ?_, ?_⟩
+      refine ⟨Native.Balanced.oddCircuit (width := N) false angle tail, ?_, ?_, ?_, ?_⟩
       · intro U left right
         constructor
         · change _ = balancedOperator U left right phases
@@ -123,9 +127,10 @@ private lemma balanced_realization (N : Nat) {L : Nat} {P : Polynomial ℝ}
       · rw [Native.Balanced.oddCircuit_events (width := N) false angle tail evenTail,
           tailLength]
       · rw [Native.Balanced.oddCircuit_depth (width := N) false angle tail, tailLength]
+      · rw [Native.Balanced.oddCircuit_size, tailLength]
 
-/-- Polynomial data chooses one fixed word before any source or projector interpretation. -/
-lemma exists_projected_target_execution (N : Nat) {L : Nat} {P : Polynomial ℝ}
+/-- The same fixed word has the full target, native counts, depth and exact stored size. -/
+lemma exists_projected_target_execution_with_size (N : Nat) {L : Nat} {P : Polynomial ℝ}
     (source : ReflectionQSPPhaseSynthesis.RealBoundedMatchingParity L P) :
     ∃ word : UnitaryCircuit AlgorithmGate.model (ProjectedSignal.model N)
         (ProjectorPhase.layout N),
@@ -137,11 +142,12 @@ lemma exists_projected_target_execution (N : Nat) {L : Nat} {P : Polynomial ℝ}
           singularValuePolynomial right L (realPolynomialToComplex P)
             (projectedUnitaryBlock left right U)) ∧
       word.eventCost = projectedBudget N L ∧
-      word.evaluatedEventDepth (fun _ => 1) ≤ 4 * L + 1 := by
+      word.evaluatedEventDepth (fun _ => 1) ≤ 4 * L + 1 ∧
+      word.size = 1 + 9 * L := by
   by_cases zero : L = 0
   · subst L
     refine ⟨Shared.constantInitial (ProjectedSignal.model N) N (P.coeff 0),
-      ?_, rfl, by change 1 ≤ 1; omega⟩
+      ?_, rfl, (by change 1 ≤ 1; omega), (by rfl)⟩
     intro U left right
     constructor
     · simp only [projectedTarget, ↓reduceIte, Shared.constantInitial,
@@ -159,9 +165,9 @@ lemma exists_projected_target_execution (N : Nat) {L : Nat} {P : Polynomial ℝ}
         right.idempotent]
       congr 1
       exact (Polynomial.coeff_map (p := P) (algebraMap ℝ ℂ) 0).symm
-  · obtain ⟨word, semantic, cost, depth⟩ :=
+  · obtain ⟨word, semantic, cost, depth, staticSize⟩ :=
       balanced_realization N source (Nat.pos_of_ne_zero zero)
-    refine ⟨word, ?_, ?_, ?_⟩
+    refine ⟨word, ?_, ?_, ?_, staticSize⟩
     · intro U left right
       obtain ⟨matrix, block⟩ := semantic U left right
       refine ⟨?_, block⟩
@@ -169,6 +175,24 @@ lemma exists_projected_target_execution (N : Nat) {L : Nat} {P : Polynomial ℝ}
     · simpa only [projectedBudget, zero, ↓reduceIte] using cost
     · rw [depth]
       omega
+
+/-- Polynomial data chooses one fixed word before any source or projector interpretation. -/
+lemma exists_projected_target_execution (N : Nat) {L : Nat} {P : Polynomial ℝ}
+    (source : ReflectionQSPPhaseSynthesis.RealBoundedMatchingParity L P) :
+    ∃ word : UnitaryCircuit AlgorithmGate.model (ProjectedSignal.model N)
+        (ProjectorPhase.layout N),
+      (∀ (U : UnitaryOperator (Qubits N)) (left right : OrthogonalProjector N),
+        word.binaryMatrix (ProjectedSignal.interpretation U left right) =
+          projectedTarget U left right source ∧
+        projectedPhasePlusBlock (projectedOutputProjector left right L) right
+            (word.binaryMatrix (ProjectedSignal.interpretation U left right)) =
+          singularValuePolynomial right L (realPolynomialToComplex P)
+            (projectedUnitaryBlock left right U)) ∧
+      word.eventCost = projectedBudget N L ∧
+      word.evaluatedEventDepth (fun _ => 1) ≤ 4 * L + 1 := by
+  obtain ⟨word, semantic, cost, depth, _staticSize⟩ :=
+    exists_projected_target_execution_with_size N source
+  exact ⟨word, semantic, cost, depth⟩
 
 /-- The independently selected target has the original source polynomial block. -/
 public lemma projectedTarget_block {N L : Nat} {P : Polynomial ℝ}

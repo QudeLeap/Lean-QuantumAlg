@@ -7,9 +7,11 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Endpoint
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Seed
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Invariant
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 
 /-!
 # Fresh retained sampling preserves the same existing short-DLP bank
@@ -39,7 +41,8 @@ lemma nativeBatchReuse_sampler_seedBlocks {ctx : RuntimeCtx .quantum} {N : Nat}
     (seeded : RuntimeRound.HasSeedBlocks
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N) sameWires N state) :
     RuntimeRound.HasSeedBlocks (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-      ((ShorStyle.Canonical.Sampler.Retained.samplerNative_quantumWires ctx N).trans sameWires) N
+      ((show (ShorStyle.Canonical.Sampler.Retained.context ctx N).quantumWires =
+        ctx.quantumWires from rfl).trans sameWires) N
       ((ShorStyle.Canonical.Sampler.Retained.circuit
         (model := RuntimeRound.model) ctx N).execute environment Reference state) :=
   ShorStyle.Canonical.Sampler.Retained.samplerRetained_seeded

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 public import QuantumAlg.Components.Classical.Model.BitWord.Random
 import all QuantumAlg.Components.Classical.Model.BitWord.Random
 import all QuantumAlg.Util.FinPow.BinaryBasis
@@ -60,7 +61,7 @@ public lemma randomBitsValue_card (width : Nat) :
 /-- Every actual bit-string value has the source uniform probability, including width zero. -/
 public lemma randomUniformBits_apply (width : Nat) (value : CShape.Value (.bits width)) :
     uniformBits width value = ((2 ^ width : Nat) : ENNReal)⁻¹ := by
-  rw [uniformBits, PMF.uniformOfFintype_apply, randomBitsValue_card]
+  rw [uniformBits, finiteUniformPMF_apply, randomBitsValue_card]
 
 /-- Finite sample indexing preserves the same uniform mass used by the original source. -/
 public lemma randomUniformBits_sample (width : Nat) (value : Fin (2 ^ width)) :

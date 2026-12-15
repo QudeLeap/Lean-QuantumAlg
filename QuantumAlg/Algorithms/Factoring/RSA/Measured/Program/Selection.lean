@@ -6,8 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Member
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Frame
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
 import all QuantumAlg.Components.Classical.FirstAccepted.Circuit

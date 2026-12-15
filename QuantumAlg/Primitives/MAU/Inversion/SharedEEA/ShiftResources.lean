@@ -124,13 +124,13 @@ lemma guarded_count (width : Nat) (selected : Bool) :
   rw [GuardedShift.program_eventTrace]
   simp only [List.length_append, List.length_map, List.length_reverse,
     left_count, right_count, PhaseGuard.first_length, PhaseGuard.descending_length]
-  cases selected <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases selected <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- The independent common envelope covers either actual guarded shift fragment. -/
 lemma guarded_trace_le (width : Nat) (selected : Bool) :
     (GuardedShift.program width selected).eventTrace.length ≤ guardedBound width := by
   rw [guarded_count, guardedBound]
-  cases selected <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases selected <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- The same independent bound covers the actual event pool and its strict unit depth. -/
 lemma guarded_resources (width : Nat) (selected : Bool) :

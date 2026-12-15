@@ -3636,13 +3636,13 @@ lemma carryWorkLayout_carryStageIndexStep_get_workCarry_natAddCarry
         unfold CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
         case pos =>
-          rw [dif_pos hzero]
+          rw [dite_eq_left hzero]
           have hdata := CarryWorkLayout.carryStageIndexStep_get_dataCarry
             (carryWorkLayout n) (x, cleanCarryWork n)
           rw [hdata]
           simp [carryWorkLayout, hcarryFalse, natAddCarry, hzero]
         case neg =>
-          rw [dif_neg hzero]
+          rw [dite_eq_right hzero]
           let p := CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
             dsimp [p, CarryWorkLayout.previousWorkIndex]
@@ -3671,13 +3671,13 @@ lemma carryWorkLayout_carryBeforeSum_get_natAddCarry
   unfold CarryWorkLayout.carryBeforeSum
   by_cases hzero : i.val = 0
   case pos =>
-    rw [dif_pos hzero]
+    rw [dite_eq_left hzero]
     have hdata := CarryWorkLayout.carryStageIndexStep_get_dataCarry
       (carryWorkLayout n) (x, cleanCarryWork n)
     rw [hdata]
     simp [carryWorkLayout, hcarryFalse, natAddCarry, hzero]
   case neg =>
-    rw [dif_neg hzero]
+    rw [dite_eq_right hzero]
     have hjLt : i.val - 1 < n - 1 := by
       have hi := i.isLt
       omega

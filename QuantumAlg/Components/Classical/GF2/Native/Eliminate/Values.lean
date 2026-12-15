@@ -89,13 +89,13 @@ lemma gf2EliminateTarget_read_matrix
             (ClassicalAlgorithms.GF2.eliminateRow pivot column samples target) row)) := by
   rw [← eliminateStep_update samples pivot target column, gf2EliminateTarget_store]
   by_cases same : target = pivot
-  · simpa only [if_pos same, ClassicalAlgorithms.GF2.eliminateStep] using represented
-  · rw [if_neg same, gf2EliminationBit_of_rows matrix target column store samples represented]
+  · simpa only [ite_eq_left same, ClassicalAlgorithms.GF2.eliminateStep] using represented
+  · rw [ite_eq_right same, gf2EliminationBit_of_rows matrix target column store samples represented]
     by_cases active : ClassicalAlgorithms.GF2.testBit (samples target) column = true
-    · rw [if_pos active, Store.read_write_same, represented]
-      simpa only [ClassicalAlgorithms.GF2.eliminateStep, if_neg same, if_pos active,
+    · rw [ite_eq_left active, Store.read_write_same, represented]
+      simpa only [ClassicalAlgorithms.GF2.eliminateStep, ite_eq_right same, ite_eq_left active,
         ClassicalAlgorithms.GF2.rowXorAt] using encodedRows_xor samples pivot target
-    · simpa only [if_neg active, ClassicalAlgorithms.GF2.eliminateStep, if_neg same]
+    · simpa only [ite_eq_right active, ClassicalAlgorithms.GF2.eliminateStep, ite_eq_right same]
         using represented
 
 private def eliminatedPrefix (samples : ClassicalAlgorithms.GF2.Samples rowCount width)
@@ -131,7 +131,7 @@ private lemma eliminatedPrefix_update
         unfold ClassicalAlgorithms.GF2.eliminateRow
         rw [targetValue, pivotValue]
       _ = eliminatedPrefix samples pivot column (target.val + 1) target := by
-        simp only [eliminatedPrefix, Nat.lt_succ_self, if_true]
+        simp only [eliminatedPrefix, Nat.lt_succ_self, ite_true]
   · rw [Function.update_of_ne selected]
     unfold eliminatedPrefix
     have same : row.val < target.val ↔ row.val < target.val + 1 := by
@@ -172,7 +172,7 @@ lemma gf2EliminateWithPivot_read_matrix
   have final : eliminatedPrefix samples pivot column rowCount =
       ClassicalAlgorithms.GF2.eliminateRows samples pivot column := by
     funext row
-    simp only [eliminatedPrefix, row.isLt, if_true, ClassicalAlgorithms.GF2.eliminateRows]
+    simp only [eliminatedPrefix, row.isLt, ite_true, ClassicalAlgorithms.GF2.eliminateRows]
   change (eliminateWithPivotStep matrix pivot column store).1.read (.storage matrix.toCStorageRef)
     = CShape.Value.fixedVector (fun row => CShape.Value.unsignedWord
       (eliminatedPrefix samples pivot column rowCount row)) at completed

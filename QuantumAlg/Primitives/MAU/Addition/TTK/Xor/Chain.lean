@@ -66,7 +66,7 @@ private lemma chainInvariant_descending_step (n : Nat)
     rw [ttkCnotLL_left n (chainSource k) (chainTarget k) i (chainSource_ne_target k)]
     by_cases hi : i = chainTarget k
     · subst i
-      rw [if_pos rfl, hs.1 (chainTarget k), hs.1 (chainSource k)]
+      rw [ite_eq_left rfl, hs.1 (chainTarget k), hs.1 (chainSource k)]
       have ht : ¬ k.val + 1 + 2 ≤ (chainTarget k).val := by
         change ¬ k.val + 1 + 2 ≤ k.val + 2
         omega
@@ -74,16 +74,16 @@ private lemma chainInvariant_descending_step (n : Nat)
         change ¬ k.val + 1 + 2 ≤ k.val + 1
         omega
       have hb : k.val + 2 ≤ (chainTarget k).val := Nat.le_refl _
-      rw [if_neg ht, if_neg ha, if_pos hb, previousBit_chainTarget]
-    · rw [if_neg hi, hs.1 i]
+      rw [ite_eq_right ht, ite_eq_right ha, ite_eq_left hb, previousBit_chainTarget]
+    · rw [ite_eq_right hi, hs.1 i]
       have hival : i.val ≠ k.val + 2 := by
         intro h
         exact hi (Fin.ext h)
       by_cases hle : k.val + 2 ≤ i.val
       · have hle' : k.val + 1 + 2 ≤ i.val := by omega
-        rw [if_pos hle, if_pos hle']
+        rw [ite_eq_left hle, ite_eq_left hle']
       · have hle' : ¬ k.val + 1 + 2 ≤ i.val := by omega
-        rw [if_neg hle, if_neg hle']
+        rw [ite_eq_right hle, ite_eq_right hle']
   · intro i
     change (rightBit n i).get ((EncodedBit.GateSpec.cnot
       (leftBit n (chainSource k)) (leftBit n (chainTarget k))
@@ -103,7 +103,7 @@ private lemma chainInvariant_ascending_step (n : Nat)
     rw [ttkCnotLL_left n (chainSource k) (chainTarget k) i (chainSource_ne_target k)]
     by_cases hi : i = chainTarget k
     · subst i
-      rw [if_pos rfl, hs.1 (chainTarget k), hs.1 (chainSource k)]
+      rw [ite_eq_left rfl, hs.1 (chainTarget k), hs.1 (chainSource k)]
       have ht : k.val + 2 ≤ (chainTarget k).val := Nat.le_refl _
       have ha : ¬ k.val + 2 ≤ (chainSource k).val := by
         change ¬ k.val + 2 ≤ k.val + 1
@@ -111,17 +111,17 @@ private lemma chainInvariant_ascending_step (n : Nat)
       have hb : ¬ k.val + 1 + 2 ≤ (chainTarget k).val := by
         change ¬ k.val + 1 + 2 ≤ k.val + 2
         omega
-      rw [if_pos ht, if_neg ha, if_neg hb, previousBit_chainTarget]
+      rw [ite_eq_left ht, ite_eq_right ha, ite_eq_right hb, previousBit_chainTarget]
       simp
-    · rw [if_neg hi, hs.1 i]
+    · rw [ite_eq_right hi, hs.1 i]
       have hival : i.val ≠ k.val + 2 := by
         intro h
         exact hi (Fin.ext h)
       by_cases hle : k.val + 2 ≤ i.val
       · have hle' : k.val + 1 + 2 ≤ i.val := by omega
-        rw [if_pos hle, if_pos hle']
+        rw [ite_eq_left hle, ite_eq_left hle']
       · have hle' : ¬ k.val + 1 + 2 ≤ i.val := by omega
-        rw [if_neg hle, if_neg hle']
+        rw [ite_eq_right hle, ite_eq_right hle']
   · intro i
     change (rightBit n i).get ((EncodedBit.GateSpec.cnot
       (leftBit n (chainSource k)) (leftBit n (chainTarget k))
@@ -141,7 +141,7 @@ lemma ttkDescendingXor (n : Nat) (s : Registers n) :
     constructor
     · intro i
       have hi : ¬ n - 2 + 2 ≤ i.val := by omega
-      rw [if_neg hi]
+      rw [ite_eq_right hi]
     · intro i
       rfl
   have h := ttkDescendingGateInduction chainGate (chainInvariant n s s) s hstart
@@ -170,7 +170,7 @@ lemma ttkAscendingXor (n : Nat) (original s : Registers n)
   constructor
   · intro i
     have hi : ¬ n - 2 + 2 ≤ i.val := by omega
-    simpa only [if_neg hi] using h.1 i
+    simpa only [ite_eq_right hi] using h.1 i
   · exact h.2
 
 end

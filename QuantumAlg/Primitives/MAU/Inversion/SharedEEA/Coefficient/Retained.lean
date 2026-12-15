@@ -86,7 +86,7 @@ lemma post_shift_ascending (width : Nat) (state : Registers width)
     GuardedShift.step true state =
       { state with secondWord := state.secondWord.rotateLeft 1, shift := state.shift + 1 } := by
   rw [GuardedShift.step_eq_source width true state clean, GuardedShift.sourceStep,
-    first, if_pos rfl, second]
+    first, ite_eq_left rfl, second]
   exact GuardedShift.ascending_eq_low state within
 
 end

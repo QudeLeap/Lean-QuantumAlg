@@ -33,16 +33,11 @@ private lemma trim_read_toNat (output : CWriteRef ctx (.unsignedWord (width + 1)
     (store : Store ctx) :
     ((trimStep (model := model) output store).1.read (read output)).toNat =
       if (store.read (highBit output)).toBool then 0 else (store.read (read output)).toNat := by
-  simp only [trimStep]
-  cases store.read (highBit output) with
-  | bit value =>
-      cases value
-      · simp only [trimArmStep, CShape.Value.toBool, Bool.false_eq_true,
-          if_false]
-      · simp only [trimArmStep, BitWord.instructionStep, CShape.Value.toBool, if_true]
-        exact (congrArg CShape.Value.toNat
-          (Store.read_applyOp_output store (clearOp output))).trans
-          (selfXor_toNat (store.read (read output)))
+  rw [trimStep_store]
+  split
+  · exact (congrArg CShape.Value.toNat (Store.read_applyOp_output store (clearOp output))).trans
+      (selfXor_toNat (store.read (read output)))
+  · rfl
 
 /-- The real adjacent program returns exactly the original natural successor or predecessor. -/
 lemma result_toNat (successor : Bool) (input : CInputRef ctx (.unsignedWord width))
@@ -72,8 +67,8 @@ lemma result_toNat (successor : Bool) (input : CInputRef ctx (.unsignedWord widt
       (store.read input).toNat - 1
     rw [trim_read_toNat, high, number]
     by_cases zero : (store.read input).toNat = 0
-    · simp only [zero, decide_true, if_true, Nat.zero_sub]
-    · simp only [zero, decide_false, Bool.false_eq_true, if_false]
+    · simp only [zero, decide_true, ite_true, Nat.zero_sub]
+    · simp only [zero, decide_false, Bool.false_eq_true, ite_false]
   · change ((resized.applyOp (adjacentOp true output)).read (read output)).toNat =
       (store.read input).toNat + 1
     exact (congrArg CShape.Value.toNat
@@ -85,13 +80,10 @@ private lemma trim_read_other (output : CWriteRef ctx (.unsignedWord (width + 1)
     {shape : CShape} (other : CInputRef ctx shape)
     (separate : output.key ∉ other.storageKeys) (store : Store ctx) :
     (trimStep (model := model) output store).1.read other = store.read other := by
-  simp only [trimStep]
-  cases store.read (highBit output) with
-  | bit value =>
-      cases value
-      · rfl
-      · change (store.applyOp (clearOp output)).read other = store.read other
-        exact Store.read_applyOp_of_not_mem_storageKeys store (clearOp output) other separate
+  rw [trimStep_store]
+  split
+  · exact Store.read_applyOp_of_not_mem_storageKeys store (clearOp output) other separate
+  · rfl
 
 /-- Every other original structural operand retains its value through the genuine adjacent code. -/
 lemma read_other (successor : Bool) (input : CInputRef ctx (.unsignedWord width))

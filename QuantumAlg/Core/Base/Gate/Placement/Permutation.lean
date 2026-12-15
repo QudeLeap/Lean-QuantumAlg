@@ -72,14 +72,14 @@ public lemma operator_ofPerm (application : Application model layout)
   have matching := application.liftPermutation_eq_iff permutation row column
   by_cases actual : application.liftPermutation permutation row = column
   · obtain ⟨localMatch, complementMatch⟩ := matching.mp actual
-    rw [if_pos actual, if_pos localMatch, if_pos complementMatch, one_mul]
+    rw [ite_eq_left actual, ite_eq_left localMatch, ite_eq_left complementMatch, one_mul]
   · by_cases localMatch :
         permutation (application.basisEquiv row).1 = (application.basisEquiv column).1
     · have complementMismatch :
           (application.basisEquiv row).2 ≠ (application.basisEquiv column).2 :=
         fun same => actual (matching.mpr ⟨localMatch, same⟩)
-      rw [if_neg actual, if_pos localMatch, if_neg complementMismatch, mul_zero]
-    · rw [if_neg actual, if_neg localMatch, zero_mul]
+      rw [ite_eq_right actual, ite_eq_left localMatch, ite_eq_right complementMismatch, mul_zero]
+    · rw [ite_eq_right actual, ite_eq_right localMatch, zero_mul]
 
 end
 

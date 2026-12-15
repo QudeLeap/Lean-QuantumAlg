@@ -54,9 +54,9 @@ lemma hrsOneDirty_eventCost (width : Nat) (constant : Fin (2 ^ width)) :
         (oneDirtyProgram (highWidth width) ((splitWord width) constant).2).eventCost := by
   by_cases hbase : width ≤ 1
   · conv_lhs => rw [oneDirtyProgram]
-    rw [dif_pos hbase, if_pos hbase]
+    rw [dite_eq_left hbase, ite_eq_left hbase]
   · conv_lhs => rw [oneDirtyProgram]
-    rw [dif_neg hbase, if_neg hbase]
+    rw [dite_eq_right hbase, ite_eq_right hbase]
     exact hrsRecursiveStep_eventCost width constant _ _
 
 /-- Every native gate coordinate follows the same actual-program recurrence. -/
@@ -74,9 +74,9 @@ lemma hrsOneDirty_native_count (width : Nat) (constant : Fin (2 ^ width))
           (oneDirtyProgram (highWidth width) ((splitWord width) constant).2).eventCost := by
   rw [hrsOneDirty_eventCost]
   by_cases hbase : width ≤ 1
-  · simp only [if_pos hbase]
+  · simp only [ite_eq_left hbase]
     exact base_native_count width constant focus
-  · simp only [if_neg hbase]
+  · simp only [ite_eq_right hbase]
     rw [ResourcePool.count_add, ResourcePool.count_add]
 
 /-- Exact event count, retaining dependence on every compile-time constant half. -/
@@ -104,9 +104,9 @@ lemma hrsOneDirty_depth (width : Nat) (constant : Fin (2 ^ width))
           ((splitWord width) constant).2).evaluatedEventDepth assign := by
   by_cases hbase : width ≤ 1
   · conv_lhs => rw [oneDirtyProgram]
-    rw [dif_pos hbase, if_pos hbase]
+    rw [dite_eq_left hbase, ite_eq_left hbase]
   · conv_lhs => rw [oneDirtyProgram]
-    rw [dif_neg hbase, if_neg hbase]
+    rw [dite_eq_right hbase, ite_eq_right hbase]
     exact hrsRecursiveStep_depth width constant _ _ assign
 
 /-- Every nontrivial tensor factor is sequential here, so unit depth equals actual events. -/
@@ -129,11 +129,11 @@ lemma hrsOneDirty_event_count_bound (width : Nat) (constant : Fin (2 ^ width)) :
   apply hrsBalancedRecurrence_bound
     (fun width constant => (oneDirtyProgram width constant).eventCost.card)
   · intro width hbase constant
-    rw [hrsOneDirty_event_count, if_pos hbase]
+    rw [hrsOneDirty_event_count, ite_eq_left hbase]
     exact EncodedBit.Word.constantOneIndices_length_le constant
   · intro width htwo constant
     have hbase : ¬ width ≤ 1 := by omega
-    rw [hrsOneDirty_event_count, if_neg hbase]
+    rw [hrsOneDirty_event_count, ite_eq_right hbase]
     have hbridge := hrsRecursiveBridge_event_count_le width ((splitWord width) constant).1
     omega
 

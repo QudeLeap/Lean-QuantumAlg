@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard.Projection
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Constant
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Mask.Value
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!

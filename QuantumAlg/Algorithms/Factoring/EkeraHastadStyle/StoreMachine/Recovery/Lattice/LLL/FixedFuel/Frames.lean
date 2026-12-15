@@ -197,8 +197,9 @@ lemma firstAdvanceArm_frame (refs : Refs ctx width) (flag : CShape.Value .bit)
 /-- The actually selected first latch update preserves every separated caller read. -/
 lemma firstAdvance_frame (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape) (separate : CallerSeparated refs other) :
-    (firstAdvanceStep (model := model) refs store).1.read other = store.read other :=
-  firstAdvanceArm_frame refs _ store other separate
+    (firstAdvanceStep (model := model) refs store).1.read other = store.read other := by
+  rw [firstAdvanceStep_store]
+  exact firstAdvanceArm_frame refs _ store other separate
 
 /-- Actual first latch update and Gram refresh preserve the caller's original read frame. -/
 lemma firstTail_frame (refs : Refs ctx width) (store : Store ctx)
@@ -236,8 +237,9 @@ lemma secondAdvanceArm_frame (refs : Refs ctx width) (flag : CShape.Value .bit)
 /-- The actually selected second latch update preserves every separated caller read. -/
 lemma secondAdvance_frame (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape) (separate : CallerSeparated refs other) :
-    (secondAdvanceStep (model := model) refs store).1.read other = store.read other :=
-  secondAdvanceArm_frame refs _ store other separate
+    (secondAdvanceStep (model := model) refs store).1.read other = store.read other := by
+  rw [secondAdvanceStep_store]
+  exact secondAdvanceArm_frame refs _ store other separate
 
 /-- Actual second latch update and Gram refresh preserve the caller's original read frame. -/
 lemma secondTail_frame (refs : Refs ctx width) (store : Store ctx)
@@ -263,9 +265,7 @@ lemma secondStep_frame (refs : Refs ctx width) (store : Store ctx)
 lemma nonDoneStep_frame (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape) (separate : CallerSeparated refs other) :
     (nonDoneStep (model := model) refs store).1.read other = store.read other := by
-  change (nonDoneArmStep (model := model) refs
-    (store.read (phaseInput refs.machine.secondPhase)) store).1.read
-    other = _
+  rw [nonDoneStep_store]
   cases store.read (phaseInput refs.machine.secondPhase) with
   | bit flag =>
     cases flag
@@ -276,8 +276,7 @@ lemma nonDoneStep_frame (refs : Refs ctx width) (store : Store ctx)
 lemma step_frame (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape) (separate : CallerSeparated refs other) :
     (step (model := model) refs store).1.read other = store.read other := by
-  change (stepArmStep (model := model) refs
-    (store.read (phaseInput refs.machine.done)) store).1.read other = _
+  rw [step_store]
   cases store.read (phaseInput refs.machine.done) with
   | bit flag =>
     cases flag

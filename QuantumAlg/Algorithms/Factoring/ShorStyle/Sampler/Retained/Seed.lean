@@ -42,8 +42,8 @@ lemma samplerRetained_seeded {model : ExecutionModel}
   intro finalStore left right leftRef rightRef
   by_cases supported : left = seed ∧ right = seed
   · obtain ⟨rfl, rfl⟩ := supported
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · refine Eq.trans ?_ (if_neg supported).symm
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · refine Eq.trans ?_ (ite_eq_right supported).symm
     let count : ℕ+ := ⟨2 ^ residueSamplingBits N, Nat.two_pow_pos _⟩
     let histories := fun entry : (Store ctx × (model.HiddenState × History)) × Fin count =>
       (entry.1.2.1, (entry.1.2.2, resultPath (model := model) ctx N entry.1.1 entry.2))
@@ -78,7 +78,7 @@ lemma samplerRetained_seeded {model : ExecutionModel}
         (fun matrix : HilbertOperator (Register.prod ctx.register Reference) =>
           matrix (left, leftRef) (right, rightRef))
         (BasisSeeded.store_matrix state original)).trans
-        ((seeded original left right leftRef rightRef).trans (if_neg supported))
+        ((seeded original left right leftRef rightRef).trans (ite_eq_right supported))
     simp only [Matrix.sum_apply, Matrix.ite_apply, Matrix.smul_apply, Matrix.zero_apply, absent,
       smul_zero, ite_self, Finset.sum_const_zero]
 

@@ -79,8 +79,8 @@ lemma window_preparation_zero_vector (ports : Ports ctx totalBits active)
               (referenceBankCoordinates ports.wires ports.qubits Reference row).2 ≠
                 (referenceBankCoordinates ports.wires ports.qubits Reference column).2 := separate
           rw [window_preparation_zero_column ports environment Reference row column zero,
-            if_neg actualSeparate, zero_mul]
-        · rw [if_neg zero, mul_zero]
+            ite_eq_right actualSeparate, zero_mul]
+        · rw [ite_eq_right zero, mul_zero]
       · simp
     _ = _ := by
       rw [window_preparation_zero_column ports environment Reference row target
@@ -88,8 +88,8 @@ lemma window_preparation_zero_vector (ports : Ports ctx totalBits active)
       have same : (referenceBankCoordinates ports.wires ports.qubits Reference row).2 =
           (referenceBankCoordinates ports.wires ports.qubits Reference target).2 :=
         (congrArg Prod.snd targetCoordinates).symm
-      rw [if_pos same, targetCoordinates]
-      simp only [if_true]
+      rw [ite_eq_left same, targetCoordinates]
+      simp only [ite_true]
 
 /-- Uniform mathematical source feeding equals the same real H preparation, entry for entry. -/
 lemma window_preparation_uniform_source (ports : Ports ctx totalBits active)

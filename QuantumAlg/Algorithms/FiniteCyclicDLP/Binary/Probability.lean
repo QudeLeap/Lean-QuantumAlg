@@ -9,6 +9,7 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Born
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Amplification
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Subgroup.Input
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Amplification
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Born
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.Probability
@@ -136,16 +137,16 @@ public lemma selectedOutcome_subgroup (P : KnownOrderProblem G) (secret : Input 
     Probability.SelectedOutcome (subgroupProblem P) (subgroupInput secret) outcome ↔
       Probability.SelectedOutcome P secret outcome := Iff.rfl
 
-/-- One actual binary sample has the full source floor used by its independent cycle protocol. -/
-public lemma binary_selected_probability (P : KnownOrderProblem G)
-    (expansion : OrderExpansion P.order) (secret : Input P) :
-    ENNReal.ofReal (attemptFloor P) ≤
+private lemma binary_selected_probability_of_source (P : KnownOrderProblem G)
+    (expansion : OrderExpansion P.order) (secret : Input P) (floor : ENNReal)
+    (sourceBound : floor ≤
+      (OrderBornBridge.outcomePMF (subgroupProblem P) expansion).toOuterMeasure
+        {outcome | Probability.SelectedOutcome (subgroupProblem P) (subgroupInput secret)
+          outcome}) :
+    floor ≤
       (outcomePMF P expansion).toOuterMeasure
         {outcome | Probability.SelectedOutcome P secret outcome} := by
   rw [outcomePMF_eq_source]
-  have floor : Probability.selectedOutcomeFamilyLowerBound (subgroupProblem P) =
-      ENNReal.ofReal (attemptFloor P) :=
-    Canonical.selectedRawOutcomeFamilyLowerBound_eq_ofReal_attemptFloor (subgroupProblem P)
   have events :
       {outcome : TerminalZMeasure.Outcome
           (OrderPreparation.width P + OrderPreparation.width P) |
@@ -153,11 +154,35 @@ public lemma binary_selected_probability (P : KnownOrderProblem G)
       {outcome | Probability.SelectedOutcome P secret outcome} := by
     ext outcome
     exact selectedOutcome_subgroup P secret outcome
-  exact floor.symm.le.trans
-    ((selected_probability (subgroupProblem P) expansion (subgroupInput secret)).trans_eq
-      (congrArg (fun event : Set (TerminalZMeasure.Outcome
-        (OrderPreparation.width P + OrderPreparation.width P)) =>
-        (OrderBornBridge.outcomePMF (subgroupProblem P) expansion).toOuterMeasure event) events))
+  have mass := congrArg (fun event =>
+    (OrderBornBridge.outcomePMF (subgroupProblem P) expansion).toOuterMeasure event) events
+  exact sourceBound.trans_eq mass
+
+/-- One actual binary sample has the full source floor used by its independent cycle protocol. -/
+public lemma binary_selected_probability (P : KnownOrderProblem G)
+    (expansion : OrderExpansion P.order) (secret : Input P) :
+    ENNReal.ofReal (attemptFloor P) ≤
+      (outcomePMF P expansion).toOuterMeasure
+        {outcome | Probability.SelectedOutcome P secret outcome} := by
+  have floor : Probability.selectedOutcomeFamilyLowerBound (subgroupProblem P) =
+      ENNReal.ofReal (attemptFloor P) :=
+    Canonical.selectedRawOutcomeFamilyLowerBound_eq_ofReal_attemptFloor (subgroupProblem P)
+  rw [← floor]
+  exact binary_selected_probability_of_source P expansion secret _
+    (selected_probability (subgroupProblem P) expansion (subgroupInput secret))
+
+/-- Centering the original phases triples the floor for the actual binary sample. -/
+lemma binary_selected_probability_threefold (P : KnownOrderProblem G)
+    (expansion : OrderExpansion P.order) (secret : Input P) :
+    3 • ENNReal.ofReal (attemptFloor P) ≤
+      (outcomePMF P expansion).toOuterMeasure
+        {outcome | Probability.SelectedOutcome P secret outcome} := by
+  have floor : Probability.selectedOutcomeFamilyLowerBound (subgroupProblem P) =
+      ENNReal.ofReal (attemptFloor P) :=
+    Canonical.selectedRawOutcomeFamilyLowerBound_eq_ofReal_attemptFloor (subgroupProblem P)
+  rw [← floor]
+  exact binary_selected_probability_of_source P expansion secret _
+    (selected_probability_threefold (subgroupProblem P) expansion (subgroupInput secret))
 
 /-- The literal binary sample law admits the stronger complete-family amplification. -/
 public lemma binary_selected_vector_probability (P : KnownOrderProblem G)

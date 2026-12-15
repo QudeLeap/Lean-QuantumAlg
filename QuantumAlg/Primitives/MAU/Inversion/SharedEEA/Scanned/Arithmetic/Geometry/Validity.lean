@@ -124,7 +124,7 @@ private lemma clean (width : Nat) (state : Data width)
   have nonzero : index.succ.val ≠ 0 := by change index.val + 1 ≠ 0; omega
   change (stack width index.succ).get state = false
   unfold stack
-  rw [dif_neg nonzero, prefixBit_get, zero, BitVec.getMsbD_zero]
+  rw [dite_eq_right nonzero, prefixBit_get, zero, BitVec.getMsbD_zero]
 
 private lemma address_label (width : Nat) (state : Data width) :
     (frame width).addressLabelAt (ScanMetadata.addressWidth width)

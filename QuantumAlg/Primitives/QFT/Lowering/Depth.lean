@@ -20,6 +20,40 @@ import all QuantumAlg.Components.Gates.Swap
 namespace QuantumAlg.QuantumFourierTransform.Lowering
 noncomputable section
 
+/-- Native instruction durations charged by one source Fourier token. -/
+public def weightedSourceDuration (singleQubit cnot : Nat) :
+    Resource.Event (.quantum FourierGate.model .empty) → Nat
+  | .gate .hadamard => singleQubit
+  | .gate .controlledPhase => singleQubit + singleQubit + cnot + singleQubit + cnot
+  | .gate .swap => cnot + cnot + cnot
+  | _ => 0
+
+private lemma nativeRealization_weighted_depth (oracles : OracleModel) {count : Nat}
+    {layout : QuantumLayout count} (application : GateModel.Application FourierGate.model layout)
+    (duration : Resource.Event (.quantum AlgorithmGate.model oracles) → Nat) :
+    (nativeRealization oracles application).circuit.evaluatedEventDepth duration =
+      weightedSourceDuration (duration (.gate .singleQubit)) (duration (.gate .cnot))
+        (.gate application.coordinate) := by
+  rcases application with ⟨⟨token, placement⟩, embedding⟩
+  change (UnitaryCircuit.placeAt _ _ _ _
+    (localRealization oracles token).circuit).evaluatedEventDepth duration = _
+  rw [UnitaryCircuit.placeAt_evaluatedEventDepth]
+  cases token <;> rfl
+
+/-- The native lowering preserves the source dependency graph with local durations. -/
+public lemma lower_weighted_depth (oracles : OracleModel) {count : Nat}
+    {layout : QuantumLayout count} (source : UnitaryCircuit FourierGate.model .empty layout)
+    (duration : Resource.Event (.quantum AlgorithmGate.model oracles) → Nat) :
+    (lower oracles source).evaluatedEventDepth duration =
+      source.evaluatedEventDepth
+        (weightedSourceDuration (duration (.gate .singleQubit)) (duration (.gate .cnot))) := by
+  apply UnitaryCircuit.refine_evaluatedEventDepth source (instructions oracles)
+    (weightedSourceDuration (duration (.gate .singleQubit)) (duration (.gate .cnot))) duration
+  · intro count layout application
+    exact nativeRealization_weighted_depth oracles application duration
+  · intro width ambient application
+    exact False.elim (OracleModel.Occurrence.no_empty_oracle_occurrence application.occurrence)
+
 /-- Unit-duration standard-model depths of the three executed local words. -/
 public def standardDuration : Resource.Event (.quantum FourierGate.model .empty) → Nat
   | .gate .hadamard => 1

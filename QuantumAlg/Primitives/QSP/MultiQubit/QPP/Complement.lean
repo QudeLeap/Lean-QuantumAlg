@@ -360,7 +360,7 @@ lemma QPP.lEval_laurentCoeffPolynomial
   refine Finset.sum_congr rfl ?_
   intro k _
   by_cases hk : k.val ≤ L
-  · rw [if_pos hk]
+  · rw [ite_eq_left hk]
     have hpow :
         Complex.exp ((θ : ℂ) * Complex.I) ^ k.val =
           Complex.exp (((k.val * θ : ℝ) : ℂ) * Complex.I) := by
@@ -371,7 +371,7 @@ lemma QPP.lEval_laurentCoeffPolynomial
     rw [hpow]
     rw [← QPP.laurent_exp_shift_le L k.val θ hk]
     ring
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     have hpow :
         Complex.exp ((θ : ℂ) * Complex.I) ^ k.val =
           Complex.exp (((k.val * θ : ℝ) : ℂ) * Complex.I) := by
@@ -400,7 +400,7 @@ lemma QPP.unitaryLaurentPolynomial_apply_phaseBasis
   refine Finset.sum_congr rfl ?_
   intro k _
   by_cases hk : k.val ≤ L
-  · rw [if_pos hk]
+  · rw [ite_eq_left hk]
     rw [HilbertOperator.smul_applyVec]
     have hpow := QPP.gate_applyVec_pow_eigenstate
       (U := U.dagger) (u := decomp.pure j)
@@ -420,7 +420,7 @@ lemma QPP.unitaryLaurentPolynomial_apply_phaseBasis
     rw [← QPP.PhaseDecomposition.pure_coe decomp j]
     rw [hpow]
     simp [hk, smul_smul]
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     rw [HilbertOperator.smul_applyVec]
     have hpow := QPP.gate_applyVec_pow_eigenstate
       (U := U) (u := decomp.pure j)

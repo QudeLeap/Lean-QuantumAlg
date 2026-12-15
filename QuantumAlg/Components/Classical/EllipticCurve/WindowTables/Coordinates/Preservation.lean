@@ -46,8 +46,9 @@ lemma doubleRecord_read_other_row (spec : ModulusSpec width) (source destination
     (row : Fin length) (different : row ≠ destination) :
     (frame.doubleRecord spec source destination environment before).1.1.read (rowRead array row) =
       before.1.read (rowRead array row) := by
-  rw [frame.doubleRecord_store]
-  exact frame.doubleStore_read_other_row spec source destination before.1 array row different
+  apply RowInstruction.rangeRecord_read_other_row
+  intro index
+  fin_cases index <;> simp [instructions, RowInstruction.writtenRow, Ne.symm different]
 
 end
 

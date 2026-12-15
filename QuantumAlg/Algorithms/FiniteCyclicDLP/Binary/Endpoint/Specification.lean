@@ -9,6 +9,8 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Resources
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Success
 public import QuantumAlg.Core.Algorithm.Problem
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Size
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Size
 
 /-!
 # Independent all-positive-order finite-cyclic DLP specification
@@ -47,6 +49,7 @@ variable {G : Type u} [Group G] [Fintype G]
   events := eventBudget P
   resident := residentBudget P
   auxiliary := auxiliaryBudget P
+  codeSize := binaryCodeSize P
 
 /-- The independent whole-run unit-event ceiling also bounds quantum computation time. -/
 @[expose] public def quantumTimeLimit (P : KnownOrderProblem G) : Nat :=
@@ -86,7 +89,8 @@ relation and native resource formulas certify this implementation. -/
   resources := {
     events := recoveryEventBudget P
     resident := residentBudget P
-    auxiliary := auxiliaryBudget P }
+    auxiliary := auxiliaryBudget P
+    codeSize := retainedRecoveryCodeSize P }
   quantumTimeLimit := recoveryDepthLimit P (fun _ => 1)
 
 end

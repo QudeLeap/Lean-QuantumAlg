@@ -124,14 +124,13 @@ private lemma selection_visited_same (cells : ScanCells ctx modulusWidth width)
       model.kind)
     (present : visited ∈ (selectCandidate (model := model) cells remainder).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change visited ∈ [ctx, ctx, ctx, ctx, ctx] at present
-        simpa using present
-      · change visited ∈ [ctx, ctx, ctx] at present
-        simpa using present
+  cases path with
+  | inr _ =>
+    change visited ∈ [ctx, ctx, ctx, ctx, ctx] at present
+    simpa using present
+  | inl _ =>
+    change visited ∈ [ctx, ctx, ctx] at present
+    simpa using present
 
 private lemma visit_visited_fit (spec : ModulusSpec modulusWidth)
     (base : CInputRef ctx (.canonicalResidue modulusWidth))
@@ -188,14 +187,12 @@ private lemma slot_visited_fit (spec : ModulusSpec modulusWidth)
     (visited : RuntimeCtx model.kind)
     (present : visited ∈ (scanSlot (model := model) spec base cells).visitedContexts path) :
     Fits ctx visited (2 * width + max width (8 * modulusWidth + 2)) := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · have same : visited = ctx := List.mem_singleton.mp present
-        subst visited
-        exact fits_self _ _
-      · exact active_visited_fit spec base cells path visited present
+  cases path with
+  | inr _ =>
+    have same : visited = ctx := List.mem_singleton.mp present
+    subst visited
+    exact fits_self _ _
+  | inl path => exact active_visited_fit spec base cells path visited present
 
 private lemma scan_visited_fit (spec : ModulusSpec modulusWidth)
     (base : CInputRef ctx (.canonicalResidue modulusWidth))

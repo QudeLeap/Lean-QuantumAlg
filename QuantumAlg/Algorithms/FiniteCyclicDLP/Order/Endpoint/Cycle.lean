@@ -25,6 +25,7 @@ import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Retained.Distribution
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Semantics
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Size
 
 /-!
 # Certified caller protocols for the complete finite-cyclic DLP batch
@@ -132,6 +133,8 @@ private lemma sampling_solves (P : KnownOrderProblem G) :
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (OrderBatch.code_depth P (sampleCount P)
       (OrderExecution.canonicalExpansion P) path)
+  codeSize := OrderBatch.sampling_code_size_le P (sampleCount P)
+    (OrderExecution.canonicalExpansion P)
 
 private lemma recovery_record (P : KnownOrderProblem G) :
     ∃ record : Store (outputContext P) × (OrderExecution.model P).HiddenState →
@@ -242,6 +245,7 @@ private lemma recovery_solves (P : KnownOrderProblem G) :
     intro environment witness Reference input valid initialized path supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact retainedRecovery_depth_le P (fun _ => 1) path
+  codeSize := retainedRecovery_size_le P
 
 end
 

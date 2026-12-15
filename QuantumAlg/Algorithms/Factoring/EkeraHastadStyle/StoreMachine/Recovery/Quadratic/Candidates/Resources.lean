@@ -48,7 +48,7 @@ def suffixEnvelope (shortWidth : Nat) : ResourcePool model :=
 /-- The actual suffix path emits exactly the independently specified five native instructions. -/
 lemma suffixInto_events (refs : Refs ctx shortWidth) (path : (suffixInto refs).Path) :
     (suffixInto refs).eventTrace path =
-      suffixTrace shortWidth path.2.2.1.2.1.toBool := by
+      suffixTrace shortWidth path.2.2.1.2.isLeft := by
   change (BitWord.instruction (execution := model) (centerOp refs)).eventTrace path.1 ++
     ((BitWord.instruction (execution := model) (rootOp refs)).eventTrace path.2.1 ++
       ((NatSub.into refs.first).eventTrace path.2.2.1 ++
@@ -119,7 +119,7 @@ def eventEnvelope (shortWidth : Nat) : ResourcePool model :=
 /-- Prefix, square-root refinement and both candidate instructions share one actual path. -/
 lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).eventTrace path =
-      nativeTrace shortWidth path.1.1.2.2.1.toBool path.2.2.2.1.2.1.toBool := by
+      nativeTrace shortWidth path.1.1.2.2.isLeft path.2.2.2.1.2.isLeft := by
   change (QuadraticPrefix.into refs.quadraticPrefix).eventTrace path.1 ++
     (suffixInto refs).eventTrace path.2 = _
   rw [QuadraticPrefix.into_events, suffixInto_events]
@@ -128,7 +128,7 @@ lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
 /-- The complete native multiplicities are counted from that same actual execution path. -/
 lemma into_resourcePool (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).resourcePool path = ResourcePool.ofList
-      (nativeTrace shortWidth path.1.1.2.2.1.toBool path.2.2.2.1.2.1.toBool) :=
+      (nativeTrace shortWidth path.1.1.2.2.isLeft path.2.2.2.1.2.isLeft) :=
   congrArg ResourcePool.ofList (into_events refs path)
 
 /-- The actual complete native coordinates meet the independent original allowance. -/

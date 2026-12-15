@@ -39,8 +39,9 @@ lemma stepList_flatMap_if {Data Block : Type} {encoding : BinaryLabelEncoding Da
   | cons head rest ih =>
       rw [List.flatMap_cons, List.flatMap_cons, stepList_append, stepList_append, blockAction]
       by_cases active : predicate state
-      · rw [if_pos active, ih, if_pos ((retained head state).mpr active), if_pos active]
-      · rw [if_neg active, ih, if_neg active, if_neg active]
+      · rw [ite_eq_left active, ih, ite_eq_left ((retained head state).mpr active),
+          ite_eq_left active]
+      · rw [ite_eq_right active, ih, ite_eq_right active, ite_eq_right active]
 
 end
 

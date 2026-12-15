@@ -143,7 +143,7 @@ private lemma scratchStore_preserves (left right : CInputRef ctx (PointShape wid
   have y := separated scratch.y.key (by simp [Scratch.keys])
   unfold scratchStore
   repeat rw [Store.read_applyOp_of_not_mem_storageKeys]
-  all_goals first | rfl | exact l | exact r | exact t | exact x | exact y
+  all_goals first | exact l | exact r | exact t | exact x | exact y
 
 private lemma read_product (store : Store ctx) {first second : CShape}
     (left : CInputRef ctx first) (right : CInputRef ctx second) :

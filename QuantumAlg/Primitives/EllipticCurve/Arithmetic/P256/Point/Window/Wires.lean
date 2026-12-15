@@ -38,9 +38,9 @@ lemma streamPlacement_controls (stream : Fin 2) (index : Fin 3) :
     (streamPlacement stream).mappedWire (controlWire index) =
       controlWire (if stream.val = 0 then index else Equiv.swap (0 : Fin 3) 2 index) := by
   by_cases first : stream.val = 0
-  · rw [streamPlacement, if_pos first, if_pos first]
+  · rw [streamPlacement, ite_eq_left first, ite_eq_left first]
     exact identityPlacement_wire _ _
-  · rw [streamPlacement, if_neg first, if_neg first]
+  · rw [streamPlacement, ite_eq_right first, ite_eq_right first]
     have appended := FullPlacement.appendRight_mappedWire_source pointSwap addressEncoding
       (Fin.natAdd originalEncoding.width index)
     have prepended := prependPlacement_right originalEncoding controlPlacement index
@@ -54,8 +54,8 @@ lemma streamPlacement_first (stream : Fin 2) :
       if stream.val = 0 then firstStreamBit.wire else secondStreamBit.wire := by
   rw [← controlWire_first, streamPlacement_controls]
   by_cases first : stream.val = 0
-  · rw [if_pos first, if_pos first]
-  · rw [if_neg first, if_neg first, Equiv.swap_apply_left]
+  · rw [ite_eq_left first, ite_eq_left first]
+  · rw [ite_eq_right first, ite_eq_right first, Equiv.swap_apply_left]
     rfl
 
 lemma streamPlacement_second (stream : Fin 2) :
@@ -63,16 +63,16 @@ lemma streamPlacement_second (stream : Fin 2) :
       if stream.val = 0 then secondStreamBit.wire else firstStreamBit.wire := by
   rw [← controlWire_second, streamPlacement_controls]
   by_cases first : stream.val = 0
-  · rw [if_pos first, if_pos first]
-  · rw [if_neg first, if_neg first, Equiv.swap_apply_right]
+  · rw [ite_eq_left first, ite_eq_left first]
+  · rw [ite_eq_right first, ite_eq_right first, Equiv.swap_apply_right]
     rfl
 
 lemma streamPlacement_normal (stream : Fin 2) :
     (streamPlacement stream).mappedWire normalBit.wire = normalBit.wire := by
   rw [← controlWire_normal, streamPlacement_controls]
   by_cases first : stream.val = 0
-  · rw [if_pos first]
-  · rw [if_neg first]
+  · rw [ite_eq_left first]
+  · rw [ite_eq_right first]
     rfl
 
 def originalWire (index : Fin originalEncoding.width) : Fin encoding.width :=
@@ -82,9 +82,9 @@ def originalWire (index : Fin originalEncoding.width) : Fin encoding.width :=
 lemma streamPlacement_original (stream : Fin 2) (index : Fin originalEncoding.width) :
     (streamPlacement stream).mappedWire (originalWire index) = originalWire index := by
   by_cases first : stream.val = 0
-  · rw [streamPlacement, if_pos first]
+  · rw [streamPlacement, ite_eq_left first]
     exact identityPlacement_wire _ _
-  · rw [streamPlacement, if_neg first]
+  · rw [streamPlacement, ite_eq_right first]
     have appended := FullPlacement.appendRight_mappedWire_source pointSwap addressEncoding
       (Fin.castAdd Frame.controlsEncoding.width index)
     have prepended := prependPlacement_left originalEncoding controlPlacement index

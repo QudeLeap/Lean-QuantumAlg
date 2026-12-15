@@ -166,7 +166,7 @@ public lemma qftSemiclassical_selectedPhase_matrix_entry (inverse : Bool) {n : N
     by_cases same : row = column
     · subst row
       simpa using phase
-    · simp only [if_neg same]
+    · simp only [ite_eq_right same]
 
 end
 

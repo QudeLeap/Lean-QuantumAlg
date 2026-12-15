@@ -128,7 +128,7 @@ private lemma attemptFloor_eq_width (P : KnownOrderProblem G) :
   unfold Canonical.attemptFloor Canonical.successNumerator
   rw [Nat.cast_mul, denominator]
 
-/-- The actual repeat count is exactly the reviewed closed logarithmic expression. -/
+/-- The repeat count equals the stated closed logarithmic expression. -/
 public lemma sampleCount_eq_closedForm (P : KnownOrderProblem G) :
     sampleCount P = Nat.ceil
       (Real.log ((1 : Real) / 3) /
@@ -150,18 +150,11 @@ private lemma twoThirds_le_success (P : KnownOrderProblem G) :
 
 variable [Fintype G]
 
-/-- The existing source Born proof already supplies the complete selected Fourier family. -/
-public lemma selected_probability (P : KnownOrderProblem G)
-    (expansion : OrderExpansion P.order) (secret : Input P) :
-    Probability.selectedOutcomeFamilyLowerBound P ≤
-      (OrderBornBridge.outcomePMF P expansion).toOuterMeasure
-        {outcome | Probability.SelectedOutcome P secret outcome} := by
+omit [Fintype G] in
+private lemma selected_event_eq_family (P : KnownOrderProblem G) (secret : Input P) :
+    {outcome | Probability.SelectedOutcome P secret outcome} =
+      {outcome | outcome ∈ Probability.selectedOutcomeFamily P secret} := by
   let _ : NeZero P.order := ⟨P.order_ne_zero⟩
-  have lower :=
-    OrderProbability.selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
-      secret expansion
-  convert lower using 1
-  congr 1
   ext outcome
   simp only [Set.mem_ofPred_eq, Probability.SelectedOutcome,
     FiniteCyclicDLP.Probability.selectedOutcomeFamily,
@@ -172,6 +165,30 @@ public lemma selected_probability (P : KnownOrderProblem G)
     exact ⟨unit, same.symm⟩
   · rintro ⟨unit, same⟩
     exact ⟨unit, same.symm⟩
+
+/-- The existing source Born proof already supplies the complete selected Fourier family. -/
+public lemma selected_probability (P : KnownOrderProblem G)
+    (expansion : OrderExpansion P.order) (secret : Input P) :
+    Probability.selectedOutcomeFamilyLowerBound P ≤
+      (OrderBornBridge.outcomePMF P expansion).toOuterMeasure
+        {outcome | Probability.SelectedOutcome P secret outcome} := by
+  have mass := congrArg (fun event =>
+    (OrderBornBridge.outcomePMF P expansion).toOuterMeasure event)
+    (selected_event_eq_family P secret)
+  exact (OrderProbability.selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
+    secret expansion).trans_eq mass.symm
+
+/-- The centered phase bound applies to the same full recoverable event. -/
+lemma selected_probability_threefold (P : KnownOrderProblem G)
+    (expansion : OrderExpansion P.order) (secret : Input P) :
+    3 • Probability.selectedOutcomeFamilyLowerBound P ≤
+      (OrderBornBridge.outcomePMF P expansion).toOuterMeasure
+        {outcome | Probability.SelectedOutcome P secret outcome} := by
+  have mass := congrArg (fun event =>
+    (OrderBornBridge.outcomePMF P expansion).toOuterMeasure event)
+    (selected_event_eq_family P secret)
+  exact (OrderProbability.three_smul_selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
+    secret expansion).trans_eq mass.symm
 
 /-- Independent samples at the stronger calibrated count contain a recoverable output
 with probability at least two thirds. The actual reuse Born bridge supplies independence. -/

@@ -55,7 +55,7 @@ lemma step_pool (width : Nat) (state : ControlledFrame.Data width) :
 lemma step_step (width : Nat) (state : ControlledFrame.Data width) :
     step width (step width state) = state := by
   cases selected : state.2.1 with
-  | false => simp only [step, selected, Bool.false_eq_true, if_false]
+  | false => simp only [step, selected, Bool.false_eq_true, ite_false]
   | true => simp only [step, selected, ↓reduceIte, SelectionEnable.step_step]
 
 /-- This actual support-certified lowering has two Toffolis for every source width. -/

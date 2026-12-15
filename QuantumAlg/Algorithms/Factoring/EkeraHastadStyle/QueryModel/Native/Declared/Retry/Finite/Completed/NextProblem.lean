@@ -6,10 +6,11 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Batches
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Admission
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.AllKeys
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Resources
 
 /-!
 # Independent problem for one reused completed EH batch
@@ -85,7 +86,8 @@ def nextCompletedProblem :
   resources :=
     { events := nextCompletedEventBudget N
       resident := Retry.additionalSpace N + base.residentSpace
-      auxiliary := Retry.additionalSpace N + base.auxiliarySpace }
+      auxiliary := Retry.additionalSpace N + base.auxiliarySpace
+      codeSize := originalNextCompletedSize N }
   quantumTimeLimit := nextCompletedDurationBudget N Resource.Event.quantumDuration
 
 end

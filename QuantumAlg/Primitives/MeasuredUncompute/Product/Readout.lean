@@ -176,7 +176,7 @@ private lemma history_wire (width : Nat) (index : Fin (historyWidth width)) :
   rw [wires_address, history_source_wire]
   by_cases padding : index.val < 6
   · have actual := ProductWires.address_padding width (tailWidth width) ⟨index.val, padding⟩
-    exact actual.trans (if_pos padding).symm
+    exact actual.trans (ite_eq_left padding).symm
   · have bound := index.isLt
     let tail : Fin (tailWidth width) := ⟨index.val - 6, by unfold historyWidth at bound; omega⟩
     have actual := ProductWires.address_tail width (tailWidth width) tail
@@ -186,7 +186,7 @@ private lemma history_wire (width : Nat) (index : Fin (historyWidth width)) :
     rw [source] at actual
     change ProductWires.address width (tailWidth width) (3 * width + index.val) =
       if index.val < 6 then width + index.val else 2 * width + index.val
-    rw [if_neg padding, actual]
+    rw [ite_eq_right padding, actual]
     change 2 * width + 6 + (index.val - 6) = _
     omega
 

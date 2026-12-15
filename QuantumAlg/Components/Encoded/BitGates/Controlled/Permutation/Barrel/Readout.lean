@@ -76,8 +76,8 @@ lemma gates_bit_get (barrel : PermutationBarrel encoding size controls)
         (barrel.frame stage.1).fixed_permutation_get (permutation ^ stage.2) _ state
       rw [current]
       by_cases selected : (barrel.control stage.1).get state = true
-      · simp only [selected, if_true, amount, pow_add, Equiv.Perm.mul_apply]
-      · rw [if_neg selected, amount, if_neg selected, Nat.zero_add]
+      · simp only [selected, ite_true, amount, pow_add, Equiv.Perm.mul_apply]
+      · rw [ite_eq_right selected, amount, ite_eq_right selected, Nat.zero_add]
 
 end
 

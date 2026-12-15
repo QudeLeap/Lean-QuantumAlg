@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Completion
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Paths
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Resources
 import all QuantumAlg.Core.Execution.Measurement.Sequence
@@ -67,16 +68,8 @@ lemma selected_pool_eq (ctx : RuntimeCtx .quantum) (N : Nat)
     (path : (selected ctx N sameWires parameter).Path) :
     (selected ctx N sameWires parameter).resourcePool path =
       DeclaredSource.eventEnvelope (modulusBits N) (phaseBits N) BitWord.model .empty := by
-  rcases path with ⟨value, memberPath⟩
-  change ResourcePool.ofList
-    ((member N ((Storage.quantumWires ctx N).trans sameWires)
-      value).eventTrace BitWord.model .empty) = _
-  exact (UnitaryCircuit.ofList_eventTrace_eq_eventCost
-    (member N ((Storage.quantumWires ctx N).trans sameWires) value)
-    BitWord.model .empty).trans ((member_eventCost N
-      ((Storage.quantumWires ctx N).trans sameWires) value).trans
-        (DeclaredSource.circuit_eventCost_eq_envelope (modulusBits N) (phaseBits N)
-          (selectedBase value) BitWord.model .empty))
+  exact CapacityQuery.original_physical_query_pool
+    ((Storage.quantumWires ctx N).trans sameWires) (Storage.liftInput ctx N parameter) path
 
 /-- Every actual phase wire pays its dimension-two measurement, including all retained outcomes. -/
 lemma readouts_pool_eq (ctx : RuntimeCtx .quantum) (N : Nat)

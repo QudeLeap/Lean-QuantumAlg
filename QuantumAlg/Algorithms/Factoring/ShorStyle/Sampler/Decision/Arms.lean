@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Initialization
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Exact native unit and factor result arms
@@ -90,43 +91,13 @@ lemma decisionFactor_execute (scratch : Proposal.ScratchRefs ctx width)
     State.mapHistory, ExecutionState.executionState_mapClassical_comp, Function.comp_def]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-private def resultChoiceStep (shared : Proposal.SharedRefs ctx width)
-    (scratch : Proposal.ScratchRefs ctx width)
-    (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (value : CShape.Value .bit)
-    (store : Store ctx) : Store ctx ×
-      (if value.toBool then unitBody (model := model) shared scratch
-        else factorBody (model := model) scratch gcdResult).Path :=
-  match value with
-  | .bit false => factorStep (model := model) scratch gcdResult store
-  | .bit true => unitStep (model := model) shared scratch store
-
-private lemma resultChoice_execute (shared : Proposal.SharedRefs ctx width)
-    (scratch : Proposal.ScratchRefs ctx width)
-    (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (value : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (if value.toBool then unitBody (model := model) shared scratch
-        else factorBody (model := model) scratch gcdResult).execute environment Reference state =
-          state.mapClassical (fun entry =>
-        let result := resultChoiceStep (model := model) shared scratch gcdResult value entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  cases value with
-  | bit bit =>
-      cases bit
-      · simp only [CShape.Value.toBool, resultChoiceStep]
-        refine (decisionFactor_execute scratch gcdResult Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · simp only [CShape.Value.toBool, resultChoiceStep]
-        refine (decisionUnit_execute shared scratch Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-
-/-- Store and real sigma path selected by the actual coprimality bit. -/
+/-- Store and complete child path selected by the coprimality bit. -/
 def resultStep (shared : Proposal.SharedRefs ctx width) (scratch : Proposal.ScratchRefs ctx width)
     (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (store : Store ctx) :
     Store ctx × (chooseResult (model := model) shared scratch gcdResult).Path :=
-  let value := store.read (FirstAccepted.cellRead scratch.positive)
-  let selected := resultChoiceStep (model := model) shared scratch gcdResult value store
-  (selected.1, ⟨value, selected.2⟩)
+  Circuit.ifBitStoreRecord (FirstAccepted.cellRead scratch.positive)
+    (unitBody (model := model) shared scratch) (factorBody (model := model) scratch gcdResult)
+    (unitStep (model := model) shared scratch) (factorStep (model := model) scratch gcdResult) store
 
 /-- Real stored-condition execution selects exactly the corresponding unit or factor store. -/
 lemma decisionResult_execute (shared : Proposal.SharedRefs ctx width)
@@ -137,15 +108,13 @@ lemma decisionResult_execute (shared : Proposal.SharedRefs ctx width)
       state.mapClassical (fun entry =>
         let result := resultStep (model := model) shared scratch gcdResult entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment)
-    (FirstAccepted.cellRead scratch.positive) _
-    (fun value before =>
-      let result := resultChoiceStep (model := model) shared scratch gcdResult value before.1
-      ((result.1, before.2), result.2))
-    (fun value reference history _ initial =>
-      (resultChoice_execute shared scratch gcdResult value reference initial).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+  exact Circuit.execute_ifBitStoreRecord (FirstAccepted.cellRead scratch.positive)
+    (unitBody (model := model) shared scratch) (factorBody (model := model) scratch gcdResult)
+    environment (unitStep (model := model) shared scratch)
+    (factorStep (model := model) scratch gcdResult)
+    (fun reference {_} _ current => decisionUnit_execute shared scratch reference current)
+    (fun reference {_} _ current => decisionFactor_execute scratch gcdResult reference current)
+    Reference state
 
 /-- The actual stored branch changes the store according to that same coprimality bit. -/
 lemma decisionResult_store (shared : Proposal.SharedRefs ctx width)
@@ -153,10 +122,11 @@ lemma decisionResult_store (shared : Proposal.SharedRefs ctx width)
     (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) (store : Store ctx) :
     (resultStep (model := model) shared scratch gcdResult store).1 =
       if (store.read (FirstAccepted.cellRead scratch.positive)).toBool then
-        unitStore shared scratch store else factorStore scratch gcdResult store := by
-  dsimp only [resultStep]
-  cases value : store.read (FirstAccepted.cellRead scratch.positive) with
-  | bit bit => cases bit <;> rfl
+        unitStore shared scratch store else factorStore scratch gcdResult store :=
+  Circuit.ifBitStoreRecord_store (FirstAccepted.cellRead scratch.positive)
+    (unitBody (model := model) shared scratch) (factorBody (model := model) scratch gcdResult)
+    (unitStep (model := model) shared scratch)
+    (factorStep (model := model) scratch gcdResult) store
 
 end
 

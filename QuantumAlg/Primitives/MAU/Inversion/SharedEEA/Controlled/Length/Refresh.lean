@@ -84,12 +84,12 @@ lemma gates_reverse_step (width : Nat) (state : Registers width) :
   have forward : GateSpec.stepList (gates width) previous = state := by
     dsimp only [previous]
     by_cases selected : state.control = true
-    · rw [if_pos selected, gates_step]
+    · rw [ite_eq_left selected, gates_step]
       change (if state.control then LengthRefresh.step (LengthRefresh.rewind state)
         else LengthRefresh.rewind state) = state
-      rw [if_pos selected]
+      rw [ite_eq_left selected]
       exact step_rewind state
-    · rw [if_neg selected, gates_step, if_neg selected]
+    · rw [ite_eq_right selected, gates_step, ite_eq_right selected]
   calc
     _ = GateSpec.stepList (gates width).reverse (GateSpec.stepList (gates width) previous) :=
       congrArg (GateSpec.stepList (gates width).reverse) forward.symm

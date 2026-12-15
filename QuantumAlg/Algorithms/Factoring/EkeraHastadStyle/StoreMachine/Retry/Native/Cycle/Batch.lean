@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Size
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Cycle.State
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Cycle.Boundary
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Probability
@@ -110,7 +111,8 @@ def problem :
   resources :=
     { events := NativeBatchRecovery.eventEnvelope N
       resident := base.residentSpace + NativeBatchRecovery.additionalSpace N
-      auxiliary := base.auxiliarySpace + NativeBatchRecovery.additionalSpace N }
+      auxiliary := base.auxiliarySpace + NativeBatchRecovery.additionalSpace N
+      codeSize := NativeFiniteRetry.firstLimit N }
   quantumTimeLimit := NativeBatchRecovery.depthBound N
 
 /-- The actual first sampled and recovered batch, with its complete output. -/
@@ -167,6 +169,7 @@ lemma solves (specification : Input N) :
   · intro _environment _model _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact NativeBatchRecovery.code_depth_le base noQuantum specification path
+  · exact NativeFiniteRetry.first_size_le base noQuantum specification
 
 end FirstBatch
 
@@ -215,7 +218,8 @@ def problem :
   resources :=
     { events := NativeBatchReuseRecovery.eventEnvelope N
       resident := base.residentSpace + NativeBatchReuseRecovery.additionalSpace N
-      auxiliary := base.auxiliarySpace + NativeBatchReuseRecovery.additionalSpace N }
+      auxiliary := base.auxiliarySpace + NativeBatchReuseRecovery.additionalSpace N
+      codeSize := NativeFiniteRetry.reuseLimit N }
   quantumTimeLimit := NativeBatchReuseRecovery.depthBound N
 
 variable (cells : Fin (measurementBits N) → CWriteRef base (.finite 2))
@@ -311,6 +315,7 @@ lemma solves (specification : Input N)
   · intro _environment _model _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact NativeBatchReuseRecovery.code_depth_le base sameWires cells specification path
+  · exact NativeFiniteRetry.reuse_size_le specification base sameWires cells
 
 end ReuseBatch
 

@@ -35,14 +35,12 @@ private lemma guarded_duration_trace (cells : Cells ctx (stateShapes width))
     (path : (guardedActive (model := model) cells zero).Path) :
     (guardedActive (model := model) cells zero).depth duration path =
       (((guardedActive (model := model) cells zero).eventTrace path).map duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact (xgcdNativeScopedActive_durationDepth cells zero duration path).trans
-          (congrArg (fun events => (events.map duration).sum)
-            (xgcdNativeScopedActive_eventTrace cells zero path)).symm
+  cases path with
+  | inl path =>
+    exact (xgcdNativeScopedActive_durationDepth cells zero duration path).trans
+      (congrArg (fun events => (events.map duration).sum)
+        (xgcdNativeScopedActive_eventTrace cells zero path)).symm
+  | inr path => rfl
 
 private lemma loop_duration_trace (cells : Cells ctx (stateShapes width))
     (zero : CInputRef ctx (.unsignedWord width)) (count : Nat)

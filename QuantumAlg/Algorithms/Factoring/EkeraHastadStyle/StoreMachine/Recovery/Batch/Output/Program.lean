@@ -9,6 +9,12 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
+/-!
+# Materializing the batched factor-recovery output
+
+The native resize and optional-packing instructions write the final result before cleanup.
+-/
+
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeBatchRecoveryOutput
 
 open Execution

@@ -144,7 +144,7 @@ lemma identity_resetEquation_empty {ctx : RuntimeCtx .quantum}
     (fun entry => predicate entry.1) (left, leftRef) (right, rightRef)).trans ?_
   change (state.filterClassical (fun entry => predicate entry.1)).quantumMarginal.matrix
       (left, leftRef) (right, rightRef) = _
-  rw [if_pos ⟨only left, only right⟩, Fintype.sum_unique, only left, only right, only default]
+  rw [ite_eq_left ⟨only left, only right⟩, Fintype.sum_unique, only left, only right, only default]
 
 end
 

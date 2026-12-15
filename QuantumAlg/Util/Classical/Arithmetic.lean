@@ -222,11 +222,11 @@ lemma subBorrow_difference_lt {width : Nat} (input : Input width) :
   rcases subBorrow_input_range input with ⟨leftRange, rightRange⟩
   have modulusPositive := fixedWidthModulus_pos width
   by_cases borrow : input.left.val < input.right.val
-  · simp only [difference, if_pos borrow]
+  · simp only [difference, ite_eq_left borrow]
     omega
   · have rightLeLeft : input.right.val ≤ input.left.val :=
       Nat.le_of_not_gt borrow
-    simp only [difference, if_neg borrow]
+    simp only [difference, ite_eq_right borrow]
     omega
 
 @[simp] lemma subBorrow_eval_low {width : Nat} (input : Input width) :
@@ -267,7 +267,7 @@ lemma subBorrow_eval_low_eq_wrapping {width : Nat} (input : Input width) :
         input.left.val + modulus width - input.right.val =
           (input.left.val - input.right.val) + modulus width := by
       omega
-    simp only [difference, if_neg borrow]
+    simp only [difference, ite_eq_right borrow]
     rw [split]
     simp [Nat.mod_eq_of_lt differenceRange]
 

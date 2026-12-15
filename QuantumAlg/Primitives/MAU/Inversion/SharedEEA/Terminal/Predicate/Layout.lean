@@ -46,8 +46,8 @@ private lemma clockBit_wire (width : Nat) (index : Fin (width.size + 2)) :
       if index.val < 2 then width + index.val
       else 2 * (width + 3) + 3 * width.size + (index.val - 2) := by
   by_cases high : index.val < 2
-  · simp only [PredicateLayout.clockBit, dif_pos high, if_pos high, paddingBit_wire]
-  · simp only [PredicateLayout.clockBit, dif_neg high, if_neg high, shiftBit_wire]
+  · simp only [PredicateLayout.clockBit, dite_eq_left high, ite_eq_left high, paddingBit_wire]
+  · simp only [PredicateLayout.clockBit, dite_eq_right high, ite_eq_right high, shiftBit_wire]
 
 private lemma clock_before_flags (width : Nat) (index : Fin (width.size + 2)) :
     (clockBit width index).wire.val < 2 * (width + 3) + 4 * width.size := by
@@ -73,7 +73,7 @@ lemma sourceBit_injective (width : Nat) :
   · by_cases rightClock : right.val < width.size + 2
     · have selected : (clockBit width ⟨left.val, leftClock⟩).wire =
           (clockBit width ⟨right.val, rightClock⟩).wire := by
-        simpa only [sourceBit, dif_pos leftClock, dif_pos rightClock] using same
+        simpa only [sourceBit, dite_eq_left leftClock, dite_eq_left rightClock] using same
       exact Fin.ext (congrArg (fun index : Fin (width.size + 2) => index.val)
         (PredicateLayout.clockBit_injective width selected))
     · have selected : (clockBit width ⟨left.val, leftClock⟩).wire =
@@ -81,17 +81,17 @@ lemma sourceBit_injective (width : Nat) :
             have within := right.isLt
             unfold sourceCount at within
             omega⟩).wire := by
-        simpa only [sourceBit, dif_pos leftClock, dif_neg rightClock] using same
+        simpa only [sourceBit, dite_eq_left leftClock, dite_eq_right rightClock] using same
       exact False.elim (clock_divisor_ne width _ _ selected)
   · by_cases rightClock : right.val < width.size + 2
     · have selected : (divisorLengthBit width ⟨left.val - (width.size + 2), by
             have within := left.isLt
             unfold sourceCount at within
             omega⟩).wire = (clockBit width ⟨right.val, rightClock⟩).wire := by
-        simpa only [sourceBit, dif_neg leftClock, dif_pos rightClock] using same
+        simpa only [sourceBit, dite_eq_right leftClock, dite_eq_left rightClock] using same
       exact False.elim (clock_divisor_ne width _ _ selected.symm)
     · have values := congrArg (fun index : Fin (encoding width).width => index.val) same
-      simp only [sourceBit, dif_neg leftClock, dif_neg rightClock] at values
+      simp only [sourceBit, dite_eq_right leftClock, dite_eq_right rightClock] at values
       rw [divisorLengthBit_wire, divisorLengthBit_wire] at values
       change 2 * (width + 3) + 2 * width.size + (left.val - (width.size + 2)) =
         2 * (width + 3) + 2 * width.size + (right.val - (width.size + 2)) at values
@@ -149,14 +149,14 @@ lemma sourceBit_clock (width : Nat) (index : Fin (width.size + 2)) :
     sourceBit width (clockIndex width index) = clockBit width index := by
   change (if inside : index.val < width.size + 2 then clockBit width ⟨index.val, inside⟩
     else _) = _
-  rw [dif_pos index.isLt]
+  rw [dite_eq_left index.isLt]
 
 lemma sourceBit_divisor (width : Nat) (index : Fin width.size) :
     sourceBit width (divisorIndex width index) = divisorLengthBit width index := by
   have afterClock : ¬width.size + 2 + index.val < width.size + 2 := by omega
   change (if inside : width.size + 2 + index.val < width.size + 2 then _
     else divisorLengthBit width ⟨width.size + 2 + index.val - (width.size + 2), _⟩) = _
-  rw [dif_neg afterClock]
+  rw [dite_eq_right afterClock]
   exact congrArg (divisorLengthBit width) (Fin.ext (Nat.add_sub_cancel_left _ _))
 
 /-- The actual pattern reads exactly zero divisor and zero full physical clock. -/

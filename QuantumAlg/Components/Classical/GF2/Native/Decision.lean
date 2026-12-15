@@ -72,7 +72,9 @@ variable {model : ExecutionModel} [BitWord.Selected model]
 def decisionTest (reject : Bool) (left right : CWriteRef ctx (.unsignedWord width))
     (success flag : CWriteRef ctx .bit) : Circuit model ctx ctx :=
   .seq (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef) (decisionChoice (model := model) reject success))
+    (.ifBit (.storage flag.toCStorageRef)
+      (decisionChoice (model := model) reject success (.bit true))
+      (decisionChoice (model := model) reject success (.bit false)))
 
 /-- All original uniqueness instructions execute in their original chronological order. -/
 def uniqueFreeBody (free zero work : CWriteRef ctx (.unsignedWord width))

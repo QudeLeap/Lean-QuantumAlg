@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Semantics
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Core.Execution.Measurement.Readout
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
 

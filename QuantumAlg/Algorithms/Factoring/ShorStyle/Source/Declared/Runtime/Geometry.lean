@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite
 
 /-!
@@ -23,7 +24,7 @@ open Execution ClassicalRoutines
 noncomputable section
 
 private lemma separated_of_keys {ctx : RuntimeCtx .quantum} {N : Nat}
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (scratchCandidate : cells.scratch.key ≠ cells.candidate.key)
     (scratchAccepted : cells.scratch.key ≠ cells.accepted.key)
@@ -33,26 +34,26 @@ private lemma separated_of_keys {ctx : RuntimeCtx .quantum} {N : Nat}
     (candidateSelected : cells.candidate.key ≠ cells.selected.key)
     (resultAccepted : result.key ≠ cells.accepted.key)
     (resultSelected : result.key ≠ cells.selected.key) :
-    NativeFactorScan.Separated cells result := by
-  have selector : FirstAccepted.Separated (NativeFactorScan.selectorInputs cells)
-      (NativeFactorScan.selectorRefs cells) := by
+    LegacyScan.Separated cells result := by
+  have selector : FirstAccepted.Separated (LegacyScan.selectorInputs cells)
+      (LegacyScan.selectorRefs cells) := by
     refine ⟨?_, ?_, ?_, scratchAccepted, scratchAccepted,
       scratchSelected, scratchSelected, acceptedSelected⟩
     all_goals exact fun member => scratchCandidate (List.mem_singleton.mp member)
   exact ⟨selector, candidateAccepted, candidateSelected, resultAccepted, resultSelected⟩
 
 private lemma separated_transfer {ctx post : RuntimeCtx .quantum} {N : Nat}
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (later : NativeFactorScan.Cells post N)
+    (later : LegacyScan.Cells post N)
     (destination : CWriteRef post (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated original result)
+    (separated : LegacyScan.Separated original result)
     (candidate : later.candidate.key = original.candidate.key)
     (accepted : later.accepted.key = original.accepted.key)
     (selected : later.selected.key = original.selected.key)
     (scratch : later.scratch.key = original.scratch.key)
     (output : destination.key = result.key) :
-    NativeFactorScan.Separated later destination := by
+    LegacyScan.Separated later destination := by
   have scratchCandidate : original.scratch.key ≠ original.candidate.key :=
     fun same => separated.selector.availableCandidate (List.mem_singleton.mpr same)
   have scratchAccepted : original.scratch.key ≠ original.accepted.key :=
@@ -73,10 +74,10 @@ private lemma separated_transfer {ctx post : RuntimeCtx .quantum} {N : Nat}
 
 /-- One actual complete round preserves all internal selector separation conditions. -/
 lemma Completion.separated (ctx : RuntimeCtx .quantum) (N : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated original result) :
-    NativeFactorScan.Separated (Completion.cells ctx N original)
+    (separated : LegacyScan.Separated original result) :
+    LegacyScan.Separated (Completion.cells ctx N original)
       (Completion.liftWrite ctx N result) :=
   separated_transfer original result (Completion.cells ctx N original)
     (Completion.liftWrite ctx N result) separated
@@ -89,11 +90,19 @@ lemma Completion.separated (ctx : RuntimeCtx .quantum) (N : Nat)
 /-- Real quantum preparation preserves the producer's own distinct selector identities. -/
 lemma Initialized.separated (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
     (N : Nat) :
-    NativeFactorScan.Separated (Initialized.cells base noQuantum N)
-      (Initialized.result base noQuantum N) :=
-  separated_transfer (Persistent.cells base N) (Persistent.resultRef base N)
-    (Initialized.cells base noQuantum N) (Initialized.result base noQuantum N)
-    (Persistent.separated base N) rfl rfl rfl rfl rfl
+    LegacyScan.Separated (Initialized.cells base noQuantum N)
+      (Initialized.result base noQuantum N) := by
+  have retained := Persistent.separated base N
+  apply separated_of_keys
+  · intro same
+    exact retained.selector.availableCandidate (List.mem_singleton.mpr same)
+  · exact retained.selector.availableAccepted
+  · exact retained.selector.availableSelected
+  · exact retained.selector.acceptedSelected
+  · exact retained.candidateAccepted
+  · exact retained.candidateSelected
+  · exact retained.resultAccepted
+  · exact retained.resultSelected
 
 /-- Every finite actual allocation keeps each original destination's real storage identity. -/
 lemma Finite.liftWrite_key {shape : CShape} (ctx : RuntimeCtx .quantum) (N count : Nat)
@@ -107,10 +116,10 @@ lemma Finite.liftWrite_key {shape : CShape} (ctx : RuntimeCtx .quantum) (N count
 
 /-- The arbitrary-count producer discharges all recovery separation from its real allocations. -/
 lemma Finite.separated (ctx : RuntimeCtx .quantum) (N count : Nat)
-    (original : NativeFactorScan.Cells ctx N)
+    (original : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated original result) :
-    NativeFactorScan.Separated (Finite.cells ctx N count original)
+    (separated : LegacyScan.Separated original result) :
+    LegacyScan.Separated (Finite.cells ctx N count original)
       (Finite.liftWrite ctx N count result) :=
   separated_transfer original result (Finite.cells ctx N count original)
     (Finite.liftWrite ctx N count result) separated

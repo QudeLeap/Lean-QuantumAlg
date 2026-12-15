@@ -73,9 +73,9 @@ lemma cnotStep_get_target (control target : EncodedBit encoding) (x : Data) :
     target.get (cnotStep control target x) =
       (target.get x ^^ control.get x) := by
   by_cases hcontrol : control.get x
-  · rw [cnotStep, if_pos hcontrol, get_flip_self, hcontrol]
+  · rw [cnotStep, ite_eq_left hcontrol, get_flip_self, hcontrol]
     cases target.get x <;> rfl
-  · rw [cnotStep, if_neg hcontrol]
+  · rw [cnotStep, ite_eq_right hcontrol]
     simp [hcontrol]
 
 /-- CNOT preserves the readout of any encoded bit whose wire is not the
@@ -95,9 +95,9 @@ lemma toffoliStep_get_target
     target.get (toffoliStep controlA controlB target x) =
       (target.get x ^^ (controlA.get x && controlB.get x)) := by
   by_cases hcontrols : controlA.get x && controlB.get x
-  · rw [toffoliStep, if_pos hcontrols, get_flip_self, hcontrols]
+  · rw [toffoliStep, ite_eq_left hcontrols, get_flip_self, hcontrols]
     cases target.get x <;> rfl
-  · rw [toffoliStep, if_neg hcontrols]
+  · rw [toffoliStep, ite_eq_right hcontrols]
     simp [hcontrols]
 
 /-- Toffoli preserves the readout of any encoded bit whose wire is not the
@@ -220,13 +220,13 @@ lemma cnotStep_cnotStep
     cnotStep control target (cnotStep control target x) = x := by
   unfold cnotStep
   by_cases hcontrol : control.get x
-  · rw [if_pos hcontrol]
+  · rw [ite_eq_left hcontrol]
     have hcontrol' : control.get (target.flip x) = true := by
       rw [get_flip_of_wire_ne target control (Ne.symm hct), hcontrol]
-    rw [if_pos hcontrol']
+    rw [ite_eq_left hcontrol']
     exact flip_flip target x
-  · rw [if_neg hcontrol]
-    rw [if_neg hcontrol]
+  · rw [ite_eq_right hcontrol]
+    rw [ite_eq_right hcontrol]
 
 /-- A semantic Toffoli step is self-inverse. -/
 lemma toffoliStep_toffoliStep

@@ -12,6 +12,8 @@ public import QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power
 import all QuantumAlg.Components.Classical.Oracle.FiniteGroup
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
+import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Classical.Step.Deterministic
 import all QuantumAlg.Core.Execution.Interpret.Laws
 
@@ -136,46 +138,50 @@ public lemma targetEqualityQuery_execute (result : CWriteRef ctx .bit)
     exact ClassicalFiniteGroupOracle.transition_equalsQuery G P.target hidden input
   · exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-/-- Actual conditional multiplication and the selected branch path. -/
-@[expose] public def multiplyChoiceRecord (result : CWriteRef ctx .bit)
-    (value : CShape.Value .bit)
+/-- Actual conditional multiplication with its complete selected path. -/
+@[expose] public def multiplyChoiceRecord (bit : CInputRef ctx .bit) (result : CWriteRef ctx .bit)
     (entry : Store ctx × (recoveryModel P oracles).HiddenState) :
     (Store ctx × (recoveryModel P oracles).HiddenState) ×
-      (multiplyChoice (oracles := oracles) P result value).Path :=
-  match value with
-  | .bit false => (entry, ())
-  | .bit true => multiplyGeneratorRecord (oracles := oracles) P result entry
+      (multiplyChoice (oracles := oracles) P bit result).Path :=
+  if (entry.1.read bit).toBool then
+    let result := multiplyGeneratorRecord (oracles := oracles) P result entry
+    (result.1, Sum.inl result.2)
+  else
+    (entry, Sum.inr ())
 
-private lemma multiplyChoice_execute (result : CWriteRef ctx .bit)
-    (value : CShape.Value .bit) (Reference : Register)
-    {History : Type} [Fintype History]
+private lemma multiplyChoice_execute (bit : CInputRef ctx .bit) (result : CWriteRef ctx .bit)
+    (Reference : Register) {History : Type} [Fintype History]
     (state : State ctx Reference ((recoveryModel P oracles).HiddenState × History)) :
-    (multiplyChoice (oracles := oracles) P result value).execute
+    (multiplyChoice (oracles := oracles) P bit result).execute
       (recoveryEnvironment P quantumEnvironment) Reference state =
       state.mapClassical (fun entry =>
-        let selected := multiplyChoiceRecord (oracles := oracles) P result value (entry.1,
-          entry.2.1)
+        let selected := multiplyChoiceRecord (oracles := oracles) P bit result (entry.1, entry.2.1)
         (selected.1.1, (selected.1.2, (entry.2.2, selected.2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · simp only [multiplyChoice, multiplyChoiceRecord]
-        refine (Circuit.execute_id_mapClassical
-          (model := recoveryModel P oracles) (ctx := ctx)
-          (recoveryEnvironment P quantumEnvironment) Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · simpa only [multiplyChoice, multiplyChoiceRecord] using
-          multiplyGeneratorQuery_execute (oracles := oracles) P result Reference state
+  refine (Circuit.execute_ifBit_mapClassical (recoveryEnvironment P quantumEnvironment) bit
+    (multiplyGeneratorQuery (oracles := oracles) P result)
+    (Circuit.id (model := recoveryModel P oracles) ctx)
+    (multiplyGeneratorRecord (oracles := oracles) P result) (fun before => (before, ()))
+    (multiplyGeneratorQuery_execute (oracles := oracles) P result)
+    ?_ Reference state).trans ?_
+  · intro reference history _ current
+    rw [Circuit.execute_id_mapClassical]
+    apply ExecutionState.executionState_mapClassical_congr_decision
+    intro row
+    rfl
+  · apply ExecutionState.executionState_mapClassical_congr_decision
+    intro row
+    unfold multiplyChoiceRecord Circuit.conditionalClassicalStep
+    cases (row.1.read bit).toBool <;> rfl
 
 /-- One real square, bit read and selected multiplication, in execution order. -/
 @[expose] public def powerStepRecord (bit : CInputRef ctx .bit) (result : CWriteRef ctx .bit)
     (entry : Store ctx × (recoveryModel P oracles).HiddenState) :
     (Store ctx × (recoveryModel P oracles).HiddenState) ×
       (powerStep (oracles := oracles) P bit result).Path :=
-  let squared := squareRecord (oracles := oracles) P result entry
-  let value := squared.1.1.read bit
-  let selected := multiplyChoiceRecord (oracles := oracles) P result value squared.1
-  (selected.1, (squared.2, ⟨value, selected.2⟩))
+  Circuit.sequenceRecord (squareQuery (oracles := oracles) P result)
+    (multiplyChoice (oracles := oracles) P bit result)
+    (squareRecord (oracles := oracles) P result)
+    (multiplyChoiceRecord (oracles := oracles) P bit result) entry
 
 public lemma powerStep_execute (bit : CInputRef ctx .bit) (result : CWriteRef ctx .bit)
     (Reference : Register) {History : Type} [Fintype History]
@@ -188,20 +194,11 @@ public lemma powerStep_execute (bit : CInputRef ctx .bit) (result : CWriteRef ct
   exact Circuit.execute_sequenceRecord
     (environment := recoveryEnvironment P quantumEnvironment)
     (squareQuery (oracles := oracles) P result)
-    (.branch bit (multiplyChoice (oracles := oracles) P result))
+    (multiplyChoice (oracles := oracles) P bit result)
     (squareRecord (oracles := oracles) P result)
-    (fun entry =>
-      let value := entry.1.read bit
-      let selected := multiplyChoiceRecord (oracles := oracles) P result value entry
-      (selected.1, ⟨value, selected.2⟩))
-    (fun Reference {_} _ state => squareQuery_execute (oracles := oracles) P result Reference state)
-    (fun Reference {_} _ state =>
-      Circuit.execute_branch_mapClassical
-    (environment := recoveryEnvironment P quantumEnvironment)
-        (model := recoveryModel P oracles) (ctx := ctx)
-        bit (multiplyChoice (oracles := oracles) P result) (multiplyChoiceRecord (oracles :=
-          oracles) P result)
-        (multiplyChoice_execute (oracles := oracles) P result) Reference state) Reference state
+    (multiplyChoiceRecord (oracles := oracles) P bit result)
+    (squareQuery_execute (oracles := oracles) P result)
+    (multiplyChoice_execute (oracles := oracles) P bit result) Reference state
 
 /-- Complete record of the actual most-significant-first scan. -/
 @[expose] public def powerScanRecord {width : Nat}
@@ -239,11 +236,11 @@ public lemma powerStep_preserves_read (bit : CInputRef ctx .bit)
     (powerStepRecord (oracles := oracles) P bit result entry).1.1.read other = entry.1.read
       other := by
   have first := Store.read_write_of_not_mem_storageKeys entry.1 result (.bit false) other separate
-  change (multiplyChoiceRecord (oracles := oracles) P result
-    ((entry.1.write result (.bit false)).read bit)
+  change (multiplyChoiceRecord (oracles := oracles) P bit result
     (entry.1.write result (.bit false), ClassicalFiniteGroupOracle.encode G
       (ClassicalFiniteGroupOracle.decode G entry.2 *
         ClassicalFiniteGroupOracle.decode G entry.2))).1.1.read other = _
+  unfold multiplyChoiceRecord
   generalize (entry.1.write result (.bit false)).read bit = value
   cases value with
   | bit value =>
@@ -291,16 +288,16 @@ public lemma powerStep_hidden (bit : CInputRef ctx .bit) (result : CWriteRef ctx
         (P.generator ^ (2 * exponent + (entry.1.read bit).toBool.toNat)) := by
   have bitSame : (entry.1.write result (.bit false)).read bit = entry.1.read bit :=
     Store.read_write_of_not_mem_storageKeys entry.1 result _ bit separate
-  change (multiplyChoiceRecord (oracles := oracles) P result
-    ((entry.1.write result (.bit false)).read bit)
+  change (multiplyChoiceRecord (oracles := oracles) P bit result
     (entry.1.write result (.bit false), ClassicalFiniteGroupOracle.encode G
       (ClassicalFiniteGroupOracle.decode G entry.2 *
         ClassicalFiniteGroupOracle.decode G entry.2))).1.2 = _
+  unfold multiplyChoiceRecord
   rw [bitSame, hidden]
   generalize entry.1.read bit = value
   cases value with
   | bit value =>
-      cases value <;> simp [multiplyChoiceRecord, multiplyGeneratorRecord,
+      cases value <;> simp [multiplyGeneratorRecord,
         ClassicalFiniteGroupOracle.decode_encode, CShape.Value.toBool, pow_add, two_mul]
 
 /-- The ordered range computes the big-endian exponent fold in hidden state. -/

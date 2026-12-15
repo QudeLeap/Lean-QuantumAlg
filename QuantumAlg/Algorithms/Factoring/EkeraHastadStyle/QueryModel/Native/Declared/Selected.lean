@@ -8,7 +8,10 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Born
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Execution
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.StoreMatrix
+import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # Selected declared short-DLP state with full store and reference
@@ -30,21 +33,42 @@ variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
 
 variable {environment : (model N).Environment}
 
-/-- The stored parameter selects a declared member without replacing the
-classical store or its reference operator. -/
-lemma selected_execute (parameter : CInputRef base (ParameterShape N))
+/-- The original unitary and complete Store accompany the real selected execution path. -/
+lemma selected_execute (parameter : CInputRef base (ParameterShape N)) :
+    ∃ record : Store (Native.context base noQuantum N) →
+        Store (Native.context base noQuantum N) ×
+          (selected base noQuantum N parameter).Path,
+      Circuit.HasStoreUnitaryRecordOn (fun _ => True)
+        (selected base noQuantum N parameter) record
+        (StoredOperands.compatibleOperator base noQuantum N parameter environment)
+        environment ∧
+      ∀ store, (record store).1 = store :=
+  StoredOperands.compatibleSelected_storeUnitaryRecord base noQuantum N parameter environment
+
+/-- Read the historical observed parameter from the unchanged Store after the real execution. -/
+def selectedObservation (parameter : CInputRef base (ParameterShape N))
+    (store : Store (Native.context base noQuantum N)) :
+    Σ _ : (ParameterShape N).Value, Unit :=
+  ⟨store.read (Native.liftInput base noQuantum N parameter), ()⟩
+
+/-- Projecting the true path to the old observation gives the exact joint-state equation. -/
+lemma selected_observation_execute (parameter : CInputRef base (ParameterShape N))
     {Reference : Register} {History : Type} [Fintype History]
     (state : State (Native.context base noQuantum N) Reference
       ((model N).HiddenState × History)) :
-    (selected base noQuantum N parameter).execute environment Reference state =
+    ((selected base noQuantum N parameter).execute environment Reference state).mapClassical
+        (fun entry => (entry.1, (entry.2.1, (entry.2.2.1,
+          selectedObservation base noQuantum N parameter entry.1)))) =
       (state.applyUnitary fun entry => UnitaryOperator.prodTensor
-        ((Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)
-          (entry.1.read (Native.liftInput base noQuantum N parameter) )).matrix environment.quantum)
+        (StoredOperands.compatibleOperator base noQuantum N parameter environment entry.1)
         (1 : UnitaryOperator Reference)).mapClassical
-          (fun entry => (entry.1,
-            (entry.2.1, (entry.2.2,
-              ⟨entry.1.read (Native.liftInput base noQuantum N parameter), ()⟩)))) :=
-  Circuit.selectedUnitary_execute _ _ environment state
+          (fun entry => (entry.1, (entry.2.1, (entry.2.2,
+            selectedObservation base noQuantum N parameter entry.1)))) := by
+  obtain ⟨record, actual, keeps⟩ :=
+    selected_execute base noQuantum N (environment := environment) parameter
+  rw [actual Reference state (fun _ _ => trivial), ExecutionState.executionState_mapClassical_comp]
+  exact ExecutionState.executionState_mapClassical_congr _ (funext fun entry => by
+    simp only [Function.comp_apply, keeps])
 
 /-- Each complete store retains its reference matrix and gains precisely the
 declared short-DLP output vector selected by that store's parameter. -/
@@ -73,8 +97,10 @@ lemma selected_seed_entry (parameter : CInputRef base (ParameterShape N))
           (parameterTarget
             (original.read (Native.liftInput base noQuantum N parameter)))).normalized
             (Native.basisEquiv N (Native.nativeOracle_context_wires base noQuantum N) right)) := by
-  dsimp +instances only [selected]
-  rw [Circuit.selectedUnitary_store_matrix]
+  obtain ⟨record, actual, keeps⟩ := selected_execute base noQuantum N
+    (environment := sourceEnvironment input) parameter
+  rw [actual.preservingStore_matrix keeps state original]
+  unfold StoredOperands.compatibleOperator
   refine (BasisSeeded.unitary_entry
     (Native.context base noQuantum N).quantumLayout.zeroLabel state seeded
     ((Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)

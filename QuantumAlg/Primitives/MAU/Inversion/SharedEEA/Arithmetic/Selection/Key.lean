@@ -85,7 +85,7 @@ private def decodeWord {length : Nat} (bits : Fin length → Bool) : BitVec leng
 private lemma decodeWord_get {length : Nat} (bits : Fin length → Bool) (index : Fin length) :
     (decodeWord bits).getMsbD index.val = bits index := by
   rw [decodeWord, BitVec.getMsbD_cast, BitVec.getMsbD_ofBoolListBE,
-    List.getD_eq_getElem?_getD, List.getElem?_ofFn, dif_pos index.isLt]
+    List.getD_eq_getElem?_getD, List.getElem?_ofFn, dite_eq_left index.isLt]
   rfl
 
 private def coefficientIndex (width : Nat) (includeSign : Bool) (index : Fin width.size) :
@@ -151,7 +151,7 @@ lemma coefficient_readKey (width : Nat) (includeSign : Bool) (state : Registers 
   rw [sourceBit_get]
   have selected : (coefficientIndex width includeSign ⟨index, within⟩).val < width.size :=
     within
-  rw [if_pos selected]
+  rw [ite_eq_left selected]
   exact congrArg state.coefficientLength.getMsbD
     (show (coefficientIndex width includeSign ⟨index, within⟩).val = index from rfl)
 
@@ -170,7 +170,7 @@ lemma quotient_readKey (width : Nat) (includeSign : Bool) (state : Registers wid
   have selected : (quotientIndex width includeSign ⟨index, within⟩).val < 2 * width.size := by
     change width.size + index < 2 * width.size
     omega
-  rw [if_neg before, if_pos selected]
+  rw [ite_eq_right before, ite_eq_left selected]
   change state.quotientLength.getMsbD (width.size + index - width.size) = _
   rw [Nat.add_sub_cancel_left]
 
@@ -192,7 +192,7 @@ lemma divisor_readKey (width : Nat) (includeSign : Bool) (state : Registers widt
   have selected : (divisorIndex width includeSign ⟨index, within⟩).val < 3 * width.size := by
     change 2 * width.size + index < 3 * width.size
     omega
-  rw [if_neg before, if_neg middle, if_pos selected]
+  rw [ite_eq_right before, ite_eq_right middle, ite_eq_left selected]
   change state.divisorLength.getMsbD (2 * width.size + index - 2 * width.size) = _
   rw [Nat.add_sub_cancel_left]
 
@@ -216,7 +216,7 @@ lemma shift_readKey (width : Nat) (includeSign : Bool) (state : Registers width)
   have selected : (shiftIndex width includeSign ⟨index, within⟩).val < 4 * width.size := by
     change 3 * width.size + index < 4 * width.size
     omega
-  rw [if_neg before, if_neg middle, if_neg afterDivisor, if_pos selected]
+  rw [ite_eq_right before, ite_eq_right middle, ite_eq_right afterDivisor, ite_eq_left selected]
   change state.shift.getMsbD (3 * width.size + index - 3 * width.size) = _
   rw [Nat.add_sub_cancel_left]
 
@@ -226,9 +226,9 @@ private lemma source_after_lengths (width : Nat) (includeSign : Bool)
     (sourceBit width includeSign index).get state =
       if index.val = 4 * width.size then state.flags.first
       else if index.val = 4 * width.size + 1 then state.flags.second else state.flags.sign := by
-  rw [sourceBit_get, if_neg (by omega : ¬index.val < width.size),
-    if_neg (by omega : ¬index.val < 2 * width.size),
-    if_neg (by omega : ¬index.val < 3 * width.size), if_neg (Nat.not_lt.mpr later)]
+  rw [sourceBit_get, ite_eq_right (by omega : ¬index.val < width.size),
+    ite_eq_right (by omega : ¬index.val < 2 * width.size),
+    ite_eq_right (by omega : ¬index.val < 3 * width.size), ite_eq_right (Nat.not_lt.mpr later)]
 
 /-- The first phase read from the actual key is precisely the original phase field. -/
 lemma first_readKey (width : Nat) (includeSign : Bool) (state : Registers width) :
@@ -236,7 +236,7 @@ lemma first_readKey (width : Nat) (includeSign : Bool) (state : Registers width)
   change (sourceBit width includeSign (firstIndex width includeSign)).get state = _
   rw [source_after_lengths width includeSign _ (Nat.le_refl _) state]
   have selected : (firstIndex width includeSign).val = 4 * width.size := rfl
-  rw [if_pos selected]
+  rw [ite_eq_left selected]
 
 /-- The second phase read from the actual key is precisely the original phase field. -/
 lemma second_readKey (width : Nat) (includeSign : Bool) (state : Registers width) :
@@ -250,7 +250,7 @@ lemma second_readKey (width : Nat) (includeSign : Bool) (state : Registers width
     change 4 * width.size + 1 ≠ 4 * width.size
     omega
   have selected : (secondIndex width includeSign).val = 4 * width.size + 1 := rfl
-  rw [if_neg notFirst, if_pos selected]
+  rw [ite_eq_right notFirst, ite_eq_left selected]
 
 /-- Sign is recovered exactly when it is an actual source coordinate of the selector. -/
 lemma sign_readKey (width : Nat) (state : Registers width) :
@@ -266,7 +266,7 @@ lemma sign_readKey (width : Nat) (state : Registers width) :
   have notSecond : (signIndex width).val ≠ 4 * width.size + 1 := by
     change 4 * width.size + 2 ≠ 4 * width.size + 1
     omega
-  rw [if_neg notFirst, if_neg notSecond]
+  rw [ite_eq_right notFirst, ite_eq_right notSecond]
 
 /-- Enumerate each complete actual key exactly once, with no unobserved Sign dimension. -/
 def keys (width : Nat) (includeSign : Bool) : List (Key width includeSign) := Finset.univ.toList

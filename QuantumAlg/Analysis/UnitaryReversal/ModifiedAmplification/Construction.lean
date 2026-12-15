@@ -350,7 +350,7 @@ lemma quraGPrimeTensor_mul_ket0_ket00_U (d : ℕ) [NeZero d] (hd : 2 ≤ d) (α 
                   apply Prod.ext
                   · exact Fin.ext h.1
                   · exact Fin.ext h.2
-                rw [if_neg hnot]
+                rw [ite_eq_right hnot]
               change k₀ b.1 * quraKet00 d b.2 = 0
               rw [hk]
               simp [hb0]
@@ -379,7 +379,7 @@ lemma quraGPrimeTensor_mul_ket0_ket00_U (d : ℕ) [NeZero d] (hd : 2 ≤ d) (α 
             (k₀ 0 * (quraKet00 d (0, 0) * U.conjTranspose a.2.2.2 s))
           = quraGPrime d α (a.1, (a.2.1, a.2.2.1)) (0, (0, 0)) * 1 *
             (k₀ 0 * (quraKet00 d (0, 0) * U.conjTranspose a.2.2.2 s)) := by
-            rw [if_pos rfl]
+            rw [ite_eq_left rfl]
       _ = (quraGPrime d α (a.1, (a.2.1, a.2.2.1)) (0, (0, 0)) * k₀ 0 * quraKet00 d (0, 0)) *
             U.conjTranspose a.2.2.2 s := by
             ring
@@ -404,7 +404,7 @@ lemma quraGPrimeTensor_mul_ket0_ket00_U (d : ℕ) [NeZero d] (hd : 2 ≤ d) (α 
               · exact hb00.2
               · exact ht
         · have hnot : ¬ a.2.2.2 = b.2.2.2 := fun hh => ht hh.symm
-          rw [if_neg hnot]
+          rw [ite_eq_right hnot]
           simp
       · have hk : quraKet00 d (b.2.1, b.2.2.1) = 0 := by
           change (if b.2.1.val = 0 ∧ b.2.2.1.val = 0 then 1 else 0) = 0
@@ -412,7 +412,7 @@ lemma quraGPrimeTensor_mul_ket0_ket00_U (d : ℕ) [NeZero d] (hd : 2 ≤ d) (α 
             intro h
             apply hb00
             exact ⟨Fin.ext h.1, Fin.ext h.2⟩
-          rw [if_neg hnot]
+          rw [ite_eq_right hnot]
         rw [hk]
         simp
     · have hk : k₀ b.1 = 0 := by simp [hb0, NormalizedVector.ket_apply]
@@ -527,10 +527,10 @@ lemma quraGPrime_collapse_t (d : ℕ) [NeZero d] (α : ℝ) (a : Fin 2 × (Fin d
   apply Finset.sum_congr rfl
   intro c2 hc2
   rw [Finset.sum_eq_single a.2.2.2]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     simp
   · intro t ht hne
-    rw [if_neg (fun hh => hne hh.symm)]
+    rw [ite_eq_right (fun hh => hne hh.symm)]
     simp
   · intro h
     exact False.elim (h (Finset.mem_univ a.2.2.2))
@@ -661,10 +661,10 @@ lemma quraG1_collapse_t (d : ℕ) (a : Fin 2 × (Fin d × (Fin d × Fin d)))
   apply Finset.sum_congr rfl
   intro c2 hc2
   rw [Finset.sum_eq_single a.2.2.2]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     simp
   · intro t ht hne
-    rw [if_neg (fun hh => hne hh.symm)]
+    rw [ite_eq_right (fun hh => hne hh.symm)]
     simp
   · intro h
     exact False.elim (h (Finset.mem_univ a.2.2.2))
@@ -746,10 +746,10 @@ lemma quraG4_collapse_t (d : ℕ) [NeZero d] (t : ℝ) (a : Fin 2 × (Fin d × (
   apply Finset.sum_congr rfl
   intro c2 hc2
   rw [Finset.sum_eq_single a.2.2.2]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     simp
   · intro t' ht hne
-    rw [if_neg (fun hh => hne hh.symm)]
+    rw [ite_eq_right (fun hh => hne hh.symm)]
     simp
   · intro h
     exact False.elim (h (Finset.mem_univ a.2.2.2))
@@ -811,7 +811,7 @@ lemma quraG4_mulVec_ket_i_ket00 (d : ℕ) [NeZero d] (t : ℝ) (i : Fin 2) :
             apply Prod.ext
             · exact Fin.ext h.1
             · exact Fin.ext h.2
-          rw [if_neg hnot]
+          rw [ite_eq_right hnot]
         rw [hk]
         simp
       · have hk : quraKetI i b.1 = 0 := by

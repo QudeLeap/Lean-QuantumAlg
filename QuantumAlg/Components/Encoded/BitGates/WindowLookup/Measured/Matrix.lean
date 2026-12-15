@@ -30,30 +30,6 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data}
   {ctx : RuntimeCtx .quantum} {oracles : OracleModel} {services : ClassicalOracleModel}
   {width : Nat}
 
-/-- One actual outcome branch of the same original physical parallel H/MZ/reset program. -/
-def measuredWordKraus (physical : QubitLayout encoding.width)
-    (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
-    (target : Word encoding width)
-    (distinct : Function.Injective (fun index => (target.bit index).wire))
-    (output : Fin width → CWriteRef ctx (.finite 2)) (mask : CWriteRef ctx (.bits width))
-    (store : Store ctx)
-    (path : (Circuit.measurementSequence (gates := AlgorithmGate.model) (oracles := oracles)
-      (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
-      (resultReadouts physical sameWires target output)).Path)
-    (environment : oracles.Interpretation) (Reference : Register) :
-    HilbertOperator (Register.prod ctx.register Reference) :=
-  (UnitaryOperator.prodTensor
-    ((measuredWordCorrection (services := services) physical sameWires target distinct
-      output mask store path).matrix environment)
-    (1 : UnitaryOperator Reference) : HilbertOperator (Register.prod ctx.register Reference)) *
-    Circuit.measurementPathProjector (gates := AlgorithmGate.model) (oracles := oracles)
-      (operations := BitWord.model) (services := services) (allowAllocation := false)
-      (resultReadouts physical sameWires target output) Reference path *
-    (UnitaryOperator.prodTensor
-      ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-        (wordHadamardProgram physical oracles target distinct)).matrix environment)
-      (1 : UnitaryOperator Reference) : HilbertOperator (Register.prod ctx.register Reference))
-
 /-- Exact real output fibers of the original circuit, with the same actual per-record operator. -/
 lemma measuredResetWordCircuit_block_matrix (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)

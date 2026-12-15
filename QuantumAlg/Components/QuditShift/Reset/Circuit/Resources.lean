@@ -39,7 +39,16 @@ lemma resetCircuit_eventTrace {allowAllocation : Bool}
     (resetCircuit (allowAllocation := allowAllocation) (services := services) wire output
         realizations operations).eventTrace path =
       Circuit.zEvent (ctx.quantumLayout.wire wire).dimension operations services ::
-        (realizations (-path.2.1.toFin)).circuit.eventTrace operations services := rfl
+        (realizations
+          (-(resetCircuitSelected wire output realizations
+            operations services path))).circuit.eventTrace
+          operations services := by
+  exact congrArg
+    (fun events => Circuit.zEvent (ctx.quantumLayout.wire wire).dimension operations services ::
+      events)
+    (Circuit.finiteSelectedUnitary_eventTrace (allowAllocation := allowAllocation)
+      (operations := operations) (classicalOracles := services)
+      (.storage output.toCStorageRef) (fun value => (realizations (-value)).circuit) path.2)
 
 /-- The resource pool counts the actual correction without declaring a native shift. -/
 lemma resetCircuit_pool {allowAllocation : Bool}
@@ -49,7 +58,12 @@ lemma resetCircuit_pool {allowAllocation : Bool}
         realizations operations).resourcePool path =
       ResourcePool.ofList (Circuit.zEvent (ctx.quantumLayout.wire wire).dimension operations
         services ::
-        (realizations (-path.2.1.toFin)).circuit.eventTrace operations services) := rfl
+        (realizations
+          (-(resetCircuitSelected wire output realizations
+            operations services path))).circuit.eventTrace
+          operations services) := by
+  unfold Circuit.resourcePool
+  rw [resetCircuit_eventTrace]
 
 /-- The dependency expression retains the selected correction's complete internal tree. -/
 lemma resetCircuit_eventDepth {allowAllocation : Bool}
@@ -58,7 +72,16 @@ lemma resetCircuit_eventDepth {allowAllocation : Bool}
     (resetCircuit (allowAllocation := allowAllocation) (services := services) wire output
         realizations operations).eventDepth path =
       .seq (.atom (Circuit.zEvent (ctx.quantumLayout.wire wire).dimension operations services))
-        ((realizations (-path.2.1.toFin)).circuit.eventDepth operations services) := rfl
+        ((realizations
+          (-(resetCircuitSelected wire output realizations
+            operations services path))).circuit.eventDepth
+          operations services) := by
+  exact congrArg
+    (fun depth => DepthExpr.seq
+      (.atom (Circuit.zEvent (ctx.quantumLayout.wire wire).dimension operations services)) depth)
+    (Circuit.finiteSelectedUnitary_eventDepth (allowAllocation := allowAllocation)
+      (operations := operations) (classicalOracles := services)
+      (.storage output.toCStorageRef) (fun value => (realizations (-value)).circuit) path.2)
 
 /-- The gate depends on the preceding measurement under any native event duration. -/
 lemma resetCircuit_depth {allowAllocation : Bool}
@@ -69,7 +92,12 @@ lemma resetCircuit_depth {allowAllocation : Bool}
         realizations operations).depth duration path =
       duration (Circuit.zEvent (ctx.quantumLayout.wire wire).dimension operations services) +
         DepthExpr.depthEval duration
-          ((realizations (-path.2.1.toFin)).circuit.eventDepth operations services) := rfl
+          ((realizations
+          (-(resetCircuitSelected wire output realizations
+            operations services path))).circuit.eventDepth
+          operations services) := by
+  exact congrArg (DepthExpr.depthEval duration)
+    (resetCircuit_eventDepth wire output realizations path)
 
 /-- Unit depth includes the complete selected implementation after its measurement. -/
 lemma resetCircuit_unitDepth {allowAllocation : Bool}
@@ -79,7 +107,11 @@ lemma resetCircuit_unitDepth {allowAllocation : Bool}
         realizations operations).depth (fun _ => 1)
       path =
       1 + DepthExpr.depthEval (fun _ => 1)
-        ((realizations (-path.2.1.toFin)).circuit.eventDepth operations services) := rfl
+        ((realizations
+          (-(resetCircuitSelected wire output realizations
+            operations services path))).circuit.eventDepth
+          operations services) := by
+  exact resetCircuit_depth wire output realizations (fun _ => 1) path
 
 /-- Measurement and correction retain the same actual context. -/
 lemma resetCircuit_visited {allowAllocation : Bool}
@@ -87,7 +119,11 @@ lemma resetCircuit_visited {allowAllocation : Bool}
       wire output realizations operations).Path) :
     (resetCircuit (allowAllocation := allowAllocation) (services := services) wire output
         realizations operations).visitedContexts path
-      = [ctx, ctx] := rfl
+      = [ctx, ctx] := by
+  exact congrArg (fun contexts => [ctx] ++ contexts)
+    (Circuit.finiteSelectedUnitary_visitedContexts (allowAllocation := allowAllocation)
+      (operations := operations) (classicalOracles := services)
+      (.storage output.toCStorageRef) (fun value => (realizations (-value)).circuit) path.2)
 
 /-- The resident peak is precisely the complete existing context. -/
 lemma resetCircuit_resident {allowAllocation : Bool}
@@ -97,6 +133,8 @@ lemma resetCircuit_resident {allowAllocation : Bool}
         realizations operations).peakResidentSpace
       path =
       ctx.residentSpace := by
+  unfold Circuit.peakResidentSpace
+  rw [resetCircuit_visited]
   change SpacePool.max ctx.residentSpace (SpacePool.max ctx.residentSpace 0) = _
   rw [SpacePool.max_zero, SpacePool.max_self]
 
@@ -108,6 +146,8 @@ lemma resetCircuit_auxiliary {allowAllocation : Bool}
         realizations operations).peakAuxiliarySpace
       path =
       ctx.auxiliarySpace := by
+  unfold Circuit.peakAuxiliarySpace
+  rw [resetCircuit_visited]
   change SpacePool.max ctx.auxiliarySpace (SpacePool.max ctx.auxiliarySpace 0) = _
   rw [SpacePool.max_zero, SpacePool.max_self]
 

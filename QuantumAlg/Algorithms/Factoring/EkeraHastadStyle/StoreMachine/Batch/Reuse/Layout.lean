@@ -98,7 +98,7 @@ lemma context_base_wires : (context base N).quantumWires = base.quantumWires :=
     ((ShortDLP.CompiledMAU.RuntimeResults.shortDLP_runtimeResults_wires
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
       (NativeBatchReuse.sampledContext base N) 16).trans
-        (ShorStyle.Canonical.Sampler.Retained.samplerNative_quantumWires base N))
+        (show (NativeBatchReuse.sampledContext base N).quantumWires = base.quantumWires from rfl))
 
 end
 

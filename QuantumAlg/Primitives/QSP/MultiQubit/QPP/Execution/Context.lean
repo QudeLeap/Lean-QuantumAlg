@@ -74,6 +74,7 @@ public def physicalTarget {n : Nat} (operator : UnitaryOperator (Qubits (1 + n))
   auxiliary := fun axis => match axis with
     | .classicalBits => 0
     | .quantumSystems dimension => if (2 : ℕ+) = dimension then 1 else 0
+  codeSize := 7 + 12 * L
 
 lemma context_resident (n : Nat) :
     (context n).residentSpace = SuppliedQubits.space (1 + n) := by

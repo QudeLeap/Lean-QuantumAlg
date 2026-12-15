@@ -227,7 +227,7 @@ def unfoldInput (modulus : Nat) (record : Bool × Nat) : Nat :=
 lemma unfoldInput_foldInput (modulus input : Nat) (bounded : input ≤ modulus) :
     unfoldInput modulus (foldInput modulus input) = input := by
   by_cases complemented : modulus / 2 < input
-  · simp only [foldInput, if_pos complemented]
+  · simp only [foldInput, ite_eq_left complemented]
     change modulus - (modulus - input) = input
     omega
   · simp [foldInput, unfoldInput, complemented]
@@ -237,9 +237,9 @@ lemma foldInput_positive_half (modulus input : Nat)
     (positive : 0 < input) (bounded : input < modulus) :
     0 < (foldInput modulus input).2 ∧ 2 * (foldInput modulus input).2 ≤ modulus := by
   by_cases complemented : modulus / 2 < input
-  · simp only [foldInput, complemented, if_true]
+  · simp only [foldInput, complemented, ite_true]
     omega
-  · simp only [foldInput, complemented, if_false]
+  · simp only [foldInput, complemented, ite_false]
     omega
 
 /-- Source preprocessing establishes admissibility on the original positive-residue domain. -/
@@ -253,9 +253,9 @@ lemma folded_initial_admissible (modulus input : Nat)
 lemma foldInput_gcd (modulus input : Nat) (bounded : input ≤ modulus) :
     Nat.gcd modulus (foldInput modulus input).2 = Nat.gcd modulus input := by
   by_cases complemented : modulus / 2 < input
-  · simp only [foldInput, complemented, if_true]
+  · simp only [foldInput, complemented, ite_true]
     exact Nat.gcd_self_sub_right bounded
-  · simp only [foldInput, complemented, if_false]
+  · simp only [foldInput, complemented, ite_false]
 
 /-- The smallest prime does not require an input complement. -/
 lemma foldInput_two_one : foldInput 2 1 = (false, 1) := by decide

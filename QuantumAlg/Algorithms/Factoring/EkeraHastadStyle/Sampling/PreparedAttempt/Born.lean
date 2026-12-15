@@ -104,7 +104,7 @@ lemma selectedOutcomePMF_pair_apply {N : Nat} (input : Input N)
         (compiledUnitEncoding input) (preparedResidue sample).unit
         (RSA.targetUnit (preparedResidue sample).unit) pair := by
   unfold selectedOutcomePMF
-  rw [dif_pos (show 1 < N ∧ N < 2 ^ arithmeticBits N from
+  rw [dite_eq_left (show 1 < N ∧ N < 2 ^ arithmeticBits N from
     ⟨input.modulus_gt_one, modulus_lt_arithmeticCapacity N⟩)]
   rw [parameterUnit_parameterValue, parameterTarget_parameterValue]
   rw [compiledUnitEncoding_eq_raw input]

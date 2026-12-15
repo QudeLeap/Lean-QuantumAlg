@@ -100,12 +100,10 @@ private lemma choose_resident_le
     (path : (choose (model := model) halfPower cells output).Path) :
     (choose (model := model) halfPower cells output).peakResidentSpace path ≤
       ctx.residentSpace + NativeHalfGCD.spaceBound model.kind N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact right_resident_le halfPower cells output path
-      · exact (pack_resident_le cells output path).trans (fun _ => Nat.le_add_right _ _)
+  cases path with
+  | inl selected =>
+      exact (pack_resident_le cells output selected).trans (fun _ => Nat.le_add_right _ _)
+  | inr selected => exact right_resident_le halfPower cells output selected
 
 private lemma choose_auxiliary_le
     (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : Cells ctx N)
@@ -113,12 +111,10 @@ private lemma choose_auxiliary_le
     (path : (choose (model := model) halfPower cells output).Path) :
     (choose (model := model) halfPower cells output).peakAuxiliarySpace path ≤
       ctx.auxiliarySpace + NativeHalfGCD.spaceBound model.kind N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact right_auxiliary_le halfPower cells output path
-      · exact (pack_auxiliary_le cells output path).trans (fun _ => Nat.le_add_right _ _)
+  cases path with
+  | inl selected =>
+      exact (pack_auxiliary_le cells output selected).trans (fun _ => Nat.le_add_right _ _)
+  | inr selected => exact right_auxiliary_le halfPower cells output selected
 
 /-- Sequential GCD calls share one complete peak workspace while all existing cells stay live. -/
 lemma code_resident_le (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))

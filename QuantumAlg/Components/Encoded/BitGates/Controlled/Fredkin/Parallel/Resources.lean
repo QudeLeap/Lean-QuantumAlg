@@ -48,7 +48,7 @@ lemma program_quantumTime (frame : Frame encoding) (physical : QubitLayout encod
     WindowLookup.CnotLayer.program_quantumTime]
   change (if frame.cnotLayer.edges = [] then 0 else 1) +
     (1 + (1 + (if frame.cnotLayer.edges = [] then 0 else 1))) = 4
-  simp only [cnotLayer, List.cons_ne_nil, if_false]
+  simp only [cnotLayer, List.cons_ne_nil, ite_false]
 
 end
 

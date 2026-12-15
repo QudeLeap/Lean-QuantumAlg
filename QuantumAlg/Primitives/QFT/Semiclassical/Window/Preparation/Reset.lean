@@ -65,32 +65,32 @@ lemma window_preparation_reset_zero_record
       · intro outcome _ nonzero
         by_cases written : QuditShift.Recorded.record (operations := operations)
             wire output realizations entry outcome = result
-        · rw [if_pos written]
+        · rw [ite_eq_left written]
           split_ifs
           · exact supported entry _ _ _ _ (by
               simpa only [Function.update_self] using nonzero)
           · rfl
-        · rw [if_neg written]
+        · rw [ite_eq_right written]
       · simp
     _ = _ := by
       by_cases written : QuditShift.Recorded.record (operations := operations)
           wire output realizations entry 0 = result
-      · rw [if_pos written, if_pos written]
+      · rw [ite_eq_left written, ite_eq_left written]
         by_cases leftZero : left wire = 0
         · by_cases rightZero : right wire = 0
-          · rw [if_pos ⟨leftZero, rightZero⟩]
+          · rw [ite_eq_left ⟨leftZero, rightZero⟩]
             have sameLeft : Function.update left wire 0 = left := by
               rw [← leftZero, Function.update_eq_self]
             have sameRight : Function.update right wire 0 = right := by
               rw [← rightZero, Function.update_eq_self]
             rw [sameLeft, sameRight]
-          · rw [if_neg (fun pair => rightZero pair.2)]
+          · rw [ite_eq_right (fun pair => rightZero pair.2)]
             have zero := supported entry right left refRight refLeft rightZero
             rw [← (state.block entry).positive.isHermitian.apply
               (left, refLeft) (right, refRight), zero, star_zero]
-        · rw [if_neg (fun pair => leftZero pair.1),
+        · rw [ite_eq_right (fun pair => leftZero pair.1),
             supported entry left right refLeft refRight leftZero]
-      · rw [if_neg written, if_neg written]
+      · rw [ite_eq_right written, ite_eq_right written]
 
 end
 

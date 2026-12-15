@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Measurement
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Selected
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Query.Record
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Born
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record
 
@@ -15,8 +16,8 @@ import all QuantumAlg.Core.Execution.Basis.Seeded.Record
 # Complete selected Shor execution records and every reference matrix entry
 
 Arbitrary weights distinguish original stores, hidden states, histories and
-actual branch paths. Each block has its own actual source amplitude; no such
-record coordinate is summed away as an input assumption.
+the complete original parameter read from the actual query Store.
+Each block has its own source amplitude and exact Reference coefficient.
 -/
 
 namespace QuantumAlg.Factoring.ShorStyle.Canonical.DeclaredSource.Runtime
@@ -45,7 +46,7 @@ private lemma record_unitary_entry {R Reference : Register}
   rw [DensityOperator.localUnitary_block]
   simp only [Matrix.mul_apply, Matrix.submatrix_apply, Matrix.conjTranspose_apply,
     entries, ite_and, mul_ite, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 variable (base : RuntimeCtx .quantum) (N : Nat) (input : Input N)
   (sameWires : base.quantumWires = (layout N).wires)
@@ -59,11 +60,13 @@ lemma selected_seed_record_entry
     (seeded : BasisSeeded.Holds (Storage.context base N).quantumLayout.zeroLabel state)
     (weight : Store (Storage.context base N) ×
       ((executionModel N).HiddenState ×
-        (History × (selected base N sameWires parameter).Path)) → ℂ)
+        (History × ((ParameterShape (modulusBits N)).Value × Unit))) → ℂ)
     (left right : (Storage.context base N).register.Index)
     (leftRef rightRef : Reference.Index) :
     ExecutionState.weightedMatrixEntry
-      ((selected base N sameWires parameter).execute (environment input) Reference state)
+      (((selected base N sameWires parameter).execute (environment input)
+        Reference state).mapClassical
+        (CapacityQuery.recordParameter (Storage.liftInput base N parameter)))
       weight (left, leftRef) (right, rightRef) =
       ∑ original : Store (Storage.context base N) ×
         ((executionModel N).HiddenState × History),
@@ -78,7 +81,7 @@ lemma selected_seed_record_entry
           star ((DeclaredSource.evolvedState (sourceBounds input) (phaseBits N)
             (selectedBase (original.1.read (Storage.liftInput base N parameter)))).normalized
               (basisEquiv N ((Storage.quantumWires base N).trans sameWires) right))) := by
-  rw [selected_execute, ExecutionState.weightedMatrixEntry_mapClassical]
+  rw [selected_original_execute, ExecutionState.weightedMatrixEntry_mapClassical]
   unfold ExecutionState.weightedMatrixEntry
   apply Finset.sum_congr rfl
   intro original _
@@ -94,10 +97,10 @@ lemma selected_seed_record_entry
     by_cases supported : row = (Storage.context base N).quantumLayout.zeroLabel ∧
         column = (Storage.context base N).quantumLayout.zeroLabel
     · obtain ⟨rfl, rfl⟩ := supported
-      exact (if_pos ⟨rfl, rfl⟩).symm
+      exact (ite_eq_left ⟨rfl, rfl⟩).symm
     · exact (BasisSeeded.block_entry_zero (Storage.context base N).quantumLayout.zeroLabel
         state seeded original row column leftRef rightRef supported).trans
-          (if_neg supported).symm
+          (ite_eq_right supported).symm
   refine congrArg
     (fun coefficient : ℂ => weight
       (original.1, (original.2.1, (original.2.2,

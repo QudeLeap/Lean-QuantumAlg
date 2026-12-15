@@ -143,13 +143,13 @@ lemma qftOmega_pair_recurrence (n reversedTail inputTail : Nat)
         ((2 * reversedTail + outputHead.val) *
           (inputTail + 2 ^ n * inputHead.val)) := by
   fin_cases outputHead <;> fin_cases inputHead
-  · simp only [Fin.ext_iff, Fin.val_one, zero_ne_one, false_and, if_false,
+  · simp only [Fin.ext_iff, Fin.val_one, zero_ne_one, false_and, ite_false,
       add_zero, mul_one]
     rw [← omega_succ_sq, ← pow_mul]
     congr 1
     ring
   · simp only [Fin.ext_iff, Fin.val_one, zero_ne_one,
-      false_and, if_false, mul_one, add_zero]
+      false_and, ite_false, mul_one, add_zero]
     rw [← omega_succ_sq, ← pow_mul]
     have hexponent :
         (2 * reversedTail) * (inputTail + 2 ^ n) =
@@ -158,12 +158,12 @@ lemma qftOmega_pair_recurrence (n reversedTail inputTail : Nat)
       rw [pow_succ]
       ring
     rw [hexponent, pow_add, omega_succ_pow_period_mul, mul_one]
-  · simp only [Fin.ext_iff, Fin.val_one, zero_ne_one, and_false, if_true,
-      if_false, mul_one]
+  · simp only [Fin.ext_iff, Fin.val_one, zero_ne_one, and_false, ite_true,
+      ite_false, mul_one]
     rw [← omega_succ_sq, ← pow_mul, ← pow_add]
     congr 1
     ring
-  · simp only [Fin.ext_iff, Fin.val_one, true_and, if_true, mul_one]
+  · simp only [Fin.ext_iff, Fin.val_one, true_and, ite_true, mul_one]
     rw [← omega_succ_sq, ← pow_mul, ← omega_succ_pow_half]
     rw [← pow_add, ← pow_add]
     have hexponent :
@@ -440,7 +440,7 @@ lemma sum_omega_zpow_eq_zero (n : ℕ) {d : ℤ}
     rw [← Finset.mul_sum]
     by_cases hjk : j = k
     · subst hjk
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have h0 : ∀ l : Fin (2 ^ n),
           ω n ^ ((l.val : ℤ) * ((j.val : ℤ) - (j.val : ℤ))) = (1 : ℂ) :=
         fun l => by rw [sub_self, mul_zero, zpow_zero]
@@ -448,7 +448,7 @@ lemma sum_omega_zpow_eq_zero (n : ℕ) {d : ℤ}
         nsmul_eq_mul, mul_one]
       push_cast
       exact inv_mul_cancel₀ (pow_ne_zero n two_ne_zero)
-    · rw [if_neg hjk]
+    · rw [ite_eq_right hjk]
       have hd : ¬ ((2 ^ n : ℕ) : ℤ) ∣ ((k.val : ℤ) - (j.val : ℤ)) := by
         intro hdvd
         have h0 : (k.val : ℤ) - (j.val : ℤ) = 0 :=

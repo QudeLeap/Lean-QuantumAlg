@@ -8,6 +8,10 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.Matrix
+import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.RolePhysical
+import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Scope
+import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
+import all QuantumAlg.Core.Execution.Measured.Correction
 import all QuantumAlg.Core.Execution.Measured.FeedForward
 import all QuantumAlg.Core.Execution.Measurement.Readout
 
@@ -23,7 +27,7 @@ assumed, and no measurement outcomes are supplied separately from execution.
 
 namespace QuantumAlg.ZReset.BankParallel
 
-open Execution
+open Execution Gate.ClassicalMask
 
 noncomputable section
 
@@ -115,7 +119,7 @@ lemma body_store_entry (positions : Fin width ≃ Fin ctx.systemCount)
     (state : State ctx Reference (services.HiddenState × History)) (stored : Store ctx)
     (left right : ctx.register.Index) (leftRef rightRef : Reference.Index) :
     (((body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).execute
+      (operations := operations) (services := services) positions qubits cells distinct).execute
         environment Reference state).filterClassical
           (fun entry => entry.1 = stored)).quantumMarginal.matrix
       (left, leftRef) (right, rightRef) =
@@ -129,14 +133,32 @@ lemma body_store_entry (positions : Fin width ≃ Fin ctx.systemCount)
       else 0 := by
   let program := fun value => Correction.program ctx.quantumLayout qubits oracles
     (fun wire => QubitReadouts.mask value (positions.symm wire))
-  have actual := Circuit.measuredSelectedUnitary_store_entry (environment := environment)
-    (allowAllocation := allowAllocation)
-    (operations := operations) (classicalOracles := services)
+  let correction := selected (allowAllocation := allowAllocation) (oracles := oracles)
+    (operations := operations) (services := services) positions qubits cells distinct
+  let wires := Function.Embedding.refl (Fin ctx.systemCount)
+  let outputs := fun wire => cells (positions.symm wire)
+  let separated : Function.Injective (fun wire => (outputs wire).key) :=
+    distinct.comp positions.symm.injective
+  let operator := roleSelectedOperator wires qubits outputs separated environment.quantum
+  let path (store : Store ctx) : correction.Path :=
+    roleSelectedPath wires qubits outputs separated oracles operations services store
+  have executed (Ref : Register) {Past : Type} [Fintype Past]
+      (initial : State ctx Ref (services.HiddenState × Past)) :
+      Circuit.ExecutesStoreUnitaryRecord correction (fun store => (store, path store))
+        operator environment Ref initial :=
+    roleCorrection_execute_selected (allowAllocation := allowAllocation)
+      wires qubits outputs separated oracles operations services environment Ref initial
+  have actual := Circuit.measuredUnitaryRecord_store_entry
     (QubitReadouts.readouts positions (fun index => qubits (positions index)) cells)
-    (QubitReadouts.input cells) program state stored left right leftRef rightRef
+    correction operator path environment executed state stored left right leftRef rightRef
+  have physical : operator stored =
+      (program (stored.read (QubitReadouts.input cells))).matrix environment.quantum :=
+    Correction.roleSelectedOperator_eq_program positions qubits cells distinct
+      environment.quantum stored
+  rw [physical] at actual
   refine actual.trans ?_
   simp only [readouts_labelsAgree, mul_ite, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   simp only [ExecutionState.weightedMatrixEntry, Finset.mul_sum, Finset.sum_mul]
   change (∑ basis : ctx.register.Index,
     ∑ original : Store ctx × (services.HiddenState × History),
@@ -174,9 +196,9 @@ lemma body_store_entry (positions : Fin width ≃ Fin ctx.systemCount)
         (oracles := oracles) (operations := operations) (services := services)
         positions qubits cells distinct original.1 right basis
       rw [sameStore] at leftColumn rightColumn
-      simp only [program, leftColumn, rightColumn, sameStore, if_true, one_mul]
+      simp only [program, leftColumn, rightColumn, sameStore, ite_true, one_mul]
       split_ifs <;> simp_all
-    · simp only [sameStore, if_false, zero_mul, mul_zero, ite_self]
+    · simp only [sameStore, ite_false, zero_mul, mul_zero, ite_self]
   simp_rw [term]
   split_ifs <;> simp
 

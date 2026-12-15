@@ -47,24 +47,23 @@ private lemma target_selectedTrace
       intro path
       exact ⟨false, rfl, rfl, rfl⟩
   | isFalse _ =>
-      rintro ⟨value, branchPath⟩
-      cases value with
-      | bit bit =>
-          cases bit
-          · exact ⟨false, rfl, rfl, rfl⟩
+      intro path
+      cases path with
+      | inr branchPath => exact ⟨false, rfl, rfl, rfl⟩
+      | inl branchPath =>
+          change (BitWord.instruction (execution := model)
+            (eliminationXorOp matrix pivot target)).Path at branchPath
+          refine ⟨true, ?_, ?_, rfl⟩
           · change (BitWord.instruction (execution := model)
-              (eliminationXorOp matrix pivot target)).Path at branchPath
-            refine ⟨true, ?_, ?_, rfl⟩
-            · change (BitWord.instruction (execution := model)
-                (eliminationXorOp matrix pivot target)).eventTrace branchPath =
-                  [eliminationEvent (model := model) rowCount width]
-              rw [BitWord.bitWord_instruction_eventTrace]
-              rfl
-            · change (BitWord.instruction (execution := model)
-                (eliminationXorOp matrix pivot target)).depth duration branchPath =
-                  duration (eliminationEvent (model := model) rowCount width)
-              rw [BitWord.bitWord_instruction_depth]
-              rfl
+              (eliminationXorOp matrix pivot target)).eventTrace branchPath =
+                [eliminationEvent (model := model) rowCount width]
+            rw [BitWord.bitWord_instruction_eventTrace]
+            rfl
+          · change (BitWord.instruction (execution := model)
+              (eliminationXorOp matrix pivot target)).depth duration branchPath =
+                duration (eliminationEvent (model := model) rowCount width)
+            rw [BitWord.bitWord_instruction_depth]
+            rfl
 
 /-- One actual target emits at most the original single row-XOR event. -/
 lemma gf2EliminateTarget_pool_le
@@ -102,7 +101,7 @@ lemma gf2EliminateTarget_duration_eventTrace
       (((eliminateTarget matrix pivot target column).eventTrace path).map duration).sum := by
   obtain ⟨active, trace, depth, _⟩ := target_selectedTrace matrix pivot target column duration path
   rw [trace, depth]
-  cases active <;> simp only [Bool.false_eq_true, if_false, if_true,
+  cases active <;> simp only [Bool.false_eq_true, ite_false, ite_true,
     List.map_nil, List.sum_nil, List.map_cons, List.sum_cons, Nat.add_zero]
 
 /-- No target branch allocates or removes any resident entry. -/

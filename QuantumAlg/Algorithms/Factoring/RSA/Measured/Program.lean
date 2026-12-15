@@ -11,7 +11,7 @@ public import QuantumAlg.Algorithms.Factoring.RSA.Configuration
 public import QuantumAlg.Core.Base.Accounting.Context
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Allocation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Seed
@@ -101,16 +101,7 @@ def nextSource (count : Nat) (batch : Fin count) :
 def member (input : Input N) (count : Nat) (batch : Fin count) (index : Fin membersPerBatch) :
     Circuit MeasuredRSAModel (readyContext base noQuantum N count)
       (readyContext base noQuantum N count) :=
-  ShortDLP.CompiledMAU.Recycling.Measured.Round.code
-    (Recycling.ClassicalFrame.context base N count)
-    (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-    (FirstAccepted.cellRead (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.parameterRef base N count batch)))
-    (measuredRSA_arithmeticBits_atLeastTwo input) (modulusWord N)
-    (parameterGenerator N) (parameterTargetWord N)
-    (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.packedRef base N count batch index))
+  ProductDispatch.Member.code base noQuantum N count input batch index
 
 /-- Exactly configured complete members execute in chronological order on the same bank. -/
 def members (input : Input N) (count : Nat) (batch : Fin count) :

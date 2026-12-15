@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Check.Layout
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.ModCheck.Program
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Actual native quadratic candidate checks and stored-decision branch
@@ -85,28 +85,18 @@ def rejectOp (refs : TotalRefs ctx shortWidth) :=
     (.product (writeInput refs.positiveCheck.eligible) (writeInput refs.positiveCheck.eligible))
     refs.positiveCheck.eligible
 
-/-- Actual selected positive suffix or native rejection write. -/
-def arm (refs : TotalRefs ctx shortWidth) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => BitWord.instruction (execution := model) (rejectOp refs)
-  | .bit true => positiveInto refs.positiveCheck
-
-/-- Actual selected-arm store and native path. -/
-def armStep (refs : TotalRefs ctx shortWidth) (flag : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (arm refs flag).Path :=
-  match flag with
-  | .bit false => BitWord.instructionStep (execution := model) (rejectOp refs) store
-  | .bit true => positiveStep refs.positiveCheck store
-
-/-- Read the real decision cell to select the executed instruction body. -/
+/-- Read the real decision cell to select one fixed native check or rejection write. -/
 def chooseInto (refs : TotalRefs ctx shortWidth) : Circuit model ctx ctx :=
-  .branch (writeInput refs.greaterThanOne) (arm refs)
+  .ifBit (writeInput refs.greaterThanOne) (positiveInto refs.positiveCheck)
+    (BitWord.instruction (execution := model) (rejectOp refs))
 
-/-- The selected-arm record includes the value read from the actual decision cell. -/
+/-- The recorded tag and complete selected native path come from that actual decision cell. -/
 def chooseStep (refs : TotalRefs ctx shortWidth) (store : Store ctx) :
     Store ctx × (chooseInto refs).Path :=
-  let flag := store.read (writeInput refs.greaterThanOne)
-  let chosen := armStep refs flag store
-  (chosen.1, ⟨flag, chosen.2⟩)
+  Circuit.ifBitStoreRecord (writeInput refs.greaterThanOne) (positiveInto refs.positiveCheck)
+    (BitWord.instruction (execution := model) (rejectOp refs))
+    (positiveStep refs.positiveCheck) (BitWord.instructionStep (execution := model) (rejectOp refs))
+    store
 
 /-- Total actual decision followed by the stored-flag branch. -/
 def into (refs : TotalRefs ctx shortWidth) : Circuit model ctx ctx :=
@@ -123,23 +113,8 @@ lemma chooseStep_store (refs : TotalRefs ctx shortWidth) (store : Store ctx) :
     (chooseStep refs store).1 =
       if (store.read (writeInput refs.greaterThanOne)).toBool then
         (positiveStep refs.positiveCheck store).1 else store.applyOp (rejectOp refs) := by
-  unfold chooseStep
-  cases value : store.read (writeInput refs.greaterThanOne) with
-  | bit flag => cases flag <;> rfl
-
-private lemma arm_execute (refs : TotalRefs ctx shortWidth) (flag : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (arm refs flag).execute environment Reference state = state.mapClassical (fun entry =>
-      let actual := armStep refs flag entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases flag with
-  | bit flag =>
-      cases flag with
-      | false =>
-          exact BitWord.bitWord_instruction_execute
-            (environment := environment) (rejectOp refs) state
-      | true => exact positiveInto_execute refs.positiveCheck Reference state
+  rw [chooseStep, Circuit.ifBitStoreRecord_store]
+  rfl
 
 /-- Actual stored-value dispatch preserves every incoming history and reference block. -/
 lemma chooseInto_execute (refs : TotalRefs ctx shortWidth) (Reference : Register)
@@ -148,9 +123,13 @@ lemma chooseInto_execute (refs : TotalRefs ctx shortWidth) (Reference : Register
     (chooseInto refs).execute environment Reference state = state.mapClassical (fun entry =>
       let actual := chooseStep refs entry.1
       (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  exact Circuit.execute_branchStoreRecord
-    (environment := environment) (writeInput refs.greaterThanOne) (arm refs)
-    (armStep refs) (arm_execute refs) Reference state
+  exact Circuit.execute_ifBitStoreRecord (writeInput refs.greaterThanOne)
+    (positiveInto refs.positiveCheck) (BitWord.instruction (execution := model) (rejectOp refs))
+    environment (positiveStep refs.positiveCheck)
+    (BitWord.instructionStep (execution := model) (rejectOp refs))
+    (fun reference {_} _ current => positiveInto_execute refs.positiveCheck reference current)
+    (fun _ {_} _ current => BitWord.bitWord_instruction_execute (environment := environment)
+      (rejectOp refs) current) Reference state
 
 /-- The total checker executes precisely its actual full-state record. -/
 lemma into_execute (refs : TotalRefs ctx shortWidth) (Reference : Register)

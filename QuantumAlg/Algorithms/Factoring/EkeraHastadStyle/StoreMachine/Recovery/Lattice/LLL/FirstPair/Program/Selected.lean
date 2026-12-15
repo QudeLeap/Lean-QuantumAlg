@@ -69,9 +69,7 @@ lemma select_basis {model : ExecutionModel} [BitWord.Selected model]
       (lovaszBranchResult basis) := by
   have result := selectArm_basis refs separation
     (store.read (writeInput refs.lovasz.passes)) store basis rep
-  change LatticeMetricMachine.BasisRawRepresents
-    (selectArmStep (model := model) refs
-      (store.read (writeInput refs.lovasz.passes)) store).1 refs.basis _
+  rw [selectStep_store]
   simpa only [decision, lovaszBranchResult] using result
 
 /-- Both actual selected arms preserve the comparison result bit exactly. -/

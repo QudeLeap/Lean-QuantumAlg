@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 import Mathlib.Algebra.Order.Round
 import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!

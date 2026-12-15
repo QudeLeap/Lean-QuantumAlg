@@ -65,10 +65,10 @@ lemma arraysOfCells_keys (cells : Cells ctx (tableShapes width length))
 
 namespace Frame
 
-variable (frame : Frame ctx width)
+variable {rowCount : Nat} (frame : Frame ctx width rowCount)
 
 /-- Every original table input is protected from the same four persistent scalar outputs. -/
-lemma work_protectedReads (row : Fin 34)
+lemma work_protectedReads (row : Fin rowCount)
     (input : CInputRef ctx (.unsignedWord width))
     (selected : input ∈ [.storage frame.zero.toCStorageRef,
       .storage frame.one.toCStorageRef, .storage frame.curveA.toCStorageRef,
@@ -92,7 +92,7 @@ lemma work_protectedReads (row : Fin 34)
 /-- Build the window frame from real fresh arrays and structurally retained base rows. -/
 def tableFrame {inner : RuntimeCtx kind} (lift : Transport ctx inner)
     (cells : Cells inner (tableShapes width length)) (distinct : cells.Distinct)
-    (separated : cells.TransportSeparated lift) (row : Fin 34) :
+    (separated : cells.TransportSeparated lift) (row : Fin rowCount) :
     TableFrame inner width length where
   arrays := arraysOfCells cells distinct
   work := (frame.transport lift).work

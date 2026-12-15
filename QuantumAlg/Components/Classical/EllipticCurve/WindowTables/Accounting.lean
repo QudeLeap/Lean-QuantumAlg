@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Cardinality
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Resources
 import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
@@ -58,6 +59,23 @@ lemma coefficient_eventCount_le (spec : ModulusSpec width)
         path).length ≤ (Field.Native.coefficientEnvelope model spec).card := by
     simpa only [Circuit.resourcePool, ResourcePool.ofList, Multiset.coe_card] using actual
   exact counted.trans (Field.Native.coefficientEnvelope_card_le model spec)
+
+/-- The actual retained modulus is copied before widened XGCD and signed reduction. -/
+lemma sharedCoefficient_eventCount_le (denominator : CInputRef ctx (.unsignedWord width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (output : CWriteRef ctx (.unsignedWord width))
+    (path : (Field.Native.Shared.coefficientIntoWord (model := model)
+      denominator modulus output).Path) :
+    ((Field.Native.Shared.coefficientIntoWord (model := model)
+      denominator modulus output).eventTrace path).length ≤ 30 * width + 70 := by
+  have actual := Multiset.card_le_card
+    (Field.Native.Shared.sharedCoefficientIntoWord_pool_le denominator modulus output path)
+  have counted :
+      ((Field.Native.Shared.coefficientIntoWord (model := model)
+        denominator modulus output).eventTrace path).length ≤
+          (Field.Native.Shared.sharedCoefficientEnvelope model width).card := by
+    simpa only [Circuit.resourcePool, ResourcePool.ofList, Multiset.coe_card] using actual
+  exact counted.trans (Field.Native.Shared.sharedCoefficientEnvelope_card_le model width)
 
 omit [BitWord.Selected model] in
 /-- Every actual loop path sums its own per-index component ceilings. -/

@@ -7,9 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Native
-import all QuantumAlg.Algorithms.Teleportation.Parallel.NativeMatrices
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Words
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary

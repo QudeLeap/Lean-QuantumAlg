@@ -60,8 +60,8 @@ lemma observeBorrowed_finiteSum {kind : ProblemKind} {ctx : RuntimeCtx kind}
       apply Finset.sum_congr rfl
       intro label _
       by_cases same : label.1.readBorrowedClassical = value
-      · simp only [if_pos same]
-      · simp only [if_neg same, Finset.sum_const_zero]
+      · simp only [ite_eq_left same]
+      · simp only [ite_eq_right same, Finset.sum_const_zero]
     _ = ∑ complement, ∑ index, ∑ label,
         if label.1.readBorrowedClassical = value then
           ((states index).block label).matrix

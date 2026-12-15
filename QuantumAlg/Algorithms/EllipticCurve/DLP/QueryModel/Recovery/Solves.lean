@@ -16,6 +16,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Packing
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!
 # The same original finite ECDLP run establishes its complete protocol
@@ -74,6 +75,8 @@ public lemma ecdlpRecovery_whole_solves (I : ECDLPInstance E)
       Resource.Event.quantumDuration
       (eventBudget I expansion nontrivial count) path
       (ecdlpRecovery_code_events_le I expansion nontrivial count path)
+  · change (code I expansion nontrivial count).size ≤ wholeSizeLimit I count
+    exact full_code_size_le I expansion nontrivial count
 
 end
 

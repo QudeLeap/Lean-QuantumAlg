@@ -115,11 +115,11 @@ private lemma stagesProgram_apply (width : Nat) (positive : 1 ≤ width) (stages
         stageProgram_apply width positive stage environment state clean zero within]
       cases enabled : state.1.control with
       | false =>
-          simp only [Bool.false_eq_true, if_false]
+          simp only [Bool.false_eq_true, ite_false]
           rw [ih state clean zero within]
-          simp only [enabled, Bool.false_eq_true, if_false]
+          simp only [enabled, Bool.false_eq_true, ite_false]
       | true =>
-          simp only [if_true]
+          simp only [ite_true]
           let next := GateSpec.stepList (stageWord width (state.2.1.toNat + 1) stage) state
           have pool : next.2 = state.2 := stageWord_pool width _ stage state
           have address : next.2.1 = state.2.1 := congrArg Prod.fst pool
@@ -131,7 +131,7 @@ private lemma stagesProgram_apply (width : Nat) (positive : 1 ≤ width) (stages
           have nextControl : next.1.control = true :=
             (stageWord_control width _ stage state).trans enabled
           have tail := ih next nextClean nextZero nextWithin
-          rw [nextControl, if_pos rfl, address] at tail
+          rw [nextControl, ite_eq_left rfl, address] at tail
           simpa only [stagesWord, List.flatMap_cons, GateSpec.stepList_append] using tail
 
 /-- The original six TTK stages, including the exact two descending words. -/

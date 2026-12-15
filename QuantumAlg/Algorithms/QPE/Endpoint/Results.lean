@@ -58,8 +58,7 @@ public lemma qpeProblem_successLB_value (n t : Nat) (environment : (model n).Env
 /-- The auxiliary quantum budget consists of precisely the owned phase-register width. -/
 public lemma qpeProblem_quantumAuxiliary (n t : Nat) :
     (problem n t).resources.auxiliary (.quantumSystems 2) = t := by
-  change (if (2 : ℕ+) = 2 then t else 0) = t
-  exact if_pos rfl
+  simp [problem, SpacePool.ofCounts]
 
 /-- Public validity identifies the source interpretation and the original eigenstate promise. -/
 public lemma problem_valid_iff {n : Nat} (P : QPEEigenstateInput n) (t : Nat)

@@ -30,36 +30,26 @@ variable {model : ExecutionModel} {environment : model.Environment} [BitWord.Sel
   (frame : BatchFrame ctx width length) (spec : ModulusSpec width)
   (count : Nat) (fits : count < length)
 
-local notation "initialize" => BitWord.instruction (execution := model)
-  (ClassicalOp.wordResize width width ctx frame.one frame.work.product)
-local notation "forward" => frame.forwardPass (model := model) count fits
-local notation "invert" => Field.Native.coefficientIntoWord (model := model) spec
-  (wordRead frame.work.product) frame.work.inverse
-local notation "backward" => frame.reversePass (model := model) count fits
-
 /-- This is the literal original nonempty branch, with no change to its program or actual order. -/
-def nonemptyCircuit : Circuit model ctx ctx :=
-  (initialize).seq ((forward).seq ((invert).seq backward))
+def nonemptyCircuit (_spec : ModulusSpec width) (count : Nat) (fits : count < length) :
+    Circuit model ctx ctx :=
+  (BitWord.instruction (execution := model)
+    (.wordResize width width ctx frame.one frame.work.product)).seq
+    ((frame.forwardPass (model := model) count fits).seq
+      ((Field.Native.Shared.coefficientIntoWord (wordRead frame.work.product)
+        frame.modulus frame.work.inverse).seq (frame.reversePass count fits)))
 
 /-- The original actual circuit has this literal branch whenever its batch is nonempty. -/
 lemma circuit_eq_nonempty (nonempty : count ≠ 0) :
     frame.circuit (model := model) spec count fits = frame.nonemptyCircuit spec count fits := by
-  rw [circuit, if_neg nonempty]
+  rw [circuit, ite_eq_right nonempty]
   rfl
 
 /-- Every actual intermediate Store and returned service state is retained in this record. -/
 def nonemptyValueRecord : Store ctx × model.HiddenState →
     (Store ctx × model.HiddenState) ×
       (frame.nonemptyCircuit (model := model) spec count fits).Path :=
-  Circuit.sequenceRecord initialize ((forward).seq ((invert).seq backward))
-    (Circuit.preserveHiddenRecord (BitWord.instructionStep (execution := model)
-      (.wordResize width width ctx frame.one frame.work.product)))
-    (Circuit.sequenceRecord forward ((invert).seq backward)
-      (Circuit.preserveHiddenRecord (frame.forwardPassRecord count fits))
-      (Circuit.sequenceRecord invert backward
-        (Field.Native.coefficientIntoWordStep (environment := environment) spec
-          (wordRead frame.work.product) frame.work.inverse)
-        (Circuit.preserveHiddenRecord (frame.reversePassRecord count fits))))
+  frame.nonemptyRecord (environment := environment) spec count fits
 
 /-- The exposed actual branch record keeps all original matrix blocks and arbitrary references. -/
 lemma nonemptyCircuit_execute (Reference : Register) {History : Type} [Fintype History]
@@ -69,23 +59,7 @@ lemma nonemptyCircuit_execute (Reference : Register) {History : Type} [Fintype H
         let result := frame.nonemptyValueRecord (environment := environment) spec count fits
           (entry.1, entry.2.1)
         (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
-  apply Circuit.execute_sequenceRecord (environment := environment)
-  · intro reference history historyFinite initial
-    exact (BitWord.bitWord_instruction_execute (environment := environment)
-      (execution := model) _ initial).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)
-  · intro reference history historyFinite initial
-    apply Circuit.execute_sequenceRecord (environment := environment)
-    · intro reference history historyFinite initial
-      exact (frame.forwardPass_execute count fits reference initial).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)
-    · intro reference history historyFinite initial
-      apply Circuit.execute_sequenceRecord (environment := environment)
-      · exact Field.Native.coefficientIntoWord_execute spec
-          (wordRead frame.work.product) frame.work.inverse
-      · intro reference history historyFinite initial
-        exact (frame.reversePass_execute count fits reference initial).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
+  exact frame.nonempty_execute (environment := environment) spec count fits Reference state
 
 end
 

@@ -138,8 +138,8 @@ def wires (width : Nat) :
     by_cases low : index.val < width
     · have nonzero : index.val + 1 ≠ 0 := by omega
       have inside : index.val + 1 < width + 1 := by omega
-      simp only [inversePhysicalIndex, if_pos low, physicalIndex,
-        if_neg nonzero, if_pos inside]
+      simp only [inversePhysicalIndex, ite_eq_left low, physicalIndex,
+        ite_eq_right nonzero, ite_eq_left inside]
       omega
     · by_cases middle : index.val = width
       · simp [inversePhysicalIndex, physicalIndex, middle]

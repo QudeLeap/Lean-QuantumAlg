@@ -141,7 +141,7 @@ private lemma complement_grouping {width : Nat} (window : Window width)
     change CoefficientWindowCoordinates.physicalIndex window index.val =
       ArithmeticWindowFullCoordinates.physicalIndex window index.val
     rw [CoefficientWindowCoordinates.physicalIndex,
-      CoefficientWindowCoordinates.operandSlots, if_neg (by omega)]
+      CoefficientWindowCoordinates.operandSlots, ite_eq_right (by omega)]
   exact (ArithmeticWindowPlacement.complement_ofWires_fixed window
     (CoefficientWindowCoordinates.wireEquiv window) fixed state).trans
     (CoefficientWindowOrientation.grouping_complement window state).symm
@@ -236,9 +236,9 @@ lemma controlledStep_eq_if {width : Nat} (window : Window width) (operation : Op
   dsimp only
   rw [control_get]
   by_cases selected : state.control = true
-  · rw [if_pos selected, if_pos selected]
+  · rw [ite_eq_left selected, ite_eq_left selected]
     rw [step, FullPlacement.step, placement_grouping_equiv]
-  · rw [if_neg selected, if_neg selected]
+  · rw [ite_eq_right selected, ite_eq_right selected]
     exact (CoefficientWindowOrientation.grouping window).symm_apply_apply state
 
 /-- Every real controlled TTK gate event is retained in its actual execution order. -/

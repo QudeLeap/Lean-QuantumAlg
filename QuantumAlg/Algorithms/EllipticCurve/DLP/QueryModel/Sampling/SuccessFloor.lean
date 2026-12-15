@@ -75,7 +75,7 @@ public lemma ecdlpSampling_selectedOutcome_floor (I : ECDLPInstance E) (A : Acce
       selectedTailPointwiseLowerBound (problem I) ≤
         weight (selectedRuntimeBasis I secretInput unit index) := by
     unfold weight
-    rw [selectedRuntimeBasis_outcome, if_pos rfl, selectedRuntimeBasis,
+    rw [selectedRuntimeBasis_outcome, ite_eq_left rfl, selectedRuntimeBasis,
       ecdlpSampling_runtimeSourceState_runtimeBasis]
     have amplitude := sourceState_selectedPointLabel_amplitude_floor I A secretInput unit index
     apply ENNReal.ofReal_le_ofReal

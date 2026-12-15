@@ -153,9 +153,9 @@ lemma gates_step_eq (width : Nat) (field : Field) (key : BitVec width.size) (fir
       else state := by
   rw [LengthWrite.gates_step]
   by_cases matched : boundaryValue field state = key
-  · simp only [if_pos matched]
+  · simp only [ite_eq_left matched]
     rw [constant_step_eq, constant_word]
-  · simp only [if_neg matched]
+  · simp only [ite_eq_right matched]
 
 /-- The identical finite XOR restores every incoming target value without erasing information. -/
 lemma xorLength_involutive {width : Nat} (field : Field) (mask : BitVec width.size) :

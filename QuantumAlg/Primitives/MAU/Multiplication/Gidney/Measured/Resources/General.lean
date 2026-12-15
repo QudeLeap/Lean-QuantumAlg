@@ -69,7 +69,7 @@ private lemma general_toffoli_formula (wide : 2 ≤ width) :
   by_cases two : width = 2
   · subst width
     rfl
-  · rw [if_neg two, generalToffoliBound, if_neg two]
+  · rw [ite_eq_right two, generalToffoliBound, ite_eq_right two]
     have natural : 14 * width - 19 + 19 = 14 * width := by omega
     have scaled := congrArg (fun amount => width * amount) natural
     have total : width * (14 * width - 19) + width + width * (14 * width - 19) +
@@ -82,7 +82,7 @@ private lemma general_cnot_formula (wide : 2 ≤ width) :
   by_cases two : width = 2
   · subst width
     rfl
-  · rw [if_neg two, generalCnotBound, if_neg two]
+  · rw [ite_eq_right two, generalCnotBound, ite_eq_right two]
     exact multiplication_cnot_formula (by omega)
 
 private lemma general_single_formula (wide : 2 ≤ width) :

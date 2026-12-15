@@ -43,9 +43,9 @@ lemma carryValues_congr (layout : CarryLayout encoding length) (constant : BitVe
   | zero => rfl
   | succ count ih =>
       by_cases inside : count < length
-      · rw [carryValues, carryValues, dif_pos inside, dif_pos inside,
+      · rw [carryValues, carryValues, dite_eq_left inside, dite_eq_left inside,
           sameControl, sameSource, ih]
-      · rw [carryValues, carryValues, dif_neg inside, dif_neg inside]
+      · rw [carryValues, carryValues, dite_eq_right inside, dite_eq_right inside]
 
 /-- The actual lower prefix has exactly the same carry values through its own final carry. -/
 lemma carryValues_lower {length : Nat} (layout : CarryLayout encoding (length + 1))
@@ -59,7 +59,7 @@ lemma carryValues_lower {length : Nat} (layout : CarryLayout encoding (length + 
       intro bounded
       have inside : count < length := by omega
       have larger : count < length + 1 := by omega
-      rw [carryValues, carryValues, dif_pos inside, dif_pos larger,
+      rw [carryValues, carryValues, dite_eq_left inside, dite_eq_left larger,
         ih (by omega), BitVec.getLsbD_setWidth]
       simp only [decide_eq_true inside, Bool.true_and, lower]
       rfl

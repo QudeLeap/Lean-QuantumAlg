@@ -76,8 +76,8 @@ lemma strictWindowMass_add_badMass (width : Nat) (phase radius : ℝ) :
       apply Finset.sum_congr rfl
       intro raw _
       by_cases good : qpePhaseDistance width phase raw < radius
-      · simp only [good, not_le.mpr good, if_true, if_false, add_zero]
-      · simp only [good, le_of_not_gt good, if_false, if_true, zero_add]
+      · simp only [good, not_le.mpr good, ite_true, ite_false, add_zero]
+      · simp only [good, le_of_not_gt good, ite_false, ite_true, zero_add]
     _ = 1 := geometricAmplitude_square_sum width phase
 
 /-- Every eigenphase retains at least 119/128 mass in its strict half-residue

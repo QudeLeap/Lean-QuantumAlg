@@ -39,7 +39,7 @@ lemma measuredRSA_memberBornWeight {N : Nat} (input : Input N)
             readout)).toReal := by
   have domain : 1 < N ∧ N < 2 ^ arithmeticBits N :=
     ⟨input.modulus_gt_one, modulus_lt_arithmeticCapacity N⟩
-  rw [selectedOutcomePMF, dif_pos domain]
+  rw [selectedOutcomePMF, dite_eq_left domain]
   exact measuredMemberBorn_of_modulusEq (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
     (modulusWord N) N (measuredRSA_modulusWord_toNat N) (parameterUnit parameter)
     (parameterTarget parameter)

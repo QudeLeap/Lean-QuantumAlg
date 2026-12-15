@@ -88,13 +88,14 @@ lemma recordedWithCellsFrom_action {outer : RuntimeCtx .quantum}
     (body : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes),
       cells.Distinct →
       (innerTransport : Transport outer inner) → cells.TransportSeparated innerTransport →
-      outer.quantumWires = inner.quantumWires →
+      outer.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
         Circuit (.quantum gates oracles operations services) inner inner true)
     (actual : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : outer.quantumWires = inner.quantumWires),
-      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame)
+      (innerSame : outer.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame extension)
         environment)
     (before : Store outer) {count : Nat} (physical : QuantumLayout count)
     (physicalSame : physical.wires = outer.quantumLayout.wires)
@@ -103,8 +104,9 @@ lemma recordedWithCellsFrom_action {outer : RuntimeCtx .quantum}
     (childAction : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport outer inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : outer.quantumWires = inner.quantumWires),
-      let chosen := actual cells distinct innerTransport separated innerSame
+      (innerSame : outer.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      let chosen := actual cells distinct innerTransport separated innerSame extension
       letI : Fintype chosen.1 := chosen.2.1
       ∀ (original : Store inner × services.HiddenState) (outcome : chosen.1),
         innerTransport.ReadsAs before original.1 →
@@ -130,26 +132,28 @@ lemma recordedWithCellsFrom_action {outer : RuntimeCtx .quantum}
           (physicalSame.trans (quantumLayout_wires_of_quantumWires same))
           final (Reference := Reference) reference := by
   induction shapes generalizing ctx with
-  | nil => exact childAction _ _ _ _ _
+  | nil => exact childAction _ _ _ _ _ (WorkspacePrefix.refl ctx)
   | cons shape shapes inductionHypothesis =>
       dsimp only [recordedWithCellsFrom]
       apply inductionHypothesis
-      intro inner cells distinct innerTransport separated innerSame
+      intro inner cells distinct innerTransport separated innerSame extension
       apply packedWorkspace_action innerTransport before
       exact childAction _ _ _ _ _
+        (extension.underWorkspace inner.canonicalFreshKey shape inner.canonicalFreshKey_fresh)
 
 /-- The actual outer Packed operator has the same label, coefficient and arbitrary reference. -/
 lemma recordedWithCells_action (shapes : List CShape)
     (body : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes),
       cells.Distinct →
       (innerTransport : Transport ctx inner) → cells.TransportSeparated innerTransport →
-      ctx.quantumWires = inner.quantumWires →
+      ctx.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
         Circuit (.quantum gates oracles operations services) inner inner true)
     (actual : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport ctx inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : ctx.quantumWires = inner.quantumWires),
-      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame)
+      (innerSame : ctx.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      RecordedInstrument.Packed (body cells distinct innerTransport separated innerSame extension)
         environment)
     (before : Store ctx) {count : Nat} (physical : QuantumLayout count)
     (same : physical.wires = ctx.quantumLayout.wires)
@@ -158,8 +162,9 @@ lemma recordedWithCells_action (shapes : List CShape)
     (childAction : ∀ {inner : RuntimeCtx .quantum} (cells : ClassicalWorkspace.Cells inner shapes)
       (distinct : cells.Distinct) (innerTransport : Transport ctx inner)
       (separated : cells.TransportSeparated innerTransport)
-      (innerSame : ctx.quantumWires = inner.quantumWires),
-      let chosen := actual cells distinct innerTransport separated innerSame
+      (innerSame : ctx.quantumWires = inner.quantumWires)
+      (extension : WorkspacePrefix ctx inner),
+      let chosen := actual cells distinct innerTransport separated innerSame extension
       letI : Fintype chosen.1 := chosen.2.1
       ∀ (original : Store inner × services.HiddenState) (outcome : chosen.1),
         innerTransport.ReadsAs before original.1 →

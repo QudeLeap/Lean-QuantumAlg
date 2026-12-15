@@ -74,8 +74,8 @@ lemma code_quantumTime_le_layer
   · revert path
     rw [code_zero qubits empty]
     intro path
-    simp only [Circuit.quantumTime_id, empty, if_true, Nat.le_refl]
-  · simpa only [empty, if_false] using code_quantumTime_le qubits path
+    simp only [Circuit.quantumTime_id, empty, ite_true, Nat.le_refl]
+  · simpa only [empty, ite_false] using code_quantumTime_le qubits path
 
 end
 

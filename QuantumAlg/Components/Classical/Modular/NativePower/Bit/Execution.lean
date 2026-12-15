@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Bit.Circuit
 import all QuantumAlg.Components.Classical.Modular.NativePower.ScopedLaws
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Same-store execution of selected modular multiplications
@@ -60,6 +61,37 @@ private lemma multiplyChoice_execute (base : CInputRef ctx (.unsignedWord width)
           Reference state).trans ?_
         exact ExecutionState.executionState_mapClassical_congr _ rfl
 
+/-- Retain the entire chosen arithmetic child inside its fixed sum arm. -/
+private def multiplyChoicePath (base : CInputRef ctx (.unsignedWord width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (output : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit) :
+    (multiplyChoice (model := model) base modulus output value).Path →
+      (multiplyChoice (model := model) base modulus output (.bit true)).Path ⊕
+        (multiplyChoice (model := model) base modulus output (.bit false)).Path :=
+  match value with
+  | .bit false => Sum.inr
+  | .bit true => Sum.inl
+
+/-- An independent raw bit transports the full native child before any store-read substitution. -/
+private lemma multiplyChoicePath_step (base : CInputRef ctx (.unsignedWord width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (output : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
+    (before : Store ctx × model.HiddenState) :
+    Circuit.conditionalClassicalStep
+        (multiplyChoice (model := model) base modulus output (.bit true))
+        (multiplyChoice (model := model) base modulus output (.bit false))
+        (fun entry =>
+          let result := multiplyChoiceStep (model := model) base modulus output (.bit true) entry.1
+          ((result.1, entry.2), result.2))
+        (fun entry =>
+          let result := multiplyChoiceStep (model := model) base modulus output (.bit false) entry.1
+          ((result.1, entry.2), result.2)) value.toBool before =
+      let result := multiplyChoiceStep (model := model) base modulus output value before.1
+      ((result.1, before.2), multiplyChoicePath (model := model) base modulus output value result.2)
+        := by
+  cases value with
+  | bit bit => cases bit <;> rfl
+
 /-- The actual square store supplies the following branch's concrete exponent bit. -/
 def bitStep (base : CInputRef ctx (.unsignedWord width))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
@@ -69,7 +101,8 @@ def bitStep (base : CInputRef ctx (.unsignedWord width))
     modulus output store
   let value := squared.1.read bit
   let selected := multiplyChoiceStep (model := model) base modulus output value squared.1
-  (selected.1, (squared.2, ⟨value, selected.2⟩))
+  (selected.1, (squared.2,
+    multiplyChoicePath (model := model) base modulus output value selected.2))
 
 /-- Actual square-and-multiply execution records exactly its same-store classical selection. -/
 lemma nativePower_bit_execute (base : CInputRef ctx (.unsignedWord width))
@@ -84,7 +117,9 @@ lemma nativePower_bit_execute (base : CInputRef ctx (.unsignedWord width))
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
   refine (Circuit.execute_seq_mapClassical (environment := environment)
     (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus output)
-    (.branch bit (multiplyChoice (model := model) base modulus output))
+    (.ifBit bit
+      (multiplyChoice (model := model) base modulus output (.bit true))
+      (multiplyChoice (model := model) base modulus output (.bit false)))
     (fun before =>
       let result := scopedMultiplyStep (model := model) (wordRead output) (wordRead output)
         modulus output before.1
@@ -92,21 +127,38 @@ lemma nativePower_bit_execute (base : CInputRef ctx (.unsignedWord width))
     (fun before =>
       let value := before.1.read bit
       let result := multiplyChoiceStep (model := model) base modulus output value before.1
-      ((result.1, before.2), ⟨value, result.2⟩))
+      ((result.1, before.2),
+        multiplyChoicePath (model := model) base modulus output value result.2))
     ?_ ?_ Reference state).trans ?_
   · intro reference history _ initial
     exact (nativePower_scopedMultiply_execute (wordRead output) (wordRead output)
       modulus output reference initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
   · intro reference history _ initial
-    refine (Circuit.execute_branch_mapClassical (environment := environment) bit _
-      (fun value before =>
-        let result := multiplyChoiceStep (model := model) base modulus output value before.1
-        ((result.1, before.2), result.2)) ?_ reference initial).trans ?_
-    · intro value reference history _ initial
-      exact (multiplyChoice_execute base modulus output value reference initial).trans
+    refine (Circuit.execute_ifBit_mapClassical (environment := environment) bit
+      (multiplyChoice (model := model) base modulus output (.bit true))
+      (multiplyChoice (model := model) base modulus output (.bit false))
+      (fun before =>
+        let result := multiplyChoiceStep (model := model) base modulus output (.bit true) before.1
+        ((result.1, before.2), result.2))
+      (fun before =>
+        let result := multiplyChoiceStep (model := model) base modulus output (.bit false) before.1
+        ((result.1, before.2), result.2)) ?_ ?_ reference initial).trans ?_
+    · intro reference history _ initial
+      exact (multiplyChoice_execute base modulus output (.bit true) reference initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
-    · exact ExecutionState.executionState_mapClassical_congr _ rfl
+    · intro reference history _ initial
+      exact (multiplyChoice_execute base modulus output (.bit false) reference initial).trans
+        (ExecutionState.executionState_mapClassical_congr _ rfl)
+    · apply ExecutionState.executionState_mapClassical_congr
+      funext entry
+      exact congrArg
+        (fun result : (Store ctx × model.HiddenState) ×
+            ((multiplyChoice (model := model) base modulus output (.bit true)).Path ⊕
+              (multiplyChoice (model := model) base modulus output (.bit false)).Path) =>
+          (result.1.1, (result.1.2, (entry.2.2, result.2))))
+        (multiplyChoicePath_step (model := model) base modulus output
+          (entry.1.read bit) (entry.1, entry.2.1))
   · exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- Concrete records for the finite composition of exponent-bit circuits. -/

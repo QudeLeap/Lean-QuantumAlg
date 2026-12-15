@@ -50,7 +50,9 @@ def eliminationChoice (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedW
 def eliminateTarget (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
     (pivot target : Fin rowCount) (column : Fin width) : Circuit model ctx ctx :=
   if target = pivot then .id ctx
-  else .branch (eliminationBit matrix target column) (eliminationChoice matrix pivot target)
+  else .ifBit (eliminationBit matrix target column)
+    (eliminationChoice matrix pivot target (.bit true))
+    (eliminationChoice matrix pivot target (.bit false))
 
 /-- The original increasing target order eliminates the selected column across the matrix. -/
 def eliminateWithPivot (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))

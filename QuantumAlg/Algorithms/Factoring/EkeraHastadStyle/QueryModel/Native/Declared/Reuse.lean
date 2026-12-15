@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
-import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset
 
 /-!
 # Paid reuse of the declared EH quantum bank
@@ -25,14 +25,6 @@ noncomputable section
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat)
-
-/-- Reset the original live bank with the actual per-wire classical scratch scope. -/
-def resetBank : Circuit (model N) (Native.context base noQuantum N)
-    (Native.context base noQuantum N) :=
-  ZReset.BankParallel.code
-    (oracles := ShortDLP.declaredModel N (Native.parameters N))
-    (Native.nativeOracle_context_qubits N
-      (Native.nativeOracle_context_wires base noQuantum N)) BitWord.model
 
 /-- Pay for reset before one more complete declared member and result write. -/
 def reuse (parameter : CInputRef base (ParameterShape N)) :

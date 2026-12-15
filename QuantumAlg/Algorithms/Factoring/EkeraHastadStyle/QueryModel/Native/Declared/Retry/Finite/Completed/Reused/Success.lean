@@ -88,7 +88,7 @@ private lemma retain_accepted_floor {width : Nat}
         funext value
         rfl
       rw [retained, PMF.map_const, PMF.toOuterMeasure_pure_apply]
-      simpa only [if_pos (priorAccepted word rfl)] using unitBound
+      simpa only [ite_eq_left (priorAccepted word rfl)] using unitBound
 
 /-- A previously empty selector has the independent source success mass;
 a populated sound selector remains accepted with probability one. -/

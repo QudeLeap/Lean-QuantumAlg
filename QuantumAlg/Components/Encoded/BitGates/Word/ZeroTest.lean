@@ -691,7 +691,7 @@ lemma finalControl_andStage_eq_true_iff (x : Data)
       ∀ i, (layout.source.bit i).get x = true := by
   by_cases htail : tail = 0
   · subst tail
-    rw [finalControl, dif_pos rfl]
+    rw [finalControl, dite_eq_left rfl]
     rw [andStageIndexStep_get_source, andStageIndexStep_get_source]
     constructor
     · intro h i
@@ -701,7 +701,7 @@ lemma finalControl_andStage_eq_true_iff (x : Data)
       · exact hbits.2
     · intro h
       exact (Bool.and_eq_true_eq_eq_true_and_eq_true _ _).mpr ⟨h 0, h 1⟩
-  · rw [finalControl, dif_neg htail]
+  · rw [finalControl, dite_eq_right htail]
     constructor
     · intro h
       have hbits := (Bool.and_eq_true_eq_eq_true_and_eq_true _ _).mp h

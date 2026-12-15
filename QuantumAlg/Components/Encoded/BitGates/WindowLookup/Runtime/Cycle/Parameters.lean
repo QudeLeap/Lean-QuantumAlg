@@ -6,8 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Report
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Bounds
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Quantum
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Frame
 
 /-!
 # Literal existing placements of actual runtime window circuits
@@ -23,24 +24,6 @@ namespace QuantumAlg.EncodedBit.WindowLookup.RuntimeTable
 open Execution
 
 variable {Data : Type} (encoding : BinaryLabelEncoding Data)
-
-/-- Existing real systems and storage for one runtime load and paid measured unlookup. -/
-structure CycleParameters (ctx : RuntimeCtx .quantum)
-    (wordWidth lowWidth highRemaining : Nat) where
-  frame : UnlookupFrame encoding wordWidth lowWidth highRemaining
-  lookup : SelectorFrame encoding (highRemaining + lowWidth)
-  outsideAddress : ∀ bit label, (frame.result.bit bit).wire ≠ (lookup.address label).wire
-  outsideStack : ∀ bit label, (frame.result.bit bit).wire ≠ (lookup.stack label).wire
-  physical : QubitLayout encoding.width
-  sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires
-  source : CInputRef ctx
-    (.fixedVector (2 ^ (highRemaining + lowWidth + 1)) (.unsignedWord wordWidth))
-  output : Fin wordWidth → CWriteRef ctx (.finite 2)
-  mask : CWriteRef ctx (.bits wordWidth)
-  parity : Fin (2 ^ lowWidth) → CWriteRef ctx .bit
-  temporary : CWriteRef ctx .bit
-  height : Nat
-  covered : wordWidth ≤ 2 ^ height
 
 namespace CycleParameters
 

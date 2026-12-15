@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Slot.Program
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
 
 /-!
 # Actual complete candidate-slot native resources
@@ -15,7 +16,7 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recover
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeCandidateSlotMachine
 
 open Execution
-open ClassicalAlgorithms.Modular
+open ClassicalAlgorithms.Modular ClassicalRoutines.NumberTheory
 
 noncomputable section
 
@@ -68,7 +69,11 @@ private lemma exponent_pool_le (refs : Refs ctx coordinateWidth modulusWidth)
       exponentEnvelope model coordinateWidth := by
   refine (LatticeCandidateExponent.candidateExponentInto_resourcePool
     refs.exponent path).le.trans ?_
-  cases path.1.2.1.toBool
+  let negative := SignedWord.magnitudeNegative (model := model)
+    (LatticeCandidateExponent.candidateInput refs.exponent)
+    (SignedWord.writeInput refs.exponent.negative) refs.exponent.magnitude path.1.2
+  change ResourcePool.ofList (LatticeCandidateExponent.exponentTrace coordinateWidth negative) ≤ _
+  cases negative
   · exact ResourcePool.le_max_left _ _
   · exact ResourcePool.le_max_right _ _
 

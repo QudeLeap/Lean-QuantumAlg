@@ -25,7 +25,7 @@ lemma flatMap_range_mask {Data : Type*} (action : Nat → List Data) (start coun
       simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil]
       by_cases active : start ≤ count
       · have next : count + 1 - start = (count - start) + 1 := by omega
-        rw [if_pos active, next, List.range_succ, List.flatMap_append]
+        rw [ite_eq_left active, next, List.range_succ, List.flatMap_append]
         simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil]
         rw [Nat.sub_add_cancel active]
       · have before : count - start = 0 := by omega

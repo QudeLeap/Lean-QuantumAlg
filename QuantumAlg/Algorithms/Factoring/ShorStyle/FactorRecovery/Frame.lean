@@ -71,8 +71,11 @@ private lemma checkedArm_read_other (source : Input N) (cells : Cells ctx N)
 private lemma checked_read_other (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (other : CInputRef ctx shape) (free : FrameFree cells output other) (store : Store ctx) :
-    (checkedStep (model := model) source cells output store).1.read other = store.read other :=
-  (checkedArm_read_other (model := model) source cells output other free
+    (checkedStep (model := model) source cells output store).1.read other = store.read other := by
+  change (guardChoiceStep (model := model) source cells output (guardStore cells store)).1.read
+    other = _
+  rw [guardChoiceStep_store]
+  exact (checkedArm_read_other (model := model) source cells output other free
     ((guardStore cells store).read (activeRead cells)) (guardStore cells store)).trans
     (guard_read_other cells other free.zero free.active free.positive store)
 
@@ -95,8 +98,9 @@ private lemma dispatch_read_other (source : Input N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (other : CInputRef ctx shape) (free : FrameFree cells output other) (store : Store ctx) :
     (dispatchStep (model := model) source parameter cells output store).1.read other = store.read
-        other :=
-  dispatchArm_read_other (model := model) source parameter cells output other free
+        other := by
+  rw [dispatchStep_store]
+  exact dispatchArm_read_other (model := model) source parameter cells output other free
     (store.read (.first (.second parameter))) store
 
 private lemma recovered_read_other (source : Input N)

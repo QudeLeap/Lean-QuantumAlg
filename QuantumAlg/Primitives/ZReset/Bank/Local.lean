@@ -73,7 +73,7 @@ lemma zResetBank_localDensity_pure {allowAllocation : Bool}
     state).quantumMarginal.matrix
     (row, reference) (column, reference) = 0
   rw [zResetBank_complete_entry (allowAllocation := allowAllocation)]
-  simp only [different, false_and, if_false]
+  simp only [different, false_and, ite_false]
 
 end
 

@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.IntegerSqrt.Layout
 import all QuantumAlg.Core.Execution.Classical.Composition
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
@@ -92,35 +93,51 @@ lemma roundPrefixInto_execute (input : CInputRef ctx (.unsignedWord (width + wid
     ExecutionState.executionState_mapClassical_comp, Function.comp_def]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-/-- The actual take-cell read dispatches the original root-copy instruction. -/
+/-- The paid take-cell read dispatches one of the two stored root-copy instructions. -/
 def rootInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (writeInput refs.take) fun value => BitWord.instruction (execution := model) (rootOp
-    refs value.toBool)
+  .ifBit (writeInput refs.take) (BitWord.instruction (execution := model) (rootOp refs true))
+    (BitWord.instruction (execution := model) (rootOp refs false))
 
-/-- The root store and recorded flag come from the same actual incoming state. -/
-def rootStep (refs : Refs ctx width) (store : Store ctx) : Store ctx × (rootInto (model := model)
-  refs).Path :=
-  let flag := store.read (writeInput refs.take)
-  let actual := BitWord.instructionStep (execution := model) (rootOp refs flag.toBool) store
-  (actual.1, ⟨flag, actual.2⟩)
+/-- Store and complete path follow the same selected root-copy instruction. -/
+def rootStep (refs : Refs ctx width) (store : Store ctx) :
+    Store ctx × (rootInto (model := model) refs).Path :=
+  let take := (store.read (writeInput refs.take)).toBool
+  let result := BitWord.instructionStep (execution := model) (rootOp refs take) store
+  (result.1, if take then Sum.inl
+    (BitWord.instructionStep (execution := model) (rootOp refs true) store).2
+  else Sum.inr (BitWord.instructionStep (execution := model) (rootOp refs false) store).2)
 
-/-- The actual stored flag selects the executed copy and is retained in its path. -/
+private lemma rootStep_record (refs : Refs ctx width) (store : Store ctx) :
+    rootStep (model := model) refs store =
+      Circuit.ifBitStoreRecord (writeInput refs.take)
+        (BitWord.instruction (execution := model) (rootOp refs true))
+        (BitWord.instruction (execution := model) (rootOp refs false))
+        (BitWord.instructionStep (execution := model) (rootOp refs true))
+        (BitWord.instructionStep (execution := model) (rootOp refs false)) store := by
+  unfold rootStep Circuit.ifBitStoreRecord
+  generalize (store.read (writeInput refs.take)).toBool = taken
+  cases taken <;> rfl
+
+/-- The actual stored flag picks the copy, retaining its complete path and prior history. -/
 lemma rootInto_execute (refs : Refs ctx width) (Reference : Register)
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (rootInto (model := model) refs).execute environment Reference state
       = state.mapClassical (fun entry =>
       let actual := rootStep (model := model) refs entry.1
       (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment) (writeInput refs.take)
-    (fun value => BitWord.instruction (execution := model) (rootOp refs value.toBool))
-    (fun value before =>
-      let actual := BitWord.instructionStep (execution := model) (rootOp refs value.toBool) before.1
-      ((actual.1, before.2), actual.2))
-    (fun value _reference _history _ current =>
-      BitWord.bitWord_instruction_execute
-        (environment := environment) (rootOp refs value.toBool) current)
-    Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+  refine (Circuit.execute_ifBitStoreRecord (writeInput refs.take)
+    (BitWord.instruction (execution := model) (rootOp refs true))
+    (BitWord.instruction (execution := model) (rootOp refs false)) environment
+    (BitWord.instructionStep (execution := model) (rootOp refs true))
+    (BitWord.instructionStep (execution := model) (rootOp refs false))
+    (fun reference {_} _ current => BitWord.bitWord_instruction_execute
+      (environment := environment) _ current)
+    (fun reference {_} _ current => BitWord.bitWord_instruction_execute
+      (environment := environment) _ current) Reference state).trans ?_
+  apply ExecutionState.executionState_mapClassical_congr
+  funext entry
+  rw [rootStep_record]
+  rfl
 
 /-- The original four-write prefix, stored-flag root copy and native half shift. -/
 def roundInto (input : CInputRef ctx (.unsignedWord (width + width)))

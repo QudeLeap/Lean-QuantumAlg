@@ -129,9 +129,9 @@ lemma state_selectClassical (original : State source Reference H)
   simp only [ExecutionState.selectClassical_block, apply_ite DensityOperator.matrix,
     Matrix.ite_apply, DensityOperator.zero_matrix, Matrix.zero_apply, reads]
   by_cases active : stored.read (input same ref) = selected
-  · simp only [active, if_true]
+  · simp only [active, ite_true]
     exact (state_entry same original (stored, history) row column).symm
-  · simp only [active, if_false]
+  · simp only [active, ite_false]
 
 /-- Admissible sums retain all classical fibers and all joint matrix entries. -/
 lemma state_finiteSum {I : Type} [Fintype I]

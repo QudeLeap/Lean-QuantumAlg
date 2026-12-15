@@ -189,7 +189,7 @@ lemma divisionGrouping_source (width : Nat) (state : Frame width) :
     rw [divisionWires_address]
     change address width index.rev.val = width + 3 + index.val
     unfold address
-    rw [if_pos index.rev.isLt]
+    rw [ite_eq_left index.rev.isLt]
     have bound := index.isLt
     simp only [Fin.rev]
     omega
@@ -220,7 +220,7 @@ lemma divisionGrouping_numerator (width : Nat) (state : Frame width) :
     rw [Inversion.SharedEEA.encoding_width]
     unfold address
     have bound := index.rev.isLt
-    rw [if_neg (by omega), if_pos (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_left (by omega)]
     omega
   have actual := placed_read width state source target same
   change (finIdentityBit width index.rev).get ((placement width).grouping state).1.2.1 =
@@ -247,7 +247,7 @@ lemma divisionGrouping_target (width : Nat) (state : Frame width) :
     rw [Inversion.SharedEEA.encoding_width]
     unfold address
     have bound := index.rev.isLt
-    rw [if_neg (by omega), if_pos (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_left (by omega)]
     omega
   have actual := placed_read width state source target same
   change (finIdentityBit width index.rev).get ((placement width).grouping state).1.2.2 =

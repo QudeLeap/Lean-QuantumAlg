@@ -52,9 +52,9 @@ public def modExpOraclePerm {N x t m : Nat} (A : ModExpOracleAccess N x t m) :
   toFun p := (p.1, modExpOracleTarget A p.1 p.2)
   invFun p := (p.1, modExpOracleTarget A p.1 p.2)
   left_inv p := by
-    ext <;> simp [modExpOracleTarget, Nat.xor_xor_cancel_right]
+    ext <;> simp [modExpOracleTarget, Nat.xor_assoc, Nat.xor_self]
   right_inv p := by
-    ext <;> simp [modExpOracleTarget, Nat.xor_xor_cancel_right]
+    ext <;> simp [modExpOracleTarget, Nat.xor_assoc, Nat.xor_self]
 
 @[simp]
 lemma modExpOraclePerm_apply {N x t m : Nat} (A : ModExpOracleAccess N x t m)

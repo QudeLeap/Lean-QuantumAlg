@@ -14,7 +14,7 @@ import all QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Basic
 public import QuantumAlg.Primitives.Communication
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # Quantum teleportation

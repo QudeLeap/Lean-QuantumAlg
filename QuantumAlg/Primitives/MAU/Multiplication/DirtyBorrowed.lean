@@ -256,7 +256,7 @@ lemma signedStageConstant_lt_modulus (params : Parameters n)
     params.signedStageConstant subtract bit < params.modulus := by
   cases subtract <;>
     simp only [signedStageConstant, stageConstant, Bool.false_eq_true,
-      if_false, if_true] <;>
+      ite_false, ite_true] <;>
     exact Nat.mod_lt _ params.modulus_pos
 
 /-- Addition modulo `N` on valid word labels, with invalid padding labels left
@@ -2185,12 +2185,12 @@ lemma sourceControlledOutputBitGates_step (tail : Nat)
   rw [hmiddle]
   rw [show bit.succ.val = bit.val + 1 by rfl]
   by_cases hconstant : constant.val.testBit (bit.val + 1)
-  · rw [if_pos hconstant, hconstantCopy]
+  · rw [ite_eq_left hconstant, hconstantCopy]
     cases hselector : selector.get state <;>
       cases hcarry : selectedLowerCarryToggle tail constant state bit <;>
       simp [hselector, hconstant,
         hselectorTargetFlip, EncodedBit.flip_flip]
-  · rw [if_neg hconstant]
+  · rw [ite_eq_right hconstant]
     cases hselector : selector.get state <;>
       cases hcarry : selectedLowerCarryToggle tail constant state bit <;>
       simp [hconstant, EncodedBit.GateSpec.stepList]
@@ -2582,9 +2582,9 @@ lemma sourceControlledOutputBitGates_step_eq_withTarget (tail : Nat)
       (literalSelectedSourceBit pivot).get state &&
         (selectedLowerCarryToggle tail constant state bit ^^
           constant.val.testBit bit.succ.val)
-  · rw [if_pos htoggle, if_pos htoggle,
+  · rw [ite_eq_left htoggle, ite_eq_left htoggle,
       literalTargetBit_flip_eq_withTarget]
-  · rw [if_neg htoggle, if_neg htoggle, withTarget_target]
+  · rw [ite_eq_right htoggle, ite_eq_right htoggle, withTarget_target]
 
 /-- One non-low block changes only its selected accumulator readout, by the
 source-controlled xor of the propagated carry and compile-time constant bit. -/
@@ -2616,13 +2616,13 @@ lemma sourceControlledOutputBitGates_target_testBit (tail : Nat)
         (target state))
   by_cases heq : observed = bit.succ
   · subst observed
-    simp only [if_pos]
+    simp only [ite_eq_left]
     cases hselector : (literalSelectedSourceBit pivot).get state <;>
       cases hcarry : selectedLowerCarryToggle tail constant state bit <;>
       cases hconstant : constant.val.testBit bit.succ.val <;>
       cases hinput : (target state).val.testBit bit.succ.val <;>
       simp_all
-  · simp only [if_neg heq]
+  · simp only [ite_eq_right heq]
     split
     · exact EncodedBit.get_flip_of_wire_ne
         (literalTargetBit tail.succ bit.succ)
@@ -2654,12 +2654,12 @@ lemma sourceControlledLowGates_step_eq_withTarget (tail : Nat)
         EncodedBit.GateSpec.step, id_eq]
       rw [EncodedBit.cnotStep]
       simp only [hselector, hconstant, Bool.false_eq_true,
-        Bool.false_and, if_false,
+        Bool.false_and, ite_false,
         withTarget_target]
     · simp only [EncodedBit.GateSpec.stepList,
         EncodedBit.GateSpec.step, id_eq]
       rw [EncodedBit.cnotStep]
-      simp only [hselector, hconstant, Bool.true_and, if_true,
+      simp only [hselector, hconstant, Bool.true_and, ite_true,
         literalTargetBit_flip_eq_withTarget]
   · rw [show sourceControlledLowGates tail pivot constant = [] by
         simp [sourceControlledLowGates, hconstant]]
@@ -2667,7 +2667,7 @@ lemma sourceControlledLowGates_step_eq_withTarget (tail : Nat)
       Bool.eq_false_iff.mpr hconstant
     simp only [EncodedBit.GateSpec.stepList, id_eq, hconstantFalse,
       Bool.false_eq_true,
-      Bool.and_false, if_false, withTarget_target]
+      Bool.and_false, ite_false, withTarget_target]
 
 /-- Exact accumulator readout after the final controlled low-bit layer. -/
 lemma sourceControlledLowGates_target_testBit (tail : Nat)
@@ -2687,15 +2687,15 @@ lemma sourceControlledLowGates_target_testBit (tail : Nat)
   simp only [target_withTarget]
   by_cases htoggle :
       (literalSelectedSourceBit pivot).get state && constant.val.testBit 0
-  · rw [if_pos htoggle]
+  · rw [ite_eq_left htoggle]
     by_cases hzero : observed = 0
     · subst observed
-      simp only [if_pos]
+      simp only [ite_eq_left]
       have hflip := EncodedBit.get_flip_self
         (PlainAdder.Schedule.PowerOfTwo.wordBit tail.succ 0) (target state)
       simpa only [PlainAdder.Schedule.PowerOfTwo.wordBit_get, htoggle,
         Bool.xor_true] using hflip
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
       rw [← PlainAdder.Schedule.PowerOfTwo.wordBit_get tail.succ observed]
       simpa only [PlainAdder.Schedule.PowerOfTwo.wordBit_get] using
         (EncodedBit.get_flip_of_wire_ne
@@ -2703,15 +2703,15 @@ lemma sourceControlledLowGates_target_testBit (tail : Nat)
           (PlainAdder.Schedule.PowerOfTwo.wordBit tail.succ observed)
           (MAU.Addition.DirtyBorrowed.straightforwardWordBit_wire_ne
             tail.succ (Ne.symm hzero)) (target state))
-  · rw [if_neg htoggle]
+  · rw [ite_eq_right htoggle]
     have htoggleFalse :
         ((literalSelectedSourceBit pivot).get state &&
             constant.val.testBit 0) = false :=
       Bool.eq_false_of_not_eq_true htoggle
     by_cases hzero : observed = 0
-    · rw [if_pos hzero, htoggleFalse]
+    · rw [ite_eq_left hzero, htoggleFalse]
       simp only [Bool.xor_false]
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
 
 /-- A single non-low block preserves the selected source readout. -/
 lemma sourceControlledOutputBitGates_selector_get (tail : Nat)
@@ -2777,8 +2777,8 @@ lemma sourceControlledHighGates_target_testBit (tail : Nat)
           (target state).val.testBit observed.val
       have houtside : ¬(0 < observed.val ∧ observed.val ≤ 0) := by omega
       by_cases hselector : (literalSelectedSourceBit pivot).get state
-      · rw [if_pos hselector, if_neg houtside]
-      · rw [if_neg hselector]
+      · rw [ite_eq_left hselector, ite_eq_right houtside]
+      · rw [ite_eq_right hselector]
   | succ count ih =>
       let top : Fin tail := ⟨count, by omega⟩
       let afterTop := EncodedBit.GateSpec.stepList
@@ -2798,12 +2798,12 @@ lemma sourceControlledHighGates_target_testBit (tail : Nat)
           tail pivot constant top state
       rw [hselectorAfter]
       by_cases hselector : (literalSelectedSourceBit pivot).get state
-      · rw [if_pos hselector, if_pos hselector]
+      · rw [ite_eq_left hselector, ite_eq_left hselector]
         by_cases hinside : 0 < observed.val ∧ observed.val ≤ count
-        · rw [if_pos hinside]
+        · rw [ite_eq_left hinside]
           have houter : 0 < observed.val ∧ observed.val ≤ count + 1 :=
             ⟨hinside.1, by omega⟩
-          rw [if_pos houter]
+          rw [ite_eq_left houter]
           apply MAU.Addition.DirtyBorrowed.word_add_testBit_congr_left_of_testBit_eq_le
           intro inputBit hinputBit
           let selected : Fin tail.succ := ⟨inputBit, by omega⟩
@@ -2813,18 +2813,18 @@ lemma sourceControlledHighGates_target_testBit (tail : Nat)
             omega
           have hread := sourceControlledOutputBitGates_target_testBit
             tail pivot constant top state selected
-          simpa [afterTop, if_neg hselected] using hread
-        · rw [if_neg hinside]
+          simpa [afterTop, ite_eq_right hselected] using hread
+        · rw [ite_eq_right hinside]
           by_cases htop : observed.val = count + 1
           · have hselected : observed = top.succ := by
               apply Fin.ext
               simpa [top] using htop
             have houter : 0 < observed.val ∧ observed.val ≤ count + 1 := by
               omega
-            rw [if_pos houter]
+            rw [ite_eq_left houter]
             have hread := sourceControlledOutputBitGates_target_testBit
               tail pivot constant top state observed
-            rw [hread, if_pos hselected]
+            rw [hread, ite_eq_left hselected]
             have hselectorSource :
                 (source state).val.testBit pivot.val = true := by
               simpa only [literalSelectedSourceBit_get] using hselector
@@ -2836,15 +2836,15 @@ lemma sourceControlledHighGates_target_testBit (tail : Nat)
           · have houter :
                 ¬(0 < observed.val ∧ observed.val ≤ count + 1) := by
               omega
-            rw [if_neg houter]
+            rw [ite_eq_right houter]
             have hselected : observed ≠ top.succ := by
               apply Fin.ne_of_val_ne
               dsimp [top]
               omega
             have hread := sourceControlledOutputBitGates_target_testBit
               tail pivot constant top state observed
-            simpa [afterTop, if_neg hselected] using hread
-      · rw [if_neg hselector, if_neg hselector]
+            simpa [afterTop, ite_eq_right hselected] using hread
+      · rw [ite_eq_right hselector, ite_eq_right hselector]
         have hread := sourceControlledOutputBitGates_target_testBit
           tail pivot constant top state observed
         have hselectorFalse :
@@ -2949,22 +2949,22 @@ lemma sourceControlledAdderStep_target (tail : Nat)
       tail pivot constant tail le_rfl state
   rw [hselectorAfter]
   by_cases hselector : (literalSelectedSourceBit pivot).get state
-  · rw [if_pos hselector]
+  · rw [ite_eq_left hselector]
     have hselectorSource :
         (source state).val.testBit pivot.val = true := by
       simpa only [literalSelectedSourceBit_get] using hselector
     by_cases hzero : observed = 0
-    · rw [if_pos hzero]
+    · rw [ite_eq_left hzero]
       subst observed
       have hhigh := sourceControlledHighGates_target_testBit
         tail pivot constant tail le_rfl state (0 : Fin tail.succ)
-      rw [hhigh, if_pos hselector]
-      rw [if_neg (by simp : ¬(0 < (0 : Fin tail.succ).val ∧
+      rw [hhigh, ite_eq_left hselector]
+      rw [ite_eq_right (by simp : ¬(0 < (0 : Fin tail.succ).val ∧
         (0 : Fin tail.succ).val ≤ tail))]
       simpa [hselectorSource, Nat.BinaryArithmetic.natAddCarry] using
         (PlainAdder.Schedule.PowerOfTwo.word_add_val_testBit_eq_xor3
           tail.succ constant (target state) 0).symm
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
       have hpositive : 0 < observed.val := by
         have hval : observed.val ≠ 0 := by
           intro h
@@ -2973,19 +2973,19 @@ lemma sourceControlledAdderStep_target (tail : Nat)
       have hle : observed.val ≤ tail := by omega
       have hhigh := sourceControlledHighGates_target_testBit
         tail pivot constant tail le_rfl state observed
-      rw [hhigh, if_pos hselector, if_pos ⟨hpositive, hle⟩]
-  · rw [if_neg hselector]
+      rw [hhigh, ite_eq_left hselector, ite_eq_left ⟨hpositive, hle⟩]
+  · rw [ite_eq_right hselector]
     have hhigh := sourceControlledHighGates_target_testBit
       tail pivot constant tail le_rfl state observed
-    rw [hhigh, if_neg hselector]
+    rw [hhigh, ite_eq_right hselector]
     have hselectorFalse :
         (literalSelectedSourceBit pivot).get state = false :=
       Bool.eq_false_of_not_eq_true hselector
     by_cases hzero : observed = 0
     · subst observed
-      rw [if_pos rfl, hselectorFalse]
+      rw [ite_eq_left rfl, hselectorFalse]
       simp only [Bool.false_and, Bool.xor_false]
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
 
 /-- Classical controlled-add transition on the literal shared carrier. -/
 def sourceControlledAdd (tail : Nat) (pivot : Fin tail.succ)
@@ -3007,8 +3007,8 @@ lemma sourceControlledAdderStep_eq (tail : Nat)
     sourceControlledAdderStep_target]
   unfold sourceControlledAdd
   by_cases hselector : (literalSelectedSourceBit pivot).get state
-  · rw [if_pos hselector, if_pos hselector]
-  · rw [if_neg hselector, if_neg hselector, withTarget_target]
+  · rw [ite_eq_left hselector, ite_eq_left hselector]
+  · rw [ite_eq_right hselector, ite_eq_right hselector, withTarget_target]
 
 /-- The actual circuit realizes classical source-controlled fixed-width
 addition and restores every non-accumulator basis label. -/
@@ -3168,12 +3168,12 @@ lemma flagControlledOutputBitGates_step (tail : Nat)
   rw [hmiddle]
   rw [show bit.succ.val = bit.val + 1 by rfl]
   by_cases hconstant : constant.val.testBit (bit.val + 1)
-  · rw [if_pos hconstant, hconstantCopy]
+  · rw [ite_eq_left hconstant, hconstantCopy]
     cases hcontrol : control.get state <;>
       cases hcarry : selectedLowerCarryToggle tail constant state bit <;>
       simp [hcontrol, hconstant,
         hcontrolTargetFlip, EncodedBit.flip_flip]
-  · rw [if_neg hconstant]
+  · rw [ite_eq_right hconstant]
     cases hcontrol : control.get state <;>
       cases hcarry : selectedLowerCarryToggle tail constant state bit <;>
       simp [hconstant, EncodedBit.GateSpec.stepList]
@@ -3468,9 +3468,9 @@ lemma flagControlledOutputBitGates_step_eq_withTarget (tail : Nat)
   by_cases htoggle : cleanFlag state &&
       (selectedLowerCarryToggle tail constant state bit ^^
         constant.val.testBit bit.succ.val)
-  · rw [if_pos htoggle, if_pos htoggle,
+  · rw [ite_eq_left htoggle, ite_eq_left htoggle,
       literalTargetBit_flip_eq_withTarget]
-  · rw [if_neg htoggle, if_neg htoggle, withTarget_target]
+  · rw [ite_eq_right htoggle, ite_eq_right htoggle, withTarget_target]
 
 /-- Exact accumulator readout of one flag-controlled non-low block. -/
 lemma flagControlledOutputBitGates_target_testBit (tail : Nat)
@@ -3502,13 +3502,13 @@ lemma flagControlledOutputBitGates_target_testBit (tail : Nat)
         (target state))
   by_cases heq : observed = bit.succ
   · subst observed
-    simp only [if_pos]
+    simp only [ite_eq_left]
     cases hcontrol : cleanFlag state <;>
       cases hcarry : selectedLowerCarryToggle tail constant state bit <;>
       cases hconstant : constant.val.testBit bit.succ.val <;>
       cases hinput : (target state).val.testBit bit.succ.val <;>
       simp_all
-  · simp only [if_neg heq]
+  · simp only [ite_eq_right heq]
     split
     · exact EncodedBit.get_flip_of_wire_ne
         (literalTargetBit tail.succ bit.succ)
@@ -3550,18 +3550,18 @@ lemma flagControlledLowGates_step_eq_withTarget (tail : Nat)
         EncodedBit.GateSpec.step, id_eq]
       rw [EncodedBit.cnotStep]
       simp only [literalFlagBit_get, hcontrol, hconstant,
-        Bool.false_eq_true, Bool.false_and, if_false, withTarget_target]
+        Bool.false_eq_true, Bool.false_and, ite_false, withTarget_target]
     · simp only [EncodedBit.GateSpec.stepList,
         EncodedBit.GateSpec.step, id_eq]
       rw [EncodedBit.cnotStep]
       simp only [literalFlagBit_get, hcontrol, hconstant,
-        Bool.true_and, if_true, literalTargetBit_flip_eq_withTarget]
+        Bool.true_and, ite_true, literalTargetBit_flip_eq_withTarget]
   · rw [show flagControlledLowGates tail constant = [] by
         simp [flagControlledLowGates, hconstant]]
     have hconstantFalse : constant.val.testBit 0 = false :=
       Bool.eq_false_of_not_eq_true hconstant
     simp only [EncodedBit.GateSpec.stepList, id_eq, hconstantFalse,
-      Bool.false_eq_true, Bool.and_false, if_false, withTarget_target]
+      Bool.false_eq_true, Bool.and_false, ite_false, withTarget_target]
 
 /-- Exact accumulator readout after the flag-controlled low-bit layer. -/
 lemma flagControlledLowGates_target_testBit (tail : Nat)
@@ -3578,15 +3578,15 @@ lemma flagControlledLowGates_target_testBit (tail : Nat)
   rw [flagControlledLowGates_step_eq_withTarget]
   simp only [target_withTarget]
   by_cases htoggle : cleanFlag state && constant.val.testBit 0
-  · rw [if_pos htoggle]
+  · rw [ite_eq_left htoggle]
     by_cases hzero : observed = 0
     · subst observed
-      simp only [if_pos]
+      simp only [ite_eq_left]
       have hflip := EncodedBit.get_flip_self
         (PlainAdder.Schedule.PowerOfTwo.wordBit tail.succ 0) (target state)
       simpa only [PlainAdder.Schedule.PowerOfTwo.wordBit_get, htoggle,
         Bool.xor_true] using hflip
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
       rw [← PlainAdder.Schedule.PowerOfTwo.wordBit_get tail.succ observed]
       simpa only [PlainAdder.Schedule.PowerOfTwo.wordBit_get] using
         (EncodedBit.get_flip_of_wire_ne
@@ -3594,14 +3594,14 @@ lemma flagControlledLowGates_target_testBit (tail : Nat)
           (PlainAdder.Schedule.PowerOfTwo.wordBit tail.succ observed)
           (MAU.Addition.DirtyBorrowed.straightforwardWordBit_wire_ne
             tail.succ (Ne.symm hzero)) (target state))
-  · rw [if_neg htoggle]
+  · rw [ite_eq_right htoggle]
     have htoggleFalse :
         (cleanFlag state && constant.val.testBit 0) = false :=
       Bool.eq_false_of_not_eq_true htoggle
     by_cases hzero : observed = 0
-    · rw [if_pos hzero, htoggleFalse]
+    · rw [ite_eq_left hzero, htoggleFalse]
       simp only [Bool.xor_false]
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
 
 /-- The high flag-controlled sweep preserves the clean control. -/
 @[simp] lemma flagControlledHighGates_cleanFlag (tail : Nat)
@@ -3654,8 +3654,8 @@ lemma flagControlledHighGates_target_testBit (tail : Nat)
           (target state).val.testBit observed.val
       have houtside : ¬(0 < observed.val ∧ observed.val ≤ 0) := by omega
       by_cases hcontrol : cleanFlag state
-      · rw [if_pos hcontrol, if_neg houtside]
-      · rw [if_neg hcontrol]
+      · rw [ite_eq_left hcontrol, ite_eq_right houtside]
+      · rw [ite_eq_right hcontrol]
   | succ count ih =>
       let top : Fin tail := ⟨count, by omega⟩
       let afterTop := EncodedBit.GateSpec.stepList
@@ -3673,12 +3673,12 @@ lemma flagControlledHighGates_target_testBit (tail : Nat)
           tail pivot constant top state
       rw [hcontrolAfter]
       by_cases hcontrol : cleanFlag state
-      · rw [if_pos hcontrol, if_pos hcontrol]
+      · rw [ite_eq_left hcontrol, ite_eq_left hcontrol]
         by_cases hinside : 0 < observed.val ∧ observed.val ≤ count
-        · rw [if_pos hinside]
+        · rw [ite_eq_left hinside]
           have houter : 0 < observed.val ∧ observed.val ≤ count + 1 :=
             ⟨hinside.1, by omega⟩
-          rw [if_pos houter]
+          rw [ite_eq_left houter]
           apply MAU.Addition.DirtyBorrowed.word_add_testBit_congr_left_of_testBit_eq_le
           intro inputBit hinputBit
           let selected : Fin tail.succ := ⟨inputBit, by omega⟩
@@ -3688,18 +3688,18 @@ lemma flagControlledHighGates_target_testBit (tail : Nat)
             omega
           have hread := flagControlledOutputBitGates_target_testBit
             tail pivot constant top state selected
-          simpa [afterTop, if_neg hselected] using hread
-        · rw [if_neg hinside]
+          simpa [afterTop, ite_eq_right hselected] using hread
+        · rw [ite_eq_right hinside]
           by_cases htop : observed.val = count + 1
           · have hselected : observed = top.succ := by
               apply Fin.ext
               simpa [top] using htop
             have houter : 0 < observed.val ∧ observed.val ≤ count + 1 := by
               omega
-            rw [if_pos houter]
+            rw [ite_eq_left houter]
             have hread := flagControlledOutputBitGates_target_testBit
               tail pivot constant top state observed
-            rw [hread, if_pos hselected]
+            rw [hread, ite_eq_left hselected]
             simpa [hcontrol, selectedLowerCarryToggle, top, Fin.val_succ,
               htop, Bool.xor_assoc, Bool.xor_comm, Bool.xor_left_comm,
               Nat.BinaryArithmetic.natAddCarry_comm] using
@@ -3708,15 +3708,15 @@ lemma flagControlledHighGates_target_testBit (tail : Nat)
           · have houter :
                 ¬(0 < observed.val ∧ observed.val ≤ count + 1) := by
               omega
-            rw [if_neg houter]
+            rw [ite_eq_right houter]
             have hselected : observed ≠ top.succ := by
               apply Fin.ne_of_val_ne
               dsimp [top]
               omega
             have hread := flagControlledOutputBitGates_target_testBit
               tail pivot constant top state observed
-            simpa [afterTop, if_neg hselected] using hread
-      · rw [if_neg hcontrol, if_neg hcontrol]
+            simpa [afterTop, ite_eq_right hselected] using hread
+      · rw [ite_eq_right hcontrol, ite_eq_right hcontrol]
         have hread := flagControlledOutputBitGates_target_testBit
           tail pivot constant top state observed
         have hcontrolFalse : cleanFlag state = false :=
@@ -3811,19 +3811,19 @@ lemma flagControlledAdderStep_target (tail : Nat)
       tail pivot constant tail le_rfl state
   rw [hcontrolAfter]
   by_cases hcontrol : cleanFlag state
-  · rw [if_pos hcontrol]
+  · rw [ite_eq_left hcontrol]
     by_cases hzero : observed = 0
-    · rw [if_pos hzero]
+    · rw [ite_eq_left hzero]
       subst observed
       have hhigh := flagControlledHighGates_target_testBit
         tail pivot constant tail le_rfl state (0 : Fin tail.succ)
-      rw [hhigh, if_pos hcontrol]
-      rw [if_neg (by simp : ¬(0 < (0 : Fin tail.succ).val ∧
+      rw [hhigh, ite_eq_left hcontrol]
+      rw [ite_eq_right (by simp : ¬(0 < (0 : Fin tail.succ).val ∧
         (0 : Fin tail.succ).val ≤ tail))]
       simpa [hcontrol, Nat.BinaryArithmetic.natAddCarry] using
         (PlainAdder.Schedule.PowerOfTwo.word_add_val_testBit_eq_xor3
           tail.succ constant (target state) 0).symm
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
       have hpositive : 0 < observed.val := by
         have hval : observed.val ≠ 0 := by
           intro h
@@ -3832,18 +3832,18 @@ lemma flagControlledAdderStep_target (tail : Nat)
       have hle : observed.val ≤ tail := by omega
       have hhigh := flagControlledHighGates_target_testBit
         tail pivot constant tail le_rfl state observed
-      rw [hhigh, if_pos hcontrol, if_pos ⟨hpositive, hle⟩]
-  · rw [if_neg hcontrol]
+      rw [hhigh, ite_eq_left hcontrol, ite_eq_left ⟨hpositive, hle⟩]
+  · rw [ite_eq_right hcontrol]
     have hhigh := flagControlledHighGates_target_testBit
       tail pivot constant tail le_rfl state observed
-    rw [hhigh, if_neg hcontrol]
+    rw [hhigh, ite_eq_right hcontrol]
     have hcontrolFalse : cleanFlag state = false :=
       Bool.eq_false_of_not_eq_true hcontrol
     by_cases hzero : observed = 0
     · subst observed
-      rw [if_pos rfl, hcontrolFalse]
+      rw [ite_eq_left rfl, hcontrolFalse]
       simp only [Bool.false_and, Bool.xor_false]
-    · rw [if_neg hzero]
+    · rw [ite_eq_right hzero]
 
 /-- Classical clean-flag-controlled addition on the literal carrier. -/
 def flagControlledAdd (tail : Nat) (constant : PlainAdder.Word tail.succ)
@@ -3864,8 +3864,8 @@ lemma flagControlledAdderStep_eq (tail : Nat) (pivot : Fin tail.succ)
     flagControlledAdderStep_target]
   unfold flagControlledAdd
   by_cases hcontrol : cleanFlag state
-  · rw [if_pos hcontrol, if_pos hcontrol]
-  · rw [if_neg hcontrol, if_neg hcontrol, withTarget_target]
+  · rw [ite_eq_left hcontrol, ite_eq_left hcontrol]
+  · rw [ite_eq_right hcontrol, ite_eq_right hcontrol, withTarget_target]
 
 /-- The actual flag-controlled circuit realizes its classical transition. -/
 lemma flagControlledAdderProgram_realizes (tail : Nat)
@@ -3969,7 +3969,7 @@ private lemma selectedTerminalCarryGates_toffoliMultiplicity_sum
       EncodedBit.GateSpec.toffoliMultiplicity).sum =
         if constant.val.testBit (interior + 2) then 6 else 4 := by
   by_cases hc : constant.val.testBit (interior + 2)
-  · simp only [selectedTerminalCarryGates, hc, if_true]
+  · simp only [selectedTerminalCarryGates, hc, ite_true]
     change 6 = 6
     rfl
   · simp only [selectedTerminalCarryGates, hc]
@@ -3982,7 +3982,7 @@ private lemma selectedTerminalCarryGates_cnotMultiplicity_sum
     ((selectedTerminalCarryGates interior pivot constant).map
       EncodedBit.GateSpec.cnotMultiplicity).sum = 0 := by
   by_cases hc : constant.val.testBit (interior + 2)
-  · simp only [selectedTerminalCarryGates, hc, if_true]
+  · simp only [selectedTerminalCarryGates, hc, ite_true]
     change 0 = 0
     rfl
   · simp only [selectedTerminalCarryGates, hc]
@@ -3995,7 +3995,7 @@ private lemma selectedTerminalCarryGates_xMultiplicity_sum
     ((selectedTerminalCarryGates interior pivot constant).map
       EncodedBit.GateSpec.xMultiplicity).sum = 0 := by
   by_cases hc : constant.val.testBit (interior + 2)
-  · simp only [selectedTerminalCarryGates, hc, if_true]
+  · simp only [selectedTerminalCarryGates, hc, ite_true]
     change 0 = 0
     rfl
   · simp only [selectedTerminalCarryGates, hc]
@@ -4254,11 +4254,11 @@ private lemma selectedCarryIntoFlagCorrectionGates_toffoliMultiplicity_sum
       EncodedBit.GateSpec.toffoliMultiplicity).sum =
         if constant.val.testBit (interior + 2) then 1 else 0 := by
   by_cases hc : constant.val.testBit (interior + 2)
-  · simp only [selectedCarryIntoFlagCorrectionGates, hc, if_true]
+  · simp only [selectedCarryIntoFlagCorrectionGates, hc, ite_true]
     change 1 = 1
     rfl
   · simp only [selectedCarryIntoFlagCorrectionGates, hc,
-      Bool.false_eq_true, if_false, List.map_nil, List.sum_nil]
+      Bool.false_eq_true, ite_false, List.map_nil, List.sum_nil]
 
 private lemma selectedCarryIntoFlagCorrectionGates_cnotMultiplicity_sum
     (interior : Nat) (pivot : Fin (interior + 2).succ)
@@ -4266,11 +4266,11 @@ private lemma selectedCarryIntoFlagCorrectionGates_cnotMultiplicity_sum
     ((selectedCarryIntoFlagCorrectionGates interior pivot constant).map
       EncodedBit.GateSpec.cnotMultiplicity).sum = 0 := by
   by_cases hc : constant.val.testBit (interior + 2)
-  · simp only [selectedCarryIntoFlagCorrectionGates, hc, if_true]
+  · simp only [selectedCarryIntoFlagCorrectionGates, hc, ite_true]
     change 0 = 0
     rfl
   · simp only [selectedCarryIntoFlagCorrectionGates, hc,
-      Bool.false_eq_true, if_false, List.map_nil, List.sum_nil]
+      Bool.false_eq_true, ite_false, List.map_nil, List.sum_nil]
 
 private lemma selectedCarryIntoFlagCorrectionGates_xMultiplicity_sum
     (interior : Nat) (pivot : Fin (interior + 2).succ)
@@ -4278,11 +4278,11 @@ private lemma selectedCarryIntoFlagCorrectionGates_xMultiplicity_sum
     ((selectedCarryIntoFlagCorrectionGates interior pivot constant).map
       EncodedBit.GateSpec.xMultiplicity).sum = 0 := by
   by_cases hc : constant.val.testBit (interior + 2)
-  · simp only [selectedCarryIntoFlagCorrectionGates, hc, if_true]
+  · simp only [selectedCarryIntoFlagCorrectionGates, hc, ite_true]
     change 0 = 0
     rfl
   · simp only [selectedCarryIntoFlagCorrectionGates, hc,
-      Bool.false_eq_true, if_false, List.map_nil, List.sum_nil]
+      Bool.false_eq_true, ite_false, List.map_nil, List.sum_nil]
 
 /-- Boolean action of the highest-constant correction. -/
 def selectedCarryIntoFlagCorrectionToggle (interior : Nat)
@@ -4809,10 +4809,10 @@ lemma selectedSourceFlagCnotGates_step (interior : Nat)
   simp only [EncodedBit.GateSpec.stepList, id_eq,
     EncodedBit.GateSpec.step, EncodedBit.cnotStep]
   by_cases hselector : (literalSelectedSourceBit pivot).get state
-  · rw [if_pos hselector, literalFlagBit_flip_eq_withCleanFlag]
+  · rw [ite_eq_left hselector, literalFlagBit_flip_eq_withCleanFlag]
     rw [hselector]
     simp
-  · rw [if_neg hselector]
+  · rw [ite_eq_right hselector]
     have hselectorFalse :
         (literalSelectedSourceBit pivot).get state = false :=
       Bool.eq_false_of_not_eq_true hselector
@@ -4919,7 +4919,7 @@ lemma fixedWidthConditionalCorrection_eq_mod (width modulus addend : Nat)
   have hmodulusLeWidth : modulus ≤ 2 ^ width :=
     hmodulusWidth.le
   by_cases hoverflow : modulus - addend ≤ value.val
-  · rw [if_pos hoverflow]
+  · rw [ite_eq_left hoverflow]
     have hmodulusLeSum : modulus ≤ value.val + addend := by omega
     have hsumLtTwice : value.val + addend < modulus + modulus := by omega
     have hmod :
@@ -4934,7 +4934,7 @@ lemma fixedWidthConditionalCorrection_eq_mod (width modulus addend : Nat)
     simp only [Nat.cast_add]
     rw [ZMod.natCast_self]
     ring
-  · rw [if_neg hoverflow]
+  · rw [ite_eq_right hoverflow]
     have hsumLtModulus : value.val + addend < modulus := by omega
     have hsumLtWidth : value.val + addend < 2 ^ width :=
       hsumLtModulus.trans hmodulusWidth
@@ -4984,28 +4984,28 @@ lemma literalControlledModularAddCoreGates_step_canonical
       pivot state hthresholdPos hthresholdWidth,
     sourceControlledAdderStep_eq, flagControlledAdderStep_eq]
   by_cases hselector : (literalSelectedSourceBit pivot).get state
-  · rw [if_pos hselector]
+  · rw [ite_eq_left hselector]
     have hselectorSource :
         (source state).val.testBit pivot.val = true := by
       simpa only [literalSelectedSourceBit_get] using hselector
     simp only [sourceControlledAdd, flagControlledAdd,
       source_withCleanFlag, target_withCleanFlag,
       target_withTarget, cleanFlag_withCleanFlag, cleanFlag_withTarget,
-      literalSelectedSourceBit_get, hselectorSource, if_true,
+      literalSelectedSourceBit_get, hselectorSource, ite_true,
       hflag, Bool.false_xor, Bool.true_and]
     have hcorrect := fixedWidthConditionalCorrection_eq_mod
       (interior + 2).succ modulus addend (target state)
       hmodulusPos hmodulusWidth haddend htarget
     by_cases hoverflow : modulus - addend ≤ (target state).val
-    · rw [if_pos hoverflow] at hcorrect
+    · rw [ite_eq_left hoverflow] at hcorrect
       have hstate := congrArg
         (fun word => withTarget (withCleanFlag state true) word) hcorrect
       simpa [hoverflow, withCleanFlag_withTarget] using hstate
-    · rw [if_neg hoverflow] at hcorrect
+    · rw [ite_eq_right hoverflow] at hcorrect
       have hstate := congrArg
         (fun word => withTarget (withCleanFlag state false) word) hcorrect
       simpa [hoverflow, withCleanFlag_withTarget] using hstate
-  · rw [if_neg hselector]
+  · rw [ite_eq_right hselector]
     have hselectorFalse :
         (literalSelectedSourceBit pivot).get state = false :=
       Bool.eq_false_of_not_eq_true hselector
@@ -5015,7 +5015,7 @@ lemma literalControlledModularAddCoreGates_step_canonical
     simp only [sourceControlledAdd, flagControlledAdd,
       source_withCleanFlag, target_withCleanFlag, cleanFlag_withCleanFlag,
       literalSelectedSourceBit_get, hselectorSource, Bool.false_eq_true,
-      if_false,
+      ite_false,
       hflag, Bool.false_xor, Bool.false_and]
     simpa only [hflag] using (withCleanFlag_cleanFlag state)
 
@@ -5093,7 +5093,7 @@ lemma literalControlledModularAddClearGates_step_canonical
         have haddendLe : addend ≤ reduced.val := by omega
         simp [hoverflow, haddendLe]
     unfold literalControlledModularAddClearGates
-    rw [if_neg haddendZero, EncodedBit.GateSpec.stepList_append]
+    rw [ite_eq_right haddendZero, EncodedBit.GateSpec.stepList_append]
     change selectedCarryIntoFlagStep interior pivot
         (overflowComparisonConstant (interior + 2).succ addend)
         (EncodedBit.GateSpec.stepList
@@ -5126,7 +5126,7 @@ lemma literalControlledModularAddClearGates_step_unselected
     simp [literalControlledModularAddClearGates,
       EncodedBit.GateSpec.stepList]
   · unfold literalControlledModularAddClearGates
-    rw [if_neg haddendZero, EncodedBit.GateSpec.stepList_append]
+    rw [ite_eq_right haddendZero, EncodedBit.GateSpec.stepList_append]
     rw [selectedSourceFlagCnotGates_step]
     have hafterCnot :
         withCleanFlag state
@@ -5172,14 +5172,14 @@ lemma literalControlledModularAddStep_canonical
     interior pivot modulus addend state hmodulusPos hmodulusWidth
       haddend htarget hflag]
   by_cases hselector : (literalSelectedSourceBit pivot).get state
-  · simp only [hselector, if_true]
+  · simp only [hselector, ite_true]
     exact literalControlledModularAddClearGates_step_canonical
       interior pivot modulus addend state hmodulusPos hmodulusWidth
         haddend htarget hflag hselector
   · have hselectorFalse :
         (literalSelectedSourceBit pivot).get state = false :=
       Bool.eq_false_of_not_eq_true hselector
-    simp only [hselectorFalse, Bool.false_eq_true, if_false]
+    simp only [hselectorFalse, Bool.false_eq_true, ite_false]
     exact literalControlledModularAddClearGates_step_unselected
       interior pivot addend state hselectorFalse
 
@@ -5232,7 +5232,7 @@ lemma literalControlledModularAddClearGates_source
     simp [literalControlledModularAddClearGates,
       EncodedBit.GateSpec.stepList]
   · unfold literalControlledModularAddClearGates
-    rw [if_neg haddendZero, EncodedBit.GateSpec.stepList_append]
+    rw [ite_eq_right haddendZero, EncodedBit.GateSpec.stepList_append]
     change source (selectedCarryIntoFlagStep interior pivot
       (overflowComparisonConstant (interior + 2).succ addend)
       (EncodedBit.GateSpec.stepList
@@ -5454,7 +5454,7 @@ lemma literalControlledModularAddCircuit_toffoli_count_eq
   by_cases haddendZero : addend = 0
   · simp [haddendZero]
     ring
-  · rw [if_neg haddendZero]
+  · rw [ite_eq_right haddendZero]
     simp only [List.map_append, List.sum_append]
     rw [selectedCarryIntoFlagGates_toffoliMultiplicity_sum]
     simp [selectedSourceFlagCnotGates, haddendZero]
@@ -5484,7 +5484,7 @@ lemma literalControlledModularAddCircuit_cnot_count_eq
     flagControlledAdderGates_cnotMultiplicity_sum]
   by_cases haddendZero : addend = 0
   · simp [haddendZero]
-  · rw [if_neg haddendZero]
+  · rw [ite_eq_right haddendZero]
     simp only [List.map_append, List.sum_append]
     rw [selectedCarryIntoFlagGates_cnotMultiplicity_sum]
     simp [selectedSourceFlagCnotGates]
@@ -5514,7 +5514,7 @@ lemma literalControlledModularAddCircuit_x_count_eq
     flagControlledAdderGates_xMultiplicity_sum]
   by_cases haddendZero : addend = 0
   · simp [haddendZero]
-  · rw [if_neg haddendZero]
+  · rw [ite_eq_right haddendZero]
     simp only [List.map_append, List.sum_append]
     rw [selectedCarryIntoFlagGates_xMultiplicity_sum]
     simp [selectedSourceFlagCnotGates, haddendZero]
@@ -5549,7 +5549,7 @@ def literalControlledModularAdd
     by_cases hselected : sourceWord.val.testBit bit.val
     · simp [hselected, htarget]
     · simpa only [Nat.succ_eq_add_one, hselected, Bool.false_eq_true,
-        if_false, state, target] using
+        ite_false, state, target] using
         (withTarget_target state).symm
   preserves_source := by
     intro state
@@ -5673,7 +5673,7 @@ entire accumulator word, is restored. -/
     apply Fin.ne_of_val_ne
     simp only [Fin.val_castSucc, Fin.val_succ, Fin.val_last]
     omega
-  rw [if_neg hne] at hread
+  rw [ite_eq_right hne] at hread
   rw [← flagTargetWordEquiv_low_bit tail.succ
     (cleanFlag (unselectedCarryIntoFlagStep tail constant state))
     (target (unselectedCarryIntoFlagStep tail constant state)) observed]
@@ -5700,7 +5700,7 @@ The widened constant's dedicated high bit is definitionally clean. -/
     MAU.Addition.DirtyBorrowed.straightforwardOutputBitGates_fst_testBit
       tail.succ (unselectedCarryConstant tail constant) (Fin.last tail)
       (literalR0StateEquiv tail.succ state) observed
-  rw [if_pos hselected] at hread
+  rw [ite_eq_left hselected] at hread
   have hconstantValueHigh : constant.val.testBit tail.succ = false :=
     Nat.testBit_lt_two_pow (ZMod.val_lt constant)
   rw [← flagTargetWordEquiv_high_bit tail.succ
@@ -6005,7 +6005,7 @@ lemma selectedTarget_lt_modulus (params : Parameters n) (subtract : Bool)
   | bit :: bits, targetWord, htarget => by
       apply selectedTarget_lt_modulus params subtract sourceWord bits
       by_cases hselected : sourceWord.val.testBit bit.val
-      · simp only [hselected, if_true, Parameters.addReduced, htarget]
+      · simp only [hselected, ite_true, Parameters.addReduced, htarget]
         rw [Parameters.word_val]
         exact Nat.mod_lt _ params.modulus_pos
       · simpa [hselected] using htarget
@@ -6044,7 +6044,7 @@ lemma selectedPerm_canonical_action
       apply selectedPerm_canonical_action implementation bits sourceWord _
         borrowedWord hsource
       by_cases hselected : sourceWord.val.testBit bit.val
-      · simp only [hselected, if_true, Parameters.addReduced, htarget]
+      · simp only [hselected, ite_true, Parameters.addReduced, htarget]
         rw [Parameters.word_val]
         exact Nat.mod_lt _ params.modulus_pos
       · simpa [hselected] using htarget
@@ -6085,7 +6085,7 @@ lemma selectedTarget_val_eq_sum (params : Parameters n) (subtract : Bool)
       have hnext : nextTarget.val < params.modulus := by
         unfold nextTarget
         by_cases hselected : sourceWord.val.testBit bit.val
-        · simp only [hselected, if_true, Parameters.addReduced, htarget]
+        · simp only [hselected, ite_true, Parameters.addReduced, htarget]
           rw [Parameters.word_val]
           exact Nat.mod_lt _ params.modulus_pos
         · simpa [hselected] using htarget
@@ -6096,7 +6096,7 @@ lemma selectedTarget_val_eq_sum (params : Parameters n) (subtract : Bool)
               params.modulus := by
         unfold nextTarget selectedContribution
         by_cases hselected : sourceWord.val.testBit bit.val
-        · simp only [hselected, if_true, Parameters.addReduced, htarget]
+        · simp only [hselected, ite_true, Parameters.addReduced, htarget]
           rw [Parameters.word_val]
         · simp [hselected, Nat.mod_eq_of_lt htarget]
       change (selectedTarget params subtract sourceWord bits nextTarget).val = _
@@ -6173,11 +6173,11 @@ lemma binaryContribution_sum_cast_take {modulus width : Nat}
               ZMod modulus) := by
                 cases hselected : sourceValue.testBit rounds
                 · simp only [binaryContribution, bit, hselected,
-                    Bool.false_eq_true, if_false, Bool.toNat_false, zero_mul,
+                    Bool.false_eq_true, ite_false, Bool.toNat_false, zero_mul,
                     add_zero] at ⊢ hdecomp
                   rw [hdecomp]
                   simp
-                · simp only [binaryContribution, bit, hselected, if_true,
+                · simp only [binaryContribution, bit, hselected, ite_true,
                     Bool.toNat_true, one_mul] at ⊢ hdecomp
                   rw [hdecomp]
                   rw [ZMod.natCast_mod]
@@ -6218,7 +6218,7 @@ lemma selectedContribution_true_cast_eq_neg (params : Parameters n)
           sourceWord.val bit : Nat) : ZMod params.modulus) := by
   let _ : NeZero params.modulus := ⟨Nat.ne_of_gt params.modulus_pos⟩
   by_cases hselected : sourceWord.val.testBit bit.val
-  · simp only [selectedContribution, binaryContribution, hselected, if_true,
+  · simp only [selectedContribution, binaryContribution, hselected, ite_true,
       Parameters.signedStageConstant]
     have hremainder :
         (params.inverse.val * 2 ^ bit.val) % params.modulus ≤

@@ -30,24 +30,23 @@ lemma nativeRecovery_selection_pool_le (cells : ScanCells ctx modulusWidth width
     (path : (selectCandidate (model := model) cells remainder).Path) :
     (selectCandidate (model := model) cells remainder).resourcePool path ≤
       selectionEnvelope model width := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (advanceCursor (model := model) cells.cursor remainder cells.zero).Path at path
-        change ResourcePool.ofList
-          ((advanceCursor (model := model) cells.cursor remainder cells.zero).eventTrace path) ≤ _
-        rw [nativeCursor_advance_eventTrace]
-        change ResourcePool.ofList (rejectionEvents model width) ≤ _
-        exact ResourcePool.le_max_left _ _
-      · change (acceptCursor (model := model) (cellRead cells.cursor.candidate)
-          (cellRead cells.valid) cells.selected cells.accepted cells.cursor.active).Path at path
-        change ResourcePool.ofList
-          ((acceptCursor (model := model) (cellRead cells.cursor.candidate) (cellRead cells.valid)
-            cells.selected cells.accepted cells.cursor.active).eventTrace path) ≤ _
-        rw [nativeCursor_accept_eventTrace]
-        change ResourcePool.ofList (acceptanceEvents model width) ≤ _
-        exact ResourcePool.le_max_right _ _
+  cases path with
+  | inr path =>
+    change (advanceCursor (model := model) cells.cursor remainder cells.zero).Path at path
+    change ResourcePool.ofList
+      ((advanceCursor (model := model) cells.cursor remainder cells.zero).eventTrace path) ≤ _
+    rw [nativeCursor_advance_eventTrace]
+    change ResourcePool.ofList (rejectionEvents model width) ≤ _
+    exact ResourcePool.le_max_left _ _
+  | inl path =>
+    change (acceptCursor (model := model) (cellRead cells.cursor.candidate)
+      (cellRead cells.valid) cells.selected cells.accepted cells.cursor.active).Path at path
+    change ResourcePool.ofList
+      ((acceptCursor (model := model) (cellRead cells.cursor.candidate) (cellRead cells.valid)
+        cells.selected cells.accepted cells.cursor.active).eventTrace path) ≤ _
+    rw [nativeCursor_accept_eventTrace]
+    change ResourcePool.ofList (acceptanceEvents model width) ≤ _
+    exact ResourcePool.le_max_right _ _
 
 /-- Actual division and validation compose with the selected cursor update. -/
 lemma nativeRecovery_visit_pool_le (spec : ModulusSpec modulusWidth)
@@ -93,12 +92,9 @@ lemma nativeRecovery_slot_pool_le (spec : ModulusSpec modulusWidth)
     (path : (scanSlot (model := model) spec base cells).Path) :
     (scanSlot (model := model) spec base cells).resourcePool path ≤
       visitEnvelope model modulusWidth width := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact zero_le
-      · exact nativeRecovery_activeVisit_pool_le spec base cells path
+  cases path with
+  | inr _ => exact zero_le
+  | inl path => exact nativeRecovery_activeVisit_pool_le spec base cells path
 
 /-- Actual finite iteration consumes at most one independent allowance per slot. -/
 lemma nativeRecovery_scan_pool_le (spec : ModulusSpec modulusWidth)

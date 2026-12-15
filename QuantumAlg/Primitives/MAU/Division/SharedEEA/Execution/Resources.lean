@@ -83,11 +83,11 @@ private lemma native_pool (modulus : Nat) :
       QuantumAlg.MAU.Division.SharedEEA.nativeBudget modulus.size := by
   by_cases nontrivial : 1 < modulus
   · have selected : nativeProgram modulus = nontrivialProgram modulus nontrivial :=
-      dif_pos nontrivial
+      dite_eq_left nontrivial
     have cost := (congrArg UnitaryCircuit.eventCost selected).trans
       (extended_pool modulus nontrivial)
     exact cost.le.trans (divisionProgram_native_budget modulus nontrivial)
-  · simp only [nativeProgram, dif_neg nontrivial, UnitaryCircuit.identity_eventCost]
+  · simp only [nativeProgram, dite_eq_right nontrivial, UnitaryCircuit.identity_eventCost]
     exact zero_le
 
 private lemma native_count (modulus : Nat) :
@@ -95,12 +95,12 @@ private lemma native_count (modulus : Nat) :
       QuantumAlg.MAU.Division.SharedEEA.eventBound modulus.size := by
   by_cases nontrivial : 1 < modulus
   · have selected : nativeProgram modulus = nontrivialProgram modulus nontrivial :=
-      dif_pos nontrivial
+      dite_eq_left nontrivial
     have cost := (congrArg UnitaryCircuit.eventCost selected).trans
       (extended_pool modulus nontrivial)
     exact (congrArg Multiset.card cost).le.trans
       (divisionProgram_event_count modulus nontrivial)
-  · simp only [nativeProgram, dif_neg nontrivial,
+  · simp only [nativeProgram, dite_eq_right nontrivial,
       UnitaryCircuit.identity_eventCost, Multiset.card_zero]
     exact Nat.zero_le _
 

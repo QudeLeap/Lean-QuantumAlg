@@ -96,8 +96,8 @@ lemma prepareZero_empty_seeded
   intro finalStore row column leftRef rightRef
   by_cases same : row = seed ∧ column = seed
   · obtain ⟨rfl, rfl⟩ := same
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · refine Eq.trans ?_ (if_neg same).symm
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · refine Eq.trans ?_ (ite_eq_right same).symm
     have reshaped :
         (state.prepare key layout fresh disjoint preparation).mapHistory
             (fun record => (record.1.1, (record.1.2, record.2))) =

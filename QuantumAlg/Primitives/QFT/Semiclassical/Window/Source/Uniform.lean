@@ -93,9 +93,9 @@ lemma window_selectedSourceFeed_uniform (ports : Ports ctx totalBits active)
       exact (congrArg (binaryEquiv active).symm equal).trans
         ((binaryEquiv active).symm_apply_apply (Partner.zeroBits active))
   by_cases zero : (partition row.2.1).1 = binaryEquiv active (Partner.zeroBits active)
-  · simp only [selectedUniformBankOutput, if_pos zero, if_pos (same.mpr zero)]
-  · simp only [selectedUniformBankOutput, if_neg zero,
-      if_neg (fun equal => zero (same.mp equal))]
+  · simp only [selectedUniformBankOutput, ite_eq_left zero, ite_eq_left (same.mpr zero)]
+  · simp only [selectedUniformBankOutput, ite_eq_right zero,
+      ite_eq_right (fun equal => zero (same.mp equal))]
 
 /-- Real H on the same bank equals selected uniform feeding, with all other amplitudes retained. -/
 lemma window_preparation_selected_uniform_source (ports : Ports ctx totalBits active)

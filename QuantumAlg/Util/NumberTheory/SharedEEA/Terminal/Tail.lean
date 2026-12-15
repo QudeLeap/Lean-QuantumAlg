@@ -117,7 +117,7 @@ def rewindPrefix (state : Frame wordWidth clockWidth) : Frame wordWidth clockWid
 lemma rewind_alignmentPrefix (state : Frame wordWidth clockWidth) :
     rewindPrefix (alignmentPrefix state) = state := by
   cases predicate : decide (state.shift + 1 = 0) <;>
-    simp only [alignmentPrefix, rewindPrefix, predicate, Bool.false_eq_true, if_false, if_true,
+    simp only [alignmentPrefix, rewindPrefix, predicate, Bool.false_eq_true, ite_false, ite_true,
       WordRotation.rotateRight_rotateLeft, BitVec.add_sub_cancel, PhaseControl.rewind_update]
 
 /-- The restricted terminal branch is injective on its tracked finite coordinates. -/
@@ -157,7 +157,7 @@ lemma step_position (count : Nat) (first second : BitVec wordWidth) (iteration :
       position (count + 1) first second iteration := by
   have nonzero := ofNat_nonzero (clockWidth := clockWidth) (count + 1) (by omega) beforeWrap
   simp only [alignmentPrefix, position, increment_ofNat, nonzero, decide_false,
-    Bool.false_eq_true, if_false, WordRotation.rotateLeft_comp, zero_divisor_control]
+    Bool.false_eq_true, ite_false, WordRotation.rotateLeft_comp, zero_divisor_control]
 
 /-- Every source step before wrap remains in the actual zero-divisor alignment branch. -/
 lemma repeatPrefix_position (count : Nat) (first second : BitVec wordWidth) (iteration : Bool)
@@ -209,7 +209,7 @@ lemma first_wrap (first second : BitVec wordWidth) (iteration : Bool) :
       rw [repeatPrefix, repeatPrefix_position _ _ _ _ (by omega)]
     _ = _ := by
       simp only [alignmentPrefix, position, increment_ofNat, ← lastCount, first_wrap_zero,
-        decide_true, if_true, WordRotation.rotateLeft_comp, zero_divisor_control]
+        decide_true, ite_true, WordRotation.rotateLeft_comp, zero_divisor_control]
 
 /-- The actual smallest-input terminal word does not remain idle during padding. -/
 lemma smallest_terminal_not_idle :

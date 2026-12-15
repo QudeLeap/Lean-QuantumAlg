@@ -74,7 +74,7 @@ lemma finalInvertedRecord_inverse (curve : CurveSpec width)
   have nonzero : ∀ position < 2 ^ window - 1, values position ≠ 0 := by
     intro position within
     dsimp only [values]
-    rw [dif_pos within]
+    rw [dite_eq_left within]
     exact frame.coordinateRowsValue_negativeTangent_ne_zero curve point order prime large
       original tableFits before.1 rows (nonzeroRow window ⟨position, within⟩) (by
         change 0 < position + 1
@@ -93,7 +93,7 @@ lemma finalInvertedRecord_inverse (curve : CurveSpec width)
       (rowRead frame.arrays.c row)).toNat : ZMod curve.field.modulus) = _
     rw [← same,
       frame.finalDenominatorsRecord_read_result curve.field environment before loaded zero]
-    simp only [values, nonzeroRow, selected, Nat.add_sub_cancel, dif_pos bounded]
+    simp only [values, nonzeroRow, selected, Nat.add_sub_cancel, dite_eq_left bounded]
   have actual := frame.batchRecord_denominator_inverse curve.field environment (2 ^ window - 1)
     finalBatchFits values denominators (retained.modulus.trans loaded)
     (by rw [retained.inputs frame.one (by simp)]; exact one) nonzero represented
@@ -103,7 +103,7 @@ lemma finalInvertedRecord_inverse (curve : CurveSpec width)
       omega)
   have cast := congrArg (fun value : Nat => (value : ZMod curve.field.modulus)) actual
   rw [ZMod.natCast_zmod_val] at cast
-  simpa only [values, nonzeroRow, Nat.add_sub_cancel, dif_pos index.isLt] using cast
+  simpa only [values, nonzeroRow, Nat.add_sub_cancel, dite_eq_left index.isLt] using cast
 
 end
 

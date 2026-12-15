@@ -71,7 +71,7 @@ lemma window_priorPhases_history (ports : Ports ctx totalBits active) (stored : 
     apply Finset.prod_eq_one
     intro previous _
     have excluded : ¬ ports.past (stream, previous) := fun same => different same.1
-    simp only [onePhase, if_neg excluded]
+    simp only [onePhase, ite_eq_right excluded]
   · simp
   · apply Finset.prod_congr rfl
     intro previous _

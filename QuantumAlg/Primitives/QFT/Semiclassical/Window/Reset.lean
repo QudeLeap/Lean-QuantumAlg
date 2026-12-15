@@ -104,7 +104,7 @@ lemma window_stageKraus_zero_row (ports : Ports ctx totalBits (active + 1))
           (ports.wires 0) ≠ outcome := by
     simp only [Function.update_self]
     exact fun same => nonzero ((ZReset.shiftedLabelEqOutcome outcome _).mp same)
-  rw [if_neg outside, mul_zero, zero_mul]
+  rw [ite_eq_right outside, mul_zero, zero_mul]
 
 private lemma conjugation_zero_row {Index : Type*} [Fintype Index]
     (operator density : Matrix Index Index ℂ) (row column : Index)
@@ -129,11 +129,11 @@ lemma window_stage_store_zero_row (ports : Ports ctx totalBits (active + 1))
   apply Finset.sum_eq_zero
   intro outcome _
   by_cases written : original.1.write (ports.measuredOutput 0) (.finite outcome) = stored
-  · rw [if_pos written]
+  · rw [ite_eq_left written]
     exact conjugation_zero_row _ _ row column
       (fun middle => window_stageKraus_zero_row ports environment.quantum Reference outcome
         row middle nonzero)
-  · rw [if_neg written]
+  · rw [ite_eq_right written]
 
 end
 

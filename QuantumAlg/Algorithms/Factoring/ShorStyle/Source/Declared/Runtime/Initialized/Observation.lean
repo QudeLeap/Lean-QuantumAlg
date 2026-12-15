@@ -6,8 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Latch
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Bank
 import all QuantumAlg.Core.Execution.Preparation.Observation
+import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # The real initialized producer supplies its absent latch internally

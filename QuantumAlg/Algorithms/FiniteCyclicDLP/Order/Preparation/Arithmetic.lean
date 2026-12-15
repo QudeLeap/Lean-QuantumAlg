@@ -73,15 +73,15 @@ public lemma lowerMass_succ (b : PositiveGapExpansion N) (m : Fin b.gaps) :
             have hbelow : ¬ m.castSucc.val < m.castSucc.val := Nat.lt_irrefl _
             have hsucc : m.val < m.val + 1 := Nat.lt_succ_self m.val
             simp only [Fin.val_castSucc, Fin.val_succ, lt_self_iff_false,
-              if_false, if_true, zero_add, hsucc]
+              ite_false, ite_true, zero_add, hsucc]
           by_cases hbelow : index.val < m.castSucc.val
           · have hbelow' : index.val < m.val := by
               simpa only [Fin.val_castSucc] using hbelow
             have hle : index.val ≤ m.val := Nat.le_of_lt hbelow'
             have hsucc : index.val < m.succ.val := by
               simpa only [Fin.val_succ, Nat.lt_add_one_iff] using hle
-            simp only [Fin.val_castSucc, hbelow', if_true, hcurrent,
-              if_false, add_zero, hsucc]
+            simp only [Fin.val_castSucc, hbelow', ite_true, hcurrent,
+              ite_false, add_zero, hsucc]
           · have hneVal : index.val ≠ m.val := by
               intro hval
               apply hcurrent
@@ -92,7 +92,7 @@ public lemma lowerMass_succ (b : PositiveGapExpansion N) (m : Fin b.gaps) :
             have hnotle : ¬ index.val ≤ m.val := by omega
             have hsucc : ¬ index.val < m.succ.val := by
               simpa only [Fin.val_succ, Nat.lt_add_one_iff] using hnotle
-            simp only [Fin.val_castSucc, hbelow', if_false, hcurrent,
+            simp only [Fin.val_castSucc, hbelow', ite_false, hcurrent,
               zero_add, hsucc]
     _ = (∑ index : Fin (b.gaps + 1),
         if index.val < m.castSucc.val then 2 ^ b.ell index else 0) +
@@ -128,8 +128,8 @@ public lemma tailMass_eq_pow_add_tailMass_succ (b : PositiveGapExpansion N)
           by_cases hnext : index = m.succ
           · subst index
             have hleft : m.val < m.val + 1 := Nat.lt_succ_self m.val
-            simp only [Fin.val_castSucc, Fin.val_succ, if_true,
-              lt_self_iff_false, if_false, add_zero, hleft]
+            simp only [Fin.val_castSucc, Fin.val_succ, ite_true,
+              lt_self_iff_false, ite_false, add_zero, hleft]
           by_cases htail : m.succ.val < index.val
           · have htail' : m.val + 1 < index.val := by
               simpa only [Fin.val_succ] using htail
@@ -137,8 +137,8 @@ public lemma tailMass_eq_pow_add_tailMass_succ (b : PositiveGapExpansion N)
               simpa only [Fin.val_castSucc] using (lt_trans (Nat.lt_succ_self _) htail')
             have hleft' : m.val < index.val := by
               simpa only [Fin.val_castSucc] using hleft
-            simp only [Fin.val_castSucc, Fin.val_succ, hnext, if_false,
-              hleft', htail', if_true, zero_add]
+            simp only [Fin.val_castSucc, Fin.val_succ, hnext, ite_false,
+              hleft', htail', ite_true, zero_add]
           · have hleft : ¬ m.castSucc.val < index.val := by
               have htail' : ¬ m.val + 1 < index.val := by
                 simpa only [Fin.val_succ] using htail
@@ -153,7 +153,7 @@ public lemma tailMass_eq_pow_add_tailMass_succ (b : PositiveGapExpansion N)
               simpa only [Fin.val_castSucc] using hleft
             have htail' : ¬ m.val + 1 < index.val := by
               simpa only [Fin.val_succ] using htail
-            simp only [Fin.val_castSucc, Fin.val_succ, hnext, if_false,
+            simp only [Fin.val_castSucc, Fin.val_succ, hnext, ite_false,
               hleft', htail', zero_add]
     _ = (∑ index : Fin (b.gaps + 1),
         if index = m.succ then 2 ^ b.ell index else 0) +
@@ -172,7 +172,7 @@ public lemma tailMass_last (b : PositiveGapExpansion N) :
   have hnot : ¬ (Fin.last b.gaps).val < index.val := by
     have hle : index.val ≤ b.gaps := Nat.le_of_lt_succ index.isLt
     simpa only [Fin.val_last, not_lt] using hle
-  rw [if_neg hnot]
+  rw [ite_eq_right hnot]
 
 /-- A residual base together with its own binary summand is bounded by the
 whole certified expansion.  This also supplies the range proof for the
@@ -263,11 +263,11 @@ public lemma prefixMass_add_current_add_tailMass (b : PositiveGapExpansion N)
             have htail : ¬ m.castSucc.val < index.val := by
               simp only [Fin.val_castSucc]
               omega
-            simp only [hbelow, if_true, hne, if_false, htail, add_zero]
+            simp only [hbelow, ite_true, hne, ite_false, htail, add_zero]
           · have heq : index = m.castSucc := Fin.ext (by simpa using hcurrent)
             subst index
-            simp only [Fin.val_castSucc, lt_self_iff_false, if_false,
-              if_true, zero_add, add_zero]
+            simp only [Fin.val_castSucc, lt_self_iff_false, ite_false,
+              ite_true, zero_add, add_zero]
           · have hne : index ≠ m.castSucc := by
               intro heq
               subst index
@@ -276,7 +276,7 @@ public lemma prefixMass_add_current_add_tailMass (b : PositiveGapExpansion N)
             have htail : m.castSucc.val < index.val := by
               simp only [Fin.val_castSucc]
               omega
-            simp only [hbelow, if_false, hne, htail, if_true,
+            simp only [hbelow, ite_false, hne, htail, ite_true,
               zero_add]
     _ = N := b.sum_powers.symm
 
@@ -595,7 +595,7 @@ public lemma sum_gapWidth (b : PositiveGapExpansion N) :
       apply Finset.sum_congr rfl
       intro index hindex
       have hlt : index < b.gaps := Finset.mem_range.mp hindex
-      simp only [dif_pos hlt]
+      simp only [dite_eq_left hlt]
       change b.gapWidth (Fin.mk index hlt) = _
       simp [gapWidth, clampedEll, Nat.min_eq_left (Nat.le_of_lt hlt),
         Nat.min_eq_left (Nat.succ_le_iff.mpr hlt)]

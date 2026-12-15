@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Layout
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
@@ -48,28 +49,19 @@ def subtractOp (refs : Refs ctx width) :
 variable {model : ExecutionModel}
   {environment : model.Environment} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
 
-/-- Actual selected one-instruction body. -/
-def arm (refs : Refs ctx width) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => BitWord.instruction (execution := model) (subtractOp refs)
-  | .bit true => BitWord.instruction (execution := model) (clearOp refs)
-
-/-- Store update and actual path for one selected instruction. -/
-def armStep (refs : Refs ctx width) (flag : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (arm (model := model) refs flag).Path :=
-  match flag with
-  | .bit false => BitWord.instructionStep (execution := model) (subtractOp refs) store
-  | .bit true => BitWord.instructionStep (execution := model) (clearOp refs) store
-
 /-- Read the real comparison latch and execute its selected native instruction. -/
 def selectedInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (writeInput refs.lessThan) (arm (model := model) refs)
+  .ifBit (writeInput refs.lessThan) (BitWord.instruction (execution := model) (clearOp refs))
+    (BitWord.instruction (execution := model) (subtractOp refs))
 
-/-- The actual selected instruction record includes the stored comparison value. -/
+/-- The actual record retains the entire selected instruction path. -/
 def selectedStep (refs : Refs ctx width) (store : Store ctx) :
     Store ctx × (selectedInto (model := model) refs).Path :=
-  let flag := store.read (writeInput refs.lessThan)
-  let chosen := armStep (model := model) refs flag store
-  (chosen.1, ⟨flag, chosen.2⟩)
+  Circuit.ifBitStoreRecord (writeInput refs.lessThan)
+    (BitWord.instruction (execution := model) (clearOp refs))
+    (BitWord.instruction (execution := model) (subtractOp refs))
+    (BitWord.instructionStep (execution := model) (clearOp refs))
+    (BitWord.instructionStep (execution := model) (subtractOp refs)) store
 
 /-- Actual comparison followed by the stored-flag selection. -/
 def into (refs : Refs ctx width) : Circuit model ctx ctx :=
@@ -94,20 +86,8 @@ lemma selectedStep_store (refs : Refs ctx width) (store : Store ctx) :
       if (store.read (writeInput refs.lessThan)).toBool then store.applyOp (clearOp refs)
       else store.applyOp (subtractOp refs) := by
   unfold selectedStep
-  cases stored : store.read (writeInput refs.lessThan) with
-  | bit flag => cases flag <;> rfl
-
-private lemma arm_execute (refs : Refs ctx width) (flag : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (arm (model := model) refs flag).execute environment Reference state
-      = state.mapClassical (fun entry =>
-      let actual := armStep (model := model) refs flag entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases flag with
-  | bit flag =>
-    cases flag
-    all_goals exact BitWord.bitWord_instruction_execute (environment := environment) _ state
+  rw [Circuit.ifBitStoreRecord_store]
+  rfl
 
 /-- Actual flag selection preserves every incoming history and quantum-reference block. -/
 lemma selectedInto_execute (refs : Refs ctx width) (Reference : Register)
@@ -116,14 +96,15 @@ lemma selectedInto_execute (refs : Refs ctx width) (Reference : Register)
       = state.mapClassical (fun entry =>
       let actual := selectedStep (model := model) refs entry.1
       (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (writeInput refs.lessThan) (arm (model := model) refs)
-    (fun flag before =>
-      let actual := armStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => arm_execute refs flag reference current)
-    Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+  exact Circuit.execute_ifBitStoreRecord (writeInput refs.lessThan)
+    (BitWord.instruction (execution := model) (clearOp refs))
+    (BitWord.instruction (execution := model) (subtractOp refs)) environment
+    (BitWord.instructionStep (execution := model) (clearOp refs))
+    (BitWord.instructionStep (execution := model) (subtractOp refs))
+    (fun reference {_} _ current => BitWord.bitWord_instruction_execute
+      (environment := environment) _ current)
+    (fun reference {_} _ current => BitWord.bitWord_instruction_execute
+      (environment := environment) _ current) Reference state
 
 /-- The actual circuit executes its exact record on the full incoming classical-quantum state. -/
 lemma into_execute (refs : Refs ctx width) (Reference : Register)

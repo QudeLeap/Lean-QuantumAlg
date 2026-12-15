@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
+import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Restoration
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.FirstPair.Program
@@ -65,16 +67,11 @@ private lemma select_events {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (refs : Refs ctx width)
     (path : (selectInto (model := model) refs).Path) :
     (selectInto (model := model) refs).eventTrace path =
-      if path.1.toBool then [] else LatticeSwap.pointSwapTrace (model := model) width := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change (LatticeSwap.pointSwap (model := model)
-        refs.basis.first refs.basis.second refs.swapScratch).eventTrace path =
-          LatticeSwap.pointSwapTrace (model := model) width
-      exact LatticeSwap.pointSwap_events _ _ _ path
-    · rfl
+      if selectPassed refs path then [] else LatticeSwap.pointSwapTrace (model := model) width := by
+  cases path with
+  | inl _ => rfl
+  | inr path =>
+      exact LatticeSwap.pointSwap_events refs.basis.first refs.basis.second refs.swapScratch path
 
 /-- Every actual path emits exactly the independently specified native instruction sequence. -/
 lemma firstPairInto_events {model : ExecutionModel} [BitWord.Selected model]
@@ -82,8 +79,10 @@ lemma firstPairInto_events {model : ExecutionModel} [BitWord.Selected model]
     (path : (firstPairInto (model := model) refs).Path) :
     (firstPairInto (model := model) refs).eventTrace path =
       firstPairTrace (model := model) width
-      path.1.1.1.1.2.1.toBool path.1.1.2.1.2.1.1.toBool path.1.1.2.2.2.2.1.toBool
-      path.2.2.1.toBool := by
+      (RoundedDiv.bodyMagnitudeNegative refs.division path.1.1)
+      (RoundedDiv.bodyCorrectionNegative refs.division path.1.1)
+      (RoundedDiv.bodyRestoreNegative refs.division path.1.1)
+      (selectPassed refs path.2.2) := by
   change (_ ++ (_ ++ _)) ++ (_ ++ _) = _
   rw [RoundedDiv.body_events, LatticeArithmetic.pointReduce_events,
     LatticeNormRefresh.refreshInto_events, LatticeLovasz.firstLovaszInto_events, select_events]
@@ -95,8 +94,10 @@ lemma firstPairInto_resourcePool {model : ExecutionModel} [BitWord.Selected mode
     (path : (firstPairInto (model := model) refs).Path) :
     (firstPairInto (model := model) refs).resourcePool path =
       ResourcePool.ofList (firstPairTrace (model := model) width
-      path.1.1.1.1.2.1.toBool path.1.1.2.1.2.1.1.toBool path.1.1.2.2.2.2.1.toBool
-      path.2.2.1.toBool) := by
+      (RoundedDiv.bodyMagnitudeNegative refs.division path.1.1)
+      (RoundedDiv.bodyCorrectionNegative refs.division path.1.1)
+      (RoundedDiv.bodyRestoreNegative refs.division path.1.1)
+      (selectPassed refs path.2.2)) := by
   change ResourcePool.ofList ((firstPairInto (model := model) refs).eventTrace path) = _
   rw [firstPairInto_events]
 
@@ -124,14 +125,9 @@ private lemma select_depth {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (refs : Refs ctx width)
     (path : (selectInto (model := model) refs).Path) :
     (selectInto (model := model) refs).depth (fun _ => 1) path ≤ 9 := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change 9 ≤ 9
-      omega
-    · change 0 ≤ 9
-      omega
+  cases path with
+  | inl _ => exact Nat.zero_le 9
+  | inr _ => exact Nat.le_refl 9
 
 /-- Unit-duration serial depth retains all dependencies and is at most 36. -/
 lemma firstPairInto_depth_le {model : ExecutionModel} [BitWord.Selected model]
@@ -151,14 +147,14 @@ private lemma select_borrowedRestored {model : ExecutionModel}
     (state : State ctx Reference (model.HiddenState × History)) :
     (selectInto (model := model) refs).BorrowedRestored Reference state
       ((selectInto (model := model) refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment) _ _ Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact LatticeSwap.pointSwap_borrowedRestored _ _ _ Reference state
-    · exact Circuit.borrowedRestored_id
-        (environment := environment) (model := model) (ctx := ctx) state
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (writeInput refs.lovasz.passes)).toBool)
+    (selectArm (model := model) refs (.bit true)) (selectArm (model := model) refs (.bit false))
+    environment Reference
+    (fun {_} _ current => Circuit.borrowedRestored_id
+      (environment := environment) (model := model) (ctx := ctx) current)
+    (fun {_} _ current => LatticeSwap.pointSwap_borrowedRestored
+      refs.basis.first refs.basis.second refs.swapScratch Reference current) state
 
 /-- Complete actual execution restores borrowed correlations jointly with external references. -/
 lemma firstPairInto_borrowedRestored {model : ExecutionModel}
@@ -186,14 +182,13 @@ private lemma select_visited {model : ExecutionModel} [BitWord.Selected model]
     (visited : RuntimeCtx model.kind)
     (present : visited ∈ (selectInto (model := model) refs).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change visited ∈ [ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx] at present
-      simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
-    · change visited ∈ [ctx] at present
+  cases path with
+  | inl _ =>
+      change visited ∈ [ctx] at present
       exact List.mem_singleton.mp present
+  | inr _ =>
+      change visited ∈ [ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx] at present
+      simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
 
 /-- Every actual phase retains the complete supplied live context. -/
 lemma firstPairInto_visited {model : ExecutionModel} [BitWord.Selected model]

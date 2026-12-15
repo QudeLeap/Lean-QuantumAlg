@@ -159,8 +159,8 @@ lemma code_block_mass {n : Nat} (P : QPEEigenstateInput n) (t : Nat)
       apply Finset.sum_congr rfl
       intro basis _
       by_cases accepted : CShape.Value.bits ((qpeMeasurement t n).readout basis) = output
-      · simp only [accepted, if_true, pure_diagonal_re]
-      · simp only [accepted, if_false, Complex.zero_re]
+      · simp only [accepted, ite_true, pure_diagonal_re]
+      · simp only [accepted, ite_false, Complex.zero_re]
 
 end
 

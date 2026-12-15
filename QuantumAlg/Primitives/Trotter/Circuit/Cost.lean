@@ -53,7 +53,7 @@ private lemma weight_split {n : ℕ} (a : ℝ × PauliString n) :
     a.2.weight - 1 + activeTerm a = a.2.weight := by
   by_cases h : a.2.support.Nonempty
   · have hw := Finset.card_pos.mpr h
-    simp only [activeTerm, if_pos h, PauliString.weight]
+    simp only [activeTerm, ite_eq_left h, PauliString.weight]
     omega
   · simp [activeTerm, PauliString.weight, Finset.not_nonempty_iff_eq_empty.mp h]
 

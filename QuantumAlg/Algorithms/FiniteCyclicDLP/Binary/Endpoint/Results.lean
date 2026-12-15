@@ -6,9 +6,18 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Space
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Events.Counts
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Space
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Facts
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Execution
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Fields
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Space
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Events
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Residence
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Success.Canonical
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Cycle
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Ambient
@@ -59,17 +68,11 @@ import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Correction.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Depth
 
-/-!
-# Finite-cyclic discrete logarithms with one actual binary quantum bank
-
-The complete execution uses the minimal binary group representation, retains
-its classical samples and physically resets the reused bank after every sample.
-All displayed native resources and complete-run quantum-time bounds belong
-to this same execution, including every positive order and arbitrary external
-references [Sho95, source.tex:1713-1984].
--/
+/-! # Complete supported-path and output bounds of the borrowed-input finite-cyclic solver -/
 
 namespace QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
+
+open Execution
 
 noncomputable section
 
@@ -77,90 +80,57 @@ universe u
 
 variable {G : Type u} [Group G] [Fintype G]
 
-/-- All original source witnesses and input states satisfy the new environment boundary. -/
+/-- Matching source inputs satisfy the declared store and service admission condition. -/
 public lemma binaryEndpoint_problem_source_valid (P : KnownOrderProblem G)
-    (secret : FiniteCyclicDLP.Input P)
-    (state : ExecutionState (Execution.Store Reusable.pre) Reusable.pre.register) :
-    (problem P).valid (Reusable.sourceEnvironment P) secret state := rfl
+    (environment : (model P).Environment) (secret : FiniteCyclicDLP.Input P)
+    (state : ExecutionState (Store (callerContext P)) (callerContext P).register)
+    (admitted : sourceInputAdmitted P environment state) :
+    (problem P).valid environment secret state := admitted
 
-
-/-- The independent endpoint contract exposes its acceptance relation without
-making the complete specification structure reducible to every consumer. -/
+/-- The witness prescribes only the accepted residue. -/
 public lemma binaryEndpoint_problem_accepts (P : KnownOrderProblem G)
-    (environment : (Reusable.model P).Environment)
-    (secret : FiniteCyclicDLP.Input P) (initial : Execution.Store Reusable.pre)
+    (environment : (model P).Environment)
+    (secret : FiniteCyclicDLP.Input P) (initial : Store (callerContext P))
     (output : CShape.Value (.option (.unsignedWord (OrderPreparation.width P)))) :
-    (problem P).accepts environment secret initial output = accepts secret initial output := rfl
+    (problem P).accepts environment secret initial output =
+      (output = .optionSome (CShape.wordOfNat (OrderPreparation.width P) secret.secret.val)) := rfl
 
 /-- The endpoint contract uses the fixed source success threshold. -/
 public lemma binaryEndpoint_problem_success_value (P : KnownOrderProblem G)
-    (environment : (Reusable.model P).Environment)
+    (environment : (model P).Environment)
     (secret : FiniteCyclicDLP.Input P) :
     ((problem P).successLB environment secret).value = ENNReal.ofReal ((2 : Real) / 3) := rfl
 
 /-- No separate final-state promise is needed beyond success and borrowed restoration. -/
 public lemma binaryEndpoint_problem_states (P : KnownOrderProblem G)
-    (environment : (Reusable.model P).Environment)
+    (environment : (model P).Environment)
     (secret : FiniteCyclicDLP.Input P) : (problem P).states environment secret = [] := rfl
 
-/-- The endpoint event limit is the independently stated complete-run budget. -/
+/-- The actual ledger keeps the original supported physical caps and the paid word work. -/
 public lemma binaryEndpoint_problem_event_budget (P : KnownOrderProblem G) :
-    (problem P).resources.events = eventBudget P := rfl
+    (problem P).resources.events = Binary.Runtime.completeEventBudget P :=
+  (problem_events_exact P).symm
 
-/-- The endpoint resident-space limit is the independently stated complete-run budget. -/
+/-- The independent resident space includes all resident caller and solver cells. -/
 public lemma binaryEndpoint_problem_resident_budget (P : KnownOrderProblem G) :
-    (problem P).resources.resident = residentBudget P := rfl
+    (problem P).resources.resident =
+      Binary.Runtime.residentBudget (Binary.Runtime.Geometry.ofProblem P) G :=
+  (problem_resident_exact P).symm
 
-/-- The endpoint auxiliary-space limit is the independently stated complete-run budget. -/
+/-- The independent auxiliary space excludes the three borrowed caller cells. -/
 public lemma binaryEndpoint_problem_auxiliary_budget (P : KnownOrderProblem G) :
-    (problem P).resources.auxiliary = auxiliaryBudget P := rfl
+    (problem P).resources.auxiliary =
+      Binary.Runtime.auxiliaryBudget (Binary.Runtime.Geometry.ofProblem P) G :=
+  (problem_auxiliary_exact P).symm
 
-/-- The endpoint quantum-time limit is the independent complete-run unit-event allowance. -/
+/-- The endpoint retains the independent original quantum-time allowance. -/
 public lemma binaryEndpoint_problem_quantumTimeLimit (P : KnownOrderProblem G) :
     (problem P).quantumTimeLimit = quantumTimeLimit P := rfl
 
-end
-
-end QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
-
-namespace QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
-
-noncomputable section
-
-local instance {α : Type} : DecidableEq α := Classical.decEq α
-
-universe u
-
-variable {G : Type u} [Group G] [Fintype G]
-
-/-- The complete execution solves the independent all-order contract. -/
+/-- The borrowed-input candidate meets the complete independent problem. -/
 public lemma binaryEndpoint_algorithm_solves (P : KnownOrderProblem G) :
     Algorithm.Solves (algorithm P) (problem P) :=
   complete_correct P
-
-end
-
-end QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
-
-namespace QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
-
-noncomputable section
-
-universe u
-
-variable {G : Type u} [Group G] [Fintype G]
-
-end
-
-end QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
-
-namespace QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
-
-noncomputable section
-
-universe u
-
-variable {G : Type u} [Group G] [Fintype G]
 
 omit [Fintype G] in
 /-- The exact implemented binary widths are the real logarithmic ceilings. -/
@@ -179,50 +149,87 @@ public lemma binaryEndpoint_widths_eq_logCeil (P : KnownOrderProblem G) :
     simpa only [OrderPreparation.width, orderWidth, oversampledOrder,
       fourierOversamplingFactor, Nat.cast_mul, Nat.cast_ofNat] using exactWidth
 
-/-- Actual complete-run quantum time is bounded by the independent unit-event
-allowance, which also counts preparation, measurement and classical work. -/
+/-- Each supported path of the actual run meets the original quantum-time allowance. -/
 public lemma binaryEndpoint_quantumTime_le (P : KnownOrderProblem G)
-    (path : (algorithm P).run.code.Path) :
+    (environment : (model P).Environment) (secret : FiniteCyclicDLP.Input P)
+    {Reference : Register} (input : OracleInput (model P).classicalOracles
+      (callerContext P) Reference)
+    (admitted : sourceInputAdmitted P environment input.caller.localState)
+    (path : (algorithm P).run.code.Path)
+    (supported : (algorithm P).run.Supports environment Reference input.state path) :
     (algorithm P).quantumTime path ≤ quantumTimeLimit P :=
-  (Circuit.quantumTime_le_unitDepth _ _).trans (binaryEndpoint_code_depth_le P path)
+  (complete_correct P).time environment secret Reference input admitted trivial path supported
 
 /-- All displayed coordinates constrain one actual path of the full solver. -/
 @[expose] public def BinaryResourceBounds (P : KnownOrderProblem G)
     (path : (algorithm P).run.code.Path) : Prop :=
   SpacePool.count (.quantumSystems 2) ((algorithm P).run.code.peakResidentSpace path) ≤
       2 * OrderPreparation.width P + Binary.groupWidth P ∧
-    ResourcePool.count (model := Reusable.model P) (.oracle .ux)
+    ResourcePool.count (model := model P) (.oracle .ux)
       ((algorithm P).run.code.resourcePool path) ≤ sampleCount P ∧
-    ResourcePool.count (model := Reusable.model P) (.gate .cnot)
+    ResourcePool.count (model := model P) (.gate .cnot)
       ((algorithm P).run.code.resourcePool path) ≤ sampleCount P *
         (2 * (OrderPreparation.width P) ^ 2 + 4 * OrderPreparation.width P +
           6 * (OrderPreparation.width P / 2)) ∧
-    ResourcePool.count (model := Reusable.model P) (.gate .singleQubit)
+    ResourcePool.count (model := model P) (.gate .singleQubit)
       ((algorithm P).run.code.resourcePool path) ≤ sampleCount P *
         (3 * (OrderPreparation.width P) ^ 2 + 23 * OrderPreparation.width P +
           Binary.groupWidth P) ∧
     (algorithm P).quantumTime path ≤ quantumTimeLimit P ∧
     ResourcePool.count
-      (OrderRecovery.Native.groupOperationEvent (oracles := Binary.Oracle.model P) P)
+      (.classicalQuery (model := model P) .groupOperation)
       ((algorithm P).run.code.resourcePool path) ≤
         2 * sampleCount P * OrderPreparation.width P
 
-/-- The complete actual output distribution returns the bounded logarithm word
-with probability at least two thirds for every empty-interface input. -/
+private lemma output_probability_of_solves {execution : ExecutionModel}
+    {pre post : RuntimeCtx execution.kind} {shape : CShape} {allocation : Bool}
+    {candidate : Algorithm execution pre post shape allocation}
+    {specification : Problem execution pre post shape}
+    (solves : candidate.Solves specification) (environment : execution.Environment)
+    (witness : specification.Witness) {Reference : Register}
+    (input : OracleInput execution.classicalOracles pre Reference) (answer : CShape.Value shape)
+    (valid : specification.valid environment witness input.caller.localState)
+    (initial : specification.initialization environment witness input.localState)
+    (accepts : ∀ store output, specification.accepts environment witness store output ↔
+      output = answer) :
+    (specification.successLB environment witness).value ≤
+      candidate.outputDistribution environment input answer := by
+  have projection : (candidate.relationalDistribution environment input).map Prod.snd =
+      candidate.outputDistribution environment input := by
+    simp only [Algorithm.relationalDistribution, Algorithm.outputDistribution,
+      AlgorithmRun.relationalDistribution, AlgorithmRun.outputDistribution,
+      PMF.map_comp, Function.comp_def]
+  have event : {pair | specification.accepts environment witness pair.1 pair.2} =
+      Prod.snd ⁻¹' {answer} := by
+    ext pair
+    exact accepts pair.1 pair.2
+  have success := solves.success environment witness Reference input valid initial
+  rw [event, ← PMF.toOuterMeasure_map_apply, projection, PMF.toOuterMeasure_apply_singleton]
+    at success
+  exact success
+
+attribute [local irreducible] Algorithm.outputDistribution in
+/-- The exact logarithm appears with probability at least two thirds on the actual admitted run. -/
 public lemma binaryEndpoint_output_probability (P : KnownOrderProblem G)
     (secret : FiniteCyclicDLP.Input P) {Reference : Register}
-    (input : Execution.OracleInput (Reusable.model P).classicalOracles
-      Reusable.pre Reference) :
+    (input : OracleInput (model P).classicalOracles (callerContext P) Reference)
+    (admitted : sourceInputAdmitted P (Binary.Runtime.proofEnvironment P) input.caller.localState) :
     ENNReal.ofReal ((2 : Real) / 3) ≤
-      (algorithm P).outputDistribution (Reusable.sourceEnvironment P) input
+      (algorithm P).outputDistribution (Binary.Runtime.proofEnvironment P) input
         (.optionSome (CShape.wordOfNat (OrderPreparation.width P) secret.secret.val)) := by
-  change _ ≤ (run P).outputDistribution (Reusable.sourceEnvironment P) input _
-  exact binaryEndpoint_run_success P secret input
+  exact output_probability_of_solves (binaryEndpoint_algorithm_solves P)
+    (Binary.Runtime.proofEnvironment P) secret input
+    (.optionSome (CShape.wordOfNat (OrderPreparation.width P) secret.secret.val))
+    admitted trivial fun _ _ => Iff.rfl
 
+private lemma original_group_bound (P : KnownOrderProblem G) :
+    (publicCoordinates P).groupOperations ≤ 2 * sampleCount P * OrderPreparation.width P := by
+  simp only [publicCoordinates]
+  split_ifs
+  · exact Nat.zero_le _
+  · exact le_of_eq (by ring)
 
-/-- Correctness, reference-aware execution contracts and every displayed native
-resource bound hold for the same solver and the same complete execution.
-The secret occurs only in the mathematical specification, never in the code. -/
+/-- The same independent solver attains the advertised native bounds on the admitted inputs. -/
 public lemma binaryEndpoint_completeContract (P : KnownOrderProblem G) :
     Algorithm.Solves (algorithm P) (problem P) ∧
       Binary.groupWidth P = ⌈Real.logb 2 (P.order : Real)⌉₊ ∧
@@ -231,14 +238,24 @@ public lemma binaryEndpoint_completeContract (P : KnownOrderProblem G) :
         (Real.log ((1 : Real) / 3) /
           Real.log (1 - ((P.order : Real) * Nat.totient P.order) /
             2 ^ (2 * OrderPreparation.width P + 2))) ∧
-      ∀ path, BinaryResourceBounds P path := by
+      ∀ {Reference : Register}
+        (input : OracleInput (model P).classicalOracles (callerContext P) Reference),
+        let environment := Binary.Runtime.proofEnvironment P
+        sourceInputAdmitted P environment input.caller.localState →
+        ∀ path, (algorithm P).run.Supports environment Reference input.state path →
+          BinaryResourceBounds P path := by
   obtain ⟨groupWidth, exponentWidth⟩ := binaryEndpoint_widths_eq_logCeil P
   refine ⟨binaryEndpoint_algorithm_solves P, groupWidth, exponentWidth,
     Binary.sampleCount_eq_closedForm P, ?_⟩
-  intro path
-  obtain ⟨cnot, single, queries⟩ := code_nativeCounts_le_width P path
-  exact ⟨code_qubits_le P path, queries, cnot, single,
-    binaryEndpoint_quantumTime_le P path, code_groupOperations_le_width P path⟩
+  intro Reference input environment admitted path supported
+  have qubits := Binary.Runtime.run_qubits_le (Binary.Runtime.Geometry.ofProblem P) G
+    (Binary.Runtime.Geometry.ofProblem_fits P) path
+  have native := Binary.Runtime.original_supported_native_bounds P input admitted path supported
+  obtain ⟨query, cnot, single, group, time⟩ := native
+  obtain ⟨cnotWidth, singleWidth⟩ := widthResourceBounds P
+  exact ⟨qubits, query, cnot.trans cnotWidth, single.trans singleWidth, time,
+    group.trans (original_group_bound P)⟩
+
 end
 
 end QuantumAlg.FiniteCyclicDLP.BinaryEndpoint
@@ -290,7 +307,7 @@ private lemma inverse_unit_le {model : ExecutionModel} [BitWord.Selected model]
     signClassificationEvents, signedMagnitudeEvents, finalCorrectionEvents,
     negativeCorrectionEvents, ClassicalRoutines.Modular.Reduce.Native.reductionEvents,
     List.map_append, List.map_cons, List.map_nil, List.sum_append,
-    List.sum_cons, List.sum_nil, if_true]
+    List.sum_cons, List.sum_nil, ite_true]
   norm_num at *
   omega
 

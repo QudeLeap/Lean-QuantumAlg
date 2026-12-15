@@ -60,8 +60,8 @@ public lemma singleQubitAt_diagonal_entry {count : Nat} (layout : QubitLayout co
         apply Fin.ext
         change (row target).val = (column target).val
         exact congrArg Fin.val selected
-      rw [if_pos selected, if_neg different, if_neg same, mul_zero]
-    · rw [if_neg selected, if_neg same, zero_mul]
+      rw [ite_eq_left selected, ite_eq_right different, ite_eq_right same, mul_zero]
+    · rw [ite_eq_right selected, ite_eq_right same, zero_mul]
 
 /-- The actual native instruction preserves each full ket with its exact selected-wire phase. -/
 public lemma singleQubitAt_diagonal_applyVec_ket {count : Nat} (layout : QubitLayout count)
@@ -84,7 +84,7 @@ public lemma singleQubitAt_diagonal_applyVec_ket {count : Nat} (layout : QubitLa
   refine Eq.trans ?_ (congrArg (fun value : ℂ => phase (column target) * value) observed).symm
   by_cases same : row = column
   · simp only [same, ite_true, mul_ite, mul_one, mul_zero]
-    exact (if_pos rfl).symm
+    exact (ite_eq_left rfl).symm
   · simp only [same, ite_false, mul_zero, ite_eq_right_iff]
     intro equal
     exact False.elim (same equal)

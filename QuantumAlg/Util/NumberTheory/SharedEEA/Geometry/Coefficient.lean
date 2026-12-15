@@ -44,7 +44,7 @@ lemma coefficientWord_toNat {width : Nat} (deshift : Bool)
       have small : coefficient.toNat + 1 < 2 ^ fullWidth width := by
         simp only [fullWidth, Nat.pow_succ]
         omega
-      simp only [coefficientWord, Bool.false_eq_true, if_false, BitVec.toNat_add,
+      simp only [coefficientWord, Bool.false_eq_true, ite_false, BitVec.toNat_add,
         extend_toNat]
       change (coefficient.toNat + 1 % 2 ^ fullWidth width) % 2 ^ fullWidth width =
         coefficient.toNat + 1
@@ -53,7 +53,7 @@ lemma coefficientWord_toNat {width : Nat} (deshift : Bool)
   | true =>
       have sum : (extend divisor + extend shift).toNat = divisor.toNat + shift.toNat := by
         rw [BitVec.toNat_add, extend_toNat, extend_toNat, Nat.mod_eq_of_lt sumBound]
-      simp only [coefficientWord, if_true]
+      simp only [coefficientWord, ite_true]
       rw [BitVec.sub_sub, BitVec.toNat_sub', sum, BitVec.toNat_ofNat,
         Nat.mod_eq_of_lt capacity]
       unfold residue
@@ -71,7 +71,7 @@ lemma coefficientWord_positive_iff {width : Nat} (deshift : Bool)
   cases deshift with
   | false => simp
   | true =>
-      simp only [if_true]
+      simp only [ite_true]
       apply residue_positive_iff _ _ _ (target_lt width)
       have left := divisor.isLt
       have right := shift.isLt

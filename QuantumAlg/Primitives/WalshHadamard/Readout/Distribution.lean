@@ -69,12 +69,12 @@ lemma outputDistribution_eq {n : Nat} (f : WalshHadamard.Oracle n)
     evolvedState_normalized f
   simp only [Function.comp_apply]
   by_cases matching : CShape.Value.bits ((measurement n).readout basis) = output
-  · rw [if_pos matching, if_pos matching.symm]
+  · rw [ite_eq_left matching, ite_eq_left matching.symm]
     exact (congrArg
       (fun vector : NormalizedVector (Qubits (n + 1)) =>
         ENNReal.ofReal (‖vector basis‖ ^ 2)) evolved.symm).trans
       (QubitLayout.basisPMF_apply _ basis).symm
-  · rw [if_neg matching, if_neg (Ne.symm matching)]
+  · rw [ite_eq_right matching, ite_eq_right (Ne.symm matching)]
     exact ENNReal.ofReal_zero
 
 end

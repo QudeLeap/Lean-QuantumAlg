@@ -15,8 +15,9 @@ public import QuantumAlg.Core.Execution.State.Requirement.Embedding
 The placement transports the original problem's domain, service initialization,
 relational result and state promises. The entire complement contributes to both
 resident and auxiliary storage according to its declared roles. The original
-event and quantum-time limits stay attached to the child contract. No candidate
-execution or accounting witness is used to define these limits.
+event and quantum-time limits stay attached to the child contract. Static size
+adds the embedding node to the original bound. No candidate execution or
+accounting witness is used to define these limits.
 -/
 
 namespace QuantumAlg.Problem
@@ -43,7 +44,8 @@ variable {model : ExecutionModel} {localCtx caller : RuntimeCtx model.kind} {sha
   resources :=
     { events := problem.resources.events
       resident := problem.resources.resident + placement.frame.residentSpace
-      auxiliary := problem.resources.auxiliary + placement.frame.auxiliarySpace }
+      auxiliary := problem.resources.auxiliary + placement.frame.auxiliarySpace
+      codeSize := 1 + problem.resources.codeSize }
   quantumTimeLimit := problem.quantumTimeLimit
 
 end

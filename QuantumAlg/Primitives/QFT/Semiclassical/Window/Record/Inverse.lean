@@ -128,9 +128,9 @@ lemma window_inverseCode_source_record_matrix (ports : Ports ctx totalBits activ
   by_cases recorded : Execution.Instrument.retainedRecord
       (inverseStoreRecord (operations := operations) (services := services) ports)
         original outcome = result
-  · simp only [if_pos recorded]
+  · simp only [ite_eq_left recorded]
     rw [window_feedbackKraus_eq_source]
-  · simp only [if_neg recorded]
+  · simp only [ite_eq_right recorded]
 
 end
 

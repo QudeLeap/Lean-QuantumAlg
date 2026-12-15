@@ -42,7 +42,7 @@ public inductive Coordinate where
   | ux
   deriving DecidableEq
 
-/-- Two consecutive reviewed-width exponent registers. -/
+/-- Two consecutive exponent registers, each of width `OrderPreparation.width P`. -/
 public abbrev exponentLayout (P : KnownOrderProblem G) :
     QuantumLayout (OrderPreparation.width P + OrderPreparation.width P) :=
   (QuantumSignature.qubits

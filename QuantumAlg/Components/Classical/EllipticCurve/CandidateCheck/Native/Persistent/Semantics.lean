@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Store
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Retained.Semantics
+import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Retained.Allocation
 
 /-!
 # Complete persistent allocation state and caller frame

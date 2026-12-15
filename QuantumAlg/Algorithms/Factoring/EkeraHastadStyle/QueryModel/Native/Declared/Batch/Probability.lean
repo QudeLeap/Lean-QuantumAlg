@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Program
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Sample.Probability
 import all
@@ -76,6 +77,23 @@ private lemma conditionalProduct_read_step {shape : CShape}
     (weight (store.read (.storage (parameterRef base noQuantum N).toCStorageRef))
       (store.read observed))
 
+private lemma conditionalProduct_pair_read_step {shape : CShape}
+    (observed : CInputRef (context base noQuantum N) shape)
+    (weight : (ParameterShape N).Value → shape.Value → ℂ) (count : Nat)
+    (outcomes : Fin (count + 1) → Fin (measurementBits N) → Bool)
+    (store : Store (context base noQuantum N)) :
+    let parameterRead : CInputRef (context base noQuantum N) (ParameterShape N) :=
+      .storage (parameterRef base noQuantum N).toCStorageRef
+    let read := store.read (CInputRef.product parameterRead observed)
+    (weight read.first read.second * conditionalProduct N input count
+      (fun index => outcomes index.succ) read.first) *
+      Declared.sourceWeight N input
+        (store.read (Native.liftInput (storageContext base N)
+          (storage_empty base noQuantum N) N (parameter base N))) (outcomes 0) =
+      weight (store.read parameterRead) (store.read observed) *
+        conditionalProduct N input (count + 1) outcomes (store.read parameterRead) :=
+  conditionalProduct_read_step base noQuantum N input observed weight count outcomes store
+
 private lemma reference_congr {Reference : Register} {History : Type} [Fintype History]
     (state : State (context base noQuantum N) Reference History)
     (first second : Store (context base noQuantum N) → ℂ)
@@ -85,6 +103,62 @@ private lemma reference_congr {Reference : Register} {History : Type} [Fintype H
   congrArg (fun observe : Store (context base noQuantum N) → ℂ =>
     ExecutionState.referenceFiberSum state (fun entry _ => observe entry.1) leftRef rightRef)
       (funext equal)
+
+private lemma reference_mul_right_comm {ctx : RuntimeCtx .quantum}
+    {Reference : Register} {History : Type} [Fintype History]
+    (state : State ctx Reference History) (first middle last : Store ctx → ℂ)
+    (leftRef rightRef : Reference.Index) :
+    ExecutionState.referenceFiberSum state
+        (fun entry _ => (first entry.1 * middle entry.1) * last entry.1) leftRef rightRef =
+      ExecutionState.referenceFiberSum state
+        (fun entry _ => (first entry.1 * last entry.1) * middle entry.1) leftRef rightRef :=
+  congrArg (fun observe : Store ctx → ℂ =>
+    ExecutionState.referenceFiberSum state (fun entry _ => observe entry.1) leftRef rightRef)
+      (funext fun store => mul_right_comm (first store) (middle store) (last store))
+
+private abbrev batchParameterRead :
+    CInputRef (context base noQuantum N) (ParameterShape N) :=
+  .storage (parameterRef base noQuantum N).toCStorageRef
+
+/-- The head's paid write multiplies the conditional suffix weight by its own Born factor. -/
+private lemma reused_head_reference {shape : CShape} (index : Fin 16)
+    (observed : CInputRef (context base noQuantum N) shape)
+    (measuredSeparate : ∀ position,
+      (Native.cells (storageContext base N) (storage_empty base noQuantum N) N position).key ∉
+        (CInputRef.product (batchParameterRead base noQuantum N) observed).storageKeys)
+    (workingSeparate :
+      (Native.resultRef (storageContext base N) (storage_empty base noQuantum N) N).key ∉
+        (CInputRef.product (batchParameterRead base noQuantum N) observed).storageKeys)
+    (slotSeparate : (terminalRef base noQuantum N index).key ∉
+        (CInputRef.product (batchParameterRead base noQuantum N) observed).storageKeys)
+    {Reference : Register} {History : Type} [Fintype History]
+    (state : State (context base noQuantum N) Reference ((model N).HiddenState × History))
+    (weight : (ParameterShape N).Value → shape.Value → ℂ) (count : Nat)
+    (outcomes : Fin (count + 1) → Fin (measurementBits N) → Bool)
+    (leftRef rightRef : Reference.Index) :
+    let parameterRead := batchParameterRead base noQuantum N
+    let terminal := terminalRef base noQuantum N index
+    ExecutionState.referenceFiberSum
+        ((reusedSample base noQuantum N index).execute (sourceEnvironment input) Reference state)
+        (fun entry _ => (weight (entry.1.read parameterRead) (entry.1.read observed) *
+          conditionalProduct N input count (fun tail => outcomes tail.succ)
+            (entry.1.read parameterRead)) *
+          (if entry.1.read (.storage terminal.toCStorageRef) = CShape.Value.bits (outcomes 0)
+            then 1 else 0)) leftRef rightRef =
+      ExecutionState.referenceFiberSum state
+        (fun entry _ => weight (entry.1.read parameterRead) (entry.1.read observed) *
+          conditionalProduct N input (count + 1) outcomes
+            (entry.1.read parameterRead)) leftRef rightRef := by
+  let firstWeight := fun old : (CShape.product (ParameterShape N) shape).Value =>
+    weight old.first old.second *
+      conditionalProduct N input count (fun tail => outcomes tail.succ) old.first
+  have head := reusedSample_joint_reference base noQuantum N input index
+    (.product (batchParameterRead base noQuantum N) observed)
+    measuredSeparate workingSeparate slotSeparate state firstWeight (outcomes 0) leftRef rightRef
+  have product := reference_congr base noQuantum N state _ _
+    (conditionalProduct_pair_read_step base noQuantum N input observed weight
+      count outcomes) leftRef rightRef
+  exact head.trans product
 
 private lemma range_reference :
     ∀ (count : Nat) (indices : Fin count → Fin 16) (_distinct : Function.Injective indices)
@@ -198,11 +272,7 @@ private lemma range_reference :
                 (fun index => indices index.succ) (fun index => outcomes index.succ) store
           rw [terminalIndicator, Fin.prod_univ_succ]
           exact (mul_assoc _ _ _).symm) leftRef rightRef
-      let firstWeight := fun old : (CShape.product (ParameterShape N) shape).Value =>
-        weight old.first old.second *
-          conditionalProduct N input count (fun index => outcomes index.succ) old.first
-      let parameterRead : CInputRef (context base noQuantum N) (ParameterShape N) :=
-        .storage (parameterRef base noQuantum N).toCStorageRef
+      let parameterRead := batchParameterRead base noQuantum N
       have firstMeasured : ∀ position,
           (Native.cells (storageContext base N) (storage_empty base noQuantum N) N position).key ∉
             (CInputRef.product parameterRead observed).storageKeys := by
@@ -221,36 +291,18 @@ private lemma range_reference :
         exact (List.mem_append.mp present).elim
           (fun member => terminal_parameter_ne base noQuantum N (indices 0)
             (List.mem_singleton.mp member)) (slotSeparate 0)
-      have firstLaw := reusedSample_joint_reference base noQuantum N input
-        (indices 0) (.product parameterRead observed) firstMeasured firstWorking firstSlot
-        state firstWeight (outcomes 0) leftRef rightRef
-      have reordered := reference_congr base noQuantum N advanced
-        (fun store => tailWeight (store.read parameterRead) (store.read joint) *
-          conditionalProduct N input count (fun index => outcomes index.succ)
-            (store.read parameterRead))
-        (fun store => firstWeight (store.read (.product parameterRead observed)) *
-          headIndicator (store.read (.storage head.toCStorageRef))) (fun store => by
-        change (weight (store.read parameterRead) (store.read observed) *
-          headIndicator (store.read (.storage head.toCStorageRef))) *
-            conditionalProduct N input count _ (store.read parameterRead) =
-          (weight (store.read parameterRead) (store.read observed) *
-            conditionalProduct N input count _ (store.read parameterRead)) *
-              headIndicator (store.read (.storage head.toCStorageRef))
-        exact mul_right_comm _ _ _) leftRef rightRef
-      have combined := reference_congr base noQuantum N state
-        (fun store => firstWeight (store.read (.product parameterRead observed)) *
-          Declared.sourceWeight N input
-            (store.read (Native.liftInput (storageContext base N)
-              (storage_empty base noQuantum N) N (parameter base N))) (outcomes 0))
-        (fun store => weight (store.read parameterRead) (store.read observed) *
-          conditionalProduct N input (count + 1) outcomes
-            (store.read parameterRead)) (fun store => by
-        exact conditionalProduct_read_step base noQuantum N input observed weight
-          count outcomes store) leftRef rightRef
+      have reordered := reference_mul_right_comm
+        (ctx := context base noQuantum N) advanced
+        (fun store => weight (store.read parameterRead) (store.read observed))
+        (fun store => headIndicator (store.read (.storage head.toCStorageRef)))
+        (fun store => conditionalProduct N input count (fun index => outcomes index.succ)
+          (store.read parameterRead)) leftRef rightRef
+      have headLaw := reused_head_reference base noQuantum N input (indices 0) observed
+        firstMeasured firstWorking firstSlot state weight count outcomes leftRef rightRef
       exact (Circuit.referenceFiberSum_execute_seq (environment := (sourceEnvironment input))
         first rest state finalWeight
         leftRef rightRef).trans (aligned.trans (tailLaw.trans
-          (reordered.trans (firstLaw.trans combined))))
+          (reordered.trans headLaw)))
 
 /-- Sixteen paid same-bank stages retain any separated old read jointly with
 their physical outcomes and their one actual retained parameter. -/
@@ -444,19 +496,12 @@ lemma firstTerminals_frame_reference : FirstTerminalsFrameReferenceStatement := 
   have firstLaw := body_copy_joint_reference base noQuantum N input
     (indices 0) (.product parameterRead observed) firstMeasured firstWorking firstSlot
     state seeded firstWeight (outcomes 0) leftRef rightRef
-  have reordered := reference_congr base noQuantum N advanced
-    (fun store => tailWeight (store.read parameterRead) (store.read joint) *
-      conditionalProduct N input count (fun index => outcomes index.succ)
-        (store.read parameterRead))
-    (fun store => firstWeight (store.read (.product parameterRead observed)) *
-      headIndicator (store.read (.storage head.toCStorageRef))) (fun store => by
-    change (weight (store.read parameterRead) (store.read observed) *
-      headIndicator (store.read (.storage head.toCStorageRef))) *
-        conditionalProduct N input count _ (store.read parameterRead) =
-      (weight (store.read parameterRead) (store.read observed) *
-        conditionalProduct N input count _ (store.read parameterRead)) *
-          headIndicator (store.read (.storage head.toCStorageRef))
-    ring) leftRef rightRef
+  have reordered := reference_mul_right_comm
+    (ctx := context base noQuantum N) advanced
+    (fun store => weight (store.read parameterRead) (store.read observed))
+    (fun store => headIndicator (store.read (.storage head.toCStorageRef)))
+    (fun store => conditionalProduct N input count (fun index => outcomes index.succ)
+      (store.read parameterRead)) leftRef rightRef
   have firstFiber := (BasisSeeded.referenceFiberSum_seed
     (context base noQuantum N).quantumLayout.zeroLabel state seeded
     (fun store => firstWeight (store.read (.product parameterRead observed)) *
@@ -464,20 +509,9 @@ lemma firstTerminals_frame_reference : FirstTerminalsFrameReferenceStatement := 
         (store.read (Native.liftInput (storageContext base N)
           (storage_empty base noQuantum N) N (parameter base N))) (outcomes 0))
     leftRef rightRef).symm
-  have combined := reference_congr base noQuantum N state
-    (fun store => firstWeight (store.read (.product parameterRead observed)) *
-      Declared.sourceWeight N input
-        (store.read (Native.liftInput (storageContext base N)
-          (storage_empty base noQuantum N) N (parameter base N))) (outcomes 0))
-    (fun store => weight (store.read parameterRead) (store.read observed) *
-      conditionalProduct N input (count + 1) outcomes (store.read parameterRead)) (fun store => by
-    have readEqual := congrArg store.read
-      (parameter_read base noQuantum N)
-    change (weight (store.read parameterRead) (store.read observed) *
-      conditionalProduct N input count _ (store.read parameterRead)) * _ = _
-    rw [readEqual]
-    exact conditionalProduct_step N input count outcomes (store.read parameterRead)
-      (weight (store.read parameterRead) (store.read observed))) leftRef rightRef
+  have combined := reference_congr base noQuantum N state _ _
+    (conditionalProduct_pair_read_step base noQuantum N input observed weight
+      count outcomes) leftRef rightRef
   exact (Circuit.referenceFiberSum_execute_seq (environment := (sourceEnvironment input)) first
     rest state finalWeight
     leftRef rightRef).trans (aligned.trans (tailLaw.trans

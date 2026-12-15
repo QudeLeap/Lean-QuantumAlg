@@ -7,6 +7,8 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
@@ -246,7 +248,7 @@ lemma sin_ge_slope_mul_of_nonneg_of_le
     rw [div_le_one hApos]
     exact hxA
   have hconc :=
-    strictConcaveOn_sin_Icc.concaveOn.2
+    (StrictConcaveOn.concaveOn strictConcaveOn_sin_Icc).2
       ⟨le_rfl, Real.pi_pos.le⟩ ⟨hApos.le, hApi⟩
       (sub_nonneg.2 hscale1) hscale0
   simpa [mul_comm x, div_eq_mul_inv, mul_assoc, mul_left_comm, hA0] using hconc

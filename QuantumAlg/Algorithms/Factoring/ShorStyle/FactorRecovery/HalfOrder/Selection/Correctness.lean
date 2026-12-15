@@ -71,9 +71,8 @@ private lemma choose_read (halfPower : CInputRef ctx (.unsignedWord (modulusBits
         (packStep (model := model) cells output store).1.read (.storage output.toCStorageRef)
       else (rightStep (model := model) halfPower cells output store).1.read (.storage
           output.toCStorageRef) := by
-  simp only [chooseStep]
-  cases store.read (.storage cells.lower.toCStorageRef) with
-  | bit value => cases value <;> rfl
+  rw [chooseStep_store]
+  split <;> rfl
 
 private lemma right_result (source : Input N)
     (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : Cells ctx N)
@@ -155,21 +154,21 @@ lemma result (source : Input N)
   · have active : (decide (1 < Nat.gcd ((store.read halfPower).toNat - 1) N) &&
         decide (Nat.gcd ((store.read halfPower).toNat - 1) N < N)) = true := by
       simp only [accepted.1, accepted.2, decide_true, Bool.true_and]
-    rw [active, if_pos rfl, pack_result_numeric (model := model) cells output compared
+    rw [active, ite_eq_left rfl, pack_result_numeric (model := model) cells output compared
         separate.payloadLower,
-      tagValue, active, if_pos rfl, candidateSame, candidate]
+      tagValue, active, ite_eq_left rfl, candidateSame, candidate]
     simp [factorFromHalfPowerValue, accepted, encodeOutput]
   · have inactive : (decide (1 < Nat.gcd ((store.read halfPower).toNat - 1) N) &&
         decide (Nat.gcd ((store.read halfPower).toNat - 1) N < N)) = false := by
       rw [← Bool.decide_and]
       exact decide_eq_false accepted
-    rw [inactive, if_neg (by decide : ¬ (false = true))]
+    rw [inactive, ite_eq_right (by decide : ¬ (false = true))]
     have next := right_result (model := model) source halfPower cells output compared separate
       ((congrArg (fun value => value.second.first.toNat) stable).trans oneValue)
       ((congrArg (fun value => value.second.second.toNat) stable).trans modulusValue)
     refine next.trans ?_
     rw [halfSame]
-    simp only [factorFromHalfPowerValue, accepted, if_false]
+    simp only [factorFromHalfPowerValue, accepted, ite_false]
 
 end
 

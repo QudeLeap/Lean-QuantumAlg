@@ -73,8 +73,9 @@ def feedbackBit (inverse : Bool) (separation : Nat)
     (previous : CWriteRef (Context base noQuantum m ell width) (.finite 2)) :
     Circuit model (Context base noQuantum m ell width)
       (Context base noQuantum m ell width) false :=
-  .branch (.storage previous.toCStorageRef) fun value =>
-    .unitary (feedbackProgram base noQuantum m ell width inverse separation value)
+  .ifOutcome (.storage previous.toCStorageRef) 1
+    (.unitary (feedbackProgram base noQuantum m ell width inverse separation (.finite 1)))
+    (.unitary (feedbackProgram base noQuantum m ell width inverse separation (.finite 0)))
 
 /-- Only the earlier retained outputs of this exponent control the real feedback prefix. -/
 def feedbackPrefix (inverse : Bool) {bits : Nat}
@@ -98,6 +99,19 @@ def measuredReset (result : CWriteRef (Context base noQuantum m ell width) (.fin
     (QuditShift.qubitRealizations (Context base noQuantum m ell width).quantumLayout
       (control base noQuantum m ell width) (control_qubit base noQuantum m ell width) .empty)
     BitWord.model .empty false
+
+/-- The measured value retains the complete path of the fixed correcting circuit. -/
+def measuredResetPath
+    (result : CWriteRef (Context base noQuantum m ell width) (.finite 2))
+    (outcome : Fin ((Context base noQuantum m ell width).quantumLayout.wire
+      (control base noQuantum m ell width)).dimension) :
+    (measuredReset base noQuantum m ell width result).Path :=
+  QuditShift.resetCircuitPath (allowAllocation := false) (control base noQuantum m ell width)
+    (MAU.Addition.Gidney.Measured.Instruction.finiteOutput
+      (control_qubit base noQuantum m ell width) result)
+    (QuditShift.qubitRealizations (Context base noQuantum m ell width).quantumLayout
+      (control base noQuantum m ell width) (control_qubit base noQuantum m ell width) .empty)
+    outcome BitWord.model .empty
 
 /-- Literal H/measured-multiplication/feedback/H/MZ/reset order on the same original bank. -/
 def stage (wide : 2 ≤ width) (inverse : Bool) {bits : Nat}

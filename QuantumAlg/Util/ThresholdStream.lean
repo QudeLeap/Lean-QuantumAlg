@@ -61,7 +61,7 @@ lemma forward_count {Data : Type*} (action : Nat → Data → Data) (enabled : B
       simp only [List.foldl_cons, List.foldl_nil, ih]
       cases enabled
       · simp [forwardStep]
-      · simp only [forwardStep, Bool.true_and, if_true]
+      · simp only [forwardStep, Bool.true_and, ite_true]
         apply Prod.ext
         · change (if decide (count ≤ last) then
             action count (word action (min count (last + 1)) state)

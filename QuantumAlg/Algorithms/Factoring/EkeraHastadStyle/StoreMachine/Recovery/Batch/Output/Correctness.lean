@@ -8,6 +8,12 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Program
 
+/-!
+# Correctness of the batched factor-recovery output
+
+The actual resize and packing preserve the caller frame and return the selected optional value.
+-/
+
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeBatchRecoveryOutput
 
 open Execution

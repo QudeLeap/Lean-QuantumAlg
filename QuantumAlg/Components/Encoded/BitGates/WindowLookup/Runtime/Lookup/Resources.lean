@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Accounting.Weighted
 
@@ -36,6 +37,9 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data}
 local notation "code" => lookupCircuit (oracles := oracles) (services := services)
   source frame target physical sameWires height
 
+local notation "tableAt" => lookupCircuit_table (oracles := oracles) (services := services)
+  source frame target physical sameWires height
+
 /-- Actual runtime selection preserves the original selector's exact native Toffoli count. -/
 lemma lookupCircuit_toffoli_count (covered : wordWidth ≤ 2 ^ height) (path : (code).Path) :
     ResourcePool.count
@@ -44,7 +48,7 @@ lemma lookupCircuit_toffoli_count (covered : wordWidth ≤ 2 ^ height) (path : (
   rw [lookupCircuit_resourcePool,
     UnitaryCircuit.unitaryCircuit_event_count_classical_context]
   exact splitLookupProgram_toffoli_count frame physical oracles target
-    (tableValue path.1) height covered
+    (tableAt path) height covered
 
 /-- Actual runtime selection preserves the original selector's exact native X count. -/
 lemma lookupCircuit_singleQubit_count (covered : wordWidth ≤ 2 ^ height) (path : (code).Path) :
@@ -54,7 +58,7 @@ lemma lookupCircuit_singleQubit_count (covered : wordWidth ≤ 2 ^ height) (path
   rw [lookupCircuit_resourcePool,
     UnitaryCircuit.unitaryCircuit_event_count_classical_context]
   exact splitLookupProgram_singleQubit_count frame physical oracles target
-    (tableValue path.1) height covered
+    (tableAt path) height covered
 
 /-- The fixed actual loader branch contains only the selected native unitary's quantum events. -/
 lemma lookupCircuit_classical_weight (path : (code).Path) :
@@ -66,7 +70,7 @@ lemma lookupCircuit_classical_weight (path : (code).Path) :
   cases event with
   | classicalOperation coordinate =>
       have absent := UnitaryCircuit.unitaryCircuit_event_count_classical_context
-        (splitLookupProgram frame physical oracles target (tableValue path.1) height)
+        (splitLookupProgram frame physical oracles target (tableAt path) height)
         BitWord.model services (.classicalOperation coordinate)
       exact False.elim ((Multiset.count_eq_zero.mp absent) present)
   | _ => rfl
@@ -75,13 +79,12 @@ lemma lookupCircuit_classical_weight (path : (code).Path) :
 lemma lookupCircuit_quantumTime_le (path : (code).Path) :
     (code).depth Resource.Event.quantumDuration path ≤
       2 + 10 * (2 ^ width - 1) + 2 * 2 ^ width * (2 * height + 1) := by
-  rcases path with ⟨stored, selected⟩
-  change DepthExpr.depthEval Resource.Event.quantumDuration
-    ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-      (splitLookupProgram frame physical oracles target (tableValue stored) height)).eventDepth
-        BitWord.model services) ≤ _
-  rw [unitaryOfEqualWires_depth, UnitaryCircuit.unitaryCircuit_quantumDuration_classical_context]
-  exact splitLookupProgram_quantumTime_le frame physical oracles target (tableValue stored) height
+  unfold Circuit.depth
+  have depths := (WholeLookup.resources_original (oracles := oracles) (services := services)
+    source frame target physical sameWires height path).2
+  rw [show (code).eventDepth path = _ from depths,
+    UnitaryCircuit.unitaryCircuit_quantumDuration_classical_context]
+  exact splitLookupProgram_quantumTime_le frame physical oracles target (tableAt path) height
 
 end
 

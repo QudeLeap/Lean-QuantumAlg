@@ -52,10 +52,10 @@ public lemma mapClassical_block_mass_pos_iff {C D : Type} [Fintype C] [Fintype D
   constructor
   · rintro ⟨original, _member, positive⟩
     by_cases same : update original = value
-    · exact ⟨original, same, by simpa only [same, if_true] using positive⟩
-    · simp only [same, if_false, lt_self_iff_false] at positive
+    · exact ⟨original, same, by simpa only [same, ite_true] using positive⟩
+    · simp only [same, ite_false, lt_self_iff_false] at positive
   · rintro ⟨original, same, positive⟩
-    exact ⟨original, Finset.mem_univ _, by simpa only [same, if_true] using positive⟩
+    exact ⟨original, Finset.mem_univ _, by simpa only [same, ite_true] using positive⟩
 
 
 end

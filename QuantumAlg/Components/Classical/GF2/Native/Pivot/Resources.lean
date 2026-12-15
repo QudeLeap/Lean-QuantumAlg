@@ -198,32 +198,21 @@ lemma gf2PivotProbeRow_pool_le (row : Fin rowCount) (column : Fin width)
     (path : (pivotProbeRow matrix used rows columns found sink row column).Path) :
     (pivotProbeRow matrix used rows columns found sink row column).resourcePool path ≤
       pivotProbeEnvelope (model := model) rowCount width row column := by
-  rcases path with ⟨value, path⟩
-  cases value
-  rename_i isFound
-  cases isFound
-  · rcases path with ⟨value, path⟩
-    cases value
-    rename_i isUsed
-    cases isUsed
-    · rcases path with ⟨value, path⟩
-      cases value
-      rename_i isSet
-      cases isSet
-      · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path at path
-        change ResourcePool.ofList
-          ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).eventTrace path) ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        exact ResourcePool.le_max_left _ _
-      · exact (gf2SelectPivot_pool_le matrix used rows columns found sink row column path).trans
-          (ResourcePool.le_max_right _ _)
-    · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path at path
-      change ResourcePool.ofList
-        ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).eventTrace path) ≤ _
-      rw [BitWord.bitWord_instruction_eventTrace]
-      exact ResourcePool.le_max_left _ _
-  · change (0 : ResourcePool model) ≤ _
-    exact zero_le
+  change Unit ⊕ ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path ⊕
+    ((selectPivot matrix used rows columns found sink row column).Path ⊕
+      (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path)) at path
+  rcases path with path | path | path | path
+  · exact zero_le
+  · change ResourcePool.ofList
+      ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).eventTrace path) ≤ _
+    rw [BitWord.bitWord_instruction_eventTrace]
+    exact ResourcePool.le_max_left _ _
+  · exact (gf2SelectPivot_pool_le matrix used rows columns found sink row column path).trans
+      (ResourcePool.le_max_right _ _)
+  · change ResourcePool.ofList
+      ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).eventTrace path) ≤ _
+    rw [BitWord.bitWord_instruction_eventTrace]
+    exact ResourcePool.le_max_left _ _
 
 /-- The actual three branch choices respect each row's duration allowance. -/
 lemma gf2PivotProbeRow_depth_le (row : Fin rowCount) (column : Fin width)
@@ -231,31 +220,21 @@ lemma gf2PivotProbeRow_depth_le (row : Fin rowCount) (column : Fin width)
     (path : (pivotProbeRow matrix used rows columns found sink row column).Path) :
     (pivotProbeRow matrix used rows columns found sink row column).depth duration path ≤
       pivotProbeDepthLimit rowCount width row column duration := by
-  rcases path with ⟨value, path⟩
-  cases value
-  rename_i isFound
-  cases isFound
-  · rcases path with ⟨value, path⟩
-    cases value
-    rename_i isUsed
-    cases isUsed
-    · rcases path with ⟨value, path⟩
-      cases value
-      rename_i isSet
-      cases isSet
-      · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path at path
-        change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).depth
-          duration path ≤ _
-        rw [BitWord.bitWord_instruction_depth]
-        exact Nat.le_max_left _ _
-      · exact (gf2SelectPivot_depth_le matrix used rows columns found sink row column duration
-          path).trans (Nat.le_max_right _ _)
-    · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path at path
-      change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).depth
-        duration path ≤ _
-      rw [BitWord.bitWord_instruction_depth]
-      exact Nat.le_max_left _ _
+  change Unit ⊕ ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path ⊕
+    ((selectPivot matrix used rows columns found sink row column).Path ⊕
+      (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path)) at path
+  rcases path with path | path | path | path
   · exact Nat.zero_le _
+  · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).depth
+      duration path ≤ _
+    rw [BitWord.bitWord_instruction_depth]
+    exact Nat.le_max_left _ _
+  · exact (gf2SelectPivot_depth_le matrix used rows columns found sink row column duration
+      path).trans (Nat.le_max_right _ _)
+  · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).depth
+      duration path ≤ _
+    rw [BitWord.bitWord_instruction_depth]
+    exact Nat.le_max_left _ _
 
 /-- Each row path retains exact serial event-duration accounting. -/
 lemma gf2PivotProbeRow_duration_eventTrace (row : Fin rowCount) (column : Fin width)
@@ -264,33 +243,15 @@ lemma gf2PivotProbeRow_duration_eventTrace (row : Fin rowCount) (column : Fin wi
     (pivotProbeRow matrix used rows columns found sink row column).depth duration path =
       (((pivotProbeRow matrix used rows columns found sink row column).eventTrace path).map
         duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value
-  rename_i isFound
-  cases isFound
-  · rcases path with ⟨value, path⟩
-    cases value
-    rename_i isUsed
-    cases isUsed
-    · rcases path with ⟨value, path⟩
-      cases value
-      rename_i isSet
-      cases isSet
-      · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path at path
-        change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).depth
-          duration path =
-            ((((BitWord.instruction (execution := model)
-              (pivotRejectedOp sink)).eventTrace path).map duration).sum)
-        exact pivotInstruction_duration_eventTrace (pivotRejectedOp sink) duration path
-      · exact gf2SelectPivot_duration_eventTrace matrix used rows columns found sink row column
-          duration path
-    · change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path at path
-      change (BitWord.instruction (execution := model) (pivotRejectedOp sink)).depth
-        duration path =
-          ((((BitWord.instruction (execution := model)
-            (pivotRejectedOp sink)).eventTrace path).map duration).sum)
-      exact pivotInstruction_duration_eventTrace (pivotRejectedOp sink) duration path
+  change Unit ⊕ ((BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path ⊕
+    ((selectPivot matrix used rows columns found sink row column).Path ⊕
+      (BitWord.instruction (execution := model) (pivotRejectedOp sink)).Path)) at path
+  rcases path with path | path | path | path
   · rfl
+  · exact pivotInstruction_duration_eventTrace (pivotRejectedOp sink) duration path
+  · exact gf2SelectPivot_duration_eventTrace matrix used rows columns found sink row column
+      duration path
+  · exact pivotInstruction_duration_eventTrace (pivotRejectedOp sink) duration path
 
 /-- The all-path native column allowance includes every real marker and every row arm. -/
 lemma gf2ReduceColumnBody_pool_le (column : Fin width)
@@ -301,37 +262,39 @@ lemma gf2ReduceColumnBody_pool_le (column : Fin width)
     (Circuit.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow (model := model)
         matrix used rows columns found sink row column))
-      (Circuit.branch (.storage found.toCStorageRef)
-        (pivotAbsentChoice (model := model) sink)))).Path at path
+      (Circuit.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false))))).Path at path
   change ResourcePool.ofList
     ((BitWord.instruction (execution := model) (pivotClearOp found)).eventTrace path.1 ++
       ((Circuit.forRange rowCount
         (fun row => pivotProbeRow matrix used rows columns found sink row column)).eventTrace
           path.2.1 ++
-        (pivotAbsentChoice sink path.2.2.1).eventTrace path.2.2.2)) ≤ _
+        (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).eventTrace path.2.2)) ≤ _
   rw [BitWord.bitWord_instruction_eventTrace]
   change ResourcePool.ofList ([pivotOperationEvent (model := model) (.bit .xor)] ++
     ((Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column)).eventTrace path.2.1
         ++
-      (pivotAbsentChoice sink path.2.2.1).eventTrace path.2.2.2)) ≤ _
+      (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).eventTrace path.2.2)) ≤ _
   rw [ResourcePool.ofList_append, ResourcePool.ofList_append]
   refine add_le_add le_rfl (add_le_add
     (Circuit.forRange_pool_le_sum rowCount _ _
       (fun row => gf2PivotProbeRow_pool_le matrix used rows columns found sink row column)
       path.2.1) ?_)
-  rcases path.2.2 with ⟨value, last⟩
-  cases value
-  rename_i isFound
-  cases isFound
+  rcases path.2.2 with last | last
+  · change (0 : ResourcePool model) ≤ _
+    exact zero_le
   · change (BitWord.instruction (execution := model) (pivotClearOp sink)).Path at last
     change ResourcePool.ofList
       ((BitWord.instruction (execution := model) (pivotClearOp sink)).eventTrace last) ≤ _
     rw [BitWord.bitWord_instruction_eventTrace]
     change ResourcePool.ofList [pivotOperationEvent (model := model) (.bit .xor)] ≤ _
     exact le_rfl
-  · change (0 : ResourcePool model) ≤ _
-    exact zero_le
 
 /-- Each row retains its own original duration allowance in the increasing sequence. -/
 lemma gf2ReduceColumnBody_depth_le (column : Fin width) (duration : Resource.Event model → Nat)
@@ -342,33 +305,35 @@ lemma gf2ReduceColumnBody_depth_le (column : Fin width) (duration : Resource.Eve
     (Circuit.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow (model := model)
         matrix used rows columns found sink row column))
-      (Circuit.branch (.storage found.toCStorageRef)
-        (pivotAbsentChoice (model := model) sink)))).Path at path
+      (Circuit.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false))))).Path at path
   change (BitWord.instruction (execution := model) (pivotClearOp found)).depth
       duration path.1 +
     ((Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column)).depth duration
-        path.2.1 + (pivotAbsentChoice sink path.2.2.1).depth duration path.2.2.2) ≤ _
+        path.2.1 + (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).depth duration path.2.2) ≤ _
   rw [BitWord.bitWord_instruction_depth]
   change duration (pivotOperationEvent (model := model) (.bit .xor)) +
     ((Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column)).depth duration
-        path.2.1 + (pivotAbsentChoice sink path.2.2.1).depth duration path.2.2.2) ≤ _
+        path.2.1 + (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).depth duration path.2.2) ≤ _
   refine Nat.add_le_add_left (Nat.add_le_add
     (Circuit.forRange_depth_le_sum rowCount _ duration _
       (fun row => gf2PivotProbeRow_depth_le matrix used rows columns found sink row column duration)
       path.2.1) ?_) _
-  rcases path.2.2 with ⟨value, last⟩
-  cases value
-  rename_i isFound
-  cases isFound
+  rcases path.2.2 with last | last
+  · exact Nat.zero_le _
   · change (BitWord.instruction (execution := model) (pivotClearOp sink)).Path at last
     change (BitWord.instruction (execution := model) (pivotClearOp sink)).depth
       duration last ≤ _
     rw [BitWord.bitWord_instruction_depth]
     change duration (pivotOperationEvent (model := model) (.bit .xor)) ≤ _
     exact le_rfl
-  · exact Nat.zero_le _
 
 /-- The complete actual column path has serial depth equal to its native duration sum. -/
 lemma gf2ReduceColumnBody_duration_eventTrace (column : Fin width)
@@ -381,44 +346,51 @@ lemma gf2ReduceColumnBody_duration_eventTrace (column : Fin width)
     (Circuit.seq (Circuit.forRange rowCount
       (fun row => pivotProbeRow (model := model)
         matrix used rows columns found sink row column))
-      (Circuit.branch (.storage found.toCStorageRef)
-        (pivotAbsentChoice (model := model) sink)))).Path at path
+      (Circuit.ifBit (.storage found.toCStorageRef)
+        (pivotAbsentChoice (model := model) sink (.bit true))
+        (pivotAbsentChoice (model := model) sink (.bit false))))).Path at path
   change (BitWord.instruction (execution := model) (pivotClearOp found)).depth
       duration path.1 +
     ((Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column)).depth duration
-        path.2.1 + (pivotAbsentChoice sink path.2.2.1).depth duration path.2.2.2) =
+        path.2.1 + (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).depth duration path.2.2) =
     (((BitWord.instruction (execution := model) (pivotClearOp found)).eventTrace path.1 ++
       ((Circuit.forRange rowCount
         (fun row => pivotProbeRow matrix used rows columns found sink row column)).eventTrace
-          path.2.1 ++ (pivotAbsentChoice sink path.2.2.1).eventTrace
-            path.2.2.2)).map duration).sum
+          path.2.1 ++ (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).eventTrace
+            path.2.2)).map duration).sum
   rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_eventTrace]
   change duration (pivotOperationEvent (model := model) (.bit .xor)) +
     ((Circuit.forRange rowCount
       (fun row => pivotProbeRow matrix used rows columns found sink row column)).depth duration
-        path.2.1 + (pivotAbsentChoice sink path.2.2.1).depth duration path.2.2.2) =
+        path.2.1 + (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).depth duration path.2.2) =
     ((([pivotOperationEvent (model := model) (.bit .xor)] : List (Resource.Event model)) ++
       ((Circuit.forRange rowCount
         (fun row => pivotProbeRow matrix used rows columns found sink row column)).eventTrace
-          path.2.1 ++ (pivotAbsentChoice sink path.2.2.1).eventTrace path.2.2.2)).map duration).sum
+          path.2.1 ++ (Circuit.ifBit (.storage found.toCStorageRef)
+          (pivotAbsentChoice (model := model) sink (.bit true))
+          (pivotAbsentChoice (model := model) sink (.bit false))).eventTrace
+            path.2.2)).map duration).sum
   rw [Circuit.forRange_duration_eventTrace rowCount _ duration
     (fun row => gf2PivotProbeRow_duration_eventTrace matrix used rows columns found sink row column
       duration)]
   simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
     List.sum_cons, List.sum_nil, Nat.add_zero]
   congr 2
-  rcases path.2.2 with ⟨value, last⟩
-  cases value
-  rename_i isFound
-  cases isFound
+  rcases path.2.2 with last | last
+  · rfl
   · change (BitWord.instruction (execution := model) (pivotClearOp sink)).Path at last
     change (BitWord.instruction (execution := model) (pivotClearOp sink)).depth
       duration last =
         ((((BitWord.instruction (execution := model)
           (pivotClearOp sink)).eventTrace last).map duration).sum)
     exact pivotInstruction_duration_eventTrace (pivotClearOp sink) duration last
-  · rfl
 
 /-- Both real bit scopes retain the original column's native allowance. -/
 lemma gf2ReduceColumn_pool_le (column : Fin width)

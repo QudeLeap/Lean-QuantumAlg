@@ -41,7 +41,15 @@ lemma eventTrace
         (ctx.quantumLayout.wire wire).dimension
         operations services ::
         (QuditShift.qubitShiftCircuit ctx.quantumLayout wire qubit oracles
-          (-path.2.2.1.toFin)).eventTrace operations services := rfl
+          (-(QuditShift.resetCircuitSelected wire output
+            (QuditShift.qubitRealizations ctx.quantumLayout wire qubit oracles)
+            operations services path.2))).eventTrace operations services := by
+  exact congrArg (fun tail => Resource.Event.gate
+    (model := .quantum AlgorithmGate.model oracles operations services)
+    AlgorithmGate.Coordinate.singleQubit :: tail)
+      (QuditShift.resetCircuit_eventTrace (allowAllocation := allowAllocation)
+        (operations := operations) (services := services) wire output
+        (QuditShift.qubitRealizations ctx.quantumLayout wire qubit oracles) path.2)
 
 /-- The path has exactly one physical measurement and at most two one-qubit gates. -/
 lemma eventTrace_cases
@@ -53,7 +61,10 @@ lemma eventTrace_cases
     (circuit wire qubit output operations services allowAllocation).eventTrace path =
       [.gate .singleQubit, Circuit.zEvent (gates := AlgorithmGate.model) (oracles := oracles)
         2 operations services, .gate .singleQubit] := by
-  let amount : Fin (ctx.quantumLayout.wire wire).dimension := -path.2.2.1.toFin
+  let amount : Fin (ctx.quantumLayout.wire wire).dimension :=
+    -(QuditShift.resetCircuitSelected wire output
+      (QuditShift.qubitRealizations ctx.quantumLayout wire qubit oracles)
+      operations services path.2)
   have shifted := QuditShift.qubitShiftCircuit_events ctx.quantumLayout wire qubit oracles
     amount operations services
   have traced : (circuit wire qubit output operations services allowAllocation).eventTrace path =
@@ -68,9 +79,9 @@ lemma eventTrace_cases
           (ctx.quantumLayout.wire wire).dimension operations services :: tail) shifted)
   by_cases zero : amount = 0
   · left
-    exact traced.trans (by simp only [zero, if_true, qubit])
+    exact traced.trans (by simp only [zero, ite_true, qubit])
   · right
-    exact traced.trans (by simp only [zero, if_false, qubit])
+    exact traced.trans (by simp only [zero, ite_false, qubit])
 
 /-- Both native space peaks equal the complete caller context, including the measured cell. -/
 lemma spaces
@@ -80,11 +91,21 @@ lemma spaces
         ctx.residentSpace ∧
       (circuit wire qubit output operations services allowAllocation).peakAuxiliarySpace path =
         ctx.auxiliarySpace := by
+  have contexts : (circuit wire qubit output operations services allowAllocation).visitedContexts
+      path = [ctx, ctx, ctx] := by
+    change ctx :: (QuditShift.resetCircuit wire output
+      (QuditShift.qubitRealizations ctx.quantumLayout wire qubit oracles)
+      operations services allowAllocation).visitedContexts path.2 = _
+    rw [QuditShift.resetCircuit_visited]
   constructor
-  · change SpacePool.max ctx.residentSpace
+  · unfold Circuit.peakResidentSpace
+    rw [contexts]
+    change SpacePool.max ctx.residentSpace
       (SpacePool.max ctx.residentSpace (SpacePool.max ctx.residentSpace 0)) = _
     rw [SpacePool.max_zero, SpacePool.max_self, SpacePool.max_self]
-  · change SpacePool.max ctx.auxiliarySpace
+  · unfold Circuit.peakAuxiliarySpace
+    rw [contexts]
+    change SpacePool.max ctx.auxiliarySpace
       (SpacePool.max ctx.auxiliarySpace (SpacePool.max ctx.auxiliarySpace 0)) = _
     rw [SpacePool.max_zero, SpacePool.max_self, SpacePool.max_self]
 

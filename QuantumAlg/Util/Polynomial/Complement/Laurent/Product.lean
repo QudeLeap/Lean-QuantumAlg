@@ -12,7 +12,7 @@ import all QuantumAlg.Util.Polynomial.Complement.Laurent.Roots
 /-!
 # Laurent complement products
 
-Stage module for selected reciprocal roots and scalar-quotient product data.
+Reciprocal-conjugate root selections and certificates for scalar root-product factorizations.
 -/
 
 section

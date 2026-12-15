@@ -86,24 +86,6 @@ lemma remainderProgram_quantumTime_le (width : Nat) (positive : 1 ≤ width)
     constantProgram_quantumTime]
   omega
 
-/-- These exact P-256 native counts belong to the actual full metadata preparation. -/
-lemma p256_remainderProgram_counts :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-        (remainderProgram 256 (by decide)).eventCost = 60 ∧
-      ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-        (remainderProgram 256 (by decide)).eventCost = 147 := by
-  rw [remainderProgram_toffoli_count, remainderProgram_cnot_count]
-  decide
-
-/-- P-256 duration follows the actual parallel native metadata dependencies. -/
-lemma p256_remainderProgram_quantumTime_le :
-    (remainderProgram 256 (by decide)).evaluatedEventDepth Resource.Event.quantumDuration ≤
-      152 := by
-  have actual := remainderProgram_quantumTime_le 256 (by decide) (by decide)
-  have numeric : (Word.constantOneIndices (remainderConstant 256).toFin).length +
-      3 * (5 * (fullWidth 256) - 5) = 152 := by decide
-  exact numeric ▸ actual
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticGeometry

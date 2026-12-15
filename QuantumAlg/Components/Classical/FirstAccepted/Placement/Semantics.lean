@@ -135,19 +135,19 @@ lemma withSelection_actualRecord {model : ExecutionModel}
       (source.read inputs.eligible).toBool) = true
   · have actualTaken : (decision.read (cellRead refs.take)).toBool = true :=
       takeValue.trans taken
-    rw [if_pos actualTaken, copyStore_write innerInputs refs selectedTake]
+    rw [ite_eq_left actualTaken, copyStore_write innerInputs refs selectedTake]
     have actualBit : decision.read (cellRead refs.take) = .bit true := by
       rw [← bit_value (decision.read (cellRead refs.take)), actualTaken]
     have candidateRead : decision.read innerInputs.candidate = source.read inputs.candidate :=
       decisionReads inputs.candidate
-    rw [actualBit, candidateRead, selectionWrite, if_pos taken]
+    rw [actualBit, candidateRead, selectionWrite, ite_eq_left taken]
     exact transport.workspaceTransport_readsAs_write
       (transport.workspaceTransport_readsAs_write decisionReads selected
         (source.read inputs.candidate)) accepted (.bit true) other
   · have skipped : (decision.read (cellRead refs.take)).toBool ≠ true := by
       rw [takeValue]
       exact taken
-    rw [if_neg skipped, selectionWrite, if_neg taken]
+    rw [ite_eq_right skipped, selectionWrite, ite_eq_right taken]
     exact decisionReads other
 
 /-- Original first acceptance gives the OR latch and preserves the first selected word. -/
@@ -163,12 +163,12 @@ lemma selectionWrite_latches (inputs : Inputs ctx width) (accepted : CWriteRef c
   unfold selectionWrite
   by_cases taken : ((!(before.read (cellRead accepted)).toBool) &&
       (before.read inputs.eligible).toBool) = true
-  · rw [if_pos taken]
+  · rw [ite_eq_left taken]
     simp only [cellRead, Store.read_write_same,
       Store.read_write_other _ _ _ _ different]
-    exact ⟨taken.symm.trans (latch_when_taken _ _ taken), (if_pos taken).symm⟩
-  · rw [if_neg taken]
-    exact ⟨latch_when_skipped _ _ taken, (if_neg taken).symm⟩
+    exact ⟨taken.symm.trans (latch_when_taken _ _ taken), (ite_eq_left taken).symm⟩
+  · rw [ite_eq_right taken]
+    exact ⟨latch_when_skipped _ _ taken, (ite_eq_right taken).symm⟩
 
 /-- Every actual caller read outside both persistent outputs is retained. -/
 lemma selectionWrite_read_other (inputs : Inputs ctx width) (accepted : CWriteRef ctx .bit)

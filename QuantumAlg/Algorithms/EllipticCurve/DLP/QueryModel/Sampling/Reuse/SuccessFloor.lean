@@ -96,7 +96,7 @@ private lemma selectedOutcome_source_floor (I : ECDLPInstance E) (A : Access I)
       1 / (4 * (FiniteCyclicDLP.fourierModulus (problem I) : ℝ) ^ 2) ≤
         weight (selectedBasis I input unit index) := by
     unfold weight
-    rw [selectedBasis_outcome, if_pos rfl, selectedBasis_amplitude]
+    rw [selectedBasis_outcome, ite_eq_left rfl, selectedBasis_amplitude]
     have amplitude := sourceState_selectedPointLabel_amplitude_floor I A input unit index
     calc
       _ = (1 / (2 * (FiniteCyclicDLP.fourierModulus (problem I) : ℝ))) ^ 2 := by

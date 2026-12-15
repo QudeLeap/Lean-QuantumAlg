@@ -208,13 +208,13 @@ lemma firstOneGates_step (width : Nat) (index : Fin width) (output : Fin width.s
   rw [firstOneGates, GateSpec.stepList_append,
     gates_step width index.val (Nat.le_of_lt index.isLt) output state]
   by_cases earlier : zeroPrefix width index.val (Nat.le_of_lt index.isLt) state
-  · rw [if_pos earlier, gates_step]
+  · rw [ite_eq_left earlier, gates_step]
     have retained := EncodedBit.get_flip_of_wire_ne (divisorLengthBit width output)
       (payloadBit width index) (payload_output_ne width index output).symm state
     simp only [zeroPrefix_flip, zeroPrefix_succ, earlier, true_and, firstOne, retained]
     cases (payloadBit width index).get state <;> simp [EncodedBit.flip_flip]
-  · rw [if_neg earlier, gates_step]
-    simp only [zeroPrefix_succ, earlier, false_and, if_false, firstOne]
+  · rw [ite_eq_right earlier, gates_step]
+    simp only [zeroPrefix_succ, earlier, false_and, ite_false, firstOne]
 
 /-- The leading-bit predicate is realized by those same elementary native gates. -/
 lemma firstOneGates_realizes (width : Nat) (index : Fin width) (output : Fin width.size) :

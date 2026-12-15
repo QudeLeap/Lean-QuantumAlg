@@ -12,9 +12,6 @@ import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.MAU.Multiplication.VBECircuit
 import all QuantumAlg.Components.Encoded.BitGates.Realization
 public import Mathlib.Algebra.Ring.Parity
--- Intentional exception: machine-readable source-owner markers keep full module names on one line.
-set_option linter.style.longLine false
-
 /-!
 # Width-parameterized variable modular multiplication
 
@@ -25,6 +22,10 @@ accumulator, and exposes three actual primitive programs: a word swap, a
 copy/unload xor, and one clean-work-controlled modular-add stage.  The
 width-indexed fold and the source-doubling schedule are assembled separately.
 -/
+
+-- Intentional exception: retain complete qualified Lean module names on one line.
+set_option linter.style.longLine false
+
 
 section
 

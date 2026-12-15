@@ -9,7 +9,8 @@ module
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Construction
+import all QuantumAlg.Algorithms.Teleportation.Native.Words
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Budget
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 import all QuantumAlg.Core.Base.UnitaryCircuit
@@ -62,7 +63,7 @@ lemma aliceWord_time (count : Nat) :
       refine (UnitaryCircuit.parallelBinary_evaluatedEventDepth Resource.Event.quantumDuration
         Block.aliceWord (aliceWord count)).trans ?_
       refine (congrArg₂ (max : Nat → Nat → Nat) block_alice_time ih).trans ?_
-      simp only [Nat.succ_ne_zero, if_false]
+      simp only [Nat.succ_ne_zero, ite_false]
       split <;> rfl
 
 /-- Every stored outcome selects at most the original X layer followed by the original Z layer. -/
@@ -88,21 +89,21 @@ lemma readouts_time (count : Nat)
   simp only [Circuit.zEvent, Resource.Event.quantumDuration_measurement,
     List.map_const', List.sum_replicate, smul_zero]
 
-/-- Bound the actual complete path, including the dependency through measured feedback. -/
+/-- The actual measurement chronology and parallel corrections retain the quantum time bound. -/
 lemma code_time_le (count : Nat) (path : (code count).Path) :
     (code count).quantumTime path ≤ if count = 0 then 0 else 4 := by
   change (aliceWord count).evaluatedEventDepth Resource.Event.quantumDuration +
-    ((Circuit.measurementSequence (allowAllocation := false)
-      (gates := AlgorithmGate.model) (oracles := .empty) (operations := .empty)
-      (classicalOracles := .empty) (readouts count)).quantumTime path.2.1 +
-      (correctionWord count (storedBits path.2.2.1)).evaluatedEventDepth
-        Resource.Event.quantumDuration) ≤ _
+    ((Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
+      (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
+      (readouts count)).quantumTime path.2.1 +
+        (Feedback.code count .empty .empty .empty).quantumTime path.2.2) ≤ _
   rw [aliceWord_time, readouts_time, zero_add]
   by_cases empty : count = 0
   · subst count
-    rfl
-  · rw [if_neg empty, if_neg empty]
-    exact Nat.add_le_add_left (correctionWord_time_le count _) 2
+    rw [Feedback.code_zero_quantumTime]
+    decide
+  · rw [ite_eq_right empty, ite_eq_right empty]
+    exact Nat.add_le_add_left (Feedback.code_quantumTime_le count .empty .empty .empty path.2.2) 2
 
 end
 

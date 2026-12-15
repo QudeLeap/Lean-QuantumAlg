@@ -14,11 +14,11 @@ public import QuantumAlg.Util.Classical.Modular.Basic
 public import QuantumAlg.Util.FiniteCyclicDLP
 
 /-!
-# The original public-order modulus for finite-cyclic recovery
+# Known-order modulus for finite-cyclic recovery
 
-The same known order and Fourier capacity determine the original modular
-specification. This pure owner does not import execution, repetition or any
-resource wrapper. No new admissibility certificate is supplied by callers.
+The known order and Fourier capacity determine the modular specification.
+This mathematical module is independent of circuit execution, repetition and
+resource bounds; it adds no caller-supplied admissibility certificate.
 -/
 
 namespace QuantumAlg.FiniteCyclicDLP.Canonical

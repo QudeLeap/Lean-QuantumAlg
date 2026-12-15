@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Events
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Gates
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Gates
@@ -62,7 +63,7 @@ lemma eventEnvelope_gate_le (N totalRounds : Nat) (coordinate : AlgorithmGate.Co
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
     rw [eventEnvelope_gate_succ]
     cases coordinate <;> simp only [gateCountBound, Nat.add_eq_zero_iff,
-      Nat.one_ne_zero, and_false, if_false, if_true, reduceCtorEq] at * <;> omega
+      Nat.one_ne_zero, and_false, ite_false, ite_true, reduceCtorEq] at * <;> omega
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) {N : Nat}
 

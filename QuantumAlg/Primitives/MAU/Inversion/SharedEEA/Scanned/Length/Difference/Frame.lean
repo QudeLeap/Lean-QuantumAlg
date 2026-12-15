@@ -46,7 +46,7 @@ private lemma word_distinct (width length : Nat)
       ((word width length fits prefixWord).bit right).wire) : left = right := by
   have values := congrArg Fin.val same
   cases prefixWord <;>
-    simp only [word, Bool.false_eq_true, if_false, if_true, prefixBit_wire,
+    simp only [word, Bool.false_eq_true, ite_false, ite_true, prefixBit_wire,
       addressBit_wire, index] at values
   all_goals
     apply Fin.ext

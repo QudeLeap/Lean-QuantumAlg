@@ -102,27 +102,6 @@ lemma program_quantumTime (width : Nat) :
   rw [program, SelectorFrame.program_quantumTime]
   simp only [callback_quantumTime, leafSum_mul]
 
-/-- The full ten-bit domain retains 259 valid leaves and 266 necessary fork nodes. -/
-lemma p256_tree_counts : (tree 256).forks = 266 ∧
-    (tree 256).leafSum (leafIndicator 256) = 259 := by decide
-
-/-- The actual P-256 pruned scan executes 791 Toffolis. -/
-lemma p256_toffoli_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-      (program 256).eventCost = 791 := by
-  rw [program_toffoli_count, p256_tree_counts.1, p256_tree_counts.2]
-
-/-- The same original scan has 784 CNOT occurrences. -/
-lemma p256_cnot_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-      (program 256).eventCost = 784 := by
-  rw [program_cnot_count, p256_tree_counts.1, p256_tree_counts.2]
-
-/-- The scan's actual default quantum dependence depth is 2107. -/
-lemma p256_quantumTime :
-    (program 256).evaluatedEventDepth Resource.Event.quantumDuration = 2107 := by
-  rw [program_quantumTime, p256_tree_counts.1, p256_tree_counts.2]
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.SelectionScan

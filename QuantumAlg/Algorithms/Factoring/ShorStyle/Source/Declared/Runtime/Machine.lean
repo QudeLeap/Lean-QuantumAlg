@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Geometry
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 
 /-!
 # Concrete arbitrary-count declared Shor execution from its original caller
@@ -63,7 +64,7 @@ lemma quantumWires :
 
 /-- The concrete producer internally supplies every actual selector separation condition. -/
 lemma separated :
-    NativeFactorScan.Separated
+    LegacyScan.Separated
       (Finite.cells (Initialized.bank base noQuantum N) N count
         (Initialized.cells base noQuantum N)) (result base noQuantum N count) :=
   Finite.separated (Initialized.bank base noQuantum N) N count

@@ -12,6 +12,7 @@ import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 import all QuantumAlg.Core.Execution.Classical.MapLaws
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual measured reset through complete physical-wire equality
@@ -77,8 +78,8 @@ def placedCircuit
     Circuit (.quantum AlgorithmGate.model oracles operations services) ctx ctx allowAllocation :=
   (Circuit.unitary (placedHadamard (oracles := oracles) target layout ctx sameWires)).seq
     ((Circuit.measureZ (placedWire target layout ctx sameWires) output).seq
-      (.branch (.storage output.toCStorageRef) (fun value =>
-        .unitary (placedCorrection target layout ctx sameWires value.toFin))))
+      (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef)
+        (placedCorrection target layout ctx sameWires)))
 
 /-- The corresponding actual basis coordinate keeps its exact original finite value. -/
 lemma placedBasis_read (state : layout.toQuantum.Basis) :
@@ -114,7 +115,10 @@ def placedRecord
       (History × (placedCircuit (oracles := oracles) target layout ctx sameWires output
         operations services allowAllocation).Path)) :=
   (entry.1.write output (.finite outcome),
-    (entry.2.1, (entry.2.2, ((), (outcome, ⟨.finite outcome, ()⟩)))))
+    (entry.2.1, (entry.2.2, ((), (outcome,
+      Circuit.finiteSelectedPath (allowAllocation := allowAllocation)
+        (operations := operations) (classicalOracles := services) (.storage output.toCStorageRef)
+        (placedCorrection target layout ctx sameWires) outcome)))))
 
 /-- Full actual execution retains all original stores and every physical measurement outcome. -/
 lemma placedCircuit_execute {operations : ClassicalOpModel} {services : ClassicalOracleModel}
@@ -140,45 +144,11 @@ lemma placedCircuit_execute {operations : ClassicalOpModel} {services : Classica
                 operations services entry.1 entry.2) := by
   unfold placedCircuit
   rw [Circuit.execute_seq, Circuit.execute_unitary,
-    Circuit.execute_seq, Circuit.execute_measureZ, Circuit.selectedUnitary_execute]
+    Circuit.execute_seq, Circuit.execute_measureZ, Circuit.finiteSelectedUnitary_execute]
   simp only [State.mapHistory, ExecutionState.mapClassical_measureZ,
     ExecutionState.applyUnitary_mapClassical, Store.read_write_same, CShape.Value.toFin_finite,
-    ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-  have readBack :
-      (fun entry : (Store ctx × (services.HiddenState × History)) ×
-          Fin (ctx.quantumLayout.wire (placedWire target layout ctx sameWires)).dimension =>
-        (show Store ctx × (services.HiddenState ×
-        (History × (placedCircuit (oracles := oracles) target layout ctx sameWires output
-          operations services allowAllocation).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-          (entry.1.2.1, (entry.1.2.2, ((), (entry.2,
-            ⟨(entry.1.1.write output (.finite entry.2)).read
-              (.storage output.toCStorageRef), ()⟩))))))) =
-      (fun entry => placedRecord (oracles := oracles) target layout ctx sameWires output
-        operations services entry.1 entry.2) := by
-    funext entry
-    exact congrArg
-      (fun value : (CShape.finite (ctx.quantumLayout.wire (placedWire target layout ctx
-        sameWires)).dimension).Value =>
-        (show Store ctx × (services.HiddenState ×
-        (History × (placedCircuit (oracles := oracles) target layout ctx sameWires output
-          operations services allowAllocation).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, ((), (entry.2, ⟨value, ()⟩)))))))
-      (Store.read_write_same entry.1.1 output (.finite entry.2))
-  have updated := congrArg (fun update =>
-    ((ExecutionState.measureZ
-      (state.applyUnitary fun _ => UnitaryOperator.prodTensor
-        ((placedHadamard target layout ctx sameWires).matrix environment.quantum) (1 :
-          UnitaryOperator Reference))
-      (fun basis : (Register.prod ctx.register Reference).Index => basis.1 (placedWire target
-        layout ctx sameWires))).applyUnitary
-        fun entry => UnitaryOperator.prodTensor
-          ((placedCorrection target layout ctx sameWires entry.2).matrix environment.quantum) (1
-            : UnitaryOperator Reference)).mapClassical update) readBack
-  refine Eq.trans ?_ updated
-  congr 1
-  exact Subsingleton.elim _ _
+    ExecutionState.executionState_mapClassical_comp, Function.comp_def, placedRecord]
+  exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- Every output block is the exact sum of the actual record-conditioned Kraus branches. -/
 lemma placedCircuit_block_matrix {operations : ClassicalOpModel} {services : ClassicalOracleModel}

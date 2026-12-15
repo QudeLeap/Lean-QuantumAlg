@@ -71,19 +71,19 @@ lemma pair_source_zero_iff (width : Nat) (first second : LengthField)
     constructor
     · intro index
       have selected := zeros ⟨index.val, by have within := index.isLt; omega⟩
-      rw [pair_source_get, if_pos index.isLt] at selected
+      rw [pair_source_get, ite_eq_left index.isLt] at selected
       exact selected
     · intro index
       have selected := zeros ⟨width.size + index.val, by have within := index.isLt; omega⟩
       have notInitial : ¬width.size + index.val < width.size := by omega
-      rw [pair_source_get, if_neg notInitial] at selected
+      rw [pair_source_get, ite_eq_right notInitial] at selected
       simpa only [Nat.add_sub_cancel_left] using selected
   · rintro ⟨firstZero, secondZero⟩ index
     rw [pair_source_get]
     by_cases initial : index.val < width.size
-    · rw [if_pos initial]
+    · rw [ite_eq_left initial]
       exact firstZero ⟨index.val, initial⟩
-    · rw [if_neg initial]
+    · rw [ite_eq_right initial]
       exact secondZero ⟨index.val - width.size, by have within := index.isLt; omega⟩
 
 lemma clock_source_zero_iff (width : Nat) (state : Registers width) :
@@ -95,19 +95,19 @@ lemma clock_source_zero_iff (width : Nat) (state : Registers width) :
     constructor
     · intro index
       have selected := zeros ⟨index.val, by have within := index.isLt; omega⟩
-      rw [extendedClock_source_get, if_pos index.isLt] at selected
+      rw [extendedClock_source_get, ite_eq_left index.isLt] at selected
       exact selected
     · intro index
       have selected := zeros ⟨2 + index.val, by have within := index.isLt; omega⟩
       have notHigh : ¬2 + index.val < 2 := by omega
-      rw [extendedClock_source_get, if_neg notHigh] at selected
+      rw [extendedClock_source_get, ite_eq_right notHigh] at selected
       simpa only [Nat.add_sub_cancel_left] using selected
   · rintro ⟨highZero, lowZero⟩ index
     rw [extendedClock_source_get]
     by_cases high : index.val < 2
-    · rw [if_pos high]
+    · rw [ite_eq_left high]
       exact highZero ⟨index.val, high⟩
-    · rw [if_neg high]
+    · rw [ite_eq_right high]
       exact lowZero ⟨index.val - 2, by have within := index.isLt; omega⟩
 
 /-- Full-register mathematical specification of writing a predicate into the existing Ctrl. -/
@@ -129,8 +129,8 @@ private lemma conditional_flip_xor {width : Nat} (predicate : Prop) [Decidable p
     (if predicate then (controlBit width).flip state else state) =
       xorControl (decide predicate) state := by
   by_cases selected : predicate
-  · rw [if_pos selected, decide_eq_true selected, xorControl_true]
-  · rw [if_neg selected, decide_eq_false selected, xorControl_false]
+  · rw [ite_eq_left selected, decide_eq_true selected, xorControl_true]
+  · rw [ite_eq_right selected, decide_eq_false selected, xorControl_false]
 
 /-- Every field except Ctrl is unchanged; in particular the entire borrowed Work2 is restored. -/
 lemma xorControl_retained {width : Nat} (value : Bool) (state : Registers width) :

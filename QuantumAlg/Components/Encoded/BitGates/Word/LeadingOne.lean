@@ -90,7 +90,7 @@ lemma leadingPattern_iff
         Fin (prefixWidth + (position.val + 1)))
       change (layout.source.bit (keyIndex index)).get state =
         leadingPattern position expected ⟨index.val, _⟩ at seen
-      simpa only [leadingPattern, dif_pos index.isLt] using seen
+      simpa only [leadingPattern, dite_eq_left index.isLt] using seen
     · intro previous
       let selected : Fin (prefixWidth + (position.val + 1)) :=
         ⟨prefixWidth + previous.val, by have before := previous.isLt; omega⟩
@@ -105,7 +105,7 @@ lemma leadingPattern_iff
       have same : sourceIndex position selected = wordIndex
           (⟨previous.val, previous.isLt.trans position.isLt⟩ : Fin width) := rfl
       rw [same] at seen
-      simpa only [leadingPattern, dif_neg later, decide_eq_false notLast] using seen
+      simpa only [leadingPattern, dite_eq_right later, decide_eq_false notLast] using seen
     · let selected : Fin (prefixWidth + (position.val + 1)) :=
         ⟨prefixWidth + position.val, by omega⟩
       have seen := matched selected
@@ -113,14 +113,14 @@ lemma leadingPattern_iff
       change (layout.source.bit (wordIndex position)).get state =
         leadingPattern position expected selected at seen
       have last : selected.val = prefixWidth + position.val := rfl
-      simpa only [leadingPattern, dif_neg later, decide_eq_true last] using seen
+      simpa only [leadingPattern, dite_eq_right later, decide_eq_true last] using seen
   · rintro ⟨key, zeros, one⟩ index
     change (layout.source.bit (sourceIndex position index)).get state =
       leadingPattern position expected index
     by_cases before : index.val < prefixWidth
-    · rw [leadingPattern, dif_pos before]
+    · rw [leadingPattern, dite_eq_left before]
       exact key ⟨index.val, before⟩
-    · rw [leadingPattern, dif_neg before]
+    · rw [leadingPattern, dite_eq_right before]
       by_cases last : index.val = prefixWidth + position.val
       · rw [decide_eq_true last]
         have same : sourceIndex position index = wordIndex position := Fin.ext last

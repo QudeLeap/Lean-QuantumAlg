@@ -87,23 +87,23 @@ private lemma joinCells_split (width : Nat) (cells : Fin (encoding width).width 
       (fun index => cells (inputPosition width index)) = cells := by
   funext wire
   by_cases beforeInput : wire.val < prefixWidth width
-  · rw [joinCells, dif_pos beforeInput]
+  · rw [joinCells, dite_eq_left beforeInput]
     apply congrArg cells
     apply Fin.ext
     change (if wire.val < prefixWidth width then wire.val else width + wire.val) = wire.val
-    rw [if_pos beforeInput]
+    rw [ite_eq_left beforeInput]
   · by_cases inInput : wire.val < prefixWidth width + width
-    · rw [joinCells, dif_neg beforeInput, dif_pos inInput]
+    · rw [joinCells, dite_eq_right beforeInput, dite_eq_left inInput]
       apply congrArg cells
       apply Fin.ext
       change prefixWidth width + (wire.val - prefixWidth width) = wire.val
       omega
-    · rw [joinCells, dif_neg beforeInput, dif_neg inInput]
+    · rw [joinCells, dite_eq_right beforeInput, dite_eq_right inInput]
       apply congrArg cells
       apply Fin.ext
       change (if wire.val - width < prefixWidth width then wire.val - width
         else width + (wire.val - width)) = wire.val
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       omega
 
 /-- Every finite full-source assignment is equivalent to its actual auxiliary and input cells. -/

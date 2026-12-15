@@ -6,7 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Values
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Correctness
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Character
 

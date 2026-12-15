@@ -45,10 +45,10 @@ private lemma mapClassical_single {C D : Type} [Fintype C] [Fintype D] {R : Regi
       (if update current = output then if current = value then density.matrix else 0 else 0) =
         if current = value then (if update value = output then density.matrix else 0) else 0 := by
     by_cases same : current = value <;> simp [same]
-  simp only [select, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [select, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   by_cases same : update value = output
-  · rw [if_pos same, if_pos same.symm]
-  · rw [if_neg same, if_neg (Ne.symm same)]
+  · rw [ite_eq_left same, ite_eq_left same.symm]
+  · rw [ite_eq_right same, ite_eq_right (Ne.symm same)]
 
 variable {gates : GateModel} {oracles : OracleModel}
   {operations : ClassicalOpModel} {services : ClassicalOracleModel}

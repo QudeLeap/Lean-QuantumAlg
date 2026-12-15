@@ -36,7 +36,7 @@ private lemma mapped_value_mass {C D : Type} [Fintype C] [Fintype D] {R : Regist
   rw [Finset.sum_eq_single source]
   · simp
   · intro other _ different
-    simp only [if_neg different, ite_self]
+    simp only [ite_eq_right different, ite_self]
   · simp
 
 end ExecutionState
@@ -50,11 +50,11 @@ private lemma maps_unique {C D : Type} [Fintype C] [Fintype D] {R : Register}
   have observed := congrArg (fun final => (final.block (first source)).mass)
     (equation (ExecutionState.ofValue source density))
   rw [ExecutionState.mapped_value_mass, ExecutionState.mapped_value_mass] at observed
-  simp only [if_true] at observed
+  simp only [ite_true] at observed
   rw [normalized] at observed
   by_cases same : second source = first source
   · exact same.symm
-  · simp only [if_neg same] at observed
+  · simp only [ite_eq_right same] at observed
     norm_num at observed
 
 namespace Circuit

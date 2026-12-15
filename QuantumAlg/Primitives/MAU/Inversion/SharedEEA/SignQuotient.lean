@@ -74,12 +74,12 @@ private lemma source_control (width : Nat) (state : Registers width) :
     (SelectionSchedule.sourceStep width state).control = state.control := by
   by_cases within : state.coefficientLength.toNat + state.quotientLength.toNat +
       (if state.flags.first then 0 else 1) < width + 3
-  · rw [SelectionSchedule.sourceStep, dif_pos within]
+  · rw [SelectionSchedule.sourceStep, dite_eq_left within]
     by_cases selected : SelectionKey.phaseSelected state = true
-    · rw [if_pos selected]
+    · rw [ite_eq_left selected]
       exact SelectionSwap.exchange_control width _ state
-    · rw [if_neg selected]
-  · rw [SelectionSchedule.sourceStep, dif_neg within]
+    · rw [ite_eq_right selected]
+  · rw [SelectionSchedule.sourceStep, dite_eq_right within]
 
 /-- The initialized full native block equals the actual source-selected two-operation block. -/
 lemma step_eq_sourceStep (width : Nat) (state : Registers width)

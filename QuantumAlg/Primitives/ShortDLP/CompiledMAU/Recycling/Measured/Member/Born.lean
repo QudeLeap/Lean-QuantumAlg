@@ -34,7 +34,7 @@ private lemma measured_hadamard_normalization (bits : Nat) :
 private lemma measuredFourierRow_entry (bits : Nat) (frequency input : Fin (2 ^ bits)) :
     Partner.fullRows true bits frequency ((binaryEquiv bits).symm input) =
       star (invSqrtN bits * ω bits ^ (input.val * frequency.val)) := by
-  simp only [Partner.fullRows, if_true, Equiv.apply_symm_apply,
+  simp only [Partner.fullRows, ite_true, Equiv.apply_symm_apply,
     QuantumFourierTransform.Native.qftNative_inverseCircuit_binaryMatrix]
   rfl
 
@@ -61,13 +61,13 @@ lemma memberFourierKraus_source_amplitude
     encoding.encode (oracleValue generator target sourceFirst.val sourceSecond.val) then _ else 0)
   by_cases same : row = oracleValue generator target sourceFirst.val sourceSecond.val
   · have encodedSame := congrArg encoding.encode same
-    rw [if_pos same, if_pos encodedSame]
+    rw [ite_eq_left same, ite_eq_left encodedSame]
     dsimp only [registerParameters, firstBits]
     ring
   · have encodedDifferent : encoding.encode row ≠
         encoding.encode (oracleValue generator target sourceFirst.val sourceSecond.val) :=
       fun hit => same (encoding.encode_injective hit)
-    rw [if_neg same, if_neg encodedDifferent]
+    rw [ite_eq_right same, ite_eq_right encodedDifferent]
     ring
 
 omit [NeZero modulus.toNat] in
@@ -87,7 +87,7 @@ lemma memberSourceAmplitude_outside
         (oracleValue generator target sourceFirst.val sourceSecond.val) := by
     intro same
     exact outside ⟨oracleValue generator target sourceFirst.val sourceSecond.val, same.symm⟩
-  rw [if_neg different, mul_zero]
+  rw [ite_eq_right different, mul_zero]
 
 /-- Squared norm of the canonical unit-one column, retaining all source unit outputs. -/
 def memberFourierWeight (first : Fin (2 ^ (ell + m))) (second : Fin (2 ^ ell)) : ℝ :=

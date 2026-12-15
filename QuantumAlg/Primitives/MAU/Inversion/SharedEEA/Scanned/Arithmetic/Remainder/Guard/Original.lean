@@ -48,7 +48,7 @@ lemma original_region_of_admitted (width : Nat) (state : Registers width)
     region width state = some (RemainderAddress.window width state accepted) := by
   have bound : state.coefficientLength.toNat + state.quotientLength.toNat + 1 +
       state.shift.toNat ≤ width + 3 := accepted.le
-  rw [region, dif_pos bound]
+  rw [region, dite_eq_left bound]
   rfl
 
 /-- Rejected complete metadata are absent or select an actual identity empty arithmetic word. -/
@@ -63,9 +63,9 @@ lemma original_region_of_rejected (width : Nat) (operation : ArithmeticWindowPro
         state.shift.toNat = 0 := by
       unfold RemainderAddress.admitted at rejected
       omega
-    rw [region, dif_pos bound]
+    rw [region, dite_eq_left bound]
     exact ArithmeticEmptyWindow.remainderStep_empty _ empty operation state
-  · rw [region, dif_neg bound]
+  · rw [region, dite_eq_right bound]
 
 /-- Original remainder phase and the full nonzero-divisor condition are unchanged. -/
 lemma original_sourceEnabled (width : Nat) (signed : Bool) (state : Data width) :
@@ -94,21 +94,21 @@ lemma step_eq_original (width : Nat) (signed : Bool) (state : Data width) :
       rw [decide_eq_true positive, Bool.true_and]
     by_cases phase : ArithmeticGuard.condition width signed false state = true
     · have active := guardEq.trans phase
-      rw [step, dif_pos active]
+      rw [step, dite_eq_left active]
       unfold ArithmeticAddress.liftSource ArithmeticInstruction.sourceStep
-      rw [original_sourceEnabled width signed state, if_pos phase,
+      rw [original_sourceEnabled width signed state, ite_eq_left phase,
         original_sourceWindow, original_region_of_admitted width state.1 accepted]
       simp only [original_body]
     · have inactive : ArithmeticGuard.remainderEnabled width signed state ≠ true := by
         rw [guardEq]
         exact phase
-      rw [step, dif_neg inactive]
+      rw [step, dite_eq_right inactive]
       unfold ArithmeticAddress.liftSource ArithmeticInstruction.sourceStep
-      rw [original_sourceEnabled width signed state, if_neg phase]
+      rw [original_sourceEnabled width signed state, ite_eq_right phase]
   · have inactive : ArithmeticGuard.remainderEnabled width signed state ≠ true := by
       intro active
       exact accepted (enabled_admitted width signed state active)
-    rw [step, dif_neg inactive]
+    rw [step, dite_eq_right inactive]
     unfold ArithmeticAddress.liftSource ArithmeticInstruction.sourceStep
     rw [original_sourceEnabled width signed state]
     split

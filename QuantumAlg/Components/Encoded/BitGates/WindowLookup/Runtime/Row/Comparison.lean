@@ -43,11 +43,11 @@ lemma actualOperator_eq_original (physical : QubitLayout encoding.width)
     actualOperator (services := services) physical sameWires measured parity temporary (table row)
       target distinct selector outside height environment store =
       rowOperator physical sameWires measured (table row) target distinct selector outside height
-        environment store := by
-  unfold actualOperator rowOperator MaskParity.rowOperator
-  rw [storedRowConstant_eq measured parity temporary protection.parityDistinct
-    protection.temporaryDifferent protection.maskFree protection.temporaryMaskFree (table row)
-    (fun index => protection.tableFree index row) (protection.temporaryTableFree row)]
+        environment store :=
+  actualOperator_eq_rowOperator (services := services) physical sameWires measured parity
+    temporary protection.parityDistinct protection.temporaryDifferent protection.maskFree
+    protection.temporaryMaskFree (table row) (fun index => protection.tableFree index row)
+    (protection.temporaryTableFree row) target distinct selector outside height environment store
 
 end
 

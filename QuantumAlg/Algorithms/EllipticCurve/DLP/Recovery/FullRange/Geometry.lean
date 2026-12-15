@@ -6,10 +6,12 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.FullRange.Support
+import all QuantumAlg.Primitives.EllipticCurve.FullRange.Support
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Gate.Effect.BranchSupport
 import all QuantumAlg.Core.Base.Gate.Effect.Support
+import all QuantumAlg.Primitives.EllipticCurve.FullRange.Register
+import all QuantumAlg.Primitives.EllipticCurve.FullRange.Source
 
 /-!
 # Coherent full-range good and exceptional components
@@ -28,13 +30,6 @@ local instance (proposition : Prop) : Decidable proposition := Classical.propDec
 
 open scoped BigOperators
 
-/-- The complete pair of physical exponent registers as mathematical source coordinates. -/
-abbrev branchRegister (width : Nat) : Register := (Qubits width).prod (Qubits width)
-
-/-- The normalized state on every physical pair of exponent labels. -/
-def bareState (width : Nat) : NormalizedVector (branchRegister width) :=
-  NormalizedVector.prodTensor (exponentState width) (exponentState width)
-
 lemma bareState_expansion (width : Nat) :
     (∑ branch : Branch width, branchAmplitude width branch •
       (NormalizedVector.ket (R := branchRegister width) branch).vec) =
@@ -45,11 +40,6 @@ lemma bareState_expansion (width : Nat) :
     rfl
   simp_rw [coefficient]
   exact HilbertVector.sum_amplitude_smul_ket (bareState width).vec
-
-/-- Full-range source with an arbitrary normalized coherent Reference factor. -/
-def sourceState (width : Nat) {Reference : Register} (reference : NormalizedVector Reference) :
-    NormalizedVector ((branchRegister width).prod Reference) :=
-  NormalizedVector.prodTensor (bareState width) reference
 
 variable {G : Type*} [Group G]
 
@@ -159,8 +149,8 @@ lemma goodVector_weight_eq_of_matrix (width steps : Nat)
   by_cases leftGood : left.1 ∈ admissibleBranches width steps selected addend seed
   · by_cases rightGood : right.1 ∈ admissibleBranches width steps selected addend seed
     · rw [agrees left right leftGood rightGood]
-    · simp only [goodVector_apply, if_neg rightGood, zero_mul, mul_zero]
-  · simp only [goodVector_apply, if_neg leftGood, zero_mul, star_zero, mul_zero]
+    · simp only [goodVector_apply, ite_eq_right rightGood, zero_mul, mul_zero]
+  · simp only [goodVector_apply, ite_eq_right leftGood, zero_mul, star_zero, mul_zero]
 
 /-- Certified actual and ideal effects agreeing on the full-range admissible
 component differ by at most the complete four-square-root exceptional loss. -/

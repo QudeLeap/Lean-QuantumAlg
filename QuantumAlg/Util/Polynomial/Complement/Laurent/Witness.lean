@@ -2079,17 +2079,17 @@ def ComplementCertificate.ofResidualEqZero {L : ℕ} {A : ℂ[X]}
       rw [normPolynomial, conjP_zero, Polynomial.reflect_zero, zero_mul]
     rw [hnorm, hzero, add_zero]
 
-/-- A square-root factorization of `1-|A|²` is enough to solve the bounded
-complement problem.  The remaining Wang appendix work is exactly to build this
-square root from `BoundedComplementProblem` by root classification. -/
+/-- A supplied square-root factorization of `1-|A|²` solves the bounded
+complement problem. Deriving this certificate from `BoundedComplementProblem`
+by root classification is a separate requirement. -/
 lemma hasComplement_ofSquareRoot {L : ℕ} {A : ℂ[X]}
     (hroot : SquareRootCertificate L (residualPolynomial L A)) :
     HasComplement L A :=
   ⟨ComplementCertificate.ofSquareRoot hroot⟩
 
-/-- A Wang root-product square-root certificate solves the Laurent complement
-problem.  The remaining nontrivial source work is to build this certificate by
-reciprocal-conjugate root pairing [WZYW23, arxiv_v3.tex:2241-2257]. -/
+/-- A supplied Wang root-product square-root certificate solves the Laurent
+complement problem. The certificate itself requires reciprocal-conjugate root
+pairing [WZYW23, arxiv_v3.tex:2241-2257]. -/
 lemma hasComplement_of_sourceSquareRoot {L : ℕ} {A : ℂ[X]}
     (hroot : SourceSquareRootCertificate L (residualPolynomial L A)) :
     HasComplement L A :=

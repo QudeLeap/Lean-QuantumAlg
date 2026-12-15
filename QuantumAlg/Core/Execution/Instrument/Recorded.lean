@@ -114,8 +114,15 @@ lemma sourceRecordedPrefix_blocks
         (referenceLift Reference (actual.operator original.1 outcome)).conjTranspose)
     (by
       intro selected
-      exact (actual.blocks Reference prepared selected).trans
-        (sum_condition_decisions _ _ _ _)) wrap result
+      refine (actual.blocks Reference prepared selected).trans ?_
+      apply Finset.sum_congr rfl
+      intro original _
+      apply Finset.sum_congr rfl
+      intro outcome _
+      by_cases chosen : retainedRecord (services := services) actual.record
+          original outcome = selected
+      · simp only [ite_eq_left chosen]
+      · simp only [ite_eq_right chosen]) wrap result
   refine remapped.trans ?_
   refine (retained_blocks_push state update
     (fun original outcome => wrap (retainedRecord (services := services)
@@ -132,8 +139,8 @@ lemma sourceRecordedPrefix_blocks
   rw [sameRecord]
   by_cases selected : sourceRecordedPrefixRecord prefixRecord actual.record
       original outcome = result
-  · rw [if_pos selected, if_pos selected]
-  · rw [if_neg selected, if_neg selected]
+  · rw [ite_eq_left selected, ite_eq_left selected]
+  · rw [ite_eq_right selected, ite_eq_right selected]
 
 /-- The component's actual returned service state and real Path retain the incoming History. -/
 @[expose] public def sourceFullRetainedRecord {Path : Type}

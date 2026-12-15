@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Core.Base.Oracle.Model
 import all QuantumAlg.Algorithms.OrderFinding.Oracle
 import all QuantumAlg.Core.Base.Oracle.Model
 
@@ -37,13 +38,13 @@ lemma RegisterBounds.access {N width : Nat} (bounds : RegisterBounds N width)
   register_fits := bounds.register_fits
 
 /-- Ordinary modular exponentiation is the only granted query coordinate. -/
-inductive Coordinate where
+public inductive Coordinate where
   | modularExponentiation
   deriving DecidableEq
 
 /-- Fixed register sizes declare the same query interface for every stored base word. -/
-@[implicit_reducible]
-def model (width phaseBits : Nat) : OracleModel where
+@[expose, implicit_reducible]
+public def model (width phaseBits : Nat) : OracleModel where
   Query := Fin (2 ^ width)
   Coordinate := Coordinate
   coordinateDecidableEq := inferInstance

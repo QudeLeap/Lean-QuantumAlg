@@ -71,7 +71,7 @@ private lemma prepared_block {ctx : RuntimeCtx .quantum} {count : Nat}
         record).matrix else 0) =
     ((prepareContext state key layout fresh disjoint preparation.normalized).block
       (store, history)).matrix
-  simp only [labels.injective.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [labels.injective.eq_iff, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 variable {ctx frame : RuntimeCtx .quantum} {count : Nat}
   (key : StorageKey) (layout : QuantumLayout count) (fresh : key ∉ ctx.keys)

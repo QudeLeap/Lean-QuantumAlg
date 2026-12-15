@@ -18,6 +18,9 @@ noncomputable section
 
 open EncodedBit LengthCoordinates NumberTheory.SharedEEA
 
+/-- The actual P-256 tree uses nine levels and retains the unused tenth supplied prefix. -/
+lemma p256_height : height 256 = 9 := by decide
+
 /-- The placed encoder uses the other original word and no new system: actual closed gate counts. -/
 lemma p256_counts (field : Field) (first : Bool) (full : 256 + 3 ≤ 2 ^ 10) :
     ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)

@@ -29,7 +29,7 @@ public lemma qftNative_bitReverse_unit_depth_nonempty (oracles : OracleModel) (n
     (nonempty : 2 ≤ n) :
     (Lowering.lower oracles (Source.bitReverse .empty n)).evaluatedEventDepth (fun _ => 1) =
       3 := by
-  rw [qftNative_bitReverse_unit_depth, if_neg (by omega)]
+  rw [qftNative_bitReverse_unit_depth, ite_eq_right (by omega)]
 
 /-- The phase stages retain their depths; all nonempty reversal swaps share three layers. -/
 public lemma qftNative_circuit_unit_depth (oracles : OracleModel) (n : Nat) :

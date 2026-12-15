@@ -62,7 +62,7 @@ private lemma read_mem_support_of_reference
       split
       · exact (final.block other).mass_nonneg
       · exact le_rfl
-    simpa only [if_true] using Finset.single_le_sum nonnegative (Finset.mem_univ entry)
+    simpa only [ite_true] using Finset.single_le_sum nonnegative (Finset.mem_univ entry)
   have positiveRead := lt_of_lt_of_le positive blockLe
   have massEquation := ExecutionState.mapClassical_block_mass_referenceFiberSum
     final read (read entry)

@@ -68,14 +68,14 @@ lemma exponentiationProgram_eventCost_le (bits width N : Nat) (unit : (ZMod N)ˣ
   by_cases positive : 0 < N
   · by_cases fitted : N ≤ 2 ^ width
     · rw [exponentiationProgram_valid bits width N positive fitted unit]
-      rw [if_pos ⟨positive, fitted⟩]
+      rw [ite_eq_left ⟨positive, fitted⟩]
       exact MAU.Exponentiation.Gidney.gidneyExponent_native_bound bits width
         ⟨N, Nat.lt_succ_of_le fitted⟩ unit
     · rw [exponentiationProgram_unfitted bits width N positive fitted unit]
-      rw [if_neg (fun valid => fitted valid.2)]
+      rw [ite_eq_right (fun valid => fitted valid.2)]
       exact le_refl (0 : ResourcePool (.quantum AlgorithmGate.model .empty))
   · rw [exponentiationProgram_nonpositive bits width N positive unit]
-    rw [if_neg (fun valid => positive valid.1)]
+    rw [ite_eq_right (fun valid => positive valid.1)]
     exact le_refl (0 : ResourcePool (.quantum AlgorithmGate.model .empty))
 
 /-- The actual event count is also bounded by the independent pool's closed cardinality. -/

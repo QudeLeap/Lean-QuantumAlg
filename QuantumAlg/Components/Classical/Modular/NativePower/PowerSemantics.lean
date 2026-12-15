@@ -58,9 +58,9 @@ lemma nativePower_bitValue_residue {width : Nat} (spec : ModulusSpec width)
     bitValue (residueValue base) (.unsignedWord spec.extendedWord) (residueValue accumulator)
         bit = residueValue (Pow.msbStep spec base accumulator bit) := by
   cases bit
-  · simp only [bitValue, Pow.msbStep, Bool.false_eq_true, if_false]
+  · simp only [bitValue, Pow.msbStep, Bool.false_eq_true, ite_false]
     exact nativePower_squareValue_residue spec accumulator
-  · simp only [bitValue, Pow.msbStep, if_true]
+  · simp only [bitValue, Pow.msbStep, ite_true]
     rw [nativePower_squareValue_residue, nativePower_multiplyValue_residue]
 
 /-- One genuine exponent slot advances the existing source prefix invariant. -/

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Admission
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record.Cleanup
@@ -41,7 +42,7 @@ def zeroSeed (ctx : RuntimeCtx .quantum) (N : Nat) :
 /-- Actual complete reset establishes that seed even on zero-mass complete records. -/
 lemma reinitializedAt (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     {environment : (executionModel N).Environment}
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (noBorrowedQuantum : ctx.borrowedQuantumWires = []) :
     Circuit.ReinitializedAt (Completion.code ctx N input sameWires cells result) environment
@@ -56,7 +57,7 @@ lemma reinitializedAt (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 
 /-- Every actual complete path includes the physical reset's genuine measurement. -/
 lemma measured (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (Completion.code ctx N input sameWires cells result).Path) :
     ∃ dimension : (executionModel N).SystemDimension,
@@ -78,7 +79,7 @@ lemma measured (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 /-- Full restoration and fixed-record physical restart belong to the actual completed body. -/
 lemma restartCleanup (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     {environment : (executionModel N).Environment}
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (noBorrowedQuantum : ctx.borrowedQuantumWires = []) :
     Circuit.RestartCleanup (Completion.code ctx N input sameWires cells result) environment := by

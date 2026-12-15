@@ -76,8 +76,8 @@ lemma source_quotientLength (width : Nat) (state : Registers width)
         (SelectionSwap.exchange width selected state).quotientLength - 1
       else (SelectionSwap.exchange width selected state).quotientLength + 1
     else (SelectionSwap.exchange width selected state).quotientLength) = _
-  simp only [PhaseQuotient.condition, firstSame, secondSame, Bool.false_xor, if_true,
-    Bool.false_eq_true, if_false, retained.2.1]
+  simp only [PhaseQuotient.condition, firstSame, secondSame, Bool.false_xor, ite_true,
+    Bool.false_eq_true, ite_false, retained.2.1]
 
 /-- The actual selector and length program retain the coefficient length and both source phases. -/
 lemma source_retained (width : Nat) (state : Registers width)

@@ -34,14 +34,14 @@ private lemma subtract_inactive {width : Nat} (state : Registers width)
     ArithmeticInstruction.sourceStep .remainderSubtract state = state := by
   simp only [ArithmeticInstruction.sourceStep, ArithmeticInstruction.sourceEnabled,
     ArithmeticInstruction.sourcePhaseEnabled,
-    first, Bool.not_true, Bool.false_and, Bool.false_eq_true, if_false]
+    first, Bool.not_true, Bool.false_and, Bool.false_eq_true, ite_false]
 
 private lemma addback_inactive {width : Nat} (state : Registers width)
     (first : state.flags.first = true) :
     ArithmeticInstruction.sourceStep .remainderAddback state = state := by
   simp only [ArithmeticInstruction.sourceStep, ArithmeticInstruction.sourceEnabled,
     ArithmeticInstruction.sourcePhaseEnabled,
-    first, Bool.not_true, Bool.false_and, Bool.false_eq_true, if_false]
+    first, Bool.not_true, Bool.false_and, Bool.false_eq_true, ite_false]
 
 /-- The actual remainder arithmetic is inactive in coefficient phase and retains the whole state. -/
 lemma remainder_inactive (width : Nat) (state : Registers width)
@@ -62,7 +62,7 @@ lemma pre_shift_inactive (width : Nat) (state : Registers width)
     (clean : state.control = false) (first : state.flags.first = true) :
     GuardedShift.step false state = state := by
   rw [GuardedShift.step_eq_source width false state clean, GuardedShift.sourceStep]
-  exact if_neg (by rw [first]; decide)
+  exact ite_eq_right (by rw [first]; decide)
 
 /-- Positive actual shift disables the real zero-shift phase complements. -/
 lemma zero_shift_inactive {width : Nat} (state : Registers width)
@@ -71,7 +71,7 @@ lemma zero_shift_inactive {width : Nat} (state : Registers width)
   rw [ZeroShiftControl.step_eq_sourceStep state clean]
   have unselected : TerminalPredicate.condition state = false :=
     decide_eq_false (fun selected => shift selected.1)
-  simp only [ZeroShiftControl.sourceStep, unselected, Bool.false_eq_true, if_false]
+  simp only [ZeroShiftControl.sourceStep, unselected, Bool.false_eq_true, ite_false]
 
 /-- The real boundary exchange cannot occur while the actual shift field is nonzero. -/
 lemma boundary_inactive {width : Nat} (state : Registers width)

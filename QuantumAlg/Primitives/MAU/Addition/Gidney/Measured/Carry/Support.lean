@@ -84,10 +84,10 @@ private lemma low_disjoint {length : Nat} (layout : CarryLayout encoding length)
     ∀ gate ∈ layout.lowGates constant, bitDisjoint observed gate := by
   unfold lowGates
   by_cases nonempty : 0 < length
-  · rw [dif_pos nonempty]
+  · rw [dite_eq_left nonempty]
     cases constant.getLsbD 0 <;>
       simp [bitDisjoint, controlOutside, sourceOutside, outputOutside]
-  · rw [dif_neg nonempty]
+  · rw [dite_eq_right nonempty]
     simp
 
 /-- Every actual native instruction uses only the original control/source/carry-output ports. -/
@@ -104,7 +104,7 @@ lemma gates_bitDisjoint : ∀ {length : Nat} (layout : CarryLayout encoding leng
       intro layout constant observed controlOutside sourceOutside outputOutside
       rw [gates]
       by_cases positive : 0 < length
-      · rw [dif_pos positive]
+      · rw [dite_eq_left positive]
         intro gate present
         rcases List.mem_append.mp present with before | finish
         · rcases List.mem_append.mp before with before | offset
@@ -117,7 +117,7 @@ lemma gates_bitDisjoint : ∀ {length : Nat} (layout : CarryLayout encoding leng
           · exact offset_disjoint layout constant observed controlOutside outputOutside gate offset
         · exact ascending_disjoint layout constant positive observed controlOutside
             sourceOutside outputOutside gate finish
-      · rw [dif_neg positive]
+      · rw [dite_eq_right positive]
         intro gate present
         rcases List.mem_append.mp present with offset | low
         · exact offset_disjoint layout constant observed controlOutside outputOutside gate offset

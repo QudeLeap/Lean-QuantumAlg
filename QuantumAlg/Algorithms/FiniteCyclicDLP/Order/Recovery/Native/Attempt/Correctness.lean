@@ -55,7 +55,7 @@ private lemma preparation_rawSample (P : KnownOrderProblem G)
   cases value : outcome index <;>
     simp only [ClassicalRoutines.FiniteCyclicDLP.RawRecovery.Native.measuredDecodeInput,
       OrderEndpoint.rawSample, CShape.Value.get, CShape.Value.toFin,
-      value, Bool.false_eq_true, if_false, if_true]
+      value, Bool.false_eq_true, ite_false, ite_true]
   all_goals rfl
 
 omit [Fintype G] in

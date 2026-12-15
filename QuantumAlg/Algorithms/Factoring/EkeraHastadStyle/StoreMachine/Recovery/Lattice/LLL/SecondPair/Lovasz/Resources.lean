@@ -40,22 +40,17 @@ def branchTrace (width : Nat) (passes : Bool) : List (Resource.Event model) :=
 private lemma select_events (refs : Refs ctx width)
     (path : (selectInto (model := model) refs).Path) :
     (selectInto (model := model) refs).eventTrace path =
-      if path.1.toBool then [] else LatticeSwap.pointSwapTrace (model := model) width := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change (LatticeSwap.pointSwap (model := model)
-        refs.basis.second refs.basis.third refs.swapScratch).eventTrace path =
-          LatticeSwap.pointSwapTrace (model := model) width
-      exact LatticeSwap.pointSwap_events _ _ _ path
-    · rfl
+      if selectPassed refs path then [] else LatticeSwap.pointSwapTrace (model := model) width := by
+  cases path with
+  | inl _ => rfl
+  | inr path =>
+      exact LatticeSwap.pointSwap_events refs.basis.second refs.basis.third refs.swapScratch path
 
 /-- Every actual branch path emits the independent comparison and selected-exchange formula. -/
 lemma branchInto_events (refs : Refs ctx width)
     (path : (branchInto (model := model) refs).Path) :
     (branchInto (model := model) refs).eventTrace path =
-      branchTrace (model := model) width path.2.1.toBool := by
+      branchTrace (model := model) width (selectPassed refs path.2) := by
   change _ ++ _ = _
   rw [LatticeLovasz.secondLovaszInto_events, select_events]
   rfl
@@ -64,7 +59,7 @@ lemma branchInto_events (refs : Refs ctx width)
 lemma branchInto_resourcePool (refs : Refs ctx width)
     (path : (branchInto (model := model) refs).Path) :
     (branchInto (model := model) refs).resourcePool path =
-      ResourcePool.ofList (branchTrace (model := model) width path.2.1.toBool) := by
+      ResourcePool.ofList (branchTrace (model := model) width (selectPassed refs path.2)) := by
   change ResourcePool.ofList ((branchInto (model := model) refs).eventTrace path) = _
   rw [branchInto_events]
 
@@ -87,14 +82,9 @@ lemma branchInto_eventCount_le (refs : Refs ctx width)
 private lemma select_depth (refs : Refs ctx width)
     (path : (selectInto (model := model) refs).Path) :
     (selectInto (model := model) refs).depth (fun _ => 1) path ≤ 9 := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change 9 ≤ 9
-      omega
-    · change 0 ≤ 9
-      omega
+  cases path with
+  | inl _ => exact Nat.zero_le 9
+  | inr _ => exact Nat.le_refl 9
 
 /-- Unit-duration depth includes the dependence of row exchange on the actual comparison bit. -/
 lemma branchInto_depth_le (refs : Refs ctx width)
@@ -108,14 +98,14 @@ private lemma select_borrowedRestored (refs : Refs ctx width) (Reference : Regis
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (selectInto (model := model) refs).BorrowedRestored Reference state
       ((selectInto (model := model) refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment) _ _ Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact LatticeSwap.pointSwap_borrowedRestored _ _ _ Reference state
-    · exact Circuit.borrowedRestored_id
-        (environment := environment) (model := model) (ctx := ctx) state
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (writeInput refs.lovasz.passes)).toBool)
+    (selectArm (model := model) refs (.bit true)) (selectArm (model := model) refs (.bit false))
+    environment Reference
+    (fun {_} _ current => Circuit.borrowedRestored_id
+      (environment := environment) (model := model) (ctx := ctx) current)
+    (fun {_} _ current => LatticeSwap.pointSwap_borrowedRestored
+      refs.basis.second refs.basis.third refs.swapScratch Reference current) state
 
 /-- The actual comparison and selected arm restore all borrowed-reference correlations. -/
 lemma branchInto_borrowedRestored (refs : Refs ctx width) (Reference : Register)
@@ -131,14 +121,13 @@ private lemma select_visited (refs : Refs ctx width)
     (visited : RuntimeCtx model.kind)
     (present : visited ∈ (selectInto (model := model) refs).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change visited ∈ [ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx] at present
-      simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
-    · change visited ∈ [ctx] at present
+  cases path with
+  | inl _ =>
+      change visited ∈ [ctx] at present
       exact List.mem_singleton.mp present
+  | inr _ =>
+      change visited ∈ [ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx, ctx] at present
+      simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
 
 /-- The complete actual branch visits only the complete original supplied context. -/
 lemma branchInto_visited (refs : Refs ctx width) (path : (branchInto (model := model) refs).Path)

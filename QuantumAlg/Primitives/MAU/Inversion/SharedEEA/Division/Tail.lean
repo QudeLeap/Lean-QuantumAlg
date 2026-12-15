@@ -34,14 +34,14 @@ private lemma coefficient_subtract_inactive {width : Nat} (state : Registers wid
     ArithmeticInstruction.sourceStep .coefficientSubtract state = state := by
   simp only [ArithmeticInstruction.sourceStep, ArithmeticInstruction.sourceEnabled,
     ArithmeticInstruction.sourcePhaseEnabled,
-    first, Bool.false_and, Bool.false_eq_true, if_false]
+    first, Bool.false_and, Bool.false_eq_true, ite_false]
 
 private lemma coefficient_add_inactive {width : Nat} (state : Registers width)
     (first : state.flags.first = false) :
     ArithmeticInstruction.sourceStep .coefficientAdd state = state := by
   simp only [ArithmeticInstruction.sourceStep, ArithmeticInstruction.sourceEnabled,
     ArithmeticInstruction.sourcePhaseEnabled,
-    first, Bool.false_eq_true, if_false]
+    first, Bool.false_eq_true, ite_false]
 
 /-- The actual coefficient block is inactive during division and returns the complete frame. -/
 lemma coefficient_inactive (width : Nat) (state : Registers width)
@@ -61,7 +61,7 @@ lemma post_shift_inactive (width : Nat) (state : Registers width)
     (clean : state.control = false) (first : state.flags.first = false) :
     GuardedShift.step true state = state := by
   rw [GuardedShift.step_eq_source width true state clean, GuardedShift.sourceStep]
-  exact if_neg (by rw [first]; decide)
+  exact ite_eq_right (by rw [first]; decide)
 
 /-- A nonzero actual quotient length disables only the source's zero-quotient phase update. -/
 lemma phase_update_inactive {width : Nat} (state : Registers width)

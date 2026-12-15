@@ -19,6 +19,7 @@ import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Core.Execution.Restart.Admission
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Execution.State.Requirement
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!
 # Independent complete-round ECDLP protocol
@@ -112,7 +113,8 @@ public def roundProblem (I : ECDLPInstance E)
   resources :=
     { events := roundEventBudget I expansion nontrivial
       resident := roundResidentBudget I
-      auxiliary := roundAuxiliaryBudget I }
+      auxiliary := roundAuxiliaryBudget I
+      codeSize := roundSizeLimit I }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (roundEventBudget I expansion nontrivial)
 

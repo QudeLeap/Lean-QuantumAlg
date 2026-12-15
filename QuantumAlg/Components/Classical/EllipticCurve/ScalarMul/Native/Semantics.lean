@@ -8,8 +8,10 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete.Semantics
+import QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 import all QuantumAlg.Core.Execution.Retained.Composition
 
 /-!
@@ -78,26 +80,45 @@ private lemma scalarBitArm_execute (spec : CurveSpec width)
 def scalarSelectedStep (spec : CurveSpec width) (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
     (entry : Store ctx × model.HiddenState) :
-    (Store ctx × model.HiddenState) ×
-      (Circuit.branch bit (scalarBitArm spec point accumulator)).Path :=
-  let value := entry.1.read bit
-  let selected := scalarBitArmStep (environment := environment) spec point accumulator value entry
-  (selected.1, ⟨value, selected.2⟩)
+    (Store ctx × model.HiddenState) × (scalarSelectedCode spec bit point accumulator).Path :=
+  Circuit.conditionalClassicalStep (scalarBitArm spec point accumulator (.bit true))
+    (scalarBitArm spec point accumulator (.bit false))
+    (scalarBitArmStep (environment := environment) spec point accumulator (.bit true))
+    (scalarBitArmStep (environment := environment) spec point accumulator (.bit false))
+    (entry.1.read bit).toBool entry
+
+private lemma scalarSelectedStep_entry (spec : CurveSpec width) (bit : CInputRef ctx .bit)
+    (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
+    (entry : Store ctx × model.HiddenState) :
+    (scalarSelectedStep (environment := environment) spec bit point accumulator entry).1 =
+      (scalarBitArmStep (environment := environment) spec point accumulator
+        (entry.1.read bit) entry).1 := by
+  cases chosen : entry.1.read bit with
+  | bit flag => cases flag <;>
+      simp only [scalarSelectedStep, chosen, CShape.Value.toBool,
+        Circuit.conditionalClassicalStep]
 
 private lemma scalarSelected_execute (spec : CurveSpec width) (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
     (Reference : Register) {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
-    (Circuit.branch bit (scalarBitArm spec point accumulator)).execute environment Reference state =
+    (scalarSelectedCode spec bit point accumulator).execute environment Reference state =
       state.mapClassical (fun entry =>
         let result := scalarSelectedStep (environment := environment) spec bit point accumulator
           (entry.1, entry.2.1)
-        (result.1.1, (result.1.2, (entry.2.2, result.2)))) :=
-  Circuit.execute_branch_mapClassical (environment := environment) bit
-    (scalarBitArm spec point accumulator)
-    (scalarBitArmStep (environment := environment) spec point accumulator)
-    (fun value reference {_} _ initial =>
-      scalarBitArm_execute spec point accumulator value reference initial) Reference state
+        (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
+  refine (Circuit.execute_ifBit_mapClassical environment bit
+    (scalarBitArm spec point accumulator (.bit true))
+    (scalarBitArm spec point accumulator (.bit false))
+    (scalarBitArmStep (environment := environment) spec point accumulator (.bit true))
+    (scalarBitArmStep (environment := environment) spec point accumulator (.bit false))
+    (fun reference {_} _ initial =>
+      scalarBitArm_execute spec point accumulator (.bit true) reference initial)
+    (fun reference {_} _ initial =>
+      scalarBitArm_execute spec point accumulator (.bit false) reference initial)
+    Reference state).trans ?_
+  exact ExecutionState.executionState_mapClassical_congr_decision state _ _
+    (by intro; rfl) _ _
 
 /-- Doubling returns the actual store on which the same slot reads its original bit. -/
 def scalarSlotStep (spec : CurveSpec width)
@@ -108,7 +129,7 @@ def scalarSlotStep (spec : CurveSpec width)
   Circuit.sequenceRecord
     (Add.Native.addInto spec (Add.Native.classifierRead accumulator)
       (Add.Native.classifierRead accumulator) accumulator)
-    (.branch (.vectorGet bits index) (scalarBitArm spec point accumulator))
+    (scalarSelectedCode spec (.vectorGet bits index) point accumulator)
     (Add.Native.addIntoStep (environment := environment) spec (Add.Native.classifierRead
       accumulator)
       (Add.Native.classifierRead accumulator) accumulator)
@@ -127,8 +148,11 @@ lemma scalarSlotStep_store (spec : CurveSpec width)
         (Add.Native.addIntoStep (environment := environment) spec (Add.Native.classifierRead
           accumulator)
           point accumulator doubled).1.1
-      else doubled.1 :=
-  scalarBitArmStep_store spec point accumulator _ _
+      else doubled.1 := by
+  change (scalarSelectedStep (environment := environment) spec (.vectorGet bits index)
+    point accumulator _).1.1 = _
+  rw [scalarSelectedStep_entry]
+  exact scalarBitArmStep_store spec point accumulator _ _
 
 /-- Each literal scalar slot preserves complete quantum-reference blocks and both actual paths. -/
 lemma scalarSlot_execute (spec : CurveSpec width)
@@ -265,8 +289,11 @@ lemma scalarSlotStep_preserves_read (spec : CurveSpec width)
     (observed : CInputRef ctx shape) (separate : accumulator.key ∉ observed.storageKeys) :
     (scalarSlotStep (environment := environment) spec bits point accumulator index
       entry).1.1.read observed =
-      entry.1.read observed :=
-  (scalarBitArmStep_preserves_read spec point accumulator _ _ observed separate).trans
+      entry.1.read observed := by
+  change (scalarSelectedStep (environment := environment) spec (.vectorGet bits index)
+    point accumulator _).1.1.read observed = _
+  rw [scalarSelectedStep_entry]
+  exact (scalarBitArmStep_preserves_read spec point accumulator _ _ observed separate).trans
     (Add.Native.addInto_preserves_read spec _ _ accumulator entry.1 entry.2 observed separate)
 
 /-- All slots retain each original value outside the one actual accumulator. -/

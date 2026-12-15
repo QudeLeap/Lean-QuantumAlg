@@ -59,11 +59,11 @@ lemma corrected_reassemble (remainder divisor shift : Nat) :
   by_cases selected : divisor ≤ remainder / 2 ^ shift
   · have selectedFull := (comparison remainder divisor shift).mp selected
     have scaled := Nat.mul_le_mul_right (2 ^ shift) selected
-    rw [if_pos selected, if_pos selectedFull, Nat.sub_mul]
+    rw [ite_eq_left selected, ite_eq_left selectedFull, Nat.sub_mul]
     omega
   · have rejectedFull : ¬divisor * 2 ^ shift ≤ remainder :=
       fun selectedFull => selected ((comparison remainder divisor shift).mpr selectedFull)
-    rw [if_neg selected, if_neg rejectedFull]
+    rw [ite_eq_right selected, ite_eq_right rejectedFull]
     exact complete
 
 /-- An actual corrected finite high window plus its original low suffix gives full subtraction. -/

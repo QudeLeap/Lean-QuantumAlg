@@ -9,7 +9,7 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Frame
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient
 import all QuantumAlg.Components.Classical.Modular.NativePower.Placement
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
@@ -45,13 +45,13 @@ def seedRow (index : Fin length) : Circuit model ctx ctx :=
     (BitWord.instruction (execution := model) (rowWriteOp frame.arrays.y index frame.baseY))
 
 /-- Actual shared-modulus doubling, with its final two writes made directly into the seed row. -/
-def doubleRow (spec : ModulusSpec width) (source destination : Fin length) :
+def doubleRow (_spec : ModulusSpec width) (source destination : Fin length) :
     Circuit model ctx ctx :=
   let x := rowRead frame.arrays.x source
   let y := rowRead frame.arrays.y source
   Circuit.forRange 15 ![
     Field.Native.Shared.addIntoWord y y modulus frame.work.product,
-    Field.Native.coefficientIntoWord spec p frame.work.inverse,
+    Field.Native.Shared.coefficientIntoWord p modulus frame.work.inverse,
     scopedMultiply x x modulus frame.work.temporary,
     Field.Native.Shared.addIntoWord t t modulus frame.work.product,
     Field.Native.Shared.addIntoWord p t modulus frame.work.product,

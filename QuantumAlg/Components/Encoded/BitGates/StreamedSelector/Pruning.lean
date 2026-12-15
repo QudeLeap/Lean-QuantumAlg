@@ -21,7 +21,7 @@ private lemma pruneAt_of_false (width : Nat) (active : Fin (2 ^ width) → Bool)
     (bounded : offset + 2 ^ remaining ≤ 2 ^ width) :
     SelectorTrie.pruneAt width active remaining offset bounded = .skip remaining := by
   induction remaining generalizing offset with
-  | zero => simp only [SelectorTrie.pruneAt, empty, Bool.false_eq_true, if_false]
+  | zero => simp only [SelectorTrie.pruneAt, empty, Bool.false_eq_true, ite_false]
   | succ remaining ih =>
       rw [SelectorTrie.pruneAt, ih, ih]
       rfl

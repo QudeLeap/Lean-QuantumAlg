@@ -16,6 +16,7 @@ import all QuantumAlg.Primitives.SwapTest.Specification
 import all QuantumAlg.Primitives.SwapTest.Execution
 import all QuantumAlg.Primitives.SwapTest.Probability
 import all QuantumAlg.Primitives.SwapTest.Resources
+import all QuantumAlg.Primitives.SwapTest.Endpoint.Size
 import all QuantumAlg.Primitives.SwapTest.Restoration
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
@@ -46,6 +47,7 @@ internally prepared control. The measured quantum systems remain live.
 and one Z measurement. Unit-duration depth is at most $3n+4$. Resident
 and owned auxiliary space are each at most $2n+1$ qubits and one classical bit.
 Exactly one qubit is newly allocated; no additional work register is needed.
+The complete program has `8 * width + 16` stored syntax nodes.
 **Success.** The stored one outcome has exact probability
 $(1-|\langle\psi|\phi\rangle|^2)/2$. All borrowed/reference correlations
 are restored. The owned input words may change.
@@ -62,13 +64,20 @@ CNOT/Toffoli/CNOT implementation of each controlled bit exchange.
   successLB := fun _ witness => successLB witness.1 witness.2
   states := fun _ _ => []
   resources :=
-    { events := eventBudget width
-      resident := spaceBudget width
-      auxiliary := spaceBudget width }
+    { events := ResourcePool.singleton (model := model) (.preparation (2 : ℕ+)) +
+        (ResourcePool.singleton (model := model) (.gate .singleQubit) 2 +
+          (ResourcePool.singleton (model := model) (.gate .cnot) (2 * width) +
+            ResourcePool.singleton (model := model) (.gate .toffoli) width)) +
+        ResourcePool.singleton (model := model) (.measurement (2 : ℕ+))
+      resident := SpacePool.ofCounts
+        [(.classicalBits, 1), (.quantumSystems 2, 1 + (width + width))]
+      auxiliary := SpacePool.ofCounts
+        [(.classicalBits, 1), (.quantumSystems 2, 1 + (width + width))]
+      codeSize := 8 * width + 16 }
   quantumTimeLimit := 3 * width + 4
 
 /-- One complete native program solves the source problem for every admissible input. -/
-public theorem main (width : Nat) :
+@[entrypoint] public theorem main (width : Nat) :
     ∃ candidate : Algorithm model (pre width) (post width) (.finite 2),
       Algorithm.Solves candidate (problem width) := by
   refine ⟨algorithm width, ?_⟩
@@ -93,12 +102,18 @@ public theorem main (width : Nat) :
   · intro _actual _witness _Reference _input _promised _initialized path _supported
     exact le_of_eq (code_events width path)
   · intro _actual _witness _Reference _input _promised _initialized path _supported
-    exact code_residentSpace width path
+    have bounded := code_residentSpace width path
+    rw [spaceBudget_eq_literal] at bounded
+    exact bounded
   · intro _actual _witness _Reference _input _promised _initialized path _supported
-    exact code_auxiliarySpace width path
+    have bounded := code_auxiliarySpace width path
+    rw [spaceBudget_eq_literal] at bounded
+    exact bounded
   · intro _actual _witness _Reference _input _promised _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact code_depth width path
+  · change (code width).size ≤ 8 * width + 16
+    exact (code_size width).le
 
 end
 

@@ -52,10 +52,10 @@ def step (source : Input N) (parameter : CInputRef ctx (ParameterShape (modulusB
     Store ctx × (code (model := model) source parameter phase cells output).Path :=
   if exceptional : 2 < N ∧ Even N then
     let selected := evenStep (model := model) cells output store
-    (selected.1, by simpa only [code, if_pos exceptional] using selected.2)
+    (selected.1, by simpa only [code, ite_eq_left exceptional] using selected.2)
   else
     let selected := recoveredStep (model := model) source parameter phase cells output store
-    (selected.1, by simpa only [code, if_neg exceptional] using selected.2)
+    (selected.1, by simpa only [code, ite_eq_right exceptional] using selected.2)
 
 /-- Both original modulus branches execute with the exact corresponding native record. -/
 lemma code_execute (source : Input N)
@@ -73,14 +73,14 @@ lemma code_execute (source : Input N)
   by_cases exceptional : 2 < N ∧ Even N
   · have same : code (model := model) source parameter phase cells output = evenModulus (model :=
       model) cells output :=
-      if_pos exceptional
-    simpa only [step, dif_pos exceptional] using
+      ite_eq_left exceptional
+    simpa only [step, dite_eq_left exceptional] using
       execute_code_eq (code (model := model) source parameter phase cells output) (evenModulus
           (model := model) cells output)
         same (evenStep (model := model) cells output) (even_execute cells output) Reference state
   · have same : code (model := model) source parameter phase cells output =
-        recovered (model := model) source parameter phase cells output := if_neg exceptional
-    simpa only [step, dif_neg exceptional] using
+        recovered (model := model) source parameter phase cells output := ite_eq_right exceptional
+    simpa only [step, dite_eq_right exceptional] using
       execute_code_eq (code (model := model) source parameter phase cells output)
         (recovered (model := model) source parameter phase cells output) same
         (recoveredStep (model := model) source parameter phase cells output)
@@ -94,7 +94,7 @@ lemma step_even_store (source : Input N)
     (exceptional : 2 < N ∧ Even N) :
     (step (model := model) source parameter phase cells output store).1 = (evenStep (model :=
         model) cells output store).1 := by
-  simp only [step, dif_pos exceptional]
+  simp only [step, dite_eq_left exceptional]
 
 /-- The real ordinary branch has exactly the already derived stored-input recovery store. -/
 lemma step_recovered_store (source : Input N)
@@ -104,7 +104,7 @@ lemma step_recovered_store (source : Input N)
     (ordinary : ¬ (2 < N ∧ Even N)) :
     (step (model := model) source parameter phase cells output store).1 =
       (recoveredStep (model := model) source parameter phase cells output store).1 := by
-  simp only [step, dif_neg ordinary]
+  simp only [step, dite_eq_right ordinary]
 
 end
 

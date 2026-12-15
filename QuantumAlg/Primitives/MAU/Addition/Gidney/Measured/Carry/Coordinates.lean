@@ -69,14 +69,14 @@ lemma gates_cnot_bound : ∀ {length : Nat} (layout : CarryLayout encoding lengt
   | succ length ih =>
       intro layout constant
       by_cases positive : 0 < length
-      · rw [gates, dif_pos positive]
+      · rw [gates, dite_eq_left positive]
         simp only [List.map_append, List.sum_append]
         have lower := ih layout.lower (constant.setWidth length)
         have descending := (descendingTop_coordinates layout constant positive).1
         have ascending := (ascendingTop_coordinates layout constant positive).1
         have offset := (topOffsetGates_coordinates layout constant).1
         omega
-      · rw [gates, dif_neg positive]
+      · rw [gates, dite_eq_right positive]
         simp only [List.map_append, List.sum_append]
         have offset := (topOffsetGates_coordinates layout constant).1
         have low := (lowGates_coordinates layout constant).1
@@ -93,12 +93,12 @@ lemma gates_x_count : ∀ {length : Nat} (layout : CarryLayout encoding length)
   | succ length ih =>
       intro layout constant
       by_cases positive : 0 < length
-      · rw [gates, dif_pos positive]
+      · rw [gates, dite_eq_left positive]
         simp only [List.map_append, List.sum_append, ih,
           (descendingTop_coordinates layout constant positive).2,
           (ascendingTop_coordinates layout constant positive).2,
           (topOffsetGates_coordinates layout constant).2, Nat.add_zero]
-      · rw [gates, dif_neg positive]
+      · rw [gates, dite_eq_right positive]
         simp only [List.map_append, List.sum_append,
           (topOffsetGates_coordinates layout constant).2,
           (lowGates_coordinates layout constant).2, Nat.add_zero]

@@ -53,10 +53,10 @@ lemma addressLabelAt_val_bitVec (frame : SelectorFrame encoding width)
       rw [read]
       split
       next chosen =>
-        rw [ih, mod_two_pow_succ_bit, if_pos chosen]
+        rw [ih, mod_two_pow_succ_bit, ite_eq_left chosen]
         omega
       next chosen =>
-        rw [ih, mod_two_pow_succ_bit, if_neg chosen]
+        rw [ih, mod_two_pow_succ_bit, ite_eq_right chosen]
         omega
 
 /-- Reading the complete original MSB-first word returns exactly that word's finite value. -/

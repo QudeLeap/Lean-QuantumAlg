@@ -52,18 +52,18 @@ lemma exposedRecoveryValue_original (spec : ModulusSpec width)
         rw [RawRecovery.outputCells_of_outputOf_none spec original outcome]
         rfl
       | some output =>
-        simp only [CShape.Value.toBool, Bool.false_eq_true, if_false, outcome,
+        simp only [CShape.Value.toBool, Bool.false_eq_true, ite_false, outcome,
           encodedRawOutput] at encoded
         cases encoded
     | true =>
       cases outcome : RawRecovery.outputOf spec original with
       | none =>
-        simp only [CShape.Value.toBool, if_true, outcome, encodedRawOutput] at encoded
+        simp only [CShape.Value.toBool, ite_true, outcome, encodedRawOutput] at encoded
         cases encoded
       | some output =>
         have same : recoveryValue left right inverse modulus =
             encodedRecoveryOutput spec output := by
-          simpa only [CShape.Value.toBool, if_true, outcome, encodedRawOutput,
+          simpa only [CShape.Value.toBool, ite_true, outcome, encodedRawOutput,
             CShape.Value.optionSome.injEq] using encoded
         rw [RawRecovery.outputCells_of_outputOf_some spec original output outcome]
         exact congrArg

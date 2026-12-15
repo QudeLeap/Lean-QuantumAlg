@@ -101,12 +101,12 @@ lemma window_source_feed_local_tensor (ports : Ports ctx totalBits active)
       (if (coordinates row).2 = (coordinates column).2 then 1 else 0)
   by_cases localSame : exchangeEquiv ports (coordinates row).1 = (coordinates column).1
   · by_cases savedSame : (coordinates row).2 = (coordinates column).2
-    · simp only [if_pos localSame, if_pos savedSame,
-        if_pos (same.mpr ⟨localSame, savedSame⟩), one_mul]
-    · simp only [if_pos localSame, if_neg savedSame,
-        if_neg (fun equal => savedSame (same.mp equal).2), one_mul]
-  · simp only [if_neg localSame, zero_mul,
-      if_neg (fun equal => localSame (same.mp equal).1)]
+    · simp only [ite_eq_left localSame, ite_eq_left savedSame,
+        ite_eq_left (same.mpr ⟨localSame, savedSame⟩), one_mul]
+    · simp only [ite_eq_left localSame, ite_eq_right savedSame,
+        ite_eq_right (fun equal => savedSame (same.mp equal).2), one_mul]
+  · simp only [ite_eq_right localSame, zero_mul,
+      ite_eq_right (fun equal => localSame (same.mp equal).1)]
 
 /-- A source observation may prepare arbitrary saved coordinates beside the current feed. -/
 def savedPreparation (partition : S.Index ≃ (Qubits active).Index × Rest.Index)

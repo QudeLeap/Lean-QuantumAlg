@@ -138,7 +138,7 @@ lemma physicalIndex_control {width : Nat} (window : Window width) :
       (ArithmeticWindowEncoding.controlBit window).wire.val := by
     rw [ArithmeticWindowFullCoordinates.control_wire]
     omega
-  rw [physicalIndex, operandSlots, if_neg (Nat.not_lt.mpr afterOperands)]
+  rw [physicalIndex, operandSlots, ite_eq_right (Nat.not_lt.mpr afterOperands)]
   exact ArithmeticWindowFullCoordinates.physicalIndex_control window
 
 /-- The arbitrary Iter wire is fixed by orientation and retains its true original address. -/
@@ -147,7 +147,7 @@ lemma physicalIndex_work {width : Nat} (window : Window width) :
   have afterOperands : 2 * window.length ≤ (workBit window).wire.val := by
     rw [ArithmeticWindowFullCoordinates.work_wire]
     omega
-  rw [physicalIndex, operandSlots, if_neg (Nat.not_lt.mpr afterOperands)]
+  rw [physicalIndex, operandSlots, ite_eq_right (Nat.not_lt.mpr afterOperands)]
   exact ArithmeticWindowFullCoordinates.physicalIndex_work window
 
 end

@@ -70,13 +70,31 @@ lemma doubleStore_read_other (spec : ModulusSpec width) (source destination : Fi
 variable {model : ExecutionModel} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
   (frame : CoordinateFrame ctx width length)
 
-/-- The Store in the actual full-history record is exactly this same total finite-word Store. -/
+/-- A genuinely loaded modulus identifies the actual result with the finite-word field Store. -/
 lemma doubleRecord_store (spec : ModulusSpec width) (source destination : Fin length)
-    (environment : model.Environment) (before : Store ctx × model.HiddenState) :
+    (environment : model.Environment) (before : Store ctx × model.HiddenState)
+    (loaded : before.1.read (wordRead frame.modulus) = .unsignedWord spec.extendedWord) :
     (frame.doubleRecord spec source destination environment before).1.1 =
       frame.doubleStore spec source destination before.1 :=
   RowInstruction.rangeRecord_store spec frame.modulus environment 15
-    (frame.instructions source destination) before
+    (frame.instructions source destination) before (by rw [loaded]; rfl)
+
+/-- Complete protected reads survive the actual record without any modulus-value hypothesis. -/
+lemma doubleRecord_read_other (spec : ModulusSpec width) (source destination : Fin length)
+    (environment : model.Environment) (before : Store ctx × model.HiddenState)
+    {shape : CShape} (observed : CInputRef ctx shape)
+    (xFree : frame.x.key ∉ observed.storageKeys) (yFree : frame.y.key ∉ observed.storageKeys)
+    (productFree : frame.work.product.key ∉ observed.storageKeys)
+    (inverseFree : frame.work.inverse.key ∉ observed.storageKeys)
+    (temporaryFree : frame.work.temporary.key ∉ observed.storageKeys)
+    (slopeFree : frame.work.slope.key ∉ observed.storageKeys) :
+    (frame.doubleRecord spec source destination environment before).1.1.read observed =
+      before.1.read observed := by
+  apply RowInstruction.rangeRecord_read_other
+  intro index
+  fin_cases index <;>
+    first | exact xFree | exact yFree | exact productFree | exact inverseFree |
+      exact temporaryFree | exact slopeFree
 
 end
 

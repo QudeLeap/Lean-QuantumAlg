@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Resources
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Query.Footprint
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Space
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
@@ -75,10 +76,9 @@ private lemma selected_resident_le (ctx : RuntimeCtx .quantum) (N : Nat)
     (path : (selected ctx N sameWires parameter).Path) :
     (selected ctx N sameWires parameter).peakResidentSpace path ≤
       (Storage.context ctx N).residentSpace := by
-  rcases path with ⟨value, selectedPath⟩
-  exact (Circuit.peakResidentSpace_unitary (operations := BitWord.model)
-    (classicalOracles := ClassicalOracleModel.empty)
-    (member N ((Storage.quantumWires ctx N).trans sameWires) value) selectedPath).le
+  exact CapacityQuery.code_resident_le
+    (CapacityQuery.originalBankWires ((Storage.quantumWires ctx N).trans sameWires))
+    (.first (Storage.liftInput ctx N parameter)) path
 
 private lemma readouts_resident_le (ctx : RuntimeCtx .quantum) (N : Nat)
     (sameWires : ctx.quantumWires = (layout N).wires)
@@ -252,10 +252,9 @@ private lemma selected_auxiliary_le (ctx : RuntimeCtx .quantum) (N : Nat)
     (path : (selected ctx N sameWires parameter).Path) :
     (selected ctx N sameWires parameter).peakAuxiliarySpace path ≤
       (Storage.context ctx N).auxiliarySpace := by
-  rcases path with ⟨value, selectedPath⟩
-  exact (Circuit.peakAuxiliarySpace_unitary (operations := BitWord.model)
-    (classicalOracles := ClassicalOracleModel.empty)
-    (member N ((Storage.quantumWires ctx N).trans sameWires) value) selectedPath).le
+  exact CapacityQuery.code_auxiliary_le
+    (CapacityQuery.originalBankWires ((Storage.quantumWires ctx N).trans sameWires))
+    (.first (Storage.liftInput ctx N parameter)) path
 
 private lemma readouts_auxiliary_le (ctx : RuntimeCtx .quantum) (N : Nat)
     (sameWires : ctx.quantumWires = (layout N).wires)

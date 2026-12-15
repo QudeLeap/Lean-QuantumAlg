@@ -12,7 +12,7 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 /-!
 # QSVT polynomial pairs
 
-Stage module for QSVT phase-certificate and completed pair handoff data.
+Boundedness, parity and phase certificates for polynomial pairs used by QSVT.
 -/
 
 section

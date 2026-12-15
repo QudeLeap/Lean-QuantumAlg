@@ -69,7 +69,7 @@ private lemma selector_inactive (width : Nat) (selected : Key width) (state : Re
   unfold SelectionSwap.step
   split
   · simp only [SelectionSwap.selectedStep, clean, Bool.false_xor, inactive,
-      Bool.false_eq_true, if_false]
+      Bool.false_eq_true, ite_false]
   · rfl
 
 private lemma fold_inactive (width : Nat) (indices : List (Key width))
@@ -93,7 +93,7 @@ private lemma fold_once (width : Nat) (indices : List (Key width)) :
   induction indices with
   | nil =>
       intro state _clean _unique
-      simp only [List.foldl_nil, List.not_mem_nil, if_false]
+      simp only [List.foldl_nil, List.not_mem_nil, ite_false]
   | cons selected rest ih =>
       intro state clean unique
       rw [List.foldl_cons]
@@ -109,7 +109,7 @@ private lemma fold_once (width : Nat) (indices : List (Key width)) :
           subst other
           exact unique.notMem present
         rw [fold_inactive width rest _ ((SelectionSwap.step_control width _ state).trans clean)
-          inactive, if_pos List.mem_cons_self]
+          inactive, ite_eq_left List.mem_cons_self]
       · rw [selector_inactive width selected state clean
           (condition_false_of_ne width selected state same), ih state clean unique.tail]
         simp only [List.mem_cons, Ne.symm same, false_or]
@@ -140,7 +140,7 @@ lemma gates_step (width : Nat) (state : Registers width) :
 lemma step_prepared (width : Nat) (state : Registers width) (clean : state.control = false) :
     step width state = SelectionSwap.step width (readKey state) state := by
   have actual := fold_once width (keys width) state clean (keys_nodup width)
-  rw [if_pos (key_mem width (readKey state))] at actual
+  rw [ite_eq_left (key_mem width (readKey state))] at actual
   exact actual
 
 private lemma own_condition (width : Nat) (state : Registers width) :

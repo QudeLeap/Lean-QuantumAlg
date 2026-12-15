@@ -44,10 +44,10 @@ public lemma projected_complete_execution (N : Nat) {L : Nat} {P : Polynomial �
             singularValuePolynomial right L (realPolynomialToComplex P)
               (projectedUnitaryBlock left right U) ∧
           word.binaryMatrix (ProjectedSignal.interpretation U left right) = V := by
-  obtain ⟨word, semantic, cost, depth⟩ :=
-    Execution.Selected.exists_projected_target_execution N source
+  obtain ⟨word, semantic, cost, depth, staticSize⟩ :=
+    Execution.Selected.exists_projected_target_execution_with_size N source
   refine ⟨word, word_solves N source word (fun U left right => (semantic U left right).1)
-    cost depth, cost, ?_⟩
+    cost depth staticSize, cost, ?_⟩
   intro U left right
   exact ⟨word.binaryMatrix (ProjectedSignal.interpretation U left right),
     (semantic U left right).2, rfl⟩

@@ -35,31 +35,20 @@ lemma dispatch_selectedTrace (classifier : Classifier ctx width)
         (arms selected).eventDepth armPath ∧
       (dispatch (model := model) classifier arms).visitedContexts path =
         (arms selected).visitedContexts armPath := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit flag =>
-    cases flag
-    · rcases path with ⟨value, path⟩
-      cases value with
-      | bit flag =>
-        cases flag
-        · rcases path with ⟨value, path⟩
-          cases value with
-          | bit flag =>
-            cases flag
-            · exact ⟨.generic, path, rfl, rfl, rfl⟩
-            · rcases path with ⟨value, path⟩
-              cases value with
-              | bit flag =>
-                cases flag
-                · exact ⟨.vertical, path, rfl, rfl, rfl⟩
-                · rcases path with ⟨value, path⟩
-                  cases value with
-                  | bit flag =>
-                    cases flag
-                    · exact ⟨.doubling, path, rfl, rfl, rfl⟩
-                    · exact ⟨.vertical, path, rfl, rfl, rfl⟩
-        · exact ⟨.rightInfinity, path, rfl, rfl, rfl⟩
-    · exact ⟨.leftInfinity, path, rfl, rfl, rfl⟩
+  cases path with
+  | inl selectedPath => exact ⟨.leftInfinity, selectedPath, rfl, rfl, rfl⟩
+  | inr remaining =>
+      cases remaining with
+      | inl selectedPath => exact ⟨.rightInfinity, selectedPath, rfl, rfl, rfl⟩
+      | inr remaining =>
+          cases remaining with
+          | inr selectedPath => exact ⟨.generic, selectedPath, rfl, rfl, rfl⟩
+          | inl remaining =>
+              cases remaining with
+              | inr selectedPath => exact ⟨.vertical, selectedPath, rfl, rfl, rfl⟩
+              | inl remaining =>
+                  cases remaining with
+                  | inr selectedPath => exact ⟨.doubling, selectedPath, rfl, rfl, rfl⟩
+                  | inl selectedPath => exact ⟨.vertical, selectedPath, rfl, rfl, rfl⟩
 
 end QuantumAlg.ClassicalRoutines.EllipticCurve.Add.Native

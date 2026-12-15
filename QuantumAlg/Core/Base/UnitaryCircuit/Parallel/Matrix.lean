@@ -262,7 +262,7 @@ public lemma parallel_matrix
   rw [Fintype.sum_prod_type]
   simp only [summand, rightEntryPair, leftEntryPair,
     mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   exact mul_comm
     ((right.matrix environment)
       (parallelBasisEquiv leftPlacement rightPlacement partition row).2

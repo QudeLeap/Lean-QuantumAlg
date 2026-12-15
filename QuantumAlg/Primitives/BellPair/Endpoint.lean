@@ -8,6 +8,8 @@ module
 
 public import QuantumAlg.Primitives.BellPair.Endpoint.Execution
 import all QuantumAlg.Primitives.BellPair.Endpoint.Execution
+import QuantumAlg.Primitives.BellPair.Endpoint.Size
+import all QuantumAlg.Core.Execution.Circuit.Size
 
 public import QuantumAlg.Core.Algorithm
 public import QuantumAlg.Primitives.BellPair.Construction
@@ -88,12 +90,13 @@ example [dW19, qcnotes.tex:1036].
   resources :=
     { events := ResourcePool.singleton (model := model) (.gate .singleQubit) +
         ResourcePool.singleton (model := model) (.gate .cnot)
-      resident := spaceBudget
-      auxiliary := spaceBudget }
+      resident := SpacePool.ofCounts [(.quantumSystems 2, 2)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, 2)]
+      codeSize := 5 }
   quantumTimeLimit := 2
 
 /-- The actual complete execution prepares the independent Bell state within its native bounds. -/
-public theorem main :
+@[entrypoint] public theorem main :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate problem := by
   refine ⟨algorithm, ?_⟩
   constructor
@@ -112,12 +115,17 @@ public theorem main :
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
     exact le_of_eq (actual_events path)
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
+    change _ ≤ SpacePool.ofCounts [(.quantumSystems 2, 2)]
+    rw [literalSpaceBudget]
     exact actual_resident path
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
+    change _ ≤ SpacePool.ofCounts [(.quantumSystems 2, 2)]
+    rw [literalSpaceBudget]
     exact actual_auxiliary path
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact actual_depth path
+  · exact le_of_eq algorithm_codeSize
 
 end
 

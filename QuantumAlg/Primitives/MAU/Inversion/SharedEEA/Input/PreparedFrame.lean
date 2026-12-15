@@ -69,13 +69,13 @@ private lemma prepared_get_auxiliary (modulus : Nat)
       apply Fin.ext
       change (if bit.wire.val < prefixWidth modulus.size then bit.wire.val
         else modulus.size + bit.wire.val) = bit.wire.val
-      rw [if_pos beforeInput]
+      rw [ite_eq_left beforeInput]
     · refine ⟨⟨bit.wire.val - modulus.size, by omega⟩, ?_⟩
       apply Fin.ext
       change (if bit.wire.val - modulus.size < prefixWidth modulus.size
         then bit.wire.val - modulus.size
         else modulus.size + (bit.wire.val - modulus.size)) = bit.wire.val
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       omega
   have actual := basisEquiv_prepared_auxiliary modulus old index
   rw [position] at actual

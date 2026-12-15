@@ -45,7 +45,7 @@ def nativeTrace (shortWidth : Nat) (positive taken : Bool) : List (Resource.Even
 /-- The exact native trace contains the check path and selected selector arm in order. -/
 lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).eventTrace path =
-      nativeTrace shortWidth path.1.2.1.toBool path.2.2.1.toBool := by
+      nativeTrace shortWidth path.1.2.isLeft path.2.2.isLeft := by
   change (QuadraticCandidateCheck.into refs.check).eventTrace path.1 ++
     (FirstAccepted.circuit (selectionInputs refs) refs.selection).eventTrace path.2 = _
   rw [QuadraticCandidateCheck.into_events, FirstAccepted.firstAccepted_eventTrace]
@@ -54,7 +54,7 @@ lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
 /-- Actual native multiplicities are those of the same independently described trace. -/
 lemma into_resourcePool (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).resourcePool path =
-      ResourcePool.ofList (nativeTrace shortWidth path.1.2.1.toBool path.2.2.1.toBool) :=
+      ResourcePool.ofList (nativeTrace shortWidth path.1.2.isLeft path.2.2.isLeft) :=
   congrArg ResourcePool.ofList (into_events refs path)
 
 /-- Every actual path satisfies the sum of the original independent component budgets. -/
@@ -69,15 +69,15 @@ lemma into_pool_le (refs : Refs ctx shortWidth) (path : (into refs).Path) :
 /-- Exact native operation count keeps both actual branch choices. -/
 lemma into_eventCount (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     ((into refs).eventTrace path).length =
-      (if path.1.2.1.toBool then 6 else 2) + (if path.2.2.1.toBool then 4 else 2) := by
+      (if path.1.2.isLeft then 6 else 2) + (if path.2.2.isLeft then 4 else 2) := by
   rw [into_events]
   unfold nativeTrace QuadraticCandidateCheck.nativeTrace
-  cases path.1.2.1.toBool <;> cases path.2.2.1.toBool <;> rfl
+  cases path.1.2.isLeft <;> cases path.2.2.isLeft <;> rfl
 
 /-- Unit-duration depth charges the check before the selector's decision and optional copies. -/
 lemma into_depth (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).depth (fun _ => 1) path =
-      (if path.1.2.1.toBool then 6 else 2) + (if path.2.2.1.toBool then 4 else 2) := by
+      (if path.1.2.isLeft then 6 else 2) + (if path.2.2.isLeft then 4 else 2) := by
   change (QuadraticCandidateCheck.into refs.check).depth (fun _ => 1) path.1 +
     (FirstAccepted.circuit (selectionInputs refs) refs.selection).depth (fun _ => 1) path.2 = _
   rw [QuadraticCandidateCheck.into_depth, FirstAccepted.firstAccepted_unit_depth]

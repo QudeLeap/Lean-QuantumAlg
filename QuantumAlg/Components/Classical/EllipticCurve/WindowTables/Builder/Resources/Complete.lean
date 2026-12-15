@@ -37,10 +37,10 @@ lemma prepareSeed_eventCount_le (spec : ModulusSpec width) (level : Fin window) 
         seedBudget width level.val := by
   unfold prepareSeed seedBudget
   by_cases first : level.val = 0
-  · rw [if_pos first, if_pos first]
+  · rw [ite_eq_left first, ite_eq_left first]
     intro path
     exact (frame.seedRow_eventCount _ path).le
-  · rw [if_neg first, if_neg first]
+  · rw [ite_eq_right first, ite_eq_right first]
     exact frame.doubleRow_eventCount_le spec _ _
 
 /-- Each actual binary layer pays its seed, denominator pass, shared inverse and extensions. -/

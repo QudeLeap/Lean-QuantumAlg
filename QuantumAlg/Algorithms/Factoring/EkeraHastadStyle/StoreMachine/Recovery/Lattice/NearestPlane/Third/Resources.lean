@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Third
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Restoration
@@ -80,8 +82,12 @@ lemma thirdNormalizeInto_events (refs : Refs ctx width)
     (path : (thirdNormalizeInto refs).Path) :
     (thirdNormalizeInto refs).eventTrace path =
       let divided := path.2.2.1
-      normalizationTrace width path.1.2.1.toBool path.2.1.1.toBool
-        divided.1.1.2.1.toBool divided.2.1.2.1.1.toBool divided.2.2.2.2.1.toBool := by
+      normalizationTrace width
+        (magnitudeNegative (writeInput refs.denominator) (writeInput refs.division.negative)
+          refs.denominatorMagnitude path.1.2) (numeratorSignNegative refs path.2.1)
+        (RoundedDiv.bodyMagnitudeNegative refs.division divided)
+        (RoundedDiv.bodyCorrectionNegative refs.division divided)
+        (RoundedDiv.bodyRestoreNegative refs.division divided) := by
   rcases path with ⟨normalizationPath, signPath, divisionPath, reductionPath⟩
   change _ ++ (_ ++ (_ ++ _)) = _
   rw [normalizeMagnitude_events, numeratorSignInto_events, RoundedDiv.body_events,
@@ -93,8 +99,12 @@ lemma thirdInto_events (refs : Refs ctx width) (path : (thirdInto refs).Path) :
     (thirdInto refs).eventTrace path =
       let suffix := path.2
       let divided := suffix.2.2.1
-      phaseTrace width suffix.1.2.1.toBool suffix.2.1.1.toBool
-        divided.1.1.2.1.toBool divided.2.1.2.1.1.toBool divided.2.2.2.2.1.toBool := by
+      phaseTrace width
+        (magnitudeNegative (writeInput refs.denominator) (writeInput refs.division.negative)
+          refs.denominatorMagnitude suffix.1.2) (numeratorSignNegative refs suffix.2.1)
+        (RoundedDiv.bodyMagnitudeNegative refs.division divided)
+        (RoundedDiv.bodyCorrectionNegative refs.division divided)
+        (RoundedDiv.bodyRestoreNegative refs.division divided) := by
   change _ ++ _ = _
   rw [thirdMetricPrefixInto_events, thirdNormalizeInto_events]
   rfl
@@ -104,8 +114,12 @@ lemma thirdInto_resourcePool (refs : Refs ctx width) (path : (thirdInto refs).Pa
     (thirdInto refs).resourcePool path =
       let suffix := path.2
       let divided := suffix.2.2.1
-      ResourcePool.ofList (phaseTrace width suffix.1.2.1.toBool suffix.2.1.1.toBool
-        divided.1.1.2.1.toBool divided.2.1.2.1.1.toBool divided.2.2.2.2.1.toBool) := by
+      ResourcePool.ofList (phaseTrace width
+        (magnitudeNegative (writeInput refs.denominator) (writeInput refs.division.negative)
+          refs.denominatorMagnitude suffix.1.2) (numeratorSignNegative refs suffix.2.1)
+        (RoundedDiv.bodyMagnitudeNegative refs.division divided)
+        (RoundedDiv.bodyCorrectionNegative refs.division divided)
+        (RoundedDiv.bodyRestoreNegative refs.division divided)) := by
   change ResourcePool.ofList ((thirdInto refs).eventTrace path) = _
   rw [thirdInto_events]
 

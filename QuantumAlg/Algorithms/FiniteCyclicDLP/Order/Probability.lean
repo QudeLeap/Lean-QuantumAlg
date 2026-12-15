@@ -68,9 +68,9 @@ lemma postOracleVec_apply_selectedTail
       else 0 := by
   classical
   rw [OrderBornBridge.postOracleVec_support]
-  simp only [right.isLt, if_true]
+  simp only [right.isLt, ite_true]
   by_cases hleft : left.val < P.order
-  · simp only [hleft, if_true]
+  · simp only [hleft, ite_true]
     have htail :
         selectedTail P k =
             P.toSourceScope.oracleMultiplier left.val right.val ↔
@@ -187,11 +187,13 @@ lemma circuitAmplitude_selectedTail_eq_sum
       FiniteCyclicDLP.Probability.sum_fin_fourierModulus_if_sourceRange P
         (FiniteCyclicDLP.Probability.selectedFiberTerm input left right k)
 
-/-- The selected native amplitude has norm at least `1/(2q)`. -/
-lemma one_div_two_fourierModulus_le_norm_circuitAmplitude_selected
+private lemma selected_amplitude_norm_of_fibre_bound
     (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order)
-    (unit : (ZMod P.order)ˣ) (tail : Fin P.order) :
-    1 / (2 * (fourierModulus P : ℝ)) ≤
+    (unit : (ZMod P.order)ˣ) (tail : Fin P.order)
+    (coefficient : ℝ)
+    (fibreBound : (P.order : ℝ) * coefficient ≤
+      ‖∑ b : Fin P.order, FiniteCyclicDLP.Probability.selectedFiberPhase P input unit tail b‖) :
+    coefficient / (fourierModulus P : ℝ) ≤
       ‖OrderBornBridge.circuitAmplitude P expansion
         (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
         (FiniteCyclicDLP.Probability.selectedIndex P
@@ -234,19 +236,99 @@ lemma one_div_two_fourierModulus_le_norm_circuitAmplitude_selected
     norm_num [fourierModulus, Nat.cast_pow]
   rw [hscale]
   calc
-    1 / (2 * (fourierModulus P : ℝ)) =
+    coefficient / (fourierModulus P : ℝ) =
         (((fourierModulus P : ℝ) * (P.order : ℝ))⁻¹) *
-          ((P.order : ℝ) / 2) := by
+          ((P.order : ℝ) * coefficient) := by
       have horder : (0 : ℝ) < P.order := by exact_mod_cast P.order_pos
+      have hmodulus : (0 : ℝ) < fourierModulus P := by unfold fourierModulus; positivity
       field_simp
     _ ≤ (((fourierModulus P : ℝ) * (P.order : ℝ))⁻¹) *
         ‖∑ sourceRight : Fin P.order,
           FiniteCyclicDLP.Probability.selectedFiberPhase P input unit tail
             sourceRight‖ := by
-      exact mul_le_mul_of_nonneg_left
-        (FiniteCyclicDLP.Probability.half_order_le_norm_sum_selectedFiberPhase
-          P input unit tail)
-        (by positivity)
+      exact mul_le_mul_of_nonneg_left fibreBound (by positivity)
+
+/-- The selected native amplitude has norm at least `1/(2q)`. -/
+lemma one_div_two_fourierModulus_le_norm_circuitAmplitude_selected
+    (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order)
+    (unit : (ZMod P.order)ˣ) (tail : Fin P.order) :
+    1 / (2 * (fourierModulus P : ℝ)) ≤
+      ‖OrderBornBridge.circuitAmplitude P expansion
+        (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
+        (FiniteCyclicDLP.Probability.selectedIndex P
+          (-input.secret * (unit : ZMod P.order)))
+        (selectedTail P tail)‖ := by
+  have bound := FiniteCyclicDLP.Probability.half_order_le_norm_sum_selectedFiberPhase
+    P input unit tail
+  have scaled := selected_amplitude_norm_of_fibre_bound input expansion unit tail
+    (1 / 2) (by simpa only [div_eq_mul_inv, one_mul] using bound)
+  simpa only [div_div] using scaled
+
+private lemma selected_pointwise_le_born_of_tail
+    (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order)
+    (unit : (ZMod P.order)ˣ) (floor : ENNReal)
+    (htail : ∀ tail : Fin P.order,
+      floor ≤ ENNReal.ofReal
+        (‖OrderBornBridge.circuitAmplitude P expansion
+          (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
+          (FiniteCyclicDLP.Probability.selectedIndex P
+            (-input.secret * (unit : ZMod P.order)))
+          (selectedTail P tail)‖ ^ 2)) :
+    P.order • floor ≤
+      (OrderBornBridge.outcomePMF P expansion)
+        (FiniteCyclicDLP.Probability.selectedOutcome P input unit) := by
+  classical
+  have selectedEq :
+      FiniteCyclicDLP.Probability.selectedOutcome P input unit =
+        OrderBornBridge.measurementOutcome P
+          (prodEquiv
+            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order),
+              FiniteCyclicDLP.Probability.selectedIndex P
+                (-input.secret * (unit : ZMod P.order)))) := by
+    unfold FiniteCyclicDLP.Probability.selectedOutcome
+      Canonical.Probability.selectedRawOutcome
+    exact (OrderBornBridge.measurementOutcome_eq_source P _).symm
+  rw [selectedEq]
+  change
+    P.order • floor ≤
+      (OrderBornBridge.outcomePMF P expansion)
+        (OrderBornBridge.measurementOutcome P
+          (prodEquiv
+            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order),
+              FiniteCyclicDLP.Probability.selectedIndex P
+                (-input.secret * (unit : ZMod P.order)))))
+  rw [OrderBornBridge.bornOutcomeProbability_eq_groupMarginal]
+  calc
+    -- [E23, arxiv-v5.tex:233-255] sums the probability over every tail.
+    P.order • floor =
+        ∑ tail : Fin P.order,
+          floor := by simp
+    _ ≤ ∑ tail : Fin P.order,
+        ENNReal.ofReal
+          (‖OrderBornBridge.circuitAmplitude P expansion
+            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
+            (FiniteCyclicDLP.Probability.selectedIndex P
+              (-input.secret * (unit : ZMod P.order)))
+            (selectedTail P tail)‖ ^ 2) :=
+      Finset.sum_le_sum fun tail _ => htail tail
+    _ = (Finset.univ.image (selectedTail P)).sum
+        (fun tail =>
+          ENNReal.ofReal
+            (‖OrderBornBridge.circuitAmplitude P expansion
+              (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
+              (FiniteCyclicDLP.Probability.selectedIndex P
+                (-input.secret * (unit : ZMod P.order))) tail‖ ^ 2)) := by
+      rw [Finset.sum_image (selectedTail_injective P).injOn]
+    _ ≤ ∑ tail : G,
+        ENNReal.ofReal
+          (‖OrderBornBridge.circuitAmplitude P expansion
+            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
+            (FiniteCyclicDLP.Probability.selectedIndex P
+              (-input.secret * (unit : ZMod P.order))) tail‖ ^ 2) := by
+      refine Finset.sum_le_sum_of_subset_of_nonneg
+        (by intro tail _; simp) ?_
+      intro tail _ _
+      exact bot_le
 
 /-- Every selected recoverable outcome has the existing pointwise floor in
 the actual native terminal Born distribution. -/
@@ -289,81 +371,27 @@ lemma selectedOutcomePointwiseLowerBound_le_bornProbability
     unfold FiniteCyclicDLP.Probability.selectedTailPointwiseLowerBound
       Canonical.Probability.selectedTailPointwiseLowerBound
     exact ENNReal.ofReal_le_ofReal hsquare
-  unfold FiniteCyclicDLP.Probability.selectedOutcomePointwiseLowerBound
-    Canonical.Probability.selectedRawOutcomePointwiseLowerBound
-  have selectedEq :
-      FiniteCyclicDLP.Probability.selectedOutcome P input unit =
-        OrderBornBridge.measurementOutcome P
-          (prodEquiv
-            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order),
-              FiniteCyclicDLP.Probability.selectedIndex P
-                (-input.secret * (unit : ZMod P.order)))) := by
-    unfold FiniteCyclicDLP.Probability.selectedOutcome
-      Canonical.Probability.selectedRawOutcome
-    exact (OrderBornBridge.measurementOutcome_eq_source P _).symm
-  rw [selectedEq]
-  change
-    P.order • Canonical.Probability.selectedTailPointwiseLowerBound P ≤
-      (OrderBornBridge.outcomePMF P expansion)
-        (OrderBornBridge.measurementOutcome P
-          (prodEquiv
-            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order),
-              FiniteCyclicDLP.Probability.selectedIndex P
-                (-input.secret * (unit : ZMod P.order)))))
-  rw [OrderBornBridge.bornOutcomeProbability_eq_groupMarginal]
-  calc
-    -- [E23, arxiv-v5.tex:233-255] sums the probability over every tail.
-    P.order • FiniteCyclicDLP.Probability.selectedTailPointwiseLowerBound P =
-        ∑ tail : Fin P.order,
-          FiniteCyclicDLP.Probability.selectedTailPointwiseLowerBound P := by simp
-    _ ≤ ∑ tail : Fin P.order,
-        ENNReal.ofReal
-          (‖OrderBornBridge.circuitAmplitude P expansion
-            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
-            (FiniteCyclicDLP.Probability.selectedIndex P
-              (-input.secret * (unit : ZMod P.order)))
-            (selectedTail P tail)‖ ^ 2) :=
-      Finset.sum_le_sum fun tail _ => htail tail
-    _ = (Finset.univ.image (selectedTail P)).sum
-        (fun tail =>
-          ENNReal.ofReal
-            (‖OrderBornBridge.circuitAmplitude P expansion
-              (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
-              (FiniteCyclicDLP.Probability.selectedIndex P
-                (-input.secret * (unit : ZMod P.order))) tail‖ ^ 2)) := by
-      rw [Finset.sum_image (selectedTail_injective P).injOn]
-    _ ≤ ∑ tail : G,
-        ENNReal.ofReal
-          (‖OrderBornBridge.circuitAmplitude P expansion
-            (FiniteCyclicDLP.Probability.selectedIndex P (unit : ZMod P.order))
-            (FiniteCyclicDLP.Probability.selectedIndex P
-              (-input.secret * (unit : ZMod P.order))) tail‖ ^ 2) := by
-      refine Finset.sum_le_sum_of_subset_of_nonneg
-        (by intro tail _; simp) ?_
-      intro tail _ _
-      exact bot_le
+  exact selected_pointwise_le_born_of_tail input expansion unit _ htail
 
-/-- The summed selected-family floor lies below the mass of that exact finite
-family in the actual native terminal Born distribution. -/
-public lemma selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
-    (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order) :
-    FiniteCyclicDLP.Probability.selectedOutcomeFamilyLowerBound P ≤
+
+private lemma selected_family_le_born_of_pointwise
+    (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order)
+    [NeZero P.order] (floor : ENNReal)
+    (pointwise : ∀ unit : (ZMod P.order)ˣ,
+      floor ≤ (OrderBornBridge.outcomePMF P expansion)
+        (FiniteCyclicDLP.Probability.selectedOutcome P input unit)) :
+    Fintype.card (ZMod P.order)ˣ • floor ≤
       (OrderBornBridge.outcomePMF P expansion).toOuterMeasure
         {outcome |
           outcome ∈ FiniteCyclicDLP.Probability.selectedOutcomeFamily P input} := by
   classical
-  let _ : NeZero P.order := ⟨P.order_ne_zero⟩
   let distribution := (OrderBornBridge.outcomePMF P expansion)
   calc
-    FiniteCyclicDLP.Probability.selectedOutcomeFamilyLowerBound P =
-        ∑ _unit : (ZMod P.order)ˣ,
-          FiniteCyclicDLP.Probability.selectedOutcomePointwiseLowerBound P := by
-      simp [FiniteCyclicDLP.Probability.selectedOutcomeFamilyLowerBound,
-        Canonical.Probability.selectedRawOutcomeFamilyLowerBound]
+    Fintype.card (ZMod P.order)ˣ • floor =
+        ∑ _unit : (ZMod P.order)ˣ, floor := by simp
     _ ≤ ∑ unit : (ZMod P.order)ˣ,
         distribution (FiniteCyclicDLP.Probability.selectedOutcome P input unit) := by
-      exact Finset.sum_le_sum fun unit _ =>
-        selectedOutcomePointwiseLowerBound_le_bornProbability input expansion unit
+      exact Finset.sum_le_sum fun unit _ => pointwise unit
     _ = (FiniteCyclicDLP.Probability.selectedOutcomeFamily P input).sum
         distribution := by
       change (∑ unit : (ZMod P.order)ˣ,
@@ -405,6 +433,53 @@ public lemma selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
             outcome ∈ FiniteCyclicDLP.Probability.selectedOutcomeFamily P input}
       symm
       exact PMF.toOuterMeasure_apply_fintype distribution _
+
+/-- The summed selected-family floor lies below the mass of the exact finite family. -/
+public lemma selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
+    (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order) :
+    FiniteCyclicDLP.Probability.selectedOutcomeFamilyLowerBound P ≤
+      (OrderBornBridge.outcomePMF P expansion).toOuterMeasure
+        {outcome | outcome ∈ FiniteCyclicDLP.Probability.selectedOutcomeFamily P input} := by
+  let _ : NeZero P.order := ⟨P.order_ne_zero⟩
+  exact selected_family_le_born_of_pointwise input expansion _
+    (selectedOutcomePointwiseLowerBound_le_bornProbability input expansion)
+
+/-- The centered phase bound triples the old floor on the same selected family. -/
+public lemma three_smul_selectedOutcomeFamilyLowerBound_le_bornSelectedProbability
+    (input : FiniteCyclicDLP.Input P) (expansion : OrderExpansion P.order) :
+    3 • FiniteCyclicDLP.Probability.selectedOutcomeFamilyLowerBound P ≤
+      (OrderBornBridge.outcomePMF P expansion).toOuterMeasure
+        {outcome | outcome ∈ FiniteCyclicDLP.Probability.selectedOutcomeFamily P input} := by
+  let _ : NeZero P.order := ⟨P.order_ne_zero⟩
+  let floor := FiniteCyclicDLP.Probability.selectedTailPointwiseLowerBound P
+  have pointwise (unit : (ZMod P.order)ˣ) :
+      P.order • (3 • floor) ≤ (OrderBornBridge.outcomePMF P expansion)
+        (FiniteCyclicDLP.Probability.selectedOutcome P input unit) := by
+    apply selected_pointwise_le_born_of_tail input expansion unit
+    intro tail
+    have bound := Canonical.Probability.centered_order_le_norm_sum_selectedFiberPhase
+      P input unit tail
+    have amplitude := selected_amplitude_norm_of_fibre_bound input expansion unit tail
+      (Real.sqrt 3 / 2) bound
+    have coefficient_nonneg : 0 ≤ (Real.sqrt 3 / 2) / (fourierModulus P : ℝ) := by
+      positivity
+    have square := (sq_le_sq₀ coefficient_nonneg (norm_nonneg _)).2 amplitude
+    have square_coefficient :
+        ((Real.sqrt 3 / 2) / (fourierModulus P : ℝ)) ^ 2 =
+          3 * (1 / (4 * (fourierModulus P : ℝ) ^ 2)) := by
+      rw [div_pow, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+      ring
+    rw [square_coefficient] at square
+    change 3 • ENNReal.ofReal (1 / (4 * (fourierModulus P : ℝ) ^ 2)) ≤ _
+    rw [← ENNReal.ofReal_nsmul]
+    apply ENNReal.ofReal_le_ofReal
+    simpa only [nsmul_eq_mul, Nat.cast_ofNat] using square
+  have lower := selected_family_le_born_of_pointwise input expansion _ pointwise
+  simpa only [floor, FiniteCyclicDLP.Probability.selectedOutcomeFamilyLowerBound,
+    Canonical.Probability.selectedRawOutcomeFamilyLowerBound,
+    Canonical.Probability.selectedRawOutcomePointwiseLowerBound, nsmul_eq_mul,
+    mul_left_comm, mul_assoc, mul_comm] using lower
+
 
 end OrderProbability
 end FiniteCyclicDLP

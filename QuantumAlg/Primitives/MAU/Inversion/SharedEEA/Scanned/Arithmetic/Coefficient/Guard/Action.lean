@@ -43,14 +43,14 @@ lemma step_pool (width : Nat) (signed : Bool) (state : Data width) :
 lemma toggle_inactive (width : Nat) (signed : Bool) (state : Data width)
     (inactive : ArithmeticGuard.coefficientEnabled width signed state ≠ true) :
     ArithmeticGuard.coefficientToggleStep width signed state = state :=
-  if_neg inactive
+  ite_eq_right inactive
 
 /-- A successful actual semantic guard toggles exactly the original existing Ctrl bit. -/
 lemma toggle_active (width : Nat) (signed : Bool) (state : Data width)
     (active : ArithmeticGuard.coefficientEnabled width signed state = true) :
     ArithmeticGuard.coefficientToggleStep width signed state =
       (ArithmeticGuard.flag width 4).flip state :=
-  if_pos active
+  ite_eq_left active
 
 /-- After the corresponding original body, the same complete guard restores original Ctrl. -/
 lemma toggle_body_toggle (width : Nat) (signed : Bool)

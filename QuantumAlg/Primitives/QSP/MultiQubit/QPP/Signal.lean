@@ -366,13 +366,13 @@ lemma QPP.qppAlternatingStep_eigenstate_reductionVec
     exact UnitaryOperator.one_applyVec _
   rw [hunit]
   by_cases hj : j % 2 = 0
-  · rw [if_pos hj, qppAlternatingOracleGate_matrix_of_even U hj]
+  · rw [ite_eq_left hj, qppAlternatingOracleGate_matrix_of_even U hj]
     exact QPP.controlledOnZero_conjTranspose_apply_eigenstate_phaseVec
       U u θ hu
       (HilbertOperator.applyVec
         ((rotYOp p.1 : HilbertOperator (Qubits 1)) *
           (rotZStdOp p.2 : HilbertOperator (Qubits 1))) ψ)
-  · rw [if_neg hj, qppAlternatingOracleGate_matrix_of_odd U hj]
+  · rw [ite_eq_right hj, qppAlternatingOracleGate_matrix_of_odd U hj]
     exact controlled_apply_eigenstate_phaseVec U u θ hu
       (HilbertOperator.applyVec
         ((rotYOp p.1 : HilbertOperator (Qubits 1)) *
@@ -412,7 +412,7 @@ lemma QPP.qppAlternatingSignalStep_applyVec_eq_scalar_yzzyz_step
               (rotZStdOp p.2 : HilbertOperator (Qubits 1)))) ψ := by
   rw [qppAlternatingSignalStep, UnitaryOperator.mul_applyVec]
   by_cases hj : j % 2 = 0
-  · rw [if_pos hj, qppAlternatingStepScalar, if_pos hj]
+  · rw [ite_eq_left hj, qppAlternatingStepScalar, ite_eq_left hj]
     change (phaseGateOnZeroOp (-θ)).applyVec
         ((rotYOp p.1 * rotZStdOp p.2).applyVec ψ) =
       Complex.exp (-(θ / 2 : ℝ) * Complex.I) •
@@ -437,7 +437,7 @@ lemma QPP.qppAlternatingSignalStep_applyVec_eq_scalar_yzzyz_step
           Complex.exp (-(θ / 2 : ℝ) * Complex.I) • v)
         (UnitaryOperator.mul_applyVec (rotZStdOp θ)
           (rotYOp p.1 * rotZStdOp p.2) ψ).symm
-  · rw [if_neg hj, qppAlternatingStepScalar, if_neg hj]
+  · rw [ite_eq_right hj, qppAlternatingStepScalar, ite_eq_right hj]
     change (phaseGateOp θ).applyVec
         ((rotYOp p.1 * rotZStdOp p.2).applyVec ψ) =
       Complex.exp ((θ / 2 : ℝ) * Complex.I) •
@@ -539,11 +539,11 @@ lemma qppAlternatingStepScalar_mul_succ (θ : ℝ) (j : ℕ) :
   unfold qppAlternatingStepScalar
   by_cases hj : j % 2 = 0
   · have hj1 : (j + 1) % 2 ≠ 0 := by omega
-    rw [if_pos hj, if_neg hj1, ← Complex.exp_add]
+    rw [ite_eq_left hj, ite_eq_right hj1, ← Complex.exp_add]
     ring_nf
     rw [Complex.exp_zero]
   · have hj1 : (j + 1) % 2 = 0 := by omega
-    rw [if_neg hj, if_pos hj1, ← Complex.exp_add]
+    rw [ite_eq_right hj, ite_eq_left hj1, ← Complex.exp_add]
     ring_nf
     rw [Complex.exp_zero]
 
@@ -702,9 +702,9 @@ lemma QPP.qppAlternating_eigenstate_decompositionVec
                         ((rotYOp jp.1.1 : HilbertOperator (Qubits 1)) *
                           (rotZStdOp jp.1.2 : HilbertOperator (Qubits 1))) ψ'))
                     (u : HilbertVector (Qubits n)) := by
-                      simpa only [if_pos hj] using hstep
+                      simpa only [ite_eq_left hj] using hstep
                 _ = _ := by
-                      rw [qppAlternatingSignalStep, if_pos hj]
+                      rw [qppAlternatingSignalStep, ite_eq_left hj]
                       exact congrArg
                         (fun v : HilbertVector (Qubits 1) =>
                           HilbertVector.tensor v (u : HilbertVector (Qubits n)))
@@ -720,9 +720,9 @@ lemma QPP.qppAlternating_eigenstate_decompositionVec
                         ((rotYOp jp.1.1 : HilbertOperator (Qubits 1)) *
                           (rotZStdOp jp.1.2 : HilbertOperator (Qubits 1))) ψ'))
                     (u : HilbertVector (Qubits n)) := by
-                      simpa only [if_neg hj] using hstep
+                      simpa only [ite_eq_right hj] using hstep
                 _ = _ := by
-                      rw [qppAlternatingSignalStep, if_neg hj]
+                      rw [qppAlternatingSignalStep, ite_eq_right hj]
                       exact congrArg
                         (fun v : HilbertVector (Qubits 1) =>
                           HilbertVector.tensor v (u : HilbertVector (Qubits n)))

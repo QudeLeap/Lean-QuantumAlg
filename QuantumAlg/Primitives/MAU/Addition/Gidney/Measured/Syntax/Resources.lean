@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Resources.Native
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement.Resources
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual path-native Toffoli accounting for the measured instruction word
@@ -35,6 +36,33 @@ def toffoliCount : Instruction encoding records → Nat
   | .native gates => (gates.map EncodedBit.GateSpec.toffoliMultiplicity).sum
   | .vent _ _ => 0
   | .phase _ _ => 0
+
+/-- A phase emits the native Z precisely when its complete actual path selects outcome one. -/
+lemma phase_eventTrace (physical : QubitLayout encoding.width)
+    (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
+    (output : Fin records → CWriteRef ctx (.finite 2)) (target : EncodedBit encoding)
+    (record : Fin records)
+    (path : (circuit (oracles := oracles) (operations := operations) (services := services)
+      physical sameWires output (.phase target record)).Path) :
+    (circuit physical sameWires output (.phase target record)).eventTrace path =
+      if Circuit.finiteSelectedValue (oracles := oracles) (allowAllocation := false)
+        (operations := operations) (classicalOracles := services)
+        (.storage (output record).toCStorageRef) (placedPhaseProgram physical sameWires target)
+        path = 1 then [.gate .singleQubit] else [] := by
+  let input : CInputRef ctx (.finite 2) := .storage (output record).toCStorageRef
+  let program : Fin (↑(2 : ℕ+)) → UnitaryCircuit AlgorithmGate.model oracles
+      ctx.quantumLayout := placedPhaseProgram physical sameWires target
+  let value := Circuit.finiteSelectedValue input program path
+  calc
+    _ = (program value).eventTrace operations services :=
+      Circuit.finiteSelectedUnitary_eventTrace input program path
+    _ = _ := by
+      change (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
+        (phaseProgram physical target value)).eventTrace operations services =
+        if value = 1 then [.gate .singleQubit] else []
+      rw [unitaryOfEqualWires_trace]
+      unfold phaseProgram
+      split_ifs <;> first | rfl | contradiction
 
 /-- The Toffoli multiplicity of the same complete chronological physical instruction word. -/
 def wordToffoliCount (word : List (Instruction encoding records)) : Nat :=
@@ -80,18 +108,8 @@ lemma circuit_toffoli_count (physical : QubitLayout encoding.width)
       · rw [second, ResourcePool.count_ofList]
         simp [Circuit.zEvent]
   | phase target record =>
-      change ResourcePool.count (model := .quantum AlgorithmGate.model oracles operations services)
-        (.gate .toffoli) (ResourcePool.ofList
-        ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (phaseProgram physical target path.1.toFin)).eventTrace operations services)) = 0
-      rw [unitaryOfEqualWires_trace]
-      have traced : (phaseProgram (oracles := oracles) physical target path.1.toFin).eventTrace
-          operations services =
-        if path.1.toFin = 1 then [.gate .singleQubit] else [] := by
-        unfold phaseProgram
-        split_ifs <;> first | rfl | contradiction
-      rw [traced]
-      split_ifs <;> simp
+      rw [Circuit.resourcePool, phase_eventTrace]
+      split_ifs <;> simp [toffoliCount]
 
 /-- Every actual chronological word path has the Toffoli count of that same literal source word. -/
 lemma wordCircuit_toffoli_count (physical : QubitLayout encoding.width)

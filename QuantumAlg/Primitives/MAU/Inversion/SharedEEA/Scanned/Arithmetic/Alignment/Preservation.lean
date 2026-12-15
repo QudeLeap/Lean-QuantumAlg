@@ -26,7 +26,7 @@ lemma gates_get_retained (width : Nat) (first : Bool) (field : ArithmeticGeometr
   have values := congrArg Fin.val same
   rw [ArithmeticRotation.bit_value] at values
   have within := index.isLt
-  cases first <;> simp only [Bool.false_eq_true, if_false, if_true] at values <;> omega
+  cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] at values <;> omega
 
 /-- Both actual operand alignments retain every original outside quantum coordinate. -/
 lemma pairGates_get_retained (width : Nat) (field : ArithmeticGeometry.Field)

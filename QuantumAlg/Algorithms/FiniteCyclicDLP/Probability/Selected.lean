@@ -10,7 +10,7 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Recovery
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Readout.Outcome
 public import QuantumAlg.Util.FiniteCyclicDLP
-public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Basic.ENNReal.Basic
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.ZMod.Basic

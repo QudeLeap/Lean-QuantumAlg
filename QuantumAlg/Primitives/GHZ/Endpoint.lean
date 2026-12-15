@@ -8,6 +8,8 @@ module
 
 public import QuantumAlg.Primitives.GHZ.Endpoint.Execution
 import all QuantumAlg.Primitives.GHZ.Endpoint.Execution
+import QuantumAlg.Primitives.GHZ.Endpoint.Size
+import all QuantumAlg.Core.Execution.Circuit.Size
 
 public import QuantumAlg.Core.Algorithm
 public import QuantumAlg.Primitives.GHZ.Construction
@@ -97,12 +99,13 @@ Zeilinger four-particle argument supplies distinct historical attribution.
   resources :=
     { events := ResourcePool.singleton (model := model) (.gate .singleQubit) +
         2 • ResourcePool.singleton (model := model) (.gate .cnot)
-      resident := spaceBudget
-      auxiliary := spaceBudget }
+      resident := SpacePool.ofCounts [(.quantumSystems 2, 3)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, 3)]
+      codeSize := 9 }
   quantumTimeLimit := 3
 
 /-- The actual complete execution prepares the independent GHZ state within its native bounds. -/
-public theorem main :
+@[entrypoint] public theorem main :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate problem := by
   refine ⟨algorithm, ?_⟩
   constructor
@@ -121,12 +124,17 @@ public theorem main :
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
     exact le_of_eq (actual_events path)
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
+    change _ ≤ SpacePool.ofCounts [(.quantumSystems 2, 3)]
+    rw [literalSpaceBudget]
     exact actual_resident path
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
+    change _ ≤ SpacePool.ofCounts [(.quantumSystems 2, 3)]
+    rw [literalSpaceBudget]
     exact actual_auxiliary path
   · intro _environment _witness _Reference _supplied _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact actual_depth path
+  · exact le_of_eq algorithm_codeSize
 
 end
 

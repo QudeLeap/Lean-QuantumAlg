@@ -11,13 +11,13 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.R
 import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
-# Actual retained recovery transports earlier reads and its factor jointly
+# Recovery preserves earlier reads and their joint reference state
 
-The deterministic tail maps every complete store, hidden service state and
-mathematical history, including the full quantum-reference blocks. Every earlier structural read
-survives the real allocation and recovery. On the original source support,
-the actual factor is the canonical pure recovery of that same complete source
-output. The subsequent probability owner establishes this support internally.
+The deterministic tail maps the complete Store, hidden service state and history,
+including the quantum-reference blocks. Earlier structural reads survive allocation
+and recovery. On the specified source support, the output factor equals pure
+recovery applied to that same complete source output. These equalities do not by
+themselves establish the probability of that support.
 -/
 
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.NativeBatchReuseRecovery

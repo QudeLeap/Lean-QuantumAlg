@@ -115,7 +115,7 @@ private lemma retained_head_tail_sum {B T R : Type} [Fintype B] [Fintype T] [Fin
         middle.2 = column.2) := by
       rintro ⟨headSame, tailSame, restSame⟩
       exact different (Prod.ext (Prod.ext headSame tailSame) restSame)
-    simp only [if_neg excluded, mul_zero]
+    simp only [ite_eq_right excluded, mul_zero]
   · intro absent
     exact False.elim (absent (Finset.mem_univ _))
 
@@ -268,12 +268,12 @@ lemma nativeOutcomeKraus_source_entry {environment : OracleModel.empty.Interpret
         apply congrArg₂ (fun first second : Complex => first * second)
         · by_cases selected : (coordinates row).1.2 = tail ∧
               (coordinates row).1.1 = middle.1.1 ∧ (coordinates row).2 = middle.2
-          · simp only [if_pos selected]
-          · simp only [if_neg selected]
+          · simp only [ite_eq_left selected]
+          · simp only [ite_eq_right selected]
         · by_cases selected : middle.1.1 = head ∧
               middle.1.2 = (coordinates column).1.2 ∧ middle.2 = (coordinates column).2
-          · simp only [if_pos selected]
-          · simp only [if_neg selected]
+          · simp only [ite_eq_left selected]
+          · simp only [ite_eq_right selected]
       · split_ifs <;> first
         | exact (signedSourceMatrix_succ inverse n head
             (coordinates column).1.1 tail (coordinates column).1.2).symm
@@ -299,7 +299,7 @@ lemma nativeOutcomeKraus_adaptive_entry {environment : OracleModel.empty.Interpr
     by_cases unchanged : (referenceBankCoordinates wires qubits Reference row).2 =
         (referenceBankCoordinates wires qubits Reference column).2 <;>
     simp only [selected, unchanged, and_self, false_and, and_false,
-      if_true, if_false, mul_one, mul_zero, signedSourceMatrix]
+      ite_true, ite_false, mul_one, mul_zero, signedSourceMatrix]
 
 /-- Source-row operator on the complete actual physical bank, complement and reference. -/
 def sourceOutcomeKraus (inverse : Bool) (Reference : Register) (n : Nat)

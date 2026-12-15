@@ -48,7 +48,7 @@ lemma exists_total_complex_polynomial_execution {L : Nat}
   have successor : L - 1 + 1 = L := by omega
   by_cases even : L % 2 = 0
   · simp only [ReflectionQSPPhaseSynthesis.evenBranchDegree,
-      ReflectionQSPPhaseSynthesis.oddBranchDegree, even, if_true] at re im ro io
+      ReflectionQSPPhaseSynthesis.oddBranchDegree, even, ite_true] at re im ro io
     obtain ⟨phases, ra, ia, rc, ic, length, correct⟩ :=
       exists_total_four_polynomial_execution (L := L - 1)
         _ _ _ _ ro (by simpa only [successor] using re)
@@ -67,7 +67,7 @@ lemma exists_total_complex_polynomial_execution {L : Nat}
     exact recomposed
   · have odd : L % 2 = 1 := by omega
     simp only [ReflectionQSPPhaseSynthesis.evenBranchDegree,
-      ReflectionQSPPhaseSynthesis.oddBranchDegree, odd, if_true] at re im ro io
+      ReflectionQSPPhaseSynthesis.oddBranchDegree, odd, ite_true] at re im ro io
     obtain ⟨phases, ra, ia, rc, ic, length, correct⟩ :=
       exists_total_four_polynomial_execution (L := L - 1)
         _ _ _ _ re (by simpa only [successor] using ro)

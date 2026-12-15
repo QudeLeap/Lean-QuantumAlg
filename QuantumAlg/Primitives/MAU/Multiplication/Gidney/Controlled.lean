@@ -54,7 +54,7 @@ private lemma controlledInverseAccumulate_step (outerWidth width : Nat)
       (accumulatePairEquiv modulus coefficient width).symm state.2 else state.2)
   rw [controlledAccumulate_step] at inverse
   cases selected : state.1.val.testBit address.val <;>
-    simpa only [selected, Bool.false_eq_true, if_false, if_true, Equiv.apply_symm_apply]
+    simpa only [selected, Bool.false_eq_true, ite_false, ite_true, Equiv.apply_symm_apply]
       using inverse
 
 /-- The small-width complete multiplier is unchanged; larger widths push both MAC controls. -/
@@ -79,9 +79,9 @@ lemma gidneyControlledUnitMultiplicationGates_step (outerWidth width : Nat)
       (state.1, if state.1.val.testBit address.val then
         unitMultiplicationPairEquiv modulus coefficient state.2 else state.2) := by
   by_cases small : width ≤ 2
-  · simp only [controlledGates, dif_pos small, ControlPushdown.originalControlled_step,
+  · simp only [controlledGates, dite_eq_left small, ControlPushdown.originalControlled_step,
       gidneyUnitMultiplicationGates_step]
-  · simp only [controlledGates, dif_neg small, stepList_append, controlledAccumulate_step,
+  · simp only [controlledGates, dite_eq_right small, stepList_append, controlledAccumulate_step,
       ControlPushdown.originalControlled_step, gidneyWordSwapGates_step,
       controlledInverseAccumulate_step]
     cases state.1.val.testBit address.val <;> rfl
@@ -93,7 +93,7 @@ lemma gidneyControlledUnitMultiplication_small (outerWidth width : Nat)
     controlledGates outerWidth width address modulus coefficient =
       ControlPushdown.originalControlled outerWidth width address
         (gates width modulus coefficient) := by
-  rw [controlledGates, dif_pos small]
+  rw [controlledGates, dite_eq_left small]
 
 /-- Execute the same full list whose semantic, ledger and time laws are proved here. -/
 def controlledProgram (outerWidth width : Nat) (address : Fin outerWidth)
@@ -138,7 +138,7 @@ lemma gidneyControlledUnitMultiplication_length_bound (outerWidth width : Nat)
     (controlledGates outerWidth width address modulus coefficient).length ≤
       4 * eventBound width := by
   by_cases small : width ≤ 2
-  · rw [controlledGates, dif_pos small]
+  · rw [controlledGates, dite_eq_left small]
     exact (ControlPushdown.originalControlled_length outerWidth width address _).trans
       (Nat.mul_le_mul_left 4 (gidneyUnitMultiplicationGates_length_bound width modulus coefficient))
   · have forward := ControlPushdown.twoGates_bound outerWidth width address modulus
@@ -148,7 +148,7 @@ lemma gidneyControlledUnitMultiplication_length_bound (outerWidth width : Nat)
     have swap := ControlPushdown.originalControlled_length outerWidth width address
       (wordSwapGates width)
     rw [gidneyWordSwap_gate_count] at swap
-    simp only [controlledGates, dif_neg small, List.length_append, List.length_reverse]
+    simp only [controlledGates, dite_eq_right small, List.length_append, List.length_reverse]
     unfold eventBound
     omega
 

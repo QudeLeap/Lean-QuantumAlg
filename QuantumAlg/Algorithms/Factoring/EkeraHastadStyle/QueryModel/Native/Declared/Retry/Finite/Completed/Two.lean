@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution.Moments
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.First
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Repeated
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Costs
@@ -45,22 +46,33 @@ private lemma sourceWeight_eq
   rw [Batch.SourceRecovery.sourceDistribution_map_packedValue input] at pushed
   exact pushed
 
-private lemma sourceWeight_reference {Reference : Register} {History : Type}
-    [Fintype History]
-    (state : State base Reference ((model N).HiddenState × History))
-    (weight : (LatticeBatchRecoveryOutput.OutputShape N).Value → ℂ)
-    (left right : Reference.Index) :
-    ExecutionState.referenceFiberSum state
-      (fun _ _ => ∑ selected : (LatticeBatchRecoveryOutput.OutputShape N).Value,
-        ((((sampledBatchOutputPMF input).map LatticeBatchRecoveryOutput.outputValue)
-          selected).toReal : ℂ) * weight selected) left right =
-    ExecutionState.referenceFiberSum state
-      (fun _ _ => ∑ source : (Batch.resultShape N).Value,
-        ((Batch.sourceDistribution input source).toReal : ℂ) *
-          weight (Batch.SourceRecovery.packedValue source)) left right :=
-  congrArg (fun scalar : ℂ =>
-    ExecutionState.referenceFiberSum state (fun _ _ => scalar) left right)
-    (sourceWeight_eq N input weight)
+private lemma sourceWeight_two
+    (weight : (LatticeBatchRecoveryOutput.OutputShape N).Value → ℂ) :
+    Optional.Distribution.moment
+        ((sampledBatchOutputPMF input).map LatticeBatchRecoveryOutput.outputValue)
+        (1 + 1) .optionNone weight =
+      ∑ first : (Batch.resultShape N).Value,
+        ((Batch.sourceDistribution input first).toReal : ℂ) *
+          ∑ second : (Batch.resultShape N).Value,
+            ((Batch.sourceDistribution input second).toReal : ℂ) *
+              weight (Optional.retainValue
+                (Batch.SourceRecovery.packedValue first)
+                (Batch.SourceRecovery.packedValue second)) := by
+  let distribution : PMF (LatticeBatchRecoveryOutput.OutputShape N).Value :=
+    (sampledBatchOutputPMF input).map (LatticeBatchRecoveryOutput.outputValue (N := N))
+  have single (selected : (LatticeBatchRecoveryOutput.OutputShape N).Value) :
+      Optional.Distribution.moment distribution 1 selected weight =
+        ∑ second : (Batch.resultShape N).Value,
+          ((Batch.sourceDistribution input second).toReal : ℂ) *
+            weight (Optional.retainValue selected (Batch.SourceRecovery.packedValue second)) := by
+    rw [Optional.Distribution.moment_succ distribution 0]
+    simp only [Optional.Distribution.moment_zero]
+    exact sourceWeight_eq N input
+      (fun candidate => weight (Optional.retainValue selected candidate))
+  rw [Optional.Distribution.moment_succ distribution 1]
+  refine (sourceWeight_eq N input
+    (fun selected => Optional.Distribution.moment distribution 1 selected weight)).trans ?_
+  exact Finset.sum_congr rfl fun first _ => congrArg (_ * ·) (single _)
 
 /-- Two canonical completed batches obey the full chronological two-source law
 at every external-reference matrix coefficient. -/
@@ -84,54 +96,13 @@ lemma completedTwo_reference {Reference : Register} {History : Type}
                 (Batch.SourceRecovery.packedValue first)
                 (Batch.SourceRecovery.packedValue second)))
       left right := by
-  let firstCode := (firstCompletedAlgorithm base noQuantum input).run.code
-  let nextCode := nextCompletedCode base noQuantum N input
-  let identity := Circuit.id (allowAllocation := true) (model := model N)
-    (Retry.context base noQuantum N)
-  let tailCode := nextCode.seq identity
-  let entered := firstCode.execute (sourceEnvironment input) Reference state
-  let observed : Store (Retry.context base noQuantum N) → ℂ :=
-    fun store => weight
-      (store.read (.storage (Retry.factorRef base noQuantum N).toCStorageRef))
-  let nextWeight : (LatticeBatchRecoveryOutput.OutputShape N).Value → ℂ :=
-    fun selected => ∑ second : (Batch.resultShape N).Value,
-      ((Batch.sourceDistribution input second).toReal : ℂ) *
-        weight (Optional.retainValue selected (Batch.SourceRecovery.packedValue second))
-  have identityLaw :
-      ExecutionState.referenceFiberSum
-        (identity.execute (sourceEnvironment input) Reference (nextCode.execute
-          (sourceEnvironment input) Reference entered))
-        (fun entry _ => observed entry.1) left right =
-      ExecutionState.referenceFiberSum (nextCode.execute (sourceEnvironment input) Reference
-        entered)
-        (fun entry _ => observed entry.1) left right := by
-    rw [Circuit.execute_id_mapClassical (model := model N),
-      ExecutionState.referenceFiberSum_mapClassical]
-  calc
-    _ = ExecutionState.referenceFiberSum (tailCode.execute (sourceEnvironment input) Reference
-      entered)
-        (fun entry _ => observed entry.1) left right :=
-      Circuit.referenceFiberSum_execute_seq firstCode tailCode (sourceEnvironment input) state
-        observed left right
-    _ = ExecutionState.referenceFiberSum (nextCode.execute (sourceEnvironment input) Reference
-      entered)
-        (fun entry _ => observed entry.1) left right :=
-      (Circuit.referenceFiberSum_execute_seq nextCode identity (sourceEnvironment input) entered
-        observed
-        left right).trans identityLaw
-    _ = ExecutionState.referenceFiberSum entered
-        (fun entry _ => nextWeight (Optional.selectedValue
-          (Retry.selectionRefs base noQuantum N).selection entry.1)) left right :=
-      nextCompleted_reference base noQuantum N input entered
-        ((firstCode.execute_mass (sourceEnvironment input) Reference state).trans normalized)
-          weight left right
-    _ = ExecutionState.referenceFiberSum state
-        (fun _ _ => ∑ selected : (LatticeBatchRecoveryOutput.OutputShape N).Value,
-          ((((sampledBatchOutputPMF input).map LatticeBatchRecoveryOutput.outputValue)
-            selected).toReal : ℂ) * nextWeight selected) left right :=
-      firstCompleted_selected_reference base noQuantum input state normalized
-        nextWeight left right
-    _ = _ := sourceWeight_reference base N input state nextWeight left right
+  refine (completed_factor_selected_reference base noQuantum N input 1
+    state normalized weight left right).trans ?_
+  refine (completed_selected_reference base noQuantum N input 1
+    state normalized weight left right).trans ?_
+  exact congrArg (fun scalar : ℂ =>
+    ExecutionState.referenceFiberSum state (fun _ _ => scalar) left right)
+    (sourceWeight_two N input weight)
 
 /-- The canonical two-batch path pays both independently completed event pools. -/
 lemma completedTwo_resourcePool_le

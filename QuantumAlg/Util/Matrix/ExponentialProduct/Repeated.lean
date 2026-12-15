@@ -9,7 +9,7 @@ module
 public import QuantumAlg.Init
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.List.Range
 public import Mathlib.Order.Interval.Finset.Nat

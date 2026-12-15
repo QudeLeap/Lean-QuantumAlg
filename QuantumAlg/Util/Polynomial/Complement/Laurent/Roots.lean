@@ -12,7 +12,7 @@ import all QuantumAlg.Util.Polynomial.Complement.Laurent.Problem
 /-!
 # Laurent complement roots
 
-Stage module for reciprocal-conjugate root symmetry and multiplicity facts.
+Reciprocal-conjugate root symmetry and root multiplicities for residual polynomials.
 -/
 
 section

@@ -76,7 +76,7 @@ lemma measureZ_observeSelectionWithReference {count : Nat} (layout : QuantumLayo
       (layout.joinSelectedBasis selection left complement, refLeft)
       (layout.joinSelectedBasis selection right complement, refRight)
   simp only [Matrix.sum_apply, Fintype.sum_prod_type, ZMeasurement.branch_matrix,
-    leftRead, rightRead, and_self, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    leftRead, rightRead, and_self, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end ExecutionState
 
@@ -97,7 +97,7 @@ lemma observeBorrowed_block_of_subsingleton {kind : ProblemKind} {ctx : RuntimeC
       ∑ label : Store ctx × H, (state.block label).matrix
   have sameRead (label : Store ctx × H) : label.1.readBorrowedClassical = value :=
     Subsingleton.elim _ _
-  simp only [sameRead, if_true]
+  simp only [sameRead, ite_true]
 
 end Execution
 

@@ -40,6 +40,20 @@ def prepareBasesAt (spec : ModulusSpec width)
     (Circuit.forRange baseCount (fun index =>
       frame.baseStep spec (rows index.castSucc) (rows index.succ)))
 
+/-- Real seed writes and all finite runtime base steps require only actual stored operands. -/
+def runtimePrepareBasesAt (sourceX sourceY : CInputRef ctx (.unsignedWord width))
+    (rows : Fin (baseCount + 1) → Fin length) : Circuit model ctx ctx :=
+  .seq (frame.seedCircuit sourceX sourceY (rows ⟨0, Nat.zero_lt_succ _⟩))
+    (Circuit.forRange baseCount (fun index =>
+      frame.runtimeBaseStep (rows index.castSucc) (rows index.succ)))
+
+/-- The entire original finite family is exactly its specification-free runtime program. -/
+lemma prepareBasesAt_eq_runtimePrepareBasesAt (spec : ModulusSpec width)
+    (sourceX sourceY : CInputRef ctx (.unsignedWord width))
+    (rows : Fin (baseCount + 1) → Fin length) :
+    frame.prepareBasesAt (model := model) spec sourceX sourceY rows =
+      frame.runtimePrepareBasesAt sourceX sourceY rows := rfl
+
 /-- The real two copies and all original doubling calls consume their actual predecessor Stores. -/
 def prepareBasesAtRecord (spec : ModulusSpec width)
     (sourceX sourceY : CInputRef ctx (.unsignedWord width))

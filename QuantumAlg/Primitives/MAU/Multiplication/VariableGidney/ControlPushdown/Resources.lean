@@ -37,9 +37,9 @@ private lemma controlled_append (outerWidth width : Nat) (address : Fin outerWid
         (controlled second).length := by
   dsimp only
   by_cases small : width ≤ 1
-  · simp only [originalControlled, dif_pos small, List.map_append, xCount_append,
+  · simp only [originalControlled, dite_eq_left small, List.map_append, xCount_append,
       cCount_append, tCount_append, List.length_append, and_self]
-  · simp only [originalControlled, dif_neg small]
+  · simp only [originalControlled, dite_eq_right small]
     have joined := outerControl_counts outerWidth width (by omega) address (first ++ second)
     have one := outerControl_counts outerWidth width (by omega) address first
     have two := outerControl_counts outerWidth width (by omega) address second
@@ -77,9 +77,9 @@ private lemma sourcePrefix_coordinates (outerWidth width : Nat) (address : Fin o
   | zero =>
       dsimp only [Accumulate.Gidney.prefixGates, twoPrefix, sourcePrefixTotal]
       by_cases small : width ≤ 1
-      · simp only [originalControlled, dif_pos small, List.map_nil, xCount, cCount, tCount,
+      · simp only [originalControlled, dite_eq_left small, List.map_nil, xCount, cCount, tCount,
           List.sum_nil, List.length_nil, Nat.zero_add, and_self]
-      · simp only [originalControlled, dif_neg small]
+      · simp only [originalControlled, dite_eq_right small]
         have empty := outerControl_counts outerWidth width (by omega) address []
         have length : (outerControl outerWidth width (by omega) address []).length = 0 := by
           rw [length_eq_multiplicity_sums]
@@ -134,11 +134,11 @@ private lemma accumulate_coordinates (outerWidth : Nat) : (width : Nat) →
       have zero := Accumulate.Gidney.gidneyAccumulateGates_xMultiplicity_sum
         _ modulus coefficient
       change xCount _ = 0 at zero
-      simp only [twoGates, accumulateTotal, Nat.reduceLeDiff, if_true]
+      simp only [twoGates, accumulateTotal, Nat.reduceLeDiff, ite_true]
       exact ⟨counts.1, counts.2.trans zero, counts.2.trans zero, by omega, by omega⟩
   | extra + 3, address, modulus, coefficient => by
       simpa only [Accumulate.Gidney.gates, twoGates, accumulateTotal,
-        if_neg (show ¬extra + 3 ≤ 2 by omega)] using
+        ite_eq_right (show ¬extra + 3 ≤ 2 by omega)] using
         sourcePrefix_coordinates outerWidth (extra + 3) address modulus coefficient
           (extra + 3) (Nat.le_refl _)
 

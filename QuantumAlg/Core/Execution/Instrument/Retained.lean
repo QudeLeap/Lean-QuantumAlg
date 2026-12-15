@@ -11,7 +11,6 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import QuantumAlg.Core.Base.Gate.Basic
 
 import all QuantumAlg.Core.Base.Gate.Effect
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Full retained-block sums on the actual intermediate classical record
@@ -65,7 +64,7 @@ lemma composeRetainedBlocks {Original FirstOutcome Intermediate SecondOutcome Re
            else 0)
         else 0 := by
     by_cases selected : secondRecord middle second = result
-    · simp only [if_pos selected, Finset.mul_sum, Finset.sum_mul]
+    · simp only [ite_eq_left selected, Finset.mul_sum, Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro original _
       apply Finset.sum_congr rfl
@@ -106,7 +105,7 @@ lemma composeRetainedBlocks {Original FirstOutcome Intermediate SecondOutcome Re
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro second _
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end
 

@@ -39,7 +39,7 @@ lemma prepareStep_wide_mask_toNat (width : Nat) (field : Field) (state : Data wi
   let done := LengthDifference.step width length le_rfl loaded
   have actual : prepareStep width field state = done := by
     (simp only [prepareStep, activationStep, activationGates, subtractionWidth,
-      if_neg wideCase, GateSpec.stepList]; rfl)
+      ite_eq_right wideCase, GateSpec.stepList]; rfl)
   have allKeys : (boundaryValue field state.1).toNat ≤ width + 3 - 1 :=
     wide_all_valid (2 ^ width.size) (width + 3) (boundaryValue field state.1).toNat
       (by unfold narrow at wideCase; omega) (boundaryValue field state.1).isLt

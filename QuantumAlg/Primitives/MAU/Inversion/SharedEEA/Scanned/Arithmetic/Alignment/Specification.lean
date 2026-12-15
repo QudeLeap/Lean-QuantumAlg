@@ -29,7 +29,7 @@ lemma gates_other_word_get (width : Nat) (first : Bool) (field : ArithmeticGeome
   have left := wordIndex.isLt
   have right := index.isLt
   cases first <;>
-    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true] at values
+    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true] at values
     <;> omega
 
 /-- The complete alignment executes actual Fredkin stages on both existing physical words. -/

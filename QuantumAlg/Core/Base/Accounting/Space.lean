@@ -12,6 +12,8 @@ public import QuantumAlg.Core.Base.Accounting.Shape
 import all QuantumAlg.Core.Base.Accounting.Kind
 import all QuantumAlg.Core.Base.Accounting.Shape
 public import QuantumAlg.Core.Base.Layout.Quantum
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Data.List.Forall2
 
 /-!
 # Kind-indexed live-space pools
@@ -49,6 +51,12 @@ public def count {kind : ProblemKind} (axis : SpaceAxis kind) (pool : SpacePool 
 def ofAxes {kind : ProblemKind} (f : SpaceAxis kind → Nat) : SpacePool kind :=
   f
 
+/-- Build a literal space budget from native-axis multiplicities.
+Repeated coordinates add, zero entries are inert, and list order does not affect the budget. -/
+@[expose] public def ofCounts {kind : ProblemKind}
+    (entries : List (SpaceAxis kind × Nat)) : SpacePool kind :=
+  fun axis => (entries.map (fun entry => if entry.1 = axis then entry.2 else 0)).sum
+
 /-- Pointwise maximum, used by sequential and alternative control flow. -/
 @[expose] public def max {kind : ProblemKind} (left right : SpacePool kind) : SpacePool kind :=
   fun axis => Nat.max (left axis) (right axis)
@@ -67,6 +75,74 @@ def ofAxes {kind : ProblemKind} (f : SpaceAxis kind → Nat) : SpacePool kind :=
 @[simp] lemma count_ofAxes {kind : ProblemKind} (axis : SpaceAxis kind)
     (f : SpaceAxis kind → Nat) :
     count axis (ofAxes f) = f axis := rfl
+
+/-- Applying a literal space budget adds exactly the listed matching-axis multiplicities. -/
+public lemma spacePool_apply_ofCounts {kind : ProblemKind} (axis : SpaceAxis kind)
+    (entries : List (SpaceAxis kind × Nat)) :
+    ofCounts entries axis =
+      (entries.map (fun entry => if entry.1 = axis then entry.2 else 0)).sum := rfl
+
+/-- Counting a literal space budget is the same native-axis sum. -/
+public lemma spacePool_count_ofCounts {kind : ProblemKind} (axis : SpaceAxis kind)
+    (entries : List (SpaceAxis kind × Nat)) :
+    count axis (ofCounts entries) =
+      (entries.map (fun entry => if entry.1 = axis then entry.2 else 0)).sum := rfl
+
+@[simp] public lemma spacePool_ofCounts_nil {kind : ProblemKind} :
+    ofCounts ([] : List (SpaceAxis kind × Nat)) = 0 := rfl
+
+@[simp] public lemma spacePool_ofCounts_cons {kind : ProblemKind}
+    (axis : SpaceAxis kind) (entry : SpaceAxis kind × Nat)
+    (entries : List (SpaceAxis kind × Nat)) :
+    ofCounts (entry :: entries) axis =
+      (if entry.1 = axis then entry.2 else 0) + ofCounts entries axis := rfl
+
+/-- A single literal entry contributes only to the identical native axis. -/
+@[simp] public lemma spacePool_ofCounts_singleton {kind : ProblemKind}
+    (target axis : SpaceAxis kind) (multiplicity : Nat) :
+    count target (ofCounts [(axis, multiplicity)]) =
+      if axis = target then multiplicity else 0 := by
+  simp only [spacePool_count_ofCounts, List.map_cons, List.map_nil, List.sum_cons,
+    List.sum_nil, add_zero]
+
+/-- Concatenating lists adds their literal native-space budgets. -/
+public lemma spacePool_ofCounts_append {kind : ProblemKind}
+    (first second : List (SpaceAxis kind × Nat)) :
+    ofCounts (first ++ second) = ofCounts first + ofCounts second := by
+  funext axis
+  simp only [ofCounts, List.map_append, List.sum_append, Pi.add_apply]
+
+/-- Reordering literal native-axis entries preserves the budget. -/
+public lemma spacePool_ofCounts_perm {kind : ProblemKind}
+    {first second : List (SpaceAxis kind × Nat)} (same : List.Perm first second) :
+    ofCounts first = ofCounts second := by
+  funext axis
+  exact (same.map (fun entry => if entry.1 = axis then entry.2 else 0)).sum_eq
+
+/-- Literal space budgets are ordered exactly by their native-coordinate sums. -/
+public lemma spacePool_ofCounts_le_iff {kind : ProblemKind}
+    (left right : List (SpaceAxis kind × Nat)) :
+    ofCounts left ≤ ofCounts right ↔
+      ∀ axis,
+        (left.map (fun entry => if entry.1 = axis then entry.2 else 0)).sum ≤
+          (right.map (fun entry => if entry.1 = axis then entry.2 else 0)).sum := Iff.rfl
+
+/-- Increasing listed capacities at the same axes increases the literal budget. -/
+public lemma spacePool_ofCounts_le_ofCounts {kind : ProblemKind}
+    {left right : List (SpaceAxis kind × Nat)}
+    (bounds : List.Forall₂
+      (fun first second => first.1 = second.1 ∧ first.2 ≤ second.2) left right) :
+    ofCounts left ≤ ofCounts right := by
+  induction bounds with
+  | nil => exact le_refl _
+  | @cons first second left right bound _ induction =>
+      intro axis
+      rw [spacePool_ofCounts_cons, spacePool_ofCounts_cons]
+      apply Nat.add_le_add _ (induction axis)
+      rw [bound.1]
+      split
+      · exact bound.2
+      · exact le_refl _
 
 /-- Space-pool order is exactly natural-number order at every native axis. -/
 lemma le_iff_count {kind : ProblemKind} {left right : SpacePool kind} :
@@ -320,7 +396,7 @@ example (systemCount : Nat) (identity : Fin systemCount → Nat)
         (SpacePool.ofQuantumLayout
           (QuantumLayout.uniform systemCount 3 identity distinct)) = 0 := by
   rw [SpacePool.count_quantumSystems_ofQuantumLayout_uniform]
-  exact if_neg (by decide : (3 : ℕ+) ≠ 2)
+  exact ite_eq_right (by decide : (3 : ℕ+) ≠ 2)
 
 /-- Its dimension-three coordinate counts every actual qutrit. -/
 example (systemCount : Nat) (identity : Fin systemCount → Nat)
@@ -328,7 +404,7 @@ example (systemCount : Nat) (identity : Fin systemCount → Nat)
     SpacePool.count (.quantumSystems 3)
         (SpacePool.ofQuantumLayout (QuantumLayout.uniform systemCount 3 identity distinct)) =
       systemCount := by
-  rw [SpacePool.count_quantumSystems_ofQuantumLayout_uniform, if_pos rfl]
+  rw [SpacePool.count_quantumSystems_ofQuantumLayout_uniform, ite_eq_left rfl]
 
 /-- Nine bits display as one byte plus one remaining bit. -/
 example : IECUnit.byte.decomposeBits 9 = (1, 1) := by decide

@@ -41,6 +41,12 @@ private def spaceFormula (n : Nat) : SpacePool .quantum
   | .classicalBits => 2 * n
   | .quantumSystems dimension => if (2 : ℕ+) = dimension then n + 1 else 0
 
+/-- The exact native capacities also have the checked literal entrypoint representation. -/
+lemma spaceFormula_eq_literal (n : Nat) :
+    spaceFormula n = SpacePool.ofCounts [(.classicalBits, 2 * n), (.quantumSystems 2, n + 1)] := by
+  ext axis
+  cases axis <;> simp [spaceFormula, SpacePool.spacePool_apply_ofCounts]
+
 private lemma pre_residentSpace : pre.residentSpace = 0 := by
   ext axis
   cases axis <;> rfl

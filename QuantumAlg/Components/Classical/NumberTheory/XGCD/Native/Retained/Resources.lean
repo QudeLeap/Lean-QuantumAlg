@@ -31,6 +31,16 @@ variable {model : ExecutionModel} [BitWord.Selected model]
 def retainedAdditionalSpace (kind : ProblemKind) (width : Nat) : SpacePool kind :=
   SpacePool.ofShape (XGCDOutputShape width) + publicScratchSpace kind width
 
+omit [BitWord.Selected model] in
+private lemma prepend_retain_pool_le {start finish : RuntimeCtx model.kind}
+    (keepKey : StorageKey) (shape : CShape) (newKey : keepKey ∉ start.keys)
+    (body : Circuit model (start.addRetained keepKey shape newKey) finish)
+    (limit : ResourcePool model) (bounded : ∀ path, body.resourcePool path ≤ limit)
+    (path : (Circuit.seq (.retain start keepKey shape newKey) body).Path) :
+    (Circuit.seq (.retain start keepKey shape newKey) body).resourcePool path ≤ limit := by
+  change ResourcePool.ofList ([] ++ body.eventTrace path.2) ≤ limit
+  exact bounded path.2
+
 /-- Retention introduces no native operations beyond the actual public body. -/
 lemma xgcdNativeRetained_pool_le
     (input : CInputRef ctx (.product (.unsignedWord width) (.unsignedWord width)))
@@ -38,9 +48,14 @@ lemma xgcdNativeRetained_pool_le
     (path : (retainedCircuit (model := model) input key fresh).Path) :
     (retainedCircuit (model := model) input key fresh).resourcePool path ≤ publicEnvelope model
       width := by
-  exact xgcdNativePublicIntoResult_pool_le
-    (input.underRetained key (XGCDOutputShape width) fresh)
-    (CWriteRef.retainedHead ctx key (XGCDOutputShape width) fresh) path.2
+  exact prepend_retain_pool_le key (XGCDOutputShape width) fresh
+    (publicIntoResult (model := model)
+      (input.underRetained key (XGCDOutputShape width) fresh)
+      (CWriteRef.retainedHead ctx key (XGCDOutputShape width) fresh))
+    (publicEnvelope model width)
+    (xgcdNativePublicIntoResult_pool_le
+      (input.underRetained key (XGCDOutputShape width) fresh)
+      (CWriteRef.retainedHead ctx key (XGCDOutputShape width) fresh)) path
 
 /-- Every original serial dependency retains its arbitrary native duration charge. -/
 lemma xgcdNativeRetained_depth_le

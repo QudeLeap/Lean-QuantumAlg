@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Result
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Storage
 import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
@@ -18,6 +18,17 @@ only the actual accepted bit. No initial latch or selected-value premise is used
 All five cells remain live across growing retained source outcomes; each complete
 recovery visit keeps its existing nested lexical workspaces.
 -/
+
+namespace QuantumAlg.Factoring.ShorStyle.Canonical.DeclaredSource.Runtime
+
+open Execution ClassicalRoutines
+
+/-- Read the actual two persistent latch cells as one closed structural input. -/
+def latchInput (ctx : RuntimeCtx .quantum) (N : Nat) (cells : NativeFactorScan.Cells ctx N) :
+    CInputRef ctx (.product .bit (.unsignedWord (modulusBits N))) :=
+  .product (.storage cells.accepted.toCStorageRef) (.storage cells.selected.toCStorageRef)
+
+end QuantumAlg.Factoring.ShorStyle.Canonical.DeclaredSource.Runtime
 
 namespace QuantumAlg.Factoring.ShorStyle.Canonical.DeclaredSource.Runtime.Persistent
 

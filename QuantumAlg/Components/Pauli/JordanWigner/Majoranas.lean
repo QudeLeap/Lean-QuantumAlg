@@ -99,7 +99,7 @@ lemma majorana_xy_product {n : ℕ} (p : Fin n) :
     rw [Finset.prod_eq_single p]
     · simp [majoranaString, PauliLetter.mulPhase]
     · intro j _ hj
-      simp only [majoranaString, if_neg hj]
+      simp only [majoranaString, ite_eq_right hj]
       split_ifs <;> rfl
     · simp
   exact (PauliString.op_mul_op _ _).trans (by rw [hphase, hletters])

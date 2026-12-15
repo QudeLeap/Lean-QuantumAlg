@@ -6,8 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Retained.Semantics
+import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Context
+import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Retained.Allocation
 
 /-!
 # Canonical persistent allocation store
@@ -83,43 +83,43 @@ lemma persistentInput_separate (width scalarWidth : Nat)
 /-- Actual allocation gives the original accepted cell its shape's initial encoding. -/
 lemma persistentInitialStore_accepted (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentAccepted ctx width scalarWidth)) =
+      (.storage (persistentAccepted ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue .bit := rfl
 
 /-- Actual allocation gives the original selected cell its shape's initial encoding. -/
 lemma persistentInitialStore_selected (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentSelected ctx width scalarWidth)) =
+      (.storage (persistentSelected ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue (.unsignedWord scalarWidth) := rfl
 
 /-- Actual allocation gives the original inverse-status cell its shape's initial encoding. -/
 lemma persistentInitialStore_inverseSuccess (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentInverseSuccess ctx width scalarWidth)) =
+      (.storage (persistentInverseSuccess ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue .bit := rfl
 
 /-- Actual allocation gives the original candidate cell its shape's initial encoding. -/
 lemma persistentInitialStore_candidate (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentCandidate ctx width scalarWidth)) =
+      (.storage (persistentCandidate ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue (.unsignedWord scalarWidth) := rfl
 
 /-- Actual allocation gives the original reconstruction cell its shape's initial encoding. -/
 lemma persistentInitialStore_reconstruction (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentReconstruction ctx width scalarWidth)) =
+      (.storage (persistentReconstruction ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue .bit := rfl
 
 /-- Actual allocation gives the original target-acceptance cell its shape's initial encoding. -/
 lemma persistentInitialStore_targetAccepted (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentTargetAccepted ctx width scalarWidth)) =
+      (.storage (persistentTargetAccepted ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue .bit := rfl
 
 /-- Actual allocation gives the original scalar cell its shape's initial encoding. -/
 lemma persistentInitialStore_scalar (width scalarWidth : Nat) (before : Store ctx) :
     (persistentInitialStore width scalarWidth before).read
-      (Add.Native.classifierRead (persistentScalar ctx width scalarWidth)) =
+      (.storage (persistentScalar ctx width scalarWidth).toCStorageRef) =
         CShape.initialValue (PointShape width) := rfl
 
 end

@@ -38,7 +38,9 @@ def bitCircuit (base : CInputRef ctx (.unsignedWord width))
     (output : CWriteRef ctx (.unsignedWord width)) (bit : CInputRef ctx .bit) :
     Circuit model ctx ctx :=
   .seq (scopedMultiply (model := model) (wordRead output) (wordRead output) modulus output)
-    (.branch bit (multiplyChoice (model := model) base modulus output))
+    (.ifBit bit
+      (multiplyChoice (model := model) base modulus output (.bit true))
+      (multiplyChoice (model := model) base modulus output (.bit false)))
 
 /-- Compose precisely the supplied finite list of actual exponent-bit references. -/
 def foldBits (base : CInputRef ctx (.unsignedWord width))

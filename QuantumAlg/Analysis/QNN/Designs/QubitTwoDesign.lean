@@ -25,9 +25,9 @@ import Mathlib.Algebra.Quaternion
 /-!
 # Single-qubit Clifford two-design
 
-This public owner contains the doubled-twirl endpoint, its nondegenerate and
-mixed-state witnesses, and the central-double-cover cardinality results. The
-strict binary-octahedral and commutant construction lives in the Core leaf.
+This module provides the doubled-twirl endpoint, nondegenerate and mixed-state
+witnesses, and central-double-cover cardinality results. It uses the binary-octahedral
+and commutant constructions in `QubitTwoDesign.Core`.
 -/
 
 section

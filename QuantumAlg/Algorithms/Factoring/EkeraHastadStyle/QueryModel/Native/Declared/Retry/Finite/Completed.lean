@@ -6,7 +6,11 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Batches
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Repeated
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Repeated
+import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Source
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Context
@@ -14,7 +18,7 @@ public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Reco
 public import QuantumAlg.Core.Algorithm.Problem
 public import QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.AllKeys
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.State.Completed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.QuantumTime
 
@@ -136,7 +140,8 @@ public def completedProblem (input : Input N) (laterCount : Nat) :
     resources :=
       { events := Cleanup.completedEventBudget N laterCount
         resident := Finite.additionalSpace N (laterCount + 1) + base.residentSpace
-        auxiliary := Finite.additionalSpace N (laterCount + 1) + base.auxiliarySpace }
+        auxiliary := Finite.additionalSpace N (laterCount + 1) + base.auxiliarySpace
+        codeSize := originalCompletedSize N (laterCount + 1) }
     quantumTimeLimit := Cleanup.completedQuantumTimeBudget N laterCount }
 
 private lemma completed_relationalProbability (input : Input N) (laterCount : Nat)
@@ -195,6 +200,7 @@ public lemma completedFiniteAlgorithm_solves (input : Input N) (laterCount : Nat
   · intro _environment _witness _Reference _original _valid _initialized path _supported
     exact Cleanup.declaredCompleted_quantumTime_le
       base noQuantum N input laterCount path
+  · exact originalCompletedRun_size_le base noQuantum input laterCount
 
 end
 

@@ -11,8 +11,8 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Data.Matrix.Basis
-public import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Complex.BigOperators
+public import Mathlib.Basic.Complex.Basic
+import Mathlib.Basic.Complex.BigOperators
 
 /-!
 # The Hilbert–Schmidt inner product on matrices
@@ -133,8 +133,8 @@ lemma hsInner_single [DecidableEq m] (i j k l : m) :
   rw [hsInner, Matrix.conjTranspose_single, star_one, Matrix.trace_single_mul, one_smul]
   by_cases h : i = k ∧ j = l
   · obtain ⟨rfl, rfl⟩ := h
-    rw [Matrix.single_apply_same, if_pos ⟨rfl, rfl⟩]
-  · rw [if_neg h]
+    rw [Matrix.single_apply_same, ite_eq_left ⟨rfl, rfl⟩]
+  · rw [ite_eq_right h]
     apply Matrix.single_apply_of_ne
     rintro ⟨hki, hlj⟩
     exact h ⟨hki.symm, hlj.symm⟩

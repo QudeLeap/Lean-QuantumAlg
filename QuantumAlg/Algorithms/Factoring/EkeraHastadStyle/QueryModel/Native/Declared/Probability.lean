@@ -7,9 +7,12 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Outcome
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Selected
 import all QuantumAlg.Core.Measure.RealWeights
 import all QuantumAlg.Core.Execution.Reference.Observation
 import all QuantumAlg.Core.Execution.Basis.Seeded.Observation
+import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
 
 /-!
 # Conditional source Born law for the actual declared EH sample
@@ -41,7 +44,7 @@ private lemma bits_indicator (width : Nat) (left right : Fin width → Bool) :
     simp only
   · have different : CShape.Value.bits left ≠ CShape.Value.bits right :=
       fun equality => same (CShape.Value.bits.inj equality)
-    simp only [if_neg different, if_neg same]
+    simp only [ite_eq_right different, ite_eq_right same]
 
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
@@ -87,8 +90,8 @@ private lemma weighted_fiber {Basis : Type} [Fintype Basis]
     apply Finset.sum_congr rfl
     intro basis _
     by_cases selected : predicate basis
-    · simp only [if_pos selected, one_mul]
-    · simp only [if_neg selected, zero_mul, Complex.ofReal_zero]
+    · simp only [ite_eq_left selected, one_mul]
+    · simp only [ite_eq_right selected, zero_mul, Complex.ofReal_zero]
   exact terms.trans ((Finset.sum_mul _ _ _).symm.trans
     (congrArg (fun total : ℂ => total * coefficient)
       (Complex.ofReal_sum (s := Finset.univ)

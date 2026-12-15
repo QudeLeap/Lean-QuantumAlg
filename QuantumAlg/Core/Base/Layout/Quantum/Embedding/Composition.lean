@@ -122,12 +122,12 @@ public lemma embedding_lift_compose (inner : QuantumLayout.Embedding source inte
   by_cases innerSame : (inner.splitBasis (outer.splitBasis row).1).2 =
       (inner.splitBasis (outer.splitBasis column).1).2
   · by_cases outerSame : (outer.splitBasis row).2 = (outer.splitBasis column).2
-    · simp only [if_pos innerSame, if_pos outerSame,
-        if_pos (complements.mpr ⟨innerSame, outerSame⟩), mul_one]
-    · simp only [if_pos innerSame, if_neg outerSame,
-        if_neg (fun same => outerSame (complements.mp same).2), mul_zero]
-  · simp only [if_neg innerSame,
-      if_neg (fun same => innerSame (complements.mp same).1), mul_zero, zero_mul]
+    · simp only [ite_eq_left innerSame, ite_eq_left outerSame,
+        ite_eq_left (complements.mpr ⟨innerSame, outerSame⟩), mul_one]
+    · simp only [ite_eq_left innerSame, ite_eq_right outerSame,
+        ite_eq_right (fun same => outerSame (complements.mp same).2), mul_zero]
+  · simp only [ite_eq_right innerSame,
+      ite_eq_right (fun same => innerSame (complements.mp same).1), mul_zero, zero_mul]
 
 /-- Physical extension preserves multiplication, including every spectator block. -/
 public lemma embedding_lift_mul (placement : QuantumLayout.Embedding source target)
@@ -146,15 +146,15 @@ public lemma embedding_lift_mul (placement : QuantumLayout.Embedding source targ
   rw [← Equiv.sum_comp placement.splitBasis.symm summand, Fintype.sum_prod_type]
   simp only [summand, QuantumLayout.Embedding.liftOperator_entry, Equiv.apply_symm_apply,
     mul_ite, ite_mul, mul_one, mul_zero, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   by_cases same : (placement.splitBasis row).2 = (placement.splitBasis column).2
-  · simp only [if_pos same]
+  · simp only [ite_eq_left same]
     apply Finset.sum_congr
     · ext index
       simp only [Finset.mem_univ]
     · intro index _
       rfl
-  · simp only [if_neg same, Finset.sum_const_zero]
+  · simp only [ite_eq_right same, Finset.sum_const_zero]
 
 end
 

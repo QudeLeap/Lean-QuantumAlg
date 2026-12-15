@@ -39,11 +39,11 @@ lemma rotateLeft_one_toNat {width : Nat} (wide : 2 ≤ width) (value : BitVec wi
   have top : value.toNat / 2 ^ (width - 1) =
       if 2 ^ width ≤ 2 * value.toNat then 1 else 0 := by
     by_cases selected : 2 ^ width ≤ 2 * value.toNat
-    · rw [if_pos selected]
+    · rw [ite_eq_left selected]
       have lower : 1 ≤ value.toNat / 2 ^ (width - 1) :=
         (Nat.le_div_iff_mul_le positive).mpr (by omega)
       omega
-    · rw [if_neg selected]
+    · rw [ite_eq_right selected]
       exact Nat.div_eq_of_lt (by omega)
   have even : ((2 * value.toNat) % 2 ^ width) % 2 = 0 := by
     rw [Nat.mod_mod_of_dvd _ ⟨2 ^ (width - 1), capacity⟩]

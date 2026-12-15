@@ -104,7 +104,7 @@ lemma quraG4_scalar_lambdaPerp (d : ℕ) [NeZero d] (t : ℝ) (U : Matrix (Fin d
           intro h
           apply hb00
           exact ⟨Fin.ext h.1, Fin.ext h.2⟩
-        rw [if_neg hnot]
+        rw [ite_eq_right hnot]
       rw [hk]
       simp
   calc

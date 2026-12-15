@@ -472,7 +472,7 @@ lemma polynomialOperator_complex_evenOdd_double_average_recompose {n : Nat}
   simpa [polynomialOperator_add, polynomialOperator_smul, smul_smul] using hoperator
 
 /-- The projected block `Π_left U Π_right` used by projected-unitary encodings. -/
-public def projectedUnitaryBlock {N : Nat} (left right : OrthogonalProjector N)
+public noncomputable def projectedUnitaryBlock {N : Nat} (left right : OrthogonalProjector N)
     (U : UnitaryOperator (Qubits N)) : HilbertOperator (Qubits N) :=
   left.op * (U : HilbertOperator (Qubits N)) * right.op
 
@@ -954,7 +954,7 @@ noncomputable def projectedUnitaryBlockGramEigenbasis {N : Nat}
 /-- The output-side Gram operator `A A†` of a projected block.  This is the
 adjoint-side spectral object needed for the left-kernel part of
 `lemma:singInvDec` [GSLW19, BlockHam.tex:599-611]. -/
-def projectedUnitaryBlockLeftGram {N : Nat}
+noncomputable def projectedUnitaryBlockLeftGram {N : Nat}
     (left right : OrthogonalProjector N) (U : UnitaryOperator (Qubits N)) :
     HilbertOperator (Qubits N) :=
   projectedUnitaryBlock left right U * (projectedUnitaryBlock left right U).conjTranspose
@@ -1383,10 +1383,10 @@ structure SourceNonzeroSingularPair {N : Nat} (A : HilbertOperator (Qubits N))
   Astar_left :
     HilbertOperator.applyVec A.conjTranspose leftVec = (σ : ℂ) • rightVec
 
-/-- Build the nonzero singular-vector pair attached to a nonzero Gram
-eigenvalue.  The remaining `lemma:singInvDec` work is to split these pairs into
-the `sigma=1` and `0<sigma<1` sectors and construct the source complement
-vectors [GSLW19, BlockHam.tex:583-613,718-735]. -/
+/-- Construct a nonzero singular-vector pair from a nonzero Gram eigenvalue.
+This construction does not split the pairs into `sigma=1` and `0<sigma<1`
+sectors or construct the complement vectors of `lemma:singInvDec`
+[GSLW19, BlockHam.tex:583-613,718-735]. -/
 noncomputable def projectedUnitaryBlockNonzeroSingularPair {N : Nat}
     (left right : OrthogonalProjector N) (U : UnitaryOperator (Qubits N))
     (i : (Qubits N).Index)
@@ -2189,7 +2189,7 @@ noncomputable abbrev polynomialOperator {n : Nat} (P : Polynomial ℂ)
   QuantumAlg.QSP.MultiQubit.QSVT.polynomialOperator P A
 
 /-- Namespace-local spelling of a projected-unitary block. -/
-abbrev projectedUnitaryBlock {N : Nat} (left right : OrthogonalProjector N)
+noncomputable abbrev projectedUnitaryBlock {N : Nat} (left right : OrthogonalProjector N)
     (U : UnitaryOperator (Qubits N)) : HilbertOperator (Qubits N) :=
   QuantumAlg.QSP.MultiQubit.QSVT.projectedUnitaryBlock left right U
 

@@ -55,7 +55,7 @@ lemma gProj_eq_self_of_mem (b : DLAHermBasis gens) {v : Matrix (Fin N) (Fin N) �
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hv
   have key : ∀ j, hsInner (b.B j) (∑ i, c i • b.B i) = c j := fun j => by
     simp only [hsInner_sum_right, hsInner_smul_right, b.ortho, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   change ∑ j, hsInner (b.B j) (∑ i, c i • b.B i) • b.B j = _
   simp only [key]
 

@@ -121,7 +121,7 @@ lemma selector_prefix_clean (stream : Fin 2) (width : Nat) (bounded : width ≤ 
     ((selector stream width bounded).stack index.succ).get state = false := by
   change (selectorStack stream width bounded index.succ).get state = false
   unfold selectorStack
-  rw [if_neg (by simp)]
+  rw [ite_eq_right (by simp)]
   exact poolPrefixBit_clean _ state clean
 
 end

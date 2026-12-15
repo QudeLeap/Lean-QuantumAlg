@@ -57,8 +57,8 @@ lemma divisorView_activeRun (fuel : Nat) (state : IterationState) :
       if state.divisor = 0 then divisorView state else
         Euclid.run fuel (Euclid.step (divisorView state))
     by_cases done : state.divisor = 0
-    · simp only [if_pos done]
-    · simp only [if_neg done]
+    · simp only [ite_eq_left done]
+    · simp only [ite_eq_right done]
       exact inductionHypothesis (IterationState.step state)
 
 /-- Existing Euclidean fuel terminates the shared macro recurrence after the exact projection. -/

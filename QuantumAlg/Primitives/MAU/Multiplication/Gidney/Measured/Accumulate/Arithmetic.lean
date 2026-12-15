@@ -38,7 +38,7 @@ lemma selectedPrefixValue_disabled (modulus : BitVec width)
   induction count with
   | zero => rfl
   | succ count ih =>
-      simpa only [selectedPrefixValue, Bool.false_and, Bool.false_eq_true, if_false] using
+      simpa only [selectedPrefixValue, Bool.false_and, Bool.false_eq_true, ite_false] using
         ih (by omega)
 
 /-- Forward static weights give the original independent binary modular-accumulation recurrence. -/
@@ -56,9 +56,9 @@ lemma selectedPrefixValue_forward (modulus : BitVec width) (positive : 0 < modul
         Nat.FixedWidth.ModularAccumulate.selectedBitContribution_eq_if,
         forwardConstant_nat modulus coefficient _ positive, ih (by omega)]
       cases source.toNat.testBit count
-      · simp only [Bool.true_and, Bool.false_eq_true, if_false, Nat.add_zero,
+      · simp only [Bool.true_and, Bool.false_eq_true, ite_false, Nat.add_zero,
           Nat.mod_eq_of_lt (Nat.FixedWidth.ModularAccumulate.accumulateSelected_lt positive)]
-      · simp only [Bool.true_and, if_true]
+      · simp only [Bool.true_and, ite_true]
 
 private lemma negative_weight (modulus coefficient index : Nat) (positive : 0 < modulus) :
     (modulus - Nat.FixedWidth.ModularAccumulate.stageConstantResidue

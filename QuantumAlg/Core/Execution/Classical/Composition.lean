@@ -94,42 +94,6 @@ lemma execute_seq_mapClassical
     ExecutionState.executionState_mapClassical_comp_instances (result := inferInstance)]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-/-- Actual stored values select the proved deterministic bodies, including their service updates. -/
-lemma execute_branch_mapClassical {shape : CShape}
-    (input : CInputRef ctx shape) (body : shape.Value → Circuit model ctx ctx allowAllocation)
-    (step : (value : shape.Value) → Store ctx × model.HiddenState →
-      (Store ctx × model.HiddenState) × (body value).Path)
-    (bodyEquation : ∀ (value : shape.Value) (Reference : Register)
-      {History : Type} [Fintype History]
-      (state : State ctx Reference (model.HiddenState × History)),
-      (body value).execute environment Reference state = state.mapClassical (fun entry =>
-        let result := step value (entry.1, entry.2.1)
-        (result.1.1, (result.1.2, (entry.2.2, result.2)))))
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (Circuit.branch input body).execute environment Reference state =
-      state.mapClassical (fun entry =>
-        let selected := entry.1.read input
-        let result := step selected (entry.1, entry.2.1)
-        (result.1.1, (result.1.2, (entry.2.2, ⟨selected, result.2⟩)))) := by
-  apply ExecutionState.ext
-  intro result
-  apply DensityOperator.ext
-  rw [execute_branch_block_matrix]
-  simp only [bodyEquation, State.mapHistory]
-  simp_rw [ExecutionState.executionState_mapClassical_comp_instances (result := inferInstance)]
-  simp only [ExecutionState.mapClassical_block_matrix]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro entry _
-  rw [Finset.sum_eq_single (entry.1.read input)]
-  · simp only [ExecutionState.selectClassical_block, if_true, Function.comp_apply]
-  · intro value _ different
-    rw [ExecutionState.selectClassical_block, if_neg (Ne.symm different)]
-    simp only [DensityOperator.zero_matrix, ite_self]
-  · intro absent
-    exact (absent (Finset.mem_univ _)).elim
-
 end
 
 end QuantumAlg.Circuit

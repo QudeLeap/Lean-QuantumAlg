@@ -57,7 +57,7 @@ lemma selected_iff_size (width value : Nat) (fits : value < 2 ^ width) (index : 
         rw [recover] at zero
         exact zero
       · exact Nat.testBit_lt_two_pow
-          (fits.trans_le (Nat.pow_le_pow_right (by decide) (by omega)))
+          (lt_of_lt_of_le fits (Nat.pow_le_pow_right (by decide) (by omega)))
     dsimp only [exponent] at lower upper
     omega
   · intro length
@@ -66,7 +66,7 @@ lemma selected_iff_size (width value : Nat) (fits : value < 2 ^ width) (index : 
     · intro previous
       have previousBound := previous.isLt
       apply Nat.testBit_lt_two_pow
-      apply (Nat.lt_size_self value).trans_le
+      apply lt_of_lt_of_le (Nat.lt_size_self value)
       apply Nat.pow_le_pow_right (by decide)
       omega
     · apply Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt
@@ -110,7 +110,7 @@ lemma zero_not_selected (width : Nat) (position : Fin width) :
 /-- The exact ordinary binary length fits in the source's existing finite length field. -/
 lemma encoded_length_fits (width value : Nat) (fits : value < 2 ^ width) :
     value.size < 2 ^ width.size :=
-  (Nat.size_le.mpr fits).trans_lt (Nat.lt_size_self width)
+  lt_of_le_of_lt (Nat.size_le.mpr fits) (Nat.lt_size_self width)
 
 /-- The displayed source order would retain length five after folding sixteen to one. -/
 lemma folded_seventeen_sixteen_lengths :

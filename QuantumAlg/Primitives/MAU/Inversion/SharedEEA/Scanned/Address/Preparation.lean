@@ -61,7 +61,7 @@ lemma value_eq_address (width : Nat) (state : Registers width) :
   rw [ScanMetadata.address_toNat]
   have totalBound : state.coefficientLength.toNat + state.quotientLength.toNat + 1 <
       2 ^ ScanMetadata.addressWidth width := by
-    simpa only [ScanMetadata.position, Bool.false_eq_true, if_false] using
+    simpa only [ScanMetadata.position, Bool.false_eq_true, ite_false] using
       (ScanMetadata.position_lt (width := width) state.coefficientLength
         state.quotientLength false)
   have positive : 0 < ScanMetadata.addressWidth width := by
@@ -72,14 +72,14 @@ lemma value_eq_address (width : Nat) (state : Registers width) :
     omega
   unfold value ScanMetadata.position
   cases chosen : state.flags.first
-  · simp only [Bool.false_eq_true, if_false, BitVec.toNat_add, BitVec.toNat_one positive,
+  · simp only [Bool.false_eq_true, ite_false, BitVec.toNat_add, BitVec.toNat_one positive,
       BitVec.toNat_cons', Bool.toNat_false, Nat.zero_shiftLeft, Nat.zero_add]
     rw [Nat.mod_eq_of_lt sumBound]
     have reorderedBound : 1 + (state.quotientLength.toNat + state.coefficientLength.toNat) <
         2 ^ ScanMetadata.addressWidth width := by omega
     rw [Nat.mod_eq_of_lt reorderedBound]
     omega
-  · simp only [if_true, BitVec.zero_add, BitVec.toNat_add, BitVec.toNat_cons',
+  · simp only [ite_true, BitVec.zero_add, BitVec.toNat_add, BitVec.toNat_cons',
       Bool.toNat_false, Nat.zero_shiftLeft, Nat.zero_add]
     rw [Nat.mod_eq_of_lt sumBound]
     omega

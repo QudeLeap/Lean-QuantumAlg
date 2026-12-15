@@ -365,9 +365,9 @@ private lemma literalControlledModularAddXCount_le
     (overflowComparisonConstant (interior + 2).succ addend) (interior + 1)
   unfold literalControlledModularAddXCount
   by_cases haddendZero : addend = 0
-  · simp only [if_pos haddendZero, Nat.add_zero]
+  · simp only [ite_eq_left haddendZero, Nat.add_zero]
     nlinarith
-  · rw [if_neg haddendZero]
+  · rw [ite_eq_right haddendZero]
     nlinarith
 
 private lemma literalControlledModularAddCnotCount_le
@@ -384,9 +384,9 @@ private lemma literalControlledModularAddCnotCount_le
     (overflowComparisonConstant (interior + 2).succ addend)
   unfold literalControlledModularAddCnotCount
   by_cases haddendZero : addend = 0
-  · simp only [if_pos haddendZero, Nat.add_zero]
+  · simp only [ite_eq_left haddendZero, Nat.add_zero]
     omega
-  · rw [if_neg haddendZero]
+  · rw [ite_eq_right haddendZero]
     omega
 
 private lemma literalControlledModularAddToffoliCount_le
@@ -399,9 +399,9 @@ private lemma literalControlledModularAddToffoliCount_le
     (overflowComparisonConstant (interior + 2).succ addend)
   unfold literalControlledModularAddToffoliCount
   by_cases haddendZero : addend = 0
-  · simp only [if_pos haddendZero, Nat.add_zero]
+  · simp only [ite_eq_left haddendZero, Nat.add_zero]
     nlinarith
-  · rw [if_neg haddendZero]
+  · rw [ite_eq_right haddendZero]
     nlinarith
 
 private lemma literalControlledModularAddGates_length_eq
@@ -1441,7 +1441,7 @@ lemma stageStep_cleanWorkspace
     unfold literalInPlacePerm
     rw [hendpoint]
     unfold selectedUnit
-    rw [if_pos hcontrol]
+    rw [ite_eq_left hcontrol]
     congr 4
     exact parameters_word_mul_unit interior N hNgtOne hN
       (stageUnit unit bit) value

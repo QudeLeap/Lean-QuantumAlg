@@ -50,7 +50,7 @@ private lemma lowGates_toffoli {length : Nat} (layout : CarryLayout encoding len
     (constant : BitVec length) (positive : 0 < length) :
     ((layout.lowGates constant).map toffoliMultiplicity).sum =
       (constant.getLsbD 0).toNat := by
-  simp only [lowGates, dif_pos positive]
+  simp only [lowGates, dite_eq_left positive]
   cases constant.getLsbD 0 <;> rfl
 
 /-- The exact native source-word Toffoli count, including the empty carry prefix. -/
@@ -66,7 +66,7 @@ lemma gates_toffoliMultiplicity : ∀ {length : Nat} (layout : CarryLayout encod
   | succ length ih =>
       intro layout constant
       by_cases positive : 0 < length
-      · rw [gates, dif_pos positive, List.map_append, List.map_append, List.map_append,
+      · rw [gates, dite_eq_left positive, List.map_append, List.map_append, List.map_append,
           List.sum_append, List.sum_append, List.sum_append,
           descendingTop_toffoli, ih, topOffsetGates_toffoli, ascendingTop_toffoli]
         have low : (constant.setWidth length).getLsbD 0 = constant.getLsbD 0 := by
@@ -75,7 +75,7 @@ lemma gates_toffoliMultiplicity : ∀ {length : Nat} (layout : CarryLayout encod
         omega
       · have zero : length = 0 := by omega
         subst length
-        rw [gates, dif_neg (by omega : ¬ 0 < 0), List.map_append, List.sum_append,
+        rw [gates, dite_eq_right (by omega : ¬ 0 < 0), List.map_append, List.sum_append,
           topOffsetGates_toffoli, lowGates_toffoli _ _ (by omega)]
 
 /-- The compiled word retains its exact Toffoli count in every surrounding hybrid model. -/

@@ -24,13 +24,6 @@ noncomputable section
 
 variable {kind : ProblemKind} {ctx : RuntimeCtx kind} {width length : Nat}
 
-/-- The one actual caller cell overwritten by the original slot. -/
-def writtenKey (instruction : RowInstruction ctx width length) : StorageKey :=
-  match instruction with
-  | .add _ _ output | .sub _ _ output | .multiply _ _ output |
-      .coefficient _ output => output.key
-  | .write array _ _ => array.key
-
 /-- An arbitrary structural read outside the slot's actual output retains its full value. -/
 lemma update_read_other (instruction : RowInstruction ctx width length) (spec : ModulusSpec width)
     (modulus : CWriteRef ctx (.unsignedWord (width + 1))) (store : Store ctx)
@@ -73,8 +66,13 @@ lemma rangeRecord_read_other (spec : ModulusSpec width)
     (separate : ∀ index, (instructions index).writtenKey ∉ observed.storageKeys) :
     (rangeRecord spec modulus environment count instructions before).1.1.read observed =
       before.1.read observed := by
-  rw [rangeRecord_store]
-  exact updates_read_other spec modulus count instructions before.1 observed separate
+  induction count generalizing before with
+  | zero => rfl
+  | succ count ih =>
+      exact (ih (fun index => instructions index.succ)
+        ((instructions 0).record spec modulus environment before).1
+        (fun index => separate index.succ)).trans
+          ((instructions 0).record_read_other spec modulus environment before observed (separate 0))
 
 end
 

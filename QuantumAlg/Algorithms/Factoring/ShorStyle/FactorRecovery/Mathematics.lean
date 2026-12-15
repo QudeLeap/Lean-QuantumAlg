@@ -146,11 +146,11 @@ lemma outputOf_unitParameter_trueOrder_declared {N : Nat}
     factorFromOrderValue_returns_declared_of_goodBase model odd unit good
   refine ⟨factor, ?_, declared⟩
   unfold outputOf
-  rw [if_neg]
+  rw [ite_eq_right]
   · simp only [Probability.unitParameter, Probability.sampledBaseIndex,
       Probability.sampledBase, CShape.Value.first, CShape.Value.second,
       CShape.Value.toBool, CShape.Value.toNat, Bool.false_eq_true,
-      if_false, if_true, trueOrderWord_val]
+      ite_false, ite_true, trueOrderWord_val]
     exact result
   · rintro ⟨_modulusGtTwo, modulusEven⟩
     exact odd modulusEven
@@ -172,7 +172,7 @@ lemma outputOf_some_sound_of_noEarly {N : Nat} (_input : Input N)
     exact ⟨even_iff_two_dvd.mp evenModulus.2, by norm_num, evenModulus.1⟩
   next _notEvenModulus =>
     rw [noEarly] at result
-    simp only [Bool.false_eq_true, if_false] at result
+    simp only [Bool.false_eq_true, ite_false] at result
     split at result
     next => exact factorFromOrderValue_some_sound result
     next => simp at result
@@ -208,7 +208,7 @@ lemma outputOf_parameterValue_some_sound {N : Nat} (input : Input N)
           evenModulus.1⟩
       next _notEvenModulus =>
         rw [earlyValue.1] at result
-        simp only [if_true] at result
+        simp only [ite_true] at result
         rw [earlyValue.2] at result
         injection result with factorEq
         subst factor

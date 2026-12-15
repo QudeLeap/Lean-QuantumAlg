@@ -180,7 +180,7 @@ lemma program_unitDepth (width : Nat) :
     simp only [gates, Word.xorIntoGates_length, List.length_nil] at length
     unfold ScanMetadata.addressWidth at length
     omega
-  exact if_neg nonempty
+  exact ite_eq_right nonempty
 
 end
 

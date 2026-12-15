@@ -111,9 +111,11 @@ def finishRecord (spec : ModulusSpec width) (row : Fin length) (environment : mo
 /-- Its exact Store is the same total finite-word Store used for the column-value proof. -/
 lemma finishRecord_store (spec : ModulusSpec width) (row : Fin length)
     (environment : model.Environment) (before : Store ctx × model.HiddenState) :
-    (frame.finishRecord spec row environment before).1.1 = frame.finishStore spec row before.1 :=
-  RowInstruction.rangeRecord_store spec frame.modulus environment 15
+    (frame.finishRecord spec row environment before).1.1 = frame.finishStore spec row before.1 := by
+  apply RowInstruction.rangeRecord_store_of_coefficientFree spec frame.modulus environment 15
     (frame.finishInstructions row) before
+  intro index
+  fin_cases index <;> exact True.intro
 
 /-- Every incoming matrix block and chronological history uses that same real overwrite record. -/
 lemma finishRow_execute (spec : ModulusSpec width) (row : Fin length)

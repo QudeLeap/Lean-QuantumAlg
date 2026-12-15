@@ -10,7 +10,7 @@ import QuantumAlg.Init
 import Mathlib.Algebra.GroupWithZero.Nat
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.Group.Unbundled.Int
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 

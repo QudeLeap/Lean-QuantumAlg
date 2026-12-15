@@ -44,7 +44,7 @@ private lemma pairPermutation_bit (width displacement : Nat) (first : Bool)
   cases first with
   | false =>
       rw [pairBit_wire, pairBit_wire]
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       change finSumFinEquiv
         ((Equiv.sumCongr (permutation width ^ displacement) (permutation width ^ displacement))
           (finSumFinEquiv.symm (Fin.natAdd (width + 3) index))) =
@@ -53,7 +53,7 @@ private lemma pairPermutation_bit (width displacement : Nat) (first : Bool)
         finSumFinEquiv_apply_right]
   | true =>
       rw [pairBit_wire, pairBit_wire]
-      simp only [if_true]
+      simp only [ite_true]
       change finSumFinEquiv
         ((Equiv.sumCongr (permutation width ^ displacement) (permutation width ^ displacement))
           (finSumFinEquiv.symm (Fin.castAdd (width + 3) index))) =

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.First.Correctness
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv.Restoration
@@ -51,8 +52,10 @@ def phaseTrace (width : Nat) (magnitudeNegative correctionNegative restoreNegati
 lemma firstInto_events (refs : Refs ctx width) (path : (firstInto refs).Path) :
     (firstInto refs).eventTrace path =
       let divided := path.2.2.1
-      phaseTrace width divided.1.1.2.1.toBool divided.2.1.2.1.1.toBool
-        divided.2.2.2.2.1.toBool := by
+      phaseTrace width
+        (SignedWord.RoundedDiv.bodyMagnitudeNegative refs.division divided)
+        (SignedWord.RoundedDiv.bodyCorrectionNegative refs.division divided)
+        (SignedWord.RoundedDiv.bodyRestoreNegative refs.division divided) := by
   rcases path with ⟨dotPath, normPath, divisionPath, reductionPath⟩
   change _ ++ (_ ++ (_ ++ _)) = _
   rw [LatticeDotRefresh.refreshInto_events, LatticeNormRefresh.refreshInto_events,
@@ -64,8 +67,10 @@ lemma firstInto_events (refs : Refs ctx width) (path : (firstInto refs).Path) :
 lemma firstInto_resourcePool (refs : Refs ctx width) (path : (firstInto refs).Path) :
     (firstInto refs).resourcePool path =
       let divided := path.2.2.1
-      ResourcePool.ofList (phaseTrace width divided.1.1.2.1.toBool
-        divided.2.1.2.1.1.toBool divided.2.2.2.2.1.toBool) := by
+      ResourcePool.ofList (phaseTrace width
+        (SignedWord.RoundedDiv.bodyMagnitudeNegative refs.division divided)
+        (SignedWord.RoundedDiv.bodyCorrectionNegative refs.division divided)
+        (SignedWord.RoundedDiv.bodyRestoreNegative refs.division divided)) := by
   change ResourcePool.ofList ((firstInto refs).eventTrace path) = _
   rw [firstInto_events]
 

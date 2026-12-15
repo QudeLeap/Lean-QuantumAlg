@@ -83,9 +83,14 @@ lemma preparationConstants_execute (spec : ModulusSpec width)
       state.mapClassical (fun entry =>
         let result := preparationConstantsStep (model := model) spec refs entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  refine (execute_preservingServiceSequence _ _ _ _
-    (ConstantWord.constantWord_fold_execute (model := model) refs.modulusWide
-      (List.ofFn (ConstantWord.constantBits (width + 1) spec.modulus)))
+  let bits := List.ofFn (ConstantWord.constantBits (width + 1) spec.modulus)
+  let load := ConstantWord.fold (model := model) refs.modulusWide bits
+  let loadStep := ConstantWord.foldStep (model := model) refs.modulusWide bits
+  refine (execute_preservingServiceSequence (environment := environment) load
+    (scaleSeed (model := model) refs.denominator) loadStep
+    (scaleSeedStep (model := model) refs.denominator)
+    (fun reference _ _ initial => ConstantWord.constantWord_fold_execute (model := model)
+      (environment := environment) refs.modulusWide bits reference initial)
     (scaleSeed_execute (model := model) refs.denominator) Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
@@ -109,7 +114,13 @@ lemma preparationFinalize_execute (refs : PreparationRefs ctx width)
       state.mapClassical (fun entry =>
         let result := preparationFinalizeStep (model := model) refs entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  refine (execute_preservingServiceSequence _ _ _ _
+  refine (execute_preservingServiceSequence
+    (BitWord.instruction (execution := model) refs.narrowOp)
+    (negateBody (model := model) (scaleRead refs.modulus) (scaleRead refs.right)
+      (scaleRead refs.zero) refs.negationFlag refs.negatedRight)
+    (BitWord.instructionStep (execution := model) refs.narrowOp)
+    (negateBodyStep (model := model) (scaleRead refs.modulus) (scaleRead refs.right)
+      (scaleRead refs.zero) refs.negationFlag refs.negatedRight)
     (fun _ {_} _ initial => BitWord.bitWord_instruction_execute
       (environment := environment) (execution := model) refs.narrowOp initial)
     (negateBody_execute (model := model) (scaleRead refs.modulus) (scaleRead refs.right)

@@ -67,9 +67,9 @@ private lemma original_pair_weight {N : Nat} (input : Input N)
     (((2 ^ residueSamplingBits N : Nat) : ℝ)⁻¹ : ℂ) * value)
   by_cases matching : chosen = sample
   · subst chosen
-    simp only [SourceOutcome.mk.injEq, true_and, if_true,
+    simp only [SourceOutcome.mk.injEq, true_and, ite_true,
       ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ]
-  · simp only [SourceOutcome.mk.injEq, matching, false_and, if_false,
+  · simp only [SourceOutcome.mk.injEq, matching, false_and, ite_false,
       zero_mul, Finset.sum_const_zero]
 
 private lemma sourceRead_indicator (ctx : RuntimeCtx .quantum) (N : Nat)

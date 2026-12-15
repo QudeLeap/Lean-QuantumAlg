@@ -21,14 +21,13 @@ import all QuantumAlg.Util.FinPow.BinaryBasis
 import all QuantumAlg.Core.Measure.Kraus
 
 /-!
-# Complete Fourier output labels and chronological recycled-control records
+# Fourier output labels and chronological recycled-control records
 
-Source-only candidate: no Lean acceptance is claimed. The old complete native
-Fourier circuit includes its real SWAP word. Its measured label is the canonical
-frequency, whereas the new physical control outcomes occur in the reversed
-order. This mathematical coordinate theorem does not execute, erase, or charge
-a classical packing operation. An execution consumer must use its actual paid
-packing instruction and prove that it reads the indicated reversed positions.
+The complete native Fourier circuit includes its SWAP word. Its measured label
+is the canonical frequency, whereas the recycled control outcomes occur in the
+reversed order. This mathematical coordinate theorem does not execute, erase
+or charge a classical packing operation. An execution consumer must use its
+actual paid packing instruction and prove that it reads the indicated reversed positions.
 -/
 
 namespace QuantumAlg.QuantumFourierTransform.Semiclassical.Partner

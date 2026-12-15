@@ -10,7 +10,7 @@ import QuantumAlg.Init
 import all QuantumAlg.Util.Combinatorics
 import all QuantumAlg.Util.NumberTheory.ExactArithmetic
 import all QuantumAlg.Util.ResidueEncoding
-import Batteries.Data.Fin.Coding
+import all Batteries.Data.Fin.Coding
 import Batteries.Data.Fin.Lemmas
 
 /-!
@@ -71,14 +71,15 @@ private lemma decodeFun_val_eq_div_pow_mod {base count : Nat}
   induction count with
   | zero => exact Fin.elim0 index
   | succ count inductionHypothesis =>
+      rcases value with ⟨value, valueBound⟩
       refine Fin.cases ?_ (fun tail => ?_) index
-      · change value.val % base = value.val / base ^ 0 % base
+      · change value % base = value / base ^ 0 % base
         simp
       · change
           (Fin.decodeFun
-            (⟨value.val / base, by
+            (⟨value / base, by
               rw [Nat.div_lt_iff_lt_mul basePos]
-              simpa [pow_succ] using value.isLt⟩ : Fin (base ^ count)) tail).val = _
+              simpa [pow_succ] using valueBound⟩ : Fin (base ^ count)) tail).val = _
         rw [inductionHypothesis]
         simp only [Fin.val_succ, pow_succ]
         rw [Nat.div_div_eq_div_mul]
@@ -339,9 +340,8 @@ def firstWordBits (wordWidth wordCount : Nat)
     (wordWidth wordCount : Nat) (candidate : Fin (2 ^ wordWidth)) :
     decodeFixedWidthWords wordWidth (wordCount + 1)
         (firstWordBits wordWidth wordCount candidate) 0 = candidate := by
-  apply Fin.ext
-  change candidate.val % 2 ^ wordWidth = candidate.val
-  exact Nat.mod_eq_of_lt candidate.isLt
+  rw [decodeFixedWidthWords_eq_decodeFixedWidthWord]
+  exact decodeFixedWidthWord_firstWordBits_zero wordWidth wordCount candidate
 
 /-- A successful first entry determines the fixed-vector selector. -/
 lemma firstValidResidue_eq_first {wordCount candidate : Nat}
@@ -661,7 +661,7 @@ lemma prepareResidue_some_unit_of_coprime
     rw [NumberTheory.euclideanGCDTrace_value]
     exact hcoprime
   simp only [prepareResidue, prepareResidueExecution]
-  rw [dif_pos htrace]
+  rw [dite_eq_left htrace]
 
 lemma prepareResidue_some_earlyFactor_of_coprime
     (modulus candidate : Nat) (hcoprime : Nat.Coprime candidate modulus) :
@@ -671,7 +671,7 @@ lemma prepareResidue_some_earlyFactor_of_coprime
     rw [NumberTheory.euclideanGCDTrace_value]
     exact hcoprime
   simp only [prepareResidue, prepareResidueExecution]
-  rw [dif_pos htrace]
+  rw [dite_eq_left htrace]
 
 /-- Every selected eligible nonunit residue immediately exposes its nontrivial
 gcd factor.  Thus the sampler's `unit = 1` fallback can only represent total
@@ -695,7 +695,7 @@ lemma prepareResidue_some_earlyFactor_of_not_coprime
     rw [NumberTheory.euclideanGCDTrace_value]
     exact hgcdNeOne
   simp only [prepareResidue, prepareResidueExecution]
-  rw [dif_neg htrace]
+  rw [dite_eq_right htrace]
   simp [NumberTheory.euclideanGCDTrace_value, hgcdGtOne, hgcdLt]
 
 /-- Every early result emitted by the closed sampler preparation is a genuine

@@ -34,7 +34,7 @@ lemma accumulateConstant_val {width : Nat} (modulus : Fin (2 ^ width + 1))
     (coefficient index : Nat) (positive : 0 < modulus.val) :
     (accumulateConstant modulus coefficient index).val =
       stageConstantResidue modulus.val coefficient index := by
-  simp only [accumulateConstant, dif_pos positive]
+  simp only [accumulateConstant, dite_eq_left positive]
 
 /-- A source bit selects one total modular offset; the source itself is external to this action. -/
 def selectedWordOffset {width : Nat} (modulus : Fin (2 ^ width + 1))
@@ -82,10 +82,10 @@ lemma accumulateWordPrefix_val {width : Nat} (modulus : Fin (2 ^ width + 1))
         (accumulateWordPrefix modulus coefficient source target index)).val = _
       rw [accumulateSelected_succ, selectedBitContribution_eq_if]
       by_cases selected : source.val.testBit index = true
-      · rw [selectedWordOffset, if_pos selected, if_pos selected,
+      · rw [selectedWordOffset, ite_eq_left selected, ite_eq_left selected,
           gidneyModularWord_valid modulus _ _ hprefix,
           accumulateConstant_val modulus coefficient index positive, ih]
-      · rw [selectedWordOffset, if_neg selected, if_neg selected, Nat.add_zero]
+      · rw [selectedWordOffset, ite_eq_right selected, ite_eq_right selected, Nat.add_zero]
         rw [← ih, Nat.mod_eq_of_lt hprefix]
 
 /-- Full-width multiplication-accumulation for arbitrary coefficients and positive moduli. -/

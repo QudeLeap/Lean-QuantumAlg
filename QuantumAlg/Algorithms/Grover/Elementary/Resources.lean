@@ -89,9 +89,9 @@ lemma circuit_eventCost (n : Nat) (k : Nat) :
     (circuit n k).eventCost = unitaryEventPool n k := by
   by_cases zero : k = 0
   · subst k
-    rw [circuit, dif_pos rfl, hadamards_eventCost]
+    rw [circuit, dite_eq_left rfl, hadamards_eventCost]
     simp only [unitaryEventPool, zero_nsmul, add_zero]
-  · simp only [circuit, dif_neg zero, step, diffusion, UnitaryCircuit.seq_eventCost,
+  · simp only [circuit, dite_eq_right zero, step, diffusion, UnitaryCircuit.seq_eventCost,
       UnitaryCircuit.iterate_eventCost, inverseHadamards_eventCost,
       hadamards_eventCost, oracle_eventCost, reflection_eventCost]
     rfl
@@ -106,9 +106,9 @@ lemma circuit_unitDepth (n : Nat) (k : Nat) :
         count * body.evaluatedEventDepth (fun _ => 1) := rfl
   by_cases zero : k = 0
   · subst k
-    rw [circuit, dif_pos rfl, hadamards_unitDepth]
+    rw [circuit, dite_eq_left rfl, hadamards_unitDepth]
     simp only [unitaryDepth, Nat.zero_mul, Nat.add_zero]
-  · simp only [circuit, dif_neg zero, step, diffusion, UnitaryCircuit.evaluatedEventDepth_seq,
+  · simp only [circuit, dite_eq_right zero, step, diffusion, UnitaryCircuit.evaluatedEventDepth_seq,
       repeated, inverseHadamards_unitDepth, hadamards_unitDepth, oracle_unitDepth,
       reflection_unitDepth]
     simp only [unitaryDepth, Nat.add_assoc]

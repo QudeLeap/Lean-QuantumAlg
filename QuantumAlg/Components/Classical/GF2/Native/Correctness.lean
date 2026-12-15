@@ -42,18 +42,15 @@ private lemma when_true (success : CWriteRef ctx .bit) (body : Circuit model ctx
     (record : Store ctx → Store ctx × body.Path) (store : Store ctx)
     (value : (store.read (.storage success.toCStorageRef)).toBool = true) :
     (whenSuccessfulStep success body record store).1 = (record store).1 := by
-  unfold whenSuccessfulStep
-  rw [bit_value _ true value]
-  rfl
+  simp only [whenSuccessfulStep, Circuit.ifBitStoreRecord_store, value, ↓reduceIte]
 
 omit [BitWord.Selected model] in
 private lemma when_false (success : CWriteRef ctx .bit) (body : Circuit model ctx ctx)
     (record : Store ctx → Store ctx × body.Path) (store : Store ctx)
     (value : (store.read (.storage success.toCStorageRef)).toBool = false) :
     (whenSuccessfulStep success body record store).1 = store := by
-  unfold whenSuccessfulStep
-  rw [bit_value _ false value]
-  rfl
+  simp only [whenSuccessfulStep, Circuit.ifBitStoreRecord_store, value,
+    Bool.false_eq_true, ↓reduceIte]
 
 omit [BitWord.Selected model] in
 private lemma when_read (success : CWriteRef ctx .bit) (body : Circuit model ctx ctx)
@@ -61,11 +58,10 @@ private lemma when_read (success : CWriteRef ctx .bit) (body : Circuit model ctx
     (other : CInputRef ctx shape)
     (preserves : ∀ store, (record store).1.read other = store.read other) (store : Store ctx) :
     (whenSuccessfulStep success body record store).1.read other = store.read other := by
-  cases value : store.read (.storage success.toCStorageRef) with
-  | bit bit =>
-    cases bit
-    · rw [when_false success body record store (by rw [value]; rfl)]
-    · rw [when_true success body record store (by rw [value]; rfl)]
+  cases value : (store.read (.storage success.toCStorageRef)).toBool with
+  | false => rw [when_false success body record store value]
+  | true =>
+      rw [when_true success body record store value]
       exact preserves store
 
 private lemma into_store

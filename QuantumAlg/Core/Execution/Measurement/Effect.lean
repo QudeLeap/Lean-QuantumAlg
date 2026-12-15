@@ -57,9 +57,9 @@ lemma projector_ket {R : Register} {Outcome : Type} [decision : DecidableEq Outc
   rw [ZMeasurement.projector_applyVec]
   by_cases same : row = value
   · subst row
-    simp only [NormalizedVector.ket_apply, if_true]
+    simp only [NormalizedVector.ket_apply, ite_true]
     split_ifs <;> simp_all [NormalizedVector.ket_apply]
-  · simp only [NormalizedVector.ket_apply, same, if_false]
+  · simp only [NormalizedVector.ket_apply, same, ite_false]
     split_ifs <;> simp_all [NormalizedVector.ket_apply]
 
 
@@ -72,7 +72,7 @@ lemma sum_norm_projector_applyVec_sq (readout : R.Index → Outcome)
   simp_rw [EuclideanSpace.norm_sq_eq, projector_applyVec]
   rw [Finset.sum_comm]
   simp only [apply_ite norm, norm_zero, ite_pow, zero_pow (by decide : 2 ≠ 0),
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 omit [Fintype Outcome] in
 /-- Selecting a readout fiber cannot increase a vector norm. -/
@@ -114,7 +114,7 @@ lemma pullbackMatrix_contractive (readout : R.Index → Outcome)
     simp_rw [EuclideanSpace.norm_sq_eq, projector_applyVec, pullbackMatrix_applyVec]
     rw [Finset.sum_comm]
     simp only [apply_ite norm, norm_zero, ite_pow, zero_pow (by decide : 2 ≠ 0),
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   have bound : ‖(pullbackMatrix readout effects).applyVec vector‖ ^ 2 ≤ ‖vector‖ ^ 2 := by
     rw [split, ← sum_norm_projector_applyVec_sq readout vector]
     apply Finset.sum_le_sum
@@ -240,7 +240,7 @@ lemma effectWeight_measureZ {ctx : RuntimeCtx .quantum} {Reference : Register}
   simp only [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
   rw [Finset.sum_comm]
   simp only [mul_ite, mul_zero, apply_ite Matrix.trace, Matrix.trace_zero,
-    apply_ite Complex.re, Complex.zero_re, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    apply_ite Complex.re, Complex.zero_re, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   change (∑ value, (effects
     (value.1.1.write output (.finite value.2), (value.1.2, value.2))).weight
       ((ExecutionState.measureZ state (fun basis => basis.1 wire)).block value)) =

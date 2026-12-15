@@ -10,11 +10,13 @@ import QuantumAlg.Init
 import all QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Gates.StatePreparation
 import all QuantumAlg.Core.Base.UnitaryCircuit
+public import QuantumAlg.Core.Base.State.RangeUniform
+import all QuantumAlg.Core.Base.State.RangeUniform
 public import QuantumAlg.Util.FiniteCyclicDLP
 import all QuantumAlg.Util.FiniteCyclicDLP
 import all QuantumAlg.Util.Nat
 public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # Source-faithful finite-cyclic DLP exponent preparation
@@ -190,44 +192,6 @@ public lemma twelve_mul_selectedRawFrequency_error_lt
     (Nat.mul_lt_mul_left (by norm_num : 0 < 12)).2 herr
   exact hstrict.trans_le hscaled
 
-/-- One over the square root of a positive finite range size. -/
-public def invSqrtOrder (order : Nat) : ℂ :=
-  (Real.sqrt (order : ℝ) : ℂ)⁻¹
-
-lemma norm_sq_invSqrtOrder {order : Nat} (horder : 0 < order) :
-    ‖invSqrtOrder order‖ ^ 2 = ((order : ℝ)⁻¹) := by
-  rw [invSqrtOrder, norm_inv, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), inv_pow,
-    Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (order : ℝ))]
-
-/-- The source state: equal amplitude on the first `order` computational
-basis labels and zero amplitude on unused power-of-two labels. -/
-def rangeUniformState (order width : Nat) (horder : 0 < order)
-    (hfits : order ≤ 2 ^ width) : NormalizedVector (Qubits width) :=
-  NormalizedVector.ofVector
-    (WithLp.toLp 2 fun i =>
-      if i.val < order then invSqrtOrder order else 0)
-    (by
-      rw [EuclideanSpace.norm_eq]
-      have hsum :
-          ∑ i : Fin (2 ^ width),
-              ‖if i.val < order then invSqrtOrder order else 0‖ ^ 2 = 1 := by
-        simp_rw [apply_ite, ite_pow, norm_zero,
-          zero_pow (by omega : 2 ≠ 0)]
-        rw [← Finset.sum_filter]
-        rw [Finset.sum_const, Fin.card_filter_val_lt,
-          min_eq_right hfits, nsmul_eq_mul,
-          norm_sq_invSqrtOrder horder]
-        field_simp
-      rw [hsum, Real.sqrt_one])
-
-@[simp]
-lemma rangeUniformState_apply {order width : Nat} (horder : 0 < order)
-    (hfits : order ≤ 2 ^ width) (i : Fin (2 ^ width)) :
-    rangeUniformState order width horder hfits i =
-      if i.val < order then invSqrtOrder order else 0 :=
-  rfl
-
 lemma rangeUniformState_singleton_orthonormal
     {order width : Nat} (horder : 0 < order)
     (hfits : order ≤ 2 ^ width) :
@@ -242,7 +206,7 @@ lemma rangeUniformState_singleton_orthonormal
     apply Subtype.ext
     simpa using i.property.trans j.property.symm
   subst j
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   exact inner_self_eq_one_of_norm_eq_one
     (rangeUniformState order width horder hfits).norm_eq_one
 

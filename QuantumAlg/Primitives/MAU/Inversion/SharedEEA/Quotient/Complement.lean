@@ -80,7 +80,7 @@ private lemma gates_quotient (width : Nat) (state : Registers width) :
     ((quotientLengthBit width ⟨index, within⟩).get state ^^ state.flags.first) at entry
   rw [quotientLengthBit_get, quotientLengthBit_get] at entry
   cases selected : state.flags.first <;>
-    simpa only [selected, Bool.false_eq_true, if_false, if_true, Bool.xor_false, Bool.xor_true,
+    simpa only [selected, Bool.false_eq_true, ite_false, ite_true, Bool.xor_false, Bool.xor_true,
       BitVec.getMsbD_not, within, decide_true, Bool.true_and] using entry
 
 /-- The complete frame action changes only quotient bits selected by the retained Phase1. -/
@@ -113,7 +113,7 @@ lemma program_realizes (width : Nat) :
 /-- Two complements restore every field, including the complete finite quotient word. -/
 lemma step_twice {width : Nat} (state : Registers width) : step (step state) = state := by
   cases selected : state.flags.first <;>
-    simp only [step, selected, Bool.false_eq_true, if_false, if_true, BitVec.not_not]
+    simp only [step, selected, Bool.false_eq_true, ite_false, ite_true, BitVec.not_not]
 
 /-- Exact finite arithmetic identity used to select decrement with one native incrementer. -/
 lemma complement_increment (width : Nat) (word : BitVec width) :

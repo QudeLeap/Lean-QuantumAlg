@@ -10,12 +10,12 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Representation.Model
 import all QuantumAlg.Util.Classical.EllipticCurve.Formulas
 
 /-!
-# Original selected finite point-addition conditions
+# Selected finite point-addition conditions
 
-The original generic and doubling branch decisions imply their affine
-exclusions and unit denominators. These pure statements retain their names
-and bodies independently of the executable point-addition backend. The
-runtime computation receives no supplied inverse or unit proof.
+The generic and doubling branch decisions imply their affine exclusions and
+unit denominators. These are mathematical statements independent of the
+executable point-addition implementation. The runtime computation receives
+no supplied inverse or unit proof.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.EllipticCurve.Add
@@ -38,7 +38,7 @@ private lemma generic_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .leftInfinity := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_pos leftZero]
+        ite_eq_left leftZero]
     rw [selectedLeft] at selected
     cases selected
   have rightNonzero : right ≠ 0 := by
@@ -47,7 +47,7 @@ private lemma generic_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .rightInfinity := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_neg leftNonzero, if_pos rightZero]
+        ite_eq_right leftNonzero, ite_eq_left rightZero]
     rw [selectedRight] at selected
     cases selected
   have notInverse : left ≠ -right := by
@@ -56,7 +56,7 @@ private lemma generic_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .inverseOrVertical := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_neg leftNonzero, if_neg rightNonzero, if_pos inverse]
+        ite_eq_right leftNonzero, ite_eq_right rightNonzero, ite_eq_left inverse]
     rw [selectedInverse] at selected
     cases selected
   have distinct : left ≠ right := by
@@ -65,7 +65,8 @@ private lemma generic_conditions_of_selected {width : Nat}
       ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .doubling := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_neg leftNonzero, if_neg rightNonzero, if_neg notInverse, if_pos equal]
+        ite_eq_right leftNonzero, ite_eq_right rightNonzero, ite_eq_right notInverse,
+          ite_eq_left equal]
     rw [selectedDoubling] at selected
     cases selected
   exact ⟨leftNonzero, rightNonzero, notInverse, distinct⟩
@@ -82,7 +83,7 @@ private lemma doubling_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .leftInfinity := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_pos leftZero]
+        ite_eq_left leftZero]
     rw [selectedLeft] at selected
     cases selected
   have rightNonzero : right ≠ 0 := by
@@ -91,7 +92,7 @@ private lemma doubling_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .rightInfinity := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_neg leftNonzero, if_pos rightZero]
+        ite_eq_right leftNonzero, ite_eq_left rightZero]
     rw [selectedRight] at selected
     cases selected
   have notInverse : left ≠ -right := by
@@ -100,7 +101,7 @@ private lemma doubling_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .inverseOrVertical := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_neg leftNonzero, if_neg rightNonzero, if_pos inverse]
+        ite_eq_right leftNonzero, ite_eq_right rightNonzero, ite_eq_left inverse]
     rw [selectedInverse] at selected
     cases selected
   have equal : left = right := by
@@ -109,8 +110,8 @@ private lemma doubling_conditions_of_selected {width : Nat}
         ClassicalAlgorithms.EllipticCurve.Add.branch spec left right =
           .generic := by
       simp only [ClassicalAlgorithms.EllipticCurve.Add.branch,
-        if_neg leftNonzero, if_neg rightNonzero, if_neg notInverse,
-        if_neg distinct]
+        ite_eq_right leftNonzero, ite_eq_right rightNonzero, ite_eq_right notInverse,
+        ite_eq_right distinct]
     rw [selectedGeneric] at selected
     cases selected
   exact ⟨leftNonzero, rightNonzero, notInverse, equal⟩

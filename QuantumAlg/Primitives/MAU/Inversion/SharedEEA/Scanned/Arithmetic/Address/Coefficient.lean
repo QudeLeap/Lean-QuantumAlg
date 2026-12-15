@@ -62,13 +62,13 @@ lemma coefficientProgram_realizes (width : Nat) (positive : 1 ≤ width) (deshif
 /-- All original payload and complete metadata survive both native address preparations. -/
 lemma coefficientStep_source (width : Nat) (positive : 1 ≤ width) (deshift : Bool)
     (state : Data width) : (coefficientStep width positive deshift state).1 = state.1 := by
-  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, if_false, if_true,
+  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, ite_false, ite_true,
     step_source, subtractStep_source, constantStep_source]
 
 /-- Conjunction and the whole prefix retain their incoming values on every finite label. -/
 lemma coefficientStep_workspace (width : Nat) (positive : 1 ≤ width) (deshift : Bool)
     (state : Data width) : (coefficientStep width positive deshift state).2.2 = state.2.2 := by
-  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, if_false, if_true,
+  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, ite_false, ite_true,
     step_workspace, subtractStep_workspace, constantStep_workspace]
 
 /-- The actual address satisfies the complete finite modular equation, with no dropped padding. -/
@@ -81,7 +81,7 @@ lemma coefficientStep_address (width : Nat) (positive : 1 ≤ width) (deshift : 
   cases deshift with
   | false => exact step_address width positive .coefficient state
   | true =>
-      simp only [coefficientStep, if_true, subtractStep_address, constantStep_address,
+      simp only [coefficientStep, ite_true, subtractStep_address, constantStep_address,
         sourceValue, prefixBit_get, ArithmeticGeometry.fieldValue, subtractStep_source,
         constantStep_source,
         congrArg Prod.fst (subtractStep_workspace width positive .divisor

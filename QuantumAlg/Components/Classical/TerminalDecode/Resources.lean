@@ -55,29 +55,27 @@ lemma terminalDecode_bitRef_pool_le {model : ExecutionModel} [BitWord.Selected m
     (path : (bitRefRoutine (model := model) input output).Path) :
     (bitRefRoutine (model := model) input output).resourcePool path ≤
       bitEnvelope (model := model) width := by
-  rcases path with ⟨shiftPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change ResourcePool.ofList
-          ((BitWord.instruction (execution := model) (shiftOp width output)).eventTrace
-            shiftPath ++ []) ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        change ResourcePool.ofList [shiftEvent (model := model) width] ≤
-          bitEnvelope (model := model) width
-        simp only [ResourcePool.ofList_cons, ResourcePool.ofList_nil, add_zero, bitEnvelope]
-        exact le_self_add
-      · change (BitWord.instruction (execution := model) (incrementOp width output)).Path
-          at branchPath
-        change ResourcePool.ofList
-          ((BitWord.instruction (execution := model) (shiftOp width output)).eventTrace shiftPath ++
-            (BitWord.instruction (execution := model) (incrementOp width output)).eventTrace
-              branchPath) ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
-        change ResourcePool.ofList [shiftEvent (model := model) width,
-          incrementEvent (model := model) width] ≤ bitEnvelope (model := model) width
-        simp only [ResourcePool.ofList_cons, ResourcePool.ofList_nil, add_zero, bitEnvelope]
-        exact le_rfl
+  rcases path with ⟨shiftPath, selectedPath⟩
+  cases selectedPath with
+  | inl incrementPath =>
+      change ResourcePool.ofList
+        ((BitWord.instruction (execution := model) (shiftOp width output)).eventTrace shiftPath ++
+          (BitWord.instruction (execution := model) (incrementOp width output)).eventTrace
+            incrementPath) ≤ _
+      rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+      change ResourcePool.ofList [shiftEvent (model := model) width,
+        incrementEvent (model := model) width] ≤ bitEnvelope (model := model) width
+      simp only [ResourcePool.ofList_cons, ResourcePool.ofList_nil, add_zero, bitEnvelope]
+      exact le_rfl
+  | inr idlePath =>
+      change ResourcePool.ofList
+        ((BitWord.instruction (execution := model) (shiftOp width output)).eventTrace
+          shiftPath ++ []) ≤ _
+      rw [BitWord.bitWord_instruction_eventTrace]
+      change ResourcePool.ofList [shiftEvent (model := model) width] ≤
+        bitEnvelope (model := model) width
+      simp only [ResourcePool.ofList_cons, ResourcePool.ofList_nil, add_zero, bitEnvelope]
+      exact le_self_add
 
 /-- The literal fold has the sum of its actual append pools. -/
 lemma terminalDecode_fold_pool_le {model : ExecutionModel} [BitWord.Selected model]
@@ -122,23 +120,21 @@ lemma terminalDecode_bitRef_depth_le {model : ExecutionModel} [BitWord.Selected 
     (bitRefRoutine (model := model) input output).depth duration path ≤
       duration (shiftEvent (model := model) width) +
         duration (incrementEvent (model := model) width) := by
-  rcases path with ⟨shiftPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model) (shiftOp width output)).depth
-          duration shiftPath + 0 ≤ _
-        rw [BitWord.bitWord_instruction_depth]
-        change duration (shiftEvent (model := model) width) + 0 ≤ _
-        omega
-      · change (BitWord.instruction (execution := model) (incrementOp width output)).Path
-          at branchPath
-        change (BitWord.instruction (execution := model) (shiftOp width output)).depth
-          duration shiftPath +
-          (BitWord.instruction (execution := model) (incrementOp width output)).depth
-            duration branchPath ≤ _
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
-        exact le_rfl
+  rcases path with ⟨shiftPath, selectedPath⟩
+  cases selectedPath with
+  | inl incrementPath =>
+      change (BitWord.instruction (execution := model) (shiftOp width output)).depth
+        duration shiftPath +
+        (BitWord.instruction (execution := model) (incrementOp width output)).depth
+          duration incrementPath ≤ _
+      rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
+      exact le_rfl
+  | inr idlePath =>
+      change (BitWord.instruction (execution := model) (shiftOp width output)).depth
+        duration shiftPath + 0 ≤ _
+      rw [BitWord.bitWord_instruction_depth]
+      change duration (shiftEvent (model := model) width) + 0 ≤ _
+      omega
 
 /-- The ordered fold adds every selected append's actual dependency depth. -/
 lemma terminalDecode_fold_depth_le {model : ExecutionModel} [BitWord.Selected model]
@@ -182,9 +178,8 @@ lemma terminalDecode_bitRef_visited {model : ExecutionModel} [BitWord.Selected m
     (output : CWriteRef ctx (OutputShape width))
     (path : (bitRefRoutine (model := model) input output).Path) :
     (bitRefRoutine (model := model) input output).visitedContexts path = [ctx, ctx] := by
-  rcases path with ⟨shiftPath, value, branchPath⟩
-  cases value with
-  | bit bit => cases bit <;> rfl
+  rcases path with ⟨shiftPath, selectedPath⟩
+  cases selectedPath <;> rfl
 
 /-- Every context visited by the full fold is its actual unchanged context. -/
 lemma terminalDecode_fold_visited {model : ExecutionModel} [BitWord.Selected model]

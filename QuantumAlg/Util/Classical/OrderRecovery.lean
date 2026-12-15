@@ -796,10 +796,10 @@ lemma actualCandidates_advanceN (fuel : Nat)
   | zero => rfl
   | succ fuel inductionHypothesis =>
       by_cases hinactive : cursor.denominator = 0
-      · rw [advanceN, if_pos hinactive]
+      · rw [advanceN, ite_eq_left hinactive]
         rw [actualCandidates_eq_nil_of_inactive cursor hinactive]
         rfl
-      · rw [advanceN, if_neg hinactive]
+      · rw [advanceN, ite_eq_right hinactive]
         rw [inductionHypothesis cursor.advance]
         rw [actualCandidates_cons_of_active cursor hinactive]
         rfl
@@ -1262,7 +1262,7 @@ private lemma scanCandidates_selection_some_sound
           (validateCandidate_eq_true_iff spec input candidate).mp hacceptedBool
         have same : candidate = output := by
           apply Option.some.inj
-          simpa only [scanCandidates, hacceptedBool, if_pos] using hresult
+          simpa only [scanCandidates, hacceptedBool, ite_eq_left] using hresult
         subst output
         exact ⟨by simp, hacceptedProp⟩
       · have htail :

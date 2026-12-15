@@ -99,7 +99,7 @@ public lemma expPauli_matrix {n : ℕ} [NeZero n] (P : PauliString n) (θ : ℝ)
     (expPauli P θ).binaryOperator = timeEvolution P.hamiltonian θ := by
   by_cases h : P.support.Nonempty
   · apply Subtype.ext
-    simp only [expPauli, dif_pos h, NativeCircuit.binaryOperator_seq]
+    simp only [expPauli, dite_eq_left h, NativeCircuit.binaryOperator_seq]
     change ((outputLayer P).binaryOperator : HilbertOperator (Qubits n)) *
       ((central P (P.support.max' h) θ).binaryOperator : HilbertOperator (Qubits n)) *
       ((inputLayer P).binaryOperator : HilbertOperator (Qubits n)) = _
@@ -116,7 +116,7 @@ public lemma expPauli_matrix {n : ℕ} [NeZero n] (P : PauliString n) (θ : ℝ)
     rw [mul_add, add_mul, Matrix.mul_smul, Matrix.smul_mul,
       Matrix.mul_smul, Matrix.smul_mul, mul_one, hinverse, hconj]
   · rw [pauli_identity_evolution P θ (Finset.not_nonempty_iff_eq_empty.mp h)]
-    simp only [expPauli, dif_neg h, scalarPhase_matrix]
+    simp only [expPauli, dite_eq_right h, scalarPhase_matrix]
 
 /-- Exact native pool of this circuit: two parity passes, one rotation, and
 literal H/S basis changes, counted in the actual default gate coordinates. -/
@@ -131,7 +131,7 @@ public lemma expPauli_eventCost {n : ℕ} [NeZero n] (P : PauliString n) (θ : �
         (4 * pauliLetterCount P .y) • {.gate .singleQubit}
       else {.gate .singleQubit} := by
   by_cases h : P.support.Nonempty
-  · simp only [expPauli, dif_pos h, if_pos h, UnitaryCircuit.seq_eventCost]
+  · simp only [expPauli, dite_eq_left h, ite_eq_left h, UnitaryCircuit.seq_eventCost]
     rw [central_eventCost P _ (Finset.max'_mem _ h)]
     have hlayers := layers_eventCost P
     calc

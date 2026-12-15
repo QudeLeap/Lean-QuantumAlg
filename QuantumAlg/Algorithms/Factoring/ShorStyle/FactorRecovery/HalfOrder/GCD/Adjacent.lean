@@ -58,15 +58,9 @@ noncomputable section
 
 variable {model : ExecutionModel} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
 
-/-- Only the real underflow arm emits the clearing instruction. -/
-def trimArm (output : CWriteRef ctx (.unsignedWord (width + 1))) :
-    CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .id ctx
-  | .bit true => BitWord.instruction (execution := model) (clearOp output)
-
-/-- Read the stored underflow bit and execute exactly its selected arm. -/
+/-- Read the actual widened word's high bit and clear it precisely on underflow. -/
 def trim (output : CWriteRef ctx (.unsignedWord (width + 1))) : Circuit model ctx ctx :=
-  .branch (highBit output) (trimArm (model := model) output)
+  .ifBit (highBit output) (BitWord.instruction (execution := model) (clearOp output)) (.id ctx)
 
 /-- The successor is one operation; the predecessor additionally trims actual underflow. -/
 def tail (successor : Bool) (output : CWriteRef ctx (.unsignedWord (width + 1))) :

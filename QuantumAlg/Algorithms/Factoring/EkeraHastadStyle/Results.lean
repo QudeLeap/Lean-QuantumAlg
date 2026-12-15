@@ -6,31 +6,22 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
-
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle
-
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Specification
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Restart
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Endpoint.Time
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.SpaceCoordinates
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Statistics
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Probability
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Specification
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Restart
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Endpoint
-
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.KeyAverage
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.PrimeAcceptance
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Context
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Probability
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.SpaceCoordinates
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample.QuantumTime
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset.Resources
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.SpaceCoordinates
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Specification
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Decode
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Interface
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Contract
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.KeyAverage
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Space.Coordinates
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Space.Literal
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Layout
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.QuantumTime
+import all QuantumAlg.Core.Base.Accounting.Context
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -56,191 +47,182 @@ namespace QuantumAlg.Factoring.EkeraHastadStyle
 
 open Canonical Canonical.OracleModel
 
-open Native.Declared.Retry
+open Native.Declared.Retry hiding callerContext
+open Native.Declared.StoredOperands
 
 noncomputable section
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
 
-/-- The ordinary public algorithm runs the independently completed batch
-schedule on the original public modulus and calibrated total count. -/
-@[expose] public def algorithm {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    Algorithm (Native.Declared.model N) base
-      (Finite.context base noQuantum N (NativeFiniteRetry.Calibration.retryCount η))
+/-- The same uniform borrowed-modulus run, with an explicit caller context. -/
+public def algorithm (N : Nat) (η : Real) :
+    Algorithm (Native.Declared.model N) (callerContext base N)
+      (Finite.context (callerContext base N) (callerContext_empty base noQuantum N) N
+        (NativeFiniteRetry.Calibration.retryCount η))
       (LatticeBatchRecoveryOutput.OutputShape N) :=
-  Finite.completedAlgorithm base noQuantum input (NativeFiniteRetry.Calibration.retryCount η)
+  borrowedAlgorithm base noQuantum N (NativeFiniteRetry.Calibration.retryCount η)
 
-/-- The completed-batch candidate on the same public modulus and calibrated
-total count. Every positive batch pays its own pack and physical reset. -/
-@[expose] public def completedAlgorithm {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    Algorithm (Native.Declared.model N) base
-      (Finite.context base noQuantum N (NativeFiniteRetry.Calibration.retryCount η))
+/-- The named algorithm runs the circuit used by the query, gate and classical counts. -/
+public lemma algorithm_run (N : Nat) (η : Real) :
+    (algorithm base noQuantum N η).run =
+      storedRun base noQuantum N (NativeFiniteRetry.Calibration.retryCount η) := by rfl
+
+/-- The completed run keeps the original calibrated count and bank reuse. -/
+public def completedAlgorithm (N : Nat) (η : Real) :
+    Algorithm (Native.Declared.model N) (callerContext base N)
+      (Finite.context (callerContext base N) (callerContext_empty base noQuantum N) N
+        (NativeFiniteRetry.Calibration.retryCount η))
       (LatticeBatchRecoveryOutput.OutputShape N) :=
-  algorithm base noQuantum input η
+  algorithm base noQuantum N η
 
-/-- The ordinary public algorithm satisfies the all-input source, full-state,
-restoration and resource contract of its own completed execution. -/
-public lemma algorithm_solves {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    Algorithm.Solves (algorithm base noQuantum input η)
-      (problem base noQuantum input η) :=
-  Finite.completedAlgorithm_solves base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)
+/-- The calibrated resource and success contract for the completed borrowed run. -/
+public def calibratedProblem (N : Nat) (η : Real) :
+    Problem (Native.Declared.model N) (callerContext base N)
+      (Finite.context (callerContext base N) (callerContext_empty base noQuantum N) N
+        (NativeFiniteRetry.Calibration.retryCount η))
+      (LatticeBatchRecoveryOutput.OutputShape N) :=
+  borrowedProblem base noQuantum N (NativeFiniteRetry.Calibration.retryCount η)
 
-/-- The original ordered key law followed by the completed-batch candidate.
-Each key is sampled once before executing the actual completed schedule. -/
+/-- The actual calibrated execution solves its source and resource specifications. -/
+public lemma algorithm_solves (N : Nat) (η : Real) :
+    Algorithm.Solves (algorithm base noQuantum N η) (calibratedProblem base noQuantum N η) :=
+  borrowedAlgorithm_solves base noQuantum N (NativeFiniteRetry.Calibration.retryCount η)
+
+/-- The original ordered key law followed by the actual borrowed-modulus execution. -/
 public def completedKeygenOutput (bitWidth : Nat)
     (nonempty : Nonempty (RSA.RSAKeyPairBits bitWidth))
     (η : Real) {Reference : Register}
     (inputs : (pair : RSA.RSAKeyPairBits bitWidth) →
       Execution.OracleInput (Native.Declared.model pair.modulus).classicalOracles
-        base Reference) : PMF (Nat × Nat × Option Nat) :=
-  (RSA.RSAKeyGenBits bitWidth nonempty).bind fun pair =>
-    ((completedAlgorithm base noQuantum (inputOfKeyPair pair) η).run.outputDistribution
-      (Native.Declared.sourceEnvironment (inputOfKeyPair pair)) (inputs pair)).map
-        fun output => (pair.p, pair.q, NativeRetrySelection.decodeFactor output)
+        (callerContext base pair.modulus) Reference) : PMF (Nat × Nat × Option Nat) :=
+  borrowedKeygenOutputDistribution base noQuantum bitWidth nonempty
+    (NativeFiniteRetry.Calibration.retryCount η) inputs
 
-/-- The same eventual ordered-key target, evaluated on the completed physical
-schedule and with key-dependent caller, service and reference inputs. -/
-@[expose] public def CompletedAsymptoticKeygenSuccess
-    (η : Real) : Prop :=
+/-- The original eventual ordered-key success property for the same completed run. -/
+@[expose] public def CompletedAsymptoticKeygenSuccess (η : Real) : Prop :=
   ∀ᶠ bitWidth in Filter.atTop,
     ∀ nonempty : Nonempty (RSA.RSAKeyPairBits bitWidth),
       RSA.GeneratorOrder.effectiveCutoffBits ≤ bitWidth →
       ∀ (Reference : Register)
         (inputs : (pair : RSA.RSAKeyPairBits bitWidth) →
           Execution.OracleInput (Native.Declared.model pair.modulus).classicalOracles
-            base Reference),
+            (callerContext base pair.modulus) Reference)
+        (_admitted : ∀ pair, admission base pair.modulus (inputs pair).localState),
         ENNReal.ofReal (1 - η) ≤
           (completedKeygenOutput base noQuantum bitWidth nonempty η inputs).toOuterMeasure
             {triple | ∃ factor, triple.2.2 = some factor ∧
               (factor = triple.1 ∨ factor = triple.2.1)}
 
-/-- Moving physical cleanup between batches leaves the original eventual
-uniform ordered-key success theorem true of the completed candidate. -/
+/-- The one-time key exception and the calibrated repeated failure retain their source bound. -/
 public lemma completedAsymptoticKeygenSuccess (η : Real)
-    (etaPositive : 0 < η) :
-    CompletedAsymptoticKeygenSuccess base noQuantum η := by
-  filter_upwards [Finite.eventually_completedFinite_keygen_success_ge_target
-    base noQuantum η etaPositive] with bitWidth succeeds
-  intro nonempty effective reference inputs
-  exact succeeds nonempty effective inputs
+    (etaPositive : 0 < η) : CompletedAsymptoticKeygenSuccess base noQuantum η := by
+  filter_upwards [eventually_borrowedKeygen_success_ge_target base noQuantum η etaPositive]
+    with bitWidth succeeds
+  intro nonempty effective _reference inputs admitted
+  exact succeeds nonempty effective inputs admitted
 
-/-- The ordinary key-generation observable evaluates the same completed
-algorithm that is named by the public `algorithm` declaration. -/
+/-- The ordinary key-generation observable uses the same completed run. -/
 public def keygenOutput (bitWidth : Nat)
     (nonempty : Nonempty (RSA.RSAKeyPairBits bitWidth))
     (η : Real) {Reference : Register}
     (inputs : (pair : RSA.RSAKeyPairBits bitWidth) →
       Execution.OracleInput (Native.Declared.model pair.modulus).classicalOracles
-        base Reference) : PMF (Nat × Nat × Option Nat) :=
+        (callerContext base pair.modulus) Reference) : PMF (Nat × Nat × Option Nat) :=
   completedKeygenOutput base noQuantum bitWidth nonempty η inputs
 
-/-- The observable samples the original ordered key once and then executes
-this same public algorithm on the corresponding caller/service/reference input. -/
+/-- Ordered keys are sampled once before executing the actual algorithm. -/
 public lemma completedKeygenOutput_eq_algorithm (bitWidth : Nat)
     (nonempty : Nonempty (RSA.RSAKeyPairBits bitWidth))
     (η : Real) {Reference : Register}
     (inputs : (pair : RSA.RSAKeyPairBits bitWidth) →
       Execution.OracleInput (Native.Declared.model pair.modulus).classicalOracles
-        base Reference) :
+        (callerContext base pair.modulus) Reference) :
     completedKeygenOutput base noQuantum bitWidth nonempty η inputs =
       (RSA.RSAKeyGenBits bitWidth nonempty).bind fun pair =>
-        ((algorithm base noQuantum (inputOfKeyPair pair) η).run.outputDistribution
+        ((algorithm base noQuantum pair.modulus η).run.outputDistribution
           (Native.Declared.sourceEnvironment (inputOfKeyPair pair)) (inputs pair)).map fun output =>
             (pair.p, pair.q, NativeRetrySelection.decodeFactor output) := by rfl
 
-/-- The ordinary public average target refers to the completed execution. -/
+/-- The ordinary public average target refers to the same completed execution. -/
 @[expose] public def AsymptoticKeygenSuccess (η : Real) : Prop :=
   CompletedAsymptoticKeygenSuccess base noQuantum η
 
-/-- The ordinary public key average retains the original one-time exception
-bound on the same completed execution used by `main`. -/
+/-- The public key average retains the original one-time exception bound. -/
 public lemma asymptoticKeygenSuccess (η : Real)
-    (etaPositive : 0 < η) :
-    AsymptoticKeygenSuccess base noQuantum η :=
+    (etaPositive : 0 < η) : AsymptoticKeygenSuccess base noQuantum η :=
   completedAsymptoticKeygenSuccess base noQuantum η etaPositive
 
-/-- On the original good-key domain, the completed all-input source law still
-meets the real conditional half-target on its actual result distribution. -/
+/-- Actual nonempty results meet the original calibrated conditional target. -/
 public lemma completedAlgorithm_goodSuccess_ge_halfTarget {N : Nat}
     (good : Canonical.GoodKeyModel N) (η : Real)
     (etaPositive : 0 < η) {Reference : Register}
     (original : Execution.OracleInput
-      (Native.Declared.model N).classicalOracles base Reference) :
+      (Native.Declared.model N).classicalOracles (callerContext base N) Reference)
+    (admitted : NativeFiniteRetry.Calibration.retryCount η ≠ 0 →
+      admission base N original.localState) :
     1 - ENNReal.ofReal (η / 2) ≤
-      ((completedAlgorithm base noQuantum good.input η).run.outputDistribution
+      ((completedAlgorithm base noQuantum N η).run.outputDistribution
         (Native.Declared.sourceEnvironment good.input) original).toOuterMeasure
           {output | output ≠ CShape.Value.optionNone} := by
-  exact (tsub_le_tsub_left
-    (NativeFiniteRetry.Calibration.retryBatchFailure_le_halfTarget
-      good.effective η etaPositive) 1).trans
-    (Finite.completedAlgorithm_successProbability_ge
-      base noQuantum good (NativeFiniteRetry.Calibration.retryCount η) original)
+  have originalPrimes := borrowedRun_primeAcceptance_ge_halfTarget base noQuantum good η
+    etaPositive original admitted
+  rwa [borrowedRun_primeAcceptance_eq_populated base noQuantum good
+    (NativeFiniteRetry.Calibration.retryCount η) original admitted] at originalPrimes
 
-/-- The same ordinary public algorithm reaches the calibrated conditional target
-for precisely the two declared primes under the original good-key witness. -/
+/-- The same actual output meets the conditional bound for the original declared primes. -/
 public lemma algorithm_primeAcceptance_ge_halfTarget {N : Nat}
     (good : Canonical.GoodKeyModel N) (η : Real)
     (etaPositive : 0 < η) {Reference : Register}
     (original : Execution.OracleInput
-      (Native.Declared.model N).classicalOracles base Reference) :
+      (Native.Declared.model N).classicalOracles (callerContext base N) Reference)
+    (admitted : NativeFiniteRetry.Calibration.retryCount η ≠ 0 →
+      admission base N original.localState) :
     1 - ENNReal.ofReal (η / 2) ≤
-      ((algorithm base noQuantum good.input η).run.outputDistribution
+      ((algorithm base noQuantum N η).run.outputDistribution
         (Native.Declared.sourceEnvironment good.input) original).toOuterMeasure
           {output | NativeRetrySelection.decodeFactor output ∈ NativeBatchSuccess.accepts good} :=
-  Finite.completedAlgorithm_primeAcceptance_ge_halfTarget
-    base noQuantum good η etaPositive original
+  borrowedRun_primeAcceptance_ge_halfTarget base noQuantum good η etaPositive original admitted
 
-/-- Chronological depth charges every completed batch, including its recovery
-and cleanup, under the supplied event duration. -/
+/-- Depth for arbitrary event durations uses the actual completed native event allowance. -/
 public lemma algorithm_wholeRunDepth_le {N : Nat} (input : Canonical.Input N)
-    (η : Real)
-    (duration : Resource.Event (Native.Declared.model N) → Nat)
-    (path : (algorithm base noQuantum input η).run.code.Path) :
-    (algorithm base noQuantum input η).run.code.depth duration path ≤
-      NativeFiniteRetry.Calibration.retryCount η *
-        Finite.Cleanup.twoCompletedMaximumBatchBudget N duration := by
-  exact Finite.completedAlgorithm_wholeRunDepth_le
-    base noQuantum input (NativeFiniteRetry.Calibration.retryCount η) duration path
+    (η : Real) (duration : Resource.Event (Native.Declared.model N) → Nat)
+    (path : (algorithm base noQuantum N η).run.code.Path) :
+    (algorithm base noQuantum N η).run.code.depth duration path ≤
+      ResourcePool.weightedCount duration
+        (nativeEvents N (NativeFiniteRetry.Calibration.retryCount η)) :=
+  Circuit.depth_le_weightedCount_of_pool_le (algorithm base noQuantum N η).run.code
+    duration _ path (borrowedRun_pool_le base noQuantum N input
+      (NativeFiniteRetry.Calibration.retryCount η) path)
 
-/-- The same real-target algorithm charges every sequential member and every reset.
-Classical recovery and packing retain their event counts and have zero quantum duration. -/
+/-- The number of retries times the larger paid batch also bounds arbitrary-duration depth. -/
+public lemma algorithm_wholeRunDepth_le_batchMaximum {N : Nat} (input : Canonical.Input N)
+    (η : Real) (duration : Resource.Event (Native.Declared.model N) → Nat)
+    (path : (algorithm base noQuantum N η).run.code.Path) :
+    (algorithm base noQuantum N η).run.code.depth duration path ≤
+      NativeFiniteRetry.Calibration.retryCount η * maximumPaidBatchBudget N duration :=
+  (algorithm_wholeRunDepth_le base noQuantum input η duration path).trans
+    (nativeEvents_weightedCount_le_batches N _ duration)
+
+/-- Every member and reset retains its original whole-run quantum-time allowance. -/
 public lemma algorithm_wholeRunQuantumTime_le {N : Nat} (input : Canonical.Input N)
-    (η : Real) (path : (algorithm base noQuantum input η).run.code.Path) :
-    (algorithm base noQuantum input η).run.code.quantumTime path ≤
+    (η : Real) (path : (algorithm base noQuantum N η).run.code.Path) :
+    (algorithm base noQuantum N η).run.code.quantumTime path ≤
       16 * NativeFiniteRetry.Calibration.retryCount η *
           Native.Declared.memberQuantumTimeBound N +
         (17 * NativeFiniteRetry.Calibration.retryCount η - 1) *
           Native.Declared.resetQuantumTime N :=
-  Finite.completedAlgorithm_wholeRunQuantumTime_le
-    base noQuantum input (NativeFiniteRetry.Calibration.retryCount η) path
+  borrowedRun_quantumTime_le base noQuantum N input
+    (NativeFiniteRetry.Calibration.retryCount η) path
 
-/-- The public problem fixes the independent whole-run formula on every real target.
-This equality also covers the zero-count extension of the total calibration function. -/
-public lemma problem_quantumTimeLimit {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    (problem base noQuantum input η).quantumTimeLimit =
+/-- The same original whole-run quantum formula also covers zero on the total calibration. -/
+public lemma problem_quantumTimeLimit {N : Nat} (η : Real) :
+    (calibratedProblem base noQuantum N η).quantumTimeLimit =
       16 * NativeFiniteRetry.Calibration.retryCount η *
           Native.Declared.memberQuantumTimeBound N +
         (17 * NativeFiniteRetry.Calibration.retryCount η - 1) *
           Native.Declared.resetQuantumTime N := by
-  change (Finite.completedAllProblem base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)).quantumTimeLimit = _
-  generalize NativeFiniteRetry.Calibration.retryCount η = count
-  cases count with
-  | zero =>
-      simp only [Finite.completedAllProblem, Finite.AllKeys.problem,
-        Finite.Cleanup.durationBudget, Nat.mul_zero, Nat.zero_mul,
-        Nat.zero_sub, Nat.zero_add]
-  | succ laterCount =>
-      change Finite.Cleanup.completedQuantumTimeBudget N laterCount =
-        16 * (laterCount + 1) * Native.Declared.memberQuantumTimeBound N +
-          (17 * (laterCount + 1) - 1) * Native.Declared.resetQuantumTime N
-      unfold Finite.Cleanup.completedQuantumTimeBudget
-      rw [show 17 * (laterCount + 1) - 1 = 16 + 17 * laterCount by omega]
+  unfold calibratedProblem
+  rfl
 
 private lemma fourierQuantumTime_mono {left right : Nat}
     (positive : 2 ≤ left) (ordered : left ≤ right) :
@@ -249,7 +231,7 @@ private lemma fourierQuantumTime_mono {left right : Nat}
   have leftNonzero : left / 2 ≠ 0 := by omega
   have rightNonzero : right / 2 ≠ 0 := by omega
   simp only [Native.Declared.nativeFourierQuantumTimeBound,
-    if_neg leftNonzero, if_neg rightNonzero]
+    ite_eq_right leftNonzero, ite_eq_right rightNonzero]
   exact Nat.add_le_add (Nat.add_le_add ordered
     (Nat.mul_le_mul_left 5 (Nat.choose_le_choose 2 ordered))) le_rfl
 
@@ -278,53 +260,89 @@ private lemma completeTime_polynomial (count width : Nat) :
   | zero => simp
   | succ count => omega
 
-/-- The independent whole-run time has a closed polynomial on the original same-bit keys.
-Natural subtraction also gives zero for the total calibration's zero-count extension. -/
+private lemma memberTime_closed (n : Nat) (large : 2 ≤ n) :
+    2 + max (Native.Declared.nativeFourierQuantumTimeBound ((n + 2) / 2 + (n + 1)))
+        (Native.Declared.nativeFourierQuantumTimeBound ((n + 2) / 2)) =
+      n + (n + 2) / 2 + 6 + 5 * (n + (n + 2) / 2 + 1).choose 2 := by
+  let tradeoff := (n + 2) / 2
+  change 2 + max (Native.Declared.nativeFourierQuantumTimeBound (tradeoff + (n + 1)))
+    (Native.Declared.nativeFourierQuantumTimeBound tradeoff) =
+      n + tradeoff + 6 + 5 * (n + tradeoff + 1).choose 2
+  have tradeoffLarge : 2 ≤ tradeoff := by
+    dsimp [tradeoff]
+    omega
+  have joined : tradeoff + (n + 1) = n + tradeoff + 1 := by omega
+  have ordered : tradeoff ≤ n + tradeoff + 1 := by omega
+  have firstNonzero : (n + tradeoff + 1) / 2 ≠ 0 := by omega
+  rw [joined, max_eq_left (fourierQuantumTime_mono tradeoffLarge ordered)]
+  simp only [Native.Declared.nativeFourierQuantumTimeBound, ite_eq_right firstNonzero]
+  omega
+
+private lemma memberTime_sameBit {n : Nat} (pair : RSA.RSAKeyPairBits n)
+    (large : 2 ≤ n) :
+    Native.Declared.memberQuantumTimeBound pair.modulus =
+      n + (n + 2) / 2 + 6 + 5 * (n + (n + 2) / 2 + 1).choose 2 := by
+  have positive : 1 ≤ n := by omega
+  unfold Native.Declared.memberQuantumTimeBound
+  exact (congrArg₂ (fun short tradeoff =>
+    2 + max (Native.Declared.nativeFourierQuantumTimeBound (tradeoff + short))
+      (Native.Declared.nativeFourierQuantumTimeBound tradeoff))
+    (shortLogBits_sameBit pair positive) (tradeoffBits_sameBit pair positive)).trans
+      (memberTime_closed n large)
+
+private lemma resetTime_sameBit {n : Nat} (pair : RSA.RSAKeyPairBits n) (large : 2 ≤ n) :
+    Native.Declared.resetQuantumTime pair.modulus = 1 := by
+  have positive : 1 ≤ n := by omega
+  have nonzero : ShortDLP.totalQubits (Native.parameters pair.modulus) ≠ 0 := by
+    rw [Native.nativeOracle_qubitCount_sameBit pair positive]
+    omega
+  exact ite_eq_right nonzero
+
+private lemma completedTime_sameBit {n : Nat} (pair : RSA.RSAKeyPairBits n)
+    (large : 2 ≤ n) (count : Nat) :
+    completedQuantumTimeLimit pair.modulus count =
+      count * (40 * (n + (n + 2) / 2) ^ 2 + 56 * (n + (n + 2) / 2) + 113) - 1 :=
+  (congrArg₂ (fun member reset => 16 * count * member + (17 * count - 1) * reset)
+    (memberTime_sameBit pair large) (resetTime_sameBit pair large)).trans (by
+      simpa only [Nat.mul_one] using completeTime_polynomial count (n + (n + 2) / 2))
+
+/-- The original independent whole-run bound in closed same-bit arithmetic. -/
 public lemma problem_quantumTimeLimit_sameBit {n : Nat} (pair : RSA.RSAKeyPairBits n)
-    (large : 2 ≤ n) (input : Canonical.Input pair.modulus) (η : Real) :
-    (problem base noQuantum input η).quantumTimeLimit =
+    (large : 2 ≤ n) (η : Real) :
+    (calibratedProblem base noQuantum pair.modulus η).quantumTimeLimit =
       NativeFiniteRetry.Calibration.retryCount η *
         (40 * (n + (n + 2) / 2) ^ 2 + 56 * (n + (n + 2) / 2) + 113) - 1 := by
-  have positive : 1 ≤ n := by omega
-  have tradeoffLarge : 2 ≤ (n + 2) / 2 := by omega
-  have firstNonzero : (n + (n + 2) / 2 + 1) / 2 ≠ 0 := by omega
-  have member : Native.Declared.memberQuantumTimeBound pair.modulus =
-      n + (n + 2) / 2 + 6 + 5 * (n + (n + 2) / 2 + 1).choose 2 := by
-    rw [Native.Declared.memberQuantumTimeBound, tradeoffBits_sameBit pair positive,
-      shortLogBits_sameBit pair positive]
-    change 2 + max
-      (Native.Declared.nativeFourierQuantumTimeBound ((n + 2) / 2 + (n + 1)))
-      (Native.Declared.nativeFourierQuantumTimeBound ((n + 2) / 2)) = _
-    rw [show (n + 2) / 2 + (n + 1) = n + (n + 2) / 2 + 1 by omega]
-    rw [max_eq_left (fourierQuantumTime_mono tradeoffLarge (by omega))]
-    simp only [Native.Declared.nativeFourierQuantumTimeBound, if_neg firstNonzero]
-    omega
-  have reset : Native.Declared.resetQuantumTime pair.modulus = 1 := by
-    simp only [Native.Declared.resetQuantumTime,
-      Native.nativeOracle_qubitCount_sameBit pair positive, Nat.add_eq_zero_iff,
-      Nat.one_ne_zero, and_false, if_false]
-  rw [problem_quantumTimeLimit, member, reset, Nat.mul_one]
-  exact completeTime_polynomial (NativeFiniteRetry.Calibration.retryCount η) _
+  change completedQuantumTimeLimit pair.modulus (NativeFiniteRetry.Calibration.retryCount η) = _
+  exact completedTime_sameBit pair large _
 
 /-- Every actual path of the same public algorithm obeys the closed same-bit time bound. -/
 public lemma algorithm_wholeRunQuantumTime_sameBit_le {n : Nat}
     (pair : RSA.RSAKeyPairBits n) (large : 2 ≤ n) (input : Canonical.Input pair.modulus)
-    (η : Real) (path : (algorithm base noQuantum input η).run.code.Path) :
-    (algorithm base noQuantum input η).run.code.quantumTime path ≤
+    (η : Real) (path : (algorithm base noQuantum pair.modulus η).run.code.Path) :
+    (algorithm base noQuantum pair.modulus η).run.code.quantumTime path ≤
       NativeFiniteRetry.Calibration.retryCount η *
         (40 * (n + (n + 2) / 2) ^ 2 + 56 * (n + (n + 2) / 2) + 113) - 1 := by
-  rw [← problem_quantumTimeLimit_sameBit base noQuantum pair large input η,
-    problem_quantumTimeLimit]
-  exact algorithm_wholeRunQuantumTime_le base noQuantum input η path
+  have bound := borrowedRun_quantumTime_le base noQuantum pair.modulus input
+    (NativeFiniteRetry.Calibration.retryCount η) path
+  exact bound.trans_eq (completedTime_sameBit pair large _)
 
-/-- The ordinary public completed algorithm lists every original caller key,
-retained result and owned bank wire at the final output. -/
-public lemma algorithm_output_listing {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    (algorithm base noQuantum input η).run.output.listing =
-      (Finite.context base noQuantum N (NativeFiniteRetry.Calibration.retryCount η)).keys :=
-  Finite.completedAlgorithm_output_listing base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)
+private lemma storedRun_output_listing (N count : Nat) :
+    (storedRun base noQuantum N count).output.listing =
+      (Finite.context (callerContext base N) (callerContext_empty base noQuantum N) N count).keys :=
+  by
+    unfold storedRun
+    cases count with
+    | zero => rfl
+    | succ laterCount =>
+      exact completedPositiveRun_output_listing (borrowedContext base N)
+        (borrowedContext_empty base noQuantum N) N (borrowedModulus base N) laterCount
+
+/-- The ordinary completed run exposes every available caller and completed-output key. -/
+public lemma algorithm_output_listing (N : Nat) (η : Real) :
+    (algorithm base noQuantum N η).run.output.listing =
+      (Finite.context (callerContext base N) (callerContext_empty base noQuantum N) N
+        (NativeFiniteRetry.Calibration.retryCount η)).keys :=
+  storedRun_output_listing base noQuantum N (NativeFiniteRetry.Calibration.retryCount η)
 
 /-- The ordinary public completed algorithm retains the original single-bank
 same-bit qubit width on every actual path. -/
@@ -332,11 +350,11 @@ public lemma algorithm_resident_qubits_sameBit {n : Nat}
     (pair : RSA.RSAKeyPairBits n) (positive : 1 ≤ n)
     (input : Canonical.Input pair.modulus) (η : Real)
     (etaPositive : 0 < η) (etaLessOne : η < 1)
-    (path : (algorithm base noQuantum input η).run.code.Path) :
-    (algorithm base noQuantum input η).run.code.peakResidentSpace path
+    (path : (algorithm base noQuantum pair.modulus η).run.code.Path) :
+    (algorithm base noQuantum pair.modulus η).run.code.peakResidentSpace path
       (.quantumSystems 2) ≤ 3 * n + 2 * ((n + 2) / 2) + 1 := by
-  have bounded := Finite.completedAlgorithm_peakResidentSpace_le
-    base noQuantum input (NativeFiniteRetry.Calibration.retryCount η) path
+  have bounded := borrowedRun_resident_le
+    base noQuantum pair.modulus input (NativeFiniteRetry.Calibration.retryCount η) path
   have qubits :
     Finite.Cleanup.qubitBound pair.modulus (NativeFiniteRetry.Calibration.retryCount η) =
       3 * n + 2 * ((n + 2) / 2) + 1 := by
@@ -347,9 +365,9 @@ public lemma algorithm_resident_qubits_sameBit {n : Nat}
       (NativeFiniteRetry.Calibration.retryCount η) = _
     rw [countEq]
     exact Finite.Cleanup.declaredCleanup_qubitBound_sameBit pair positive count
-  have caller : base.residentSpace (.quantumSystems 2) = 0 := by
-    simp [RuntimeCtx.residentSpace_quantumSystems, RuntimeCtx.quantumLayout,
-      dimensionCount_ofWires, noQuantum]
+  have caller : (callerContext base pair.modulus).residentSpace (.quantumSystems 2) = 0 := by
+    rw [RuntimeCtx.residentSpace_quantumSystems, RuntimeCtx.quantumLayout, dimensionCount_ofWires]
+    simp only [callerContext_empty base noQuantum pair.modulus, List.map_nil, List.count_nil]
   have quantumSpace :
       Finite.additionalSpace pair.modulus (NativeFiniteRetry.Calibration.retryCount η)
         (.quantumSystems 2) =
@@ -358,96 +376,77 @@ public lemma algorithm_resident_qubits_sameBit {n : Nat}
       pair.modulus (NativeFiniteRetry.Calibration.retryCount η) 2
   have allowance :
       (Finite.additionalSpace pair.modulus (NativeFiniteRetry.Calibration.retryCount η) +
-        base.residentSpace) (.quantumSystems 2) =
+        (callerContext base pair.modulus).residentSpace) (.quantumSystems 2) =
           Finite.Cleanup.qubitBound pair.modulus (NativeFiniteRetry.Calibration.retryCount η) +
-            base.residentSpace (.quantumSystems 2) :=
-    congrArg (· + base.residentSpace (.quantumSystems 2)) quantumSpace
+            (callerContext base pair.modulus).residentSpace (.quantumSystems 2) :=
+    congrArg (· + (callerContext base pair.modulus).residentSpace (.quantumSystems 2))
+      quantumSpace
   exact (bounded (.quantumSystems 2)).trans_eq
     (allowance.trans (by rw [qubits, caller, Nat.add_zero]))
 
-/-- The ordinary completed problem has the same fixed resident classical
-capacity at zero and positive batch counts, in addition to the caller's own. -/
-public lemma problem_resident_classicalBits {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    (problem base noQuantum input η).resources.resident .classicalBits =
+/-- The resident classical count includes the actual borrowed modulus word. -/
+public lemma problem_resident_classicalBits {N : Nat} (η : Real) :
+    (calibratedProblem base noQuantum N η).resources.resident .classicalBits =
       Finite.Cleanup.classicalBitBound N (NativeFiniteRetry.Calibration.retryCount η) +
-        base.residentSpace .classicalBits := by
-  have space := Finite.completedAllProblem_residentSpace base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)
-  change (Finite.completedAllProblem base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)).resources.resident .classicalBits = _
-  rw [space]
-  exact congrArg (· + base.residentSpace .classicalBits)
-    (Finite.Cleanup.declaredCleanup_additionalSpace_classicalBits N
-      (NativeFiniteRetry.Calibration.retryCount η))
+        ((Nat.clog 2 (N + 1) + 1) + base.residentSpace .classicalBits) := by
+  change (Finite.additionalSpace N _ + (callerContext base N).residentSpace) .classicalBits = _
+  rw [Pi.add_apply, Finite.Cleanup.declaredCleanup_additionalSpace_classicalBits]
+  rw [callerContext, borrowedContext, RuntimeCtx.residentSpace_addBorrowedInput]
+  simp [SpacePool.ofShape, CShape.bitWidth, arithmeticBits]
 
-/-- Every actual path of the ordinary completed algorithm fits the complete
-classical resident allowance, including recovery, selection and retained output. -/
+/-- Each actual run fits the complete resident allowance, including the borrowed word. -/
 public lemma algorithm_resident_classicalBits_le {N : Nat}
     (input : Canonical.Input N) (η : Real)
-    (path : (algorithm base noQuantum input η).run.code.Path) :
-    (algorithm base noQuantum input η).run.code.peakResidentSpace path
-      .classicalBits ≤
-        Finite.Cleanup.classicalBitBound N (NativeFiniteRetry.Calibration.retryCount η) +
-          base.residentSpace .classicalBits := by
-  have bounded := Finite.completedAlgorithm_peakResidentSpace_le
-    base noQuantum input (NativeFiniteRetry.Calibration.retryCount η) path
-  have bits := Finite.Cleanup.declaredCleanup_additionalSpace_classicalBits
-    N (NativeFiniteRetry.Calibration.retryCount η)
-  exact (bounded .classicalBits).trans_eq (congrArg
-    (· + base.residentSpace .classicalBits) bits)
+    (path : (algorithm base noQuantum N η).run.code.Path) :
+    (algorithm base noQuantum N η).run.code.peakResidentSpace path .classicalBits ≤
+      Finite.Cleanup.classicalBitBound N (NativeFiniteRetry.Calibration.retryCount η) +
+        ((Nat.clog 2 (N + 1) + 1) + base.residentSpace .classicalBits) := by
+  rw [← problem_resident_classicalBits base noQuantum η]
+  exact borrowedRun_resident_le base noQuantum N input
+    (NativeFiniteRetry.Calibration.retryCount η) path .classicalBits
 
-/-- The caller's auxiliary classical role remains distinct on the ordinary
-completed problem's same fixed storage allowance. -/
-public lemma problem_auxiliary_classicalBits {N : Nat} (input : Canonical.Input N)
-    (η : Real) :
-    (problem base noQuantum input η).resources.auxiliary .classicalBits =
+/-- Whole-run resident bits on any same-bit path, including the borrowed modulus. -/
+public lemma algorithm_resident_classicalBits_sameBit_le {n : Nat}
+    (pair : RSA.RSAKeyPairBits n) (positive : 1 ≤ n) (input : Canonical.Input pair.modulus)
+    (η : Real) (path : (algorithm base noQuantum pair.modulus η).run.code.Path) :
+    (algorithm base noQuantum pair.modulus η).run.code.peakResidentSpace path .classicalBits ≤
+      880803934 * n + 293601328 * ((n + 2) / 2) + 587202961 +
+        base.residentSpace .classicalBits := by
+  refine (algorithm_resident_classicalBits_le base noQuantum input η path).trans ?_
+  rw [← Nat.add_assoc, classicalBitBound_with_input_sameBit pair positive]
+  split <;> omega
+
+/-- The borrowed word contributes no auxiliary classical bits. -/
+public lemma problem_auxiliary_classicalBits {N : Nat} (η : Real) :
+    (calibratedProblem base noQuantum N η).resources.auxiliary .classicalBits =
       Finite.Cleanup.classicalBitBound N (NativeFiniteRetry.Calibration.retryCount η) +
         base.auxiliarySpace .classicalBits := by
-  have space := Finite.completedAllProblem_auxiliarySpace base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)
-  change (Finite.completedAllProblem base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)).resources.auxiliary .classicalBits = _
-  rw [space]
-  exact congrArg (· + base.auxiliarySpace .classicalBits)
-    (Finite.Cleanup.declaredCleanup_additionalSpace_classicalBits N
-      (NativeFiniteRetry.Calibration.retryCount η))
+  change (Finite.additionalSpace N _ + (callerContext base N).auxiliarySpace) .classicalBits = _
+  rw [callerContext, borrowedContext, RuntimeCtx.auxiliarySpace_addBorrowedInput, Pi.add_apply,
+    Finite.Cleanup.declaredCleanup_additionalSpace_classicalBits]
 
-/-- Every quantum dimension of the resident allowance is explicit: the
-algorithm adds only its original qubit bank to the caller's resident role. -/
-public lemma problem_resident_quantumSystems {N : Nat} (input : Canonical.Input N)
-    (η : Real) (dimension : ℕ+) :
-    (problem base noQuantum input η).resources.resident (.quantumSystems dimension) =
+/-- The actual model adds only its original qubit bank on every quantum dimension. -/
+public lemma problem_resident_quantumSystems {N : Nat} (η : Real) (dimension : ℕ+) :
+    (calibratedProblem base noQuantum N η).resources.resident (.quantumSystems dimension) =
       (if (2 : ℕ+) = dimension then
         Finite.Cleanup.qubitBound N (NativeFiniteRetry.Calibration.retryCount η) else 0) +
           base.residentSpace (.quantumSystems dimension) := by
-  have space := Finite.completedAllProblem_residentSpace base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)
-  change (Finite.completedAllProblem base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)).resources.resident
-      (.quantumSystems dimension) = _
-  rw [space]
-  exact congrArg (· + base.residentSpace (.quantumSystems dimension))
-    (Finite.Cleanup.declaredCleanup_additionalSpace_quantum N
-      (NativeFiniteRetry.Calibration.retryCount η) dimension)
+  change (Finite.additionalSpace N _ + (callerContext base N).residentSpace)
+    (.quantumSystems dimension) = _
+  rw [callerContext, borrowedContext, RuntimeCtx.residentSpace_addBorrowedInput, Pi.add_apply,
+    Finite.Cleanup.declaredCleanup_additionalSpace_quantum]
+  simp [SpacePool.ofShape]
 
-/-- The same dimension-wise allowance retains the caller's auxiliary role
-separately, without treating it as additional resident storage. -/
-public lemma problem_auxiliary_quantumSystems {N : Nat} (input : Canonical.Input N)
-    (η : Real) (dimension : ℕ+) :
-    (problem base noQuantum input η).resources.auxiliary (.quantumSystems dimension) =
+/-- The original qubit width is also the complete auxiliary allowance. -/
+public lemma problem_auxiliary_quantumSystems {N : Nat} (η : Real) (dimension : ℕ+) :
+    (calibratedProblem base noQuantum N η).resources.auxiliary (.quantumSystems dimension) =
       (if (2 : ℕ+) = dimension then
         Finite.Cleanup.qubitBound N (NativeFiniteRetry.Calibration.retryCount η) else 0) +
           base.auxiliarySpace (.quantumSystems dimension) := by
-  have space := Finite.completedAllProblem_auxiliarySpace base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)
-  change (Finite.completedAllProblem base noQuantum input
-    (NativeFiniteRetry.Calibration.retryCount η)).resources.auxiliary
-      (.quantumSystems dimension) = _
-  rw [space]
-  exact congrArg (· + base.auxiliarySpace (.quantumSystems dimension))
-    (Finite.Cleanup.declaredCleanup_additionalSpace_quantum N
-      (NativeFiniteRetry.Calibration.retryCount η) dimension)
+  change (Finite.additionalSpace N _ + (callerContext base N).auxiliarySpace)
+    (.quantumSystems dimension) = _
+  rw [callerContext, borrowedContext, RuntimeCtx.auxiliarySpace_addBorrowedInput, Pi.add_apply,
+    Finite.Cleanup.declaredCleanup_additionalSpace_quantum]
 
 end
 

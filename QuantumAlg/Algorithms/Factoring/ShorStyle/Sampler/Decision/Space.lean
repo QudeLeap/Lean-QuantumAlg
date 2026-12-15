@@ -34,13 +34,9 @@ private lemma result_visited (shared : Proposal.SharedRefs ctx width)
     (present : visited ∈ (chooseResult (model := model)
       shared scratch gcdResult).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨value, selected⟩
-  cases value with
-  | bit value =>
-      cases value
-      all_goals
-        change visited ∈ [ctx, ctx] at present
-        simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
+  rcases path with unitPath | factorPath <;>
+    change visited ∈ [ctx, ctx] at present <;>
+    simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
 
 private lemma accepted_visited (shared : Proposal.SharedRefs ctx width)
     (scratch : Proposal.ScratchRefs ctx width)
@@ -99,13 +95,10 @@ private lemma decision_visited (shared : Proposal.SharedRefs ctx width)
         visited ∈ (chooseAccepted (model := model)
           shared scratch gcdResult).visitedContexts selectedPath →
           property visited := by
-      rintro ⟨value, selectedPath⟩ member
-      cases value with
-      | bit value =>
-          cases value
-          · exact (List.mem_singleton.mp member).symm ▸ base
-          · exact accepted_visited (model := model) shared scratch gcdResult property base reduced
-              selectedPath visited member
+      rintro (acceptedPath | rejectedPath) member
+      · exact accepted_visited (model := model) shared scratch gcdResult property base reduced
+          acceptedPath visited member
+      · exact (List.mem_singleton.mp member).symm ▸ base
     exact branchProperty path.2.1 selected
   · exact same.symm ▸ base
 

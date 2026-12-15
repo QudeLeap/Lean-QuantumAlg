@@ -54,16 +54,17 @@ private lemma checked_choice_pool_le {model : ExecutionModel} [BitWord.Selected 
     {ctx : RuntimeCtx model.kind}
     (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
-    (inverse : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
-    (path : (checkedCoefficientChoice (model := model) raw modulus inverse value).Path) :
-    (checkedCoefficientChoice (model := model) raw modulus inverse value).resourcePool path ≤
+    (inverse : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
+    (path : (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).Path) :
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).resourcePool path ≤
       ResourcePool.max (signedReductionEnvelope model width) 0 := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact ResourcePool.le_max_right _ _
-      · exact (withSignedReduction_pool_le raw modulus inverse path).trans
-          (ResourcePool.le_max_left _ _)
+  cases path with
+  | inl path =>
+      exact (withSignedReduction_pool_le raw modulus inverse path).trans
+        (ResourcePool.le_max_left _ _)
+  | inr path => exact ResourcePool.le_max_right _ _
 
 /-- The real stored-status branch satisfies the original independent syntax allowance. -/
 lemma checkedCoefficientSelection_pool_le {model : ExecutionModel} [BitWord.Selected model]
@@ -77,28 +78,31 @@ lemma checkedCoefficientSelection_pool_le {model : ExecutionModel} [BitWord.Sele
       path ≤
       checkedSelectionEnvelope model width := by
   change ResourcePool.ofList ((withUnitDecision (model := model) gcd success).eventTrace path.1 ++
-    (checkedCoefficientChoice (model := model) raw modulus inverse path.2.1).eventTrace path.2.2)
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).eventTrace path.2)
       ≤ _
   rw [withUnitDecision_eventTrace, ResourcePool.ofList_append]
-  exact add_le_add le_rfl (checked_choice_pool_le raw modulus inverse path.2.1 path.2.2)
+  exact add_le_add le_rfl (checked_choice_pool_le raw modulus inverse success path.2)
 
 private lemma checked_choice_duration_trace {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind}
     (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
-    (inverse : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
+    (inverse : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
     (duration : Resource.Event model → Nat)
-    (path : (checkedCoefficientChoice (model := model) raw modulus inverse value).Path) :
-    (checkedCoefficientChoice (model := model) raw modulus inverse value).depth duration path =
-      (((checkedCoefficientChoice (model := model) raw modulus inverse value).eventTrace path).map
+    (path : (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).Path) :
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).depth duration path =
+      (((Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).eventTrace path).map
         duration).sum := by
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact (withSignedReduction_durationDepth raw modulus inverse duration path).trans
-          (congrArg (fun events => (events.map duration).sum)
-            (withSignedReduction_eventTrace raw modulus inverse path)).symm
+  cases path with
+  | inl path =>
+      exact (withSignedReduction_durationDepth raw modulus inverse duration path).trans
+        (congrArg (fun events => (events.map duration).sum)
+          (withSignedReduction_eventTrace raw modulus inverse path)).symm
+  | inr path => rfl
 
 /-- Every actual selected branch has exactly the serial duration of its own emitted events. -/
 lemma checkedCoefficientSelection_duration_eventTrace {model : ExecutionModel}
@@ -115,13 +119,15 @@ lemma checkedCoefficientSelection_duration_eventTrace {model : ExecutionModel}
       (((checkedCoefficientSelection (model := model) gcd raw modulus success inverse).eventTrace
         path).map
         duration).sum := by
-  have selected := checked_choice_duration_trace raw modulus inverse path.2.1 duration path.2.2
+  have selected := checked_choice_duration_trace raw modulus inverse success duration path.2
   change (withUnitDecision (model := model) gcd success).depth duration path.1 +
-    (checkedCoefficientChoice (model := model) raw modulus inverse path.2.1).depth duration
-      path.2.2 =
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).depth duration
+      path.2 =
       (((withUnitDecision (model := model) gcd success).eventTrace path.1 ++
-        (checkedCoefficientChoice (model := model) raw modulus inverse path.2.1).eventTrace
-          path.2.2).map
+        (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).eventTrace
+          path.2).map
           duration).sum
   rw [withUnitDecision_durationDepth, withUnitDecision_eventTrace, selected]
   simp only [List.map_append, List.sum_append,
@@ -139,17 +145,16 @@ lemma checkedCoefficientSelection_depth_le {model : ExecutionModel} [BitWord.Sel
     (checkedCoefficientSelection (model := model) gcd raw modulus success inverse).depth duration
       path ≤
       checkedSelectionDepthLimit width duration := by
-  have selected : (checkedCoefficientChoice (model := model) raw modulus inverse path.2.1).depth
-      duration path.2.2 ≤ signedReductionDepthLimit width duration := by
-    rcases path.2 with ⟨value, branch⟩
-    cases value with
-    | bit value =>
-        cases value
-        · exact Nat.zero_le _
-        · exact withSignedReduction_depth_le raw modulus inverse duration branch
+  have selected : (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).depth
+      duration path.2 ≤ signedReductionDepthLimit width duration := by
+    cases path.2 with
+    | inl branch => exact withSignedReduction_depth_le raw modulus inverse duration branch
+    | inr branch => exact Nat.zero_le _
   change (withUnitDecision (model := model) gcd success).depth duration path.1 +
-    (checkedCoefficientChoice (model := model) raw modulus inverse path.2.1).depth
-      duration path.2.2 ≤ checkedSelectionDepthLimit width duration
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).depth
+      duration path.2 ≤ checkedSelectionDepthLimit width duration
   rw [withUnitDecision_durationDepth]
   simpa only [checkedSelectionDepthLimit, checkedDecisionEvents, List.map_cons, List.map_nil,
     List.sum_cons, List.sum_nil, Nat.add_zero, Nat.add_assoc] using
@@ -160,18 +165,20 @@ private lemma checked_choice_resident_le {model : ExecutionModel} [BitWord.Selec
     {ctx : RuntimeCtx model.kind}
     (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
-    (inverse : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
-    (path : (checkedCoefficientChoice (model := model) raw modulus inverse value).Path) :
-    (checkedCoefficientChoice (model := model) raw modulus inverse value).peakResidentSpace path ≤
+    (inverse : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
+    (path : (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).Path) :
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).peakResidentSpace path ≤
       checkedSelectionSpaceLimit model.kind width + ctx.residentSpace := by
-  cases value with
-  | bit value =>
-      cases value
-      · change SpacePool.max ctx.residentSpace 0 ≤ _
-        rw [SpacePool.max_zero]
-        exact le_add_self
-      · exact (withSignedReduction_resident_le raw modulus inverse path).trans
-          (add_le_add (SpacePool.le_max_right _ _) le_rfl)
+  cases path with
+  | inl path =>
+      exact (withSignedReduction_resident_le raw modulus inverse path).trans
+        (add_le_add (SpacePool.le_max_right _ _) le_rfl)
+  | inr path =>
+      change SpacePool.max ctx.residentSpace 0 ≤ _
+      rw [SpacePool.max_zero]
+      exact le_add_self
 
 /-- The real decision-one scope is released before the signed resident workspace is allocated. -/
 lemma checkedCoefficientSelection_resident_le {model : ExecutionModel} [BitWord.Selected model]
@@ -185,29 +192,32 @@ lemma checkedCoefficientSelection_resident_le {model : ExecutionModel} [BitWord.
       inverse).peakResidentSpace path ≤
       checkedSelectionSpaceLimit model.kind width + ctx.residentSpace := by
   refine (le_of_eq (Circuit.peakResidentSpace_seq (withUnitDecision (model := model) gcd success)
-    (.branch (decisionRead success) (checkedCoefficientChoice (model := model) raw modulus
-      inverse)) path)).trans ?_
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)) path)).trans ?_
   apply SpacePool.max_le
   · exact (le_of_eq (withUnitDecision_resident gcd success path.1)).trans
       (add_le_add (SpacePool.le_max_left _ _) le_rfl)
-  · exact checked_choice_resident_le raw modulus inverse path.2.1 path.2.2
+  · exact checked_choice_resident_le raw modulus inverse success path.2
 
 private lemma checked_choice_auxiliary_le {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind}
     (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
-    (inverse : CWriteRef ctx (.unsignedWord width)) (value : CShape.Value .bit)
-    (path : (checkedCoefficientChoice (model := model) raw modulus inverse value).Path) :
-    (checkedCoefficientChoice (model := model) raw modulus inverse value).peakAuxiliarySpace path ≤
+    (inverse : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
+    (path : (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).Path) :
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)).peakAuxiliarySpace
+      path ≤
       checkedSelectionSpaceLimit model.kind width + ctx.auxiliarySpace := by
-  cases value with
-  | bit value =>
-      cases value
-      · change SpacePool.max ctx.auxiliarySpace 0 ≤ _
-        rw [SpacePool.max_zero]
-        exact le_add_self
-      · exact (withSignedReduction_auxiliary_le raw modulus inverse path).trans
-          (add_le_add (SpacePool.le_max_right _ _) le_rfl)
+  cases path with
+  | inl path =>
+      exact (withSignedReduction_auxiliary_le raw modulus inverse path).trans
+        (add_le_add (SpacePool.le_max_right _ _) le_rfl)
+  | inr path =>
+      change SpacePool.max ctx.auxiliarySpace 0 ≤ _
+      rw [SpacePool.max_zero]
+      exact le_add_self
 
 /-- The corresponding auxiliary bound counts both real sequential workspace lifetimes. -/
 lemma checkedCoefficientSelection_auxiliary_le {model : ExecutionModel} [BitWord.Selected model]
@@ -221,12 +231,12 @@ lemma checkedCoefficientSelection_auxiliary_le {model : ExecutionModel} [BitWord
       inverse).peakAuxiliarySpace path ≤
       checkedSelectionSpaceLimit model.kind width + ctx.auxiliarySpace := by
   refine (le_of_eq (Circuit.peakAuxiliarySpace_seq (withUnitDecision (model := model) gcd success)
-    (.branch (decisionRead success) (checkedCoefficientChoice (model := model) raw modulus
-      inverse)) path)).trans ?_
+    (Circuit.ifBit (decisionRead success)
+      (withSignedReduction (model := model) raw modulus inverse) (.id ctx)) path)).trans ?_
   apply SpacePool.max_le
   · exact (le_of_eq (withUnitDecision_auxiliary gcd success path.1)).trans
       (add_le_add (SpacePool.le_max_left _ _) le_rfl)
-  · exact checked_choice_auxiliary_le raw modulus inverse path.2.1 path.2.2
+  · exact checked_choice_auxiliary_le raw modulus inverse success path.2
 
 end
 

@@ -93,7 +93,7 @@ public def ofValue [DecidableEq C] (value : C) (ρ : DensityOperator R) :
     ExecutionState C R where
   block other := if other = value then ρ else DensityOperator.zero R
   total_le_one := by simpa only [apply_ite DensityOperator.mass, DensityOperator.zero_mass,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true] using ρ.mass_le_one
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true] using ρ.mass_le_one
 
 @[simp] lemma ofValue_block [DecidableEq C] (value other : C) (ρ : DensityOperator R) :
     (ofValue value ρ).block other = if other = value then ρ else DensityOperator.zero R := rfl
@@ -259,13 +259,13 @@ public lemma executionState_mapClassical_comp {E : Type} [Fintype E]
       ∑ input : C, if first input = middle then
         (if second middle = result then (state.block input).matrix else 0) else 0 := by
     by_cases selected : second middle = result
-    · simp only [selected, if_true]
-    · simp only [selected, if_false, ite_self, Finset.sum_const_zero]
+    · simp only [selected, ite_true]
+    · simp only [selected, ite_false, ite_self, Finset.sum_const_zero]
   simp_rw [distribute]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro input _
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- Reading a stored classical value after an update selects the same unitary
 on every original block that contributes to that value. This is the internal
@@ -287,8 +287,8 @@ lemma applyUnitary_mapClassical [DecidableEq D] (state : ExecutionState C R)
   apply Finset.sum_congr rfl
   intro input _
   by_cases same : update input = value
-  · simp only [same, if_true]
-  · simp only [same, if_false, Matrix.mul_zero, Matrix.zero_mul]
+  · simp only [same, ite_true]
+  · simp only [same, ite_false, Matrix.mul_zero, Matrix.zero_mul]
 
 end
 

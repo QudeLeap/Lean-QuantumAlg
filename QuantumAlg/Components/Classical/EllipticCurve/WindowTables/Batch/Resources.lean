@@ -75,17 +75,17 @@ lemma circuit_eventCount_le (spec : ModulusSpec width) (count : Nat) (fits : cou
         eventBudget width count := by
   unfold circuit eventBudget
   by_cases empty : count = 0
-  · rw [if_pos empty, if_pos empty]
+  · rw [ite_eq_left empty, ite_eq_left empty]
     intro path
     exact Nat.le_refl _
-  · rw [if_neg empty, if_neg empty]
+  · rw [ite_eq_right empty, ite_eq_right empty]
     intro path
     have initialized := Accounting.instruction_eventCount
       (model := model) (ClassicalOp.wordResize width width ctx frame.one frame.work.product)
       path.1
     have forward := frame.forwardPass_eventCount_le count fits path.2.1
-    have inverted := Accounting.coefficient_eventCount_le spec
-      (wordRead frame.work.product) frame.work.inverse path.2.2.1
+    have inverted := Accounting.sharedCoefficient_eventCount_le
+      (wordRead frame.work.product) frame.modulus frame.work.inverse path.2.2.1
     have backward := frame.reversePass_eventCount_le count fits path.2.2.2
     change List.length (_ ++ (_ ++ (_ ++ _))) ≤ _
     simp only [List.length_append]

@@ -58,7 +58,7 @@ lemma nativeRecoverableMass_eq_sourceSuccessMass {N x t m r : Nat}
     by_cases hsuccess : ∃ k : Fin r,
         orderFindingOutputSuccessEvent
           (ZMod.unitOfCoprime x hinput.coprime) (c, k)
-    · rw [if_pos hsuccess]
+    · rw [ite_eq_left hsuccess]
       obtain ⟨witness, hwitness⟩ := hsuccess
       have hall : ∀ k : Fin r,
           orderFindingOutputSuccessEvent
@@ -66,20 +66,20 @@ lemma nativeRecoverableMass_eq_sourceSuccessMass {N x t m r : Nat}
         intro k
         exact (sourceEvent_coord_irrel
           (ZMod.unitOfCoprime x hinput.coprime) c k witness).mpr hwitness
-      simp_rw [if_pos (hall _)]
-    · rw [if_neg hsuccess]
+      simp_rw [ite_eq_left (hall _)]
+    · rw [ite_eq_right hsuccess]
       have hnone : ∀ k : Fin r,
           ¬ orderFindingOutputSuccessEvent
             (ZMod.unitOfCoprime x hinput.coprime) (c, k) := by
         intro k hk
         exact hsuccess ⟨k, hk⟩
-      simp_rw [if_neg (hnone _)]
+      simp_rw [ite_eq_right (hnone _)]
       simp
   · intro c _hc
     exact Finset.sum_nonneg fun k _hk => by
       by_cases hsuccess : orderFindingOutputSuccessEvent
           (ZMod.unitOfCoprime x hinput.coprime) (c, k)
-      · rw [if_pos hsuccess]
+      · rw [ite_eq_left hsuccess]
         exact orderFindingPublicOutcomeProbability_nonneg t r (c, k)
       · simp [hsuccess]
 

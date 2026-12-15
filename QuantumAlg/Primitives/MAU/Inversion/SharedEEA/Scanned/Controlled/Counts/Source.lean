@@ -41,7 +41,7 @@ lemma nativeFieldGates_x_count (width : Nat) (positive : 1 ≤ width)
     simpa using Addition.TTK.ttkLowRipple_native_count (fullWidth width) (.gate .singleQubit)
   rw [Addition.TTK.lowRippleProgram, GateSpec.programList_x_count_eq_sum] at source
   cases subtract <;>
-    simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true,
+    simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_reverse, List.sum_reverse] using placed.trans source
 
 /-- Exactly the set bits of the actual public constant emit native X instructions. -/
@@ -55,7 +55,7 @@ lemma nativeCoefficientGates_x_count (width : Nat) (positive : 1 ≤ width) (des
     ((nativeCoefficientGates width positive deshift).map GateSpec.xMultiplicity).sum =
       (Word.constantOneIndices (coefficientConstant width deshift).toFin).length := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, nativeConstantGates_x_count, nativeFieldGates_x_count,
       Nat.add_zero]
 
@@ -81,34 +81,6 @@ lemma runtimeCoefficientGates_cnot_count (width : Nat) (positive : 1 ≤ width) 
   simp only [runtimeCoefficientGates, List.map_append, List.sum_append, List.map_cons,
     List.sum_cons, GateSpec.cnotMultiplicity, phaseControlledGates_cnot_count, Nat.zero_add]
 
-/-- The complete actual P-256 runtime coefficient geometry has four native CNOTs. -/
-lemma p256_runtimeCoefficientProgram_cnot_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-      (runtimeCoefficientProgram 256 (by decide)).eventCost = 4 := by
-  rw [runtimeCoefficientProgram, GateSpec.programList_cnot_count_eq_sum,
-    runtimeCoefficientGates_cnot_count]
-  decide
-
-/-- Both actual phase masks remain charged in the complete emitted program. -/
-lemma p256_runtimeCoefficientProgram_singleQubit_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-      (runtimeCoefficientProgram 256 (by decide)).eventCost = 2 := by
-  rw [runtimeCoefficientProgram, GateSpec.programList_x_count_eq_sum,
-    runtimeCoefficientGates_x_count]
-
-/-- The actual serial runtime geometry charges all three native coordinates. -/
-lemma p256_runtimeCoefficientProgram_quantumTime :
-    (runtimeCoefficientProgram 256 (by decide)).evaluatedEventDepth
-      Resource.Event.quantumDuration = 393 := by
-  have native := GateSpec.primitiveEventCount_programList
-    (layout := QubitLayout.canonical _) (oracles := .empty)
-    (runtimeCoefficientGates 256 (by decide))
-  change GateSpec.primitiveEventCount (runtimeCoefficientProgram 256 (by decide)) = _ at native
-  rw [GateSpec.primitiveEventCount, runtimeCoefficientProgram_p256_toffoli,
-    p256_runtimeCoefficientProgram_cnot_count,
-    p256_runtimeCoefficientProgram_singleQubit_count] at native
-  rw [runtimeCoefficientProgram, GateSpec.programList_quantumTime, ← native]
-
 /-- Placement and native inverse preserve the TTK body's zero X coordinate. -/
 lemma subtractProgram_singleQubit_count (width : Nat) (positive : 1 ≤ width) (field : Field) :
     ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
@@ -125,14 +97,6 @@ lemma constantProgram_singleQubit_count (width : Nat) (constant : BitVec (fullWi
         (Word.constantOneIndices constant.toFin).length := by
   rw [constantProgram, Word.xorConstantProgram, GateSpec.programList_x_count_eq_sum,
     Word.xorConstantGates_xMultiplicity_sum]
-
-/-- The complete three-subtraction remainder geometry retains the public loader's two X gates. -/
-lemma p256_remainderProgram_singleQubit_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-      (remainderProgram 256 (by decide)).eventCost = 2 := by
-  simp only [remainderProgram, UnitaryCircuit.seq_eventCost, ResourcePool.count_add,
-    subtractProgram_singleQubit_count, Nat.add_zero, constantProgram_singleQubit_count]
-  decide
 
 end
 

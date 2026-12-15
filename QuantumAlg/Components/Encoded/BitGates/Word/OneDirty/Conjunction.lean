@@ -152,8 +152,8 @@ private lemma subcall_length {tail : Nat}
     (sublayout : ZeroTestLayout (encoding := encoding) tail) :
     sublayout.borrowedAndGates.length = if tail = 0 then 1 else 4 * tail := by
   by_cases empty : tail = 0
-  · simp only [ZeroTestLayout.borrowedAndGates, if_pos empty, List.length_singleton]
-  · simp only [ZeroTestLayout.borrowedAndGates, if_neg empty]
+  · simp only [ZeroTestLayout.borrowedAndGates, ite_eq_left empty, List.length_singleton]
+  · simp only [ZeroTestLayout.borrowedAndGates, ite_eq_right empty]
     exact ZeroTestLayout.dirtyConjunctionGates_length _ (Nat.pos_of_ne_zero empty)
 
 /-- Exact elementary length counts both occurrences of each actual borrowed-work subcall. -/

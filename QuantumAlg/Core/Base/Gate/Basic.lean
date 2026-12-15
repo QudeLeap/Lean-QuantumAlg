@@ -32,7 +32,7 @@ noncomputable section
 variable {R : Register}
 
 /-- Matrix-vector multiplication on raw state vectors. -/
-def applyVec (A : HilbertOperator R) (ψ : HilbertVector R) : HilbertVector R :=
+public def applyVec (A : HilbertOperator R) (ψ : HilbertVector R) : HilbertVector R :=
   WithLp.toLp 2 (A.mulVec ψ.ofLp)
 
 @[simp]

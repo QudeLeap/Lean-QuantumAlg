@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Copy
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Selection.Semantics
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Actual selected three-cell exposure
@@ -58,11 +59,33 @@ def exposureBodyStep {model : ExecutionModel} [BitWord.Selected model]
     Store ctx × (exposureBody (model := model) input modulus success payload inverseSuccess
       candidate
       reconstruction).Path :=
-  let selected := before.read success
-  let chosen := selectedRecoveryChoiceStep (model := model) input modulus payload selected before
+  let chosen : Store ctx ×
+      ((withRecovery (model := model) input modulus payload).Path ⊕ Unit) :=
+    match before.read success with
+    | .bit true =>
+      let actual := withRecoveryStep (model := model) input modulus payload before
+      (actual.1, Sum.inl actual.2)
+    | .bit false => (before, Sum.inr ())
   let copied := exposureCopyStep (model := model) success (.first (scaleRead payload))
     (.second (scaleRead payload)) inverseSuccess candidate reconstruction chosen.1
-  (copied.1, (⟨selected, chosen.2⟩, copied.2))
+  (copied.1, (chosen.2, copied.2))
+
+/-- The fixed selector has exactly the original chosen Store before the three real writes. -/
+private lemma exposureBodyStep_store {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1))) (success : CInputRef ctx .bit)
+    (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
+    (inverseSuccess : CWriteRef ctx .bit) (candidate : CWriteRef ctx (.unsignedWord width))
+    (reconstruction : CWriteRef ctx .bit) (before : Store ctx) :
+    (exposureBodyStep (model := model) input modulus success payload inverseSuccess
+      candidate reconstruction before).1 =
+      exposureCopyStore success (.first (scaleRead payload)) (.second (scaleRead payload))
+        inverseSuccess candidate reconstruction
+        (selectedRecoveryChoiceStep (model := model) input modulus payload
+          (before.read success) before).1 := by
+  cases selected : before.read success with
+  | bit flag =>
+    cases flag <;> simp only [exposureBodyStep, selected, selectedRecoveryChoiceStep] <;> rfl
 
 /-- Real selection and copying preserve complete quantum-reference matrices and original history. -/
 lemma exposureBody_execute {model : ExecutionModel}
@@ -78,15 +101,19 @@ lemma exposureBody_execute {model : ExecutionModel}
         let result := exposureBodyStep (model := model) input modulus success payload
           inverseSuccess candidate reconstruction entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  let selectedStep : Store ctx × model.HiddenState → (Store ctx × model.HiddenState) ×
-      (Circuit.branch success (selectedRecoveryChoice (model := model) input modulus
-        payload)).Path :=
-    fun before =>
-      let value := before.1.read success
-      let chosen := selectedRecoveryChoiceStep (model := model) input modulus payload value before.1
-      ((chosen.1, before.2), ⟨value, chosen.2⟩)
+  let whenTrue := withRecovery (model := model) input modulus payload
+  let whenFalse : Circuit model ctx ctx := Circuit.id (model := model) ctx
+  let firstStep : Store ctx × model.HiddenState → (Store ctx × model.HiddenState) ×
+      whenTrue.Path := fun before =>
+    let result := withRecoveryStep (model := model) input modulus payload before.1
+    ((result.1, before.2), result.2)
+  let secondStep : Store ctx × model.HiddenState →
+      (Store ctx × model.HiddenState) × whenFalse.Path := fun before => (before, ())
+  let selectedStep := fun before : Store ctx × model.HiddenState =>
+    Circuit.conditionalClassicalStep whenTrue whenFalse firstStep secondStep
+      (before.1.read success).toBool before
   refine (Circuit.execute_seq_mapClassical (environment := environment)
-    (.branch success (selectedRecoveryChoice (model := model) input modulus payload))
+    (.ifBit success whenTrue whenFalse)
     (exposureCopyBody (model := model) success (.first (scaleRead payload))
       (.second (scaleRead payload)) inverseSuccess candidate reconstruction) selectedStep
     (fun before =>
@@ -94,21 +121,26 @@ lemma exposureBody_execute {model : ExecutionModel}
         (.second (scaleRead payload)) inverseSuccess candidate reconstruction before.1
       ((result.1, before.2), result.2)) ?_ ?_ Reference state).trans ?_
   · intro reference history _ initial
-    refine (Circuit.execute_branch_mapClassical (environment := environment) success _
-      (fun value before =>
-        let result := selectedRecoveryChoiceStep (model := model)
-          input modulus payload value before.1
-        ((result.1, before.2), result.2)) ?_ reference initial).trans ?_
-    · intro value reference history _ initial
-      exact (selectedRecoveryChoice_execute (model := model)
-        input modulus payload value reference initial).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
+    refine (Circuit.execute_ifBit_mapClassical (environment := environment) success
+      whenTrue whenFalse firstStep secondStep ?_ ?_ reference initial).trans ?_
+    · intro reference history _ initial
+      exact (withRecovery_execute input modulus payload reference initial).trans
+        (ExecutionState.executionState_mapClassical_congr _ rfl)
+    · intro reference history _ initial
+      exact (Circuit.execute_id_mapClassical (environment := environment)
+        reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
     · exact ExecutionState.executionState_mapClassical_congr _ rfl
   · intro reference history _ initial
     exact (exposureCopyBody_execute (model := model) success (.first (scaleRead payload))
       (.second (scaleRead payload)) inverseSuccess candidate reconstruction reference initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
+  · apply ExecutionState.executionState_mapClassical_congr
+    funext entry
+    cases selected : entry.1.read success with
+    | bit flag =>
+      cases flag <;>
+        simp only [selectedStep, Circuit.conditionalClassicalStep, firstStep, secondStep,
+          exposureBodyStep, selected, CShape.Value.toBool] <;> rfl
 
 private lemma payload_initialized (cells : Cells ctx [FiniteCyclicDLP.OutputShape width])
     (before : Store ctx) (initialized : cells.Initialized before) :
@@ -247,6 +279,12 @@ lemma withSelectedExposure_actualRecord {model : ExecutionModel}
     (output_payload_free cells transport separated inverseSuccess)
     (output_payload_free cells transport separated inverseSuccess)
     (output_payload_free cells transport separated candidate)
+  change transport.ReadsAs (exposureWrite inverseSuccess candidate reconstruction source value)
+    (exposureBodyStep (model := model) (transport.liftInput input)
+      (transport.liftInput modulus) (transport.liftInput success) cells.head.ref
+      (transport.liftWrite inverseSuccess) (transport.liftWrite candidate)
+      (transport.liftWrite reconstruction) before).1
+  rw [exposureBodyStep_store]
   change transport.ReadsAs (exposureWrite inverseSuccess candidate reconstruction source value)
     (exposureCopyStore (transport.liftInput success) (.first (scaleRead cells.head.ref))
       (.second (scaleRead cells.head.ref)) (transport.liftWrite inverseSuccess)

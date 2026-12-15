@@ -41,9 +41,9 @@ private lemma ordered_source (width : Nat) (state : Registers width) :
           (sourceWrite width .coefficient false state))) =
       if state.control then SharedEEA.LengthRefresh.step state else state := by
   by_cases control : state.control = true
-  · simp only [sourceWrite, lengthStep_control, control, if_true]
+  · simp only [sourceWrite, lengthStep_control, control, ite_true]
     exact SharedEEA.LengthRefresh.ordered_steps width state
-  · simp only [sourceWrite, control, Bool.false_eq_true, if_false]
+  · simp only [sourceWrite, control, Bool.false_eq_true, ite_false]
 
 /-- The actual four native programs use one complete physical frame and the same shared pool. -/
 def program (width : Nat) (capacity : width + 3 ≤ 2 ^ ScanMetadata.addressWidth width) :

@@ -141,40 +141,34 @@ lemma positiveInto_borrowedRestored (refs : Refs ctx shortWidth) (Reference : Re
 
 /-- The total trace contains its real decision and only the selected branch's native events. -/
 lemma into_events (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
-    (into refs).eventTrace path = nativeTrace shortWidth path.2.1.toBool := by
-  rcases path with ⟨decision, flag, selected⟩
-  cases flag with
-  | bit flag =>
-      cases flag with
-      | false =>
-          change (BitWord.instruction (execution := model) (rejectOp refs)).Path at selected
-          change (BitWord.instruction (execution := model) (decisionOp refs)).eventTrace
-            decision ++
-              (BitWord.instruction (execution := model) (rejectOp refs)).eventTrace selected = _
-          rw [BitWord.bitWord_instruction_eventTrace,
-            BitWord.bitWord_instruction_eventTrace]
-          rfl
-      | true =>
-          change (positiveInto refs.positiveCheck).Path at selected
-          change (BitWord.instruction (execution := model) (decisionOp refs)).eventTrace
-            decision ++ (positiveInto refs.positiveCheck).eventTrace selected = _
-          rw [BitWord.bitWord_instruction_eventTrace, positiveInto_events]
-          rfl
+    (into refs).eventTrace path = nativeTrace shortWidth path.2.isLeft := by
+  rcases path with ⟨decision, selected⟩
+  cases selected with
+  | inl positive =>
+      change (BitWord.instruction (execution := model) (decisionOp refs)).eventTrace decision ++
+        (positiveInto refs.positiveCheck).eventTrace positive = _
+      rw [BitWord.bitWord_instruction_eventTrace, positiveInto_events]
+      rfl
+  | inr rejected =>
+      change (BitWord.instruction (execution := model) (decisionOp refs)).eventTrace decision ++
+        (BitWord.instruction (execution := model) (rejectOp refs)).eventTrace rejected = _
+      rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+      rfl
 
 /-- Actual total-check multiplicities are those of the same selected chronological formula. -/
 lemma into_resourcePool (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
-    (into refs).resourcePool path = ResourcePool.ofList (nativeTrace shortWidth path.2.1.toBool) :=
+    (into refs).resourcePool path = ResourcePool.ofList (nativeTrace shortWidth path.2.isLeft) :=
   congrArg ResourcePool.ofList (into_events refs path)
 
 /-- Every total-check path satisfies the original independent maximum-branch envelope. -/
 lemma into_pool_le (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
     (into refs).resourcePool path ≤ eventEnvelope shortWidth := by
   rw [into_resourcePool]
-  cases selected : path.2.1.toBool
-  · simp only [nativeTrace, Bool.false_eq_true, if_false, ResourcePool.ofList_cons,
+  cases selected : path.2.isLeft
+  · simp only [nativeTrace, Bool.false_eq_true, ite_false, ResourcePool.ofList_cons,
       ResourcePool.ofList_nil, add_zero, eventEnvelope]
     exact add_le_add le_rfl (ResourcePool.le_max_right _ _)
-  · simp only [nativeTrace, if_true, ResourcePool.ofList_cons]
+  · simp only [nativeTrace, ite_true, ResourcePool.ofList_cons]
     have positive : ResourcePool.ofList (positiveTrace shortWidth) =
         (positiveEventEnvelope shortWidth : ResourcePool model) := by
       simp only [positiveTrace, positiveEventEnvelope, NatModCheck.eventEnvelope,
@@ -184,17 +178,15 @@ lemma into_pool_le (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
 
 /-- The total checker performs six native operations when selected and two when rejected. -/
 lemma into_eventCount (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
-    ((into refs).eventTrace path).length = if path.2.1.toBool then 6 else 2 := by
-  rcases path with ⟨decision, flag, selected⟩
-  cases flag with
-  | bit flag => cases flag <;> rfl
+    ((into refs).eventTrace path).length = if path.2.isLeft then 6 else 2 := by
+  rcases path with ⟨decision, selected⟩
+  cases selected <;> rfl
 
 /-- Actual total depth includes the decision before all operations in its selected branch. -/
 lemma into_depth (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
-    (into refs).depth (fun _ => 1) path = if path.2.1.toBool then 6 else 2 := by
-  rcases path with ⟨decision, flag, selected⟩
-  cases flag with
-  | bit flag => cases flag <;> rfl
+    (into refs).depth (fun _ => 1) path = if path.2.isLeft then 6 else 2 := by
+  rcases path with ⟨decision, selected⟩
+  cases selected <;> rfl
 
 /-- Independent total-check unit-duration dependency depth bound. -/
 lemma into_depth_le (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
@@ -205,10 +197,9 @@ lemma into_depth_le (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) 
 /-- Every selected total-check instruction keeps the complete caller context live. -/
 lemma into_visited (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
     (into refs).visitedContexts path =
-      List.replicate (if path.2.1.toBool then 6 else 2) ctx := by
-  rcases path with ⟨decision, flag, selected⟩
-  cases flag with
-  | bit flag => cases flag <;> rfl
+      List.replicate (if path.2.isLeft then 6 else 2) ctx := by
+  rcases path with ⟨decision, selected⟩
+  cases selected <;> rfl
 
 /-- Every actual total-check path retains all original resident storage. -/
 lemma into_resident_le (refs : TotalRefs ctx shortWidth) (path : (into refs).Path) :
@@ -235,16 +226,12 @@ lemma into_borrowedRestored (refs : TotalRefs ctx shortWidth) (Reference : Regis
   refine Circuit.borrowedRestored_seq (environment := environment) _ _ state
     (Circuit.borrowedRestored_classical (environment := environment)
       (BitWord.selectedApplication (execution := model) (decisionOp refs)) state) ?_
-  apply Circuit.borrowedRestored_branch
-    (environment := environment) (writeInput refs.greaterThanOne) (arm refs) Reference
-  intro flag history _ current
-  cases flag with
-  | bit flag =>
-      cases flag with
-      | false =>
-          exact Circuit.borrowedRestored_classical (environment := environment)
-            (BitWord.selectedApplication (execution := model) (rejectOp refs)) current
-      | true => exact positiveInto_borrowedRestored refs.positiveCheck Reference current
+  exact Circuit.borrowedRestored_ifBit (writeInput refs.greaterThanOne)
+    (positiveInto refs.positiveCheck) (BitWord.instruction (execution := model) (rejectOp refs))
+    environment Reference
+    (fun {_} _ current => positiveInto_borrowedRestored refs.positiveCheck Reference current)
+    (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment)
+      (BitWord.selectedApplication (execution := model) (rejectOp refs)) current) _
 
 end
 

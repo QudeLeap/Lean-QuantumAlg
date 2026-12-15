@@ -43,7 +43,7 @@ lemma prepareStep_mask_toNat (width : Nat) (field : Field) (state : Data width)
   let done := LengthDifference.step width width.size fits activated
   have actual : prepareStep width field state = done := by
     (simp only [prepareStep, activationStep, activationGates, subtractionWidth,
-      if_pos narrowCase]; rfl)
+      ite_eq_left narrowCase]; rfl)
   have positive := Nat.two_pow_pos width.size
   have narrowBound : width + 3 < 2 ^ width.size := narrowCase
   have sentinelFits : width + 3 < 2 ^ ScanMetadata.addressWidth width := by

@@ -41,33 +41,32 @@ lemma stepInto_correct (refs : Refs ctx width) (separation : Separation refs)
     StoreInvariant refs input (step (model := model) refs store).1
       (NumberTheory.lllStep3 state) := by
   have represented := invariant.phase
-  change StoreInvariant refs input
-    (stepArmStep (model := model) refs
-      (store.read (.storage refs.machine.done.toCStorageRef)) store).1 _
+  rw [step_store]
   cases phase : state.phase with
   | first =>
     rw [phase] at represented
-    have doneRead := bit_value _ false represented.2
-    have pairRead := bit_value _ false represented.1
+    have doneRead : store.read (phaseInput refs.machine.done) = .bit false :=
+      bit_value _ false represented.2
+    have pairRead : store.read (phaseInput refs.machine.secondPhase) = .bit false :=
+      bit_value _ false represented.1
     rw [doneRead]
-    change StoreInvariant refs input
-      (nonDoneArmStep (model := model) refs
-        (store.read (.storage refs.machine.secondPhase.toCStorageRef)) store).1 _
-    rw [pairRead]
+    change StoreInvariant refs input (nonDoneStep (model := model) refs store).1 _
+    rw [nonDoneStep_store, pairRead]
     exact firstStepInto_correct refs separation input store state invariant phase
   | second =>
     rw [phase] at represented
-    have doneRead := bit_value _ false represented.2
-    have pairRead := bit_value _ true represented.1
+    have doneRead : store.read (phaseInput refs.machine.done) = .bit false :=
+      bit_value _ false represented.2
+    have pairRead : store.read (phaseInput refs.machine.secondPhase) = .bit true :=
+      bit_value _ true represented.1
     rw [doneRead]
-    change StoreInvariant refs input
-      (nonDoneArmStep (model := model) refs
-        (store.read (.storage refs.machine.secondPhase.toCStorageRef)) store).1 _
-    rw [pairRead]
+    change StoreInvariant refs input (nonDoneStep (model := model) refs store).1 _
+    rw [nonDoneStep_store, pairRead]
     exact secondStepInto_correct refs separation input store state invariant phase
   | done =>
     rw [phase] at represented
-    have doneRead := bit_value _ true represented.2
+    have doneRead : store.read (phaseInput refs.machine.done) = .bit true :=
+      bit_value _ true represented.2
     rw [doneRead]
     have mathematical := NumberTheory.lllStep3_done_basis_phase state phase
     refine ⟨?_, ?_, ?_, invariant.bounded.step, invariant.capacity,

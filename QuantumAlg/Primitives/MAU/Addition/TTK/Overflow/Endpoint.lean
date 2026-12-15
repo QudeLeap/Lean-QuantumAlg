@@ -19,11 +19,17 @@ import all QuantumAlg.Core.Execution.Borrowed.Empty
 import all QuantumAlg.Core.Execution.Output
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
+import all QuantumAlg.Primitives.MAU.Addition.TTK.NativeSize
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Overflow.Semantics
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
+
+public import QuantumAlg.Primitives.MAU.Addition.TTK.Overflow.Endpoint.Execution
+import all QuantumAlg.Primitives.MAU.Addition.TTK.Overflow.Endpoint.Execution
 
 /-!
 # Complete native TTK addition with an explicit XOR carry output
@@ -40,57 +46,9 @@ open QuantumAlg.MAU.Addition.TTK
 
 noncomputable section
 
-variable {interpretation : OracleModel.empty.Interpretation}
-
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 open Execution.OwnedQubits
-
-private def semanticOperator (width : Nat) :
-    UnitaryOperator (context (width + width + 1)).register :=
-  UnitaryOperator.reindex (basisEquiv (width + width + 1)).symm (overflowOperator width)
-
-private lemma supplied_wires (width : Nat) :
-    (QubitLayout.canonical (overflowEncoding width).width).toQuantum.wires =
-      (context (width + width + 1)).quantumLayout.wires := by
-  rw [ttkOverflowEncoding_width, two_mul]
-  exact Execution.OwnedQubits.canonical_wires (width + width + 1)
-
-private def program (width : Nat) :
-    UnitaryCircuit AlgorithmGate.model .empty
-      (context (width + width + 1)).quantumLayout :=
-  Execution.unitaryOfEqualWires
-    (QubitLayout.canonical (overflowEncoding width).width).toQuantum
-    (context (width + width + 1)).quantumLayout (supplied_wires width)
-      (overflowProgram width)
-
-private lemma program_matrix (width : Nat) :
-    ((program width).matrix interpretation) = semanticOperator width := by
-  unfold semanticOperator
-  have sourceMatrix : ((overflowProgram width).matrix interpretation) =
-      UnitaryOperator.reindex
-        (QubitLayout.canonical (overflowEncoding width).width).basisEquiv.symm
-          (overflowOperator width) := by
-    have binary := congrArg
-      (UnitaryOperator.reindex
-        (QubitLayout.canonical (overflowEncoding width).width).basisEquiv.symm)
-      (ttkOverflow_matrix (environment := interpretation) width)
-    change UnitaryOperator.reindex
-        (QubitLayout.canonical (overflowEncoding width).width).basisEquiv.symm
-          (UnitaryOperator.reindex
-            (QubitLayout.canonical (overflowEncoding width).width).basisEquiv
-            ((overflowProgram width).matrix interpretation)) = _ at binary
-    rw [UnitaryOperator.unitaryOperator_reindex_cancel] at binary
-    exact binary
-  rw [program, Execution.unitaryOfEqualWires_matrix, sourceMatrix]
-  apply Subtype.ext
-  ext row column
-  rfl
-
-private def code (width : Nat) :
-    Circuit (.quantum AlgorithmGate.model .empty)
-      (context (width + width + 1)) (context (width + width + 1)) :=
-  .unitary (program width)
 
 /-- Independent complete addition-with-carry contract.
 
@@ -104,6 +62,7 @@ on the full frame; the classical result is unit.
 **Resource budget.** The native CNOT bound is width+2*(width-1)+2*(width-2)
 plus one for width at least two. The Toffoli bound is 2*(width-1) plus one
 for positive width. Subtraction is truncated in these all-width formulas.
+Static size is at most `14 * width + 7`.
 Unit-duration serial depth is their sum. Resident and owned auxiliary bounds
 are each 2*width+1 qubits, describing the same supplied operands and output.
 There are no additional work qubits, other dimensions or classical cells.
@@ -131,16 +90,11 @@ public def problem (width : Nat) :
         (2 * (width - 1) + (if width = 0 then 0 else 1)) •
           ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
             (.gate .toffoli)
-      resident := space (width + width + 1)
-      auxiliary := space (width + width + 1) }
+      resident := SpacePool.ofCounts [(.quantumSystems 2, width + width + 1)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, width + width + 1)]
+      codeSize := 14 * width + 7 }
   quantumTimeLimit := width + 4 * (width - 1) + 2 * (width - 2) +
         (if 2 ≤ width then 1 else 0) + (if width = 0 then 0 else 1)
-
-/-- Execute the literal overflow ripple and retain both operands and the XOR output. -/
-public def algorithm (width : Nat) :
-    Algorithm (.quantum AlgorithmGate.model .empty)
-      (context (width + width + 1)) (context (width + width + 1)) .unit where
-  run := { code := code width, output := Output.all (context (width + width + 1)) .unit }
 
 private lemma actual_events (width : Nat) (path : (code width).Path) :
     (code width).resourcePool path = (problem width).resources.events := by
@@ -182,8 +136,13 @@ private lemma actual_depth (width : Nat) (path : (code width).Path) :
   rw [program, Execution.unitaryOfEqualWires_depth]
   exact ttkOverflow_serial_depth width
 
+private lemma literal_space (width : Nat) :
+    space width = SpacePool.ofCounts [(.quantumSystems 2, width)] := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
+
 /-- Exact native addition with arbitrary initial carry output and no extra workspace. -/
-public theorem main (width : Nat) :
+@[entrypoint] public theorem main (width : Nat) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate (problem width) := by
   refine ⟨algorithm width, ?_⟩
   constructor
@@ -206,12 +165,22 @@ public theorem main (width : Nat) :
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     exact le_of_eq (actual_events width path)
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_resident width path
+    have bounded := actual_resident width path
+    rw [literal_space] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_auxiliary width path
+    have bounded := actual_auxiliary width path
+    rw [literal_space] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (actual_depth width path)
+  · have placed : (program width).size = 1 + (overflowProgram width).size := by
+      unfold program
+      exact Execution.unitaryOfEqualWires_size _ _ _ _
+    have stored := overflowSize width
+    change 1 + (program width).size ≤ 14 * width + 7
+    omega
 
 end
 

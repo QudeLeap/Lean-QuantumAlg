@@ -83,26 +83,26 @@ private lemma body_false {width : Nat} (state : Registers width)
     rw [clean]
     decide
   have exchange : WorkWordExchange.step state = state := by
-    simp only [WorkWordExchange.step, if_neg unselected]
+    simp only [WorkWordExchange.step, ite_eq_right unselected]
   rw [exchange]
   change BoundaryExchange.parityStep
     (if state.control then LengthRefresh.step state else state) = state
-  rw [if_neg unselected]
-  simp only [BoundaryExchange.parityStep, if_neg unselected]
+  rw [ite_eq_right unselected]
+  simp only [BoundaryExchange.parityStep, ite_eq_right unselected]
 
 private lemma body_true {width : Nat} (state : Registers width)
     (selected : state.control = true) : body state = sourceBody state := by
   unfold body
   have exchange : WorkWordExchange.step state = sourceSwap state := by
-    simp only [WorkWordExchange.step, selected, if_true, sourceSwap]
+    simp only [WorkWordExchange.step, selected, ite_true, sourceSwap]
   rw [exchange]
   change BoundaryExchange.parityStep
     (if state.control then LengthRefresh.step (sourceSwap state) else sourceSwap state) = _
-  rw [if_pos selected]
+  rw [ite_eq_left selected]
   change { LengthRefresh.step (sourceSwap state) with flags :=
       { state.flags with iteration := if state.control then !state.flags.iteration
           else state.flags.iteration } } = sourceBody state
-  rw [if_pos selected]
+  rw [ite_eq_left selected]
   rfl
 
 private lemma sourceBody_xorControl {width : Nat} (value : Bool) (state : Registers width) :

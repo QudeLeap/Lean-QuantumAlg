@@ -222,7 +222,7 @@ lemma stage_block_matrix (environment : model.Environment) (Reference : Register
           (middleRecord base noQuantum m ell width modulus wide inverse outputs unit position)
           store outcomes.1 outcomes.2) original ((), (measured, outcome)) = result :=
       sameRecord.trans selected
-    simp only [if_pos selected, if_pos selectedActual]
+    simp only [ite_eq_left selected, ite_eq_left selectedActual]
     rw [sameOperator]
   · have notSelected : ¬ Execution.Instrument.retainedRecord
         (fun store outcomes => Execution.Instrument.sequenceRetainedRecord
@@ -232,7 +232,7 @@ lemma stage_block_matrix (environment : model.Environment) (Reference : Register
           (middleRecord base noQuantum m ell width modulus wide inverse outputs unit position)
           store outcomes.1 outcomes.2) original ((), (measured, outcome)) = result :=
       fun hit => selected (sameRecord.symm.trans hit)
-    simp only [if_neg selected, if_neg notSelected]
+    simp only [ite_eq_right selected, ite_eq_right notSelected]
 
 end
 

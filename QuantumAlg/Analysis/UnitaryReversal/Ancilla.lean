@@ -224,13 +224,13 @@ lemma quraPerp_dot_perp [NeZero d] (hd : 2 ≤ d) :
         by_cases h0 : b.1 = 0 ∧ b.2 = 0
         · have h0v : b.1.val = 0 ∧ b.2.val = 0 :=
             ⟨congrArg Fin.val h0.1, congrArg Fin.val h0.2⟩
-          rw [if_pos h0v, if_pos h0v]
+          rw [ite_eq_left h0v, ite_eq_left h0v]
           norm_num
         · have h0v : ¬(b.1.val = 0 ∧ b.2.val = 0) := by
             intro h
             apply h0
             exact ⟨Fin.ext h.1, Fin.ext h.2⟩
-          rw [if_neg h0v, if_neg h0v]
+          rw [ite_eq_right h0v, ite_eq_right h0v]
           norm_num
       calc
         (∑ b : Fin d × Fin d, (if b.1.val = 0 ∧ b.2.val = 0 then 0 else 1))

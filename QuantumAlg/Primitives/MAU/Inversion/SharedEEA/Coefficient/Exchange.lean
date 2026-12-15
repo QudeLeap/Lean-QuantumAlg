@@ -36,7 +36,7 @@ private lemma selected_source (width : Nat) (state : Registers width)
     SelectionSchedule.sourceStep width state = SelectionSwap.exchange width
       ⟨state.coefficientLength.toNat + state.quotientLength.toNat, within⟩ state := by
   unfold SelectionSchedule.sourceStep
-  simp only [first, if_true, Nat.add_zero, dif_pos within, SelectionKey.phaseSelected,
+  simp only [first, ite_true, Nat.add_zero, dite_eq_left within, SelectionKey.phaseSelected,
     second, Bool.true_xor, Bool.not_false]
 
 /-- The actual phase-three quotient program subtracts one from the retained finite length. -/
@@ -57,7 +57,7 @@ lemma source_quotientLength (width : Nat) (state : Registers width)
       else (SelectionSwap.exchange width selected state).quotientLength + 1
     else (SelectionSwap.exchange width selected state).quotientLength) = _
   simp only [PhaseQuotient.condition, firstSame, secondSame, Bool.true_xor, Bool.not_false,
-    if_true, retained.2.1]
+    ite_true, retained.2.1]
 
 /-- The actual selected original quotient coordinate becomes Sign before coefficient arithmetic. -/
 lemma source_sign (width : Nat) (state : Registers width)

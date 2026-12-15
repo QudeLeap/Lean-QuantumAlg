@@ -49,7 +49,7 @@ lemma preparationBody_eventTrace (spec : ModulusSpec width)
         ((scaleBodyEvents (model := model) width ++ scaleBodyEvents (model := model) width) ++
           ([.classicalOperation (BitWord.selectedCoordinate (execution := model)
       (.wordResize (width + 1) width))] ++
-            negateEvents model width path.2.2.2.2.1.toBool)) := by
+            negateEvents model width (negateBranchZero path.2.2.2.2))) := by
   change (((measuredDecodeInto (model := model) input refs.decoded).eventTrace path.1.1.1 ++
       (Word.Split.splitInto (model := model) refs.split).eventTrace path.1.1.2) ++
     ((ConstantWord.circuit (model := model) refs.modulusWide spec.modulus).eventTrace path.1.2.1 ++

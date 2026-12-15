@@ -79,7 +79,7 @@ lemma qpeNative_sourceQuery_binaryMatrix (gates : GateModel) {phaseWidth systemW
       leftPhase leftSource rightSource
     simp only [complement, ↓reduceIte, mul_one]
     cases leftPhase.val.testBit stage.val <;> simp [finTwoEquiv, Matrix.one_apply]
-  · rw [if_neg same]
+  · rw [ite_eq_right same]
     by_cases control : finTwoEquiv.symm (leftPhase.val.testBit stage.val) =
         finTwoEquiv.symm (rightPhase.val.testBit stage.val)
     · have complement :
@@ -88,8 +88,8 @@ lemma qpeNative_sourceQuery_binaryMatrix (gates : GateModel) {phaseWidth systemW
               rightSource)).2 :=
         fun equality => same (qpeNative_control_complement_phase_eq systemWidth stage
           leftPhase rightPhase leftSource rightSource control equality)
-      rw [if_neg complement, mul_zero]
-    · rw [if_neg control, zero_mul]
+      rw [ite_eq_right complement, mul_zero]
+    · rw [ite_eq_right control, zero_mul]
 
 /-- Actual repeated source queries implement the original binary-stage exponent pointwise. -/
 lemma qpeNative_powerStage_binaryMatrix (gates : GateModel) {phaseWidth systemWidth : Nat}

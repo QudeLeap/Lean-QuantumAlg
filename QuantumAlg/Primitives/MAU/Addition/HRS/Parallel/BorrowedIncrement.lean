@@ -77,7 +77,7 @@ lemma hrsParallelBorrowedIncrement_depth_of_two_le (n : Nat) (width : 2 ≤ n) :
   change 2 * (TTK.parallelLowRippleProgram n).evaluatedEventDepth (fun _ => 1) + _ = _
   rw [TTK.ttkParallelLowRipple_depth_of_two_le n width]
   have positive : n ≠ 0 := by omega
-  rw [if_neg positive]
+  rw [ite_eq_right positive]
   omega
 
 /-- The same certified schedule bounds canonical quantum computation time. -/

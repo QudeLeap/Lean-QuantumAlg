@@ -47,7 +47,7 @@ private lemma metadata_outside (width : Nat) (first : Bool) (field : ArithmeticG
   rw [ArithmeticRotation.bit_value, ArithmeticGeometry.fieldBit_wire] at values
   have within := wordIndex.isLt
   cases first <;>
-    simp only [Bool.false_eq_true, if_false, if_true] at values <;> omega
+    simp only [Bool.false_eq_true, ite_false, ite_true] at values <;> omega
 
 /-- Every original finite metadata field survives the real alignment, not only its control bits. -/
 lemma gates_fieldValue (width : Nat) (first : Bool) (field observed : ArithmeticGeometry.Field)

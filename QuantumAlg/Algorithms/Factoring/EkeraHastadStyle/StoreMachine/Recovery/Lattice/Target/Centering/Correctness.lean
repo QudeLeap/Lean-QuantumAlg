@@ -37,21 +37,11 @@ lemma half_represents (refs : Refs ctx width) (store : Store ctx)
       (if (store.read refs.a).toNat < (store.read refs.modulus).toNat / 2 then
         -(store.read refs.a).toNat else (store.read refs.modulus).toNat -
           (store.read refs.a).toNat : Int) := by
-  change RawSignedRepresents
-    ((halfArmStep refs (store.read (writeInput refs.belowHalf)) store).1.read
-      (writeInput refs.output)) _
-  cases value : store.read (writeInput refs.belowHalf) with
-  | bit flag =>
-    have selected : flag = decide ((store.read refs.a).toNat <
-        (store.read refs.modulus).toNat / 2) := by
-      simpa only [value, CShape.Value.toBool] using correct
-    cases flag
-    · have failed := of_decide_eq_false selected.symm
-      simp only [halfArmStep, if_neg failed]
-      exact sub_represents refs refs.modulus refs.a store
-    · have passed := of_decide_eq_true selected.symm
-      simp only [halfArmStep, if_pos passed]
-      exact negate_represents refs store
+  rw [halfStep_store, correct]
+  by_cases below : (store.read refs.a).toNat < (store.read refs.modulus).toNat / 2
+  · simpa only [below, decide_true, ↓reduceIte] using negate_represents refs store
+  · simpa only [below, decide_false, Bool.false_eq_true, ↓reduceIte] using
+      sub_represents refs refs.modulus refs.a store
 
 /-- Actual correct zero and half bits select precisely the original centered integer formula. -/
 lemma finish_represents (refs : Refs ctx width) (store : Store ctx)
@@ -61,22 +51,12 @@ lemma finish_represents (refs : Refs ctx width) (store : Store ctx)
     RawSignedRepresents ((finishStep refs store).1.read (writeInput refs.output))
       (RSA.ShortLogTarget.centeredValue (store.read refs.a).toNat
         (store.read refs.modulus).toNat) := by
-  change RawSignedRepresents
-    ((finishArmStep refs (store.read (writeInput refs.isZero)) store).1.read
-      (writeInput refs.output)) _
-  cases value : store.read (writeInput refs.isZero) with
-  | bit flag =>
-    have selected : flag = decide ((store.read refs.a).toNat = 0) := by
-      simpa only [value, CShape.Value.toBool] using zero
-    cases flag
-    · have nonzero := of_decide_eq_false selected.symm
-      simp only [finishArmStep, RSA.ShortLogTarget.centeredValue, if_neg nonzero]
-      exact half_represents refs store half
-    · have isZero := of_decide_eq_true selected.symm
-      simp only [finishArmStep, RSA.ShortLogTarget.centeredValue, if_pos isZero]
-      have subtracted := sub_represents refs refs.a refs.a store
-      simp only [sub_self] at subtracted
-      exact subtracted
+  rw [finishStep_store, zero]
+  by_cases isZero : (store.read refs.a).toNat = 0
+  · simpa only [isZero, decide_true, ↓reduceIte, RSA.ShortLogTarget.centeredValue, sub_self]
+      using sub_represents refs refs.a refs.a store
+  · simpa only [isZero, decide_false, Bool.false_eq_true, ↓reduceIte,
+      RSA.ShortLogTarget.centeredValue] using half_represents refs store half
 
 /-- The complete actual output represents the centered value of the original source and modulus. -/
 lemma centeredTargetInto_output (refs : Refs ctx width) (separation : Separation refs)

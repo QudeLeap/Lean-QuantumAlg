@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.CyclicFourier
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.FullRange.Support
+import all QuantumAlg.Primitives.EllipticCurve.FullRange.Support
 import all QuantumAlg.Algorithms.QPE.Analysis
 
 /-!

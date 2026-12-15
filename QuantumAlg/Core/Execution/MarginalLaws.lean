@@ -60,7 +60,7 @@ public lemma executionState_mapClassical_const_block [DecidableEq D]
   apply DensityOperator.ext
   change (∑ input : C, if value = value then (state.block input).matrix else 0) =
     ∑ input : C, (state.block input).matrix
-  simp only [if_true]
+  simp only [ite_true]
 
 end
 

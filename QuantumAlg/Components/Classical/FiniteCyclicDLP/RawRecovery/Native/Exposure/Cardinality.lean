@@ -66,7 +66,7 @@ lemma singleExposureEnvelope_card_le (model : ExecutionModel) [BitWord.Selected 
   have checked := checkedInverseEnvelope_card_le model spec
   unfold singleExposureEnvelope checkedExposureEnvelope
   simp only [Multiset.card_add, ResourcePool.ofList, Multiset.coe_card,
-    selectedExposureEvents_length, if_true]
+    selectedExposureEvents_length, ite_true]
   omega
 
 /-- Every actual three-cell recovery trace obeys that same original numerical ceiling. -/

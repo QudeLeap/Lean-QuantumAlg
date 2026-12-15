@@ -131,7 +131,7 @@ private lemma store_eq_ofValues (state : Store original) :
   apply Store.store_eq_of_storage_reads
   intro shape ref
   rw [Store.read_ofValues]
-  simp only [totalValues, dif_pos ref.present]
+  simp only [totalValues, dite_eq_left ref.present]
   congr 2
   exact CStorageRef.storageRef_eq_of_key _ _ rfl
 

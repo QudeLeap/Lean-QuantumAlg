@@ -140,7 +140,7 @@ private lemma join_high_bit
       (coordinates.2.extractLsb' lowWidth 2).getMsbD index := by
   have beforeTail : ¬ mainWidth + 2 ≤ mainWidth + index := by omega
   have afterMain : mainWidth ≤ mainWidth + index := by omega
-  simp only [join, BitVec.getMsbD_append, if_neg beforeTail, if_pos afterMain,
+  simp only [join, BitVec.getMsbD_append, ite_eq_right beforeTail, ite_eq_left afterMain,
     Nat.add_sub_cancel_left]
 
 /-- Each extracted high bit is exactly its prescribed physical position in the complete word. -/
@@ -200,21 +200,21 @@ lemma selectedDecrement_selectedIncrement {lengthWidth : Nat}
     (divisorLength : BitVec lengthWidth) (state : BitVec (mainWidth + 3) × BitVec lowWidth) :
     selectedDecrement divisorLength (selectedIncrement divisorLength state) = state := by
   by_cases terminal : divisorLength = 0
-  · simp only [selectedDecrement, selectedIncrement, if_pos terminal, decrement_increment]
-  · simp only [selectedDecrement, selectedIncrement, if_neg terminal, BitVec.add_sub_cancel]
+  · simp only [selectedDecrement, selectedIncrement, ite_eq_left terminal, decrement_increment]
+  · simp only [selectedDecrement, selectedIncrement, ite_eq_right terminal, BitVec.add_sub_cancel]
 
 /-- The conditional inverse law also holds in the other direction on arbitrary physical data. -/
 lemma selectedIncrement_selectedDecrement {lengthWidth : Nat}
     (divisorLength : BitVec lengthWidth) (state : BitVec (mainWidth + 3) × BitVec lowWidth) :
     selectedIncrement divisorLength (selectedDecrement divisorLength state) = state := by
   by_cases terminal : divisorLength = 0
-  · simp only [selectedIncrement, selectedDecrement, if_pos terminal, increment_decrement]
-  · simp only [selectedIncrement, selectedDecrement, if_neg terminal, BitVec.sub_add_cancel]
+  · simp only [selectedIncrement, selectedDecrement, ite_eq_left terminal, increment_decrement]
+  · simp only [selectedIncrement, selectedDecrement, ite_eq_right terminal, BitVec.sub_add_cancel]
 
 /-- Active phases retain every first-word bit, including arbitrary nonzero padding positions. -/
 lemma selectedIncrement_active {lengthWidth : Nat} (divisorLength : BitVec lengthWidth)
     (active : divisorLength ≠ 0) (state : BitVec (mainWidth + 3) × BitVec lowWidth) :
     selectedIncrement divisorLength state = (state.1, state.2 + 1) := by
-  rw [selectedIncrement, if_neg active]
+  rw [selectedIncrement, ite_eq_right active]
 
 end QuantumAlg.NumberTheory.SharedEEA.PaddingClock

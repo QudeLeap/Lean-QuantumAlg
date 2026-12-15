@@ -49,7 +49,7 @@ lemma inverse_mappedWire (whole : FullPlacement source target) (index : Fin targ
     whole.inverse.mappedWire index = whole.wireEquiv.symm index := by
   apply Fin.ext
   change wireAddress target source whole.wireEquiv.symm index.val = _
-  exact dif_pos index.isLt
+  exact dite_eq_left index.isLt
 
 /-- Complete inverse coordinates retain the entire target and original frame. -/
 lemma inverse_step (whole : FullPlacement source target) (action : Target → Target)

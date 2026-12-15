@@ -344,7 +344,7 @@ lemma rawStep_cleanEndpoint (x : MAU.Addition.Data params.modulus.val) :
     · apply ZMod.val_injective
       have hbit : (1 : ZMod params.modulus.val).val.testBit 0 = false := by
         simp [ZMod.val_one_eq_one_mod, hmodulus]
-      simp only [hbit, Bool.false_eq_true, if_false, add_zero]
+      simp only [hbit, Bool.false_eq_true, ite_false, add_zero]
       have hleft := ZMod.val_lt right
       have hright := ZMod.val_lt (right + left)
       omega

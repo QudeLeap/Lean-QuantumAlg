@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Correctness
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 import all QuantumAlg.Core.Execution.Borrowed.Classical
 import all QuantumAlg.Core.Execution.Trace.Bounds
@@ -31,36 +32,16 @@ def copyTrace (width : Nat) : List (Resource.Event model) :=
   [.classicalOperation (BitWord.selectedCoordinate (execution := model) (.wordUnary .copy width)),
     .classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit .copy))]
 
-private lemma eligibleArm_events (eligible : CInputRef ctx .bit)
+private lemma copyBody_events (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (path : (eligibleArm (model := model) eligible candidate refs
-      value).Path) :
-    (eligibleArm (model := model) eligible candidate refs value).eventTrace path =
-      if value.toBool then copyTrace (model := model) width else [] := by
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · change (BitWord.instruction (execution := model) (selectedOp candidate refs)).eventTrace
-          path.1 ++
-          (BitWord.instruction (execution := model) (acceptedOp eligible refs)).eventTrace
-            path.2 = _
-        simp only [BitWord.bitWord_instruction_eventTrace]
-        rfl
-
-private lemma pendingArm_actualEvents (eligible : CInputRef ctx .bit)
-    (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (store : Store ctx) :
-    (pendingArm (model := model) eligible candidate refs value).eventTrace
-      (pendingArmStep (model := model) eligible candidate refs value store).2 =
-      if value.toBool then []
-      else if (store.read eligible).toBool then copyTrace (model := model) width else [] := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact eligibleArm_events eligible candidate refs (store.read eligible)
-          (eligibleArmStep (model := model) eligible candidate refs (store.read eligible) store).2
-      · rfl
+    (path : (copyBody (model := model) eligible candidate refs).Path) :
+    (copyBody (model := model) eligible candidate refs).eventTrace path =
+      copyTrace (model := model) width := by
+  change (BitWord.instruction (execution := model) (selectedOp candidate refs)).eventTrace
+    path.1 ++
+    (BitWord.instruction (execution := model) (acceptedOp eligible refs)).eventTrace path.2 = _
+  simp only [BitWord.bitWord_instruction_eventTrace]
+  rfl
 
 /-- The actual selected trace contains only the two writes allowed by the original stored bits. -/
 lemma into_actualEvents (eligible : CInputRef ctx .bit)
@@ -69,10 +50,14 @@ lemma into_actualEvents (eligible : CInputRef ctx .bit)
       candidate refs store).2 =
       if (!(store.read (writeInput refs.accepted)).toBool && (store.read eligible).toBool) then
         copyTrace (model := model) width else [] := by
-  refine (pendingArm_actualEvents eligible candidate refs
-    (store.read (writeInput refs.accepted)) store).trans ?_
-  cases (store.read (writeInput refs.accepted)).toBool <;>
-    cases (store.read eligible).toBool <;> rfl
+  cases accepted : (store.read (writeInput refs.accepted)).toBool <;>
+    cases eligibleBit : (store.read eligible).toBool <;>
+    simp only [step, pendingArmStep, Circuit.ifBitStoreRecord, accepted, eligibleBit,
+      Bool.false_eq_true, ↓reduceIte, Bool.not_false, Bool.not_true, Bool.true_and,
+      Bool.false_and] <;>
+    first
+    | rfl
+    | exact copyBody_events eligible candidate refs _
 
 /-- Every actual first-success path fits the independent allowance of one word and one bit copy. -/
 lemma into_pool_le (eligible : CInputRef ctx .bit)
@@ -80,38 +65,22 @@ lemma into_pool_le (eligible : CInputRef ctx .bit)
     (path : (into (model := model) eligible candidate refs).Path) :
     (into (model := model) eligible candidate refs).resourcePool path ≤ ResourcePool.ofList
       (copyTrace (model := model) width) := by
-  rcases path with ⟨accepted, chosen⟩
-  cases accepted with
-  | bit acceptedBit =>
-      cases acceptedBit
-      · rcases chosen with ⟨eligibleValue, writes⟩
-        cases eligibleValue with
-        | bit eligibleBit =>
-            cases eligibleBit
-            · exact zero_le
-            · change ResourcePool.ofList
-                ((eligibleArm (model := model) eligible candidate refs (.bit true)).eventTrace
-                  writes) ≤ _
-              rw [eligibleArm_events]
-              exact le_rfl
-      · exact zero_le
+  rcases path with accepted | (writes | ineligible)
+  · exact zero_le
+  · change ResourcePool.ofList
+      ((copyBody (model := model) eligible candidate refs).eventTrace writes) ≤ _
+    rw [copyBody_events]
+  · exact zero_le
 
 /-- Actual native depth charges at most the two dependent persistent writes. -/
 lemma into_depth_le (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
     (path : (into (model := model) eligible candidate refs).Path) :
     (into (model := model) eligible candidate refs).depth (fun _ => 1) path ≤ 2 := by
-  rcases path with ⟨accepted, chosen⟩
-  cases accepted with
-  | bit acceptedBit =>
-      cases acceptedBit
-      · rcases chosen with ⟨eligibleValue, writes⟩
-        cases eligibleValue with
-        | bit eligibleBit =>
-            cases eligibleBit
-            · exact Nat.zero_le 2
-            · exact le_rfl
-      · exact Nat.zero_le 2
+  rcases path with accepted | (writes | ineligible)
+  · exact Nat.zero_le 2
+  · exact le_rfl
+  · exact Nat.zero_le 2
 
 /-- Actual direct selection preserves every borrowed classical value. -/
 lemma step_borrowed_values (eligible : CInputRef ctx .bit)
@@ -152,19 +121,13 @@ lemma into_visited (eligible : CInputRef ctx .bit)
     (path : (into (model := model) eligible candidate refs).Path) (visited : RuntimeCtx model.kind)
     (present : visited ∈ (into (model := model) eligible candidate refs).visitedContexts path) :
       visited = ctx := by
-  rcases path with ⟨accepted, chosen⟩
-  cases accepted with
-  | bit acceptedBit =>
-      cases acceptedBit
-      · rcases chosen with ⟨eligibleValue, writes⟩
-        cases eligibleValue with
-        | bit eligibleBit =>
-            cases eligibleBit <;>
-              simpa only [into, pendingArm, eligibleArm, BitWord.instruction,
-                Circuit.visitedContexts, List.mem_append,
-                List.mem_cons, List.not_mem_nil, or_false, or_self] using present
-      · simpa only [into, pendingArm, Circuit.visitedContexts, List.mem_cons,
-          List.not_mem_nil, or_false] using present
+  rcases path with accepted | (writes | ineligible)
+  · change visited ∈ [ctx] at present
+    simpa only [List.mem_singleton] using present
+  · change visited ∈ [ctx, ctx] at present
+    simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
+  · change visited ∈ [ctx] at present
+    simpa only [List.mem_singleton] using present
 
 /-- Resident accounting retains the two persistent results and every other original resource. -/
 lemma into_resident_le (eligible : CInputRef ctx .bit)

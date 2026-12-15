@@ -70,9 +70,9 @@ lemma step_digit (divisor : Nat) (state : State) :
   change (2 * state.quotientPrefix +
     (if state.scale / 2 * divisor ≤ state.remainder then 1 else 0)) % 2 = _
   by_cases subtract : state.scale / 2 * divisor ≤ state.remainder
-  · simp only [if_pos subtract]
+  · simp only [ite_eq_left subtract]
     omega
-  · simp only [if_neg subtract]
+  · simp only [ite_eq_right subtract]
     omega
 
 /-- The coefficient phase will read precisely the actual bit written by this subtraction. -/
@@ -89,9 +89,9 @@ lemma step_prefix_div (divisor : Nat) (state : State) :
   change (2 * state.quotientPrefix +
     (if state.scale / 2 * divisor ≤ state.remainder then 1 else 0)) / 2 = _
   by_cases subtract : state.scale / 2 * divisor ≤ state.remainder
-  · simp only [if_pos subtract]
+  · simp only [ite_eq_left subtract]
     omega
-  · simp only [if_neg subtract]
+  · simp only [ite_eq_right subtract]
     omega
 
 /-- The actual phase-two step has a left inverse whenever its scale admits the right shift. -/
@@ -108,8 +108,8 @@ lemma rewind_step (divisor : Nat) (state : State)
       (if state.scale / 2 * divisor ≤ state.remainder then 1 else 0) *
         (state.scale / 2 * divisor) = state.remainder
     by_cases subtract : state.scale / 2 * divisor ≤ state.remainder
-    · simpa only [if_pos subtract, one_mul] using Nat.sub_add_cancel subtract
-    · simp only [if_neg subtract, zero_mul, Nat.add_zero]
+    · simpa only [ite_eq_left subtract, one_mul] using Nat.sub_add_cancel subtract
+    · simp only [ite_eq_right subtract, zero_mul, Nat.add_zero]
   · exact step_prefix_div divisor state
   · exact evenScale
   · change (state.written + 1) - 1 = state.written
@@ -138,7 +138,7 @@ lemma step_total (divisor : Nat) (state : State)
         state.remainder - state.scale / 2 * divisor else state.remainder) +
       (2 * state.quotientPrefix + if state.scale / 2 * divisor ≤ state.remainder then 1 else 0) *
         (state.scale / 2) * divisor = _
-    simp only [if_pos subtract]
+    simp only [ite_eq_left subtract]
     calc
       _ = (state.remainder - state.scale / 2 * divisor + state.scale / 2 * divisor) +
           state.quotientPrefix * (2 * (state.scale / 2)) * divisor := by ring
@@ -147,7 +147,7 @@ lemma step_total (divisor : Nat) (state : State)
         state.remainder - state.scale / 2 * divisor else state.remainder) +
       (2 * state.quotientPrefix + if state.scale / 2 * divisor ≤ state.remainder then 1 else 0) *
         (state.scale / 2) * divisor = _
-    simp only [if_neg subtract]
+    simp only [ite_eq_right subtract]
     calc
       _ = state.remainder + state.quotientPrefix * (2 * (state.scale / 2)) * divisor := by ring
       _ = total divisor state := by rw [evenScale]; rfl
@@ -170,9 +170,9 @@ lemma step_below (divisor : Nat) (state : State)
     state.remainder - state.scale / 2 * divisor else state.remainder) <
       state.scale / 2 * divisor
   by_cases subtract : state.scale / 2 * divisor ≤ state.remainder
-  · simp only [if_pos subtract]
+  · simp only [ite_eq_left subtract]
     omega
-  · simp only [if_neg subtract]
+  · simp only [ite_eq_right subtract]
     omega
 
 private lemma power_scale_shift (divisor places : Nat) (state : State)

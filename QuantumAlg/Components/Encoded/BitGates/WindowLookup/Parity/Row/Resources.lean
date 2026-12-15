@@ -132,20 +132,26 @@ lemma rowCircuit_classical_weight_le (physical : QubitLayout encoding.width)
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       ((rowCircuit physical sameWires measured parity table target distinct selector outside
         height).resourcePool path) ≤ columns * (wordWidth + 1) := by
-  dsimp only [rowCircuit, SelectorFrame.placedCircuit, Circuit.Path] at path
+  let paid := parityPath (oracles := oracles) (services := services)
+    physical sameWires measured parity table target distinct selector outside height path
+  let selected := phaseWord (oracles := oracles) (services := services)
+    physical sameWires measured parity table target distinct selector outside height path
   have first := rowProgram_classical_weight_le measured parity table
-    (List.ofFn fun index : Fin columns => index) path.1
+    (List.ofFn fun index : Fin columns => index) paid
   simp only [List.length_ofFn] at first
   let native := unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
     (wordMaskParityPhaseProgram physical oracles target distinct selector outside
-      (storedConstant path.2.1) height)
+      selected height)
   have last := pure_classical_weight (services := services) native ()
   change ResourcePool.weightedCount Resource.Event.classicalOperationWeight
     (ResourcePool.ofList (native.eventTrace BitWord.model services)) = 0 at last
+  unfold Circuit.resourcePool
+  rw [rowCircuit_eventTrace (oracles := oracles) (services := services)
+    physical sameWires measured parity table target distinct selector outside height path]
   change ResourcePool.weightedCount Resource.Event.classicalOperationWeight
     (ResourcePool.ofList
       ((rowProgram (oracles := oracles) (services := services)
-        measured parity table (List.ofFn fun index : Fin columns => index)).eventTrace path.1 ++
+        measured parity table (List.ofFn fun index : Fin columns => index)).eventTrace paid ++
           native.eventTrace BitWord.model services)) ≤ _
   rw [ResourcePool.ofList_append, ResourcePool.weightedCount_add, last, Nat.add_zero]
   exact first
@@ -162,20 +168,27 @@ lemma rowCircuit_quantumTime_le (physical : QubitLayout encoding.width)
       measured parity table target distinct selector outside height).Path) :
     (rowCircuit physical sameWires measured parity table target distinct selector outside
       height).depth Resource.Event.quantumDuration path ≤ 2 * height + 3 := by
-  dsimp only [rowCircuit, SelectorFrame.placedCircuit, Circuit.Path] at path
+  let paid := parityPath (oracles := oracles) (services := services)
+    physical sameWires measured parity table target distinct selector outside height path
+  let selected := phaseWord (oracles := oracles) (services := services)
+    physical sameWires measured parity table target distinct selector outside height path
+  unfold Circuit.depth
+  rw [rowCircuit_eventDepth (oracles := oracles) (services := services)
+    physical sameWires measured parity table target distinct selector outside height path,
+    DepthExpr.depthEval_seq]
   change (rowProgram (oracles := oracles) (services := services)
     measured parity table (List.ofFn fun index : Fin columns => index)).depth
-    Resource.Event.quantumDuration path.1 + _ ≤ _
+    Resource.Event.quantumDuration paid + _ ≤ _
   rw [rowProgram_quantumTime, Nat.zero_add]
   change DepthExpr.depthEval Resource.Event.quantumDuration
     ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
       (wordMaskParityPhaseProgram physical oracles target distinct selector outside
-        (storedConstant path.2.1) height)).eventDepth BitWord.model services) ≤ _
+        selected height)).eventDepth BitWord.model services) ≤ _
   rw [unitaryOfEqualWires_depth, UnitaryCircuit.unitaryCircuit_quantumDuration_classical_context]
   exact maskedParityPhaseProgram_quantumTime_le physical oracles
-    (constantMaskTarget target (storedConstant path.2.1))
-    (constantMaskTarget_distinct target distinct (storedConstant path.2.1)) selector
-    (fun index => outside ((Word.constantOneIndices (storedConstant path.2.1)).get index)) height
+    (constantMaskTarget target selected)
+    (constantMaskTarget_distinct target distinct selected) selector
+    (fun index => outside ((Word.constantOneIndices selected).get index)) height
 
 end
 

@@ -46,7 +46,7 @@ private lemma pre_shift {width : Nat} (initial : Registers width) (count : Nat)
   change (if initial.flags.first = false then
     if initial.flags.second then GuardedShift.descending (GuardedShift.ascending _)
     else GuardedShift.ascending (frame initial count) else frame initial count) = _
-  rw [first, if_pos rfl, second]
+  rw [first, ite_eq_left rfl, second]
   change
     { frame initial count with
       firstWord := (PaddingClock.increment (pair initial count)).1
@@ -70,7 +70,7 @@ private lemma control_inactive {width : Nat} (state : Registers width)
   have inactive : decide (state.divisorLength ≠ 0) = false :=
     decide_eq_false (fun nonzero => nonzero finished)
   rw [NativeControl.step_eq_sourceStep state clean, NativeControl.sourceStep, inactive]
-  simp only [PhaseControl.update, Bool.and_false, Bool.false_eq_true, if_false]
+  simp only [PhaseControl.update, Bool.and_false, Bool.false_eq_true, ite_false]
 
 private lemma zero_shift_inactive {width : Nat} (initial : Registers width) (count : Nat)
     (clean : initial.control = false) (finished : initial.divisorLength = 0)

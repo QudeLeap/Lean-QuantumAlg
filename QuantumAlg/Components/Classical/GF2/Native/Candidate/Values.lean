@@ -63,10 +63,10 @@ private lemma rowBody_other
     (workFree : work.key ∉ other.storageKeys) (flagFree : flag.key ∉ other.storageKeys) :
     (candidateRowBodyStep matrix free candidate zero work flag row column store).1.read other =
       store.read other := by
-  change (candidateCoefficientChoiceStep candidate column _
+  change (candidateCoefficientStep candidate column flag
     ((store.applyOp (candidateMaskOp matrix free work row)).applyOp
       (decisionEqualityOp work zero flag))).1.read other = _
-  rw [coefficient_other candidate column _ _ other candidateFree,
+  rw [candidateCoefficient_store, coefficient_other candidate column _ _ other candidateFree,
     Store.read_applyOp_of_not_mem_storageKeys _ (decisionEqualityOp work zero flag) _ flagFree,
     Store.read_applyOp_of_not_mem_storageKeys _ (candidateMaskOp matrix free work row) _ workFree]
 
@@ -113,16 +113,15 @@ private lemma rowBody_candidate
           (avoids work candidate workCandidate))
   have flagValue := equality_read work zero flag masked
   rw [zeroSame, mask_read] at flagValue
-  change ((candidateCoefficientChoiceStep candidate column
-    (tested.read (.storage flag.toCStorageRef)) tested).1.read _).toNat = _
-  rw [flagValue]
+  change ((candidateCoefficientStep candidate column flag tested).1.read _).toNat = _
+  rw [candidateCoefficient_store, flagValue]
   by_cases equal :
       (CShape.wordBitAnd width ((store.read (.storage matrix.toCStorageRef)).get row)
         (store.read (.storage free.toCStorageRef))).toNat =
           (store.read (.storage zero.toCStorageRef)).toNat
-  · rw [if_pos equal, decide_eq_true equal]
+  · rw [ite_eq_left equal, decide_eq_true equal]
     exact congrArg CShape.Value.toNat candidateSame
-  · rw [if_neg equal, decide_eq_false equal]
+  · rw [ite_eq_right equal, decide_eq_false equal]
     exact (gf2MaterializePivotColumn_columns candidate column tested).trans
       (congrArg (fun value : CShape.Value (.unsignedWord width) =>
         value.toNat ||| 2 ^ (Fin.rev column).val) candidateSame)

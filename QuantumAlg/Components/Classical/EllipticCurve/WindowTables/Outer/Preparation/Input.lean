@@ -27,7 +27,7 @@ open Modular.NativePower
 noncomputable section
 
 variable {model : ExecutionModel} [BitWord.Selected model]
-  {ctx : RuntimeCtx model.kind} {width : Nat} (frame : Frame ctx width)
+  {ctx : RuntimeCtx model.kind} {width baseCount : Nat}
 
 private lemma negativeAffineCoordinateValue (curve : CurveSpec width)
     (target : QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.AffinePoint curve.curve) :
@@ -41,7 +41,56 @@ private lemma negativeAffineCoordinateValue (curve : CurveSpec width)
   exact affineCoordinateValue curve negative
 
 /-- Actual original source reads give both families in the same returned Store. -/
-lemma pairedBasesRecord_signed_values (curve : CurveSpec width)
+lemma pairedFamiliesRecord_signed_values (frame : Frame ctx width (2 * (baseCount + 1)))
+    (curve : CurveSpec width)
+    (firstX firstY secondX secondY : CInputRef ctx (.unsignedWord width))
+    (environment : model.Environment) (before : Store ctx × model.HiddenState)
+    (first target : QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.AffinePoint curve.curve)
+    (order : Nat) (prime : order.Prime) (large : 3 < order)
+    (firstOrder : addOrderOf first.toMathlib = order)
+    (targetOrder : addOrderOf target.toMathlib = order)
+    (loaded : before.1.read (wordRead frame.coordinates.modulus) =
+      .unsignedWord curve.field.extendedWord)
+    (curveValue : ((before.1.read frame.coordinates.curveA).toNat : ZMod curve.field.modulus) =
+      curve.curve.a)
+    (firstYFree : frame.coordinates.x.key ∉ firstY.storageKeys)
+    (secondXFree : Preparation.OutputFree frame.coordinates secondX)
+    (secondYFree : Preparation.OutputFree frame.coordinates secondY)
+    (firstXValue : before.1.read firstX = .unsignedWord (coordinateWord curve first.x))
+    (firstYValue : before.1.read firstY = .unsignedWord (coordinateWord curve first.y))
+    (secondXValue : before.1.read secondX = .unsignedWord (coordinateWord curve target.x))
+    (secondYValue : before.1.read secondY = .unsignedWord (coordinateWord curve (-target.y))) :
+    let returned := (frame.pairedFamiliesRecord curve.field firstX firstY secondX secondY
+      environment before).1.1
+    returned.read (wordRead frame.coordinates.modulus) = before.1.read
+        (wordRead frame.coordinates.modulus) ∧
+      returned.read frame.coordinates.curveA = before.1.read frame.coordinates.curveA ∧
+      (∀ index : Fin (baseCount + 1), CoordinateValue curve
+        (returned.read (rowRead frame.coordinates.x (firstBaseRows index)))
+        (returned.read (rowRead frame.coordinates.y (firstBaseRows index)))
+        ((2 ^ (16 * index.val)) • first.toMathlib)) ∧
+      (∀ index : Fin (baseCount + 1), CoordinateValue curve
+        (returned.read (rowRead frame.coordinates.x (secondBaseRows index)))
+        (returned.read (rowRead frame.coordinates.y (secondBaseRows index)))
+        ((2 ^ (16 * index.val)) • (-target.toMathlib))) := by
+  have firstInput : CoordinateValue curve (before.1.read firstX)
+      (before.1.read firstY) first.toMathlib := by
+    rw [firstXValue, firstYValue]
+    exact affineCoordinateValue curve first
+  have secondInput : CoordinateValue curve (before.1.read secondX)
+      (before.1.read secondY) (-target.toMathlib) := by
+    rw [secondXValue, secondYValue]
+    exact negativeAffineCoordinateValue curve target
+  have secondOrder : addOrderOf (-target.toMathlib) = order := by
+    rw [addOrderOf_neg]
+    exact targetOrder
+  exact frame.pairedFamiliesRecord_values curve firstX firstY secondX secondY environment before
+    first.toMathlib (-target.toMathlib) order prime large firstOrder secondOrder loaded curveValue
+    firstYFree secondXFree secondYFree firstInput secondInput
+
+
+/-- Actual original source reads give both families in the same returned Store. -/
+lemma pairedBasesRecord_signed_values (frame : Frame ctx width 34) (curve : CurveSpec width)
     (firstX firstY secondX secondY : CInputRef ctx (.unsignedWord width))
     (environment : model.Environment) (before : Store ctx × model.HiddenState)
     (first target : QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.AffinePoint curve.curve)
@@ -71,21 +120,10 @@ lemma pairedBasesRecord_signed_values (curve : CurveSpec width)
       (∀ index : Fin 17, CoordinateValue curve
         (returned.read (rowRead frame.coordinates.x (secondBaseRows index)))
         (returned.read (rowRead frame.coordinates.y (secondBaseRows index)))
-        ((2 ^ (16 * index.val)) • (-target.toMathlib))) := by
-  have firstInput : CoordinateValue curve (before.1.read firstX)
-      (before.1.read firstY) first.toMathlib := by
-    rw [firstXValue, firstYValue]
-    exact affineCoordinateValue curve first
-  have secondInput : CoordinateValue curve (before.1.read secondX)
-      (before.1.read secondY) (-target.toMathlib) := by
-    rw [secondXValue, secondYValue]
-    exact negativeAffineCoordinateValue curve target
-  have secondOrder : addOrderOf (-target.toMathlib) = order := by
-    rw [addOrderOf_neg]
-    exact targetOrder
-  exact frame.pairedBasesRecord_values curve firstX firstY secondX secondY environment before
-    first.toMathlib (-target.toMathlib) order prime large firstOrder secondOrder loaded curveValue
-    firstYFree secondXFree secondYFree firstInput secondInput
+        ((2 ^ (16 * index.val)) • (-target.toMathlib))) :=
+  frame.pairedFamiliesRecord_signed_values (baseCount := 16) curve firstX firstY secondX secondY
+    environment before first target order prime large firstOrder targetOrder loaded curveValue
+    firstYFree secondXFree secondYFree firstXValue firstYValue secondXValue secondYValue
 
 end
 

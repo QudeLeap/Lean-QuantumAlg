@@ -89,19 +89,15 @@ private lemma copy_depth (inputs : Inputs ctx width) (refs : Refs ctx width)
 lemma firstAccepted_eventTrace (inputs : Inputs ctx width) (refs : Refs ctx width)
     (path : (circuit (model := model) inputs refs).Path) :
     (circuit (model := model) inputs refs).eventTrace path =
-      decisionEvents model ++ (if path.2.1.toBool then copyEvents model width else []) := by
-  rcases path with ⟨decision, ⟨value, selected⟩⟩
-  cases value with
-  | bit taken =>
-      cases taken
-      · change (decisionBody (model := model) inputs refs).eventTrace decision ++ [] = _
-        rw [decision_trace]
-        rfl
-      · change (copyBody (model := model) inputs refs).Path at selected
-        change (decisionBody (model := model) inputs refs).eventTrace decision ++
-          (copyBody (model := model) inputs refs).eventTrace selected = _
-        rw [decision_trace, copy_trace]
-        rfl
+      decisionEvents model ++ (if path.2.isLeft then copyEvents model width else []) := by
+  rcases path with ⟨decision, selected | skipped⟩
+  · change (decisionBody (model := model) inputs refs).eventTrace decision ++
+      (copyBody (model := model) inputs refs).eventTrace selected = _
+    rw [decision_trace, copy_trace]
+    rfl
+  · change (decisionBody (model := model) inputs refs).eventTrace decision ++ [] = _
+    rw [decision_trace]
+    rfl
 
 /-- Every actual event coordinate is bounded by the independent four-operation allowance. -/
 lemma firstAccepted_pool_le (inputs : Inputs ctx width) (refs : Refs ctx width)
@@ -126,29 +122,25 @@ lemma firstAccepted_depth (inputs : Inputs ctx width) (refs : Refs ctx width)
       duration (.classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit .not))) +
         duration (.classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit
           .and))) +
-          (if path.2.1.toBool then
+          (if path.2.isLeft then
             duration (.classicalOperation (BitWord.selectedCoordinate (execution := model)
               (.wordUnary .copy width))) +
               duration (.classicalOperation (BitWord.selectedCoordinate (execution := model) (.bit
                 .copy))) else 0) := by
-  rcases path with ⟨decision, ⟨value, selected⟩⟩
-  cases value with
-  | bit taken =>
-      cases taken
-      · change (decisionBody (model := model) inputs refs).depth duration decision + 0 = _
-        rw [decision_depth]
-        rfl
-      · change (copyBody (model := model) inputs refs).Path at selected
-        change (decisionBody (model := model) inputs refs).depth duration decision +
-          (copyBody (model := model) inputs refs).depth duration selected = _
-        rw [decision_depth, copy_depth]
-        rfl
+  rcases path with ⟨decision, selected | skipped⟩
+  · change (decisionBody (model := model) inputs refs).depth duration decision +
+      (copyBody (model := model) inputs refs).depth duration selected = _
+    rw [decision_depth, copy_depth]
+    rfl
+  · change (decisionBody (model := model) inputs refs).depth duration decision + 0 = _
+    rw [decision_depth]
+    rfl
 
 /-- Unit native durations give depth two or four according to the real branch path. -/
 lemma firstAccepted_unit_depth (inputs : Inputs ctx width) (refs : Refs ctx width)
     (path : (circuit (model := model) inputs refs).Path) :
     (circuit (model := model) inputs refs).depth (fun _ => 1) path =
-      if path.2.1.toBool then 4 else 2 := by
+      if path.2.isLeft then 4 else 2 := by
   rw [firstAccepted_depth]
   split <;> rfl
 
@@ -156,14 +148,11 @@ lemma firstAccepted_unit_depth (inputs : Inputs ctx width) (refs : Refs ctx widt
 lemma firstAccepted_visited (inputs : Inputs ctx width) (refs : Refs ctx width)
     (path : (circuit (model := model) inputs refs).Path) :
     ∀ visited ∈ (circuit (model := model) inputs refs).visitedContexts path, visited = ctx := by
-  rcases path with ⟨decision, ⟨value, selected⟩⟩
-  cases value with
-  | bit taken =>
-      cases taken <;> intro visited present
-      · change visited ∈ [ctx, ctx, ctx] at present
-        simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
-      · change visited ∈ [ctx, ctx, ctx, ctx] at present
-        simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
+  rcases path with ⟨decision, selected | skipped⟩ <;> intro visited present
+  · change visited ∈ [ctx, ctx, ctx, ctx] at present
+    simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
+  · change visited ∈ [ctx, ctx, ctx] at present
+    simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
 
 /-- The resident peak requires no storage beyond the real existing context. -/
 lemma firstAccepted_resident_le (inputs : Inputs ctx width) (refs : Refs ctx width)

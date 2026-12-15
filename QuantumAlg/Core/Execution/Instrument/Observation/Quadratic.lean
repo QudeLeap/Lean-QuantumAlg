@@ -26,11 +26,11 @@ lemma recordEventEffect_quadratic {Record : Type} {R : Register}
     HilbertOperator.quadraticWeight (recordEventEffect R event record).matrix vector =
       if event record = true then ‖vector‖ ^ 2 else 0 := by
   by_cases accepted : event record = true
-  · simp only [recordEventEffect, if_pos accepted]
+  · simp only [recordEventEffect, ite_eq_left accepted]
     change (inner ℂ vector ((1 : HilbertOperator R).applyVec vector)).re = ‖vector‖ ^ 2
     rw [HilbertOperator.one_applyVec]
     exact inner_self_eq_norm_sq (𝕜 := ℂ) vector
-  · simp only [recordEventEffect, if_neg accepted]
+  · simp only [recordEventEffect, ite_eq_right accepted]
     change (inner ℂ vector ((0 : HilbertOperator R).applyVec vector)).re = 0
     have zeroAction : (0 : HilbertOperator R).applyVec vector = 0 := by
       ext index

@@ -67,7 +67,7 @@ lemma deshift_iteration_before (state : IterationState) (modulus count : Nat)
         valid conserved active le_rfl iteration)).flags.iteration = iteration := by
   rw [DeshiftComparison.entry_frame state modulus valid conserved active iteration,
     DeshiftTrajectory.iterate_position state modulus count valid conserved coprime active
-      before.le iteration, DeshiftTrajectory.position, if_pos before]
+      before.le iteration, DeshiftTrajectory.position, ite_eq_left before]
   rfl
 
 /-- Only the last position of the complete source macrostep can change Iter. -/

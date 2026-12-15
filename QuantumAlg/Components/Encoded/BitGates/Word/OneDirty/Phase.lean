@@ -69,8 +69,8 @@ private lemma gates_applyVec (state : Data) :
         (if ∀ index, (layout.source.bit index).get state = true
           then layout.output.flip state else state)))).vec at actual
   by_cases active : ∀ index, (layout.source.bit index).get state = true
-  · simpa only [if_pos active] using actual
-  · simpa only [if_neg active] using actual
+  · simpa only [ite_eq_left active] using actual
+  · simpa only [ite_eq_right active] using actual
 
 /-- Exact diagonal action on every encoded input, without a cleanliness premise. -/
 lemma phaseProgram_applyVec_encoded_ket (state : Data) :

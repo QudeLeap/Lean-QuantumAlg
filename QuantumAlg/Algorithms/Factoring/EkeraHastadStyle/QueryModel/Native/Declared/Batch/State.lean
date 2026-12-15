@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Program
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Frame
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 

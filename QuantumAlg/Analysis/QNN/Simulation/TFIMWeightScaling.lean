@@ -10,7 +10,7 @@ import QuantumAlg.Init
 import all QuantumAlg.Analysis.QNN.Algebras.TFIM
 import all QuantumAlg.Analysis.QNN.Algebras.SingleQubitDLA
 import all QuantumAlg.Analysis.QNN.Simulation.ClassicalDLAScaling
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import QuantumAlg.Analysis.QNN.Algebras.TFIM
 public import QuantumAlg.Analysis.QNN.Core.Trainability
@@ -78,9 +78,9 @@ private lemma jwEdgeAmplitude {n : ℕ} (p q : Fin n × Fin 2) (hpq : p ≠ q) :
     (∏ k, pauli1 (pauliXor (TFIM.jwLabel p) (TFIM.jwLabel q) k) 0 0) =
       if p.1 = q.1 then 1 else 0 := by
   by_cases hsite : p.1 = q.1
-  · rw [if_pos hsite]
+  · rw [ite_eq_left hsite]
     exact jwEdgeAmplitude_same_site p q hsite hpq
-  · rw [if_neg hsite]
+  · rw [ite_eq_right hsite]
     rcases lt_or_gt_of_ne hsite with h | h
     · exact jwEdgeAmplitude_of_site_lt p q h
     · rw [pauliXor_comm]
@@ -343,11 +343,11 @@ noncomputable def weightData (n : ℕ) (hn : 1 ≤ n) :
     · subst j
       calc
         _ = if cartanIndex i = cartanIndex i then 1 else 0 := hb
-        _ = 1 := if_pos rfl
-        _ = if i = i then 1 else 0 := (if_pos rfl).symm
+        _ = 1 := ite_eq_left rfl
+        _ = if i = i then 1 else 0 := (ite_eq_left rfl).symm
     · have hidx : cartanIndex i ≠ cartanIndex j := fun hij => h (cartanIndex_injective hij)
-      rw [if_neg h]
-      exact hb.trans (if_neg hidx)
+      rw [ite_eq_right h]
+      exact hb.trans (ite_eq_right hidx)
   lam := fun _ => (Real.sqrt (2 ^ n))⁻¹
   proj_eq := by
     rw [gProj_state_eq]

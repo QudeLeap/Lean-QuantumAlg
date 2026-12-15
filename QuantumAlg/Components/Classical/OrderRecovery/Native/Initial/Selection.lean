@@ -53,9 +53,7 @@ lemma nativeRecovery_scan_selection
     (.initial (decodedIndex input).val (2 ^ phaseBits))
     (nativeRecovery_initialized_cursor spec input sample store sampleValue)
     (nativeRecovery_initialized_source_reads spec input base sample store baseValue)
-    (by
-      rw [initialEuclideanContinuantCandidates_eq_finiteCandidates]
-      exact List.Subset.refl _)
+    (by rw [initialEuclideanContinuantCandidates_eq_finiteCandidates])
     (initialEuclideanContinuantCandidates_length_le_finiteCandidateFuel (decodedIndex input))
   rw [initialEuclideanContinuantCandidates_eq_finiteCandidates,
     ← candidateSchedule_eq_finiteCandidates spec input,

@@ -66,14 +66,14 @@ lemma conjugateHadamard_applyVec_encoded_ket (target : EncodedBit encoding)
   rw [actual state, actual (target.flip state)]
   simp only [unchanged]
   by_cases active : predicate state
-  <;> simp only [active, if_true, if_false, true_and, false_and, flip_flip]
+  <;> simp only [active, ite_true, ite_false, true_and, false_and, flip_flip]
   all_goals
     rw [hadamard_applyVec_encoded_ket target layout oracles (environment := environment) state,
       hadamard_applyVec_encoded_ket target layout oracles (environment := environment) (target.flip
         state)]
     simp only [get_flip_self, flip_flip]
     cases target.get state
-    <;> simp only [Bool.not, Bool.false_eq_true, if_true, if_false]
+    <;> simp only [Bool.not, Bool.false_eq_true, ite_true, ite_false]
     <;> ext index
     <;> simp only [PiLp.smul_apply, PiLp.add_apply, smul_eq_mul]
     <;> ring_nf

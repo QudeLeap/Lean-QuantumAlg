@@ -13,7 +13,7 @@ import all QuantumAlg.Util.Polynomial.Laurent
 /-!
 # Laurent complement problems
 
-Stage module for Laurent norm, residual, and bounded-on-circle problems.
+Norm and residual polynomials, boundedness on the unit circle and complement specifications.
 -/
 
 section

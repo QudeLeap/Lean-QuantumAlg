@@ -8,6 +8,7 @@ module
 
 public import QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Components.GateModel.Algorithm
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Resources
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Resources

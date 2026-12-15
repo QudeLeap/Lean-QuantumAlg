@@ -44,7 +44,7 @@ lemma remainingState_of_init (refs : Refs ctx inputWidth) (positive : 0 < inputW
     (before after : Store ctx) (holds : InitOutcome refs before after) :
     RemainingState inputWidth refs after := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [if_neg (Nat.ne_of_gt positive)]
+  · rw [ite_eq_right (Nat.ne_of_gt positive)]
     exact holds.half
   · rw [holds.root]
     exact Nat.zero_le _

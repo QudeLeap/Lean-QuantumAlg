@@ -78,14 +78,18 @@ lemma rowCircuit_pool_le (physical : QubitLayout encoding.width)
       measured parity temporary table target distinct selector outside height).Path) :
     (rowCircuit physical sameWires measured parity temporary table target distinct
       selector outside height).resourcePool path ≤ rowEnvelope services wordWidth columns := by
-  dsimp only [rowCircuit, Circuit.Path] at path
+  let paid := parityPath (oracles := .empty) (services := services)
+    physical sameWires measured parity temporary table target distinct selector outside
+    height path
+  let selected := phaseWord (oracles := .empty) (services := services)
+    physical sameWires measured parity temporary table target distinct selector outside height path
   have first := rowProgram_pool measured parity temporary table (List.ofFn fun index => index)
-    path.1
+    paid
   simp only [List.length_ofFn] at first
   have native := AlgorithmGate.algorithmGate_unitary_pool_le
     (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
       (wordMaskParityPhaseProgram physical .empty target distinct selector outside
-        (MaskParity.storedConstant path.2.1) height)) BitWord.model services 2 (2 * columns - 1) 0
+        selected height)) BitWord.model services 2 (2 * columns - 1) 0
     (by
       intro coordinate
       rw [unitaryOfEqualWires_cost]
@@ -93,7 +97,7 @@ lemma rowCircuit_pool_le (physical : QubitLayout encoding.width)
       | toffoli => exact (wordPhase_toffoli_count physical target distinct selector outside _ _).le
       | singleQubit =>
           have actual := maskedParityPhaseProgram_singleQubit_count physical .empty
-            (constantMaskTarget target (MaskParity.storedConstant path.2.1))
+            (constantMaskTarget target selected)
             (constantMaskTarget_distinct target distinct _) selector
             (fun index => outside ((Word.constantOneIndices _).get index)) height
           change ResourcePool.count (model := .quantum AlgorithmGate.model .empty)
@@ -104,12 +108,12 @@ lemma rowCircuit_pool_le (physical : QubitLayout encoding.width)
           change _ ≤ 2
           split <;> omega
       | cnot =>
-          have selected := Word.constantOneIndices_length_le (MaskParity.storedConstant path.2.1)
+          have selectedWidth := Word.constantOneIndices_length_le selected
           have actual := maskedParityPhaseProgram_cnot_count physical .empty
-            (constantMaskTarget target (MaskParity.storedConstant path.2.1))
+            (constantMaskTarget target selected)
             (constantMaskTarget_distinct target distinct _) selector
             (fun index => outside ((Word.constantOneIndices _).get index)) height
-            (selected.trans covered)
+            (selectedWidth.trans covered)
           change ResourcePool.count (model := .quantum AlgorithmGate.model .empty)
             (.gate .cnot)
             (wordMaskParityPhaseProgram physical .empty target distinct selector outside _
@@ -117,15 +121,19 @@ lemma rowCircuit_pool_le (physical : QubitLayout encoding.width)
           rw [actual]
           change _ ≤ 2 * columns - 1
           split <;> omega)
+  unfold Circuit.resourcePool
+  rw [rowCircuit_eventTrace (oracles := .empty) (services := services)
+    physical sameWires measured parity temporary table target distinct selector outside
+    height path]
   change ResourcePool.ofList (_ ++ _) ≤ _
   rw [ResourcePool.ofList_append]
   change (rowProgram (oracles := .empty) (services := services)
-    measured parity temporary table (List.ofFn fun index => index)).resourcePool path.1 + _ ≤ _
+    measured parity temporary table (List.ofFn fun index => index)).resourcePool paid + _ ≤ _
   rw [first]
   change columns • parityEnvelope services wordWidth + ResourcePool.ofList
     ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
       (wordMaskParityPhaseProgram physical .empty target distinct selector outside
-        (MaskParity.storedConstant path.2.1) height)).eventTrace BitWord.model services) ≤ _
+        selected height)).eventTrace BitWord.model services) ≤ _
   rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost _ BitWord.model services]
   exact add_le_add le_rfl native
 

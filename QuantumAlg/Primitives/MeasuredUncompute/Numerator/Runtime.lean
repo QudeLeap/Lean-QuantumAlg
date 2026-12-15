@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Values
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Runtime.Frame
-import all QuantumAlg.Core.Execution.Selected.Unitary
+import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
@@ -147,29 +147,6 @@ def code (width : Nat)
     (allowAllocation : Bool := true) :
     Circuit (.quantum AlgorithmGate.model .empty) (context width) (context width) allowAllocation :=
   .unitary (program width body)
-
-/-- A retained finite result vector selects its corresponding concrete native member. -/
-def selected (width : Nat)
-    (body : CShape.Value (.fixedVector width (.finite 2)) →
-      UnitaryCircuit AlgorithmGate.model .empty (InverseRuntimeFrame.source width))
-    (allowAllocation : Bool := true) :
-    Circuit (.quantum AlgorithmGate.model .empty) (context width) (context width) allowAllocation :=
-  .branch (input width) (fun value => code width (body value) allowAllocation)
-
-/-- Each actual store read selects one member on every complete reference block. -/
-lemma selected_reference (width : Nat)
-    (body : CShape.Value (.fixedVector width (.finite 2)) →
-      UnitaryCircuit AlgorithmGate.model .empty (InverseRuntimeFrame.source width))
-    {runtimeEnvironment : (ExecutionModel.quantum AlgorithmGate.model .empty).Environment}
-    {Reference : Register} {History : Type} [Fintype History]
-    (state : State (context width) Reference
-      (ClassicalOracleModel.empty.HiddenState × History)) :
-    ((selected width body).execute runtimeEnvironment Reference state).quantumMarginal =
-      (state.applyUnitary fun entry => UnitaryOperator.prodTensor
-        ((program width (body (entry.1.read (input width)))).matrix runtimeEnvironment.quantum)
-        (1 : UnitaryOperator Reference)).quantumMarginal :=
-  Circuit.selectedUnitary_quantumMarginal (input width) (fun value => program width (body value))
-    runtimeEnvironment state
 
 end
 

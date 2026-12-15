@@ -14,7 +14,7 @@ import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.FieldTheory.IsAlgClosed.Basic

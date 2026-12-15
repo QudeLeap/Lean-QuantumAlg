@@ -7,324 +7,416 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.Factoring.RSA
+public import QuantumAlg.Algorithms.Factoring.RSA.Results.KeyGeneration
 public import QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
-import all QuantumAlg.Algorithms.Factoring.RSA
-
-public import QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Coordinates
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events.Comparison
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events.General
-public import QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage
-public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
+public import QuantumAlg.Core.Base.Model
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Base.Accounting.Weighted
-
+import all QuantumAlg.Algorithms.Factoring.RSA
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Empty
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Borrowed.Run
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath.QuantumLedger
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath.ClassicalLedger
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Events
+import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.GateBudget
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Endpoint
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.EventCount
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Resources
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.ClassicalPool
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.ClassicalPool.Counts
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.OddTime
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Space
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Space.Arithmetic
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Time
 import all QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Endpoint
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Coordinates
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Space
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.QuantumTime
-import all
-QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
 
-/-!
-# Same-run RSA coordinates and ordered-key guarantees
-
-The implementation receives the public modulus and real failure target.
-The factors, same-width encoding and original exceptional-key condition are
-proof-side data. Each batch executes the actual residue sampler, configured
-compiled arithmetic members and complete lattice recovery. Later batches
-reuse the measured quantum bank; actual retained selection returns the first
-factor. Separate theorems establish the complete conditional execution contract and
-the original eventual guarantee over uniform ordered keys.
-
-The RSA reduction is [EH17, source.tex:878-966]. The quantum construction
-and measurement law are [E23, arxiv-v5.tex:218-299]; lattice post-processing
-starts at [E23, arxiv-v5.tex:329-355]. The compiled native event and storage
-bounds are proved implementation refinements of this mathematical route.
--/
+/-! # The actual borrowed-modulus RSA program and its public scalar projections -/
 
 namespace QuantumAlg.Factoring.RSA
 
-open EkeraHastadStyle EkeraHastadStyle.Canonical ShortDLP.CompiledMAU
+open Execution EkeraHastadStyle.Canonical Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+/-- The canonical caller has the one borrowed input of the implemented width. -/
+public abbrev caller (N : Nat) : RuntimeCtx .quantum :=
+  let empty : RuntimeCtx .quantum := .empty
+  empty.addBorrowedInput empty.canonicalFreshKey (.unsignedWord (Nat.clog 2 (N + 1) + 1))
+    (by decide)
 
-variable {environment :
-  (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment}
+/-- The same stored-input program at any finite number of actual attempts. -/
+public def algorithmAtCount [Configuration] (N count : Nat) :
+    Algorithm (.quantum AlgorithmGate.model .empty BitWord.model .empty) (caller N)
+      (outputContext (caller N) (by rfl) N count) (LatticeBatchRecoveryOutput.OutputShape N) :=
+  storedAlgorithm .empty rfl N count
 
-variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
-
-/-- Every original legal key supplies a specification witness for the same public program. -/
-public def factorWitness {N : Nat} (η : Real) (key : GoodKeyModel N) :
-    (problem base noQuantum N η).Witness := key
-
-/-- Every legal specification witness admits every normalized caller and interpretation. -/
-public lemma source_valid {N : Nat} (η : Real) (key : GoodKeyModel N)
-    {Reference : Register}
-    (original : Execution.OracleInput ClassicalOracleModel.empty base Reference) :
-    (problem base noQuantum N η).valid environment (factorWitness base noQuantum η key)
-      original.caller.localState := by
-  trivial
-
-/-- The actual program prepares its own bank without an additional caller premise. -/
-public lemma source_initialized {N : Nat} (η : Real) (key : GoodKeyModel N)
-    {Reference : Register}
-    (original : Execution.OracleInput ClassicalOracleModel.empty base Reference) :
-    (problem base noQuantum N η).initialization environment (factorWitness base noQuantum η key)
-      original.localState := by
-  trivial
-
-/-- The same actual algorithm at any specified finite batch count. -/
-public def algorithmAtCount {N : Nat} (specification : Canonical.Input N) (count : Nat) :
-    Algorithm (.quantum AlgorithmGate.model .empty BitWord.model) base
-      (Measured.Program.outputContext base noQuantum N count)
+/-- The actual algorithm at the source's original real failure target. -/
+public def algorithm [Configuration] (N : Nat) (η : Real) :
+    Algorithm (.quantum AlgorithmGate.model .empty BitWord.model .empty) (caller N)
+      (outputContext (caller N) (by rfl) N (NativeFiniteRetry.Calibration.retryCount η))
       (LatticeBatchRecoveryOutput.OutputShape N) :=
-  Measured.Program.algorithm base noQuantum specification count
+  algorithmAtCount N (NativeFiniteRetry.Calibration.retryCount η)
 
-/-- Calibration specializes the same arbitrary-count algorithm on the original input. -/
-@[expose] public def algorithm {N : Nat} (specification : Canonical.Input N)
-    (η : Real) :
-    Algorithm (.quantum AlgorithmGate.model .empty BitWord.model) base
-      (Measured.Program.outputContext base noQuantum N
-        (NativeFiniteRetry.Calibration.retryCount η))
-      (LatticeBatchRecoveryOutput.OutputShape N) :=
-  algorithmAtCount base noQuantum specification
-    (NativeFiniteRetry.Calibration.retryCount η)
+/-- Legal inputs carry their modulus in the borrowed word on every positive input block. -/
+public def admitsModulus (N : Nat) {Reference : Register}
+    (input : OracleInput .empty (caller N) Reference) : Prop :=
+  ∀ entry, 0 < (input.state.block entry).mass →
+    (entry.1.read (borrowedModulus .empty N)).toNat = N
 
-/-- The named public candidate satisfies every state, probability and native resource gate. -/
-public lemma algorithm_solves {N : Nat} (specification : Canonical.Input N)
-    (η : Real) (etaPositive : 0 < η) (_etaLessOne : η < 1) :
-    Algorithm.Solves (algorithm base noQuantum specification η)
-      (problem base noQuantum N η) :=
-  realTarget_solves base noQuantum specification η etaPositive
+/-- All public RSA results follow from the same named stored-input candidate. -/
+public lemma algorithm_solves (N additionalMembers : Nat) (members : 14 ≤ additionalMembers)
+    (η : Real) (positive : 0 < η) (small : η < 1) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    Algorithm.Solves (algorithm N η) (problem N additionalMembers members η positive small) :=
+  solves_literal N additionalMembers members η positive small
 
-/-- The public resident classical budget exposes the independent finite-count scalar formula. -/
-public lemma problem_resident_classicalBits (N : Nat)
-    (η : Real) :
-    (problem base noQuantum N η).resources.resident .classicalBits =
-      base.residentSpace .classicalBits +
-        classicalBitBoundAtCount N
-          (NativeFiniteRetry.Calibration.retryCount η) := by
-  exact congrArg (fun bits => base.residentSpace .classicalBits + bits)
-    (Measured.Program.rsaMeasuredParent_spaceLimit_classicalBits N
-      (NativeFiniteRetry.Calibration.retryCount η))
-
-/-- The public auxiliary classical budget retains the same independent temporary allowance. -/
-public lemma problem_auxiliary_classicalBits (N : Nat)
-    (η : Real) :
-    (problem base noQuantum N η).resources.auxiliary .classicalBits =
-      base.auxiliarySpace .classicalBits +
-        classicalBitBoundAtCount N
-          (NativeFiniteRetry.Calibration.retryCount η) := by
-  exact congrArg (fun bits => base.auxiliarySpace .classicalBits + bits)
-    (Measured.Program.rsaMeasuredParent_spaceLimit_classicalBits N
-      (NativeFiniteRetry.Calibration.retryCount η))
-
-/-- The public resident quantum budget charges one bank at every positive calibrated count. -/
-public lemma problem_resident_qubits (N : Nat)
-    (η : Real) :
-    (problem base noQuantum N η).resources.resident (.quantumSystems 2) =
-      base.residentSpace (.quantumSystems 2) +
-        qubitBoundAtCount N (NativeFiniteRetry.Calibration.retryCount η) := by
-  exact congrArg (fun qubits => base.residentSpace (.quantumSystems 2) + qubits)
-    (Measured.Program.rsaMeasuredParent_spaceLimit_qubits N
-      (NativeFiniteRetry.Calibration.retryCount η))
-
-/-- The public auxiliary quantum coordinate is the same one-bank independent allowance. -/
-public lemma problem_auxiliary_qubits (N : Nat)
-    (η : Real) :
-    (problem base noQuantum N η).resources.auxiliary (.quantumSystems 2) =
-      base.auxiliarySpace (.quantumSystems 2) +
-        qubitBoundAtCount N (NativeFiniteRetry.Calibration.retryCount η) := by
-  exact congrArg (fun qubits => base.auxiliarySpace (.quantumSystems 2) + qubits)
-    (Measured.Program.rsaMeasuredParent_spaceLimit_qubits N
-      (NativeFiniteRetry.Calibration.retryCount η))
-
-/-- Independent scalar ceilings for the seven observed resource coordinates.
-Resident and auxiliary classical storage retain separate bounds. -/
+/-- Seven independently derived scalar bounds on the same actual path. -/
 public structure CoordinateLimits where
-  /-- Peak resident two-level quantum systems, including the caller. -/
+  /-- Resident two-level quantum systems. -/
   qubits : Nat
-  /-- Total Toffoli gates on the complete execution path. -/
+  /-- Native Toffoli gate instances. -/
   toffoli : Nat
-  /-- Total CNOT gates on the complete execution path. -/
+  /-- Native controlled-X gate instances. -/
   cnot : Nat
-  /-- Total single-qubit gates on the complete execution path. -/
+  /-- Native single-qubit gate instances. -/
   singleQubit : Nat
-  /-- Quantum computation time of the complete actual execution. -/
+  /-- Quantum computation time of the whole path. -/
   quantumTime : Nat
-  /-- Peak resident classical bits, including the caller. -/
+  /-- Total resident classical storage. -/
   residentClassicalBits : Nat
-  /-- Peak auxiliary classical bits, including the caller. -/
+  /-- Auxiliary classical storage. -/
   auxiliaryClassicalBits : Nat
-  /-- Total literal classical operations on the complete execution path. -/
+  /-- Actual paid classical operations. -/
   classicalOperations : Nat
 
-/-- The tight key-domain problem pool fits the independent full-input observation ceiling. -/
-private lemma problem_eventBudget_le_general (N : Nat) (η : Real) :
-    (problem base noQuantum N η).resources.events ≤
-      Measured.Program.generalEventBudget N (NativeFiniteRetry.Calibration.retryCount η) :=
-  Measured.Program.rsaMeasured_eventBudget_le_general N
-    (NativeFiniteRetry.Calibration.retryCount η)
+/-- The mathematical key only provides the original specification witness. -/
+public def factorWitness {N : Nat} (additionalMembers : Nat) (members : 14 ≤ additionalMembers)
+    (η : Real) (positive : 0 < η) (small : η < 1) (key : GoodKeyModel N) :
+    (problem N additionalMembers members η positive small).Witness :=
+  key
 
-/-- General full-input ceilings, including the caller and even or small-width moduli.
-The independent tight-key budgets remain the problem/scalar contract allowances. -/
-public def coordinateLimitsAtCount (N count : Nat) : CoordinateLimits where
-  qubits := base.residentSpace (.quantumSystems 2) + Measured.Program.qubitLimit N count
-  toffoli := Measured.Program.generalGateCountLimit N count .toffoli
-  cnot := Measured.Program.generalGateCountLimit N count .cnot
-  singleQubit := Measured.Program.generalGateCountLimit N count .singleQubit
-  quantumTime := Measured.Program.generalQuantumTimeLimit N count
-  residentClassicalBits := base.residentSpace .classicalBits +
-    Measured.Program.classicalBitLimit N count
-  auxiliaryClassicalBits := base.auxiliarySpace .classicalBits +
-    Measured.Program.classicalBitLimit N count
-  classicalOperations := Measured.Program.generalClassicalOperationLimit N count
+/-- The initialized caller holds the prescribed modulus on each nonzero local input block. -/
+public def admitsLocalModulus (N : Nat) {Reference : Register}
+    (input : OracleInput .empty (caller N) Reference) : Prop :=
+  admitsBorrowedModulus .empty N input.localState
 
-/-- Each tight problem gate allowance fits the corresponding full-input observation ceiling. -/
-public lemma problem_gateCount_le_coordinateLimits (N : Nat) (η : Real)
-    (coordinate : AlgorithmGate.Coordinate) :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model)
-      (.gate coordinate) (problem base noQuantum N η).resources.events ≤
-      match coordinate with
-      | .toffoli => (coordinateLimitsAtCount base N
-          (NativeFiniteRetry.Calibration.retryCount η)).toffoli
-      | .cnot => (coordinateLimitsAtCount base N
-          (NativeFiniteRetry.Calibration.retryCount η)).cnot
-      | .singleQubit => (coordinateLimitsAtCount base N
-          (NativeFiniteRetry.Calibration.retryCount η)).singleQubit := by
-  have bounded := ResourcePool.le_iff_count.mp
-    (problem_eventBudget_le_general base noQuantum N η) (.gate coordinate)
-  cases coordinate <;> exact bounded
+/-- Every original good key supplies a valid specification for the borrowed-input problem. -/
+public lemma source_valid {N : Nat} (additionalMembers : Nat) (members : 14 ≤ additionalMembers)
+    (η : Real) (positive : 0 < η) (small : η < 1) (key : GoodKeyModel N)
+    (environment : (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment)
+    {Reference : Register} (original : OracleInput .empty (caller N) Reference) :
+    (problem N additionalMembers members η positive small).valid environment
+      (factorWitness additionalMembers members η positive small key) original.caller.localState :=
+  trivial
 
-/-- Seven bounds on one actual complete execution path.
-Generic and fixed ceilings instantiate this same observation contract. -/
-public structure SevenCoordinateBoundsAtCount {N : Nat}
-    (specification : Canonical.Input N) (count : Nat)
-    (limits : CoordinateLimits)
-    (path : (algorithmAtCount base noQuantum specification count).run.code.Path) : Prop where
-  qubits :
-    (algorithmAtCount base noQuantum specification count).run.code.peakResidentSpace
-      path (.quantumSystems 2) ≤
-        limits.qubits
-  toffoli :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model)
-      (.gate .toffoli)
-      ((algorithmAtCount base noQuantum specification count).run.code.resourcePool path) ≤
-        limits.toffoli
-  cnot :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model)
-      (.gate .cnot)
-      ((algorithmAtCount base noQuantum specification count).run.code.resourcePool path) ≤
-        limits.cnot
+/-- A nonempty batch schedule requires the actual borrowed modulus in the caller. -/
+public lemma source_initialized {N : Nat} (additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1)
+    (key : GoodKeyModel N)
+    (environment : (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment)
+    {Reference : Register} (original : OracleInput .empty (caller N) Reference)
+    (admitted : NativeFiniteRetry.Calibration.retryCount η ≠ 0 → admitsLocalModulus N original) :
+    (problem N additionalMembers members η positive small).initialization environment
+      (factorWitness additionalMembers members η positive small key) original.localState :=
+  admitted
+
+private lemma canonical_problemSpace_eq (N additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    let count := NativeFiniteRetry.Calibration.retryCount η
+    let resources := (problem N additionalMembers members η positive small).resources
+    resources.resident = (caller N).residentSpace + runtimeSpaceLimit N count ∧
+      resources.auxiliary = (caller N).auxiliarySpace + runtimeSpaceLimit N count := by
+  let configuration : Configuration := ⟨additionalMembers, members⟩
+  let count := NativeFiniteRetry.Calibration.retryCount η
+  exact ⟨(canonical_resident_eq_arithmetic N count).symm,
+    (canonical_auxiliary_eq_arithmetic N count).symm⟩
+
+/-- The resident classical budget includes the borrowed modulus and the finite-count allowance. -/
+public lemma problem_resident_classicalBits (N additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    (problem N additionalMembers members η positive small).resources.resident .classicalBits =
+      (caller N).residentSpace .classicalBits +
+        classicalBitBoundAtCount N (NativeFiniteRetry.Calibration.retryCount η) :=
+  congrFun (canonical_problemSpace_eq N additionalMembers members η positive small).1 .classicalBits
+
+/-- Auxiliary storage includes only the caller's auxiliary cells and the additional allowance. -/
+public lemma problem_auxiliary_classicalBits (N additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    (problem N additionalMembers members η positive small).resources.auxiliary .classicalBits =
+      (caller N).auxiliarySpace .classicalBits +
+        classicalBitBoundAtCount N (NativeFiniteRetry.Calibration.retryCount η) :=
+  congrFun (canonical_problemSpace_eq N additionalMembers members η positive small).2 .classicalBits
+
+/-- Resident quantum space uses the independent bound for the single recycled bank. -/
+public lemma problem_resident_qubits (N additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    (problem N additionalMembers members η positive small).resources.resident
+      (.quantumSystems 2) =
+      (caller N).residentSpace (.quantumSystems 2) +
+        qubitBoundAtCount N (NativeFiniteRetry.Calibration.retryCount η) :=
+  congrFun (canonical_problemSpace_eq N additionalMembers members η positive small).1
+    (.quantumSystems 2)
+
+/-- The same recycled bank determines the separate auxiliary quantum coordinate. -/
+public lemma problem_auxiliary_qubits (N additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    (problem N additionalMembers members η positive small).resources.auxiliary
+      (.quantumSystems 2) =
+      (caller N).auxiliarySpace (.quantumSystems 2) +
+        qubitBoundAtCount N (NativeFiniteRetry.Calibration.retryCount η) :=
+  congrFun (canonical_problemSpace_eq N additionalMembers members η positive small).2
+    (.quantumSystems 2)
+
+/-- The admitted physical run has independently derived event, time and space coordinates. -/
+public def supportedCoordinateLimitsAtCount [Configuration] (N count : Nat) : CoordinateLimits where
+  qubits := ((caller N).residentSpace + runtimeSpaceLimit N count) (.quantumSystems 2)
+  toffoli := gateCountBoundAtCount N count .toffoli
+  cnot := gateCountBoundAtCount N count .cnot
+  singleQubit := gateCountBoundAtCount N count .singleQubit
+  quantumTime := quantumTimeBoundAtCount N count
+  residentClassicalBits := ((caller N).residentSpace + runtimeSpaceLimit N count) .classicalBits
+  auxiliaryClassicalBits := ((caller N).auxiliarySpace + runtimeSpaceLimit N count) .classicalBits
+  classicalOperations := classicalOperationBoundAtCount N count
+
+/-- Seven independently derived coordinates evaluated on the same supplied code and path. -/
+public structure SevenCoordinateBoundsOn {pre post : RuntimeCtx .quantum}
+    (code : Circuit (.quantum AlgorithmGate.model .empty BitWord.model .empty) pre post true)
+    (limits : CoordinateLimits) (path : code.Path) : Prop where
+  /-- Peak resident two-level systems. -/
+  qubits : code.peakResidentSpace path (.quantumSystems 2) ≤ limits.qubits
+  /-- Actual native Toffolis. -/
+  toffoli : ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model .empty)
+    (.gate AlgorithmGate.Coordinate.toffoli) (code.resourcePool path) ≤ limits.toffoli
+  /-- Actual native CNOTs. -/
+  cnot : ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model .empty)
+    (.gate AlgorithmGate.Coordinate.cnot) (code.resourcePool path) ≤ limits.cnot
+  /-- Actual native single-qubit gates. -/
   singleQubit :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model)
-      (.gate .singleQubit)
-      ((algorithmAtCount base noQuantum specification count).run.code.resourcePool path) ≤
-        limits.singleQubit
-  quantumTime :
-    (algorithmAtCount base noQuantum specification count).quantumTime path ≤ limits.quantumTime
-  classicalBits :
-    ((algorithmAtCount base noQuantum specification count).run.code.peakResidentSpace
-      path .classicalBits ≤ limits.residentClassicalBits) ∧
-    (algorithmAtCount base noQuantum specification count).run.code.peakAuxiliarySpace
-      path .classicalBits ≤ limits.auxiliaryClassicalBits
-  classicalOperations :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-      ((algorithmAtCount base noQuantum specification count).run.code.resourcePool path) ≤
-        limits.classicalOperations
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model .empty)
+      (.gate AlgorithmGate.Coordinate.singleQubit) (code.resourcePool path) ≤ limits.singleQubit
+  /-- Actual quantum duration. -/
+  quantumTime : code.quantumTime path ≤ limits.quantumTime
+  /-- Separate peak resident and auxiliary storage. -/
+  classicalBits : code.peakResidentSpace path .classicalBits ≤ limits.residentClassicalBits ∧
+    code.peakAuxiliarySpace path .classicalBits ≤ limits.auxiliaryClassicalBits
+  /-- Paid classical operations distinct from the quantum coordinates. -/
+  classicalOperations : ResourcePool.weightedCount Resource.Event.classicalOperationWeight
+    (code.resourcePool path) ≤ limits.classicalOperations
 
-/-- All original modulus inputs and all finite counts satisfy every coordinate. -/
-public lemma algorithmAtCount_sevenCoordinates {N : Nat}
-    (specification : Canonical.Input N) (count : Nat)
-    (path : (algorithmAtCount base noQuantum specification count).run.code.Path) :
-    SevenCoordinateBoundsAtCount base noQuantum specification count
-      (coordinateLimitsAtCount base N count) path := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ⟨?_, ?_⟩, ?_⟩
-  · exact Measured.Program.rsaMeasuredParent_run_resident_qubits_le
-      base noQuantum specification count path
-  · exact Measured.Program.rsaMeasuredGeneral_run_gateCount_le
-      base noQuantum N specification count path .toffoli
-  · exact Measured.Program.rsaMeasuredGeneral_run_gateCount_le
-      base noQuantum N specification count path .cnot
-  · exact Measured.Program.rsaMeasuredGeneral_run_gateCount_le
-      base noQuantum N specification count path .singleQubit
-  · exact Measured.Program.rsaMeasuredGeneral_run_quantumTime_le
-      base noQuantum N specification count path
-  · exact Measured.Program.rsaMeasuredParent_run_resident_classicalBits_le
-      base noQuantum specification count path
-  · exact Measured.Program.rsaMeasuredParent_run_auxiliary_classicalBits_le
-      base noQuantum specification count path
-  · exact Measured.Program.rsaMeasuredGeneral_run_classicalOperation_le
-      base noQuantum N specification count path
+/-- Finite-count specialization of the common physical observation. -/
+public abbrev SupportedSevenCoordinateBoundsAtCount [Configuration] (N count : Nat) :=
+  SevenCoordinateBoundsOn (algorithmAtCount N count).run.code
+    (supportedCoordinateLimitsAtCount N count)
 
-/-- Calibration specializes the arbitrary-count contract without duplicating its fields. -/
-public abbrev SevenCoordinateBounds {N : Nat} (specification : Canonical.Input N)
-    (η : Real)
-    (path : (algorithm base noQuantum specification η).run.code.Path) : Prop :=
-  SevenCoordinateBoundsAtCount base noQuantum specification
-    (NativeFiniteRetry.Calibration.retryCount η)
-    (coordinateLimitsAtCount base N (NativeFiniteRetry.Calibration.retryCount η)) path
+/-- Every supported path on a legal input has seven bounds, including for exceptional keys. -/
+public lemma algorithmAtCount_supportedSevenCoordinates [Configuration] {N : Nat}
+    (specification : Input N) (largeWidth : 5 ≤ Nat.clog 2 (N + 1)) (odd : Odd N)
+    (count : Nat)
+    (environment : (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment)
+    {Reference : Register} (input : OracleInput .empty (caller N) Reference)
+    (admitted : count ≠ 0 → admitsModulus N input)
+    (path : (algorithmAtCount N count).run.code.Path)
+    (supported : (algorithmAtCount N count).run.Supports environment Reference input.state path) :
+    SupportedSevenCoordinateBoundsAtCount N count path := by
+  let empty : RuntimeCtx .quantum := .empty
+  let nonQuantum := borrowedContext_empty empty rfl N
+  let modulus := borrowedModulus empty N
+  have width : 5 ≤ arithmeticBits N := largeWidth
+  have spaces := run_space (caller N) nonQuantum N modulus specification count path
+  have time : (algorithmAtCount N count).run.code.quantumTime path ≤
+      quantumTimeBoundAtCount N count := by
+    apply LE.le.trans_eq _ (operativeTime_eq_literal N count)
+    cases count with
+    | zero =>
+        exact Nat.le_refl 0
+    | succ earlier =>
+        simp only [Nat.succ_ne_zero, ↓reduceIte]
+        exact positive_supported_odd_time (caller N) nonQuantum N modulus specification environment
+          width odd earlier input.state (admitted (Nat.succ_ne_zero earlier)) path supported
+  have gates (coordinate : AlgorithmGate.Coordinate) :
+      ResourcePool.count (.gate coordinate : Resource.Event Model)
+        ((algorithmAtCount N count).run.code.resourcePool path) ≤
+          gateCountBoundAtCount N count coordinate := by
+    cases count with
+    | zero =>
+        have none := NativeRetryEmpty.code_pool (caller N) N path
+        change ResourcePool.count (.gate coordinate : Resource.Event Model)
+          ((NativeRetryEmpty.code (caller N) N).resourcePool path) ≤ _
+        rw [none]
+        exact Nat.zero_le _
+    | succ earlier =>
+        let run := algorithmAtCount N (earlier + 1)
+        let selected : run.run.code.Path := path
+        have onPool : quantumPool run.run.code selected ≤
+            positiveQuantumBudget N (earlier + 1) :=
+          positive_supported_odd_pool_le (caller N) nonQuantum N modulus specification environment
+            width odd earlier input.state
+            (admitted (Nat.succ_ne_zero earlier)) selected supported
+        exact (gateCount_projected coordinate run.run.code selected).symm.trans_le
+          (ResourcePool.le_iff_count.mp onPool (.gate coordinate))
+  have classical : ResourcePool.weightedCount Resource.Event.classicalOperationWeight
+      ((algorithmAtCount N count).run.code.resourcePool path) ≤
+        classicalOperationBoundAtCount N count := by
+    cases count with
+    | zero =>
+        have none := NativeRetryEmpty.code_pool (caller N) N path
+        change ResourcePool.weightedCount Resource.Event.classicalOperationWeight
+          ((NativeRetryEmpty.code (caller N) N).resourcePool path) ≤ _
+        rw [none]
+        exact Nat.zero_le _
+    | succ earlier =>
+        exact run_supported_classicalOperations_le (caller N) nonQuantum N modulus environment
+          (by omega : 0 < arithmeticBits N) specification (earlier + 1) input.state path supported
+  exact ⟨spaces.1 _, gates .toffoli, gates .cnot, gates .singleQubit,
+    time, ⟨spaces.1 _, spaces.2 _⟩, classical⟩
 
-/-- Every path of the public finite RSA algorithm obeys the same seven bounds. -/
-public lemma algorithm_sevenCoordinates {N : Nat} (specification : Canonical.Input N)
-    (η : Real)
-    (path : (algorithm base noQuantum specification η).run.code.Path) :
-    SevenCoordinateBounds base noQuantum specification η path :=
-  algorithmAtCount_sevenCoordinates base noQuantum specification
-    (NativeFiniteRetry.Calibration.retryCount η) path
+/-- Calibrated specialization of the same physical seven-coordinate observation. -/
+public abbrev SupportedSevenCoordinateBounds [Configuration] (N : Nat) (η : Real) :=
+  SevenCoordinateBoundsOn (algorithm N η).run.code
+    (supportedCoordinateLimitsAtCount N (NativeFiniteRetry.Calibration.retryCount η))
 
-/-- Original ordered-key averaging observes the same actual single-control algorithm.
-The input family admits arbitrary correlations between the key and the initial reference. -/
-public def keygenOutput (bitWidth : Nat)
-    (nonempty : Nonempty (QuantumAlg.RSA.RSAKeyPairBits bitWidth))
-    (η : Real) {Reference : Register}
-    (inputs : QuantumAlg.RSA.RSAKeyPairBits bitWidth →
-      Execution.OracleInput ClassicalOracleModel.empty base Reference) :
-    PMF (Nat × Nat × Option Nat) :=
-  Measured.Program.KeyAverage.keygenOutputDistribution (environment := environment)
-    base noQuantum bitWidth nonempty
-    (NativeFiniteRetry.Calibration.retryCount η) inputs
+/-- Original real calibration uses the same finite-count resource observation. -/
+public lemma algorithm_supportedSevenCoordinates [Configuration] {N : Nat}
+    (specification : Input N) (largeWidth : 5 ≤ Nat.clog 2 (N + 1)) (odd : Odd N) (η : Real)
+    (environment : (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment)
+    {Reference : Register}
+    (input : OracleInput .empty (caller N) Reference) (admitted : admitsModulus N input)
+    (path : (algorithm N η).run.code.Path)
+    (supported : (algorithm N η).run.Supports environment Reference input.state path) :
+    SupportedSevenCoordinateBounds N η path :=
+  algorithmAtCount_supportedSevenCoordinates specification largeWidth odd _ environment input
+    (fun _ => admitted) path supported
 
-/-- The public average is the proved key average of the same new physical execution. -/
-lemma keygenOutput_eq (bitWidth : Nat)
-    (nonempty : Nonempty (QuantumAlg.RSA.RSAKeyPairBits bitWidth))
-    (η : Real) {Reference : Register}
-    (inputs : QuantumAlg.RSA.RSAKeyPairBits bitWidth →
-      Execution.OracleInput ClassicalOracleModel.empty base Reference) :
-    keygenOutput (environment := environment) base noQuantum bitWidth nonempty η inputs =
-      Measured.Program.KeyAverage.keygenOutputDistribution (environment := environment)
-        base noQuantum bitWidth nonempty
-        (NativeFiniteRetry.Calibration.retryCount η) inputs := rfl
+/-- Extend a classical caller by the one actual borrowed modulus word. -/
+public def callerWithBase (base : RuntimeCtx .quantum) (N : Nat) : RuntimeCtx .quantum :=
+  borrowedContext base N
 
-/-- The full target retains original ordered keys and the actual new public algorithm. -/
-@[expose] public def AsymptoticKeygenSuccess (η : Real) : Prop :=
-  ∀ᶠ bitWidth in Filter.atTop,
-    ∀ nonempty : Nonempty (QuantumAlg.RSA.RSAKeyPairBits bitWidth),
-      QuantumAlg.RSA.GeneratorOrder.effectiveCutoffBits ≤ bitWidth →
-      ∀ (Reference : Register)
-        (inputs : QuantumAlg.RSA.RSAKeyPairBits bitWidth →
-          Execution.OracleInput ClassicalOracleModel.empty base Reference),
-        ENNReal.ofReal (1 - η) ≤
-          (keygenOutput (environment := environment)
-            base noQuantum bitWidth nonempty η inputs).toOuterMeasure
-            Measured.Program.KeyAverage.successEvent
+/-- Adding the borrowed classical word preserves the absence of caller quantum systems. -/
+public lemma callerWithBase_noQuantum (base : RuntimeCtx .quantum) (quiet : base.quantumWires = [])
+    (N : Nat) : (callerWithBase base N).quantumWires = [] :=
+  borrowedContext_empty base quiet N
 
-/-- The original eventual full target holds for the actual single-control key average. -/
-public lemma asymptoticKeygenSuccess (η : Real)
-    (etaPositive : 0 < η) (_etaLessOne : η < 1) :
-    AsymptoticKeygenSuccess (environment := environment) base noQuantum η := by
-  filter_upwards
-    [Measured.Program.KeyAverage.rsaMeasuredKeyAverage_eventually_success_ge_target
-      (environment := environment) base noQuantum η etaPositive] with bitWidth success
-  intro nonempty effective Reference inputs
-  rw [keygenOutput_eq]
-  exact success nonempty effective Reference inputs
+/-- The stored program also runs above any existing caller with no quantum wires. -/
+public def algorithmWithCallerAtCount [Configuration] (base : RuntimeCtx .quantum)
+    (quiet : base.quantumWires = []) (N count : Nat) :
+    Algorithm (.quantum AlgorithmGate.model .empty BitWord.model .empty) (callerWithBase base N)
+      (outputContext (callerWithBase base N) (callerWithBase_noQuantum base quiet N) N count)
+      (LatticeBatchRecoveryOutput.OutputShape N) :=
+  storedAlgorithm base quiet N count
+
+/-- Independent full-domain bounds for an actual caller. Only the native sampling members
+and the once-prepared bank contribute gate counts and quantum duration. -/
+public def coordinateLimitsForCaller [Configuration] (ctx : RuntimeCtx .quantum) (N count : Nat) :
+    CoordinateLimits where
+  qubits := (ctx.residentSpace + runtimeSpaceLimit N count) (.quantumSystems 2)
+  toffoli := if count = 0 then 0 else positiveAllPathGateBound N count .toffoli
+  cnot := if count = 0 then 0 else positiveAllPathGateBound N count .cnot
+  singleQubit := if count = 0 then 0 else positiveAllPathGateBound N count .singleQubit
+  quantumTime := if count = 0 then 0 else 1 + count * membersQuantumTimeBound N
+  residentClassicalBits := (ctx.residentSpace + runtimeSpaceLimit N count) .classicalBits
+  auxiliaryClassicalBits := (ctx.auxiliarySpace + runtimeSpaceLimit N count) .classicalBits
+  classicalOperations := runEventCountBound N count
+
+/-- The canonical caller's full-domain resource ceilings on all paths of any finite count. -/
+public abbrev coordinateLimitsAtCount [Configuration] (N count : Nat) : CoordinateLimits :=
+  coordinateLimitsForCaller (caller N) N count
+
+/-- The problem's native gate allowance fits the full-domain path ceiling. -/
+public lemma problem_gateCount_le_coordinateLimits (N additionalMembers : Nat)
+    (members : 14 ≤ additionalMembers) (η : Real) (positive : 0 < η) (small : η < 1)
+    (coordinate : AlgorithmGate.Coordinate) :
+    letI : Configuration := ⟨additionalMembers, members⟩
+    let limits := coordinateLimitsAtCount N (NativeFiniteRetry.Calibration.retryCount η)
+    ResourcePool.count (model := .quantum AlgorithmGate.model .empty BitWord.model .empty)
+      (.gate coordinate) (problem N additionalMembers members η positive small).resources.events ≤
+      match coordinate with
+      | .toffoli => limits.toffoli
+      | .cnot => limits.cnot
+      | .singleQubit => limits.singleQubit := by
+  let configuration : Configuration := ⟨additionalMembers, members⟩
+  let count := NativeFiniteRetry.Calibration.retryCount η
+  let event : Resource.Event Model := .gate coordinate
+  have events : (problem N additionalMembers members η positive small).resources.events =
+      literalRunEvents N additionalMembers count := rfl
+  have ceiling : (match coordinate with
+      | .toffoli => (coordinateLimitsAtCount N count).toffoli
+      | .cnot => (coordinateLimitsAtCount N count).cnot
+      | .singleQubit => (coordinateLimitsAtCount N count).singleQubit) =
+      if count = 0 then 0 else positiveAllPathGateBound N count coordinate := by
+    cases coordinate <;> rfl
+  change ResourcePool.count event _ ≤ _
+  rw [events, ceiling]
+  by_cases empty : count = 0
+  · simp [literalRunEvents, empty]
+  have separate : literalRunEvents N additionalMembers count =
+      literalRunClassical N additionalMembers count + positiveQuantumBudget N count := by
+    rw [RSA2048.Measured.Runtime.positiveQuantumBudget_eq_literal]
+    simp only [literalRunEvents, empty, ↓reduceIte]
+    rfl
+  rw [separate, ResourcePool.count_add, literal_paid_gate_count, Nat.zero_add]
+  simpa only [empty, ↓reduceIte] using
+    positiveQuantumBudget_gateCount_le_allPath N count coordinate
+
+/-- Seven coordinates on the same finite-count algorithm at independently specified limits. -/
+public abbrev SevenCoordinateBoundsAtCount [Configuration] (N count : Nat)
+    (limits : CoordinateLimits) :=
+  SevenCoordinateBoundsOn (algorithmAtCount N count).run.code limits
+
+/-- All syntax paths satisfy the width-only bounds, including arbitrary classical caller space. -/
+public lemma algorithmWithCallerAtCount_sevenCoordinates [Configuration]
+    (base : RuntimeCtx .quantum) (quiet : base.quantumWires = []) {N : Nat}
+    (specification : Input N) (count : Nat)
+    (path : (algorithmWithCallerAtCount base quiet N count).run.code.Path) :
+    SevenCoordinateBoundsOn (algorithmWithCallerAtCount base quiet N count).run.code
+      (coordinateLimitsForCaller (callerWithBase base N) N count) path := by
+  let ctx := callerWithBase base N
+  let noWires := borrowedContext_empty base quiet N
+  let modulus := borrowedModulus base N
+  let code := (algorithmWithCallerAtCount base quiet N count).run.code
+  have spaces := run_space ctx noWires N modulus specification count path
+  have gates (gate : AlgorithmGate.Coordinate) :
+      ResourcePool.count (.gate gate : Resource.Event Model) (code.resourcePool path) ≤
+        (if count = 0 then 0 else positiveAllPathGateBound N count gate) := by
+    cases count with
+    | zero =>
+        change ResourcePool.count (.gate gate : Resource.Event Model)
+          ((NativeRetryEmpty.code ctx N).resourcePool path) ≤ 0
+        rw [NativeRetryEmpty.code_pool ctx N path]
+        exact Nat.le_refl 0
+    | succ earlier =>
+        exact positive_allPath_gateCount_le ctx noWires N modulus specification earlier gate path
+  have time : code.quantumTime path ≤ (coordinateLimitsForCaller ctx N count).quantumTime := by
+    cases count with
+    | zero => exact Nat.le_refl 0
+    | succ earlier =>
+        exact positive_allPath_samplingTime_le ctx noWires N modulus specification earlier path
+  exact ⟨spaces.1 _, gates .toffoli, gates .cnot, gates .singleQubit, time,
+    ⟨spaces.1 _, spaces.2 _⟩,
+    run_classicalOperations_le ctx noWires N modulus specification count path⟩
+
+/-- Every path of every nontrivial modulus satisfies the full-domain seven-coordinate bounds. -/
+public lemma algorithmAtCount_sevenCoordinates [Configuration] {N : Nat}
+    (specification : Input N) (count : Nat) (path : (algorithmAtCount N count).run.code.Path) :
+    SevenCoordinateBoundsAtCount N count (coordinateLimitsAtCount N count) path :=
+  algorithmWithCallerAtCount_sevenCoordinates .empty rfl specification count path
+
+/-- Every path at the calibrated retry count is observed on the same public algorithm. -/
+public abbrev SevenCoordinateBounds [Configuration] (N : Nat) (η : Real) :=
+  SevenCoordinateBoundsOn (algorithm N η).run.code
+    (coordinateLimitsAtCount N (NativeFiniteRetry.Calibration.retryCount η))
+
+/-- The original real failure target specializes the unrestricted finite-count bounds. -/
+public lemma algorithm_sevenCoordinates [Configuration] {N : Nat} (specification : Input N)
+    (η : Real) (path : (algorithm N η).run.code.Path) : SevenCoordinateBounds N η path :=
+  algorithmAtCount_sevenCoordinates specification _ path
 
 end
 

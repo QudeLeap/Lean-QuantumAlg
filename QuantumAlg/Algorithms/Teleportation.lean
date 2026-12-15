@@ -12,12 +12,15 @@ public import QuantumAlg.Algorithms.Teleportation.Parallel.BellResource
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Target
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Resources
 public import QuantumAlg.Core.Algorithm.Solves
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Target
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Results
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Restoration
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Resources
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Time
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Size
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Literal
 import all QuantumAlg.Core.Algorithm.Solves
 
 /-!
@@ -47,7 +50,8 @@ input/reference density.
 **Resource budget.** At most n CNOTs, 3n one-qubit gates, and 2n dimension-two
 measurements. Resident space is 3n qubits and 2n classical bits; auxiliary
 space is 2n classical bits. Quantum computation time is zero for an empty
-bank and at most four otherwise. No communication latency is modeled.
+bank and at most four otherwise. Complete stored syntax has at most
+21n + 10 nodes. No communication latency is modeled.
 **Success.** Probability one, with the complete reference-aware state promise
 and restoration of the full borrowed observation.
 **Source.** The CNOT/H measurement circuit and X/Z feedback in
@@ -63,12 +67,17 @@ and restoration of the full borrowed observation.
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => [Parallel.Target.requirement count]
   resources :=
-    { events := Parallel.Resources.eventBudget count
-      resident := Parallel.Resources.residentBudget count
-      auxiliary := Parallel.Resources.auxiliaryBudget count }
+    { events := ResourcePool.ofCounts
+        [(.gate .cnot, count), (.gate .singleQubit, 3 * count),
+          (.measurement (2 : ℕ+), 2 * count)]
+      resident := SpacePool.ofCounts (kind := .quantum)
+        [(.quantumSystems 2, 3 * count), (.classicalBits, 2 * count)]
+      auxiliary := SpacePool.ofCounts (kind := .quantum) [(.classicalBits, 2 * count)]
+      codeSize := 21 * count + 10 }
   quantumTimeLimit := if count = 0 then 0 else 4
 
 /-- One complete native measured protocol solves the independently specified teleportation task. -/
+@[entrypoint]
 public theorem main (count : Nat) :
     ∃ candidate : Algorithm Parallel.model (Parallel.context count)
         (Parallel.context count) (Parallel.resultShape count) false,
@@ -89,13 +98,17 @@ public theorem main (count : Nat) :
   · intro environment _witness _Reference input _valid _initialization
     exact Parallel.Restoration.borrowed environment count input
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact Parallel.Resources.code_events count path
+    exact (Parallel.Resources.code_events count path).trans_eq
+      (Parallel.Resources.eventBudget_literal count)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact (Parallel.Resources.code_space count path).1.le
+    exact (Parallel.Resources.code_space count path).1.le.trans_eq
+      (Parallel.Resources.residentBudget_literal count)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact (Parallel.Resources.code_space count path).2.le
+    exact (Parallel.Resources.code_space count path).2.le.trans_eq
+      (Parallel.Resources.auxiliaryBudget_literal count)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     exact Parallel.code_time_le count path
+  · exact (Parallel.code_size count).le
 
 end
 

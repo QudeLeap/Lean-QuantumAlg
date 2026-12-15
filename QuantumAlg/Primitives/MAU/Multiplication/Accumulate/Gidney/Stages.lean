@@ -70,7 +70,7 @@ lemma gidneyStage_event_count_bound : (width : Nat) → (selected : Fin width) �
       change (placedStageProgram extra selected modulus constant).eventCost.card ≤ _
       rw [(gidneyPlacedStage_resources extra selected modulus constant (fun _ => 1)).1]
       have hlarge : ¬extra + 3 ≤ 2 := by omega
-      simpa only [stageEventBound, if_neg hlarge] using
+      simpa only [stageEventBound, ite_eq_right hlarge] using
         gidneyCanonicalStage_event_count_bound extra modulus constant
 
 end

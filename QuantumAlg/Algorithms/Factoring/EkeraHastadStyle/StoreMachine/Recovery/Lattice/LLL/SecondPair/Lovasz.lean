@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.SecondPair.Lovasz.Layout
 
 /-!
@@ -47,12 +48,26 @@ def selectArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (store : St
 
 /-- Read the actual Lovasz bit before choosing the executed row-exchange arm. -/
 def selectInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (writeInput refs.lovasz.passes) (selectArm refs)
+  .ifBit (writeInput refs.lovasz.passes) (selectArm refs (.bit true)) (selectArm refs (.bit false))
 
-/-- The actual selected store and the actual observed branch path. -/
+/-- The actual selected store and the complete fixed-arm path. -/
 def selectStep (refs : Refs ctx width) (store : Store ctx) : Store ctx × (selectInto refs).Path :=
-  let chosen := selectArmStep refs (store.read (writeInput refs.lovasz.passes)) store
-  (chosen.1, ⟨store.read (writeInput refs.lovasz.passes), chosen.2⟩)
+  Circuit.ifBitStoreRecord (writeInput refs.lovasz.passes)
+    (selectArm refs (.bit true)) (selectArm refs (.bit false))
+    (selectArmStep refs (.bit true)) (selectArmStep refs (.bit false)) store
+
+/-- The selected fixed arm returns the previous row-exchange result on the supplied Store. -/
+lemma selectStep_store (refs : Refs ctx width) (store : Store ctx) :
+    (selectStep (model := model) refs store).1 =
+      (selectArmStep refs (store.read (writeInput refs.lovasz.passes)) store).1 := by
+  rw [selectStep, Circuit.ifBitStoreRecord_store]
+  cases store.read (writeInput refs.lovasz.passes) with
+  | bit chosen => cases chosen <;> rfl
+
+/-- The fixed-arm tag identifies the observed Lovász bit in the full actual path. -/
+def selectPassed (refs : Refs ctx width) : (selectInto (model := model) refs).Path → Bool
+  | .inl _ => true
+  | .inr _ => false
 
 private lemma selectArm_execute (refs : Refs ctx width) (flag : CShape.Value .bit)
     (Reference : Register) {History : Type} [Fintype History]
@@ -76,14 +91,13 @@ lemma selectInto_execute (refs : Refs ctx width) (Reference : Register)
       state.mapClassical (fun entry =>
         let actual := selectStep (model := model) refs entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (writeInput refs.lovasz.passes)
-    (selectArm (model := model) refs)
-    (fun flag before =>
-      let actual := selectArmStep (model := model) refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current =>
-      selectArm_execute refs flag reference current) Reference state).trans ?_
+  refine (Circuit.execute_ifBitStoreRecord (writeInput refs.lovasz.passes)
+    (selectArm (model := model) refs (.bit true)) (selectArm (model := model) refs (.bit false))
+    environment (selectArmStep (model := model) refs (.bit true))
+    (selectArmStep (model := model) refs (.bit false))
+    (fun reference {_} _ current => selectArm_execute refs (.bit true) reference current)
+    (fun reference {_} _ current => selectArm_execute refs (.bit false) reference current)
+    Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- Compute the actual second Lovasz decision and then execute its stored selection. -/

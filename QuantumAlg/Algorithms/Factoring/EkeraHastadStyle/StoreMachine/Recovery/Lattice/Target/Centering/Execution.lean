@@ -55,64 +55,35 @@ lemma negateInto_execute (refs : Refs ctx width) (Reference : Register)
     State.mapHistory, ExecutionState.executionState_mapClassical_comp, Function.comp_def]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-/-- Either actual half-comparison arm preserves the original reference correlations and history. -/
-lemma halfArm_execute (refs : Refs ctx width) (flag : CShape.Value .bit) (Reference : Register)
-    {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (halfArm refs flag).execute environment Reference state = state.mapClassical (fun entry =>
-      let actual := halfArmStep refs flag entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact BitWord.bitWord_instruction_execute (environment := environment) _ state
-    · exact negateInto_execute refs Reference state
-
-/-- The actual stored half-comparison value selects the arithmetic executed in the full state. -/
+/-- The actual stored half comparison selects arithmetic in the full execution state. -/
 lemma halfInto_execute (refs : Refs ctx width) (Reference : Register)
     {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
     (halfInto refs).execute environment Reference state = state.mapClassical (fun entry =>
       let actual := halfStep refs entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (writeInput refs.belowHalf)
-    (halfArm refs)
-    (fun flag before =>
-      let actual := halfArmStep refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => halfArm_execute refs flag reference current)
-    Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) :=
+  Circuit.execute_ifBitStoreRecord (writeInput refs.belowHalf) (negateInto refs)
+    (BitWord.instruction (execution := model) (subOp refs refs.modulus refs.a))
+    environment (negateStep refs)
+    (BitWord.instructionStep (execution := model) (subOp refs refs.modulus refs.a))
+    (fun reference {_} _ current => negateInto_execute refs reference current)
+    (fun _ {_} _ current => BitWord.bitWord_instruction_execute (environment := environment) _
+      current) Reference state
 
-/-- Either actual zero-test arm retains the complete original quantum-reference state. -/
-lemma finishArm_execute (refs : Refs ctx width) (flag : CShape.Value .bit) (Reference : Register)
-    {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (finishArm refs flag).execute environment Reference state = state.mapClassical (fun entry =>
-      let actual := finishArmStep refs flag entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact halfInto_execute refs Reference state
-    · exact BitWord.bitWord_instruction_execute (environment := environment) _ state
-
-/-- The actual stored zero-test value selects the arithmetic executed in the full state. -/
+/-- The actual stored zero test selects arithmetic in the full execution state. -/
 lemma finishInto_execute (refs : Refs ctx width) (Reference : Register)
     {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
     (finishInto refs).execute environment Reference state = state.mapClassical (fun entry =>
       let actual := finishStep refs entry.1
-      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment) (writeInput refs.isZero)
-    (finishArm refs)
-    (fun flag before =>
-      let actual := finishArmStep refs flag before.1
-      ((actual.1, before.2), actual.2))
-    (fun flag reference _history _ current => finishArm_execute refs flag reference current)
-    Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+      (actual.1, (entry.2.1, (entry.2.2, actual.2)))) :=
+  Circuit.execute_ifBitStoreRecord (writeInput refs.isZero)
+    (BitWord.instruction (execution := model) (subOp refs refs.a refs.a)) (halfInto refs)
+    environment (BitWord.instructionStep (execution := model) (subOp refs refs.a refs.a))
+    (halfStep refs)
+    (fun _ {_} _ current => BitWord.bitWord_instruction_execute (environment := environment) _
+      current)
+    (fun reference {_} _ current => halfInto_execute refs reference current) Reference state
 
 /-- Actual stored comparisons feed the complete selected arithmetic in the original full state. -/
 lemma centeredTargetInto_execute (refs : Refs ctx width) (Reference : Register)

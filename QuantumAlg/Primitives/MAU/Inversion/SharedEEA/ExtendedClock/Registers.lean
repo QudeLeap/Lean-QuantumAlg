@@ -115,9 +115,9 @@ lemma clock_bit (width : Nat) (index : Fin (clockWidth width)) (state : Register
   change (PaddingClock.high state.firstWord ++ state.shift).getMsbD index.val = _
   rw [BitVec.getMsbD_append]
   by_cases high : index.val < 2
-  · rw [if_neg (by omega), if_pos high]
+  · rw [ite_eq_right (by omega), ite_eq_left high]
     exact (PaddingClock.high_bit state.firstWord index.val high).symm
-  · rw [if_pos (by omega), if_neg high]
+  · rw [ite_eq_left (by omega), ite_eq_right high]
 
 /-- Native HRS physical order: the clock, full borrowed Work2, and Phase2. -/
 def physicalIndex (width index : Nat) : Nat :=
@@ -137,7 +137,7 @@ lemma physicalIndex_work (width : Nat) (index : Fin (width + 3)) :
   have beforeControl : clockWidth width + index.val < clockWidth width + width + 3 := by
     have bound := index.isLt
     omega
-  simp only [physicalIndex, if_neg afterClock, if_pos beforeControl,
+  simp only [physicalIndex, ite_eq_right afterClock, ite_eq_left beforeControl,
     Nat.add_sub_cancel_left]
 
 /-- Both high-counter addresses are exactly the pre-existing Work1 tail positions. -/
@@ -147,7 +147,7 @@ lemma physicalIndex_high (width : Nat) (index : Fin 2) :
   rw [firstWordBit_wire]
   have bound := index.isLt
   have inClock : index.val < clockWidth width := by unfold clockWidth; omega
-  simp only [physicalIndex, if_pos inClock, if_pos bound]
+  simp only [physicalIndex, ite_eq_left inClock, ite_eq_left bound]
 
 /-- Every low-counter address is the unchanged actual shift-register wire. -/
 lemma physicalIndex_low (width : Nat) (index : Fin width.size) :
@@ -156,7 +156,7 @@ lemma physicalIndex_low (width : Nat) (index : Fin width.size) :
   have bound := index.isLt
   have inClock : 2 + index.val < clockWidth width := by unfold clockWidth; omega
   have afterHigh : ¬2 + index.val < 2 := by omega
-  simp only [physicalIndex, if_pos inClock, if_neg afterHigh, Nat.add_sub_cancel_left]
+  simp only [physicalIndex, ite_eq_left inClock, ite_eq_right afterHigh, Nat.add_sub_cancel_left]
 
 /-- The incrementer control is the original Phase2 physical wire. -/
 lemma physicalIndex_control (width : Nat) :
@@ -164,7 +164,7 @@ lemma physicalIndex_control (width : Nat) :
       (phase2Bit width).wire.val := by
   rw [phase2Bit_wire]
   have afterClock : ¬clockWidth width + width + 3 < clockWidth width := by omega
-  simp only [physicalIndex, if_neg afterClock, Nat.lt_irrefl, if_false]
+  simp only [physicalIndex, ite_eq_right afterClock, Nat.lt_irrefl, ite_false]
 
 end
 

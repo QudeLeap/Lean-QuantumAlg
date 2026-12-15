@@ -98,7 +98,7 @@ lemma controlledPhaseCorrection_sequence_ket (active : Bool)
       exact controlledPhaseCorrection_positive_ket physical oracles
         control word different indices state
   | false =>
-      simp only [sequence, Bool.false_eq_true, if_false, UnitaryCircuit.applyVec_seq]
+      simp only [sequence, Bool.false_eq_true, ite_false, UnitaryCircuit.applyVec_seq]
       rw [controlX_ket, controlledPhaseCorrection_positive_ket,
         UnitaryCircuit.applyVec_smul, controlX_ket, get_flip_self,
         sign_control_flip control word different, flip_flip]
@@ -165,7 +165,7 @@ lemma controlledPhaseCorrection_sequence_trace (active : Bool) (indices : List (
         indices.flatMap (fun _ => [.gate .singleQubit, .gate .cnot, .gate .singleQubit]) ++
           [.gate .singleQubit] := by
   cases active <;>
-    simp only [sequence, Bool.false_eq_true, if_false, if_true, UnitaryCircuit.seq_eventTrace,
+    simp only [sequence, Bool.false_eq_true, ite_false, ite_true, UnitaryCircuit.seq_eventTrace,
       GateSpec.program_eventTrace, controlledPhaseCorrection_positive_trace]
   all_goals rfl
 
@@ -196,7 +196,7 @@ lemma controlledPhaseCorrection_sequence_cost (active : Bool) (indices : List (F
           2 • ResourcePool.singleton (model := .quantum AlgorithmGate.model oracles)
             (.gate .singleQubit)) := by
   cases active <;>
-    simp only [sequence, Bool.false_eq_true, if_false, if_true, UnitaryCircuit.seq_eventCost,
+    simp only [sequence, Bool.false_eq_true, ite_false, ite_true, UnitaryCircuit.seq_eventCost,
       GateSpec.program_eventCost, controlledPhaseCorrection_positive_cost, add_zero]
   change (ResourcePool.singleton (model := .quantum AlgorithmGate.model oracles)
     (.gate .singleQubit) + _) +
@@ -221,7 +221,7 @@ lemma controlledPhaseCorrection_sequence_depth (active : Bool) (indices : List (
     (sequence physical oracles control word different active indices).evaluatedEventDepth
       (fun _ => 1) = 3 * indices.length + (if active then 0 else 2) := by
   cases active <;>
-    simp only [sequence, Bool.false_eq_true, if_false, if_true,
+    simp only [sequence, Bool.false_eq_true, ite_false, ite_true,
       UnitaryCircuit.evaluatedEventDepth_seq, GateSpec.program_unitDepth,
       controlledPhaseCorrection_positive_depth]
   all_goals omega

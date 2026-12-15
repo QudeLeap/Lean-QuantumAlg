@@ -53,10 +53,10 @@ lemma borrowedAndGates_step (state : Data) :
     GateSpec.stepList (borrowedAndGates layout) state =
       if sourceConjunction layout state (tail + 2) then layout.output.flip state else state := by
   by_cases empty : tail = 0
-  · rw [borrowedAndGates, if_pos empty]
+  · rw [borrowedAndGates, ite_eq_left empty]
     change (finalGate layout).step state = _
     rw [finalGate_step_eq_if, finalControl_two layout empty]
-  · rw [borrowedAndGates, if_neg empty]
+  · rw [borrowedAndGates, ite_eq_right empty]
     exact dirtyConjunctionGates_step layout (Nat.pos_of_ne_zero empty) state
 
 private lemma sourceConjunction_sourceX (state : Data) :
@@ -98,7 +98,7 @@ lemma borrowedZeroGates_length :
       2 * (tail + 2) + if tail = 0 then 1 else 4 * tail := by
   by_cases empty : tail = 0
   · simp [borrowedZeroGates, borrowedAndGates, empty, sourceXGates]
-  · simp only [borrowedZeroGates, borrowedAndGates, if_neg empty, List.length_append,
+  · simp only [borrowedZeroGates, borrowedAndGates, ite_eq_right empty, List.length_append,
       List.length_reverse, sourceXGates, List.length_ofFn,
       dirtyConjunctionGates_length layout (Nat.pos_of_ne_zero empty)]
     omega

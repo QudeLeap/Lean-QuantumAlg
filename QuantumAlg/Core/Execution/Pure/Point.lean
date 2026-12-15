@@ -60,15 +60,15 @@ public lemma statePromise_pureKet_of_row_support {R : Register}
   by_cases sameRow : row = basis <;> by_cases sameColumn : column = basis
   · subst row
     subst column
-    simpa only [NormalizedVector.ket_apply, if_true, star_one, mul_one,
+    simpa only [NormalizedVector.ket_apply, ite_true, star_one, mul_one,
       Complex.real_smul] using diagonal
   · subst row
     simp only [otherColumn column sameColumn, NormalizedVector.ket_apply,
-      if_neg sameColumn, star_zero, mul_zero, smul_zero]
+      ite_eq_right sameColumn, star_zero, mul_zero, smul_zero]
   · simp only [support row sameRow column, NormalizedVector.ket_apply,
-      if_neg sameRow, zero_mul, smul_zero]
+      ite_eq_right sameRow, zero_mul, smul_zero]
   · simp only [support row sameRow column, NormalizedVector.ket_apply,
-      if_neg sameRow, zero_mul, smul_zero]
+      ite_eq_right sameRow, zero_mul, smul_zero]
 
 /-- A full joint-coordinate relabeling that preserves the local basis value
 also preserves a fixed pure local ket, even when the reference coordinates
@@ -100,7 +100,7 @@ lemma pureKet_marginal_of_reindex_first {R Reference EncodedReference : Register
           (DensityOperator.ofPure (NormalizedVector.ket seed)).matrix
             (basis input).1 (basis input).1 at diagonal
     rw [DensityOperator.ofPure_matrix] at diagonal
-    simpa only [NormalizedVector.ket_apply, if_neg encodedDifferent,
+    simpa only [NormalizedVector.ket_apply, ite_eq_right encodedDifferent,
       star_zero, zero_mul, mul_zero, smul_zero] using diagonal
   have zeroRow := DensityOperator.joint_row_zero_of_marginal_diagonal_zero
     (state.reindex basis) (basis input).1 zeroDiagonal (basis input).2
@@ -160,7 +160,7 @@ lemma pureKet_fullSelection_of_reindex_first {count : Nat}
             (layout.allSelectedBasisEquiv (basis input).1)
             (layout.allSelectedBasisEquiv (basis input).1) at coefficient
       rw [DensityOperator.ofPure_matrix] at coefficient
-      simpa only [NormalizedVector.ket_apply, if_neg encodedDifferent,
+      simpa only [NormalizedVector.ket_apply, ite_eq_right encodedDifferent,
         star_zero, zero_mul, mul_zero, smul_zero] using coefficient
     rw [DensityOperator.observeSelection_all,
       DensityOperator.reindex_entry] at selectedDiagonal

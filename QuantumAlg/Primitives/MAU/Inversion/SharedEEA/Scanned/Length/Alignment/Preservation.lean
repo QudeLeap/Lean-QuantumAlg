@@ -27,7 +27,7 @@ lemma gates_get_retained (width : Nat) (field : Field) (first : Bool)
   have values := congrArg Fin.val same
   rw [ArithmeticRotation.bit_value] at values
   have within := index.isLt
-  cases first <;> simp only [Bool.false_eq_true, if_false, if_true] at values <;> omega
+  cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] at values <;> omega
 
 /-- Every bit of the unselected original work word remains present and unchanged. -/
 lemma gates_other_word_get (width : Nat) (field : Field) (first : Bool)
@@ -42,7 +42,7 @@ lemma gates_other_word_get (width : Nat) (field : Field) (first : Bool)
   have left := selected.isLt
   have right := index.isLt
   cases first <;>
-    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true] at values
+    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true] at values
     <;> omega
 
 /-- All actual address, prefix and conjunction systems retain their arbitrary original values. -/

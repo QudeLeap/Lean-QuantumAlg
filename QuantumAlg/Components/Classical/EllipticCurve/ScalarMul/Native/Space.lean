@@ -32,18 +32,17 @@ def scalarScratchSpace (kind : ProblemKind) (width : Nat) : SpacePool kind :=
   SpacePool.max (((Add.Native.infinityShapes width).map SpacePool.ofShape).sum)
     (Add.Native.additionScratchSpace kind width)
 
-private lemma scalarBitArm_resident_le (spec : CurveSpec width)
+private lemma scalarSelected_resident_le (spec : CurveSpec width) (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
-    (value : CShape.Value .bit) (path : (scalarBitArm spec point accumulator value).Path) :
-    (scalarBitArm spec point accumulator value).peakResidentSpace path ≤
+    (path : (scalarSelectedCode spec bit point accumulator).Path) :
+    (scalarSelectedCode spec bit point accumulator).peakResidentSpace path ≤
       Add.Native.additionScratchSpace model.kind width + ctx.residentSpace := by
-  cases value with
-  | bit flag =>
-      cases flag
-      · change SpacePool.max ctx.residentSpace 0 ≤ _
-        rw [SpacePool.max_zero]
-        exact fun axis => Nat.le_add_left _ _
-      · exact Add.Native.addInto_resident_le spec _ point accumulator path
+  cases path with
+  | inl selected => exact Add.Native.addInto_resident_le spec _ point accumulator selected
+  | inr _ =>
+    change SpacePool.max ctx.residentSpace 0 ≤ _
+    rw [SpacePool.max_zero]
+    exact fun axis => Nat.le_add_left _ _
 
 private lemma scalarSlot_resident_le (spec : CurveSpec width)
     (bits : CInputRef ctx (.fixedVector scalarWidth .bit))
@@ -54,9 +53,9 @@ private lemma scalarSlot_resident_le (spec : CurveSpec width)
   refine (Circuit.peakResidentSpace_seq
     (Add.Native.addInto spec (Add.Native.classifierRead accumulator)
       (Add.Native.classifierRead accumulator) accumulator)
-    (.branch (.vectorGet bits index) (scalarBitArm spec point accumulator)) path).le.trans ?_
+    (scalarSelectedCode spec (.vectorGet bits index) point accumulator) path).le.trans ?_
   exact SpacePool.max_le (Add.Native.addInto_resident_le spec _ _ accumulator path.1)
-    (scalarBitArm_resident_le spec point accumulator path.2.1 path.2.2)
+    (scalarSelected_resident_le spec (.vectorGet bits index) point accumulator path.2)
 
 /-- Every actual scalar scope is covered with the entire original resident context. -/
 lemma scalarInto_resident_le (spec : CurveSpec width)
@@ -104,18 +103,17 @@ lemma scalarRetained_resident_le (spec : CurveSpec width)
       (scalarInto_resident_le spec _ _ _ path.2)
   simpa only [RuntimeCtx.residentSpace_addRetained, add_assoc] using budget
 
-private lemma scalarBitArm_auxiliary_le (spec : CurveSpec width)
+private lemma scalarSelected_auxiliary_le (spec : CurveSpec width) (bit : CInputRef ctx .bit)
     (point : CInputRef ctx (PointShape width)) (accumulator : CWriteRef ctx (PointShape width))
-    (value : CShape.Value .bit) (path : (scalarBitArm spec point accumulator value).Path) :
-    (scalarBitArm spec point accumulator value).peakAuxiliarySpace path ≤
+    (path : (scalarSelectedCode spec bit point accumulator).Path) :
+    (scalarSelectedCode spec bit point accumulator).peakAuxiliarySpace path ≤
       Add.Native.additionScratchSpace model.kind width + ctx.auxiliarySpace := by
-  cases value with
-  | bit flag =>
-      cases flag
-      · change SpacePool.max ctx.auxiliarySpace 0 ≤ _
-        rw [SpacePool.max_zero]
-        exact fun axis => Nat.le_add_left _ _
-      · exact Add.Native.addInto_auxiliary_le spec _ point accumulator path
+  cases path with
+  | inl selected => exact Add.Native.addInto_auxiliary_le spec _ point accumulator selected
+  | inr _ =>
+    change SpacePool.max ctx.auxiliarySpace 0 ≤ _
+    rw [SpacePool.max_zero]
+    exact fun axis => Nat.le_add_left _ _
 
 private lemma scalarSlot_auxiliary_le (spec : CurveSpec width)
     (bits : CInputRef ctx (.fixedVector scalarWidth .bit))
@@ -126,9 +124,9 @@ private lemma scalarSlot_auxiliary_le (spec : CurveSpec width)
   refine (Circuit.peakAuxiliarySpace_seq
     (Add.Native.addInto spec (Add.Native.classifierRead accumulator)
       (Add.Native.classifierRead accumulator) accumulator)
-    (.branch (.vectorGet bits index) (scalarBitArm spec point accumulator)) path).le.trans ?_
+    (scalarSelectedCode spec (.vectorGet bits index) point accumulator) path).le.trans ?_
   exact SpacePool.max_le (Add.Native.addInto_auxiliary_le spec _ _ accumulator path.1)
-    (scalarBitArm_auxiliary_le spec point accumulator path.2.1 path.2.2)
+    (scalarSelected_auxiliary_le spec (.vectorGet bits index) point accumulator path.2)
 
 /-- Every actual scalar scope is covered with the entire original auxiliary context. -/
 lemma scalarInto_auxiliary_le (spec : CurveSpec width)

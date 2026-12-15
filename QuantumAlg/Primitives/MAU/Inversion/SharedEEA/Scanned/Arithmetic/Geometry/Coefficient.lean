@@ -66,14 +66,14 @@ lemma coefficientProgram_realizes (width : Nat) (positive : 1 ≤ width) (deshif
 /-- All original operands, complete metadata, phase bits, Sign, Ctrl and Iter survive. -/
 lemma coefficientStep_source (width : Nat) (positive : 1 ≤ width) (deshift : Bool)
     (state : Data width) : (coefficientStep width positive deshift state).1 = state.1 := by
-  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, if_false, if_true,
+  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, ite_false, ite_true,
     step_source, subtractStep_source, constantStep_source]
 
 /-- Both padding bits and every original prefix position retain their actual incoming values. -/
 lemma coefficientStep_prefix (width : Nat) (positive : 1 ≤ width) (deshift : Bool)
     (state : Data width) :
     (coefficientStep width positive deshift state).2.2.1 = state.2.2.1 := by
-  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, if_false, if_true,
+  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, ite_false, ite_true,
     step_prefix, subtractStep_prefix, constantStep_prefix]
 
 /-- Every finite label obeys the same full modular geometry equation, including dirty padding. -/
@@ -84,7 +84,7 @@ lemma coefficientStep_targetValue (width : Nat) (positive : 1 ≤ width) (deshif
         sourceValue width positive .divisor state - sourceValue width positive .shift state
       else sourceValue width positive .coefficient state +
         (targetValue width state ^^^ coefficientConstant width false) := by
-  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, if_false, if_true,
+  cases deshift <;> simp only [coefficientStep, Bool.false_eq_true, ite_false, ite_true,
     step_targetValue, subtractStep_targetValue, constantStep_targetValue,
     sourceValue, prefixBit_get, subtractStep_prefix, constantStep_prefix,
     fieldValue, subtractStep_source, constantStep_source]
@@ -97,7 +97,7 @@ lemma coefficientStep_targetWord (width : Nat) (positive : 1 ≤ width) (deshift
       ScanGeometry.coefficientWord deshift state.1.coefficientLength
         state.1.divisorLength state.1.shift := by
   rw [coefficientStep_targetValue, zero, BitVec.zero_xor, BitVec.zero_xor]
-  cases deshift <;> simp only [Bool.false_eq_true, if_false, if_true,
+  cases deshift <;> simp only [Bool.false_eq_true, ite_false, ite_true,
     sourceValue_eq_extend width positive _ state clean,
     coefficientConstant, ScanGeometry.coefficientWord, fieldValue]
 

@@ -57,7 +57,7 @@ private lemma fourierFormula_mem_unitaryGroup (hd : d ≠ 0) :
   rw [← Finset.mul_sum]
   by_cases hjk : j = k
   · subst hjk
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have h0 : ∀ l : Fin d,
         clockRoot d ^ ((l.val : ℤ) * ((j.val : ℤ) - (j.val : ℤ))) = (1 : ℂ) :=
       fun l => by rw [sub_self, mul_zero, zpow_zero]
@@ -65,7 +65,7 @@ private lemma fourierFormula_mem_unitaryGroup (hd : d ≠ 0) :
       nsmul_eq_mul, mul_one]
     push_cast
     exact inv_mul_cancel₀ (by exact_mod_cast hd)
-  · rw [if_neg hjk]
+  · rw [ite_eq_right hjk]
     have hdvd : ¬ ((d : ℕ) : ℤ) ∣ ((k.val : ℤ) - (j.val : ℤ)) := by
       intro hdvd
       have h0 : (k.val : ℤ) - (j.val : ℤ) = 0 :=

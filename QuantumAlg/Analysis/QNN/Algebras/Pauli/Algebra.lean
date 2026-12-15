@@ -115,9 +115,9 @@ lemma pauliStr_sq {n : ℕ} (s : Fin n → Fin 4) : pauliStr s * pauliStr s = 1 
   by_cases h : i = j
   · subst h
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     obtain ⟨k, hk⟩ := Function.ne_iff.mp h
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (ite_eq_right hk)
 
 /-- **The `n`-qubit Pauli strings are involutions:** `P_s * P_s = 1`. Together with
 `pauliMat_isHermitian`, this is the basic algebraic fact used by Pauli-matrix generators. -/

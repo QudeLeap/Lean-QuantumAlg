@@ -69,12 +69,12 @@ private lemma instruction_matrix (physical : QubitLayout encoding.width)
   by_cases selected : instruction.actualHistoryRecord (oracles := oracles)
       (operations := operations) (services := services) physical sameWires output
       original outcome = result
-  · simp only [if_pos selected, if_pos (sameRecord.trans selected)]
+  · simp only [ite_eq_left selected, ite_eq_left (sameRecord.trans selected)]
   · have notSelected : ¬ Execution.Instrument.retainedRecord (instruction.actualRecord (oracles :=
     oracles)
         (operations := operations) (services := services) physical sameWires output)
         original outcome = result := fun hit => selected (sameRecord.symm.trans hit)
-    simp only [if_neg selected, if_neg notSelected, Matrix.zero_apply]
+    simp only [ite_eq_right selected, ite_eq_right notSelected, Matrix.zero_apply]
 
 /-- The same actual word executes exactly its chronological retained native operator products. -/
 lemma wordCircuit_block_matrix (physical : QubitLayout encoding.width)
@@ -139,13 +139,13 @@ lemma wordCircuit_block_matrix (physical : QubitLayout encoding.width)
             physical sameWires output []) original () = update original := rfl
       by_cases selected : update original = result
       · have actualSelected := sameRecord.trans selected
-        simp only [block, if_pos selected, if_pos actualSelected, wordActualKraus,
+        simp only [block, ite_eq_left selected, ite_eq_left actualSelected, wordActualKraus,
           Matrix.conjTranspose_one, one_mul, mul_one]
       · have actualNotSelected : ¬ Execution.Instrument.retainedRecord
             (wordActualRecord (oracles := oracles) (operations := operations)
               (services := services) physical sameWires output []) original () = result :=
           fun hit => selected (sameRecord.symm.trans hit)
-        simp only [block, if_neg selected, if_neg actualNotSelected]
+        simp only [block, ite_eq_right selected, ite_eq_right actualNotSelected]
   | cons instruction rest ih =>
       intro Reference History _ state result
       change Store ctx × (services.HiddenState × (History ×

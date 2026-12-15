@@ -32,6 +32,8 @@ open Execution
 
 noncomputable section
 
+attribute [local implicit_reducible] feedbackCode
+
 variable {ctx : RuntimeCtx .quantum}
 
 /-- A real native phase prefix contains exactly count occurrences of the phase coordinate. -/
@@ -57,9 +59,9 @@ public lemma qftSemiclassical_refinedFeedback_events (inverse : Bool) {n : Nat}
     (feedbackCode inverse wires qubits result).resourcePool path ≤
       n • ResourcePool.singleton
         (model := .quantum SemiclassicalFourierGate.model .empty) (.gate .phase) := by
-  change ResourcePool.ofList (selectedPhase inverse wires qubits path.1).eventTrace ≤ _
-  rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost]
-  rcases path.1 with ⟨bit⟩
+  unfold Circuit.resourcePool feedbackCode
+  rw [Circuit.finiteSelectedUnitary_eventTrace,
+    UnitaryCircuit.ofList_eventTrace_eq_eventCost]
   simp only [selectedPhase]
   split_ifs
   · exact (qftSemiclassical_refinedPhasePrefix_events inverse wires qubits n le_rfl).le

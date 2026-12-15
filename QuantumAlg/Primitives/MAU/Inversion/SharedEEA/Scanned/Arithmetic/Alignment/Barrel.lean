@@ -43,7 +43,7 @@ def barrel (width : Nat) (first : Bool) (field : ArithmeticGeometry.Field) :
     have within := wordIndex.isLt
     have metadata := controlIndex.rev.isLt
     cases field <;> cases first <;>
-      simp only [ArithmeticGeometry.fieldOffset, Bool.false_eq_true, if_false, if_true] at values
+      simp only [ArithmeticGeometry.fieldOffset, Bool.false_eq_true, ite_false, ite_true] at values
       <;> omega
 
 private lemma control_get (width : Nat) (first : Bool) (field : ArithmeticGeometry.Field)

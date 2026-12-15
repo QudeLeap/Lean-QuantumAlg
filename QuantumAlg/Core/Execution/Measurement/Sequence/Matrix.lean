@@ -34,7 +34,7 @@ lemma weightedMatrixEntry_record {C : Type} [Fintype C] [DecidableEq C] {R : Reg
     weightedMatrixEntry state (fun entry => if entry = result then 1 else 0) row column =
       (state.block result).matrix row column := by
   simp only [weightedMatrixEntry, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 end ExecutionState
 
@@ -110,13 +110,13 @@ lemma measurementSequence_execute_joint (readouts : List (ZReadout ctx))
     (fun entry => if entry = result then (1 : ℂ) else 0) row column
   rw [ExecutionState.weightedMatrixEntry_measureZ] at expected
   simp only [ExecutionState.weightedMatrixEntry, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, measurementRecord] at actual expected
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, measurementRecord] at actual expected
   refine actual.trans (Eq.trans ?_ expected.symm)
   by_cases agree : measurementLabelsAgree readouts row.1 column.1
   · have paths := (measurementBasisPath_eq_iff (gates := gates) (oracles := oracles)
       (operations := operations) (services := services) (allowAllocation := allowAllocation)
       readouts row.1 column.1).mpr agree
-    simp only [if_pos agree, if_pos paths]
+    simp only [ite_eq_left agree, ite_eq_left paths]
     apply Finset.sum_congr rfl
     intro entry _
     split_ifs <;> simp_all
@@ -126,7 +126,7 @@ lemma measurementSequence_execute_joint (readouts : List (ZReadout ctx))
       measurementBasisPath (gates := gates) (oracles := oracles) (operations := operations)
         (classicalOracles := services) (allowAllocation := allowAllocation) readouts column.1 :=
       fun same => agree ((measurementBasisPath_eq_iff readouts row.1 column.1).mp same)
-    simp only [if_neg agree, if_neg paths]
+    simp only [ite_eq_right agree, ite_eq_right paths]
 
 /-- Joint projector for precisely the path of the same actual measured physical wires. -/
 def measurementPathProjector (readouts : List (ZReadout ctx)) (Reference : Register)

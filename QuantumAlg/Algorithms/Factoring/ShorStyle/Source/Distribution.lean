@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Outcome
 import all QuantumAlg.Algorithms.OrderFinding.Native.Born.Distribution
@@ -49,7 +50,7 @@ def sourceSampleOutcomePMF {N : Nat} (input : Input N)
 
 /-- The source joint law retains the same sample that selects its conditional Born distribution. -/
 def sourceOutcomePMF {N : Nat} (input : Input N) : PMF (SourceOutcome N) :=
-  (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind fun sample =>
+  (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind fun sample =>
     (sourceSampleOutcomePMF input sample).map fun measurement =>
       ⟨sample, measurement⟩
 

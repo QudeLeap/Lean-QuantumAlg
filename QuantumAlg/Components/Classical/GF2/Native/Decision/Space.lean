@@ -48,14 +48,30 @@ private lemma test_resident (reject : Bool)
     (left right : CWriteRef ctx (.unsignedWord width)) (success flag : CWriteRef ctx .bit)
     (path : (decisionTest reject left right success flag).Path) :
     (decisionTest reject left right success flag).peakResidentSpace path = ctx.residentSpace := by
-  refine (Circuit.peakResidentSpace_seq
-    (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success)) path).trans ?_
-  unfold BitWord.instruction
-  rw [Circuit.peakResidentSpace_classical]
-  exact (congrArg (SpacePool.max ctx.residentSpace)
-    (choice_resident reject success path.2.1 path.2.2)).trans (SpacePool.max_self _)
+  rcases path with ⟨first, selected⟩
+  cases selected with
+  | inl selected =>
+      refine (Circuit.peakResidentSpace_seq
+        (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
+        (.ifBit (.storage flag.toCStorageRef)
+          (decisionChoice (model := model) reject success (.bit true))
+          (decisionChoice (model := model) reject success (.bit false)))
+        (first, .inl selected)).trans ?_
+      unfold BitWord.instruction
+      rw [Circuit.peakResidentSpace_classical]
+      exact (congrArg (SpacePool.max ctx.residentSpace)
+        (choice_resident reject success (.bit true) selected)).trans (SpacePool.max_self _)
+  | inr selected =>
+      refine (Circuit.peakResidentSpace_seq
+        (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
+        (.ifBit (.storage flag.toCStorageRef)
+          (decisionChoice (model := model) reject success (.bit true))
+          (decisionChoice (model := model) reject success (.bit false)))
+        (first, .inr selected)).trans ?_
+      unfold BitWord.instruction
+      rw [Circuit.peakResidentSpace_classical]
+      exact (congrArg (SpacePool.max ctx.residentSpace)
+        (choice_resident reject success (.bit false) selected)).trans (SpacePool.max_self _)
 
 private lemma uniqueBody_resident (free zero work : CWriteRef ctx (.unsignedWord width))
     (success flag : CWriteRef ctx .bit) (path : (uniqueFreeBody free zero work success flag).Path) :
@@ -146,14 +162,30 @@ private lemma test_auxiliary (reject : Bool)
     (left right : CWriteRef ctx (.unsignedWord width)) (success flag : CWriteRef ctx .bit)
     (path : (decisionTest reject left right success flag).Path) :
     (decisionTest reject left right success flag).peakAuxiliarySpace path = ctx.auxiliarySpace := by
-  refine (Circuit.peakAuxiliarySpace_seq
-    (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success)) path).trans ?_
-  unfold BitWord.instruction
-  rw [Circuit.peakAuxiliarySpace_classical]
-  exact (congrArg (SpacePool.max ctx.auxiliarySpace)
-    (choice_auxiliary reject success path.2.1 path.2.2)).trans (SpacePool.max_self _)
+  rcases path with ⟨first, selected⟩
+  cases selected with
+  | inl selected =>
+      refine (Circuit.peakAuxiliarySpace_seq
+        (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
+        (.ifBit (.storage flag.toCStorageRef)
+          (decisionChoice (model := model) reject success (.bit true))
+          (decisionChoice (model := model) reject success (.bit false)))
+        (first, .inl selected)).trans ?_
+      unfold BitWord.instruction
+      rw [Circuit.peakAuxiliarySpace_classical]
+      exact (congrArg (SpacePool.max ctx.auxiliarySpace)
+        (choice_auxiliary reject success (.bit true) selected)).trans (SpacePool.max_self _)
+  | inr selected =>
+      refine (Circuit.peakAuxiliarySpace_seq
+        (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
+        (.ifBit (.storage flag.toCStorageRef)
+          (decisionChoice (model := model) reject success (.bit true))
+          (decisionChoice (model := model) reject success (.bit false)))
+        (first, .inr selected)).trans ?_
+      unfold BitWord.instruction
+      rw [Circuit.peakAuxiliarySpace_classical]
+      exact (congrArg (SpacePool.max ctx.auxiliarySpace)
+        (choice_auxiliary reject success (.bit false) selected)).trans (SpacePool.max_self _)
 
 private lemma uniqueBody_auxiliary (free zero work : CWriteRef ctx (.unsignedWord width))
     (success flag : CWriteRef ctx .bit) (path : (uniqueFreeBody free zero work success flag).Path) :

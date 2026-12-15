@@ -45,8 +45,8 @@ lemma rowWrite_read (array : CWriteRef ctx (.fixedVector length (.unsignedWord w
     (store.read value) observed = _
   by_cases same : observed = index
   · subst observed
-    simp only [Function.update_self, if_true]
-  · rw [Function.update_of_ne same, if_neg same]
+    simp only [Function.update_self, ite_true]
+  · rw [Function.update_of_ne same, ite_eq_right same]
     rfl
 
 /-- The selected actual result row is read from the incoming Store, even when it aliases input. -/
@@ -54,7 +54,7 @@ lemma rowWrite_read_same (array : CWriteRef ctx (.fixedVector length (.unsignedW
     (index : Fin length) (value : CInputRef ctx (.unsignedWord width)) (store : Store ctx) :
     (store.applyOp (rowWriteOp array index value)).read (rowRead array index) =
       store.read value := by
-  rw [rowWrite_read, if_pos rfl]
+  rw [rowWrite_read, ite_eq_left rfl]
 
 /-- A protected row, in particular address zero, survives every different real row overwrite. -/
 lemma rowWrite_read_other (array : CWriteRef ctx (.fixedVector length (.unsignedWord width)))
@@ -62,7 +62,7 @@ lemma rowWrite_read_other (array : CWriteRef ctx (.fixedVector length (.unsigned
     (store : Store ctx) (observed : Fin length) (different : observed ≠ index) :
     (store.applyOp (rowWriteOp array index value)).read (rowRead array observed) =
       store.read (rowRead array observed) := by
-  rw [rowWrite_read, if_neg different]
+  rw [rowWrite_read, ite_eq_right different]
 
 end
 

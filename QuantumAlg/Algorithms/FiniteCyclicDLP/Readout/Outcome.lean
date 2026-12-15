@@ -13,10 +13,10 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
 import all QuantumAlg.Core.Measure.Distribution
 
 /-!
-# Original big-endian terminal outcome encoding
+# Big-endian terminal outcome encoding
 
-These pure encoding declarations retain their original full names and bodies.
-They depend only on the original exponent width and the binary terminal decoder.
+These mathematical encodings depend on the exponent-register width and the
+binary terminal decoder.
 -/
 
 namespace QuantumAlg.FiniteCyclicDLP.Canonical.BornBridge

@@ -50,7 +50,7 @@ private lemma scaled_intertwines_of_kets {R S : Register} (embedding : S.Index â
     have selected (index : S.Index) : permutation.symm index = column â†”
         index = permutation column := permutation.symm_apply_eq
     simp only [Matrix.mul_apply, BasisEmbedding.matrix, UnitaryOperator.ofPerm_entry,
-      selected, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      selected, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     exact if_congr eq_comm rfl rfl
   rw [leading, Matrix.smul_apply, smul_eq_mul, trailing]
   exact actualColumn

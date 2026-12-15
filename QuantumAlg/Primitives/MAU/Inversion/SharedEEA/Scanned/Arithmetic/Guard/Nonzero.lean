@@ -52,21 +52,21 @@ lemma nonzeroGates_step (width count : Nat) (bound : count ≤ 3) (expected : Fi
       state.1.divisorLength := rfl
   rw [nonzeroGates, GateSpec.stepList_append, phaseGates_step]
   by_cases selected : (flag width 3).get state = true
-  · rw [if_pos selected]
+  · rw [ite_eq_left selected]
     by_cases phase : (flags width count bound).PatternMatches expected state
-    · rw [if_pos phase, zeroDivisorGates_step, iteration, if_pos selected]
+    · rw [ite_eq_left phase, zeroDivisorGates_step, iteration, ite_eq_left selected]
       by_cases zero : state.1.divisorLength = 0
-      · rw [if_pos ⟨matchedAfter.mpr phase, divisorRetained.trans zero⟩, EncodedBit.flip_flip]
+      · rw [ite_eq_left ⟨matchedAfter.mpr phase, divisorRetained.trans zero⟩, EncodedBit.flip_flip]
         simp only [nonzeroStep, selected, Bool.true_and, decide_eq_true_eq]
-        rw [if_neg (fun value => value.2 zero)]
-      · rw [if_neg (fun value => zero (divisorRetained.symm.trans value.2))]
+        rw [ite_eq_right (fun value => value.2 zero)]
+      · rw [ite_eq_right (fun value => zero (divisorRetained.symm.trans value.2))]
         simp only [nonzeroStep, selected, Bool.true_and, decide_eq_true_eq]
-        rw [if_pos ⟨phase, zero⟩]
-    · rw [if_neg phase, zeroDivisorGates_step, if_pos selected,
-        if_neg (fun value => phase value.1)]
+        rw [ite_eq_left ⟨phase, zero⟩]
+    · rw [ite_eq_right phase, zeroDivisorGates_step, ite_eq_left selected,
+        ite_eq_right (fun value => phase value.1)]
       simp only [nonzeroStep, selected, Bool.true_and, decide_eq_true_eq]
-      rw [if_neg (fun value => phase value.1)]
-  · rw [if_neg selected, zeroDivisorGates_step, if_neg selected]
+      rw [ite_eq_right (fun value => phase value.1)]
+  · rw [ite_eq_right selected, zeroDivisorGates_step, ite_eq_right selected]
     simp [nonzeroStep, selected]
 
 /-- The complete actual word has the same coherent action on all original finite labels. -/

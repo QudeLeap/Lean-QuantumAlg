@@ -13,8 +13,8 @@ import all QuantumAlg.Components.Encoded.BitGates.StreamedSelector.Pruning
 # Actual high-carry validity on the same full finite geometry frame
 
 The high branch retains every original address. In the small exact-capacity
-case it accepts the actual full work-word length, rather than discarding
-the carry. Its pruned tree is empty for P-256 and larger ordinary widths.
+case it accepts the full work-word length. If the address space strictly
+exceeds the physical work-word length then the pruned tree is empty.
 -/
 
 namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned.GeometryValidity
@@ -70,13 +70,13 @@ lemma highProgram_apply_encoded_ket (width : Nat) (environment : OracleModel.emp
   rw [selected] at actual
   exact actual
 
-/-- The complete P-256 high-carry tree has no native fork and no callback. -/
-lemma p256_highTree : highTree 256 = .skip 10 := by
+/-- If the low address already covers every physical length, a high carry selects no leaf. -/
+lemma highTree_skip (width : Nat) (room : width + 3 < 2 ^ ScanMetadata.addressWidth width) :
+    highTree width = .skip (ScanMetadata.addressWidth width) := by
   apply StreamedSelector.prune_of_false
   intro label
   apply decide_eq_false
-  change ¬1024 + label.val ≤ 259
-  omega
+  exact Nat.not_le_of_lt (room.trans_le (Nat.le_add_right _ _))
 
 end
 

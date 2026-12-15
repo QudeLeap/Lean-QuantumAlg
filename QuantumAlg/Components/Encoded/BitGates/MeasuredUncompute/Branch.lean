@@ -137,7 +137,7 @@ private lemma correction_projected_ket (target : EncodedBit encoding)
       apply Fin.ext
       exact (congrArg Fin.val (target.targetBasisEquiv_first state)).symm.trans
         (congrArg Fin.val selectedActual)
-    rw [if_pos selected]
+    rw [ite_eq_left selected]
     exact (congrArg ((correction target layout outcome).applyVec environment) projected).trans
       (correction_selected_ket (environment := environment) target layout outcome state selected)
   · have selected : ¬finTwoEquiv.symm (target.get state) = outcome := by
@@ -146,7 +146,7 @@ private lemma correction_projected_ket (target : EncodedBit encoding)
       apply Fin.ext
       exact (congrArg Fin.val (target.targetBasisEquiv_first state)).trans
         (congrArg Fin.val equal)
-    rw [if_neg selected]
+    rw [ite_eq_right selected]
     refine (congrArg ((correction target layout outcome).applyVec environment) projected).trans ?_
     ext row
     simp [UnitaryCircuit.applyVec, UnitaryOperator.applyVec, HilbertOperator.applyVec]

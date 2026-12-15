@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Phase
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
 
 /-!
 # Protected scalar values during the actual two-child phase traversal

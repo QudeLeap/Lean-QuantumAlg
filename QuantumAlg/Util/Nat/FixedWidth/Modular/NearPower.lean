@@ -27,8 +27,8 @@ lemma reduceOnce_eq_mod {modulus value : Nat} (bounded : value < 2 * modulus) :
     reduceOnce modulus value = value % modulus := by
   by_cases wrapped : modulus ≤ value
   · have small : value - modulus < modulus := by omega
-    rw [reduceOnce, if_pos wrapped, Nat.mod_eq_sub_mod wrapped, Nat.mod_eq_of_lt small]
-  · rw [reduceOnce, if_neg wrapped, Nat.mod_eq_of_lt (by omega)]
+    rw [reduceOnce, ite_eq_left wrapped, Nat.mod_eq_sub_mod wrapped, Nat.mod_eq_of_lt small]
+  · rw [reduceOnce, ite_eq_right wrapped, Nat.mod_eq_of_lt (by omega)]
 
 lemma reduceOnce_lt {modulus value : Nat} (positive : 0 < modulus)
     (bounded : value < 2 * modulus) :
@@ -41,9 +41,9 @@ lemma add_wrap_iff_result_lt {modulus left right : Nat}
     (rightCanonical : right < modulus) :
     modulus ≤ left + right ↔ reduceOnce modulus (left + right) < left := by
   by_cases wrapped : modulus ≤ left + right
-  · rw [reduceOnce, if_pos wrapped]
+  · rw [reduceOnce, ite_eq_left wrapped]
     omega
-  · rw [reduceOnce, if_neg wrapped]
+  · rw [reduceOnce, ite_eq_right wrapped]
     omega
 
 /-- The carry bit of an addition and its low-word comparison select the same single reduction. -/
@@ -71,17 +71,17 @@ lemma correctedLow_eq_reduceOnce {modulus complement capacity value : Nat}
     have corrected : value - capacity + complement = value - modulus := by omega
     have wrapped : modulus ≤ value := by omega
     have canonical : value - modulus < capacity := by omega
-    rw [correctedLow, if_pos (Or.inl carry), low, corrected,
-      Nat.mod_eq_of_lt canonical, reduceOnce, if_pos wrapped]
+    rw [correctedLow, ite_eq_left (Or.inl carry), low, corrected,
+      Nat.mod_eq_of_lt canonical, reduceOnce, ite_eq_left wrapped]
   · have low : value % capacity = value := Nat.mod_eq_of_lt (by omega)
     by_cases wrapped : modulus ≤ value
     · have corrected : value + complement - capacity = value - modulus := by omega
       have overflow : capacity ≤ value + complement := by omega
-      rw [correctedLow, if_pos (Or.inr (by simpa only [low] using wrapped)), low,
+      rw [correctedLow, ite_eq_left (Or.inr (by simpa only [low] using wrapped)), low,
         Nat.mod_eq_sub_mod overflow, corrected, Nat.mod_eq_of_lt (by omega),
-        reduceOnce, if_pos wrapped]
-    · rw [correctedLow, if_neg (by simpa only [low] using not_or_intro carry wrapped),
-        low, reduceOnce, if_neg wrapped]
+        reduceOnce, ite_eq_left wrapped]
+    · rw [correctedLow, ite_eq_right (by simpa only [low] using not_or_intro carry wrapped),
+        low, reduceOnce, ite_eq_right wrapped]
 
 lemma correctedLow_eq_mod {modulus complement capacity value : Nat}
     (capacity_eq : modulus + complement = capacity)
@@ -106,10 +106,10 @@ lemma rotatedWord_add_even_correction {modulus complement capacity value : Nat}
   by_cases carry : capacity ≤ 2 * value
   · have low : (2 * value) % capacity = 2 * value - capacity := by
       rw [Nat.mod_eq_sub_mod carry, Nat.mod_eq_of_lt (by omega)]
-    simp only [rotatedWord, doubleIntermediate, if_pos carry, low]
+    simp only [rotatedWord, doubleIntermediate, ite_eq_left carry, low]
     omega
   · have low : (2 * value) % capacity = 2 * value := Nat.mod_eq_of_lt (by omega)
-    simp only [rotatedWord, doubleIntermediate, if_neg carry, low]
+    simp only [rotatedWord, doubleIntermediate, ite_eq_right carry, low]
     omega
 
 lemma doubleIntermediate_lt_twice {modulus capacity value : Nat}
@@ -126,9 +126,9 @@ lemma double_reduceOnce_eq_mod {modulus complement capacity value : Nat}
   by_cases carry : capacity ≤ 2 * value
   · have wrapped : modulus ≤ 2 * value := by omega
     have small : 2 * value - modulus < modulus := by omega
-    rw [doubleIntermediate, if_pos carry, reduceOnce, if_neg (by omega),
+    rw [doubleIntermediate, ite_eq_left carry, reduceOnce, ite_eq_right (by omega),
       Nat.mod_eq_sub_mod wrapped, Nat.mod_eq_of_lt small]
-  · rw [doubleIntermediate, if_neg carry]
+  · rw [doubleIntermediate, ite_eq_right carry]
     exact reduceOnce_eq_mod (by omega)
 
 /-- The second correction flag is recoverable from the final parity and a small comparison. -/
@@ -140,13 +140,13 @@ lemma double_cleanup_iff {modulus complement capacity value : Nat}
         reduceOnce modulus (doubleIntermediate modulus capacity value) < complement := by
   by_cases carry : capacity ≤ 2 * value
   · have small : 2 * value - modulus < modulus := by omega
-    rw [doubleIntermediate, if_pos carry, reduceOnce, if_neg (by omega)]
+    rw [doubleIntermediate, ite_eq_left carry, reduceOnce, ite_eq_right (by omega)]
     omega
-  · rw [doubleIntermediate, if_neg carry]
+  · rw [doubleIntermediate, ite_eq_right carry]
     by_cases wrapped : modulus ≤ 2 * value
-    · rw [reduceOnce, if_pos wrapped]
+    · rw [reduceOnce, ite_eq_left wrapped]
       omega
-    · rw [reduceOnce, if_neg wrapped]
+    · rw [reduceOnce, ite_eq_right wrapped]
       omega
 
 /-- On an odd result, comparison with an odd constant reads only the upper bits. -/

@@ -127,7 +127,7 @@ private lemma overflow_weight (n : Nat)
           simp only [overflowGates, List.map_append, List.sum_append, lifted_weight,
             pre_weight, descending_weight, carry_weight, uncompute_weight,
             ascending_weight, final_weight, List.map_cons, List.map_nil,
-            List.sum_cons, List.sum_nil, if_pos hge, if_neg hne]
+            List.sum_cons, List.sum_nil, ite_eq_left hge, ite_eq_right hne]
           simp only [overflowPreGate, overflowCarryGate, event_cnot, event_toffoli]
           ring
 
@@ -258,7 +258,7 @@ lemma ttkOverflow_gate_counts_of_two_le (n : Nat) (hn : 2 ≤ n) :
         2 * n - 1 := by
   rw [ttkOverflow_cnot_count, ttkOverflow_toffoli_count]
   have hne : n ≠ 0 := by omega
-  rw [if_pos hn, if_neg hne]
+  rw [ite_eq_left hn, ite_eq_right hne]
   omega
 
 /-- The serial low-word event count and depth both simplify to `7n-8`. -/
@@ -274,7 +274,7 @@ lemma ttkOverflow_serial_resources_of_two_le (n : Nat) (hn : 2 ≤ n) :
       (overflowProgram n).evaluatedEventDepth (fun _ => 1) = 7 * n - 6 := by
   rw [ttkOverflow_event_count, ttkOverflow_serial_depth]
   have hne : n ≠ 0 := by omega
-  rw [if_pos hn, if_neg hne]
+  rw [ite_eq_left hn, ite_eq_right hne]
   omega
 
 /-- The actual low-word interface has two operand words and uses their canonical layout. -/

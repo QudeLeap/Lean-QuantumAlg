@@ -57,7 +57,7 @@ lemma prepareInto_events (refs : Refs ctx shortWidth) (path : (prepareInto refs)
 lemma discriminantInto_events (refs : Refs ctx shortWidth)
     (path : (discriminantInto refs).Path) :
     (discriminantInto refs).eventTrace path =
-      discriminantTrace shortWidth path.2.2.1.toBool := by
+      discriminantTrace shortWidth path.2.2.isLeft := by
   change (prepareInto refs).eventTrace path.1 ++
     (NatSub.into refs.subtract).eventTrace path.2 = _
   rw [prepareInto_events, NatSub.into_events]
@@ -67,7 +67,7 @@ lemma discriminantInto_events (refs : Refs ctx shortWidth)
 lemma discriminantInto_resourcePool (refs : Refs ctx shortWidth)
     (path : (discriminantInto refs).Path) :
     (discriminantInto refs).resourcePool path =
-      ResourcePool.ofList (discriminantTrace shortWidth path.2.2.1.toBool) :=
+      ResourcePool.ofList (discriminantTrace shortWidth path.2.2.isLeft) :=
   congrArg ResourcePool.ofList (discriminantInto_events refs path)
 
 /-- The actual native coordinates meet the original independent comparison-branch envelope. -/
@@ -147,7 +147,7 @@ def nativeTrace (shortWidth : Nat) (underflow : Bool) : List (Resource.Event mod
 
 /-- The actual complete path emits the specified prefix and finite-square-root instructions. -/
 lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
-    (into refs).eventTrace path = nativeTrace shortWidth path.1.2.2.1.toBool := by
+    (into refs).eventTrace path = nativeTrace shortWidth path.1.2.2.isLeft := by
   change (discriminantInto refs).eventTrace path.1 ++
     (NatSqrt.into refs.sqrt).eventTrace path.2 = _
   rw [discriminantInto_events, NatSqrt.into_events]
@@ -156,7 +156,7 @@ lemma into_events (refs : Refs ctx shortWidth) (path : (into refs).Path) :
 /-- Complete native multiplicities are counted from the same actual execution path. -/
 lemma into_resourcePool (refs : Refs ctx shortWidth) (path : (into refs).Path) :
     (into refs).resourcePool path =
-      ResourcePool.ofList (nativeTrace shortWidth path.1.2.2.1.toBool) :=
+      ResourcePool.ofList (nativeTrace shortWidth path.1.2.2.isLeft) :=
   congrArg ResourcePool.ofList (into_events refs path)
 
 /-- Actual native coordinates meet the independent original prefix and square-root allowance. -/

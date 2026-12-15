@@ -146,13 +146,9 @@ private lemma when_pool_le (success : CWriteRef ctx .bit) (body : Circuit model 
     (budget : ResourcePool model) (bound : ∀ path, body.resourcePool path ≤ budget)
     (path : (whenSuccessful success body).Path) :
     (whenSuccessful success body).resourcePool path ≤ budget := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (0 : ResourcePool model) ≤ _
-        exact zero_le
-      · exact bound path
+  cases path with
+  | inl selected => exact bound selected
+  | inr _ => exact zero_le
 
 omit [BitWord.Selected model] in
 private lemma when_depth_le (success : CWriteRef ctx .bit) (body : Circuit model ctx ctx)
@@ -160,12 +156,9 @@ private lemma when_depth_le (success : CWriteRef ctx .bit) (body : Circuit model
     (bound : ∀ path, body.depth duration path ≤ budget)
     (path : (whenSuccessful success body).Path) :
     (whenSuccessful success body).depth duration path ≤ budget := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.zero_le _
-      · exact bound path
+  cases path with
+  | inl selected => exact bound selected
+  | inr _ => exact Nat.zero_le _
 
 omit [BitWord.Selected model] in
 private lemma when_duration (success : CWriteRef ctx .bit) (body : Circuit model ctx ctx)
@@ -175,12 +168,9 @@ private lemma when_duration (success : CWriteRef ctx .bit) (body : Circuit model
     (whenSuccessful success body).depth duration path =
       (((whenSuccessful success body).eventTrace path).map
         duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact equation path
+  cases path with
+  | inl selected => exact equation selected
+  | inr _ => rfl
 
 omit [BitWord.Selected model] in
 private lemma serial_pool_le (first second : Circuit model ctx ctx)

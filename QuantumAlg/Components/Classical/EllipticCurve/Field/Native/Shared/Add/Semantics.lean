@@ -63,7 +63,7 @@ private lemma arithmetic_preserves (left right : CInputRef ctx (.unsignedWord wi
   have sumFree := separate scratch.sum.key (by simp [AddScratch.keys])
   unfold additionStore
   repeat rw [Store.read_applyOp_of_not_mem_storageKeys]
-  all_goals first | rfl | exact leftFree | exact rightFree | exact sumFree
+  all_goals first | exact leftFree | exact rightFree | exact sumFree
 
 variable {model : ExecutionModel} {environment : model.Environment} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind}

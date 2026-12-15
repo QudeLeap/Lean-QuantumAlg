@@ -93,7 +93,7 @@ public lemma tensor_native_matrix_entry (left : UnitaryCircuit gates oracles lef
     QuantumLayout.appendLeftEmbedding_lift_entry, Equiv.apply_symm_apply,
     Fintype.sum_prod_type]
   simp only [mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   exact mul_comm _ _
 
 /-- The same actual parallel word realizes the exact tensor in the physical append basis. -/

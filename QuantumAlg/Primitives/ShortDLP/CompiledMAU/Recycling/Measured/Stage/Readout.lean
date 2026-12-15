@@ -50,9 +50,9 @@ lemma measuredResultRead_write (store : Store (ReadCtx base noQuantum m ell widt
   funext index
   by_cases selected : index = written
   · subst index
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact Store.read_write_same store _ value
-  · rw [if_neg selected]
+  · rw [ite_eq_right selected]
     exact Store.read_write_other store _ _ value (fun same =>
       selected ((measuredResultCell_key_injective base noQuantum m ell width same).symm))
 

@@ -35,7 +35,7 @@ private lemma bodyGates_step (width : Nat) (state : Registers width) :
     ⟨p1, p2, sign, iteration⟩, control⟩
   cases p1 <;> cases control <;>
     simp only [QuotientComplement.step, QuotientIncrement.step, bodyStep,
-      Bool.false_eq_true, if_false, if_true, BitVec.not_not,
+      Bool.false_eq_true, ite_false, ite_true, BitVec.not_not,
       QuotientComplement.complement_increment]
 
 /-- Original phase predicate, direction-selected increment, and literal inverse predicate. -/

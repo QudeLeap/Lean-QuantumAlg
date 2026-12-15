@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Core.Execution.Basis.Seeded.Admission
 import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
@@ -59,7 +60,7 @@ lemma Initialized.nextInput_local_support (base : RuntimeCtx .quantum)
 lemma Completion.nextInput_local_support (ctx : RuntimeCtx .quantum) (N : Nat)
     (input : Input N) {environment : (executionModel N).Environment}
     (sameWires : ctx.quantumWires = (layout N).wires)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     {Reference : Register}
     (original : OracleInput (executionModel N).classicalOracles ctx Reference)

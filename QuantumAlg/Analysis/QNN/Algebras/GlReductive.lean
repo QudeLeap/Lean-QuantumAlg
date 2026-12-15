@@ -69,8 +69,9 @@ noncomputable def centerHermBasis (m : ℕ) : DLAHermBasis (centerGens m) where
   B := fun _ => rtNinv m • pauliMat (0 : Fin m → Fin 4)
   herm := fun _ => by rw [conjTranspose_smul, rtNinv_conj, pauliMat_isHermitian]
   ortho := fun i j => by
-    rw [Subsingleton.elim i j, if_pos rfl, hsInner_smul_left, hsInner_smul_right, starRingEnd_apply,
-      rtNinv_conj, ← mul_assoc, rtNinv_mul_self, pauliMat_hsInner, if_pos rfl, one_div,
+    rw [Subsingleton.elim i j, ite_eq_left rfl, hsInner_smul_left, hsInner_smul_right,
+      starRingEnd_apply,
+      rtNinv_conj, ← mul_assoc, rtNinv_mul_self, pauliMat_hsInner, ite_eq_left rfl, one_div,
       inv_mul_cancel₀ (pow_ne_zero m (by norm_num : (2 : ℂ) ≠ 0))]
   span_eq := by
     rw [Set.range_const, span_singleton_smul_ne (rtNinv m) (rtNinv_ne_zero m),
@@ -115,7 +116,7 @@ lemma su_center_ortho (n : ℕ) (a : Fin (suHermBasis (n + 1)).dim)
     hsInner ((suHermBasis (n + 1)).B a) ((centerHermBasis (n + 1)).B b) = 0 := by
   change hsInner (rtNinv (n + 1) • pauliMat (nzEquiv (n + 1) a).1)
       (rtNinv (n + 1) • pauliMat (0 : Fin (n + 1) → Fin 4)) = 0
-  rw [hsInner_smul_left, hsInner_smul_right, pauliMat_hsInner, if_neg (nzEquiv (n + 1) a).2,
+  rw [hsInner_smul_left, hsInner_smul_right, pauliMat_hsInner, ite_eq_right (nzEquiv (n + 1) a).2,
     mul_zero, mul_zero]
 
 /-- The two ideals of `gl(2ⁿ⁺¹)` are mutually Hilbert–Schmidt orthogonal. -/
@@ -202,12 +203,12 @@ lemma fullControllability_hasBarrenPlateau_b2 :
     (hρnorm := fun n => ?_)
     (hOnorm := fun n => ?_)
     (base := 3) (by norm_num) ?_
-  · rw [(suHermBasis (n + 1)).ortho (suI0 n) (suI0 n), if_pos rfl]
+  · rw [(suHermBasis (n + 1)).ortho (suI0 n) (suI0 n), ite_eq_left rfl]
     norm_num
   · calc (hsInner ((suHermBasis (n + 1)).B (suI0 n))
         ((suHermBasis (n + 1)).B (suI0 n))).re
         = 1 := by
-          rw [(suHermBasis (n + 1)).ortho (suI0 n) (suI0 n), if_pos rfl]
+          rw [(suHermBasis (n + 1)).ortho (suI0 n) (suI0 n), ite_eq_left rfl]
           norm_num
       _ ≤ (2 : ℝ) ^ n := one_le_pow₀ (by norm_num)
   · intro n

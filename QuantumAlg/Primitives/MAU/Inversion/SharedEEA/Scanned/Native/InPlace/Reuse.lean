@@ -74,14 +74,14 @@ def placement (width : Nat) :
 /-- Each original large-workspace address now names precisely the corresponding reset Y wire. -/
 lemma address_accumulator (width : Nat) (index : Fin width) :
     address width index.val = (Scanned.encoding width).width + index.val :=
-  if_pos index.isLt
+  ite_eq_left index.isLt
 
 /-- Complementary Y roles retain their old data at the corresponding original A positions. -/
 lemma address_numerator (width : Nat) (index : Fin width) :
     address width ((Scanned.encoding width).width + index.val) = index.val := by
   have shared := Scanned.encoding_width width
   unfold address
-  rw [if_neg (by omega), if_pos (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_left (by omega)]
   omega
 
 /-- X, padding, all small history and the pool retain their physical identities. -/
@@ -90,7 +90,7 @@ lemma address_retained (width index : Nat)
     (beforeNumerator : index < (Scanned.encoding width).width) :
     address width index = index := by
   unfold address
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-- Every actual appended address, prefix and conjunction wire keeps exactly its old position. -/
 lemma address_pool (width : Nat) (index : Fin (poolEncoding width).width) :

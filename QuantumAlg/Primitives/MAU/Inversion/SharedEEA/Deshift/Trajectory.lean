@@ -89,12 +89,12 @@ lemma microstep_position (state : IterationState) (modulus count : Nat)
       (position state modulus count valid conserved active iteration) =
       position state modulus (count + 1) valid conserved active iteration := by
   unfold position
-  rw [if_pos beforeEnd]
+  rw [ite_eq_left beforeEnd]
   by_cases notLast : count + 1 < state.quotient.size
-  · rw [if_pos notLast, DeshiftAdvance.microstep_frame state modulus count
+  · rw [ite_eq_left notLast, DeshiftAdvance.microstep_frame state modulus count
       valid conserved active notLast iteration, decide_eq_false (by omega : count + 1 ≠ 0)]
     exact frame_shift_eq state modulus _ _ valid conserved active _ _ (by omega) false iteration
-  · rw [if_neg notLast]
+  · rw [ite_eq_right notLast]
     exact last_microstep state modulus count valid conserved coprime active
       beforeEnd (by omega) iteration
 
@@ -112,7 +112,7 @@ lemma iterate_position (state : IterationState) (modulus count : Nat)
       intro _
       have positive := Nat.size_pos.mpr
         (IterationState.quotient_pos state valid.divisor_lt active)
-      rw [Function.iterate_zero_apply, position, if_pos positive]
+      rw [Function.iterate_zero_apply, position, ite_eq_left positive]
       rfl
   | succ count ih =>
       intro within
@@ -134,7 +134,7 @@ lemma finish_frame (state : IterationState) (modulus : Nat)
   rw [DeshiftComparison.entry_frame state modulus valid conserved active iteration,
     iterate_position state modulus state.quotient.size
       valid conserved coprime active le_rfl iteration,
-    position, if_neg (Nat.lt_irrefl _)]
+    position, ite_eq_right (Nat.lt_irrefl _)]
 
 end
 

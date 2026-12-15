@@ -35,6 +35,7 @@ import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Retained.Distribution
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Semantics
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Size
 
 /-!
 # Complete sequential finite-cyclic DLP sampling and classical recovery
@@ -194,6 +195,7 @@ private lemma recovery_solves (P : KnownOrderProblem G) :
     intro environment witness Reference input valid initialized path supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact binaryEndpoint_retainedRecovery_depth_le P (fun _ => 1) path
+  codeSize := retainedRecovery_size_le P
 
 end
 

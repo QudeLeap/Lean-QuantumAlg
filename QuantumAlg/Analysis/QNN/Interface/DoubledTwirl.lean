@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Matrix.Basic
 import all QuantumAlg.Analysis.QNN.Interface.RagoneInterface

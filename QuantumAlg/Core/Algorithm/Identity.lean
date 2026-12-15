@@ -23,6 +23,7 @@ import all QuantumAlg.Core.Execution.Classical.Composition
 # The identity algorithm and its independent complete contract
 
 The identity preserves its entire live context and incurs zero quantum time.
+Its fixed syntax contains one identity node.
 -/
 
 namespace QuantumAlg.Circuit
@@ -46,7 +47,8 @@ def identityProblem :
   resources :=
     { events := 0
       resident := ctx.residentSpace
-      auxiliary := ctx.auxiliarySpace }
+      auxiliary := ctx.auxiliarySpace
+      codeSize := 1 }
   quantumTimeLimit := 0
 
 /-- The complete live identity run observes only the unit payload. -/
@@ -81,6 +83,8 @@ lemma identityAlgorithm_solves :
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     change 0 ≤ 0
     exact le_refl _
+  · change 1 ≤ 1
+    exact le_rfl
 
 end
 

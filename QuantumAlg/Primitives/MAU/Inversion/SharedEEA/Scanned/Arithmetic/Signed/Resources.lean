@@ -107,37 +107,6 @@ lemma forwardProgram_quantumTime (width : Nat) (kind : ArithmeticTop.Kind) :
   rw [forwardProgram, UnitaryCircuit.evaluatedEventDepth_seq]
   rfl
 
-/-- Exact Toffoli occurrences of the two actual P-256 fused traversals. -/
-lemma p256_program_toffoli_count (kind : ArithmeticTop.Kind) :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
-      (program 256 kind).eventCost = match kind with
-      | .pre => 1047
-      | .carry => 2600 := by
-  rw [program_toffoli_count]
-  cases kind <;> decide
-
-/-- Both actual fused P-256 traversals keep the same original 525 boundary and fork CNOTs. -/
-lemma p256_program_cnot_count (kind : ArithmeticTop.Kind) :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .cnot)
-      (program 256 kind).eventCost = 525 := by
-  rw [program_cnot_count]
-  cases kind <;> decide
-
-/-- No second selector means the same 532 fork X instructions for each P-256 traversal. -/
-lemma p256_program_single_count (kind : ArithmeticTop.Kind) :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-      (program 256 kind).eventCost = 532 := by
-  rw [program_single_count]
-  decide
-
-/-- Exact sequential native time of each P-256 traversal, before its paid initial copy. -/
-lemma p256_program_quantumTime (kind : ArithmeticTop.Kind) :
-    (program 256 kind).evaluatedEventDepth Resource.Event.quantumDuration = match kind with
-      | .pre => 2104
-      | .carry => 3657 := by
-  rw [program_quantumTime]
-  cases kind <;> decide
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticSigned

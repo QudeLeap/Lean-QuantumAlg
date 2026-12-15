@@ -48,7 +48,7 @@ lemma phaseOracle_apply_ket {n : Nat}
       ((if marked j then -1 else 1 : ℂ) •
         (NormalizedVector.ket (R := Qubits n) j : HilbertVector (Qubits n))) := by
   by_cases hm : marked j
-  · rw [if_pos hm]
+  · rw [ite_eq_left hm]
     simp only [neg_smul, one_smul]
     apply WithLp.ofLp_injective
     funext i
@@ -65,7 +65,7 @@ lemma phaseOracle_apply_ket {n : Nat}
         NormalizedVector.ket_apply]
     · simp [phaseOracleOp, UnitaryOperator.ofMatrix,
         NormalizedVector.ket_apply, hij]
-  · rw [if_neg hm]
+  · rw [ite_eq_right hm]
     simp only [one_smul]
     apply WithLp.ofLp_injective
     funext i

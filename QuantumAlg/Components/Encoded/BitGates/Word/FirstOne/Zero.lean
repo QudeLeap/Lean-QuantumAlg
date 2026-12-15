@@ -48,9 +48,9 @@ lemma zeroGates_step (layout : Word.OneDirtyLayout (encoding := encoding) count)
   rw [zeroGates, Word.OneDirtyLayout.controlledPatternGates_step]
   simp only [predicateFlip, zeroPredicate]
   by_cases selected : enable.get state = true
-  · simp only [selected, if_true, Bool.true_and, decide_eq_true_eq]
+  · simp only [selected, ite_true, Bool.true_and, decide_eq_true_eq]
   · have inactive : enable.get state = false := Bool.eq_false_iff.mpr selected
-    simp only [inactive, Bool.false_eq_true, if_false, Bool.false_and]
+    simp only [inactive, Bool.false_eq_true, ite_false, Bool.false_and]
 
 /-- The same complete native word has coherent semantics on arbitrary dirty work and references. -/
 lemma zeroGates_realizes (layout : Word.OneDirtyLayout (encoding := encoding) count)

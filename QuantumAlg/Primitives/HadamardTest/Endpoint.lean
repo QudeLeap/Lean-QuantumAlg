@@ -16,6 +16,7 @@ import all QuantumAlg.Primitives.HadamardTest.Execution
 import all QuantumAlg.Primitives.HadamardTest.Distribution
 import all QuantumAlg.Primitives.HadamardTest.Restoration
 import all QuantumAlg.Primitives.HadamardTest.Resources
+import all QuantumAlg.Primitives.HadamardTest.Endpoint.Size
 import all QuantumAlg.Primitives.HadamardTest.Space
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
@@ -49,6 +50,7 @@ with the entire original word and the internally prepared control qubit.
 source query and one Z measurement; unit-event depth at most five. Resident
 and owned auxiliary capacities are $n+1$ qubits and one classical bit. Exactly
 one quantum system is newly allocated.
+The complete program has 15 stored syntax nodes.
 **Success.** The stored zero outcome has probability
 $(1+\operatorname{Re}\langle\psi|U|\psi\rangle)/2$. All borrowed observations
 and the external reference are restored jointly; measured quantum systems
@@ -67,13 +69,19 @@ remain live without an additional state promise.
   successLB := fun _ witness => successLB witness.1 witness.2
   states := fun _ _ => []
   resources :=
-    { events := eventBudget width
-      resident := spaceBudget width
-      auxiliary := spaceBudget width }
+    { events := ResourcePool.singleton (model := model width) (.preparation (2 : ℕ+)) +
+        (2 • ResourcePool.singleton (model := model width)
+            (.gate AlgorithmGate.Coordinate.singleQubit) +
+          ResourcePool.singleton (model := model width)
+            (.oracle UnitarySource.Coordinate.controlled)) +
+        ResourcePool.singleton (model := model width) (.measurement (2 : ℕ+))
+      resident := SpacePool.ofCounts [(.classicalBits, 1), (.quantumSystems 2, 1 + width)]
+      auxiliary := SpacePool.ofCounts [(.classicalBits, 1), (.quantumSystems 2, 1 + width)]
+      codeSize := 15 }
   quantumTimeLimit := 5
 
 /-- One complete native program solves the source problem for every admissible input. -/
-public theorem main (width : Nat) :
+@[entrypoint] public theorem main (width : Nat) :
     ∃ candidate : Algorithm (model width) (pre width) (post width) (.finite 2),
       Algorithm.Solves candidate (problem width) := by
   refine ⟨algorithm width, ?_⟩
@@ -100,12 +108,18 @@ public theorem main (width : Nat) :
   · intro _actual _witness _Reference _input _promised _initialized path _supported
     exact le_of_eq (code_events width path)
   · intro _actual _witness _Reference _input _promised _initialized path _supported
-    exact code_residentSpace width path
+    have bounded := code_residentSpace width path
+    rw [spaceBudget_eq_literal] at bounded
+    exact bounded
   · intro _actual _witness _Reference _input _promised _initialized path _supported
-    exact code_auxiliarySpace width path
+    have bounded := code_auxiliarySpace width path
+    rw [spaceBudget_eq_literal] at bounded
+    exact bounded
   · intro _actual _witness _Reference _input _promised _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact code_depth width path
+  · change (code width).size ≤ 15
+    exact (code_size width).le
 
 end
 

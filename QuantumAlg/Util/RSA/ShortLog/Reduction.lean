@@ -4539,7 +4539,7 @@ lemma shortLogCandidate_mem
   have hcheck : shortLogCandidateAtOffset m ell generator samples offset =
       some secret := by
     rw [shortLogCandidateAtOffset_eq, hpoint']
-    rw [if_pos hvalidated.2]
+    rw [ite_eq_left hvalidated.2]
     simp [shortLogWitnessPoint]
   rw [shortLogCandidateList, List.mem_filterMap]
   refine ⟨some secret, ?_, rfl⟩

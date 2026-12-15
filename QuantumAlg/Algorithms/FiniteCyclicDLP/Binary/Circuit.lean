@@ -21,7 +21,7 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 /-!
 # Native unitary stage on the binary finite-cyclic DLP bank
 
-The two reviewed-width exponent registers are prepared by the actual
+The two exponent registers of width `OrderPreparation.width P` are prepared by the actual
 Shukla--Vedula words, the sole granted group-action query is executed once,
 and both registers are transformed by generated inverse-QFT words.  Every
 subcircuit is placed on the complete binary-qubit layout, so the binary group

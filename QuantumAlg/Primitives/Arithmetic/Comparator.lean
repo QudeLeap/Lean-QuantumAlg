@@ -909,11 +909,11 @@ lemma borrowStageIndexStep_get_workBorrow_natSubBorrow
         rw [hrec, hminuend j, hsubtrahend j]
         unfold borrowInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hinit := borrowStageIndexStep_get_initialBorrow layout x
           rw [hinit, hinitial]
           simp [natSubBorrow, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p := previousWorkIndex j hzero
           have hpLt : p.val < m := by
             dsimp [p, previousWorkIndex]

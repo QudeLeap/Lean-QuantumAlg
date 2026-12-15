@@ -42,11 +42,11 @@ lemma wires_wordBit (width : Nat) (first : Bool) (index : Fin (width + 3)) :
       (ArithmeticRotation.bit width (!first) index).wire := by
   apply Fin.ext
   rw [wires, Permutation.prefixReflection_value,
-    if_pos (ArithmeticTemplate.wordBit_below width first index),
+    ite_eq_left (ArithmeticTemplate.wordBit_below width first index),
     ArithmeticTemplate.wordBit_value, ArithmeticRotation.bit_value]
   have within := index.isLt
   cases first <;>
-    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true] <;> omega
+    simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- Every original metadata, phase, address and workspace coordinate stays exactly where it was. -/
 lemma wires_retained (width : Nat) (index : Fin (encoding width).width)

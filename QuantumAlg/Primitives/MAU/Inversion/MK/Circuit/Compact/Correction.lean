@@ -343,7 +343,7 @@ private lemma carryWorkLayout_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : k.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               layout x
@@ -351,7 +351,7 @@ private lemma carryWorkLayout_get_workCarry_natAddCarry
           rw [hleft, hright]
           simp [PlainAdder.Schedule.CarryWorkLayout.lowIndex,
             Nat.BinaryArithmetic.natAddCarry, hzero]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let previous :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex k hzero
           have hpreviousLt : previous.val < m := by
@@ -393,13 +393,13 @@ private lemma carryWorkLayout_get_carryBeforeSum_natAddCarry
       Nat.BinaryArithmetic.natAddCarry left right bit.val := by
   unfold PlainAdder.Schedule.CarryWorkLayout.carryBeforeSum
   by_cases hzero : bit.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         layout x
     rw [hdata, hcarry]
     simp [Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : bit.val - 1 < width - 1 := by
       have hbit := bit.isLt
       omega
@@ -666,10 +666,10 @@ private lemma fin_sub_val_eq_zmod_sub_val {modulus : Nat} [NeZero modulus]
     left.isLt right.isLt]
   by_cases hle : right ≤ left
   · have hleVal : right.val ≤ left.val := hle
-    rw [if_pos hleVal]
+    rw [ite_eq_left hleVal]
     exact Fin.sub_val_of_le hle
   · have hnleVal : ¬right.val ≤ left.val := by simpa using hle
-    rw [if_neg hnleVal]
+    rw [ite_eq_right hnleVal]
     have hfin := Fin.intCast_val_sub_eq_sub_add_ite left right
     simp [hle] at hfin
     omega
@@ -1863,20 +1863,20 @@ lemma modularReduceStep_state
     apply Fin.ext
     by_cases hreduce : p ≤ raw.val
     · have hsubOrd : subWord.val = raw.val - p := by
-        rw [hsubVal, if_pos hreduce]
+        rw [hsubVal, ite_eq_left hreduce]
       simp [reducedFlag, hreduce, reduced,
         reducedWord, MAU.Addition.VBEArithmetic.reduceOnce, hsubOrd]
     · have hlt : raw.val < p := Nat.lt_of_not_ge hreduce
       have hsubWrap : subWord.val =
           2 ^ (fieldTail.succ + 1) + raw.val - p := by
-        rw [hsubVal, if_neg hreduce]
+        rw [hsubVal, ite_eq_right hreduce]
       rw [Fin.val_add]
       simp only [reducedFlag, decide_eq_false hreduce, Bool.false_eq_true,
-        if_false, reduced, reducedWord]
+        ite_false, reduced, reducedWord]
       rw [hsubWrap]
       simp only [modulusWide]
       rw [modulusWordLabel_val fieldTail p hp]
-      rw [MAU.Addition.VBEArithmetic.reduceOnce, if_neg hreduce]
+      rw [MAU.Addition.VBEArithmetic.reduceOnce, ite_eq_right hreduce]
       have hsum :
           (2 ^ (fieldTail.succ + 1) + raw.val - p) + p =
             2 ^ (fieldTail.succ + 1) + raw.val := by omega
@@ -2161,20 +2161,20 @@ lemma modularReduceStep_add_state
     apply Fin.ext
     by_cases hreduce : p ≤ a.val + b.val
     · have hsubOrd : subWord.val = a.val + b.val - p := by
-        rw [hsubVal, if_pos hreduce]
+        rw [hsubVal, ite_eq_left hreduce]
       simp [reducedFlag, hreduce, reduced, reducedWord,
         MAU.Addition.VBEArithmetic.reduceOnce, hsumVal, hsubOrd]
     · have hlt : a.val + b.val < p := Nat.lt_of_not_ge hreduce
       have hsubWrap : subWord.val =
           2 ^ (fieldTail.succ + 1) + (a.val + b.val) - p := by
-        rw [hsubVal, if_neg hreduce]
+        rw [hsubVal, ite_eq_right hreduce]
       rw [Fin.val_add]
       simp only [reducedFlag, decide_eq_false hreduce, Bool.false_eq_true,
-        if_false, reduced, reducedWord]
+        ite_false, reduced, reducedWord]
       rw [hsubWrap]
       rw [modulusWordLabel_val fieldTail p hp]
       rw [hsumVal]
-      rw [MAU.Addition.VBEArithmetic.reduceOnce, if_neg hreduce]
+      rw [MAU.Addition.VBEArithmetic.reduceOnce, ite_eq_right hreduce]
       have hsum :
           (2 ^ (fieldTail.succ + 1) + (a.val + b.val) - p) + p =
             2 ^ (fieldTail.succ + 1) + (a.val + b.val) := by omega
@@ -4372,7 +4372,7 @@ lemma controlledDoublingStep_eq_structured_of_clean
         intro htrue
         rw [hpath] at htrue
         contradiction
-      rw [controlledDoublingStructuredStep, if_neg hpathFalse]
+      rw [controlledDoublingStructuredStep, ite_eq_right hpathFalse]
       simpa [controlledDoublingStep, controlledDoublingGates,
         EncodedBit.GateSpec.controlledListWithWorkStep] using hcontrolled
   | true =>
@@ -4385,7 +4385,7 @@ lemma controlledDoublingStep_eq_structured_of_clean
           (doublingGates_bitDisjoint_control fieldTail counterWidth p)
           (pathBit_controlBit_wire_ne fieldTail.succ counterWidth)
           x hpath hwork
-      rw [controlledDoublingStructuredStep, if_pos hpath]
+      rw [controlledDoublingStructuredStep, ite_eq_left hpath]
       simpa [controlledDoublingStep, controlledDoublingGates,
         EncodedBit.GateSpec.controlledListWithWorkStep,
         doublingStep] using hcontrolled
@@ -4441,8 +4441,8 @@ lemma controlledDoublingStep_get_control_of_clean
     fieldTail counterWidth p x hwork]
   rw [controlledDoublingStructuredStep]
   by_cases hpath : (pathBit fieldTail.succ counterWidth).get x = true
-  · rw [if_pos hpath, doublingStep_get_control, hwork]
-  · rw [if_neg hpath, hwork]
+  · rw [ite_eq_left hpath, doublingStep_get_control, hwork]
+  · rw [ite_eq_right hpath, hwork]
 
 /-- A clean controlled doubling preserves its selector path. -/
 lemma controlledDoublingStep_get_path_of_clean
@@ -4456,8 +4456,8 @@ lemma controlledDoublingStep_get_path_of_clean
     fieldTail counterWidth p x hwork]
   rw [controlledDoublingStructuredStep]
   by_cases hpath : (pathBit fieldTail.succ counterWidth).get x = true
-  · rw [if_pos hpath, doublingStep_get_path]
-  · rw [if_neg hpath]
+  · rw [ite_eq_left hpath, doublingStep_get_path]
+  · rw [ite_eq_right hpath]
 
 /-! ## Fixed-loop correction selector -/
 
@@ -5015,9 +5015,9 @@ lemma correctionLtSelectorStep_get_path_of_clean
   rw [correctionLtSelectorStep_eq_conditional_path_flip_of_clean
     n counterTail hwidth x hcontrol hscratchA hwork]
   by_cases hlt : x.shared.correctionCounter.val < x.core.counter.val
-  · rw [if_pos hlt, EncodedBit.get_flip_self]
+  · rw [ite_eq_left hlt, EncodedBit.get_flip_self]
     simp [hlt]
-  · rw [if_neg hlt]
+  · rw [ite_eq_right hlt]
     simp [hlt]
 
 /-- Every coefficient carry-work bit is restored by the clean selector. -/
@@ -5033,11 +5033,11 @@ lemma correctionLtSelectorStep_get_workCarry_of_clean
   rw [correctionLtSelectorStep_eq_conditional_path_flip_of_clean
     n counterTail hwidth x hcontrol hscratchA hwork]
   by_cases hlt : x.shared.correctionCounter.val < x.core.counter.val
-  · rw [if_pos hlt]
+  · rw [ite_eq_left hlt]
     rw [EncodedBit.get_flip_of_wire_ne]
     · exact hwork bit
     · exact pathBit_coefficientCarryWorkBit_wire_ne n (counterTail + 1) bit
-  · rw [if_neg hlt]
+  · rw [ite_eq_right hlt]
     exact hwork bit
 
 /-- The clean selector preserves the VBE carry-in bit. -/
@@ -5054,7 +5054,7 @@ lemma correctionLtSelectorStep_get_carryIn_of_clean
   rw [correctionLtSelectorStep_eq_conditional_path_flip_of_clean
     n counterTail hwidth x hcontrol hscratchA hwork]
   by_cases hlt : x.shared.correctionCounter.val < x.core.counter.val
-  · simp only [hlt, if_pos]
+  · simp only [hlt, ite_eq_left]
     exact EncodedBit.get_flip_of_wire_ne
       (pathBit n (counterTail + 1))
       (coefficientCarryInBit n (counterTail + 1))
@@ -5368,7 +5368,7 @@ lemma correctionSlotStep_state
     have hs3 :
         controlledDoublingStep fieldTail (counterTail + 1) p s2 = s3 := by
       rw [controlledDoublingStep_eq_structured_of_clean]
-      · rw [controlledDoublingStructuredStep, if_pos]
+      · rw [controlledDoublingStructuredStep, ite_eq_left]
         · simpa [s2, s3, reduced, correctionSlotState] using
             doublingStep_state fieldTail (counterTail + 1) p
               { base with
@@ -5439,7 +5439,7 @@ lemma correctionSlotStep_state
     have hs3 :
         controlledDoublingStep fieldTail (counterTail + 1) p s2 = s2 := by
       rw [controlledDoublingStep_eq_structured_of_clean]
-      · rw [controlledDoublingStructuredStep, if_neg]
+      · rw [controlledDoublingStructuredStep, ite_eq_right]
         simp [s2, s1, correctionSlotState, doublingState, arithmeticState,
           cleanSharedWork]
       · simp [s2, s1, correctionSlotState, doublingState, arithmeticState,
@@ -5595,9 +5595,9 @@ lemma correctionResiduePrefix_lt
   | succ rounds ih =>
       rw [correctionResiduePrefix]
       by_cases hselected : rounds < count
-      · rw [if_pos hselected, doublingResidueWord_val]
+      · rw [ite_eq_left hselected, doublingResidueWord_val]
         exact Nat.mod_lt _ hpPos
-      · rw [if_neg hselected]
+      · rw [ite_eq_right hselected]
         exact ih
 
 /-- The static prefix applies exactly the selected number of modular
@@ -5615,7 +5615,7 @@ lemma correctionResiduePrefix_cast
   | succ rounds ih =>
       rw [correctionResiduePrefix]
       by_cases hselected : rounds < count
-      · rw [if_pos hselected, doublingResidueWord_val,
+      · rw [ite_eq_left hselected, doublingResidueWord_val,
           ZMod.natCast_mod, Nat.cast_mul, ih]
         have hmin : min count rounds = rounds := by omega
         have hminSucc : min count (rounds + 1) = rounds + 1 := by omega
@@ -5625,7 +5625,7 @@ lemma correctionResiduePrefix_cast
           exact pow_succ 2 rounds
         rw [hpow]
         ring
-      · rw [if_neg hselected, ih]
+      · rw [ite_eq_right hselected, ih]
         have hmin : min count rounds = count := by omega
         have hminSucc : min count (rounds + 1) = count := by omega
         rw [hmin, hminSucc]

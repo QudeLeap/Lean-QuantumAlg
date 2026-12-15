@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Circuit
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Frame
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Address.BitVec
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Address
 import all QuantumAlg.Components.Encoded.BitGates.BitEquality
@@ -93,14 +93,14 @@ lemma addressLabel (state : Data) :
         (eq_of_wire_eq _ _ (split.highWires index))
       rw [BitVec.getMsbD_append]
       change _ = if highWidth ≤ index.val then _ else _
-      rw [if_neg (by omega : ¬highWidth ≤ index.val)]
+      rw [ite_eq_right (by omega : ¬highWidth ≤ index.val)]
       exact read.trans (msbWord_bit (fun bit => (high.address bit).get state) index).symm
     · have read := congrArg (fun bit : EncodedBit encoding => bit.get state)
         (eq_of_wire_eq _ _ (split.lowWires index.rev))
       simp only [Fin.rev_rev] at read
       rw [BitVec.getMsbD_append]
       change _ = if highWidth ≤ highWidth + index.val then _ else _
-      rw [if_pos (by omega : highWidth ≤ highWidth + index.val)]
+      rw [ite_eq_left (by omega : highWidth ≤ highWidth + index.val)]
       simp only [Fin.val_natAdd, Nat.add_sub_cancel_left]
       exact read.trans (lsbWord_msb (fun bit => (low.address bit).get state) index).symm)
   rw [highRead, lowRead]

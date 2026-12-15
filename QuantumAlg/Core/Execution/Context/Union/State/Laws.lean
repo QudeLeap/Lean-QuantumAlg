@@ -100,10 +100,10 @@ lemma contextUnion_splitState_selectClassical
     Matrix.ite_apply, DensityOperator.zero_matrix, Matrix.zero_apply,
     contextUnion_read_join_left]
   by_cases active : first.read input = selected
-  · simp only [active, if_true]
+  · simp only [active, ite_true]
     exact (contextUnion_splitState_entry left right separate state
       (first, (second, history)) row column).symm
-  · simp only [active, if_false]
+  · simp only [active, ite_false]
 
 /-- Admissible sums preserve every right-store fiber and every complete matrix entry. -/
 lemma contextUnion_splitState_finiteSum {I : Type} [Fintype I]

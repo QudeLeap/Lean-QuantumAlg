@@ -98,13 +98,13 @@ lemma remainderToggleProgram_apply_encoded_ket (width : Nat) (positive : 1 ≤ w
   simp only [conjunctionStep, predicateFlip, selected]
   simp only [remainderToggleStep, predicateFlip]
   by_cases enabled : remainderEnabled width signed state = true
-  · rw [if_pos enabled, if_pos enabled]
+  · rw [ite_eq_left enabled, ite_eq_left enabled]
     have commute := ArithmeticGeometry.remainderStep_control_flip width positive state
     change ArithmeticGeometry.remainderStep width positive ((flag width 4).flip state) =
       (flag width 4).flip prepared at commute
     rw [← commute]
     exact restore_prepared width positive environment ((flag width 4).flip state)
-  · rw [if_neg enabled, if_neg enabled]
+  · rw [ite_eq_right enabled, ite_eq_right enabled]
     exact restore_prepared width positive environment state
 
 /-- The complete physical pool is restored after the same actual paid predicate. -/

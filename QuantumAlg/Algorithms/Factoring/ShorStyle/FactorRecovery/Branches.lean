@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Reduction
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Guard.Execution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Execution
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Real stored-order and early-factor branch execution
@@ -44,12 +45,21 @@ def checkedArmStep (source : Input N) (cells : Cells ctx N)
 /-- Select the genuine guard branch with the actual bit read from its incoming store. -/
 def guardChoiceStep (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) (store : Store ctx) :
-    Store ctx × (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).Path :=
-  let value := store.read (activeRead cells)
-  let selected := checkedArmStep (model := model) source cells output value store
-  (selected.1, ⟨value, selected.2⟩)
+    Store ctx × (guardChoice (model := model) source cells output).Path :=
+  Circuit.ifBitStoreRecord (activeRead cells) (reduce (model := model) source cells output)
+    (BitWord.instruction (execution := model) (packOutputOp cells output))
+    (reduceStep (model := model) source cells output)
+    (BitWord.instructionStep (execution := model) (packOutputOp cells output)) store
+
+/-- The selected guard arm gives the same complete output Store. -/
+lemma guardChoiceStep_store (source : Input N) (cells : Cells ctx N)
+    (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) (store : Store ctx) :
+    (guardChoiceStep (model := model) source cells output store).1 =
+      (checkedArmStep (model := model) source cells output (store.read (activeRead cells)) store).1
+        := by
+  unfold guardChoiceStep Circuit.ifBitStoreRecord
+  cases store.read (activeRead cells) with
+  | bit value => cases value <;> rfl
 
 /-- The five actual guard writes precede their actual stored-bit branch. -/
 def checkedStep (source : Input N) (cells : Cells ctx N)
@@ -71,28 +81,19 @@ private lemma guardChoice_execute (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (Reference : Register) {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
-    (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).execute
-          environment Reference state =
+    (guardChoice (model := model) source cells output).execute environment Reference state =
       state.mapClassical (fun entry => ((guardChoiceStep (model := model) source cells output
           entry.1).1,
         (entry.2.1, (entry.2.2, (guardChoiceStep (model := model) source cells output
-            entry.1).2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment) (activeRead cells)
-    (fun value => if value.toBool then reduce (model := model) source cells output
-      else BitWord.instruction (execution := model) (packOutputOp cells output))
-    (fun value entry =>
-      let actual := checkedArmStep (model := model) source cells output value entry.1
-      ((actual.1, entry.2), actual.2)) ?_ Reference state).trans ?_
-  · intro value reference history _ initial
-    cases value with
-    | bit value =>
-      cases value
-      · exact BitWord.bitWord_instruction_execute
-          (environment := environment) (packOutputOp cells output) initial
-      · exact reduce_execute source cells output reference initial
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
+            entry.1).2)))) :=
+  Circuit.execute_ifBitStoreRecord (activeRead cells) (reduce (model := model) source cells output)
+    (BitWord.instruction (execution := model) (packOutputOp cells output)) environment
+    (reduceStep (model := model) source cells output)
+    (BitWord.instructionStep (execution := model) (packOutputOp cells output))
+    (fun reference {_} _ current => reduce_execute source cells output reference current)
+    (fun _ {_} _ current => BitWord.bitWord_instruction_execute
+      (environment := environment) (packOutputOp cells output) current)
+    Reference state
 
 /-- The actual guard and reduction branch preserve every full quantum-reference block. -/
 lemma checked_execute (source : Input N) (cells : Cells ctx N)
@@ -125,9 +126,22 @@ def dispatchStep (source : Input N) (parameter : CInputRef ctx (ParameterShape (
     (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (store : Store ctx) : Store ctx × (dispatch (model := model) source parameter cells
         output).Path :=
-  let value := store.read (.first (.second parameter))
-  let selected := dispatchArmStep (model := model) source parameter cells output value store
-  (selected.1, ⟨value, selected.2⟩)
+  Circuit.ifBitStoreRecord (.first (.second parameter))
+    (BitWord.instruction (execution := model) (packEarlyOp parameter output))
+    (checkedOrder (model := model) source cells output)
+    (BitWord.instructionStep (execution := model) (packEarlyOp parameter output))
+    (checkedStep (model := model) source cells output) store
+
+/-- The selected dispatch arm gives the same complete output Store. -/
+lemma dispatchStep_store (source : Input N)
+    (parameter : CInputRef ctx (ParameterShape (modulusBits N))) (cells : Cells ctx N)
+    (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) (store : Store ctx) :
+    (dispatchStep (model := model) source parameter cells output store).1 =
+      (dispatchArmStep (model := model) source parameter cells output
+        (store.read (.first (.second parameter))) store).1 := by
+  unfold dispatchStep Circuit.ifBitStoreRecord
+  cases store.read (.first (.second parameter)) with
+  | bit value => cases value <;> rfl
 
 /-- The real sampler flag selects the original priority branch on full CQ blocks. -/
 lemma dispatch_execute (source : Input N)
@@ -139,23 +153,16 @@ lemma dispatch_execute (source : Input N)
       state.mapClassical (fun entry => ((dispatchStep (model := model) source parameter cells
           output entry.1).1,
         (entry.2.1, (entry.2.2, (dispatchStep (model := model) source parameter cells output
-            entry.1).2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (.first (.second parameter))
-    (fun value => if value.toBool then
-      BitWord.instruction (execution := model) (packEarlyOp parameter output)
-      else checkedOrder (model := model) source cells output)
-    (fun value entry =>
-      let actual := dispatchArmStep (model := model) source parameter cells output value entry.1
-      ((actual.1, entry.2), actual.2)) ?_ Reference state).trans ?_
-  · intro value reference history _ initial
-    cases value with
-    | bit value =>
-      cases value
-      · exact checked_execute source cells output reference initial
-      · exact BitWord.bitWord_instruction_execute
-          (environment := environment) (packEarlyOp parameter output) initial
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
+            entry.1).2)))) :=
+  Circuit.execute_ifBitStoreRecord (.first (.second parameter))
+    (BitWord.instruction (execution := model) (packEarlyOp parameter output))
+    (checkedOrder (model := model) source cells output) environment
+    (BitWord.instructionStep (execution := model) (packEarlyOp parameter output))
+    (checkedStep (model := model) source cells output)
+    (fun _ {_} _ current => BitWord.bitWord_instruction_execute
+      (environment := environment) (packEarlyOp parameter output) current)
+    (fun reference {_} _ current => checked_execute source cells output reference current)
+    Reference state
 
 end
 

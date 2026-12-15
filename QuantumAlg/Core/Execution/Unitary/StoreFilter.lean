@@ -72,8 +72,8 @@ lemma unitary_store_filter {ctx : RuntimeCtx .quantum}
       apply Finset.sum_congr rfl
       intro original _
       by_cases present : predicate original.1
-      · simp only [part, ExecutionState.filterClassical_block, present, if_true]
-      · simp only [part, ExecutionState.filterClassical_block, present, if_false,
+      · simp only [part, ExecutionState.filterClassical_block, present, ite_true]
+      · simp only [part, ExecutionState.filterClassical_block, present, ite_false,
           DensityOperator.applyUnitary_matrix, DensityOperator.zero_matrix,
           Matrix.mul_zero, Matrix.zero_mul]
     _ = _ := ExecutionState.executionState_sum_unitaryBlocks part operator

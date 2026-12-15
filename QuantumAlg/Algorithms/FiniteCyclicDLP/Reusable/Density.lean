@@ -118,7 +118,7 @@ private lemma seeded_of_pure {ctx : RuntimeCtx .quantum} {Reference : Register}
     (state.block entry).marginalLeft.mass • (DensityOperator.ofPure
       (NormalizedVector.ket seed)).matrix at block
   rw [block, Matrix.smul_apply, DensityOperator.ofPure_matrix]
-  simp only [NormalizedVector.ket_apply, if_neg different, zero_mul, smul_zero]
+  simp only [NormalizedVector.ket_apply, ite_eq_right different, zero_mul, smul_zero]
 
 /-- Reset establishes the next seed in every complete actual store-reference block. -/
 private lemma reusableDLP_reset_seeded (P : KnownOrderProblem G) (count : Nat)

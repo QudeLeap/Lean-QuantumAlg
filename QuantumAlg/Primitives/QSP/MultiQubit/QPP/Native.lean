@@ -119,7 +119,7 @@ public lemma oracle_binaryMatrix_odd {n : Nat} (U : UnitaryOperator (Qubits n))
     {index : Nat} (odd : index % 2 ≠ 0) :
     ((oracle n index).binaryMatrix (QPPOracle.interpretation U))
       = UnitaryOperator.controlledQubits U := by
-  simp only [oracle, if_neg odd, QPPOracle.circuit_forward_binaryMatrix]
+  simp only [oracle, ite_eq_right odd, QPPOracle.circuit_forward_binaryMatrix]
 
 /-- The full oracle call emits one controlled-query event in either branch. -/
 public lemma oracle_eventCost (n : Nat)

@@ -111,7 +111,7 @@ lemma qudTensorFT_mul_lambda0 [NeZero d] :
     · have hL : quraLambda0 d b s = 0 := by
         simp only [quraLambda0]
         dsimp
-        rw [if_neg h1]
+        rw [ite_eq_right h1]
         simp
       change (FT[d] a.1 b.1 * FT[d] a.2.1 b.2.1 * (if a.2.2 = b.2.2 then 1 else 0)) *
         quraLambda0 d b s = 0
@@ -214,10 +214,10 @@ lemma encoder_conjTranspose_lambda0_entry [NeZero d] (U : Matrix (Fin d) (Fin d)
           apply Finset.sum_congr rfl
           intro j2 hj2
           rw [Finset.sum_eq_single a.2.2]
-          · rw [if_pos rfl]
+          · rw [ite_eq_left rfl]
             simp
           · intro t ht hne
-            rw [if_neg (fun hh => hne hh.symm)]
+            rw [ite_eq_right (fun hh => hne hh.symm)]
             simp
           · intro h
             exact False.elim (h (Finset.mem_univ a.2.2))

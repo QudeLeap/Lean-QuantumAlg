@@ -39,10 +39,10 @@ lemma computeCarryGates_step (layout : Layout encoding width) (wide : 2 ≤ widt
   dsimp only
   unfold computeCarryGates
   by_cases first : index.val = 0
-  · rw [if_pos first, if_pos first]
+  · rw [ite_eq_left first, ite_eq_left first]
     cases bit : constant.getLsbD index.val <;>
       simp [stepList, step, toffoliStep]
-  · rw [if_neg first, if_neg first]
+  · rw [ite_eq_right first, ite_eq_right first]
     dsimp only [carryHelper]
     rw [affineToffoliGates_step layout.control _ _ _
       (layout.control_target_ne _) (layout.control_clean_ne _)
@@ -61,7 +61,7 @@ lemma extractCarryGates_step (layout : Layout encoding width)
         (layout.dirty output).flip ((layout.target source).flip state)
       else state := by
   dsimp only
-  rw [extractCarryGates, dif_pos positive]
+  rw [extractCarryGates, dite_eq_left positive]
   change cnotStep (layout.carryHelper index.val) _
     (cnotStep (layout.carryHelper index.val) _ state) = _
   cases incoming : (layout.carryHelper index.val).get state <;>
@@ -72,7 +72,7 @@ lemma extractCarryGates_step (layout : Layout encoding width)
 lemma extractCarryGates_step_zero (layout : Layout encoding width)
     (index : Fin (width - 1)) (first : index.val = 0) (state : Data) :
     stepList (layout.extractCarryGates index) state = state := by
-  rw [extractCarryGates, dif_neg (by omega : ¬ 0 < index.val)]
+  rw [extractCarryGates, dite_eq_right (by omega : ¬ 0 < index.val)]
   rfl
 
 /-- The final actual CNOT completes the affine majority carry by xoring the selected offset. -/

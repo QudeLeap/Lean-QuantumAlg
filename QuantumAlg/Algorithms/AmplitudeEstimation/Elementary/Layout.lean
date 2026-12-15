@@ -36,11 +36,11 @@ noncomputable section
 
 lemma helperWidth_eq_zero_of_two_le {t n : Nat} (wide : 2 ≤ t) : helperWidth t n = 0 := by
   unfold helperWidth
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 lemma helperWidth_eq_zero_of_small {t n : Nat} (small : n ≤ 2) : helperWidth t n = 0 := by
   unfold helperWidth
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- The original admitted parameter domain never allocates an additional system. -/
 lemma selected_helperWidth_eq_zero {eps η : Real} (n : Nat)
@@ -73,9 +73,9 @@ lemma controlWire_ne_workWire {t : Nat} (n : Nat) (stage : Fin t) (large : 3 ≤
   intro same
   have values := congrArg (fun wire : Fin (phaseWidth t n) => wire.val) same
   by_cases first : (controlWire n stage).val = 0
-  · simp only [workWire, first, if_true] at values
+  · simp only [workWire, first, ite_true] at values
     omega
-  · simp only [workWire, first, if_false] at values
+  · simp only [workWire, first, ite_false] at values
 
 /-- The extended power-stage label names the same physical control, not a new phase bit. -/
 def extendedStage {t : Nat} (n : Nat) (stage : Fin t) : Fin (phaseWidth t n) :=

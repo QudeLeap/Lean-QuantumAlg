@@ -63,7 +63,7 @@ def controlledSCircuit (oracles : OracleModel) : CliffordCircuit oracles 2 := bl
 
 -- Normalize bit permutations only after a finite index has been instantiated.
 local macro "phaseScalar" : tactic =>
-  `(tactic| norm_num [Nat.shiftRight_eq_div_pow, Matrix.submatrix_apply,
+  `(tactic| norm_num [Fin.ext_iff, Nat.shiftRight_eq_div_pow, Matrix.submatrix_apply,
     QubitPrimitive.perm, WireAddress.cnotPerm, WireAddress.toffoliPerm,
     WireAddress.cnotMap, WireAddress.toffoliMap, WireAddress.flipBit,
     WireAddress.bitIndex, prodEquiv, finProdFinEquiv, Fin.divNat, Fin.modNat,

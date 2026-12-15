@@ -103,9 +103,9 @@ lemma nativePower_bit_read_output (base : CInputRef ctx (.unsignedWord width))
   cases sampled : store.read bit with
   | bit value =>
       cases value
-      · simpa only [CShape.Value.toBool, Bool.false_eq_true, if_false, bitValue]
+      · simpa only [CShape.Value.toBool, Bool.false_eq_true, ite_false, bitValue]
           using squaredResult
-      · simp only [CShape.Value.toBool, if_true, bitValue]
+      · simp only [CShape.Value.toBool, ite_true, bitValue]
         rw [nativePower_scopedMultiply_result, squaredResult, baseSame, modulusSame]
 
 /-- The complete finite fold preserves every structural read outside its accumulator. -/

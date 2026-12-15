@@ -9,12 +9,12 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Resources
 
 /-!
-# Original uniform bounds for actual signed reduction
+# Uniform resource bounds for signed reduction
 
-The independent envelope retains the original syntax maximum at each of the
-two branch sites. Actual native counts, durations and complete live-space
-peaks satisfy these bounds. The execution-dependent equalities remain in the
-resource owner; no worst-case bound is promoted to an exact execution cost.
+The independent bound takes a maximum over both alternatives at each branch site.
+Native event counts, durations and complete live-space peaks satisfy these bounds.
+`Native.Resources` supplies execution-dependent equalities; a worst-case bound is
+not asserted to be an exact execution cost.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.NumberTheory.Checked.SignedReduction.Native

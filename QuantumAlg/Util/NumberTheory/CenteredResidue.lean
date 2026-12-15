@@ -158,9 +158,9 @@ lemma centeredWindowCode_lt {modulus radius value : Nat}
     simpa [centeredModDistance, min_lt_iff] using hwindow
   unfold centeredWindowCode
   by_cases hlower : value % modulus < radius
-  · rw [if_pos hlower]
+  · rw [ite_eq_left hlower]
     omega
-  · rw [if_neg hlower]
+  · rw [ite_eq_right hlower]
     omega
 
 /-- The two-half encoding is injective on the open centered window. -/
@@ -178,20 +178,20 @@ lemma centeredWindowCode_injectiveOn {modulus radius : Nat} :
   unfold centeredWindowCode at heq
   rw [hleftMod, hrightMod] at heq
   by_cases hleftLower : left < radius
-  · rw [if_pos hleftLower] at heq
+  · rw [ite_eq_left hleftLower] at heq
     by_cases hrightLower : right < radius
-    · simpa [if_pos hrightLower] using heq
-    · rw [if_neg hrightLower] at heq
+    · simpa [ite_eq_left hrightLower] using heq
+    · rw [ite_eq_right hrightLower] at heq
       have hrightComplementPos : 0 < modulus - right :=
         Nat.sub_pos_of_lt hright.1
       omega
-  · rw [if_neg hleftLower] at heq
+  · rw [ite_eq_right hleftLower] at heq
     by_cases hrightLower : right < radius
-    · rw [if_pos hrightLower] at heq
+    · rw [ite_eq_left hrightLower] at heq
       have hleftComplementPos : 0 < modulus - left :=
         Nat.sub_pos_of_lt hleft.1
       omega
-    · rw [if_neg hrightLower] at heq
+    · rw [ite_eq_right hrightLower] at heq
       have hleftCancel : modulus - left + left = modulus :=
         Nat.sub_add_cancel (Nat.le_of_lt hleft.1)
       have hrightCancel : modulus - right + right = modulus :=
@@ -391,7 +391,7 @@ lemma centeredResidue_eq_natCast_of_modEq {modulus value residue : Nat}
     (hmod : value ≡ residue [MOD modulus]) :
     centeredResidue modulus value = residue := by
   unfold centeredResidue
-  rw [Nat.mod_eq_of_modEq hmod hresidueLt, if_pos hhalf]
+  rw [Nat.mod_eq_of_modEq hmod hresidueLt, ite_eq_left hhalf]
 
 /-- A residue in the upper half of the canonical interval is represented by
 subtracting the modulus. -/
@@ -401,7 +401,7 @@ lemma centeredResidue_eq_sub_of_modEq {modulus value residue : Nat}
     (hmod : value ≡ residue [MOD modulus]) :
     centeredResidue modulus value = (residue : Int) - modulus := by
   unfold centeredResidue
-  rw [Nat.mod_eq_of_modEq hmod hresidueLt, if_neg (Nat.not_le_of_gt hhalf)]
+  rw [Nat.mod_eq_of_modEq hmod hresidueLt, ite_eq_right (Nat.not_le_of_gt hhalf)]
 
 /-- Outside the central quarter of a circle of size `4 * width`, translation
 by the half-period lands inside that quarter.  Endpoints are included in the
@@ -608,9 +608,9 @@ lemma natAbs_centeredResidue {modulus value : Nat}
       else (residue : Int) - modulus).natAbs =
     min residue (modulus - residue)
   by_cases hhalf : 2 * residue ≤ modulus
-  · rw [if_pos hhalf, Int.natAbs_natCast, Nat.min_eq_left]
+  · rw [ite_eq_left hhalf, Int.natAbs_natCast, Nat.min_eq_left]
     omega
-  · rw [if_neg hhalf, Nat.min_eq_right]
+  · rw [ite_eq_right hhalf, Nat.min_eq_right]
     · exact Int.natAbs_natCast_sub_natCast_of_le hresidueLe
     · omega
 
@@ -637,9 +637,9 @@ lemma centeredResidue_modEq (modulus value : Nat) :
     (if 2 * residue ≤ modulus then (residue : Int)
       else (residue : Int) - modulus) value
   by_cases hhalf : 2 * residue ≤ modulus
-  · rw [if_pos hhalf]
+  · rw [ite_eq_left hhalf]
     exact hresidue
-  · rw [if_neg hhalf]
+  · rw [ite_eq_right hhalf]
     simpa using hresidue.sub hmodulusZero
 
 /-- The signed centered residue has least absolute value among all integer

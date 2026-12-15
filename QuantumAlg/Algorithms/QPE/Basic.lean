@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import QuantumAlg.Core.Base.Gate.Unitary
 public import QuantumAlg.Core.Base.State.Basic
 public import QuantumAlg.Core.Base.State.Normalized

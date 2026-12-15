@@ -35,7 +35,7 @@ lemma word_get (width length : Nat) (fits : length ≤ ScanMetadata.addressWidth
   have sourceIndex : ScanMetadata.addressWidth width - (length - position.val) =
       ScanMetadata.addressWidth width - length + position.val := by omega
   cases prefixWord <;>
-    simp only [word, value, Bool.false_eq_true, if_false, if_true, index,
+    simp only [word, value, Bool.false_eq_true, ite_false, ite_true, index,
       addressBit_get, prefixBit_get, BitVec.getMsbD_extractLsb', Nat.zero_add, within,
       sourceWithin, sourceIndex, decide_true, Bool.true_and]
 

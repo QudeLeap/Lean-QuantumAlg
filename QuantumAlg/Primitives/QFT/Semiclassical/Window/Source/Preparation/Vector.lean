@@ -87,14 +87,14 @@ private lemma selectedZeroInput_ket (ports : Ports ctx totalBits active)
   rw [selectedZeroInput_apply, NormalizedVector.ket_apply]
   by_cases same : row = basis
   · subst row
-    simp only [physicalZero, sourceZero, if_true]
-  · rw [if_neg same]
+    simp only [physicalZero, sourceZero, ite_true]
+  · rw [ite_eq_right same]
     by_cases bank : (bankCoordinates ports.wires ports.qubits row.1).1 =
         Partner.zeroBits active
-    · rw [if_pos bank]
+    · rw [ite_eq_left bank]
       by_cases source : (partition row.2.1).1 = 0
-      · rw [if_pos source]
-        apply if_neg
+      · rw [ite_eq_left source]
+        apply ite_eq_right
         intro saved
         apply same
         apply Prod.ext
@@ -105,8 +105,8 @@ private lemma selectedZeroInput_ket (ports : Ports ctx totalBits active)
             exact Prod.ext (source.trans sourceZero.symm)
               (congrArg (fun value => value.2.1) saved)
           · exact congrArg (fun value => value.2.2) saved
-      · rw [if_neg source]
-    · rw [if_neg bank]
+      · rw [ite_eq_right source]
+    · rw [ite_eq_right bank]
 
 private lemma referencePreparation_entry
     (partition : S.Index ≃ (Qubits active).Index × Rest.Index) (Reference : Register)
@@ -156,11 +156,11 @@ lemma window_source_referencePreparation_zero (ports : Ports ctx totalBits activ
               · rw [selectedZeroInput_apply]
                 by_cases bank : (bankCoordinates ports.wires ports.qubits column.1).1 =
                     Partner.zeroBits active
-                · rw [if_pos bank, if_neg zero, mul_zero]
-                · rw [if_neg bank, mul_zero]
-            · simp only [if_neg reference, mul_zero, zero_mul]
-          · simp only [if_neg remainder, mul_zero, zero_mul]
-        · simp only [if_neg physical, zero_mul]
+                · rw [ite_eq_left bank, ite_eq_right zero, mul_zero]
+                · rw [ite_eq_right bank, mul_zero]
+            · simp only [ite_eq_right reference, mul_zero, zero_mul]
+          · simp only [ite_eq_right remainder, mul_zero, zero_mul]
+        · simp only [ite_eq_right physical, zero_mul]
       · simp
     _ = _ := by
       rw [referencePreparation_entry, targetSource,
@@ -175,7 +175,7 @@ lemma window_source_referencePreparation_zero (ports : Ports ctx totalBits activ
               saved ((bankCoordinates ports.wires ports.qubits row.1).2,
                 ((partition target.2.1).2, row.2.2)) else 0) else 0) = _
       rw [targetSource]
-      simp only [if_true, one_mul, mul_one]
+      simp only [ite_true, one_mul, mul_one]
       change invSqrt2 ^ active *
           (if (bankCoordinates ports.wires ports.qubits row.1).1 =
               Partner.zeroBits active then

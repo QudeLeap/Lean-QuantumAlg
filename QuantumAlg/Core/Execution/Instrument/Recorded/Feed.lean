@@ -27,8 +27,6 @@ open scoped BigOperators
 
 attribute [local instance] Classical.decEq
 
-attribute [local instance] Classical.propDecidable
-
 variable {gates : GateModel} {oracles : OracleModel}
   {ctx : RuntimeCtx .quantum} {operations : ClassicalOpModel}
   {services : ClassicalOracleModel} {FirstOutcome LastOutcome : Type}
@@ -70,17 +68,29 @@ lemma recorded_feed_blocks (head : Instrument first FirstOutcome environment)
                 (recordedFeedOperator head tail Reference feed (original.1, original.2.1)
                   firstOutcome lastOutcome).conjTranspose
           else 0 := by
-  exact feed_composed_retained_blocks state (first.execute environment Reference state)
+  refine feed_composed_retained_blocks
+    (Original := Store ctx × (services.HiddenState × History))
+    (Intermediate := Store ctx × (services.HiddenState × (History × first.Path)))
+    (Result := Store ctx × (services.HiddenState × ((History × first.Path) × last.Path)))
+    (R := ctx.register.prod Reference) state (first.execute environment Reference state)
     (fun incoming => last.execute environment Reference incoming)
     (retainedRecord (services := services) head.record)
     (sourceFullRetainedRecord tail.record)
     (fun original outcome => referenceLift Reference (head.operator original.1 outcome))
     (fun middle outcome => referenceLift Reference
       (tail.operator (middle.1, middle.2.1) outcome))
-    (fun selected => (head.blocks Reference state selected).trans
-      (sum_condition_decisions _ _ _ _))
-    (fun incoming selected => (tail.blocks Reference incoming selected).trans
-      (sum_condition_decisions _ _ _ _)) feed result
+    ?_ ?_ feed result
+  · intro selected
+    exact head.blocks Reference state selected
+  · intro incoming selected
+    refine (tail.blocks Reference incoming selected).trans ?_
+    apply Finset.sum_congr rfl
+    intro original _
+    apply Finset.sum_congr rfl
+    intro outcome _
+    by_cases chosen : sourceFullRetainedRecord tail.record original outcome = selected
+    · simp only [ite_eq_left chosen]
+    · simp only [ite_eq_right chosen]
 
 /-- The mathematical feed remains between the two actual retained operator actions. -/
 lemma recordedFeedOperator_applyVec

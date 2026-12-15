@@ -104,9 +104,9 @@ lemma wordHadamard_projected_ket (physical : QubitLayout encoding.width) (oracle
   rw [wordHadamard_entry]
   by_cases same : row = result
   · subst row
-    simp only [if_true, complement, PiLp.smul_apply, smul_eq_mul,
+    simp only [ite_true, complement, PiLp.smul_apply, smul_eq_mul,
       NormalizedVector.ket_apply, mul_one]
-  · simp only [PiLp.smul_apply, smul_eq_mul, NormalizedVector.ket_apply, same, if_false,
+  · simp only [PiLp.smul_apply, smul_eq_mul, NormalizedVector.ket_apply, same, ite_false,
       mul_zero]
     split_ifs with selected unchanged
     · exact False.elim (same (wordBasis_eq_of_coordinates physical target distinct row result

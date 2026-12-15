@@ -293,7 +293,7 @@ lemma packBatchResult_supported_property
       intro equality
       exact different equality.symm
     rw [ExecutionState.mapClassical_block_mass] at observedPositive
-    simp only [opposite, if_false, Finset.sum_const_zero, lt_self_iff_false]
+    simp only [opposite, ite_false, Finset.sum_const_zero, lt_self_iff_false]
       at observedPositive
   simpa only [observe, output, check, decide_eq_true_eq] using checked
 

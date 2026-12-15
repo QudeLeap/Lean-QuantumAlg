@@ -186,14 +186,14 @@ private lemma initial_pure_sum_two {Original First Last Result : Type}
     intro first _
     apply Finset.sum_congr rfl
     intro last _
-    simp only [ExecutionState.ofValue_block, if_true]
+    simp only [ExecutionState.ofValue_block, ite_true]
     exact weighted_sandwich_pure _ _ vector
   · intro other _ different
     apply Finset.sum_eq_zero
     intro first _
     apply Finset.sum_eq_zero
     intro last _
-    simp only [ExecutionState.ofValue_block, if_neg different, DensityOperator.zero_matrix,
+    simp only [ExecutionState.ofValue_block, ite_eq_right different, DensityOperator.zero_matrix,
       Matrix.mul_zero, Matrix.zero_mul, Matrix.trace_zero, Complex.zero_re]
   · intro absent
     exact (absent (Finset.mem_univ _)).elim

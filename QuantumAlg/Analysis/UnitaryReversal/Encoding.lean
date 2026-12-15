@@ -344,7 +344,7 @@ lemma x_inv_z_inv_uxz_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ)
   simp [Matrix.mul_apply, clockMatrix_inv_pow_apply, shiftMatrix_inv_pow_apply_add,
     clockMatrix_pow_apply, Fin.val_add]
   rw [Finset.sum_eq_single (s - r)]
-  · rw [if_pos (fin_sub_add_cancel s r).symm]
+  · rw [ite_eq_left (fin_sub_add_cancel s r).symm]
     -- phases: (ω^{t((m+r)%d)})⁻¹ · U (m+r) (s−r) · ω^{s·t} with s·t vs t·s
     have hphase1 : (clockRoot d ^ (((m.val + r.val) % d) * t.val))⁻¹ =
         (clockRoot d ^ (t.val * ((m.val + r.val) % d)))⁻¹ := by
@@ -357,7 +357,7 @@ lemma x_inv_z_inv_uxz_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ)
     rw [hphase1, hphase2]
     ring
   · intro x hx hne
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hxr
     apply hne
     apply Fin.ext
@@ -634,14 +634,14 @@ lemma dual_sum_entry [NeZero d] (hd : d ≠ 0) (U : Matrix (Fin d) (Fin d) ℂ)
         (U.map (starRingEnd ℂ)) (m - dualK0 d m r s) (s + dualK0 d m r s)) := by
     rw [Finset.sum_eq_single (dualK0 d m r s)]
     · have hz := dual_k0_e_zero m r s
-      rw [if_pos (by simpa using hz)]
+      rw [ite_eq_left (by simpa using hz)]
       ring
     · intro k hk hne
       have hz : (m.val + 3 * d - r.val - s.val - k.val) % d ≠ 0 := by
         intro h
         apply hne
         exact dual_k0_e_eq m r s k h
-      rw [if_neg (by simpa using hz)]
+      rw [ite_eq_right (by simpa using hz)]
       ring
     · intro h
       exact False.elim (h (Finset.mem_univ (dualK0 d m r s)))
@@ -856,12 +856,12 @@ lemma D_dag_lambda0 [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) :
         if a.1 = 0 ∧ a.2.1 = 0 then star (U s a.2.2) else 0 := by
       by_cases h : 0 = a.1 ∧ 0 = a.2.1
       · have h' : a.1 = 0 ∧ a.2.1 = 0 := ⟨h.1.symm, h.2.symm⟩
-        rw [if_pos h, if_pos h']
+        rw [ite_eq_left h, ite_eq_left h']
       · have h' : ¬(a.1 = 0 ∧ a.2.1 = 0) := by
           intro hh
           apply h
           exact ⟨hh.1.symm, hh.2.symm⟩
-        rw [if_neg h, if_neg h']
+        rw [ite_eq_right h, ite_eq_right h']
         simp
     rw [hstar]
     rw [← Matrix.conjTranspose_apply]

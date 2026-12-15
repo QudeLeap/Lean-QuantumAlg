@@ -38,8 +38,8 @@ private lemma unrotated_low {coefficientWidth remainderWidth length : Nat}
   simp only [BitVec.getLsbD_setWidth, bitWithin, decide_true, Bool.true_and,
     WordPacking.packWork2, BitVec.getLsbD_append]
   by_cases inRemainder : bit < remainderWidth
-  · rw [if_pos inRemainder]
-  · rw [if_neg inRemainder, BitVec.getLsbD_reverse,
+  · rw [ite_eq_left inRemainder]
+  · rw [ite_eq_right inRemainder, BitVec.getLsbD_reverse,
       BitVec.getMsbD_eq_getLsbD]
     have coefficientIndex : bit - remainderWidth < coefficientWidth := by omega
     have exponent : coefficientWidth + remainderWidth - length ≤
@@ -70,8 +70,8 @@ lemma rotated_read {coefficientWidth remainderWidth length : Nat}
       have afterShift : ¬shift + bit < shift := by omega
       simp only [WordRotation.packRotatedWork2, BitVec.getLsbD_extractLsb',
         bitWithin, decide_true, Bool.true_and, BitVec.getLsbD_rotateLeft,
-        Nat.mod_eq_of_lt shiftWithin, afterShift, decide_false, cond_false,
-        sourceWithin, Nat.add_sub_cancel_left, BitVec.getLsbD_setWidth]
+        Nat.mod_eq_of_lt shiftWithin, afterShift,
+        sourceWithin, Nat.add_sub_cancel_left, BitVec.getLsbD_setWidth, ite_false]
     _ = _ := low
 
 /-- The physical shift after the source's actual pre-subtraction right rotation. -/

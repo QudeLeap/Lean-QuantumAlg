@@ -34,17 +34,19 @@ private lemma combined_identity (before active : Nat)
   · by_cases current : rowCurrent = columnCurrent
     · have same : prodEquiv (rowFirst, rowCurrent) =
           prodEquiv (columnFirst, columnCurrent) := congrArg prodEquiv (Prod.ext first current)
-      simp only [Matrix.one_apply, if_pos same, if_pos first, if_pos current, mul_one]
+      simp only [Matrix.one_apply, ite_eq_left same, ite_eq_left first, ite_eq_left current,
+        mul_one]
     · have different : prodEquiv (rowFirst, rowCurrent) ≠
           prodEquiv (columnFirst, columnCurrent) := by
         intro same
         exact current (congrArg Prod.snd (prodEquiv.injective same))
-      simp only [Matrix.one_apply, if_neg different, if_pos first, if_neg current, mul_zero]
+      simp only [Matrix.one_apply, ite_eq_right different, ite_eq_left first, ite_eq_right current,
+        mul_zero]
   · have different : prodEquiv (rowFirst, rowCurrent) ≠
         prodEquiv (columnFirst, columnCurrent) := by
       intro same
       exact first (congrArg Prod.fst (prodEquiv.injective same))
-    simp only [Matrix.one_apply, if_neg different, if_neg first, zero_mul]
+    simp only [Matrix.one_apply, ite_eq_right different, ite_eq_right first, zero_mul]
 
 private lemma tail_entry (before active after : Nat)
     (row column : (Qubits (before + (active + after))).Index) :

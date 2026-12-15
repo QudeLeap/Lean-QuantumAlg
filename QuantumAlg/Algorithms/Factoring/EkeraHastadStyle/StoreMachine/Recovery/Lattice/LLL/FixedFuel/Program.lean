@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.FixedFuel.Program.Layout
 
 /-!
@@ -44,14 +45,24 @@ def firstAdvanceArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (stor
 
 /-- Read the actual first Lovasz bit to select the phase update. -/
 def firstAdvanceInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (.storage refs.first.lovasz.passes.toCStorageRef) (firstAdvanceArm refs)
+  .ifBit (.storage refs.first.lovasz.passes.toCStorageRef)
+    (firstAdvanceArm refs (.bit true)) (firstAdvanceArm refs (.bit false))
 
-/-- The actual observed first Lovasz bit is retained in the selected path. -/
+/-- The actual stored decision and the selected instruction path. -/
 def firstAdvanceStep (refs : Refs ctx width) (store : Store ctx) :
     Store ctx × (firstAdvanceInto refs).Path :=
-  let flag := store.read (.storage refs.first.lovasz.passes.toCStorageRef)
-  let selected := firstAdvanceArmStep refs flag store
-  (selected.1, ⟨flag, selected.2⟩)
+  Circuit.ifBitStoreRecord (.storage refs.first.lovasz.passes.toCStorageRef)
+    (firstAdvanceArm refs (.bit true)) (firstAdvanceArm refs (.bit false))
+    (firstAdvanceArmStep refs (.bit true)) (firstAdvanceArmStep refs (.bit false)) store
+
+/-- The fixed driver arm returns the same data-dependent store update. -/
+lemma firstAdvanceStep_store (refs : Refs ctx width) (store : Store ctx) :
+    (firstAdvanceStep refs store).1 =
+      (firstAdvanceArmStep refs
+        (store.read (.storage refs.first.lovasz.passes.toCStorageRef)) store).1 := by
+  rw [firstAdvanceStep, Circuit.ifBitStoreRecord_store]
+  cases store.read (.storage refs.first.lovasz.passes.toCStorageRef) with
+  | bit chosen => cases chosen <;> rfl
 
 /-- The actual second Lovasz result selects the original finish or restart write. -/
 def secondAdvanceArm (refs : Refs ctx width) : CShape.Value .bit → Circuit model ctx ctx
@@ -69,14 +80,24 @@ def secondAdvanceArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (sto
 
 /-- Read the actual second Lovasz bit to select the phase update. -/
 def secondAdvanceInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (.storage refs.second.branch.lovasz.passes.toCStorageRef) (secondAdvanceArm refs)
+  .ifBit (.storage refs.second.branch.lovasz.passes.toCStorageRef)
+    (secondAdvanceArm refs (.bit true)) (secondAdvanceArm refs (.bit false))
 
-/-- The actual observed second Lovasz bit is retained in the selected path. -/
+/-- The actual stored decision and the selected instruction path. -/
 def secondAdvanceStep (refs : Refs ctx width) (store : Store ctx) :
     Store ctx × (secondAdvanceInto refs).Path :=
-  let flag := store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef)
-  let selected := secondAdvanceArmStep refs flag store
-  (selected.1, ⟨flag, selected.2⟩)
+  Circuit.ifBitStoreRecord (.storage refs.second.branch.lovasz.passes.toCStorageRef)
+    (secondAdvanceArm refs (.bit true)) (secondAdvanceArm refs (.bit false))
+    (secondAdvanceArmStep refs (.bit true)) (secondAdvanceArmStep refs (.bit false)) store
+
+/-- The fixed driver arm returns the same data-dependent store update. -/
+lemma secondAdvanceStep_store (refs : Refs ctx width) (store : Store ctx) :
+    (secondAdvanceStep refs store).1 =
+      (secondAdvanceArmStep refs
+        (store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef)) store).1 := by
+  rw [secondAdvanceStep, Circuit.ifBitStoreRecord_store]
+  cases store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef) with
+  | bit chosen => cases chosen <;> rfl
 
 /-- The actual first phase update feeds a complete Gram refresh. -/
 def firstTailInto (refs : Refs ctx width) : Circuit model ctx ctx :=
@@ -141,14 +162,24 @@ def nonDoneArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (store : S
 
 /-- A nonterminal iteration selects a pair using the actual stored phase. -/
 def nonDoneStepInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (phaseInput refs.machine.secondPhase) (nonDoneArm refs)
+  .ifBit (phaseInput refs.machine.secondPhase)
+    (nonDoneArm refs (.bit true)) (nonDoneArm refs (.bit false))
 
-/-- Actual phase observation and selected pair execution. -/
+/-- The actual stored decision and the selected instruction path. -/
 def nonDoneStep (refs : Refs ctx width) (store : Store ctx) :
     Store ctx × (nonDoneStepInto refs).Path :=
-  let flag := store.read (phaseInput refs.machine.secondPhase)
-  let selected := nonDoneArmStep refs flag store
-  (selected.1, ⟨flag, selected.2⟩)
+  Circuit.ifBitStoreRecord (phaseInput refs.machine.secondPhase)
+    (nonDoneArm refs (.bit true)) (nonDoneArm refs (.bit false))
+    (nonDoneArmStep refs (.bit true)) (nonDoneArmStep refs (.bit false)) store
+
+/-- The fixed driver arm returns the same data-dependent store update. -/
+lemma nonDoneStep_store (refs : Refs ctx width) (store : Store ctx) :
+    (nonDoneStep refs store).1 =
+      (nonDoneArmStep refs
+        (store.read (phaseInput refs.machine.secondPhase)) store).1 := by
+  rw [nonDoneStep, Circuit.ifBitStoreRecord_store]
+  cases store.read (phaseInput refs.machine.secondPhase) with
+  | bit chosen => cases chosen <;> rfl
 
 /-- The actual terminal bit chooses identity or the original nonterminal driver. -/
 def stepArm (refs : Refs ctx width) : CShape.Value .bit → Circuit model ctx ctx
@@ -164,13 +195,24 @@ def stepArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (store : Stor
 
 /-- One actual iteration reads the terminal bit before the pair-selection bit. -/
 def stepInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (phaseInput refs.machine.done) (stepArm refs)
+  .ifBit (phaseInput refs.machine.done)
+    (stepArm refs (.bit true)) (stepArm refs (.bit false))
 
-/-- Both actual driver decisions are retained together with the selected instruction path. -/
-def step (refs : Refs ctx width) (store : Store ctx) : Store ctx × (stepInto refs).Path :=
-  let flag := store.read (phaseInput refs.machine.done)
-  let selected := stepArmStep refs flag store
-  (selected.1, ⟨flag, selected.2⟩)
+/-- The actual stored decision and the selected instruction path. -/
+def step (refs : Refs ctx width) (store : Store ctx) :
+    Store ctx × (stepInto refs).Path :=
+  Circuit.ifBitStoreRecord (phaseInput refs.machine.done)
+    (stepArm refs (.bit true)) (stepArm refs (.bit false))
+    (stepArmStep refs (.bit true)) (stepArmStep refs (.bit false)) store
+
+/-- The fixed driver arm returns the same data-dependent store update. -/
+lemma step_store (refs : Refs ctx width) (store : Store ctx) :
+    (step refs store).1 =
+      (stepArmStep refs
+        (store.read (phaseInput refs.machine.done)) store).1 := by
+  rw [step, Circuit.ifBitStoreRecord_store]
+  cases store.read (phaseInput refs.machine.done) with
+  | bit chosen => cases chosen <;> rfl
 
 /-- Fixed-fuel iteration of the actual classical-conditional circuit. -/
 def fixedFuelInto (fuel : Nat) (refs : Refs ctx width) : Circuit model ctx ctx :=

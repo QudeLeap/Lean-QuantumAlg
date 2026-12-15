@@ -14,6 +14,7 @@ import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
 import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Resources
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Depth
+import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete native general order-finding event and depth limits
@@ -40,16 +41,46 @@ public def depthBudget (t width : Nat) : Nat :=
   Sampling.Native.depthBudget t width +
     ClassicalRoutines.OrderRecovery.Native.unitDepthBound width t
 
+private lemma sequence_events {model : ExecutionModel} {allowAllocation : Bool}
+    {pre mid post : RuntimeCtx model.kind}
+    (first : Circuit model pre mid allowAllocation)
+    (second : Circuit model mid post allowAllocation) (path : (first.seq second).Path) :
+    (first.seq second).resourcePool path =
+      first.resourcePool path.1 + second.resourcePool path.2 :=
+  ResourcePool.ofList_append (first.eventTrace path.1) (second.eventTrace path.2)
+
+private lemma sequence_depth {model : ExecutionModel} {allowAllocation : Bool}
+    {pre mid post : RuntimeCtx model.kind}
+    (first : Circuit model pre mid allowAllocation)
+    (second : Circuit model mid post allowAllocation)
+    (duration : Resource.Event model → Nat) (path : (first.seq second).Path) :
+    (first.seq second).depth duration path =
+      first.depth duration path.1 + second.depth duration path.2 :=
+  Circuit.depth_seq first second duration path.1 path.2
+
+private lemma recoveryStage_events {width : Nat}
+    (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (t : Nat)
+    (path : (recoveryStage spec t).Path) :
+    (recoveryStage spec t).resourcePool path = (recoveryCode spec t).resourcePool path.2 := by
+  unfold recoveryStage at path ⊢
+  rw [sequence_events]
+  exact zero_add _
+
+private lemma recoveryStage_depth {width : Nat}
+    (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (t : Nat)
+    (path : (recoveryStage spec t).Path) :
+    (recoveryStage spec t).depth (fun _ => 1) path =
+      (recoveryCode spec t).depth (fun _ => 1) path.2 := by
+  unfold recoveryStage at path ⊢
+  rw [sequence_depth]
+  exact Nat.zero_add _
+
 /-- Every executed path fits the independently specified selected-model event pool. -/
 lemma code_events_le {width : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (t : Nat) (path : (code spec t).Path) :
     (code spec t).resourcePool path ≤ eventBudget t width := by
-  change ResourcePool.ofList ((SourceNativeSampling.code t width).eventTrace path.1 ++
-    (recoveryCode spec t).eventTrace path.2.2) ≤ _
-  rw [ResourcePool.ofList_append]
-  change (SourceNativeSampling.code t width).resourcePool path.1 +
-    (recoveryCode spec t).resourcePool path.2.2 ≤ _
-  rw [SourceNativeSampling.events]
+  unfold code at path ⊢
+  rw [sequence_events, recoveryStage_events, SourceNativeSampling.events]
   exact add_le_add le_rfl
     (ClassicalRoutines.OrderRecovery.Native.nativeRecovery_into_pool_le
       (model := Sampling.Native.Framed.model t width)
@@ -61,9 +92,8 @@ lemma code_events_le {width : Nat}
 lemma code_depth_le {width : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (t : Nat) (path : (code spec t).Path) :
     (code spec t).depth (fun _ => 1) path ≤ depthBudget t width := by
-  change (SourceNativeSampling.code t width).depth (fun _ => 1) path.1 +
-    (0 + (recoveryCode spec t).depth (fun _ => 1) path.2.2) ≤ _
-  rw [Nat.zero_add, SourceNativeSampling.depth]
+  unfold code at path ⊢
+  rw [sequence_depth, recoveryStage_depth, SourceNativeSampling.depth]
   exact Nat.add_le_add_left
     (ClassicalRoutines.OrderRecovery.Native.nativeRecovery_into_unitDepth_le
       (model := Sampling.Native.Framed.model t width)

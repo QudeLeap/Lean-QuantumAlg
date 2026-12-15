@@ -50,12 +50,12 @@ lemma cleanLowGates_uncompute_top {length : Nat}
   rw [cleanLowGates_step layout constant state (by omega) clean,
     gates_top_factor layout constant positive state, ← lowerEquation]
   by_cases carry : layout.carryValues constant state (length + 1)
-  · rw [if_pos carry, if_pos carry,
+  · rw [ite_eq_left carry, ite_eq_left carry,
       cleanLowGates_reverse_flip_comm layout.lower (constant.setWidth length)
         (layout.output (Fin.last length)) (layout.control_output_ne _)
         (fun index => layout.source_output_ne index.castSucc _) excluded,
       stepList_reverse_stepList]
-  · rw [if_neg carry, if_neg carry, stepList_reverse_stepList]
+  · rw [ite_eq_right carry, ite_eq_right carry, stepList_reverse_stepList]
 
 end
 

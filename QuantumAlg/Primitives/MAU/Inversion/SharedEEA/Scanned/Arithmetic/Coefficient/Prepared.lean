@@ -141,7 +141,7 @@ lemma program_apply_enabled (width : Nat) (positive : 1 ≤ width) (signed : Boo
   have lengthEq := prepared_wordLength width positive state clean addressZero accepted
   have middle := CoefficientWindow.program_apply_original_window width positive signed
     environment prepared preparedClean preparedZero within
-  rw [control, if_pos rfl] at middle
+  rw [control, ite_eq_left rfl] at middle
   have selectedSame := window_congr width (prepared.2.1.toNat + 1)
     (wordLength width state.1) lengthEq
     (lengthEq.le.trans (wordLength_fits width state.1 accepted))

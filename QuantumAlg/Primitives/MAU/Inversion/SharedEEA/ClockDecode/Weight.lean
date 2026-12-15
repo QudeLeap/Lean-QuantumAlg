@@ -44,8 +44,8 @@ lemma control_clock (width : Nat) (index : Fin (width.size + 2)) (state : Regist
     else state.shift.getMsbD (index.val - 2) at actual
   rw [ClockDecodeBit.control_get, actual]
   by_cases high : index.val < 2
-  · rw [if_pos high, if_pos high, PaddingClock.high_bit state.firstWord index.val high]
-  · rw [if_neg high, if_neg high]
+  · rw [ite_eq_left high, ite_eq_left high, PaddingClock.high_bit state.firstWord index.val high]
+  · rw [ite_eq_right high, ite_eq_right high]
 
 /-- Each actual wire equals the correct natural test bit, with no width-only identification. -/
 lemma control_testBit (width : Nat) (index : Fin (width.size + 2)) (state : Registers width) :

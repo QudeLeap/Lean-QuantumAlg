@@ -89,7 +89,7 @@ private lemma overflow_step_succ_succ (n : Nat) (s : OverflowRegisters (n + 2)) 
     have hne : top.val ≠ 0 := by
       change n + 1 ≠ 0
       omega
-    rw [if_neg hne] at h
+    rw [ite_eq_right hne] at h
     exact h
   have hout := ttkOverflowCarryGate_addition (n + 1) s.1 middle s.2 hleft hright
   have hfinish := ttkFinishCarry (n + 2) s.1 middle hboundary.1 hboundary.2

@@ -48,7 +48,7 @@ lemma measuredResetWordCircuit_pool_le (physical : QubitLayout encoding.width)
       physical sameWires target distinct output mask).Path) :
     (measuredResetWordCircuit physical sameWires target distinct output mask).resourcePool path ≤
       measuredResetWordEnvelope services width := by
-  dsimp only [measuredResetWordCircuit, Circuit.Path] at path
+  dsimp only [measuredResetWordCircuit, measuredResetWordGrouped, Circuit.Path] at path
   have first := AlgorithmGate.algorithmGate_unitaryCircuit_pool_le (ctx := ctx) (allocate := false)
     (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
       (wordHadamardProgram physical .empty target distinct)) BitWord.model services width 0 0
@@ -56,16 +56,19 @@ lemma measuredResetWordCircuit_pool_le (physical : QubitLayout encoding.width)
       intro coordinate
       rw [unitaryOfEqualWires_cost, wordHadamard_gate_count]
       cases coordinate <;> simp) path.1
-  have last := AlgorithmGate.algorithmGate_unitaryCircuit_pool_le (ctx := ctx) (allocate := false)
-    (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-      (wordXProgram physical .empty target distinct (resultConstant path.2.2.2.1)))
-    BitWord.model services width 0 0
-    (by
-      intro coordinate
-      rw [unitaryOfEqualWires_cost]
-      have actual := wordX_gate_count_le (oracles := .empty) physical target distinct
-        (resultConstant path.2.2.2.1) coordinate
-      cases coordinate <;> simpa using actual) path.2.2.2.2
+  obtain ⟨selected, selectedLe, trace⟩ :=
+    resultGroupedCorrection_eventTrace physical sameWires target output .empty distinct
+      services path.2.2.2
+  have last : (resultGroupedCorrection physical sameWires target output .empty distinct
+      services).resourcePool path.2.2.2 ≤ AlgorithmGate.gateEnvelope BitWord.model services
+        width 0 0 := by
+    unfold Circuit.resourcePool
+    rw [trace, ResourcePool.ofList_replicate]
+    apply ResourcePool.le_iff_count.mpr
+    intro event
+    simp only [xEvent, ResourcePool.count_scale, AlgorithmGate.gateEnvelope, ResourcePool.count_add,
+      ResourcePool.count_singleton]
+    split_ifs <;> omega
   have measured := Circuit.measurementSequence_qubit_resourcePool
     (gates := AlgorithmGate.model) (oracles := .empty) (operations := BitWord.model)
     (classicalOracles := services) (allowAllocation := false)

@@ -76,7 +76,7 @@ lemma appendRight_mappedWire_source (whole : FullPlacement source target)
   have position : (whole.appendRight extra).mappedWire (Fin.castAdd extra.width index) =
       whole.appendWires extra.width (Fin.castAdd extra.width index) := by
     apply Fin.ext
-    exact dif_pos (Fin.castAdd extra.width index).isLt
+    exact dite_eq_left (Fin.castAdd extra.width index).isLt
   exact position.trans (whole.appendWires_source extra.width index)
 
 /-- Every existing suffix coordinate keeps its original physical order. -/
@@ -87,7 +87,7 @@ lemma appendRight_mappedWire_extra (whole : FullPlacement source target)
   have position : (whole.appendRight extra).mappedWire (Fin.natAdd source.width index) =
       whole.appendWires extra.width (Fin.natAdd source.width index) := by
     apply Fin.ext
-    exact dif_pos (Fin.natAdd source.width index).isLt
+    exact dite_eq_left (Fin.natAdd source.width index).isLt
   exact position.trans (whole.appendWires_extra extra.width index)
 
 /-- The complete existing suffix is retained under every original full-frame action. -/

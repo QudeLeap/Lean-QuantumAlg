@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Values
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Columns
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
 
 /-!
 # Original constructed table values at the actual full runtime address

@@ -47,7 +47,7 @@ lemma referenceFiberSum_observation_fibers {C Outcome : Type}
   apply Finset.sum_congr rfl
   intro original _
   simp only [ite_mul, one_mul, zero_mul, mul_ite, mul_zero,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end ExecutionState
 

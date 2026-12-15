@@ -77,8 +77,8 @@ lemma run_scale (dividend divisor fuel : Nat) (state : State)
   | zero => exact consistent
   | succ fuel inductionHypothesis =>
     by_cases stopped : dividend < state.scale * divisor
-    · simpa only [run, if_pos stopped] using consistent
-    · simp only [run, if_neg stopped]
+    · simpa only [run, ite_eq_left stopped] using consistent
+    · simp only [run, ite_eq_right stopped]
       apply inductionHypothesis
       change 2 * state.scale = 2 ^ (state.places + 1)
       rw [consistent, Nat.pow_succ]
@@ -92,9 +92,9 @@ lemma run_places (dividend divisor fuel : Nat) (state : State) :
   | zero => simp [run]
   | succ fuel inductionHypothesis =>
     by_cases stopped : dividend < state.scale * divisor
-    · simp only [run, if_pos stopped]
+    · simp only [run, ite_eq_left stopped]
       omega
-    · simp only [run, if_neg stopped]
+    · simp only [run, ite_eq_right stopped]
       have bounds := inductionHypothesis (step state)
       change state.places + 1 ≤ (run dividend divisor fuel (step state)).places ∧
         (run dividend divisor fuel (step state)).places ≤ (state.places + 1) + fuel at bounds
@@ -108,8 +108,8 @@ lemma run_stops (dividend divisor fuel : Nat) (state : State)
   | zero => simpa only [run, Nat.pow_zero, Nat.one_mul] using enough
   | succ fuel inductionHypothesis =>
     by_cases stopped : dividend < state.scale * divisor
-    · simpa only [run, if_pos stopped] using stopped
-    · simp only [run, if_neg stopped]
+    · simpa only [run, ite_eq_left stopped] using stopped
+    · simp only [run, ite_eq_right stopped]
       apply inductionHypothesis
       change dividend < 2 ^ fuel * (2 * state.scale) * divisor
       calc
@@ -125,8 +125,8 @@ lemma run_previous_fits (dividend divisor fuel : Nat) (state : State)
   | zero => exact previous
   | succ fuel inductionHypothesis =>
     by_cases stopped : dividend < state.scale * divisor
-    · simpa only [run, if_pos stopped] using previous
-    · simp only [run, if_neg stopped]
+    · simpa only [run, ite_eq_left stopped] using previous
+    · simp only [run, ite_eq_right stopped]
       apply inductionHypothesis
       right
       change (2 * state.scale) / 2 * divisor ≤ dividend
@@ -141,8 +141,8 @@ lemma rewindRun_run (dividend divisor fuel : Nat) (state : State) :
   | zero => simp [run, rewindRun]
   | succ fuel inductionHypothesis =>
     by_cases stopped : dividend < state.scale * divisor
-    · simp only [run, if_pos stopped, Nat.sub_self, rewindRun]
-    · simp only [run, if_neg stopped]
+    · simp only [run, ite_eq_left stopped, Nat.sub_self, rewindRun]
+    · simp only [run, ite_eq_right stopped]
       have lower := (run_places dividend divisor fuel (step state)).1
       change state.places + 1 ≤ (run dividend divisor fuel (step state)).places at lower
       have displacement : (run dividend divisor fuel (step state)).places - state.places =

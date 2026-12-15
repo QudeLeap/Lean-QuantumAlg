@@ -57,7 +57,7 @@ lemma hoppingString_weight {n : ℕ} (p q : Fin n) (letter : PauliLetter)
     (hl : letter = .x ∨ letter = .y) :
     (hoppingString p q letter).weight = Nat.dist p.val q.val + 1 := by
   rw [PauliString.weight, hoppingString_support p q letter hl, Fin.card_Icc]
-  simp only [Fin.coe_max, Fin.coe_min, Nat.dist]
+  simp only [Fin.val_max, Fin.val_min, Nat.dist]
   omega
 
 /-- Exactly the two endpoints carry the X/Y endpoint letter. -/

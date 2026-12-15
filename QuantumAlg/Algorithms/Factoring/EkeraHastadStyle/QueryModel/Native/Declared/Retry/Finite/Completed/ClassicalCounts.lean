@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Compatibility.Coordinates
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Costs
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Counts.SameBit
 
@@ -28,7 +29,8 @@ private def batchClassicalBound (N : Nat) : Nat :=
   ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       (Batch.sourceEventBudget N) +
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-      (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 36
+      (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 36 +
+    16 * normalizationClassicalAllowance N
 
 private lemma nextCompleted_classicalWeight (N : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
@@ -39,7 +41,7 @@ private lemma nextCompleted_classicalWeight (N : Nat) :
     ResourcePool.weightedCount_add, ResourcePool.weightedCount_nsmul,
     ResourcePool.weightedCount_singleton, Retry.packEvent, Batch.copyEvent,
     Resource.Event.classicalOperationWeight, batchClassicalBound]
-  have member := member_classicalWeight N
+  have member := chargedMember_classicalWeight N
   have reset := reset_classicalWeight N
   have selection := selection_classicalWeight N
   simp only [member, reset, selection] at *
@@ -50,9 +52,10 @@ private lemma firstCompleted_classicalWeight (N : Nat) :
       (eventBudget N 1) = batchClassicalBound N := by
   rw [declaredCleanup_eventBudget_classicalWeight]
   simp [classicalOperationBound, batchClassicalBound]
+  omega
 
 /-- The literal classical-event allowance is exactly one full source,
-recovery, two sample packs, selector and result pack per completed batch. -/
+recovery, paid normalization, two sample packs, selector and result pack per completed batch. -/
 lemma completedEventBudget_classicalWeight (N : Nat)
     (laterCount : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
@@ -67,7 +70,7 @@ lemma completedEventBudget_classicalWeight (N : Nat)
 the accepted scalar first-batch ceiling. -/
 lemma batchClassicalBound_le_scalar (N : Nat) :
     batchClassicalBound N ≤
-      44 * modulusBits N + 199 +
+      44 * modulusBits N + 199 + 16 * normalizationClassicalAllowance N +
         LatticeFixedBatchRecoveryMachine.eventCountBound
           (modulusBits N) (shortLogBits N) (tradeoffBits N)
           (RSA.ShortLogWidths.coordinateWidth N (shortLogBits N) (tradeoffBits N)) := by

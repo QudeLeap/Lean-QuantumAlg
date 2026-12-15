@@ -58,10 +58,10 @@ lemma hsInner_kron_basis (b : DLAHermBasis gens) (p q : Fin b.dim × Fin b.dim) 
   rw [hsInner_kronecker, b.ortho, b.ortho]
   by_cases h : p = q
   · subst h; simp
-  · rw [if_neg h, Prod.ext_iff, not_and_or] at *
+  · rw [ite_eq_right h, Prod.ext_iff, not_and_or] at *
     rcases h with h1 | h2
-    · rw [if_neg h1, zero_mul]
-    · rw [if_neg h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
+    · rw [ite_eq_right h2, mul_zero]
 
 /-- **The HS projection onto `g ⊗ g` fixes `g ⊗ g`** (coefficient self-consistency). -/
 lemma projGG_eq_self_of_mem (b : DLAHermBasis gens)
@@ -74,7 +74,7 @@ lemma projGG_eq_self_of_mem (b : DLAHermBasis gens)
           (∑ q : Fin b.dim × Fin b.dim, c q • (b.B q.1 ⊗ₖ b.B q.2)) = c p := by
     intro p
     simp only [hsInner_sum_right, hsInner_smul_right, hsInner_kron_basis, mul_ite, mul_one,
-      mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [projGG_apply]
   change ∑ p : Fin b.dim × Fin b.dim,
       hsInner (b.B p.1 ⊗ₖ b.B p.2) (∑ q : Fin b.dim × Fin b.dim, c q • (b.B q.1 ⊗ₖ b.B q.2))
@@ -115,10 +115,10 @@ lemma doubledAd_pairing (b : DLAHermBasis gens)
     ite_mul, one_mul, zero_mul, Finset.sum_add_distrib]
   congr 1
   · refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ bb), mul_comm]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ bb), mul_comm]
   · rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ a), mul_comm]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ a), mul_comm]
 
 /-! ### Step 0: invariance as a commutator with the adjoint matrix -/
 

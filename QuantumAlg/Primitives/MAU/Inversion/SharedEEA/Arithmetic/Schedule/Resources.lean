@@ -59,7 +59,7 @@ lemma selector_depth_eq_trace {width : Nat} (window : Window width) (operation :
   rw [ArithmeticSelector.program_eventTrace]
   cases coefficient <;>
     simp only [ArithmeticSelector.program, ArithmeticSelector.controlledBody,
-      Bool.false_eq_true, if_false, if_true, UnitaryCircuit.evaluatedEventDepth_seq,
+      Bool.false_eq_true, ite_false, ite_true, UnitaryCircuit.evaluatedEventDepth_seq,
       ArithmeticSelectionPredicate.program_unitDepth,
       ArithmeticWindowResources.remainder_unitDepth,
       ArithmeticWindowResources.coefficient_unitDepth,
@@ -165,13 +165,13 @@ private lemma list_trace_le (width : Nat) (instruction : Instruction)
   | cons selected rest ih =>
       rw [List.flatMap_cons, List.length_append]
       by_cases phase : first selected = ArithmeticInstruction.coefficient instruction
-      · simp only [List.filter_cons, decide_eq_true phase, if_true, List.length_cons,
+      · simp only [List.filter_cons, decide_eq_true phase, ite_true, List.length_cons,
           Nat.add_mul, Nat.one_mul]
         have current := instruction_trace_le width instruction selected
         omega
       · rw [instruction_trace_eq_nil_of_wrong_first width instruction selected phase]
         simpa only [List.length_nil, Nat.zero_add, List.filter_cons,
-          decide_eq_false phase, Bool.false_eq_true, if_false] using ih
+          decide_eq_false phase, Bool.false_eq_true, ite_false] using ih
 
 private lemma list_depth_eq_trace (width : Nat) (instruction : Instruction)
     (indices : List (Key width (includeSign instruction))) :

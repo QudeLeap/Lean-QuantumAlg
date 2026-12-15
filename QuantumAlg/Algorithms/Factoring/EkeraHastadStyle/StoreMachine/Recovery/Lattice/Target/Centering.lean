@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Target.Centering.Layout
 
 /-!
@@ -96,50 +97,45 @@ def negateStep (refs : Refs ctx width) (store : Store ctx) : Store ctx × (negat
     (Word.PowerOfTwo.incrementOp refs.output) complemented.1
   (incremented.1, (complemented.2, incremented.2))
 
-/-- Actual stored half comparison selects raw negation or subtraction from the original modulus. -/
-def halfArm (refs : Refs ctx width) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit true => negateInto refs
-  | .bit false => BitWord.instruction (execution := model) (subOp refs refs.modulus refs.a)
-
-/-- Store and path of the actual selected half-comparison arithmetic arm. -/
-def halfArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (halfArm refs flag).Path :=
-  match flag with
-  | .bit true => negateStep refs store
-  | .bit false => BitWord.instructionStep (execution := model)
-      (subOp refs refs.modulus refs.a) store
-
-/-- Read the actual stored half comparison to select the arithmetic that executes. -/
+/-- The stored half comparison selects one of the two fixed native arithmetic arms. -/
 def halfInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (writeInput refs.belowHalf) (halfArm refs)
+  .ifBit (writeInput refs.belowHalf) (negateInto refs)
+    (BitWord.instruction (execution := model) (subOp refs refs.modulus refs.a))
 
-/-- The actual half-comparison value and its selected arithmetic store/path. -/
+/-- Actual selected store and every path of its fixed half-comparison arm. -/
 def halfStep (refs : Refs ctx width) (store : Store ctx) : Store ctx × (halfInto refs).Path :=
-  let flag := store.read (writeInput refs.belowHalf)
-  let selected := halfArmStep refs flag store
-  (selected.1, ⟨flag, selected.2⟩)
+  Circuit.ifBitStoreRecord (writeInput refs.belowHalf) (negateInto refs)
+    (BitWord.instruction (execution := model) (subOp refs refs.modulus refs.a))
+    (negateStep refs)
+    (BitWord.instructionStep (execution := model) (subOp refs refs.modulus refs.a)) store
 
-/-- Actual zero comparison selects self-subtraction or the actual stored half-comparison branch. -/
-def finishArm (refs : Refs ctx width) : CShape.Value .bit → Circuit model ctx ctx
-  | .bit true => BitWord.instruction (execution := model) (subOp refs refs.a refs.a)
-  | .bit false => halfInto refs
+/-- The actual selected store follows the original half-comparison result. -/
+lemma halfStep_store (refs : Refs ctx width) (store : Store ctx) :
+    (halfStep refs store).1 =
+      if (store.read (writeInput refs.belowHalf)).toBool then (negateStep refs store).1
+      else store.applyOp (subOp refs refs.modulus refs.a) := by
+  rw [halfStep, Circuit.ifBitStoreRecord_store]
+  rfl
 
-/-- Store and path of the actual zero-test-selected native arithmetic. -/
-def finishArmStep (refs : Refs ctx width) (flag : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (finishArm refs flag).Path :=
-  match flag with
-  | .bit true => BitWord.instructionStep (execution := model) (subOp refs refs.a refs.a) store
-  | .bit false => halfStep refs store
-
-/-- Read the actual stored zero test before executing its actual selected arithmetic. -/
+/-- The stored zero comparison selects self-subtraction or the nested fixed half comparison. -/
 def finishInto (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (writeInput refs.isZero) (finishArm refs)
+  .ifBit (writeInput refs.isZero)
+    (BitWord.instruction (execution := model) (subOp refs refs.a refs.a)) (halfInto refs)
 
-/-- The actual zero-test value and its complete selected arithmetic store/path. -/
+/-- Actual selected store and every path of the original final arithmetic. -/
 def finishStep (refs : Refs ctx width) (store : Store ctx) : Store ctx × (finishInto refs).Path :=
-  let flag := store.read (writeInput refs.isZero)
-  let selected := finishArmStep refs flag store
-  (selected.1, ⟨flag, selected.2⟩)
+  Circuit.ifBitStoreRecord (writeInput refs.isZero)
+    (BitWord.instruction (execution := model) (subOp refs refs.a refs.a)) (halfInto refs)
+    (BitWord.instructionStep (execution := model) (subOp refs refs.a refs.a))
+    (halfStep refs) store
+
+/-- The actual selected store follows the original zero-test result. -/
+lemma finishStep_store (refs : Refs ctx width) (store : Store ctx) :
+    (finishStep refs store).1 =
+      if (store.read (writeInput refs.isZero)).toBool then store.applyOp (subOp refs refs.a refs.a)
+      else (halfStep refs store).1 := by
+  rw [finishStep, Circuit.ifBitStoreRecord_store]
+  rfl
 
 /-- Original actual centered-target loading with explicit native scratch initialization. -/
 def centeredTargetInto (refs : Refs ctx width) : Circuit model ctx ctx :=

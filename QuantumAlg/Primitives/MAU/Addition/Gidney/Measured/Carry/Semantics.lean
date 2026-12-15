@@ -79,7 +79,7 @@ lemma gates_output_get : ∀ {length : Nat} (layout : CarryLayout encoding lengt
         let shifted := stepList (layout.topOffsetGates constant) middle
         have unroll : stepList (layout.gates constant) state =
             stepList (layout.ascendingTop constant positive) shifted := by
-          rw [gates, dif_pos positive, stepList_append, stepList_append, stepList_append]
+          rw [gates, dite_eq_left positive, stepList_append, stepList_append, stepList_append]
         have middleControl : layout.control.get middle = layout.control.get state := by
           exact (gates_control_get layout.lower lowerConstant before).trans
             (descendingTop_control layout constant positive state)
@@ -142,7 +142,7 @@ lemma gates_output_get : ∀ {length : Nat} (layout : CarryLayout encoding lengt
               Bool.carry ((layout.source top).get state)
                 (constant.getLsbD length && layout.control.get state)
                 (layout.carryValues constant state length) := by
-            rw [carryValues, dif_pos (Nat.lt_succ_self length)]
+            rw [carryValues, dite_eq_left (Nat.lt_succ_self length)]
             rfl
           change (layout.output top).get
               (stepList (layout.ascendingTop constant positive) shifted) =
@@ -196,7 +196,7 @@ lemma gates_output_get : ∀ {length : Nat} (layout : CarryLayout encoding lengt
           change index.val = 0
           omega
         subst index
-        rw [gates, dif_neg (by omega : ¬ 0 < 0), lowWord_get_output]
+        rw [gates, dite_eq_right (by omega : ¬ 0 < 0), lowWord_get_output]
         change ((layout.output 0).get state ^^
             ((layout.source 0).get state && (constant.getLsbD 0 && layout.control.get state))) =
           ((layout.output 0).get state ^^ Bool.carry ((layout.source 0).get state)

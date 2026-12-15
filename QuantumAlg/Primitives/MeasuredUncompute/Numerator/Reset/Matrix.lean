@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.MeasuredSupport
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native.Record
 import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
@@ -73,7 +73,7 @@ lemma member_zero (width : Nat) (value : CShape.Value (.fixedVector width (.fini
   rw [member_column width value source row same]
   refine (NormalizedVector.ket_apply (R := Qubits (OutputCopy.encoding width).width)
     (prodEquiv (framePrefix width source, (0 : Fin (2 ^ width)))) (frameBasis width row)).trans ?_
-  apply if_neg
+  apply ite_eq_right
   intro equal
   have low := congrArg
     (fun label : Fin (2 ^ (OutputCopy.encoding width).width) =>
@@ -129,10 +129,8 @@ lemma actual_density (width : Nat) {Reference : Register} {History : Type} [Fint
       density runtimeEnvironment width state stored := by
   rw [Circuit.seq_store_marginal]
   apply DensityOperator.ext
-  exact Circuit.selectedUnitary_store_matrix (input width)
-    (fun value => NumeratorRuntime.program width (NumeratorReset.member width value))
-    runtimeEnvironment ((NumeratorMeasurement.measure width).execute runtimeEnvironment Reference
-      state) stored
+  exact NumeratorReset.Native.store_matrix width true runtimeEnvironment
+    ((NumeratorMeasurement.measure width).execute runtimeEnvironment Reference state) stored
 
 /-- The complete actual H/Z/reset sequence has no output numerator support away from zero. -/
 lemma actual_code_row_zero (width : Nat) {Reference : Register} {History : Type}

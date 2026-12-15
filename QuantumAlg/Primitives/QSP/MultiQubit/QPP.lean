@@ -10,6 +10,9 @@ public import QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Selected
 public import QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Context
 import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Results
 import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
+import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Context
+import all QuantumAlg.Core.Execution.Supplied.Qubits
+import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-!
 # Complete unitary polynomial transformation
@@ -29,7 +32,8 @@ controlled access to U and its inverse; their joint state may have any external 
 **Output.** Both registers after the complete mathematical QPP operator selected
 from the bounded polynomial. Its zero-ancilla block equals the Laurent polynomial F(U).
 **Resource budget.** 2 L controlled queries, 4 L+3 rotations, n+1 resident qubits,
-one auxiliary qubit, no classical storage, and complete quantum time at most 6 L+3.
+one auxiliary qubit, no classical storage, static size at most 7+12L,
+and complete quantum time at most 6L+3.
 **Success.** Exact joint-state action with probability one; every live system is retained.
 **Source.** Quantum phase evolution [WZYW23, arxiv_v3.tex:635-666,2446-2465]. -/
 @[expose] public def problem (n L : Nat)
@@ -43,10 +47,37 @@ one auxiliary qubit, no classical storage, and complete quantum time at most 6 L
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ U => [StateRequirement.unitary (Execution.physicalTarget (Execution.target U
     source))]
-  resources := Execution.resources n L
+  resources :=
+    { events := (2 * L) • ResourcePool.singleton
+        (model := .quantum AlgorithmGate.model (QPPOracle.model n)) (.oracle .controlled) +
+        (4 * L + 3) • ResourcePool.singleton
+          (model := .quantum AlgorithmGate.model (QPPOracle.model n)) (.gate .singleQubit)
+      resident := SpacePool.ofCounts [(.quantumSystems 2, 1 + n)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, 1)]
+      codeSize := 7 + 12 * L }
   quantumTimeLimit := 6 * L + 3
 
+private lemma literalSpace (width : Nat) :
+    QuantumAlg.Execution.SuppliedQubits.space width =
+      SpacePool.ofCounts [(.quantumSystems 2, width)] := by
+  ext axis
+  cases axis <;>
+    simp [QuantumAlg.Execution.SuppliedQubits.space, SpacePool.spacePool_apply_ofCounts]
+
+private lemma residentAllowance (n L : Nat) :
+    (Execution.resources n L).resident = SpacePool.ofCounts [(.quantumSystems 2, 1 + n)] := by
+  rw [← literalSpace]
+  funext axis
+  cases axis <;> rfl
+
+private lemma auxiliaryAllowance (n L : Nat) :
+    (Execution.resources n L).auxiliary = SpacePool.ofCounts [(.quantumSystems 2, 1)] := by
+  rw [← literalSpace]
+  funext axis
+  cases axis <;> rfl
+
 /-- The complete native QPP execution solves the independent polynomial-transformation problem. -/
+@[entrypoint family:=[coeff]]
 public theorem main (n L : Nat)
     (coeff : Fin (2 * L + 1) → ℂ) (source : TrigonometricPolynomialBound L coeff) :
     ∃ candidate : Algorithm _ _ _ .unit, candidate.Solves (problem n L coeff source) := by
@@ -66,12 +97,19 @@ public theorem main (n L : Nat)
     exact actual.borrowed environment () Reference input trivial trivial
   · intro environment witness Reference input _valid _initialized
     exact actual.events environment () Reference input trivial trivial
-  · intro environment witness Reference input _valid _initialized
-    exact actual.resident environment () Reference input trivial trivial
-  · intro environment witness Reference input _valid _initialized
-    exact actual.auxiliary environment () Reference input trivial trivial
+  · intro environment witness Reference input _valid _initialized path supported
+    have bounded := actual.resident environment () Reference input trivial trivial path supported
+    change _ ≤ (Execution.resources n L).resident at bounded
+    rw [residentAllowance] at bounded
+    exact bounded
+  · intro environment witness Reference input _valid _initialized path supported
+    have bounded := actual.auxiliary environment () Reference input trivial trivial path supported
+    change _ ≤ (Execution.resources n L).auxiliary at bounded
+    rw [auxiliaryAllowance] at bounded
+    exact bounded
   · intro environment witness Reference input _valid _initialized
     exact actual.time environment () Reference input trivial trivial
+  · exact actual.codeSize
 
 end
 end QuantumAlg.QSP.MultiQubit.QPP.Witness

@@ -191,6 +191,15 @@ def originalCircuit (width : Nat) (modulus : Fin (2 ^ width + 1))
       (NumeratorMeasurement.context width) (NumeratorMeasurement.context width) allowAllocation :=
   .unitary (runtimeProgram width modulus coefficient coordinate)
 
+/-- The actual coordinate instruction tensors its original program with all real indexed systems. -/
+def readyProgram (width count : Nat) (modulus : Fin (2 ^ width + 1))
+    (coefficient : (ZMod modulus.val)ˣ) (coordinate : MeasuredPointAddition.Coordinate) :
+    UnitaryCircuit AlgorithmGate.model .empty (readyContext width count).quantumLayout :=
+  ContextUnion.frameUnitary (NumeratorMeasurement.context width)
+    (indexedContext width (List.range (count + 1)) List.nodup_range)
+    (indexedContext_disjoint width (List.range (count + 1)) List.nodup_range)
+    (runtimeProgram width modulus coefficient coordinate)
+
 /-- One actual coordinate conversion retains every exponent, selector, history bit
 and result cell. -/
 def coordinateCircuit (width count : Nat) (modulus : Fin (2 ^ width + 1))
@@ -198,10 +207,7 @@ def coordinateCircuit (width count : Nat) (modulus : Fin (2 ^ width + 1))
     (allowAllocation : Bool := true) :
     Circuit (.quantum AlgorithmGate.model .empty)
       (readyContext width count) (readyContext width count) allowAllocation :=
-  .unitary (ContextUnion.frameUnitary (NumeratorMeasurement.context width)
-    (indexedContext width (List.range (count + 1)) List.nodup_range)
-    (indexedContext_disjoint width (List.range (count + 1)) List.nodup_range)
-    (runtimeProgram width modulus coefficient coordinate))
+  .unitary (readyProgram width count modulus coefficient coordinate)
 
 /-- The coordinate conversion allocates and releases no runtime entry. -/
 lemma coordinateCircuit_isLocal {allowAllocation : Bool}

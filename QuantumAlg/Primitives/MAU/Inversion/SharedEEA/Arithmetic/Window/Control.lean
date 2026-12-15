@@ -115,9 +115,9 @@ lemma step_eq_if {width : Nat} (window : Window width) (operation : Operation)
   rw [step, ArithmeticWindowPlacement.placedStep_eq]
   rw [ArithmeticWindowEncoding.controlBit_get]
   by_cases selected : state.control = true
-  · rw [if_pos selected, if_pos selected]
+  · rw [ite_eq_left selected, ite_eq_left selected]
     rw [ArithmeticWindowProgram.step, ArithmeticWindowPlacement.placedStep_eq]
-  · rw [if_neg selected, if_neg selected]
+  · rw [ite_eq_right selected, ite_eq_right selected]
     exact (grouping window).symm_apply_apply state
 
 /-- Every bit outside the operand and Sign focus is restored, with no work-value premise. -/

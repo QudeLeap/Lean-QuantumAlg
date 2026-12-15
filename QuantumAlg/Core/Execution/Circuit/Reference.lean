@@ -6,7 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Laws
+import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
+import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
+import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 
 import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Reference.Unitary
@@ -17,6 +19,7 @@ import all QuantumAlg.Core.Execution.Composition.Reference
 import all QuantumAlg.Core.Execution.Composition.Parallel
 import all QuantumAlg.Core.Execution.Composition.Embedding
 import all QuantumAlg.Core.Execution.Interpret.Preserving
+import all QuantumAlg.Core.Execution.Control
 
 /-!
 # Reference basis naturality of actual circuit execution
@@ -191,41 +194,73 @@ private lemma reference_popWorkspace {kind : ProblemKind} {ctx : RuntimeCtx kind
     ((Equiv.refl ctx.register.Index).prodCongr basis) _
 
 end State
+
+/-- The actual Boolean partition and selected child history commute with Reference reindexing. -/
+lemma conditionalPreserving_reference {kind : ProblemKind} {pre post : RuntimeCtx kind}
+    {Hidden LeftPath RightPath : Type} [Fintype Hidden] [Fintype LeftPath] [Fintype RightPath]
+    (read : Store pre → Bool)
+    (first : (Reference : Register) → Preserving Hidden pre post Reference LeftPath)
+    (second : (Reference : Register) → Preserving Hidden pre post Reference RightPath)
+    {Reference Other : Register} (basis : Reference.Index ≃ Other.Index)
+    (firstNatural : ∀ {H : Type} [Fintype H]
+      (state : State pre Reference (Hidden × H)),
+      (first Other (state.reindex (S := pre.register.prod Other)
+        ((Equiv.refl pre.register.Index).prodCongr basis))).val =
+        (first Reference state).val.reindex (S := post.register.prod Other)
+          ((Equiv.refl post.register.Index).prodCongr basis))
+    (secondNatural : ∀ {H : Type} [Fintype H]
+      (state : State pre Reference (Hidden × H)),
+      (second Other (state.reindex (S := pre.register.prod Other)
+        ((Equiv.refl pre.register.Index).prodCongr basis))).val =
+        (second Reference state).val.reindex (S := post.register.prod Other)
+          ((Equiv.refl post.register.Index).prodCongr basis))
+    {H : Type} [Fintype H] (state : State pre Reference (Hidden × H)) :
+    (conditionalPreserving read (first Other) (second Other)
+      (state.reindex (S := pre.register.prod Other)
+        ((Equiv.refl pre.register.Index).prodCongr basis))).val =
+      (conditionalPreserving read (first Reference) (second Reference) state).val.reindex
+        (S := post.register.prod Other) ((Equiv.refl post.register.Index).prodCongr basis) := by
+  let run (Reference : Register) (choice : Bool)
+      (part : State pre Reference (Hidden × H)) :
+      State post Reference (Hidden × (H × (LeftPath ⊕ RightPath))) :=
+    match choice with
+    | true => (first Reference part).val.mapHistory
+        (fun history => (history.1, (history.2.1, Sum.inl history.2.2)))
+    | false => (second Reference part).val.mapHistory
+        (fun history => (history.1, (history.2.1, Sum.inr history.2.2)))
+  have runNatural (choice : Bool) (part : State pre Reference (Hidden × H)) :
+      run Other choice (part.reindex (S := pre.register.prod Other)
+        ((Equiv.refl pre.register.Index).prodCongr basis)) =
+        (run Reference choice part).reindex (S := post.register.prod Other)
+          ((Equiv.refl post.register.Index).prodCongr basis) := by
+    cases choice with
+    | false =>
+        dsimp only [run]
+        rw [secondNatural, State.reference_history]
+    | true =>
+        dsimp only [run]
+        rw [firstNatural, State.reference_history]
+  have block (Reference : Register) (part : State pre Reference (Hidden × H))
+      (label : Store post × (Hidden × (H × (LeftPath ⊕ RightPath)))) :
+      ((conditionalPreserving read (first Reference) (second Reference) part).val.block
+        label).matrix =
+        ∑ choice : Bool,
+          ((run Reference choice
+            (part.selectClassical (fun record => read record.1) choice)).block label).matrix := rfl
+  apply ExecutionState.ext
+  intro label
+  apply DensityOperator.ext
+  ext row column
+  rw [block, ExecutionState.reindex_block_entry, block]
+  simp only [Matrix.sum_apply]
+  apply Finset.sum_congr rfl
+  intro choice _
+  rw [ExecutionState.reference_select, runNatural]
+  rfl
+
 end Execution
 
 namespace Circuit
-
-private lemma reference_branch {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
-    {allowAllocation : Bool}
-    (environment : model.Environment)
-    {shape : CShape} (input : CInputRef pre shape)
-    (body : shape.Value → Circuit model pre post allowAllocation)
-    {Reference Other : Register} (basis : Reference.Index ≃ Other.Index)
-    (natural : ∀ value {H : Type} [Fintype H] (state : State pre Reference (model.HiddenState × H)),
-      (body value).execute environment Other
-          (state.reindex (S := pre.register.prod Other)
-        ((Equiv.refl pre.register.Index).prodCongr basis)) =
-        ((body value).execute environment Reference state).reindex
-        (S := post.register.prod Other)
-          ((Equiv.refl post.register.Index).prodCongr basis))
-    {H : Type} [Fintype H] (state : State pre Reference (model.HiddenState × H)) :
-    (Circuit.branch input body).execute environment Other
-        (state.reindex (S := pre.register.prod Other)
-        ((Equiv.refl pre.register.Index).prodCongr basis)) =
-      ((Circuit.branch input body).execute environment Reference state).reindex
-        (S := post.register.prod Other)
-        ((Equiv.refl post.register.Index).prodCongr basis) := by
-  apply ExecutionState.ext
-  intro value
-  apply DensityOperator.ext
-  ext row column
-  rw [execute_branch_block_matrix, ExecutionState.reindex_block_entry,
-    execute_branch_block_matrix]
-  simp only [Matrix.sum_apply]
-  apply Finset.sum_congr rfl
-  intro selected _
-  rw [ExecutionState.reference_select, natural, State.reference_history]
-  rfl
 
 private lemma reference_iterate {model : ExecutionModel} {ctx : RuntimeCtx model.kind}
     {allowAllocation : Bool}
@@ -277,6 +312,14 @@ lemma execute_referenceReindex {model : ExecutionModel} {pre post : RuntimeCtx m
   | unitary program =>
       rw [execute_unitary, execute_unitary, ExecutionState.reference_unitary]
       exact ExecutionState.reference_map _ _ _ _ _
+  | operandGate application =>
+      dsimp only [execute, interpret, GateModel.Operands.execute]
+      rw [ExecutionState.reference_unitary]
+      exact ExecutionState.reference_map _ _ _ _ _
+  | wordQuery application =>
+      dsimp only [execute, interpret, OracleModel.WordQuery.execute]
+      rw [ExecutionState.reference_unitary]
+      exact ExecutionState.reference_map _ _ _ _ _
   | @measureZ gates oracles ctx operations services allowAllocation wire output =>
       rw [execute_measureZ, execute_measureZ]
       erw [ExecutionState.reference_measure (S := ctx.register.prod Other) state
@@ -295,9 +338,19 @@ lemma execute_referenceReindex {model : ExecutionModel} {pre post : RuntimeCtx m
       exact ExecutionState.reference_map _ _ _ _ _
   | seq first second firstEquation secondEquation =>
       rw [execute_seq, firstEquation, secondEquation, State.reference_history, execute_seq]
-  | branch input body bodyEquation =>
-      exact reference_branch environment input body basis (fun value {_} _ original =>
-        bodyEquation value environment basis original) state
+  | ifBit input whenTrue whenFalse trueEquation falseEquation =>
+      exact conditionalPreserving_reference (fun store => (store.read input).toBool)
+        (fun Reference {_} _ original => interpret whenTrue environment Reference original)
+        (fun Reference {_} _ original => interpret whenFalse environment Reference original)
+        basis (fun {_} _ original => trueEquation environment basis original)
+        (fun {_} _ original => falseEquation environment basis original) state
+  | ifOutcome input target whenEqual whenOther equalEquation otherEquation =>
+      exact conditionalPreserving_reference
+        (fun store => decide ((store.read input).toFin = target))
+        (fun Reference {_} _ original => interpret whenEqual environment Reference original)
+        (fun Reference {_} _ original => interpret whenOther environment Reference original)
+        basis (fun {_} _ original => equalEquation environment basis original)
+        (fun {_} _ original => otherEquation environment basis original) state
   | iterate count body bodyEquation =>
       exact reference_iterate environment body basis
         (fun {_} _ original => bodyEquation environment basis original) count state
@@ -314,7 +367,7 @@ lemma execute_referenceReindex {model : ExecutionModel} {pre post : RuntimeCtx m
       exact embedPreserving_reference placement (fun Reference {_} _ original =>
         interpret body environment Reference original)
         (fun {_ _} basis {_} _ original => bodyEquation environment basis original) basis state
-  | @ownedLayoutView gates oracles operations services original viewed allocation
+  | @quantumLayoutView gates oracles operations services original viewed allocation
       view body bodyEquation =>
       change view.join (body.execute environment Other (view.split
         (state.reindex (S := original.register.prod Other)

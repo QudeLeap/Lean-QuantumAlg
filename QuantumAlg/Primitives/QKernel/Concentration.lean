@@ -51,8 +51,24 @@ lemma ryKernel_nonneg (n : ℕ) (θ : Fin n → ℝ) : 0 ≤ ryKernel n θ :=
   Finset.prod_nonneg (fun _ _ => sq_nonneg _)
 
 lemma ryKernel_le_one (n : ℕ) (θ : Fin n → ℝ) : ryKernel n θ ≤ 1 :=
-  Finset.prod_le_one (fun k _ => sq_nonneg _)
-    (fun k _ => by nlinarith [Real.neg_one_le_cos (θ k), Real.cos_le_one (θ k)])
+  by
+    classical
+    unfold ryKernel
+    have bound (indices : Finset (Fin n)) : (∏ k ∈ indices, Real.cos (θ k) ^ 2) ≤ 1 := by
+      induction indices using Finset.induction_on with
+      | empty => simp
+      | @insert k indices fresh ih =>
+          rw [Finset.prod_insert fresh]
+          have current : Real.cos (θ k) ^ 2 ≤ 1 := by
+            nlinarith [Real.neg_one_le_cos (θ k), Real.cos_le_one (θ k)]
+          have nonnegative : 0 ≤ ∏ j ∈ indices, Real.cos (θ j) ^ 2 :=
+            Finset.prod_nonneg (fun _ _ => sq_nonneg _)
+          calc
+            Real.cos (θ k) ^ 2 * (∏ j ∈ indices, Real.cos (θ j) ^ 2) ≤
+                1 * (∏ j ∈ indices, Real.cos (θ j) ^ 2) :=
+              mul_le_mul_of_nonneg_right current nonnegative
+            _ ≤ 1 := by simpa using ih
+    exact bound Finset.univ
 
 lemma continuous_ryKernel (n : ℕ) : Continuous (ryKernel n) := by
   unfold ryKernel

@@ -47,7 +47,7 @@ lemma selectedProduct_toNat (modulus : BitVec width) (positive : 0 < modulus.toN
         (((coefficient : ZMod modulus.toNat).val * source.toNat) % modulus.toNat)).toNat = _
       rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt
         ((Nat.mod_lt _ positive).trans modulus.isLt)]
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
 
 /-- The actual allocated clean label supplies the exact internal helper/flag/canonical promise. -/
 lemma cleanLabel_ready (modulus : BitVec width) (positive : 0 < modulus.toNat)

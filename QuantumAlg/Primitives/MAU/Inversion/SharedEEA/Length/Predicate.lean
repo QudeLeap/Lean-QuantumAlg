@@ -52,7 +52,7 @@ private lemma source_key_get (width : Nat) (field : Field) (key : BitVec width.s
       (Word.OneDirtyLayout.keyIndex index)).get state =
         (boundaryValue field state).getMsbD index.val := by
   change (sourceBit width field key firstWord ⟨index.val, _⟩).get state = _
-  rw [sourceBit, dif_pos index.isLt]
+  rw [sourceBit, dite_eq_left index.isLt]
   exact boundaryBit_get width field index state
 
 private lemma source_payload_get (width : Nat) (field : Field) (key : BitVec width.size)
@@ -66,7 +66,7 @@ private lemma source_payload_get (width : Nat) (field : Field) (key : BitVec wid
   change (sourceBit width field key firstWord ⟨width.size + index.val, _⟩).get state = _
   calc
     _ = (payloadBit width field key firstWord index).get state := by
-      rw [sourceBit, dif_neg afterKey]
+      rw [sourceBit, dite_eq_right afterKey]
       exact congrArg (fun selected : Fin (region width field key) =>
         (payloadBit width field key firstWord selected).get state)
           (Fin.ext (Nat.add_sub_cancel_left width.size index.val))

@@ -45,13 +45,13 @@ lemma prefixInvariant_final_dirty (wide : 2 ≤ width) (index : Fin (width - 1))
     have previous : index.val - 1 + 1 = index.val := by omega
     rw [← outputEq, streamingStep_dirty layout wide constant index positive, invariant.dirty,
       prefixInvariant_incoming_helper invariant, previous,
-      if_neg (Nat.lt_irrefl index.val), Bool.xor_false]
+      ite_eq_right (Nat.lt_irrefl index.val), Bool.xor_false]
   · have different : 0 < index.val → index.val - 1 ≠ observed.val := by
       intro positive equal
       apply same
       omega
     rw [streamingStep_dirty_other layout wide constant index observed different,
-      invariant.dirty, if_pos (by
+      invariant.dirty, ite_eq_left (by
         have inside := observed.isLt
         omega : observed.val + 1 < index.val)]
 
@@ -68,15 +68,15 @@ lemma prefixInvariant_final_clean (wide : 2 ≤ width) (index : Fin (width - 1))
       exact Fin.ext same
     rw [helperEq, streamingStep_incoming layout wide constant index current]
     by_cases positive : 0 < index.val
-    · rw [if_pos positive]
+    · rw [ite_eq_left positive]
     · have first : index.val = 0 := by omega
-      rw [if_neg positive, prefixInvariant_incoming_helper invariant, first]
+      rw [ite_eq_right positive, prefixInvariant_incoming_helper invariant, first]
       rfl
   · have preserved : (layout.clean helper).get
           (wordLabel (layout.streamingStep wide constant index) current) =
         (layout.clean helper).get current := by
       apply streamingStep_preserves layout wide constant index (layout.clean helper).get
-      · rw [nextCarry, if_neg final]
+      · rw [nextCarry, ite_eq_right final]
         exact get_flip_of_wire_ne _ _ (layout.target_clean_ne _ helper)
       · exact get_flip_of_wire_ne _ _ (layout.target_clean_ne _ helper)
       · intro _
@@ -84,7 +84,7 @@ lemma prefixInvariant_final_clean (wide : 2 ≤ width) (index : Fin (width - 1))
       · intro _
         exact get_flip_of_wire_ne _ _ (layout.clean_clean_ne (fun equal =>
           same (congrArg (fun value : Fin 2 => value.val) equal).symm))
-    rw [preserved, invariant.clean, if_neg same]
+    rw [preserved, invariant.clean, ite_eq_right same]
 
 end
 

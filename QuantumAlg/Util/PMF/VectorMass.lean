@@ -7,14 +7,14 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Util.PMF
-public import Mathlib.Data.Finite.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Vector.Defs
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import all QuantumAlg.Util.PMF
 import Mathlib.Data.Fintype.Vector
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.Complex.BigOperators
+import Mathlib.Basic.ENNReal.BigOperators
+import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -53,8 +53,8 @@ private lemma map_cons_apply [Finite Sample] {count : Nat}
   rw [PMF.map_apply, tsum_fintype]
   simp only [List.Vector.eq_cons_iff, List.Vector.head_cons, List.Vector.tail_cons]
   by_cases same : first = selected
-  · simp only [same, true_and, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-  · simp only [same, false_and, if_false, Finset.sum_const_zero]
+  · simp only [same, true_and, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+  · simp only [same, false_and, ite_false, Finset.sum_const_zero]
 
 /-- A nonempty vector's exact mass factors into its first sample and the existing tail PMF. -/
 lemma independentReplicateVector_cons_apply [Finite Sample] (distribution : PMF Sample)
@@ -64,7 +64,7 @@ lemma independentReplicateVector_cons_apply [Finite Sample] (distribution : PMF 
   let : Fintype Sample := Fintype.ofFinite Sample
   rw [independentReplicateVector, PMF.bind_apply, tsum_fintype]
   simp only [map_cons_apply, mul_ite, mul_zero,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- Every point probability is the product of the original single-sample probabilities. -/
 public lemma independentReplicateVector_apply_prod [Finite Sample] (distribution : PMF Sample) :
@@ -77,7 +77,7 @@ public lemma independentReplicateVector_apply_prod [Finite Sample] (distribution
       intro samples
       have empty : samples = List.Vector.nil := Subsingleton.elim _ _
       subst samples
-      simp only [independentReplicateVector, PMF.pure_apply, if_true, Fin.prod_univ_zero]
+      simp only [independentReplicateVector, PMF.pure_apply, ite_true, Fin.prod_univ_zero]
   | succ count induction =>
       intro samples
       rw [← samples.cons_head_tail, independentReplicateVector_cons_apply,

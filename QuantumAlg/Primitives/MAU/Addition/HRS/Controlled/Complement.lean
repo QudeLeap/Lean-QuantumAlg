@@ -68,7 +68,7 @@ lemma hrsControlledComplement_step (low high : Nat)
   change EncodedBit.Word.controlledXorConstantStep (bridgeDirtyBit low high)
     (highWord low high) (highOnes high) _ state = _
   by_cases hdirty : state.2 = true
-  · simp only [bridgeComplementStep, hdirty, if_true]
+  · simp only [bridgeComplementStep, hdirty, ite_true]
     apply Prod.ext
     · apply Prod.ext
       · apply Nat.FixedWidth.word_eq_of_testBit_eq
@@ -96,7 +96,7 @@ lemma hrsControlledComplement_step (low high : Nat)
         (bridgeDirtyBit low high) (hrsBridgeHighDirty_disjoint low high) state
       simpa only [hrsBridgeDirtyBit_get, hdirty] using h
   · have hfalse : state.2 = false := Bool.eq_false_iff.mpr hdirty
-    simp only [bridgeComplementStep, hfalse, Bool.false_eq_true, if_false]
+    simp only [bridgeComplementStep, hfalse, Bool.false_eq_true, ite_false]
     exact EncodedBit.Word.controlledXorConstantStep_eq_self_of_control_false
       (bridgeDirtyBit low high) (highWord low high) (highOnes high)
       (fun bit => Ne.symm (hrsBridgeHighDirty_disjoint low high bit)) state hfalse

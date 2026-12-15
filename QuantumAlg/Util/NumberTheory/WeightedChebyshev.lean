@@ -8,6 +8,7 @@ module
 
 import QuantumAlg.Init
 import Mathlib.NumberTheory.Chebyshev
+import Mathlib.Algebra.Order.Floor.Semifield
 
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Order.Ring.Star

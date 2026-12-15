@@ -57,9 +57,9 @@ lemma decrement_toNat (value : CShape.Word width) :
       1 % 2 ^ (width + 1)) % 2 ^ (width + 1) = _
   rw [resize_toNat, Nat.mod_eq_of_lt oneBounded]
   by_cases zero : value.toNat = 0
-  · rw [if_pos zero, zero, Nat.zero_add]
+  · rw [ite_eq_left zero, zero, Nat.zero_add]
     exact Nat.mod_eq_of_lt (by omega)
-  · rw [if_neg zero,
+  · rw [ite_eq_right zero,
       show value.toNat + 2 ^ (width + 1) - 1 = value.toNat - 1 + 2 ^ (width + 1) by omega,
       Nat.add_mod_right]
     exact Nat.mod_eq_of_lt (by omega)
@@ -81,9 +81,9 @@ lemma decrement_highBit (value : CShape.Word width) :
     have positive := Nat.two_pow_pos width
     have quotient : (2 ^ (width + 1) - 1) / 2 ^ width = 1 :=
       Nat.div_eq_of_lt_le (by omega) (by omega)
-    rw [if_pos zero, Nat.testBit_eq_decide_div_mod_eq, quotient, zero]
+    rw [ite_eq_left zero, Nat.testBit_eq_decide_div_mod_eq, quotient, zero]
     decide
-  · rw [if_neg zero, Nat.testBit_eq_false_of_lt ((Nat.sub_le _ _).trans_lt value.toNat_lt)]
+  · rw [ite_eq_right zero, Nat.testBit_eq_false_of_lt ((Nat.sub_le _ _).trans_lt value.toNat_lt)]
     simp only [zero, decide_false]
 
 /-- Native self-XOR has exactly zero value, regardless of the actual previous word. -/

@@ -47,7 +47,9 @@ def resetWireToBasisRecord {allowAllocation : Bool} {History : Type}
       (History × (resetWireToBasis (allowAllocation := allowAllocation) wire realizations output
           value).Path)) :=
   (entry.1.write output (.finite outcome),
-    (entry.2.1, (entry.2.2, (outcome, ⟨.finite outcome, ()⟩))))
+    (entry.2.1, (entry.2.2,
+      resetWireToBasisPath (allowAllocation := allowAllocation) wire realizations output
+      value outcome)))
 
 /-- The complete interpreter state retains the actual store, history, result and reference. -/
 lemma resetWireToBasis_execute {allowAllocation : Bool} {Reference : Register} {History : Type}
@@ -64,50 +66,20 @@ lemma resetWireToBasis_execute {allowAllocation : Bool} {Reference : Register} {
             (fun entry =>
               resetWireToBasisRecord (allowAllocation := allowAllocation)
                 wire output realizations value entry.1 entry.2) := by
-  have sequential := Circuit.execute_seq
-    (environment := environment) (allowAllocation := allowAllocation)
-    (Circuit.measureZ (allowAllocation := allowAllocation) (gates := gates) (oracles := oracles)
-        wire output)
-    (Circuit.branch (.storage output.toCStorageRef) (fun outcome =>
-      Circuit.unitary (allowAllocation := allowAllocation)
-        (realizations (value - outcome.toFin)).circuit)) state
+  have sequential := Circuit.execute_seq (environment := environment)
+    (allowAllocation := allowAllocation)
+    (Circuit.measureZ (allowAllocation := allowAllocation)
+      (gates := gates) (oracles := oracles) wire output)
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef)
+      (fun outcome => (realizations (value - outcome)).circuit)) state
   refine sequential.trans ?_
-  simp only [Circuit.execute_measureZ, Circuit.selectedUnitary_execute,
-    ExecutionState.applyUnitary_mapClassical,
-    Store.read_write_same, CShape.Value.toFin_finite, State.mapHistory,
+  simp only [Circuit.execute_measureZ, Circuit.finiteSelectedUnitary_execute,
+    ExecutionState.applyUnitary_mapClassical, Store.read_write_same,
+    CShape.Value.toFin_finite, State.mapHistory,
     UnitaryCircuit.ExactRealization.matrix_eq,
-    ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-  have readBack :
-      (fun entry : (Store ctx × ((ExecutionModel.quantum gates oracles).HiddenState × History)) ×
-          Fin (ctx.quantumLayout.wire wire).dimension =>
-        (show Store ctx × ((ExecutionModel.quantum gates oracles).HiddenState ×
-            (History × (resetWireToBasis (allowAllocation := allowAllocation) wire realizations
-                output value).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, (entry.2,
-            ⟨(entry.1.1.write output (.finite entry.2)).read
-              (.storage output.toCStorageRef), ()⟩)))))) =
-        (fun entry =>
-          resetWireToBasisRecord (allowAllocation := allowAllocation)
-            wire output realizations value entry.1 entry.2) := by
-    funext entry
-    exact congrArg
-      (fun storedValue : (CShape.finite (ctx.quantumLayout.wire wire).dimension).Value =>
-        (show Store ctx × ((ExecutionModel.quantum gates oracles).HiddenState ×
-            (History × (resetWireToBasis (allowAllocation := allowAllocation) wire realizations
-                output value).Path)) from
-          (entry.1.1.write output (.finite entry.2),
-            (entry.1.2.1, (entry.1.2.2, (entry.2, ⟨storedValue, ()⟩))))))
-        (Store.read_write_same entry.1.1 output (.finite entry.2))
-  have updated := congrArg (fun update =>
-    ((ExecutionState.measureZ state
-      (fun basis : (Register.prod ctx.register Reference).Index => basis.1 wire)).applyUnitary
-        fun entry => UnitaryOperator.prodTensor
-          (operator ctx.quantumLayout wire (value - entry.2))
-          (1 : UnitaryOperator Reference)).mapClassical update) readBack
-  refine Eq.trans ?_ updated
-  congr 1
-  exact Subsingleton.elim _ _
+    ExecutionState.executionState_mapClassical_comp, Function.comp_def,
+    resetWireToBasisRecord, resetWireToBasisPath]
+  exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- One measured branch directly prepares the target with its full conditional reference state. -/
 lemma resetWireToBasisBranch_entry {Reference : Register}
@@ -168,10 +140,10 @@ lemma resetWireToBasis_block_entry {allowAllocation : Bool} {Reference : Registe
   intro outcome _
   by_cases written : resetWireToBasisRecord (allowAllocation := allowAllocation) wire output
       realizations value entry outcome = result
-  · simp only [written, if_true]
+  · simp only [written, ite_true]
     exact resetWireToBasisBranch_entry wire value outcome (state.block entry) left right
       refLeft refRight
-  · simp only [written, if_false]
+  · simp only [written, ite_false]
     rfl
 
 end

@@ -6,7 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Selected
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
+import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Measurement.Matrix
 import all QuantumAlg.Core.Execution.Classical.Native
 
@@ -107,47 +108,6 @@ lemma packing_execute (base : RuntimeCtx .quantum)
     (packing base noQuantum N).eval
     (BitWord.bitWord_application_evaluate (packing base noQuantum N))
     Reference state
-
-/-- The complete selected, measured, and packed body retains each original
-reference matrix entry and its hidden state and history. -/
-lemma body_weighted_entry (base : RuntimeCtx .quantum)
-    (noQuantum : base.quantumWires = []) (N : Nat)
-    (parameter : CInputRef base (ParameterShape N))
-    {environment : (model N).Environment}
-    {Reference : Register} {History : Type} [Fintype History]
-    (state : State (Native.context base noQuantum N) Reference
-      ((model N).HiddenState × History))
-    (weight : Store (Native.context base noQuantum N) ×
-      ((model N).HiddenState ×
-        (History × (body base noQuantum N parameter).Path)) → ℂ)
-    (left right : (Native.context base noQuantum N).register.Index)
-    (leftRef rightRef : Reference.Index) :
-    ExecutionState.weightedMatrixEntry
-      ((body base noQuantum N parameter).execute environment Reference state)
-      weight (left, leftRef) (right, rightRef) =
-      if Circuit.measurementLabelsAgree (readouts base noQuantum N) left right then
-        ExecutionState.weightedMatrixEntry
-          ((selected base noQuantum N parameter).execute environment Reference state)
-          (fun entry =>
-            let measured := measuredStore base noQuantum N entry.1 left
-            let packed := (packing base noQuantum N).eval
-              (measured.read (packing base noQuantum N).inputRef)
-            weight
-              (measured.applyOp (packing base noQuantum N),
-                (entry.2.1, (entry.2.2.1,
-                  (entry.2.2.2, (basisPath base noQuantum N left, packed))))))
-          (left, leftRef) (right, rightRef)
-      else 0 := by
-  dsimp +instances only [body] at weight ⊢
-  rw [Circuit.execute_seq]
-  simp only [State.mapHistory, ExecutionState.weightedMatrixEntry_mapClassical]
-  rw [Circuit.execute_seq]
-  simp only [State.mapHistory, ExecutionState.weightedMatrixEntry_mapClassical]
-  rw [packing_execute]
-  simp only [ExecutionState.weightedMatrixEntry_mapClassical]
-  exact readouts_weighted_entry base noQuantum N
-    ((selected base noQuantum N parameter).execute environment Reference state)
-    _ left right leftRef rightRef
 
 end
 

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Fixed
 
 /-!
@@ -25,10 +26,10 @@ noncomputable section
 /-- The original uniform source has at least the complement of the stated sampler loss. -/
 lemma samplerGoodMass_ge {N : Nat} (model : GoodKeyModel N) :
     1 - ENNReal.ofReal (RSA.FixedWidthSampling.samplerFailureBound model.bitWidth) ≤
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).toOuterMeasure
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).toOuterMeasure
         {sample | ¬ RSA.FixedWidthSampling.SamplerExceptional model.pair
           (model.bitWidth / 64) (modulusBits N) residueProposalCount sample} := by
-  let distribution := PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))
+  let distribution := finiteUniformPMF (Fin (2 ^ residueSamplingBits N))
   let exceptional := fun sample : Fin (2 ^ residueSamplingBits N) =>
     RSA.FixedWidthSampling.SamplerExceptional model.pair (model.bitWidth / 64)
       (modulusBits N) residueProposalCount sample
@@ -63,7 +64,7 @@ lemma sampled_ge {N : Nat} (model : GoodKeyModel N) :
     successFloor model.bitWidth ≤
       (sampledBatchOutputPMF model.input).toOuterMeasure (accepts model) := by
   have conditional := PMF.bind_eventProbability_ge_goodMass_mul
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N)))
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N)))
     (fun sample => fixedBatchOutputPMF model.input sample)
     (fun sample => RSA.FixedWidthSampling.SamplerExceptional model.pair
       (model.bitWidth / 64) (modulusBits N) residueProposalCount sample)

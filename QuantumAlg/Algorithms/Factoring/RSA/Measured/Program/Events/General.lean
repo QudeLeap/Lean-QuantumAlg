@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Accounting.General
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Resources.General
 import all QuantumAlg.Core.Execution.Circuit.Weighted
@@ -58,17 +59,8 @@ private lemma generalEvents_member_pool_le (input : Input N) (count : Nat) (batc
     (path : (member base noQuantum N input count batch index).Path) :
     (member base noQuantum N input count batch index).resourcePool path ≤
       generalRoundEventBudget (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N := by
-  have bounded :=
-    ShortDLP.CompiledMAU.Recycling.Measured.Resources.General.measuredGeneralRound_events
-      (Recycling.ClassicalFrame.context base N count)
-      (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
-      (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-      (FirstAccepted.cellRead (bankWrite base noQuantum N count
-        (Recycling.ClassicalFrame.parameterRef base N count batch)))
-      (measuredRSA_arithmeticBits_atLeastTwo input) (modulusWord N)
-      (parameterGenerator N) (parameterTargetWord N)
-      (bankWrite base noQuantum N count
-        (Recycling.ClassicalFrame.packedRef base N count batch index)) path
+  have bounded := ProductDispatch.Member.general_events base noQuantum N count input batch index
+    path
   exact bounded.trans_eq (congrArg
     (ShortDLP.CompiledMAU.Recycling.Measured.Resources.General.roundBudget
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N))

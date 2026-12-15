@@ -10,7 +10,7 @@ import QuantumAlg.Init
 import all QuantumAlg.Core.Base.Tensor
 public import QuantumAlg.Core.Base.State.Normalized
 import all QuantumAlg.Core.Base.State.Normalized
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Leading-qubit marginal weights and probabilities

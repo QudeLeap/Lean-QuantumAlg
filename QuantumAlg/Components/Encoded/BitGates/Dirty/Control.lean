@@ -147,11 +147,11 @@ lemma listWithDirtyControl_step (control work : EncodedBit encoding)
   | cons gate rest ih =>
       rw [listWithDirtyControl, stepList_append, withDirtyControl_step]
       by_cases selected : control.get state = true
-      · rw [if_pos selected, ih,
-          step_get_of_bitDisjoint gate control (hcontrol gate (by simp)), if_pos selected,
-          if_pos selected]
+      · rw [ite_eq_left selected, ih,
+          step_get_of_bitDisjoint gate control (hcontrol gate (by simp)), ite_eq_left selected,
+          ite_eq_left selected]
         rfl
-      · rw [if_neg selected, ih, if_neg selected, if_neg selected]
+      · rw [ite_eq_right selected, ih, ite_eq_right selected, ite_eq_right selected]
 
 /-- Arbitrary borrowed work is restored by the entire actual controlled program. -/
 lemma listWithDirtyControl_work (control work : EncodedBit encoding)
@@ -349,11 +349,11 @@ lemma listWithDirtyControlBy_step (control : EncodedBit encoding)
   | cons plan rest ih =>
       rw [listWithDirtyControlBy, stepList_append, withDirtyControl_step]
       by_cases selected : control.get state = true
-      · rw [if_pos selected, ih,
+      · rw [ite_eq_left selected, ih,
           step_get_of_bitDisjoint plan.gate control plan.controlDisjoint,
-          if_pos selected, if_pos selected]
+          ite_eq_left selected, ite_eq_left selected]
         rfl
-      · rw [if_neg selected, ih, if_neg selected, if_neg selected]
+      · rw [ite_eq_right selected, ih, ite_eq_right selected, ite_eq_right selected]
 
 /-- Exact elementary length with gate-local work selection. -/
 lemma listWithDirtyControlBy_length (control : EncodedBit encoding)

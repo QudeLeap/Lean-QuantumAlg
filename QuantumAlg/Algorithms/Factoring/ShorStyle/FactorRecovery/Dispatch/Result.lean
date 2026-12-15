@@ -36,7 +36,7 @@ private lemma dispatch_read (source : Input N)
         (store.applyOp (packEarlyOp parameter output)).read (.storage output.toCStorageRef)
       else (checkedStep (model := model) source cells output store).1.read (.storage
         output.toCStorageRef) := by
-  simp only [dispatchStep]
+  rw [dispatchStep_store]
   change (dispatchArmStep (model := model) source parameter cells output
     (store.read (.first (.second parameter))) store).1.read (.storage output.toCStorageRef) =
     if (store.read (.first (.second parameter))).toBool then
@@ -66,10 +66,10 @@ lemma dispatch_result (source : Input N)
       encodeOutput (N := N) (outputOfResidue (store.read parameter) accepted orderValue) := by
   rw [dispatch_read, outputOfResidue_guard _ _ _ ordinary]
   by_cases early : (store.read parameter).second.first.toBool = true
-  · simp only [if_pos early]
+  · simp only [ite_eq_left early]
     rw [packEarly_result]
-    simp only [if_pos early]
-  · simp only [if_neg early]
+    simp only [ite_eq_left early]
+  · simp only [ite_eq_right early]
     rw [checked_result (model := model) source cells output store separate zeroBase activeBase
       positiveBase
       baseValue orderValue accepted baseRead expandedValue, baseProjection]

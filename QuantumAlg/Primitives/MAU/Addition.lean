@@ -193,9 +193,9 @@ lemma compareSubtractAddBack_eq_mod {N a b : ℕ}
   unfold compareSubtractAddBack
   by_cases hoverflow : N ≤ a + b
   · have hlt : a + b - N < N := by omega
-    rw [if_pos hoverflow, Nat.mod_eq_sub_mod hoverflow, Nat.mod_eq_of_lt hlt]
+    rw [ite_eq_left hoverflow, Nat.mod_eq_sub_mod hoverflow, Nat.mod_eq_of_lt hlt]
   · have hlt : a + b < N := by omega
-    rw [if_neg hoverflow, Nat.mod_eq_of_lt hlt]
+    rw [ite_eq_right hoverflow, Nat.mod_eq_of_lt hlt]
 
 /-- The compare/subtract/add-back representative denotes modular addition in `ZMod N`. -/
 private lemma natCast_compareSubtractAddBack {N a b : ℕ}

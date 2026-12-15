@@ -59,9 +59,9 @@ lemma stepOp_correct (value : Int) (output : CWriteRef ctx (.unsignedWord width)
   change RawSignedRepresents (Resource.WordUnaryOpcode.eval (opcode value) width
     (store.read (.storage output.toCStorageRef))) _
   by_cases nonnegative : 0 ≤ value
-  · simpa only [opcode, unitChange, if_pos nonnegative] using
+  · simpa only [opcode, unitChange, ite_eq_left nonnegative] using
       rawSignedWordRepresents_increment _ current rep
-  · simpa only [opcode, unitChange, if_neg nonnegative, sub_eq_add_neg] using
+  · simpa only [opcode, unitChange, ite_eq_right nonnegative, sub_eq_add_neg] using
       rawSignedWordRepresents_decrement _ current rep
 
 /-- The actual signed loop preserves the original exact modular affine invariant. -/

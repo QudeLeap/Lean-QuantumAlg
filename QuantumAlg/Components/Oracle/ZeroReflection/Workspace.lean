@@ -18,6 +18,11 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.Tensor.Certified
 
+import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
+import all QuantumAlg.Components.Encoded.BitGates.GateSpec
+import all QuantumAlg.Components.Encoded.BitGates.Word.Complement
+import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ZeroReflection
+import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 /-!
 # The minimal work suffix for a repeated elementary zero reflection
 
@@ -112,12 +117,13 @@ lemma reflection_matrix (oracles : OracleModel)
         (Small.program_matrix oracles (environment := environment) 0 (physical 0) (by omega))
   | succ n =>
       by_cases small : n + 1 ≤ 3
-      · rw [reflection, dif_pos small, UnitaryCircuit.unitaryCircuit_onBinaryPrefix_binaryMatrix]
+      · rw [reflection, dite_eq_left small,
+          UnitaryCircuit.unitaryCircuit_onBinaryPrefix_binaryMatrix]
         exact congrArg (fun operator => operator.tensor
           (1 : UnitaryOperator (Qubits (helperWidth (n + 1) k))))
           (Small.program_matrix oracles
             (environment := environment) (n + 1) (physical (n + 1)) small)
-      · rw [reflection, dif_neg small, castCircuit_matrix]
+      · rw [reflection, dite_eq_right small, castCircuit_matrix]
         have actual := OneDirty.program_matrix oracles
           (environment := environment) n (physical (n + 1 + 1))
         change (OneDirty.program oracles n (physical (n + 1 + 1))).binaryMatrix
@@ -146,9 +152,9 @@ lemma reflection_eventCost (oracles : OracleModel) (n k : Nat) (nonzero : k ≠ 
       exact Small.program_eventCost oracles 0 (physical 0) (by omega)
   | succ n =>
       by_cases small : n + 1 ≤ 3
-      · rw [reflection, dif_pos small, UnitaryCircuit.unitaryCircuit_onBinaryPrefix_eventCost]
+      · rw [reflection, dite_eq_left small, UnitaryCircuit.unitaryCircuit_onBinaryPrefix_eventCost]
         exact Small.program_eventCost oracles (n + 1) (physical (n + 1)) small
-      · rw [reflection, dif_neg small, castCircuit_eventCost]
+      · rw [reflection, dite_eq_right small, castCircuit_eventCost]
         exact OneDirty.program_eventCost oracles n (physical (n + 1 + 1)) (by omega)
 
 /-- The complete native sequence retains its independently bounded dependency depth. -/
@@ -161,10 +167,93 @@ lemma reflection_unitDepth (oracles : OracleModel) (n k : Nat) (nonzero : k ≠ 
       exact Small.program_unitDepth oracles 0 (physical 0) (by omega)
   | succ n =>
       by_cases small : n + 1 ≤ 3
-      · rw [reflection, dif_pos small, UnitaryCircuit.unitaryCircuit_onBinaryPrefix_unit_depth]
+      · rw [reflection, dite_eq_left small, UnitaryCircuit.unitaryCircuit_onBinaryPrefix_unit_depth]
         exact Small.program_unitDepth oracles (n + 1) (physical (n + 1)) small
-      · rw [reflection, dif_neg small, castCircuit_unitDepth]
+      · rw [reflection, dite_eq_right small, castCircuit_unitDepth]
         exact OneDirty.program_unitDepth oracles n (physical (n + 1 + 1)) (by omega)
+
+section Size
+
+open EncodedBit UnitaryCircuit
+
+private lemma gateList_size {Data : Type} {encoding : BinaryLabelEncoding Data}
+    (layout : QubitLayout encoding.width) (oracles : OracleModel)
+    (gates : List (GateSpec encoding)) :
+    (GateSpec.programList layout oracles gates).size = 2 * gates.length + 1 := by
+  induction gates with
+  | nil => rfl
+  | cons gate tail induction =>
+      have leaf : (gate.program layout oracles).size = 1 := by cases gate <;> rfl
+      rw [GateSpec.programList, unitaryCircuit_seq_size, leaf, induction, List.length_cons]
+      omega
+
+private lemma small_size (oracles : OracleModel) (width : Nat) (layout : QubitLayout width)
+    (small : width ≤ 3) :
+    (Small.program oracles width layout small).size + 1 ≤ 20 * width + 10 := by
+  interval_cases width
+  · change 2 ≤ 10
+    decide
+  · change 2 ≤ 30
+    decide
+  · change 10 ≤ 50
+    decide
+  · change 24 ≤ 70
+    decide
+
+private lemma dirty_gateCount_le (controls : Nat) (large : 3 ≤ controls) :
+    Word.OneDirtyLayout.gateCount controls ≤ 8 * controls := by
+  unfold Word.OneDirtyLayout.gateCount
+  split_ifs <;> omega
+
+private lemma dirty_size (oracles : OracleModel) (controls : Nat)
+    (physical : QubitLayout (controls + 1 + 1)) (large : 3 ≤ controls) :
+    (OneDirty.program oracles controls physical).size ≤ 20 * (controls + 1) + 10 := by
+  let layout := OneDirty.layout controls
+  have phase : (layout.phaseProgram physical oracles).size = 2 * layout.gates.length + 5 := by
+    have hadamard : (layout.output.hadamard physical oracles).size = 1 := rfl
+    have body := gateList_size physical oracles layout.gates
+    change 1 + (1 + (layout.output.hadamard physical oracles).size +
+      (GateSpec.programList physical oracles layout.gates).size) +
+      (layout.output.hadamard physical oracles).size = _
+    omega
+  have globalMinus : (layout.output.globalMinus physical oracles).size = 1 := rfl
+  have length : layout.gates.length = Word.OneDirtyLayout.gateCount controls :=
+    layout.gates_length
+  have count := dirty_gateCount_le controls large
+  have forward := gateList_size physical oracles layout.reflectionWord.complementGates
+  have backward := gateList_size physical oracles layout.reflectionWord.complementGates.reverse
+  rw [List.length_reverse] at backward
+  have complement := layout.reflectionWord.complementGates_length
+  change 1 + (1 + (1 + (GateSpec.programList physical oracles
+    layout.reflectionWord.complementGates).size + (layout.phaseProgram physical oracles).size) +
+      (GateSpec.programList physical oracles layout.reflectionWord.complementGates.reverse).size) +
+        (layout.output.globalMinus physical oracles).size ≤ _
+  omega
+
+private lemma cast_size (oracles : OracleModel) {left right : Nat} (same : left = right)
+    (body : UnitaryCircuit AlgorithmGate.model oracles (physical left).toQuantum) :
+    (castCircuit oracles same body).size = body.size := by
+  cases same
+  rfl
+
+/-- Both exact reflection implementations fit one independent linear syntax bound. -/
+lemma reflection_size_le (oracles : OracleModel) (n k : Nat) (nonzero : k ≠ 0) :
+    (reflection oracles n k nonzero).size ≤ 20 * n + 10 := by
+  cases n with
+  | zero =>
+      rw [reflection, unitaryCircuit_onBinaryPrefix_size]
+      have bounded := small_size oracles 0 (physical 0) (by omega)
+      omega
+  | succ n =>
+      by_cases small : n + 1 ≤ 3
+      · rw [reflection, dite_eq_left small, unitaryCircuit_onBinaryPrefix_size]
+        have bounded := small_size oracles (n + 1) (physical (n + 1)) small
+        omega
+      · rw [reflection, dite_eq_right small, cast_size]
+        exact dirty_size oracles n (physical (n + 1 + 1)) (by omega)
+
+
+end Size
 
 end
 

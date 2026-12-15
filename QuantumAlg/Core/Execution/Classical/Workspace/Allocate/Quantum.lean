@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Execution.Classical.Workspace.Allocate
+public import QuantumAlg.Core.Execution.Classical.Workspace.Prefix
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
 
 /-!
@@ -14,8 +15,9 @@ import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
 
 The actual nested classical workspace instructions retain every original
 quantum wire in order. Their continuation receives this proved equality
-beside the same typed storage transport and fresh-cell separation. The
-equality cannot be inferred from a storage transport alone.
+beside typed storage transport, fresh-cell separation and the complete actual
+workspace entry prefix. Original entry ownership and grouping remain intact;
+neither their preservation nor wire equality follows from a storage lift alone.
 -/
 
 namespace QuantumAlg.Execution.ClassicalWorkspace
@@ -36,14 +38,15 @@ public def withCellsWithQuantumWiresFrom {model : ExecutionModel}
         (cells : Cells inner shapes), cells.Distinct →
         (innerTransport : Transport outer inner) →
         cells.TransportSeparated innerTransport →
-        outer.quantumWires = inner.quantumWires → Circuit model inner inner) →
+        outer.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
+        Circuit model inner inner) →
           Circuit model ctx ctx
   | [], body =>
       body Cells.nil (by trivial) transport
-        (Cells.workspaceCells_transportSeparated_nil transport) same
+        (Cells.workspaceCells_transportSeparated_nil transport) same (WorkspacePrefix.refl ctx)
   | shape :: shapes, body =>
       withCellsWithQuantumWiresFrom transport same shapes fun
-          {inner} cells cellsDistinct innerTransport cellsSeparated innerSame =>
+          {inner} cells cellsDistinct innerTransport cellsSeparated innerSame extension =>
         let key := inner.canonicalFreshKey
         let fresh : key ∉ inner.keys := inner.canonicalFreshKey_fresh
         Circuit.workspace inner key shape fresh <|
@@ -68,7 +71,7 @@ public def withCellsWithQuantumWiresFrom {model : ExecutionModel}
               (inner.addWorkspace key shape fresh).quantumWires :=
             quantumWires_same_underWorkspace innerSame key shape fresh
           body allCells allDistinct (innerTransport.underWorkspace key shape fresh)
-            allSeparated retained
+            allSeparated retained (extension.underWorkspace key shape fresh)
 
 /-- The original storage identity and physical quantum bank are the allocator's initial data. -/
 public def withCellsWithQuantumWires {model : ExecutionModel} (ctx : RuntimeCtx model.kind)
@@ -76,7 +79,8 @@ public def withCellsWithQuantumWires {model : ExecutionModel} (ctx : RuntimeCtx 
     (body : ∀ {inner : RuntimeCtx model.kind}
       (cells : Cells inner shapes), cells.Distinct →
       (transport : Transport ctx inner) → cells.TransportSeparated transport →
-      ctx.quantumWires = inner.quantumWires → Circuit model inner inner) : Circuit model ctx ctx :=
+      ctx.quantumWires = inner.quantumWires → WorkspacePrefix ctx inner →
+        Circuit model inner inner) : Circuit model ctx ctx :=
   withCellsWithQuantumWiresFrom (Transport.id ctx) rfl shapes body
 
 /-- The same full ordered quantum wire record supplies the typed physical-layout equality. -/

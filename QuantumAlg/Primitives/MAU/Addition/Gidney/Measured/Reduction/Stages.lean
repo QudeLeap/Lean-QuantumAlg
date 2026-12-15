@@ -61,7 +61,7 @@ lemma modularWord_label_stages (layout : Layout encoding width) (wide : 2 ≤ wi
     (modulus constant : BitVec width) (nonzero : constant ≠ 0) (initial : Data) :
     wordLabel (layout.modularWord wide modulus constant) initial =
       layout.finalCompared wide modulus constant initial := by
-  rw [modularWord, if_neg nonzero]
+  rw [modularWord, ite_eq_right nonzero]
   simp only [wordLabel_append, wordLabel, labelStep]
   rfl
 
@@ -107,7 +107,7 @@ lemma modularWord_frame (layout : Layout encoding width) (wide : 2 ≤ width)
     layout.FrameInvariant initial (wordLabel (layout.modularWord wide modulus constant) initial) :=
   by
   by_cases zero : constant = 0
-  · rw [modularWord, if_pos zero]
+  · rw [modularWord, ite_eq_left zero]
     exact frameInvariant_initial layout initial clean
   · rw [modularWord_label_stages layout wide modulus constant zero]
     exact finalCompared_frame layout wide modulus constant initial clean

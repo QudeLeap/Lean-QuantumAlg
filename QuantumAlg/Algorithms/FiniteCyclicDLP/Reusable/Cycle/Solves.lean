@@ -15,6 +15,7 @@ import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Probability
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 
 /-!
 # One actual binary round reusableCycle_solves its independently specified sample protocol
@@ -125,6 +126,7 @@ public lemma reusableCycle_solves (P : KnownOrderProblem G) {count : Nat} (slot 
     intro _environment _witness _Reference _input _valid _admitted path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact round_depth_le P slot expansion path
+  codeSize := round_size_le P slot expansion
 
 end
 

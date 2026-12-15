@@ -7,21 +7,22 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Model.BitWord.Placement
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete.Record
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete.Table
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split.Reference
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Core.Execution.Selected.Store
 import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-!
 # Actual runtime table selection of the physical lookup template
 
-The circuit reads the existing classical array through a real branch. Its
-fixed branch family retains the previously proved native masked-X circuit
-for that stored array. No environment, witness or mathematical table value
-is an argument of the circuit constructor. Every branch keeps the actual
-complete Store and its correlations with arbitrary quantum references.
+Structural bit references read the existing classical array. Each selected row
+supplies the original three native masked-X stages. The complete Store retains
+its correlations with arbitrary quantum references.
 -/
 
 namespace QuantumAlg.EncodedBit.WindowLookup.RuntimeTable
@@ -38,38 +39,45 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data}
   {ctx : RuntimeCtx .quantum} {oracles : OracleModel} {services : ClassicalOracleModel}
   {width wordWidth : Nat}
 
-/-- Full untruncated table address, including the original most significant bit. -/
-def index (top : Bool) (address : Fin (2 ^ width)) : Fin (2 ^ (width + 1)) :=
-  ⟨address.val + if top then 2 ^ width else 0, by
-    have bounded := address.isLt
-    rw [pow_succ]
-    cases top <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega⟩
-
-/-- Decode only the nominal unsigned-word representation read by the actual branch. -/
-def wordEncoding : CShape.Value (.unsignedWord wordWidth) → Fin (2 ^ wordWidth)
-  | .unsignedWord value => value
-
-/-- The fixed template's literal words are selected by the array value actually read at runtime. -/
-def tableValue (stored : CShape.Value (.fixedVector (2 ^ (width + 1))
-    (.unsignedWord wordWidth))) (top : Bool) (address : Fin (2 ^ width)) :
-    Fin (2 ^ wordWidth) := wordEncoding (stored.get (index top address))
-
-/-- Each template row is exactly a structural read from the same real array. -/
-lemma tableValue_read (source : CInputRef ctx
-    (.fixedVector (2 ^ (width + 1)) (.unsignedWord wordWidth))) (store : Store ctx)
-    (top : Bool) (address : Fin (2 ^ width)) :
-    tableValue (store.read source) top address =
-      wordEncoding (store.read (.vectorGet source (index top address))) := rfl
-
-/-- One fixed finite branch family reads the actual stored table before its native lookup. -/
+/-- Structural reads select each original row in the unchanged context. -/
 def lookupCircuit (source : CInputRef ctx
     (.fixedVector (2 ^ (width + 1)) (.unsignedWord wordWidth)))
     (frame : SelectorFrame encoding width) (target : LookupTarget frame wordWidth)
     (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires) (height : Nat) :
     Circuit (.quantum AlgorithmGate.model oracles BitWord.model services) ctx ctx false :=
-  .branch source fun stored => SelectorFrame.placedCircuit physical sameWires
-    (splitLookupProgram frame physical oracles target (tableValue stored) height)
+  WholeLookup.code source frame target physical sameWires height
+
+section
+
+variable (source : CInputRef ctx (.fixedVector (2 ^ (width + 1)) (.unsignedWord wordWidth)))
+  (frame : SelectorFrame encoding width) (target : LookupTarget frame wordWidth)
+  (physical : QubitLayout encoding.width)
+  (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires) (height : Nat)
+
+local notation "loader" => lookupCircuit (oracles := oracles) (services := services)
+  source frame target physical sameWires height
+
+/-- The full syntactic path determines one complete table. -/
+def lookupCircuit_table (path : (loader).Path) :
+    Bool → Fin (2 ^ width) → Fin (2 ^ wordWidth) :=
+  WholeLookup.pathTable source frame target physical sameWires height path
+
+/-- The original lookup's actual Store and chronological path. -/
+def lookupCircuit_record (store : Store ctx) : Store ctx × (loader).Path :=
+  (store, (WholeLookup.record (oracles := oracles) (services := services)
+    source frame target physical sameWires height store).2)
+
+/-- The original table is recovered at every address from the actual returned lookup path. -/
+lemma lookupCircuit_table_record (store : Store ctx) (top : Bool)
+    (address : Fin (2 ^ width)) :
+    lookupCircuit_table source frame target physical sameWires height
+      (lookupCircuit_record (oracles := oracles) (services := services)
+        source frame target physical sameWires height store).2 top address =
+      tableValue (store.read source) top address :=
+  WholeLookup.pathTable_record source frame target physical sameWires height store top address
+
+end
 
 /-- The real read, unchanged Store and exact selected physical matrix share the same record. -/
 lemma lookupCircuit_execute (source : CInputRef ctx
@@ -88,11 +96,17 @@ lemma lookupCircuit_execute (source : CInputRef ctx
           (splitLookupProgram frame physical oracles target
             (tableValue (entry.1.read source)) height)).matrix environment.quantum)
           (1 : UnitaryOperator Reference)).mapClassical
-        (fun entry => (entry.1, (entry.2.1, (entry.2.2, ⟨entry.1.read source, ()⟩)))) :=
-  Circuit.selectedUnitary_execute source (fun stored =>
-    unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-      (splitLookupProgram frame physical oracles target (tableValue stored) height))
-    environment state
+        (fun entry =>
+          let actual := lookupCircuit_record (oracles := oracles) (services := services)
+            source frame target physical sameWires height entry.1
+          (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
+  have native := WholeLookup.execute_original source frame target physical sameWires height
+    environment Reference state
+  unfold Circuit.ExecutesStoreUnitaryRecord at native
+  refine native.trans (ExecutionState.executionState_mapClassical_congr _ ?_)
+  funext entry
+  simp only [lookupCircuit_record, WholeLookup.returned_store]
+  rfl
 
 /-- The actually selected native matrix gives dirty-target XOR on arbitrary coherent inputs. -/
 lemma lookupBranch_coherent_reference (source : CInputRef ctx
@@ -125,17 +139,15 @@ lemma lookupCircuit_resourcePool (source : CInputRef ctx
     (path : (lookupCircuit (oracles := oracles) (services := services)
       source frame target physical sameWires height).Path) :
     (lookupCircuit source frame target physical sameWires height).resourcePool path =
-      (splitLookupProgram frame physical oracles target (tableValue path.1) height).eventCost
-        BitWord.model services := by
-  rcases path with ⟨stored, selected⟩
-  change ResourcePool.ofList
-    ((unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-      (splitLookupProgram frame physical oracles target (tableValue stored) height)).eventTrace
-        BitWord.model services) = _
-  rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost
-    (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-      (splitLookupProgram frame physical oracles target (tableValue stored) height))
-        BitWord.model services, unitaryOfEqualWires_cost]
+      (splitLookupProgram frame physical oracles target
+        (lookupCircuit_table source frame target physical sameWires height path) height).eventCost
+          BitWord.model services := by
+  unfold Circuit.resourcePool
+  have trace := (WholeLookup.resources_original (oracles := oracles) (services := services)
+    source frame target physical sameWires height path).1
+  rw [show (lookupCircuit source frame target physical sameWires height).eventTrace path = _ from
+    trace, UnitaryCircuit.ofList_eventTrace_eq_eventCost _ BitWord.model services]
+  rfl
 
 /-- Runtime table selection keeps the actual parallel masked-X CNOT ceiling. -/
 lemma lookupCircuit_cnot_count_le (source : CInputRef ctx
@@ -153,7 +165,7 @@ lemma lookupCircuit_cnot_count_le (source : CInputRef ctx
   rw [lookupCircuit_resourcePool,
     UnitaryCircuit.unitaryCircuit_event_count_classical_context]
   exact splitLookupProgram_cnot_count_le frame physical oracles target
-    (tableValue path.1) height covered
+    (lookupCircuit_table source frame target physical sameWires height path) height covered
 
 /-- No systems are added when the same native template is selected by an actual stored array. -/
 lemma lookupCircuit_peakResidentSpace (source : CInputRef ctx

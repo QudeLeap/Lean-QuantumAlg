@@ -49,9 +49,9 @@ lemma filterClassical_diagonal_zero (state : ExecutionState C R)
   apply Finset.sum_eq_zero
   intro value _
   by_cases present : predicate value
-  · simp only [filterClassical_block, present, if_true]
+  · simp only [filterClassical_block, present, ite_true]
     exact block_diagonal_zero state basis zero value
-  · simp only [filterClassical_block, present, if_false,
+  · simp only [filterClassical_block, present, ite_false,
       DensityOperator.zero_matrix, Matrix.zero_apply]
 
 /-- Locally stated support remains valid in every selected full reference-correlated state. -/

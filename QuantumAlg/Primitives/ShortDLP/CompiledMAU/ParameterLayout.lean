@@ -56,7 +56,7 @@ lemma cleanWorkspace_valid (width N : Nat) (positive : 0 < N) (fitted : N ≤ 2 
     (value : (ZMod N)ˣ) :
     cleanWorkspace width N value =
       (unitResidueWord ⟨N, Nat.lt_succ_of_le fitted⟩ positive value, 0) := by
-  simp only [cleanWorkspace, dif_pos positive, dif_pos fitted]
+  simp only [cleanWorkspace, dite_eq_left positive, dite_eq_left fitted]
 
 /-- Actual finite basis label of a canonically embedded unit. -/
 def cleanUnitLabel (width N : Nat) (value : (ZMod N)ˣ) : Fin (2 ^ workspaceBits width) :=

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Weights
 import all QuantumAlg.Util.PMF.FiniteWeights
 import all QuantumAlg.Util.PMF.VectorMass
@@ -44,7 +45,7 @@ private lemma one_eq {N : Nat} (source : Input N) (weight : SourceOutcome N → 
         ((sourceOutcomePMF source outcome).toReal : ℂ) * weight outcome := by
   symm
   refine (PMF.sum_bind_toReal_mul
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N)))
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N)))
     (fun sample => (sourceSampleOutcomePMF source sample).map
       (fun outcome => (⟨sample, outcome⟩ : SourceOutcome N))) weight).trans ?_
   change _ = ∑ sample : Fin (2 ^ residueSamplingBits N),
@@ -55,9 +56,9 @@ private lemma one_eq {N : Nat} (source : Input N) (weight : SourceOutcome N → 
   intro sample _
   rw [PMF.sum_map_toReal_mul]
   have uniform :
-      ((PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N)) sample).toReal : ℂ) =
+      ((finiteUniformPMF (Fin (2 ^ residueSamplingBits N)) sample).toReal : ℂ) =
         (((2 ^ residueSamplingBits N : Nat) : ℝ)⁻¹ : ℂ) := by
-    simp only [PMF.uniformOfFintype_apply, Fintype.card_fin, ENNReal.toReal_inv,
+    simp only [finiteUniformPMF_apply, Fintype.card_fin, ENNReal.toReal_inv,
       ENNReal.toReal_natCast, Complex.ofReal_inv]
   rw [uniform]
   apply congrArg (fun value : ℂ => (((2 ^ residueSamplingBits N : Nat) : ℝ)⁻¹ : ℂ) * value)
@@ -78,7 +79,7 @@ private lemma batch_eq {N : Nat} (source : Input N) (count : Nat)
         (((PMF.pure List.Vector.nil) outcomes).toReal : ℂ) * weight outcomes.get) =
           weight Fin.elim0
       rw [Finset.sum_eq_single List.Vector.nil]
-      · simp only [PMF.pure_apply, if_true, ENNReal.toReal_one, Complex.ofReal_one, one_mul]
+      · simp only [PMF.pure_apply, ite_true, ENNReal.toReal_one, Complex.ofReal_one, one_mul]
         apply congrArg weight
         funext index
         exact Fin.elim0 index

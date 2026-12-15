@@ -7,7 +7,11 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Layout
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Bank
+import all QuantumAlg.Core.Execution.Measurement.Cells
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 
 /-!
 # Native first batch in the original sampler-before-preparation order
@@ -49,8 +53,7 @@ def initializeBank : Circuit RuntimeRound.model base (readyContext base noQuantu
 /-- Sixteen chronological outcomes come from the stored parameter and the same actual bank. -/
 def rounds : Circuit RuntimeRound.model
     (readyContext base noQuantum N) (context base noQuantum N) :=
-  RuntimeRepetition.code (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N))
+  NativeBatchReuse.ProductDispatch.Repetition.codeFrom N
     (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
     (parameter base noQuantum N) (cells base noQuantum N) 16
 

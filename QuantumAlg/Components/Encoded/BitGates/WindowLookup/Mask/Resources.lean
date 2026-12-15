@@ -83,7 +83,7 @@ lemma maskedXProgram_eventTrace (physical : QubitLayout encoding.width) (oracles
   · rw [conjugatedMaskProgram_eventTrace]
     have size := doublingWord_size target distinct height
     rw [Nat.min_eq_left ‹0 < count›, Nat.min_eq_right covered] at size
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     congr 1
     omega
   · have zero : count = 0 := by omega

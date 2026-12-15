@@ -38,8 +38,28 @@ public def resetWireToBasis (wire : Fin ctx.systemCount)
     (allowAllocation : Bool := true) :
     Circuit (.quantum gates oracles) ctx ctx allowAllocation :=
   (Circuit.measureZ wire output).seq
-    (.branch (.storage output.toCStorageRef) (fun outcome =>
-      .unitary (realizations (value - outcome.toFin)).circuit))
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef) (fun outcome =>
+      (realizations (value - outcome)).circuit))
+
+
+/-- Decode every full correction path without restricting unsupported syntactic paths. -/
+public def resetWireToBasisSelected {allowAllocation : Bool} (wire : Fin ctx.systemCount)
+    (realizations : Realizations gates oracles ctx.quantumLayout wire)
+    (output : CWriteRef ctx (.finite (ctx.quantumLayout.wire wire).dimension))
+    (value : Fin (ctx.quantumLayout.wire wire).dimension)
+    (path : (resetWireToBasis wire realizations output value allowAllocation).Path) :
+    Fin (ctx.quantumLayout.wire wire).dimension :=
+  Circuit.finiteSelectedValue (.storage output.toCStorageRef)
+    (fun outcome => (realizations (value - outcome)).circuit) path.2
+
+/-- A real measurement keeps its outcome and its exact finite correction-tree path. -/
+public def resetWireToBasisPath {allowAllocation : Bool} (wire : Fin ctx.systemCount)
+    (realizations : Realizations gates oracles ctx.quantumLayout wire)
+    (output : CWriteRef ctx (.finite (ctx.quantumLayout.wire wire).dimension))
+    (value outcome : Fin (ctx.quantumLayout.wire wire).dimension) :
+    (resetWireToBasis wire realizations output value allowAllocation).Path :=
+  (outcome, Circuit.finiteSelectedPath (.storage output.toCStorageRef)
+    (fun selected => (realizations (value - selected)).circuit) outcome)
 
 /-- Execute the actual stages in the supplied finite order, permitting repeated wires and cells. -/
 public def resetToBasisOn

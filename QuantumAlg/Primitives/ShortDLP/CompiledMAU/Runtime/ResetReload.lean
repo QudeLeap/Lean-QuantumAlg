@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Semantics
 import all QuantumAlg.Primitives.ZReset.Frame
@@ -28,6 +28,8 @@ systems which a different caller might have included in the reset layout.
 -/
 
 namespace QuantumAlg.ShortDLP.CompiledMAU.RuntimeRound
+
+open Fixed
 
 noncomputable section
 
@@ -52,7 +54,7 @@ private lemma local_basis_block {R Reference : Register} (program : UnitaryOpera
   rw [DensityOperator.localUnitary_block]
   simp only [Matrix.mul_apply, Matrix.submatrix_apply, Matrix.conjTranspose_apply, atZero,
     ite_and, mul_ite, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 variable {ctx : RuntimeCtx .quantum} (m ell width : Nat)
   (sameWires : ctx.quantumWires = (runtimeLayout m ell width).wires)

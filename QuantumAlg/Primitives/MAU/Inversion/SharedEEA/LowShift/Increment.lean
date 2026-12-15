@@ -234,8 +234,8 @@ def inverseStep {width : Nat} (state : Registers width) : Registers width :=
 private lemma step_inverseStep (width : Nat) (state : Registers width) :
     step (inverseStep state) = state := by
   by_cases chosen : state.flags.second
-  · simp only [inverseStep, chosen, if_true, step, BitVec.sub_add_cancel]
-  · simp only [inverseStep, chosen, Bool.false_eq_true, if_false, step]
+  · simp only [inverseStep, chosen, ite_true, step, BitVec.sub_add_cancel]
+  · simp only [inverseStep, chosen, Bool.false_eq_true, ite_false, step]
 
 /-- The actual dagger circuit realizes finite decrement, rather than replacing it by a callback. -/
 lemma inverse_realizes (width : Nat) :

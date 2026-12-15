@@ -29,6 +29,7 @@ import all QuantumAlg.Algorithms.QPE.Specification
 import all QuantumAlg.Core.Execution.Local.Marginals
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Solves
+import all QuantumAlg.Algorithms.QPE.Endpoint.Size
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
@@ -47,6 +48,18 @@ namespace QuantumAlg.QuantumPhaseEstimation
 noncomputable section
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
+
+private lemma resident_eq_literal (t n : Nat) :
+    residentBudget t n =
+      SpacePool.ofCounts [(.classicalBits, 2 * t), (.quantumSystems 2, t + n)] := by
+  ext axis
+  cases axis <;> simp [residentBudget, SpacePool.spacePool_apply_ofCounts]
+
+private lemma auxiliary_eq_literal (t : Nat) :
+    auxiliaryBudget t =
+      SpacePool.ofCounts [(.classicalBits, 2 * t), (.quantumSystems 2, t)] := by
+  ext axis
+  cases axis <;> simp [auxiliaryBudget, SpacePool.spacePool_apply_ofCounts]
 
 /-- Quantum phase estimation on the supplied borrowed eigenstate.
 
@@ -69,6 +82,8 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
   auxiliary capacity is $t$ dimension-two systems and $2t$ classical bits.
 - At positive width, unit-event depth is bounded by
   $2^t+2+2t+5\binom{t}{2}+3\lfloor t/2\rfloor$.
+- The complete stored program has at most
+  `8*t + 19 + 22*(t*t + 4*t + 2*(t/2) + 4)` nodes.
 **Success.**
 - The original circular phase-window event has probability at least $4/\pi^2$.
 - The complete borrowed eigenstate and external reference are restored jointly,
@@ -90,10 +105,22 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
   successLB := fun _ _ => successLB
   states := fun _ _ => []
   resources :=
-    { events := eventBudget n t
-      resident := residentBudget t n
-      auxiliary := auxiliaryBudget t }
-  quantumTimeLimit := depthBudget t
+    { events := t • ResourcePool.singleton (model := model n) (.preparation (2 : ℕ+)) +
+        ((2 * t + 3 * t.choose 2) • ResourcePool.singleton (model := model n)
+            (.gate AlgorithmGate.Coordinate.singleQubit) +
+          (2 * t.choose 2 + 3 * (t / 2)) • ResourcePool.singleton (model := model n)
+            (.gate AlgorithmGate.Coordinate.cnot) +
+          (2 ^ t - 1) • ResourcePool.singleton (model := model n)
+            (.oracle UnitarySource.Coordinate.controlled)) +
+        (t • ResourcePool.singleton (model := model n) (.measurement (2 : ℕ+)) +
+          ResourcePool.singleton (model := model n)
+            (.classicalOperation (Resource.ClassicalOpLabel.nominalEncoding (.packFiniteBits t))))
+      resident := SpacePool.ofCounts [(.classicalBits, 2 * t), (.quantumSystems 2, t + n)]
+      auxiliary := SpacePool.ofCounts [(.classicalBits, 2 * t), (.quantumSystems 2, t)]
+      codeSize := 8 * t + 19 + 22 * (t * t + 4 * t + 2 * (t / 2) + 4) }
+  quantumTimeLimit := (if t = 0 then 0 else 1) +
+    (((if t = 0 then 0 else 1) + (2 ^ t - 1)) +
+      (t + 5 * t.choose 2 + (if t / 2 = 0 then 0 else 3))) + t + 1
 
 /-- The named public execution satisfies its full independent input,
 state and resource contract. -/
@@ -131,16 +158,22 @@ private lemma complete_correct (n t : Nat) :
   · intro _environment _P _Reference _input _promised _initialized path _supported
     exact le_of_eq (code_events n t path)
   · intro _environment _P _Reference _input _promised _initialized path _supported
-    exact code_residentSpace n t path
+    have bounded := code_residentSpace n t path
+    rw [resident_eq_literal] at bounded
+    exact bounded
   · intro _environment _P _Reference _input _promised _initialized path _supported
-    exact code_auxiliarySpace n t path
+    have bounded := code_auxiliarySpace n t path
+    rw [auxiliary_eq_literal] at bounded
+    exact bounded
   · intro _environment _P _Reference _input _promised _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact code_depth n t path
+  · change (code n t).size ≤ 8 * t + 19 + 22 * (t * t + 4 * t + 2 * (t / 2) + 4)
+    exact code_size_le n t
 
 /-- The original borrowed-eigenstate phase-estimation problem is solved by the same actual
 execution with complete output, joint borrowed restoration and independent native budgets. -/
-public theorem main (n t : Nat) :
+@[entrypoint] public theorem main (n t : Nat) :
     ∃ candidate : Algorithm (model n) (pre t n) (post t n) (.bits t),
       Algorithm.Solves candidate (problem n t) :=
   ⟨algorithm n t, complete_correct n t⟩

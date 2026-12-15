@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Doubling
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Affine.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Add.Semantics

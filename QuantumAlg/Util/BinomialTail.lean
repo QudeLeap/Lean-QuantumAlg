@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 import Mathlib.Algebra.Order.Ring.Rat
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow

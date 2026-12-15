@@ -148,9 +148,10 @@ lemma soB_ortho (n : ℕ) (i j : Fin (soDim n)) :
     rtNinv_mul_self, pauliMat_hsInner]
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl, if_pos rfl, one_div,
+    rw [ite_eq_left rfl, ite_eq_left rfl, one_div,
       inv_mul_cancel₀ (pow_ne_zero n (by norm_num : (2 : ℂ) ≠ 0))]
-  · rw [if_neg h, if_neg (fun he => h ((soEquiv n).injective (Subtype.ext he))), mul_zero]
+  · rw [ite_eq_right h, ite_eq_right (fun he => h ((soEquiv n).injective (Subtype.ext he))),
+      mul_zero]
 
 lemma soB_linearIndependent (n : ℕ) : LinearIndependent ℂ (soB n) := by
   rw [Fintype.linearIndependent_iff]

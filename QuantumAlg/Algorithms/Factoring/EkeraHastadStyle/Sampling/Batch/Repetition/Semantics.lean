@@ -8,7 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Layout.Separation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Moments
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Moments
+import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # The actual sixteen-round batch has the original conditional vector distribution
@@ -66,9 +67,8 @@ lemma nativeBatch_rounds_weighted_reference {previousShape : CShape}
                   ℂ) * weight (entry.1.read (parameter base noQuantum N))
                     (entry.1.read (readyInput base noQuantum N previous))
                     (fun index => .bits (samples.get index))) leftRef rightRef :=
-  RuntimeRepetition.shortDLP_runtimeRepetition_weighted_reference
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N)) 16
+  NativeBatchReuse.ProductDispatch.Repetition.codeFrom_weighted_reference
+    N environment 16
     (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
     (parameter base noQuantum N) (readyInput base noQuantum N previous)
     (cells base noQuantum N) (nativeBatch_cells_distinct base noQuantum N)

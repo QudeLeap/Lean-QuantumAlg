@@ -35,7 +35,7 @@ private lemma activePair_toffoli (layout : Layout encoding width) :
 /-- The literal zero-threshold comparison is actual identity with zero native Toffolis. -/
 lemma comparisonGates_zero_toffoli (layout : Layout encoding width) (wide : 2 ≤ width) :
     ((layout.comparisonGates wide 0).map toffoliMultiplicity).sum = 0 := by
-  rw [comparisonGates, if_pos rfl]
+  rw [comparisonGates, ite_eq_left rfl]
   rfl
 
 /-- Exact Toffoli multiplicity of the actual positive-threshold comparison source word. -/
@@ -43,7 +43,7 @@ lemma comparisonGates_toffoli (layout : Layout encoding width) (wide : 2 ≤ wid
     (large : 3 ≤ width) (threshold : BitVec width) (nonzero : threshold ≠ 0) :
     ((layout.comparisonGates wide threshold).map toffoliMultiplicity).sum =
       4 * width - 6 + 2 * ((-threshold).getLsbD 0).toNat := by
-  rw [comparisonGates, if_neg nonzero]
+  rw [comparisonGates, ite_eq_right nonzero]
   simp only [List.map_append, List.sum_append, List.map_reverse, List.sum_reverse,
     activePair_toffoli]
   rw [CarryLayout.cleanLowGates_toffoli_of_large _ (by omega : 2 ≤ width) (-threshold),

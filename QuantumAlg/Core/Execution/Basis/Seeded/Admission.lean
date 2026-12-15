@@ -34,8 +34,8 @@ lemma of_block_marginal_support {kind : ProblemKind} {ctx : RuntimeCtx kind}
   intro original left right leftRef rightRef
   by_cases supported : left = seed ∧ right = seed
   · obtain ⟨rfl, rfl⟩ := supported
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · refine Eq.trans ?_ (if_neg supported).symm
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · refine Eq.trans ?_ (ite_eq_right supported).symm
     have absent (entry : Store ctx × History) :
         (state.block entry).matrix (left, leftRef) (right, rightRef) = 0 := by
       by_cases leftSeed : left = seed

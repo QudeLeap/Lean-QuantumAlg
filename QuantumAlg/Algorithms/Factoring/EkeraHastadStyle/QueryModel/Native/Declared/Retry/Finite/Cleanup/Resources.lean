@@ -14,6 +14,10 @@ public import QuantumAlg.Core.Base.Accounting.Event
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Resources
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Space
+import all
+QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery.Resources
 
 /-!
 # Physical reset bounds and independent cleanup allowances
@@ -96,7 +100,8 @@ private lemma scratch_le (N : Nat) :
   (SpacePool.le_max_right
     (ShorStyle.Canonical.Sampler.Program.additionalSpace .quantum (modulusBits N))
     (resetSpace N)).trans
-      (SpacePool.le_max_left (Batch.scratchSpace N) (Batch.Recovery.recoverySpace N))
+      (SpacePool.le_max_left (Batch.Recovery.sourceAndResetSpace N)
+        (Batch.Recovery.recoverySpace N))
 
 lemma reset_resident (path : (reset base noQuantum N).Path) :
     (reset base noQuantum N).peakResidentSpace path ≤
@@ -105,9 +110,8 @@ lemma reset_resident (path : (reset base noQuantum N).Path) :
     (Batch.storageContext (Retry.callerContext base N) N)
     (Batch.storage_empty (Retry.callerContext base N) (Retry.caller_empty base noQuantum N) N)
     N path
-  refine peak.le.trans ?_
-  change resetSpace N + (Retry.context base noQuantum N).residentSpace ≤ _
-  rw [Retry.declaredRetry_context_residentSpace]
+  have capacity := Retry.declaredRetry_context_residentSpace base noQuantum N
+  refine peak.le.trans ((congrArg (fun space => resetSpace N + space) capacity).le.trans ?_)
   intro axis
   have scratch : resetSpace N axis ≤ Batch.Recovery.scratchSpace N axis :=
     scratch_le N axis
@@ -124,9 +128,8 @@ lemma reset_auxiliary (path : (reset base noQuantum N).Path) :
     (Batch.storageContext (Retry.callerContext base N) N)
     (Batch.storage_empty (Retry.callerContext base N) (Retry.caller_empty base noQuantum N) N)
     N path
-  refine peak.le.trans ?_
-  change resetSpace N + (Retry.context base noQuantum N).auxiliarySpace ≤ _
-  rw [Retry.declaredRetry_context_auxiliarySpace]
+  have capacity := Retry.declaredRetry_context_auxiliarySpace base noQuantum N
+  refine peak.le.trans ((congrArg (fun space => resetSpace N + space) capacity).le.trans ?_)
   intro axis
   have scratch : resetSpace N axis ≤ Batch.Recovery.scratchSpace N axis :=
     scratch_le N axis

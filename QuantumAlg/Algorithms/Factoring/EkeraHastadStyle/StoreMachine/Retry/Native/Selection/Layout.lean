@@ -6,7 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Layout
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Shape
+import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
 
 /-!

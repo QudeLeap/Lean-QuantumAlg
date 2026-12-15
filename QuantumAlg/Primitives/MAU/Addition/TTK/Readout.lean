@@ -93,9 +93,9 @@ lemma ttkCnotLR_right (n : Nat) (a b i : Fin n) (s : Registers n) :
       else (rightBit n i).get s := by
   by_cases h : i = b
   · subst i
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact EncodedBit.cnotStep_get_target (leftBit n a) (rightBit n b) s
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact EncodedBit.cnotStep_get_of_target_ne _ _ _
       (ttkRightRight_disjoint n b i (Ne.symm h)) s
 
@@ -107,9 +107,9 @@ lemma ttkCnotLL_left (n : Nat) (a b i : Fin n) (hab : a ≠ b) (s : Registers n)
       else (leftBit n i).get s := by
   by_cases h : i = b
   · subst i
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact EncodedBit.cnotStep_get_target (leftBit n a) (leftBit n b) s
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact EncodedBit.cnotStep_get_of_target_ne _ _ _
       (ttkLeftLeft_disjoint n b i (Ne.symm h)) s
 
@@ -131,9 +131,9 @@ lemma ttkToffoliRLL_left (n : Nat) (a b i : Fin n) (hab : a ≠ b) (s : Register
       else (leftBit n i).get s := by
   by_cases h : i = b
   · subst i
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact EncodedBit.toffoliStep_get_target (rightBit n a) (leftBit n a) (leftBit n b) s
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact EncodedBit.toffoliStep_get_of_target_ne _ _ _ _
       (ttkLeftLeft_disjoint n b i (Ne.symm h)) s
 

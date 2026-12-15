@@ -49,7 +49,7 @@ def stageRecord (wide : 2 ≤ width) (inverse : Bool) {bits : Nat}
     ((), (middle.2,
       (feedbackPath base noQuantum m ell width inverse outputs position position.val le_rfl
         middle.1,
-        ((), (outcome, ⟨.finite outcome, ()⟩))))))
+        ((), measuredResetPath base noQuantum m ell width (outputs position) outcome)))))
 
 end
 

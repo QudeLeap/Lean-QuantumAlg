@@ -148,7 +148,7 @@ lemma sampler_parameterValue_of_not_coprime {N candidate : Nat}
         rw [prepared]
       _ = (1 : ZMod N).val := by
         simp only [RSA.prepareResidue, RSA.prepareResidueExecution]
-        rw [dif_neg traceNotOne]
+        rw [dite_eq_right traceNotOne]
         rfl
       _ = 1 := ZMod.val_one N
   have earlySome : (RSA.prepareResidueFromBits N (modulusBits N)

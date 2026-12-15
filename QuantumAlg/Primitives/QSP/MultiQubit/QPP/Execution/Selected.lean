@@ -71,8 +71,8 @@ private lemma sourceStep_realized {n : Nat} (U : UnitaryOperator (Qubits n))
       = sourceStep U index angles := by
   rw [Native.step_binaryMatrix]
   by_cases even : index % 2 = 0
-  · rw [Native.oracle_binaryMatrix_even U even, sourceStep, if_pos even]
-  · rw [Native.oracle_binaryMatrix_odd U even, sourceStep, if_neg even]
+  · rw [Native.oracle_binaryMatrix_even U even, sourceStep, ite_eq_left even]
+  · rw [Native.oracle_binaryMatrix_odd U even, sourceStep, ite_eq_right even]
 
 /-- Full operator equality retains every phase and every input basis vector. -/
 public lemma qpp_word_target {n L : Nat} (U : UnitaryOperator (Qubits n))

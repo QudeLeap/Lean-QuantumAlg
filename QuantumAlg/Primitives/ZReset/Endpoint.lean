@@ -13,6 +13,8 @@ public import QuantumAlg.Core.Execution.Input.Successor
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Execution.Circuit.Reassociation
 public import QuantumAlg.Primitives.ZReset.Resources
+import QuantumAlg.Primitives.ZReset.Size
+import QuantumAlg.Util.Entrypoint.Bootstrap
 public import QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Primitives.ZReset.Circuit
 import all QuantumAlg.Primitives.ZReset.Semantics
@@ -148,7 +150,8 @@ budget that bounds every selected correction realization. Each actual path uses
 one correction, including zero. Resident and auxiliary limits each contain
 one system at exactly the stated dimension and `Nat.clog 2 dimension`
 classical bits. Unit-event depth is at most one plus the supplied correction
-depth bound. The supplied owned system contributes to auxiliary space; no new
+depth bound. A separate bound on each correction word charges all stored arms
+and comparison nodes. The supplied owned system contributes to auxiliary space; no new
 quantum system is prepared.
 **Success.** The actual result lies in its declared finite outcome domain with
 probability one. The nonempty state requirement asserts the pure zero quantum
@@ -161,7 +164,7 @@ restored as part of the mandatory empty borrowed-interface observation.
 -/
 public def problem {gates : GateModel} {oracles : OracleModel} (dimension : ℕ+)
     (correctionBudget : ResourcePool (.quantum gates oracles))
-    (correctionDepth : Nat) :
+    (correctionDepth correctionSize : Nat) :
     Problem (.quantum gates oracles) (inputContext dimension)
       (outputContext dimension) (.finite dimension) where
   Witness := Unit
@@ -173,7 +176,8 @@ public def problem {gates : GateModel} {oracles : OracleModel} (dimension : ℕ+
   resources :=
     { events := ZReset.eventEnvelope dimension correctionBudget
       resident := spaceBudget dimension
-      auxiliary := spaceBudget dimension }
+      auxiliary := spaceBudget dimension
+      codeSize := dimension * (correctionSize + 2) + 3 }
   quantumTimeLimit := 1 + correctionDepth
 
 /-- Allocate the result cell, execute the actual reset, and expose both live entries. -/
@@ -194,6 +198,7 @@ result cell, with arbitrary joint input and external-reference correlations.
 finite result, with both original live entries retained.
 **Resource budget.** One Z measurement plus the independently supplied correction
 event and depth bounds; one system and the existing finite classical cell.
+Static size charges every stored correction word and finite comparison.
 **Success.** The result is in its declared domain with probability one and the
 nonempty state requirement asserts actual pure-zero output.
 **Source.** Projective measurement [dW19, qcnotes.tex:5409,5420] and unitary
@@ -201,7 +206,7 @@ correction [dW19, qcnotes.tex:5405].
 -/
 public def retainedProblem {gates : GateModel} {oracles : OracleModel}
     (dimension : ℕ+) (correctionBudget : ResourcePool (.quantum gates oracles))
-    (correctionDepth : Nat) :
+    (correctionDepth correctionSize : Nat) :
     Problem (.quantum gates oracles) (outputContext dimension)
       (outputContext dimension) (.finite dimension) where
   Witness := Unit
@@ -213,7 +218,8 @@ public def retainedProblem {gates : GateModel} {oracles : OracleModel}
   resources :=
     { events := ZReset.eventEnvelope dimension correctionBudget
       resident := spaceBudget dimension
-      auxiliary := spaceBudget dimension }
+      auxiliary := spaceBudget dimension
+      codeSize := dimension * (correctionSize + 2) + 1 }
   quantumTimeLimit := 1 + correctionDepth
 
 /-- Reset and overwrite the actual previously allocated result cell. -/
@@ -520,6 +526,29 @@ public lemma code_borrowedRestored {gates : GateModel} {oracles : OracleModel}
   · exact ZReset.zReset_borrowedRestored_noBorrowed rfl rfl
       (wire dimension) (resultWrite dimension) realizations _
 
+/-- The retained circuit stores every correction, including unselected finite arms. -/
+private lemma retained_size {gates : GateModel} {oracles : OracleModel}
+    (dimension : ℕ+)
+    (realizations : QuditShift.Realizations gates oracles
+      (outputContext dimension).quantumLayout (wire dimension))
+    (correctionSize : Nat)
+    (bounded : ∀ amount, (realizations amount).circuit.size ≤ correctionSize) :
+    (retainedCode dimension realizations).size ≤ dimension * (correctionSize + 2) + 1 := by
+  exact ZReset.circuit_size_le (wire dimension) (resultWrite dimension)
+    realizations correctionSize bounded
+
+/-- Retaining the result cell adds its allocation and sequential composition nodes. -/
+private lemma actual_size {gates : GateModel} {oracles : OracleModel}
+    (dimension : ℕ+)
+    (realizations : QuditShift.Realizations gates oracles
+      (outputContext dimension).quantumLayout (wire dimension))
+    (correctionSize : Nat)
+    (bounded : ∀ amount, (realizations amount).circuit.size ≤ correctionSize) :
+    (code dimension realizations).size ≤ dimension * (correctionSize + 2) + 3 := by
+  change 1 + 1 + (retainedCode dimension realizations).size ≤ _
+  have bound := retained_size dimension realizations correctionSize bounded
+  omega
+
 /-- The stated reset algorithm itself solves the independent finite-outcome,
 pure-zero, and resource contract. -/
 public lemma algorithm_solves {gates : GateModel} {oracles : OracleModel}
@@ -531,9 +560,11 @@ public lemma algorithm_solves {gates : GateModel} {oracles : OracleModel}
       ResourcePool.ofList (realizations amount).circuit.eventTrace ≤ correctionBudget)
     (correctionDepth : Nat)
     (boundedDepth : ∀ amount,
-      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth) :
+      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth)
+    (correctionSize : Nat)
+    (boundedSize : ∀ amount, (realizations amount).circuit.size ≤ correctionSize) :
     Algorithm.Solves (algorithm dimension realizations)
-      (problem dimension correctionBudget correctionDepth) := by
+      (problem dimension correctionBudget correctionDepth correctionSize) := by
   constructor
   · intro environment _witness Reference input _valid _initialized
     apply le_of_eq
@@ -556,9 +587,12 @@ public lemma algorithm_solves {gates : GateModel} {oracles : OracleModel}
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact actual_depth dimension realizations correctionDepth boundedDepth path
+  · exact actual_size dimension realizations correctionSize boundedSize
 
 /-- The actual owned reset solves its independent finite-outcome, pure-zero,
 and resource contract. -/
+@[entrypoint_exempt
+  "The supplied exact correction circuits have independent event, depth and size bounds."]
 public theorem main {gates : GateModel} {oracles : OracleModel}
     (dimension : ℕ+)
     (realizations : QuditShift.Realizations gates oracles
@@ -568,12 +602,14 @@ public theorem main {gates : GateModel} {oracles : OracleModel}
       ResourcePool.ofList (realizations amount).circuit.eventTrace ≤ correctionBudget)
     (correctionDepth : Nat)
     (boundedDepth : ∀ amount,
-      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth) :
+      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth)
+    (correctionSize : Nat)
+    (boundedSize : ∀ amount, (realizations amount).circuit.size ≤ correctionSize) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate
-      (problem dimension correctionBudget correctionDepth) :=
+      (problem dimension correctionBudget correctionDepth correctionSize) :=
   ⟨algorithm dimension realizations,
     algorithm_solves dimension realizations correctionBudget boundedEvents
-      correctionDepth boundedDepth⟩
+      correctionDepth boundedDepth correctionSize boundedSize⟩
 
 private lemma output_borrowedSelection_empty (dimension : ℕ+) :
     (outputContext dimension).borrowedSelection = ∅ := by
@@ -725,9 +761,11 @@ public lemma retainedAlgorithm_solves {gates : GateModel} {oracles : OracleModel
       ResourcePool.ofList (realizations amount).circuit.eventTrace ≤ correctionBudget)
     (correctionDepth : Nat)
     (boundedDepth : ∀ amount,
-      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth) :
+      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth)
+    (correctionSize : Nat)
+    (boundedSize : ∀ amount, (realizations amount).circuit.size ≤ correctionSize) :
     Algorithm.Solves (retainedAlgorithm dimension realizations)
-      (retainedProblem dimension correctionBudget correctionDepth) := by
+      (retainedProblem dimension correctionBudget correctionDepth correctionSize) := by
   constructor
   · intro environment _witness Reference input _valid _initialized
     apply le_of_eq
@@ -754,6 +792,7 @@ public lemma retainedAlgorithm_solves {gates : GateModel} {oracles : OracleModel
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact ZReset.zReset_depth_le_envelope (wire dimension) (resultWrite dimension)
       realizations (fun _ => 1) correctionDepth boundedDepth path
+  · exact retained_size dimension realizations correctionSize boundedSize
 
 /-- Actual measurement and reinitialization provide physical cleanup.
 The caller's independent cycle plan separately determines whether to cut here. -/
@@ -807,15 +846,16 @@ correction [dW19, qcnotes.tex:5405], applied twice in chronological order.
 -/
 public def repeatedProblem {gates : GateModel} {oracles : OracleModel}
     (dimension : ℕ+) (correctionBudget : ResourcePool (.quantum gates oracles))
-    (correctionDepth : Nat) :
+    (correctionDepth correctionSize : Nat) :
     Problem (.quantum gates oracles) (inputContext dimension)
       (outputContext dimension) (.finite dimension) :=
-  { problem dimension correctionBudget correctionDepth with
+  { problem dimension correctionBudget correctionDepth correctionSize with
     resources :=
       { events := ZReset.eventEnvelope dimension correctionBudget +
           ZReset.eventEnvelope dimension correctionBudget
         resident := spaceBudget dimension
-        auxiliary := spaceBudget dimension }
+        auxiliary := spaceBudget dimension
+        codeSize := 2 * (dimension * (correctionSize + 2)) + 5 }
     quantumTimeLimit := (1 + correctionDepth) + (1 + correctionDepth) }
 
 /-- Execute both complete resets and read the actual final result cell. -/
@@ -839,9 +879,11 @@ public lemma repeatedAlgorithm_solves {gates : GateModel} {oracles : OracleModel
       ResourcePool.ofList (realizations amount).circuit.eventTrace ≤ correctionBudget)
     (correctionDepth : Nat)
     (boundedDepth : ∀ amount,
-      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth) :
+      (realizations amount).circuit.evaluatedEventDepth (fun _ => 1) ≤ correctionDepth)
+    (correctionSize : Nat)
+    (boundedSize : ∀ amount, (realizations amount).circuit.size ≤ correctionSize) :
     Algorithm.Solves (repeatedAlgorithm dimension realizations)
-      (repeatedProblem dimension correctionBudget correctionDepth) := by
+      (repeatedProblem dimension correctionBudget correctionDepth correctionSize) := by
   constructor
   · intro environment _witness Reference input _valid _initialized
     apply le_of_eq
@@ -911,6 +953,12 @@ public lemma repeatedAlgorithm_solves {gates : GateModel} {oracles : OracleModel
     exact Nat.add_le_add (actual_depth dimension realizations correctionDepth boundedDepth path.1)
       (ZReset.zReset_depth_le_envelope (wire dimension) (resultWrite dimension)
         realizations (fun _ => 1) correctionDepth boundedDepth path.2)
+  · change 1 + (code dimension realizations).size +
+      (retainedCode dimension realizations).size ≤
+        2 * (dimension * (correctionSize + 2)) + 5
+    have first := actual_size dimension realizations correctionSize boundedSize
+    have second := retained_size dimension realizations correctionSize boundedSize
+    omega
 
 end
 

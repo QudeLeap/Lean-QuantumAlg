@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 public import QuantumAlg.Components.Classical.Model.BitWord.Selection
 public import QuantumAlg.Core.Execution.Circuit
 public import QuantumAlg.Core.Execution.Trace
@@ -30,7 +31,7 @@ noncomputable section
 /-- The canonical uniform law on all bit strings, including the single empty string. -/
 @[expose]
 public def uniformBits (width : Nat) : PMF (CShape.Value (.bits width)) :=
-  @PMF.uniformOfFintype (CShape.Value (.bits width)) inferInstance ⟨.bits fun _ => false⟩
+  @finiteUniformPMF (CShape.Value (.bits width)) inferInstance ⟨.bits fun _ => false⟩
 
 /-- The existing model-owned random token placed at its declared operand and output. -/
 @[expose]

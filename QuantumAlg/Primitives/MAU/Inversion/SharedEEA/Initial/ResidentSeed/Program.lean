@@ -56,7 +56,7 @@ private lemma target_tail_get (width : Nat) (positive : 0 < width.size) (index :
   change (if within : index.val < 3 then
     firstWordBit width ⟨width + 2 - index.val, by omega⟩
     else coefficientLengthBit width ⟨width.size - 1, by omega⟩).get state = _
-  rw [dif_pos index.isLt, firstWordBit_get]
+  rw [dite_eq_left index.isLt, firstWordBit_get]
   have bound : width + 2 - index.val < width + 3 := by omega
   have position : width + 3 - 1 - (width + 2 - index.val) = index.val := by omega
   simp only [BitVec.getMsbD_eq_getLsbD, bound, decide_true, Bool.true_and, position]
@@ -102,7 +102,7 @@ private lemma step_firstWord (width : Nat) (positive : 0 < width.size) (tail : B
       (⟨index, by omega⟩ : Fin 4)
       (fun other different same => different (target_distinct width positive same))
       (blank width input)
-    rw [target_blank, Bool.false_xor, constant_read, if_pos small] at actual
+    rw [target_blank, Bool.false_xor, constant_read, ite_eq_left small] at actual
     rw [show (⟨index, by omega⟩ : Fin 4) =
       (⟨(⟨index, small⟩ : Fin 3).val, by omega⟩ : Fin 4) from rfl,
       target_tail_get] at actual

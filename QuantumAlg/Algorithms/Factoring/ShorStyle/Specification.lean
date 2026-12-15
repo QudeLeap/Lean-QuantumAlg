@@ -115,7 +115,7 @@ checked recovery and amplification; [dW19, qcnotes.tex:2203-2225] for the
 ordinary XOR query interpretation. Native event, space and depth allowances
 are proved for the actual composition, rather than supplied by these sources.
 -/
-public def problem (N : Nat) (input : Canonical.Input N)
+public def declaredProblem (N : Nat) (input : Canonical.Input N)
     (budget : FailureBudget) (wellFormed : budget.WellFormed) :
     Problem (executionModel N) pre (post N budget) (OutputShape N) :=
   Machine.problem pre pre_quantumWires N input budget wellFormed
@@ -124,14 +124,14 @@ public def problem (N : Nat) (input : Canonical.Input N)
 public def factorWitness (N : Nat) (input : Canonical.Input N)
     (budget : FailureBudget) (wellFormed : budget.WellFormed)
     (witness : NumberTheory.Factoring.SemiprimeFactorModel N) :
-    (problem N input budget wellFormed).Witness := witness
+    (declaredProblem N input budget wellFormed).Witness := witness
 
 /-- Every normalized caller and reference extension admits each legal factor witness. -/
 public lemma source_admits (N : Nat) (input : Canonical.Input N)
     (budget : FailureBudget) (wellFormed : budget.WellFormed)
     (witness : NumberTheory.Factoring.SemiprimeFactorModel N) {Reference : Register}
     (original : Execution.OracleInput (executionModel N).classicalOracles pre Reference) :
-    (problem N input budget wellFormed).Admits (sourceEnvironment N input)
+    (declaredProblem N input budget wellFormed).Admits (sourceEnvironment N input)
       (factorWitness N input budget wellFormed witness) original :=
   ⟨rfl, trivial⟩
 
@@ -140,7 +140,7 @@ public lemma source_valid (N : Nat) (input : Canonical.Input N)
     (budget : FailureBudget) (wellFormed : budget.WellFormed)
     (witness : NumberTheory.Factoring.SemiprimeFactorModel N) {Reference : Register}
     (original : Execution.OracleInput (executionModel N).classicalOracles pre Reference) :
-    (problem N input budget wellFormed).valid (sourceEnvironment N input)
+    (declaredProblem N input budget wellFormed).valid (sourceEnvironment N input)
       (factorWitness N input budget wellFormed witness) original.caller.localState := by
   rfl
 
@@ -149,7 +149,7 @@ public lemma source_initialized (N : Nat) (input : Canonical.Input N)
     (budget : FailureBudget) (wellFormed : budget.WellFormed)
     (witness : NumberTheory.Factoring.SemiprimeFactorModel N) {Reference : Register}
     (original : Execution.OracleInput (executionModel N).classicalOracles pre Reference) :
-    (problem N input budget wellFormed).initialization (sourceEnvironment N input)
+    (declaredProblem N input budget wellFormed).initialization (sourceEnvironment N input)
       (factorWitness N input budget wellFormed witness) original.localState := by
   trivial
 

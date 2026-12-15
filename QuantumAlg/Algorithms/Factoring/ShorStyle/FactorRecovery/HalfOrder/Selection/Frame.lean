@@ -56,25 +56,15 @@ private lemma right_read_other (halfPower : CInputRef ctx (.unsignedWord (modulu
       (NativeHalfGCD.read_other (model := model) true halfPower cells.candidate other
           free.candidate store)
 
-private lemma chooseArm_read_other
-    (halfPower : CInputRef ctx (.unsignedWord (modulusBits N))) (cells : Cells ctx N)
-    (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (other : CInputRef ctx shape) (free : FrameFree cells output other)
-    (value : CShape.Value .bit) (store : Store ctx) :
-    (chooseArmStep (model := model) halfPower cells output value store).1.read other = store.read
-        other := by
-  cases value with
-  | bit bit =>
-    cases bit
-    · exact right_read_other (model := model) halfPower cells output other free store
-    · exact pack_read_other (model := model) cells output other free.payload free.output store
-
 private lemma choose_read_other (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
     (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (other : CInputRef ctx shape) (free : FrameFree cells output other) (store : Store ctx) :
-    (chooseStep (model := model) halfPower cells output store).1.read other = store.read other :=
-  chooseArm_read_other (model := model) halfPower cells output other free
-    (store.read (.storage cells.lower.toCStorageRef)) store
+    (chooseStep (model := model) halfPower cells output store).1.read other =
+      store.read other := by
+  rw [chooseStep_store]
+  split
+  · exact pack_read_other (model := model) cells output other free.payload free.output store
+  · exact right_read_other (model := model) halfPower cells output other free store
 
 /-- Either actually selected GCD path preserves every read outside its real write cells. -/
 lemma read_other (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))

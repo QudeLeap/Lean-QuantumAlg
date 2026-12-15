@@ -104,7 +104,7 @@ lemma rsaMeasuredParent_source_parent_admitted {outer inner : RuntimeCtx .quantu
                 then 0 else 1)) = (fun _ _ => 0) := by
     funext entry _basis
     simp only [rsaMeasuredParent_sourceStore_agreement sample parameter input separate,
-      if_true, mul_zero, Finset.sum_const_zero]
+      ite_true, mul_zero, Finset.sum_const_zero]
   rw [weights]
   simp only [ExecutionState.referenceFiberSum, zero_mul, Finset.sum_const_zero]
 

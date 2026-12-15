@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
+import all QuantumAlg.Util.Real.DyadicPhaseDistance
 import all QuantumAlg.Algorithms.QPE.Basic
 import all QuantumAlg.Primitives.WalshHadamard.Uniform
 import all QuantumAlg.Util.Real.ReciprocalSquareTail
@@ -203,7 +204,7 @@ lemma qpeControlledPowerOp_applyVec_eigenstate {n : Nat} (t : Nat)
   simp only [qpeControlledPowerOp_apply, Equiv.symm_apply_apply,
     HilbertVector.tensor_apply_prod]
   rw [Finset.sum_eq_single a]
-  · simp only [if_true]
+  · simp only [ite_true]
     have hpow := congrArg (fun v : HilbertVector (Qubits n) => v y)
       (qpeGatePower_applyVec_eigenstate hu a.val)
     change HilbertOperator.applyVec
@@ -266,10 +267,6 @@ lemma qpeControlledPowerOp_apply_uniform_eigenstate {n : Nat}
   rw [qpeControlledPowerOp_applyVec_eigenstate t P.unitary P.eigenstate
     (Complex.exp (2 * Real.pi * P.phase * Complex.I)) P.eigenstate_eq,
     hphase]
-
-/-- Periodic distance between a phase and a dyadic estimate. -/
-def qpePhaseDistance (t : Nat) (φ : Real) (j : Fin (2 ^ t)) : Real :=
-  ‖((φ - (j.val : Real) / (2 : Real) ^ t : Real) : UnitAddCircle)‖
 
 /-- The nearest dyadic grid point, with integer rounding reduced modulo the
 grid size so phases near one wrap to index zero. -/
@@ -514,24 +511,6 @@ lemma qpeErrorAmplitude_norm_lower_bound (t : Nat) (δ : Real)
         exact mul_le_mul_of_nonneg_left hratio' (by positivity)
 
 /-! ### High-confidence cyclic phase-window tail -/
-
-/-- Principal representative of the phase-grid error in `[-1/2, 1/2]`. -/
-def qpePrincipalError (t : Nat) (φ : Real) (j : Fin (2 ^ t)) : Real :=
-  let δ := φ - (j.val : Real) / (2 : Real) ^ t
-  δ - round δ
-
-lemma qpePrincipalError_abs_le (t : Nat) (φ : Real)
-    (j : Fin (2 ^ t)) :
-    |qpePrincipalError t φ j| <= 1 / 2 := by
-  simpa [qpePrincipalError] using
-    abs_sub_round (φ - (j.val : Real) / (2 : Real) ^ t)
-
-/-- Periodic phase distance is the absolute value of the principal error. -/
-lemma qpePhaseDistance_eq_abs_principalError (t : Nat) (φ : Real)
-    (j : Fin (2 ^ t)) :
-    qpePhaseDistance t φ j = |qpePrincipalError t φ j| := by
-  rw [qpePhaseDistance, UnitAddCircle.norm_eq]
-  rfl
 
 /-- Reducing the raw phase error to its principal representative does not
 change the finite geometric amplitude. -/

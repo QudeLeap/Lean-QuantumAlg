@@ -6,8 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Quantum.Preparation
 import all QuantumAlg.Core.Execution.Circuit.Weighted
+import all QuantumAlg.Core.Execution.Time
+import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
 
 /-!
@@ -21,7 +22,7 @@ weight; their existing quantum duration is zero.
 
 namespace QuantumAlg.ClassicalRoutines.EllipticCurve.WindowTables.Outer.QuantumAccounting
 
-open Execution ClassicalWorkspace ClassicalAlgorithms.Modular
+open Execution ClassicalWorkspace
 
 noncomputable section
 

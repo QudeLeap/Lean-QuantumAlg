@@ -18,6 +18,8 @@ import all QuantumAlg.Primitives.LCU.Basic
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
+import all QuantumAlg.Core.Execution.Circuit.Size.Composition
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Core.Execution.Owned.Qubits
 import all QuantumAlg.Core.Execution.Borrowed.Empty
@@ -62,6 +64,7 @@ and one SELECT query suffice, each at its own coordinate. Unit-query depth is at
 Resident and
 owned auxiliary space are both a+n qubits, describing the same supplied
 systems. No new qubits, classical cells or other dimensions are allocated.
+The complete placed circuit has nine stored syntax nodes.
 **Success.** Probability one with the exact full operator action. When V
 prepares the normalized square-root coefficients, the zero-control block is
 the coefficient-weighted unitary sum divided by the coefficient sum.
@@ -82,9 +85,21 @@ cost or a successful postselection probability for arbitrary input states.
     { events := ResourcePool.singleton (model := model a n) (.oracle .prepare) +
         ResourcePool.singleton (model := model a n) (.oracle .select) +
         ResourcePool.singleton (model := model a n) (.oracle .unprepare)
-      resident := space (a + n)
-      auxiliary := space (a + n) }
+      resident := SpacePool.ofCounts [(.quantumSystems 2, a + n)]
+      auxiliary := SpacePool.ofCounts [(.quantumSystems 2, a + n)]
+      codeSize := 9 }
   quantumTimeLimit := 3
+
+private lemma space_eq_literal (width : Nat) :
+    space width = SpacePool.ofCounts [(.quantumSystems 2, width)] := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
+
+private lemma code_size (a n : Nat) : (code a n).size = 9 := by
+  have placed : (program a n).size = 1 + (circuit a n).size :=
+    Execution.unitaryOfEqualWires_size _ _ (layout_wires (a + n)) (circuit a n)
+  have native : (circuit a n).size = 7 := rfl
+  simp only [code, Circuit.circuit_unitary_size, placed, native]
 
 private lemma algorithm_solves (a n : Nat) :
     Algorithm.Solves (algorithm a n) (problem a n) := by
@@ -111,15 +126,21 @@ private lemma algorithm_solves (a n : Nat) :
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     exact le_of_eq (actual_events a n path)
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact actual_resident a n path
+    have bounded := actual_resident a n path
+    rw [space_eq_literal] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialization path _supported
-    exact actual_auxiliary a n path
+    have bounded := actual_auxiliary a n path
+    rw [space_eq_literal] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialization _path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (circuit_depth a n)
+  · change (code a n).size ≤ 9
+    exact (code_size a n).le
 
 /-- The actual LCU circuit solves the independent complete operator problem. -/
-public theorem main (a n : Nat) :
+@[entrypoint] public theorem main (a n : Nat) :
     ∃ candidate : Algorithm (model a n) (context (a + n)) (context (a + n)) .unit,
       Algorithm.Solves candidate (problem a n) :=
   ⟨algorithm a n, algorithm_solves a n⟩

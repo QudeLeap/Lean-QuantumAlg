@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Resources
 import all QuantumAlg.Core.Execution.Circuit.Weighted
@@ -36,7 +37,7 @@ def eventEnvelope (N : Nat) (count : Nat) :
 
 /-- All real chronological rounds fit the independent multiplicity of the full one-round ledger. -/
 lemma body_pool_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) (count : Nat)
     (path : (body ctx N input sameWires cells result count).Path) :
     (body ctx N input sameWires cells result count).resourcePool path ≤
@@ -58,7 +59,7 @@ lemma body_pool_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 /-- The complete actual tail pays its one final pack after all requested full rounds. -/
 lemma code_pool_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (code ctx N input sameWires count cells result).Path) :
     (code ctx N input sameWires count cells result).resourcePool path ≤
@@ -73,7 +74,7 @@ lemma code_pool_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 /-- The chronological depth remains that of the whole actual tail under the chosen durations. -/
 lemma code_depth_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (duration : Resource.Event (executionModel N) → Nat)
     (path : (code ctx N input sameWires count cells result).Path) :

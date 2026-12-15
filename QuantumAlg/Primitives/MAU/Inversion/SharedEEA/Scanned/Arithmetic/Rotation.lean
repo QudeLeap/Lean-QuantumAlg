@@ -57,7 +57,7 @@ def frame (width : Nat) (first : Bool) (control : EncodedBit (SharedEEA.encoding
     have values := congrArg Fin.val same
     rw [sourceBit_wire, bit_value] at values
     have within := index.isLt
-    cases first <;> simp only [Bool.false_eq_true, if_false, if_true] at values <;> omega
+    cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] at values <;> omega
 
 /-- Static displacement selects only a public finite wire permutation. -/
 def permutation (width displacement : Nat) : Equiv.Perm (Fin (width + 3)) :=

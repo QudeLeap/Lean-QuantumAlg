@@ -37,17 +37,17 @@ lemma quotient_inactive (width : Nat) (state : Registers width)
     unfold SelectionSchedule.sourceStep
     split
     · split
-      · exact if_neg (by rw [selected]; decide)
+      · exact ite_eq_right (by rw [selected]; decide)
       · rfl
     · split
-      · exact if_neg (by rw [selected]; decide)
+      · exact ite_eq_right (by rw [selected]; decide)
       · rfl
   rw [SignQuotient.step_eq_sourceStep width state clean, SignQuotient.sourceStep, exchange]
   change { state with quotientLength :=
     (if state.flags.first ^^ state.flags.second then
       if state.flags.first then state.quotientLength - 1 else state.quotientLength + 1
     else state.quotientLength) } = state
-  simp only [same, Bool.xor_self, Bool.false_eq_true, if_false]
+  simp only [same, Bool.xor_self, Bool.false_eq_true, ite_false]
 
 /-- Actual phase-four post-shifts compose to a full-word right rotation and finite decrement. -/
 lemma post_shift (width : Nat) (state : Registers width)
@@ -56,7 +56,7 @@ lemma post_shift (width : Nat) (state : Registers width)
     GuardedShift.step true state =
       { state with secondWord := state.secondWord.rotateRight 1, shift := state.shift - 1 } := by
   rw [GuardedShift.step_eq_source width true state clean, GuardedShift.sourceStep,
-    first, if_pos rfl, second]
+    first, ite_eq_left rfl, second]
   change GuardedShift.descending (GuardedShift.ascending state) = _
   rw [GuardedShift.descending_ascending_eq_low state positive,
     NumberTheory.SharedEEA.WordRotation.rotateRight_rotateLeft]

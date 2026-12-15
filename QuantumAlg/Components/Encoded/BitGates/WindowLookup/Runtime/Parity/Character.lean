@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Constant
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Mask.Value
 
 /-!
 # Exact measured character of paid runtime table parity
@@ -37,7 +37,7 @@ private lemma fold_filter (indices : List (Fin width))
   | cons index rest ih =>
       cases bit : constant.val.testBit index.val <;>
         simp only [List.foldr_cons, List.filter_cons, bit, Bool.false_and, Bool.true_and,
-          Bool.false_xor, Bool.false_eq_true, if_false, if_true, ih]
+          Bool.false_xor, Bool.false_eq_true, ite_false, ite_true, ih]
 
 /-- The complete runtime word/mask dot product is exactly the original selected-bit character. -/
 lemma value_inputs (table : CInputRef ctx (.unsignedWord width))

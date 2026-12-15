@@ -77,7 +77,7 @@ private lemma execution_magnitude_le (width fuel : Nat) (state : State)
             (2 ^ width) ^ (fuel + 1) * state.coefficientMagnitude := by
           rw [pow_succ]
           ring
-        rw [path, if_neg finished, run, if_neg finished]
+        rw [path, ite_eq_right finished, run, ite_eq_right finished]
         change max state.coefficientMagnitude
           (stateListCoefficientMagnitude (path fuel (step state) ++ [run fuel (step state)])) ≤ _
         exact max_le selfBound (tailBound.trans_eq product)

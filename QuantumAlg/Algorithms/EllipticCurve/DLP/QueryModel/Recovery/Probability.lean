@@ -173,11 +173,11 @@ private lemma indicator_weight_mono {R : Register} (state : DensityOperator R)
     (if first then Effect.one R else Effect.zero R).weight state ≤
       (if second then Effect.one R else Effect.zero R).weight state := by
   by_cases selected : first
-  · simp only [selected, included selected, if_true, le_refl]
+  · simp only [selected, included selected, ite_true, le_refl]
   · by_cases eligible : second
-    · simp only [selected, eligible, if_false, if_true, Effect.weight_one, Effect.weight_zero]
+    · simp only [selected, eligible, ite_false, ite_true, Effect.weight_one, Effect.weight_zero]
       exact state.mass_nonneg
-    · simp only [selected, eligible, if_false, le_refl]
+    · simp only [selected, eligible, ite_false, le_refl]
 
 private lemma selected_weight_le (I : ECDLPInstance E)
     (nontrivial : 2 ≤ (problem I).order) (input : SecretInput (problem I))

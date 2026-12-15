@@ -38,13 +38,10 @@ lemma xgcdNativeGuardedActive_eventTrace (cells : Cells ctx (stateShapes width))
     (zero : CInputRef ctx (.unsignedWord width))
     (path : (guardedActive (model := model) cells zero).Path) :
     (guardedActive (model := model) cells zero).eventTrace path =
-      if path.1.toBool then activeEvents model width else [] := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · rfl
-      · exact xgcdNativeScopedActive_eventTrace cells zero path
+      if guardedBranchActive path then activeEvents model width else [] := by
+  cases path with
+  | inl path => exact xgcdNativeScopedActive_eventTrace cells zero path
+  | inr path => rfl
 
 /-- An inactive slot costs zero; an active slot retains every actual serial dependency. -/
 lemma xgcdNativeGuardedActive_depth_le (cells : Cells ctx (stateShapes width))
@@ -52,12 +49,9 @@ lemma xgcdNativeGuardedActive_depth_le (cells : Cells ctx (stateShapes width))
     (path : (guardedActive (model := model) cells zero).Path) :
     (guardedActive (model := model) cells zero).depth duration path ≤
       ((activeEvents model width).map duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.zero_le _
-      · exact (xgcdNativeScopedActive_durationDepth cells zero duration path).le
+  cases path with
+  | inl path => exact (xgcdNativeScopedActive_durationDepth cells zero duration path).le
+  | inr path => exact Nat.zero_le _
 
 /-- The real path vector contributes at most one complete active duration per public slot. -/
 lemma xgcdNativeLoop_depth_le (cells : Cells ctx (stateShapes width))

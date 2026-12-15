@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Protocol
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Borrowed
@@ -82,6 +83,7 @@ lemma shorDeclared_first_solves (base : RuntimeCtx .quantum)
   · intro _actual _witness _Reference _original _valid _admitted path _supported
     exact code_depth_le base noQuantum N input
       Resource.Event.quantumDuration path
+  · exact code_size_le base noQuantum N input
 
 end
 

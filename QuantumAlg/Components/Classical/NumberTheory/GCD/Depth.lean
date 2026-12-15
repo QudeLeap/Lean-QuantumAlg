@@ -103,12 +103,9 @@ lemma gcdGuardedRemainder_depth_le (first second : CWriteRef ctx (.unsignedWord 
     (path : (guardedRemainder (model := model) first second zero active).Path) :
     (guardedRemainder (model := model) first second zero active).depth duration path ≤
       remainderDuration width duration := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · exact Nat.zero_le _
-      · exact (remainder_duration _ _ _ _ _ duration path).le
+  cases path with
+  | inl selected => exact (remainder_duration _ _ _ _ _ duration selected).le
+  | inr selected => exact Nat.zero_le _
 
 /-- Sequential iteration adds each selected body's actual native dependency depth. -/
 lemma gcdLoop_depth_le (first second : CWriteRef ctx (.unsignedWord width))

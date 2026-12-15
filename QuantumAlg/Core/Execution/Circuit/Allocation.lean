@@ -26,11 +26,12 @@ private lemma endpoints_of_fixed {model : ExecutionModel}
     (code : Circuit model pre post allowAllocation) (fixed : allowAllocation = false) :
     pre = post := by
   induction code with
-  | id | classical | classicalQuery | unitary | measureZ | iterate
-  | embed | ownedLayoutView | parallelClassical | parallelQuantum => rfl
+  | id | classical | classicalQuery | unitary | operandGate | wordQuery | measureZ | iterate
+  | embed | quantumLayoutView | parallelClassical | parallelQuantum => rfl
   | retain | prepareZero | workspace => cases fixed
   | seq first second firstIH secondIH => exact (firstIH fixed).trans (secondIH fixed)
-  | branch input body bodyIH => exact bodyIH (CShape.initialValue _) fixed
+  | ifBit _ _ _ firstIH _ => exact firstIH fixed
+  | ifOutcome _ _ _ _ firstIH _ => exact firstIH fixed
 
 /-- The false allocation index enforces exactly identical input and output contexts. -/
 public lemma fixed_endpoints {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
@@ -43,15 +44,19 @@ private lemma visited_of_fixed {model : ExecutionModel}
     (path : code.Path) (visited : RuntimeCtx model.kind)
     (present : visited ∈ code.visitedContexts path) : visited = pre := by
   induction code with
-  | id | classical | classicalQuery | unitary | measureZ
-  | embed | ownedLayoutView | parallelClassical | parallelQuantum =>
+  | id | classical | classicalQuery | unitary | operandGate | wordQuery | measureZ
+  | embed | quantumLayoutView | parallelClassical | parallelQuantum =>
       exact List.mem_singleton.mp present
   | retain | prepareZero | workspace => cases fixed
   | seq first second firstIH secondIH =>
       rcases List.mem_append.mp present with before | after
       · exact firstIH fixed path.1 visited before
       · exact (secondIH fixed path.2 visited after).trans (endpoints_of_fixed first fixed).symm
-  | branch input body bodyIH => exact bodyIH path.1 fixed path.2 visited present
+  | ifBit _ first second firstIH secondIH
+  | ifOutcome _ _ first second firstIH secondIH =>
+      cases path with
+      | inl path => exact firstIH fixed path visited present
+      | inr path => exact secondIH fixed path visited present
   | iterate count body bodyIH =>
       rcases List.mem_cons.mp present with same | later
       · exact same

@@ -80,9 +80,10 @@ public lemma qftSource_leading_matrix_entry (oracles : OracleModel) (n : Nat)
     row column).trans ?_
   by_cases same : (fun index : Fin n => row index.succ) =
       (fun index : Fin n => column index.succ)
-  · rw [if_pos ((leading_complement n row column).mpr same), if_pos same]
+  · rw [ite_eq_left ((leading_complement n row column).mpr same), ite_eq_left same]
     rfl
-  · rw [if_neg (fun equal => same ((leading_complement n row column).mp equal)), if_neg same]
+  · rw [ite_eq_right (fun equal => same ((leading_complement n row column).mp equal)),
+      ite_eq_right same]
     rfl
 
 /-- Leading-bit coordinates expose Hadamard tensor identity, with no extra phase. -/

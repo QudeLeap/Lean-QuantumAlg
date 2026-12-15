@@ -70,11 +70,22 @@ def instructions (source destination : Fin length) : Fin 15 → RowInstruction c
 variable {model : ExecutionModel} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
   (frame : CoordinateFrame ctx width length)
 
+/-- Fifteen real stored-modulus operations, with no curve specification in the code. -/
+def runtimeDoubleCircuit (source destination : Fin length) : Circuit model ctx ctx :=
+  Circuit.forRange 15 (fun index =>
+    (frame.instructions source destination index).runtimeCircuit frame.modulus)
+
 /-- The original paid doubling on the supplied existing two-array storage. -/
 def doubleCircuit (spec : ModulusSpec width) (source destination : Fin length) :
     Circuit model ctx ctx :=
   Circuit.forRange 15 (fun index => (frame.instructions source destination index).circuit spec
     frame.modulus)
+
+/-- The original doubling syntax is independent of its proof-side field specification. -/
+lemma doubleCircuit_eq_runtimeDoubleCircuit (spec : ModulusSpec width)
+    (source destination : Fin length) :
+    frame.doubleCircuit (model := model) spec source destination =
+      frame.runtimeDoubleCircuit source destination := rfl
 
 /-- Exact original chronological Store/path record, including the one real XGCD coefficient. -/
 def doubleRecord (spec : ModulusSpec width) (source destination : Fin length)

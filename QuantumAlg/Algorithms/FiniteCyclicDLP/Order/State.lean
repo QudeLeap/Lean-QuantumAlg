@@ -17,7 +17,7 @@ import all QuantumAlg.Core.Base.State.Normalized
 
 This is the mathematical target of the native Shukla--Vedula preparation.
 It is independent of the gate model: every basis label below the known order
-has the same amplitude, and every unused label in the reviewed power-of-two
+has the same amplitude, and every unused label in the power-of-two
 register has zero amplitude.
 -/
 
@@ -39,7 +39,7 @@ public lemma norm_sq_invSqrtOrder {order : Nat} (positive : 0 < order) :
     Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), inv_pow,
     Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (order : ℝ))]
 
-/-- Exact normalized range-uniform state in the reviewed exponent register. -/
+/-- Exact normalized range-uniform state in the exponent register. -/
 public def state (P : KnownOrderProblem G) : NormalizedVector (Qubits (width P)) :=
   NormalizedVector.ofVector
     (WithLp.toLp 2 fun index =>

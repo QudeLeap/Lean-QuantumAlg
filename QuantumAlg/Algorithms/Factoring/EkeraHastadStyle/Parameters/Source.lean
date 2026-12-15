@@ -197,7 +197,7 @@ def parameterUnit {N : Nat} (parameter : CShape.Value (ParameterShape N)) :
     rw [valueEq]
     exact ZMod.val_coe_unit_coprime (preparedResidue sample).unit
   unfold parameterUnit
-  rw [dif_pos coprime]
+  rw [dite_eq_left coprime]
   apply Units.ext
   rw [ZMod.coe_unitOfCoprime, valueEq]
   exact ZMod.natCast_zmod_val ((preparedResidue sample).unit : ZMod N)

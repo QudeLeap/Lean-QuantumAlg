@@ -15,8 +15,8 @@ import all QuantumAlg.Analysis.QNN.Algebras.Symplectic.DLA
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Data.Complex.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Defs
 
@@ -245,8 +245,8 @@ lemma ofFn_rotGen_update {M : ℕ} (H : Fin M → Matrix m m ℂ) (θ : Fin M �
     rw [List.getElem_set]
     by_cases hik : (k : ℕ) = i
     · have hik' : (⟨i, h₁⟩ : Fin M) = k := Fin.ext hik.symm
-      rw [if_pos hik, hik', Function.update_self]
-    · rw [if_neg hik, List.getElem_ofFn]
+      rw [ite_eq_left hik, hik', Function.update_self]
+    · rw [ite_eq_right hik, List.getElem_ofFn]
       have hne : (⟨i, h₁⟩ : Fin M) ≠ k := by
         intro h; exact hik (by rw [← h])
       rw [Function.update_of_ne hne]
@@ -269,7 +269,7 @@ lemma cost_update_eq_sandwich {M : ℕ} {ψ : m → ℂ} {O : Matrix m m ℂ} {H
       = ansatzL H θ k * (rotGen (H k) t * ansatzR H θ k) := by
     rw [ansatz, ofFn_rotGen_update]
     rw [List.prod_set]
-    rw [List.length_ofFn, if_pos k.isLt]
+    rw [List.length_ofFn, ite_eq_left k.isLt]
     -- `(take k).prod * (rotGen (H k) t) * (drop (k+1)).prod`, regrouped.
     rw [ansatzL, ansatzR, mul_assoc]
   -- Substitute the split into the cost and peel off `Rmat` via `expval_sandwich`.

@@ -50,7 +50,7 @@ private lemma source_before_metadata (width : Nat) (field : Field) (first : Bool
     < _
   rw [ArithmeticRotation.bit_value]
   have within := (LengthAlignment.priorityIndex width field index).isLt
-  cases first <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 private lemma source_address (width : Nat) (field : Field) (first : Bool)
     (input : Fin (width + 3)) (output : Fin (ScanMetadata.addressWidth width)) :

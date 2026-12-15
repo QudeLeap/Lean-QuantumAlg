@@ -182,15 +182,15 @@ lemma callback_threshold (width : Nat) (kind : ArithmeticTop.Kind) (index : Nat)
   rw [normalization]
   cases chosen : selected with
   | false =>
-      simp only [Bool.false_eq_true, if_false, Equiv.apply_symm_apply]
+      simp only [Bool.false_eq_true, ite_false, Equiv.apply_symm_apply]
       simp only [ThresholdStream.forwardStep, ThresholdStream.Boundary.forwardStep,
         show (enabled && decide (index = last)) = false from chosen,
-        Bool.false_eq_true, if_false]
+        Bool.false_eq_true, ite_false]
   | true =>
-      simp only [if_true, ThresholdStream.forwardStep]
+      simp only [ite_true, ThresholdStream.forwardStep]
       rw [top_flagEquiv]
       simp only [ThresholdStream.Boundary.forwardStep,
-        show (enabled && decide (index = last)) = true from chosen, if_true]
+        show (enabled && decide (index = last)) = true from chosen, ite_true]
 
 end
 

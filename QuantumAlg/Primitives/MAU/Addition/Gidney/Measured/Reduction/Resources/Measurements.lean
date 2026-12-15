@@ -33,10 +33,10 @@ lemma modularWord_measurementCount (layout : Layout encoding width) (wide : 2 �
     wordMeasurementCount (layout.modularWord wide modulus constant) =
       if constant = 0 then 0 else 2 * (width - 2) := by
   by_cases zero : constant = 0
-  · rw [modularWord, if_pos zero, if_pos zero]
+  · rw [modularWord, ite_eq_left zero, ite_eq_left zero]
     rfl
   · rw [wordMeasurementCount_eq_ventIndices_length,
-      modularWord_ventIndices layout wide modulus constant zero, if_neg zero,
+      modularWord_ventIndices layout wide modulus constant zero, ite_eq_right zero,
       List.length_append, List.length_ofFn]
     omega
 

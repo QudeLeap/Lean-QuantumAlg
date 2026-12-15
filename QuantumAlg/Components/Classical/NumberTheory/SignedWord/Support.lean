@@ -93,7 +93,7 @@ lemma roundedDivBodyTrace_nativeSupported (width : Nat)
       (RoundedDiv.bodyTrace (model := model) width magnitudeNegative correctionNegative
         restoreNegative) := by
   cases correctionNegative <;> cases restoreNegative <;>
-    simp only [RoundedDiv.bodyTrace, Bool.false_eq_true, if_false, if_true,
+    simp only [RoundedDiv.bodyTrace, Bool.false_eq_true, ite_false, ite_true,
       List.append_nil, nativeTraceSupported_append,
       and_assoc]
   all_goals refine ⟨signTrace_nativeSupported width,

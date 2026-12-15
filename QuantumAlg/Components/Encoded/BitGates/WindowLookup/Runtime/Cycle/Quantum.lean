@@ -39,18 +39,16 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data}
   (mask : CWriteRef ctx (.bits wordWidth))
   (parity : Fin (2 ^ lowWidth) → CWriteRef ctx .bit) (temporary : CWriteRef ctx .bit)
 
-local notation "code" => cycleCircuit (services := services) frame lookup outsideAddress
-  outsideStack physical sameWires source height output mask parity temporary
-local notation "loader" => lookupCircuit (oracles := OracleModel.empty) (services := services)
-  source lookup (frame.cycleTarget lookup outsideAddress outsideStack) physical sameWires height
-local notation "tailCode" => RuntimeUnlookup.circuit frame physical sameWires output mask parity
-  temporary (splitInputs source)
-
 /-- The real selected native loader and both actual unary traversals pay every Toffoli. -/
-lemma cycleCircuit_toffoli_count_le (covered : wordWidth ≤ 2 ^ height) (path : (code).Path) :
+lemma cycleCircuit_toffoli_count_le (covered : wordWidth ≤ 2 ^ height)
+    (path : (cycleCircuit (services := services) frame lookup outsideAddress
+      outsideStack physical sameWires source
+      height output mask parity temporary).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate .toffoli)
-      ((code).resourcePool path) ≤
+      ((cycleCircuit (services := services) frame lookup outsideAddress
+        outsideStack physical sameWires source
+        height output mask parity temporary).resourcePool path) ≤
         (2 * 2 ^ (highRemaining + lowWidth + 1) - 4) +
           (2 * (2 ^ lowWidth - 1) + (2 * 2 ^ (highRemaining + 1) - 4)) := by
   have first := lookupCircuit_toffoli_count source lookup
@@ -62,10 +60,14 @@ lemma cycleCircuit_toffoli_count_le (covered : wordWidth ≤ 2 ^ height) (path :
 
 /-- All actual selector X, H, selected reset X and restored unary seed gates remain quantum. -/
 lemma cycleCircuit_singleQubit_count_le (covered : wordWidth ≤ 2 ^ height)
-    (path : (code).Path) :
+    (path : (cycleCircuit (services := services) frame lookup outsideAddress
+      outsideStack physical sameWires source
+      height output mask parity temporary).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate .singleQubit)
-      ((code).resourcePool path) ≤
+      ((cycleCircuit (services := services) frame lookup outsideAddress
+        outsideStack physical sameWires source
+        height output mask parity temporary).resourcePool path) ≤
         (2 * 2 ^ (highRemaining + lowWidth + 1) - 2) +
           (2 * wordWidth + 2 + (4 * 2 ^ (highRemaining + 1) - 2)) := by
   have first := lookupCircuit_singleQubit_count source lookup
@@ -76,8 +78,13 @@ lemma cycleCircuit_singleQubit_count_le (covered : wordWidth ≤ 2 ^ height)
   exact Nat.add_le_add_left last _
 
 /-- The actual runtime branch retains all internal native parallel layers and exact order. -/
-lemma cycleCircuit_quantumTime_le (path : (code).Path) :
-    (code).depth Resource.Event.quantumDuration path ≤
+lemma cycleCircuit_quantumTime_le
+    (path : (cycleCircuit (services := services) frame lookup outsideAddress
+      outsideStack physical sameWires source
+      height output mask parity temporary).Path) :
+    (cycleCircuit (services := services) frame lookup outsideAddress
+      outsideStack physical sameWires source
+      height output mask parity temporary).depth Resource.Event.quantumDuration path ≤
       (2 + 10 * (2 ^ (highRemaining + lowWidth) - 1) +
         2 * 2 ^ (highRemaining + lowWidth) * (2 * height + 1)) +
         (2 + 2 * (2 ^ lowWidth + lowWidth) +
@@ -86,7 +93,11 @@ lemma cycleCircuit_quantumTime_le (path : (code).Path) :
     (frame.cycleTarget lookup outsideAddress outsideStack) physical sameWires height path.1
   have last := RuntimeUnlookup.circuit_quantumTime_le frame physical sameWires output mask
     parity temporary (splitInputs source) path.2
-  exact (Circuit.depth_seq (loader) (tailCode)
+  exact (Circuit.depth_seq
+    (lookupCircuit (oracles := OracleModel.empty) (services := services) source lookup
+      (frame.cycleTarget lookup outsideAddress outsideStack) physical sameWires height)
+    (RuntimeUnlookup.circuit frame (services := services) physical sameWires output mask
+      parity temporary (splitInputs source))
     Resource.Event.quantumDuration path.1 path.2).trans_le
     (Nat.add_le_add first last)
 

@@ -323,8 +323,8 @@ lemma compiledGroupActionProgram_apply_preparation
       by_cases hclean : outputTriple.2 =
           cleanUnitLabel width N
             (oracleValue g x outputTriple.1.1.val outputTriple.1.2.val)
-      · simp only [if_pos hclean, one_mul, mul_one]
-      · simp only [if_neg hclean, zero_mul]
+      · simp only [ite_eq_left hclean, one_mul, mul_one]
+      · simp only [ite_eq_right hclean, zero_mul]
     · intro sourceB hne
       have hcond :
           ¬ output = tripleIndex params outputTriple.1.1 sourceB
@@ -354,7 +354,7 @@ lemma compiledGroupActionProgram_apply_preparation
         have hsourceB : outputTriple.1.2 = sourceB :=
           congrArg (fun triple => triple.1.2) htuple
         exact hne hsourceB.symm
-      simp only [if_neg hcond, zero_mul]
+      simp only [ite_eq_right hcond, zero_mul]
   · intro sourceA hne
     apply Finset.sum_eq_zero
     intro sourceB _
@@ -386,7 +386,7 @@ lemma compiledGroupActionProgram_apply_preparation
       have hsourceA : outputTriple.1.1 = sourceA :=
         congrArg (fun triple => triple.1.1) htuple
       exact hne hsourceA.symm
-    simp only [if_neg hcond, zero_mul]
+    simp only [ite_eq_right hcond, zero_mul]
 
 end
 

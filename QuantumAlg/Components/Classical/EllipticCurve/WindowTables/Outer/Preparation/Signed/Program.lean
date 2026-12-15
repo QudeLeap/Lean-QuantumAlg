@@ -6,7 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Program
+import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Constants
+import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Stored
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub
 import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
@@ -72,16 +73,13 @@ lemma scratch_avoids_original {kind : ProblemKind} {outer inner : RuntimeCtx kin
         exact ⟨separated.1 input, separated.2.1 input, separated.2.2.1 input⟩
 
 variable {model : ExecutionModel} [BitWord.Selected model]
-  {ctx : RuntimeCtx model.kind} {width : Nat}
+  {ctx : RuntimeCtx model.kind} {width baseCount : Nat}
 
-/-- Actual initialize/unpack/subtract/base-table sequence. The target nominal
-cell remains a caller input; the second table family reads only the newly
-computed signed Y word. All three scratch cells are released afterward. -/
-def prepare (frame : WindowTables.Outer.Frame ctx width)
-    (spec : ModulusSpec width) (coefficient : Nat)
-    (base target : CInputRef ctx (PointShape width)) : Circuit model ctx ctx :=
-  .seq (frame.initializeConstants spec coefficient)
-    (withCells (model := model) ctx (scratchShapes width) fun
+/-- Actual scratch allocation, two unpacks, signed subtraction and both finite base loops. -/
+def scope (frame : WindowTables.Outer.Frame ctx width (2 * (baseCount + 1)))
+    (spec : ModulusSpec width) (base target : CInputRef ctx (PointShape width)) :
+    Circuit model ctx ctx :=
+  withCells (model := model) ctx (scratchShapes width) fun
       {inner} cells _ lift _ =>
         let scratch := scratchOfCells cells
         let localFrame := frame.transport lift
@@ -95,10 +93,25 @@ def prepare (frame : WindowTables.Outer.Frame ctx width)
               (Field.Native.subIntoWord spec
                 (.storage localFrame.zero.toCStorageRef)
                 (rawY scratch.rawTarget) scratch.signedY)
-              (localFrame.preparePairedBases spec
+              (localFrame.preparePairedFamilies spec
                 (rawX scratch.rawBase) (rawY scratch.rawBase)
                 (rawX scratch.rawTarget)
-                (.storage scratch.signedY.toCStorageRef)))))
+                (.storage scratch.signedY.toCStorageRef))))
+
+/-- The original public-constant preparation is the exact thirty-four-row specialization. -/
+def prepare (frame : WindowTables.Outer.Frame ctx width 34)
+    (spec : ModulusSpec width) (coefficient : Nat)
+    (base target : CInputRef ctx (PointShape width)) : Circuit model ctx ctx :=
+  .seq (frame.initializeConstants spec coefficient)
+    (scope (baseCount := 16) frame spec base target)
+
+/-- Paid copies of the actual caller p/a precede the same generic signed preparation scope. -/
+def prepareFrom (frame : WindowTables.Outer.Frame ctx width (2 * (baseCount + 1)))
+    (spec : ModulusSpec width)
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (coefficient : CInputRef ctx (.unsignedWord width))
+    (base target : CInputRef ctx (PointShape width)) : Circuit model ctx ctx :=
+  .seq (frame.initializeFrom modulus coefficient) (scope frame spec base target)
 
 end
 

@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Point.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Point.Native
+import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Point.Native.Basis
 import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!

@@ -11,8 +11,10 @@ public import QuantumAlg.Core.Execution.Preparation
 public import QuantumAlg.Core.Execution.Classical.Native
 public import QuantumAlg.Core.Execution.Classical.Query
 public import QuantumAlg.Core.Execution.Store
+public import QuantumAlg.Core.Execution.Quantum.Gate.Operands
+public import QuantumAlg.Core.Execution.Quantum.Query.Word
 public import QuantumAlg.Core.Base.Accounting.Context.Embedding
-public import QuantumAlg.Core.Base.Accounting.Context.OwnedLayoutView
+public import QuantumAlg.Core.Base.Accounting.Context.LayoutView
 public import QuantumAlg.Core.Base.Classical.Oracle.Composition
 import all QuantumAlg.Core.Execution.Classical.Native
 import all QuantumAlg.Core.Execution.Classical.Query
@@ -54,6 +56,19 @@ public inductive Circuit : (model : ExecutionModel) →
       {allowAllocation : Bool}
       (program : UnitaryCircuit gates oracles ctx.quantumLayout) :
       Circuit (.quantum gates oracles operations classicalOracles) ctx ctx allowAllocation
+  /-- Apply the declared one-qubit gate selected by its two actual word operands. -/
+  | operandGate {gates : GateModel} {oracles : OracleModel} {ctx : RuntimeCtx .quantum}
+      {operations : ClassicalOpModel} {classicalOracles : ClassicalOracleModel}
+      {allowAllocation : Bool}
+      {leftToken : Type} {numeratorWidth denominatorWidth : Nat}
+      (application : gates.Operands ctx leftToken numeratorWidth denominatorWidth) :
+      Circuit (.quantum gates oracles operations classicalOracles) ctx ctx allowAllocation
+  /-- Apply one declared ordinary oracle selected by its actual stored token. -/
+  | wordQuery {gates : GateModel} {oracles : OracleModel} {ctx : RuntimeCtx .quantum}
+      {operations : ClassicalOpModel} {classicalOracles : ClassicalOracleModel}
+      {allowAllocation : Bool} {tokenWidth arity : Nat}
+      (query : oracles.WordQuery ctx tokenWidth arity) :
+      Circuit (.quantum gates oracles operations classicalOracles) ctx ctx allowAllocation
   /-- Measure one actual wire and retain its quantum system and classical outcome. -/
   | measureZ {gates : GateModel} {oracles : OracleModel} {ctx : RuntimeCtx .quantum}
       {operations : ClassicalOpModel} {classicalOracles : ClassicalOracleModel}
@@ -78,11 +93,16 @@ public inductive Circuit : (model : ExecutionModel) →
       {allowAllocation : Bool}
       (first : Circuit model pre mid allowAllocation)
       (second : Circuit model mid post allowAllocation) : Circuit model pre post allowAllocation
-  /-- Read a shaped classical value before executing its selected branch. -/
-  | branch {model : ExecutionModel} {pre post : RuntimeCtx model.kind} {shape : CShape}
-      {allowAllocation : Bool}
-      (input : CInputRef pre shape)
-      (body : shape.Value → Circuit model pre post allowAllocation) :
+  /-- Read an existing classical bit and execute one of two stored subtrees. -/
+  | ifBit {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
+      {allowAllocation : Bool} (input : CInputRef pre .bit)
+      (whenTrue whenFalse : Circuit model pre post allowAllocation) :
+      Circuit model pre post allowAllocation
+  /-- Compare an actual finite outcome with one fixed literal and select a stored subtree. -/
+  | ifOutcome {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
+      {allowAllocation : Bool} {dimension : ℕ+}
+      (input : CInputRef pre (.finite dimension)) (target : Fin dimension)
+      (whenEqual whenOther : Circuit model pre post allowAllocation) :
       Circuit model pre post allowAllocation
   /-- Execute a context-preserving body an exact finite number of times. -/
   | iterate {model : ExecutionModel} {ctx : RuntimeCtx model.kind} {allowAllocation : Bool}
@@ -97,11 +117,11 @@ public inductive Circuit : (model : ExecutionModel) →
   | embed {model : ExecutionModel} {localCtx caller : RuntimeCtx model.kind}
       {allowAllocation : Bool} (placement : ContextEmbedding localCtx caller)
       (body : Circuit model localCtx localCtx false) : Circuit model caller caller allowAllocation
-  /-- Expose ordered owned slices, execute without allocation, then restore their grouping. -/
-  | ownedLayoutView {gates : GateModel} {oracles : OracleModel}
+  /-- Regroup identical physical roles, execute without allocation, then restore grouping. -/
+  | quantumLayoutView {gates : GateModel} {oracles : OracleModel}
       {operations : ClassicalOpModel} {classicalOracles : ClassicalOracleModel}
       {original viewed : RuntimeCtx .quantum} {allowAllocation : Bool}
-      (view : OwnedLayoutView original viewed)
+      (view : QuantumLayoutView original viewed)
       (body : Circuit (.quantum gates oracles operations classicalOracles) viewed viewed false) :
       Circuit (.quantum gates oracles operations classicalOracles) original original allowAllocation
   /-- Run disjoint classical children with independent persistent services. -/
@@ -127,6 +147,17 @@ public inductive Circuit : (model : ExecutionModel) →
 
 namespace Circuit
 
+/-- The owned-slice scope is the same physical view with its stricter certificate. -/
+@[expose]
+public def ownedLayoutView {gates : GateModel} {oracles : OracleModel}
+    {operations : ClassicalOpModel} {classicalOracles : ClassicalOracleModel}
+    {original viewed : RuntimeCtx .quantum} {allowAllocation : Bool}
+    (view : OwnedLayoutView original viewed)
+    (body : Circuit (.quantum gates oracles operations classicalOracles) viewed viewed false) :
+    Circuit (.quantum gates oracles operations classicalOracles) original original
+      allowAllocation :=
+  .quantumLayoutView view.toQuantumLayoutView body
+
 /-- Complete finite histories record actual measurement outcomes and classical branch selections. -/
 @[expose, implicit_reducible]
 public def Path {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
@@ -137,15 +168,19 @@ public def Path {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
   | .classicalQuery (model := model) application =>
       (model.classicalOracles.outputShape application.query).Value
   | .unitary _ => Unit
+  | .operandGate (numeratorWidth := numeratorWidth) (denominatorWidth := denominatorWidth) _ =>
+      Fin (2 ^ numeratorWidth) × Fin (2 ^ denominatorWidth)
+  | .wordQuery (tokenWidth := width) _ => Fin (2 ^ width)
   | .measureZ (ctx := ctx) wire _ => Fin (ctx.quantumLayout.wire wire).dimension
   | .retain _ _ _ _ => Unit
   | .prepareZero _ _ _ _ _ => Unit
   | .seq first second => first.Path × second.Path
-  | .branch (shape := shape) _ body => (value : shape.Value) × (body value).Path
+  | .ifBit _ whenTrue whenFalse => whenTrue.Path ⊕ whenFalse.Path
+  | .ifOutcome _ _ whenEqual whenOther => whenEqual.Path ⊕ whenOther.Path
   | .iterate count body => Fin count → body.Path
   | .workspace _ _ _ _ body => body.Path
   | .embed _ body => body.Path
-  | .ownedLayoutView _ body => body.Path
+  | .quantumLayoutView _ body => body.Path
   | .parallelClassical _ _ first second => first.Path × second.Path
   | .parallelQuantum _ _ first second => first.Path × second.Path
 
@@ -155,22 +190,25 @@ public noncomputable instance pathFintype {model : ExecutionModel}
     {pre post : RuntimeCtx model.kind} {allowAllocation : Bool}
     (code : Circuit model pre post allowAllocation) : Fintype code.Path := by
   induction code with
-  | id | classical | classicalQuery | unitary | measureZ | retain | prepareZero =>
+  | id | classical | classicalQuery | unitary | operandGate | wordQuery
+  | measureZ | retain | prepareZero =>
       dsimp [Path]
       infer_instance
   | seq first second firstIH secondIH =>
       letI := firstIH
       letI := secondIH
       exact inferInstanceAs (Fintype (first.Path × second.Path))
-  | branch input body bodyIH =>
-      letI := bodyIH
-      exact inferInstanceAs (Fintype ((value : _) × (body value).Path))
+  | ifBit input first second firstIH secondIH
+  | ifOutcome input target first second firstIH secondIH =>
+      letI := firstIH
+      letI := secondIH
+      exact inferInstanceAs (Fintype (first.Path ⊕ second.Path))
   | iterate count body bodyIH =>
       letI := bodyIH
       exact inferInstanceAs (Fintype (Fin count → body.Path))
   | workspace ctx key shape fresh body bodyIH => exact bodyIH
   | embed placement body bodyIH => exact bodyIH
-  | ownedLayoutView view body bodyIH => exact bodyIH
+  | quantumLayoutView view body bodyIH => exact bodyIH
   | parallelClassical join separate first second firstIH secondIH
   | parallelQuantum join separate first second firstIH secondIH =>
       letI := firstIH

@@ -78,7 +78,7 @@ lemma transform_correlation (left right : ZMod order → ℂ) :
       rw [Finset.sum_mul]
     _ = _ := by
       simp only [character_sum, sub_eq_zero, ite_mul, zero_mul,
-        Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       rw [Finset.mul_sum]
 
 /-- Full cyclic Parseval converts fiber Born mass into the uniform character mixture. -/
@@ -107,7 +107,7 @@ lemma transform_fiberAmplitude {Source : Type*} [Fintype Source]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro source _
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- The transformed fiber of an affine two-register evaluation factors into
 its two full source sums.  The seed contributes one common character phase. -/

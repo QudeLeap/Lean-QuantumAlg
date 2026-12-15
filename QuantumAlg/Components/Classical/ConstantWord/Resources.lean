@@ -131,7 +131,7 @@ lemma constantWord_fold_depth_le (output : CWriteRef ctx (.unsignedWord width))
       rw [constantWord_append_depth]
       have later := ih path.2
       simp only [List.length_cons, Nat.succ_mul]
-      cases bit <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+      cases bit <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- Width-many actual bits give the explicit whole-word native duration bound. -/
 lemma constantWord_depth_le (output : CWriteRef ctx (.unsignedWord width))

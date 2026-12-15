@@ -95,11 +95,11 @@ private lemma position_indices_step (width : Nat) (index : Fin width)
   | cons bit rest ih =>
       rw [List.flatMap_cons, GateSpec.stepList_append, firstOneGates_step_size]
       by_cases selected : (payloadValue state).size = width - index.val
-      · rw [if_pos selected, ih, payloadValue_flip, if_pos selected]
-        rw [if_pos selected]
+      · rw [ite_eq_left selected, ih, payloadValue_flip, ite_eq_left selected]
+        rw [ite_eq_left selected]
         simp only [Word.xorConstantIndicesStep, List.foldl_cons, target]
-      · rw [if_neg selected, ih, if_neg selected]
-        rw [if_neg selected]
+      · rw [ite_eq_right selected, ih, ite_eq_right selected]
+        rw [ite_eq_right selected]
 
 /-- Every candidate call has a full-register conditional constant-xor action. -/
 lemma positionGates_step (width : Nat) (index : Fin width) (state : Registers width) :
@@ -124,7 +124,7 @@ private lemma indices_step (width value : Nat) (bounded : value ≤ width)
   | cons head rest ih =>
       rw [List.flatMap_cons, GateSpec.stepList_append, positionGates_step, input]
       by_cases selected : width - head.val = value
-      · rw [if_pos selected.symm]
+      · rw [ite_eq_left selected.symm]
         have labels : positionConstant width head = constant width value bounded :=
           Fin.ext selected
         rw [labels]
@@ -143,8 +143,8 @@ private lemma indices_step (width value : Nat) (bounded : value ≤ width)
           exact distinct.notMem (same ▸ present)
         have present : ∃ index ∈ head :: rest, width - index.val = value :=
           ⟨head, List.mem_cons_self, selected⟩
-        rw [if_neg noMore, if_pos present]
-      · rw [if_neg (Ne.symm selected), ih distinct.tail state input]
+        rw [ite_eq_right noMore, ite_eq_left present]
+      · rw [ite_eq_right (Ne.symm selected), ih distinct.tail state input]
         have selection :
             (∃ index ∈ head :: rest, width - index.val = value) ↔
               ∃ index ∈ rest, width - index.val = value := by
@@ -181,14 +181,14 @@ lemma gates_step (width : Nat) (state : Registers width) :
       · exact List.mem_ofFn.mpr ⟨chosen, rfl⟩
       · change width - (width - length) = length
         omega
-    exact if_pos present
+    exact ite_eq_left present
   · have zero : length = 0 := by omega
     have absent : ¬∃ index ∈ List.ofFn (fun index : Fin width => index),
         width - index.val = length := by
       rintro ⟨index, _, chosen⟩
       have indexBound := index.isLt
       omega
-    rw [if_neg absent]
+    rw [ite_eq_right absent]
     have labels : constant width (payloadValue state).size
         (Nat.size_le.mpr (payloadValue_fits state)) = constant width 0 (Nat.zero_le width) :=
       Fin.ext zero

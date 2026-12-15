@@ -8,6 +8,7 @@ module
 
 public import QuantumAlg.Components.QuditShift.Realization
 public import QuantumAlg.Core.Execution.Circuit
+public import QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Components.QuditShift.Realization
 import all QuantumAlg.Core.Execution.Context.Layout
 
@@ -44,8 +45,28 @@ public def resetCircuit (wire : Fin ctx.systemCount)
     (allowAllocation : Bool := true) :
     Circuit (.quantum gates oracles operations services) ctx ctx allowAllocation :=
   (Circuit.measureZ (classicalOracles := services) (operations := operations) wire output).seq
-    (.branch (.storage output.toCStorageRef) (fun value =>
-      .unitary (realizations (-value.toFin)).circuit))
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef) (fun value =>
+      (realizations (-value)).circuit))
+
+/-- The full correction path retains its nominal finite arm independently of the measurement. -/
+public def resetCircuitSelected {allowAllocation : Bool} (wire : Fin ctx.systemCount)
+    (output : CWriteRef ctx (.finite (ctx.quantumLayout.wire wire).dimension))
+    (realizations : Realizations gates oracles ctx.quantumLayout wire)
+    (operations : ClassicalOpModel := .empty) (services : ClassicalOracleModel := .empty)
+    (path : (resetCircuit wire output realizations operations services allowAllocation).Path) :
+    Fin (ctx.quantumLayout.wire wire).dimension :=
+  Circuit.finiteSelectedValue (.storage output.toCStorageRef)
+    (fun value => (realizations (-value)).circuit) path.2
+
+/-- Actual execution records the observed value and its complete stored correction path. -/
+public def resetCircuitPath {allowAllocation : Bool} (wire : Fin ctx.systemCount)
+    (output : CWriteRef ctx (.finite (ctx.quantumLayout.wire wire).dimension))
+    (realizations : Realizations gates oracles ctx.quantumLayout wire)
+    (value : Fin (ctx.quantumLayout.wire wire).dimension)
+    (operations : ClassicalOpModel := .empty) (services : ClassicalOracleModel := .empty) :
+    (resetCircuit wire output realizations operations services allowAllocation).Path :=
+  (value, Circuit.finiteSelectedPath (.storage output.toCStorageRef)
+    (fun selected => (realizations (-selected)).circuit) value)
 
 end
 

@@ -67,7 +67,7 @@ lemma physicalIndex_outside (width index : Nat)
     (outside : index < width + 3 ∨ 2 * (width + 3) ≤ index) :
     physicalIndex width index = index := by
   have excluded : ¬(width + 3 ≤ index ∧ index < 2 * (width + 3)) := by omega
-  exact if_neg excluded
+  exact ite_eq_right excluded
 
 /-- Each arithmetic Work2 address is placed at precisely its reversed original wire. -/
 lemma physicalIndex_word (width : Nat) (index : Fin (width + 3)) :
@@ -78,7 +78,7 @@ lemma physicalIndex_word (width : Nat) (index : Fin (width + 3)) :
   have selected : width + 3 ≤ width + 3 + index.val ∧
       width + 3 + index.val < 2 * (width + 3) := by omega
   unfold physicalIndex
-  rw [if_pos selected, Fin.val_rev]
+  rw [ite_eq_left selected, Fin.val_rev]
   omega
 
 /-- The same logical Work2 bit reads the reversed original physical wire. -/

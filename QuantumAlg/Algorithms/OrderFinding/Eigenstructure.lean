@@ -170,12 +170,12 @@ lemma cyclePred_val (r : ℕ) (j : Fin r) :
 @[simp]
 lemma cyclePred_val_zero {r : ℕ} (j : Fin r) (h : j.val = 0) :
     (cyclePred r j).val = r - 1 := by
-  rw [cyclePred_val, if_pos h]
+  rw [cyclePred_val, ite_eq_left h]
 
 @[simp]
 lemma cyclePred_val_nonzero {r : ℕ} (j : Fin r) (h : j.val ≠ 0) :
     (cyclePred r j).val = j.val - 1 := by
-  rw [cyclePred_val, if_neg h]
+  rw [cyclePred_val, ite_eq_right h]
 
 /-- Next coordinate in a finite cycle. -/
 public def cycleSucc (r : ℕ) (j : Fin r) : Fin r :=
@@ -192,12 +192,12 @@ lemma cycleSucc_val (r : ℕ) (j : Fin r) :
 @[simp]
 lemma cycleSucc_val_of_lt {r : ℕ} (j : Fin r) (h : j.val + 1 < r) :
     (cycleSucc r j).val = j.val + 1 := by
-  rw [cycleSucc_val, if_pos h]
+  rw [cycleSucc_val, ite_eq_left h]
 
 @[simp]
 lemma cycleSucc_val_of_wrap {r : ℕ} (j : Fin r) (h : ¬ j.val + 1 < r) :
     (cycleSucc r j).val = 0 := by
-  rw [cycleSucc_val, if_neg h]
+  rw [cycleSucc_val, ite_eq_right h]
 
 /-- Moving to the predecessor and then forward returns the original cycle
 coordinate. -/
@@ -211,7 +211,7 @@ lemma cycleSucc_cyclePred {r : ℕ} (j : Fin r) :
     have hlt : j.val - 1 + 1 < r := by
       have hjpos : 0 < j.val := Nat.pos_of_ne_zero hzero
       omega
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
     omega
 
 /-- Raw action of the forward cyclic basis shift on coordinate vectors. -/
@@ -335,14 +335,14 @@ lemma sum_cyclePhaseRoot_inv_pow (r : ℕ) (hr : 0 < r) (j : Fin r) :
     ∑ k : Fin r, (cyclePhaseRoot r j)⁻¹ ^ k.val =
       if j.val = 0 then (r : ℂ) else 0 := by
   by_cases hj : j.val = 0
-  · rw [if_pos hj]
+  · rw [ite_eq_left hj]
     have hterm : ∀ k : Fin r, (cyclePhaseRoot r j)⁻¹ ^ k.val = (1 : ℂ) := by
       intro k
       rw [cyclePhaseRoot, hj]
       norm_num
     simp only [hterm, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, mul_one]
-  · rw [if_neg hj]
+  · rw [ite_eq_right hj]
     rw [Fin.sum_univ_eq_sum_range fun k => (cyclePhaseRoot r j)⁻¹ ^ k]
     have hne : (cyclePhaseRoot r j)⁻¹ ≠ 1 :=
       cyclePhaseRoot_inv_ne_one_of_nonzero r hr j hj
@@ -364,13 +364,13 @@ lemma sum_modularEigenCoefficient_over_modes (r : ℕ) (hr : 0 < r) (j : Fin r) 
     _ = if j.val = 0 then (Real.sqrt (r : ℝ) : ℂ) else 0 := by
       rw [sum_cyclePhaseRoot_inv_pow r hr j]
       by_cases hj : j.val = 0
-      · simp only [hj, if_true]
+      · simp only [hj, ite_true]
         rw [← Complex.ofReal_natCast, ← Complex.ofReal_mul]
         congr 1
         rw [inv_mul_eq_div,
           div_eq_iff (Real.sqrt_ne_zero'.mpr (by exact_mod_cast hr))]
         exact (Real.mul_self_sqrt (by positivity : (0 : ℝ) ≤ (r : ℝ))).symm
-      · rw [if_neg hj, if_neg hj, mul_zero]
+      · rw [ite_eq_right hj, ite_eq_right hj, mul_zero]
 
 /-- The first cycle basis state is the uniform average of all Fourier
 eigenvectors. -/
@@ -391,14 +391,14 @@ lemma cycleBasisZero_eq_eigenstate_average (r : ℕ) (hr : 0 < r) :
   rw [sum_modularEigenCoefficient_over_modes r hr j]
   by_cases hj : j.val = 0
   · have hj_eq : j = ⟨0, hr⟩ := Fin.ext hj
-    rw [if_pos hj, hj_eq, NormalizedVector.ket_apply, if_pos rfl]
+    rw [ite_eq_left hj, hj_eq, NormalizedVector.ket_apply, ite_eq_left rfl]
     rw [← Complex.ofReal_mul]
     have hsqrt_ne : Real.sqrt (r : ℝ) ≠ 0 :=
       Real.sqrt_ne_zero'.mpr (by exact_mod_cast hr)
     rw [inv_mul_cancel₀ hsqrt_ne]
     norm_num
   · have hj_ne : j ≠ ⟨0, hr⟩ := fun h => hj (Fin.ext_iff.mp h)
-    rw [if_neg hj, NormalizedVector.ket_apply, if_neg hj_ne, mul_zero]
+    rw [ite_eq_right hj, NormalizedVector.ket_apply, ite_eq_right hj_ne, mul_zero]
 
 /-! ## Residue-register realization -/
 
@@ -707,7 +707,7 @@ lemma residueBasisOne_eq_lifted_eigenstate_average {N r : ℕ} [NeZero N]
       have hlabel : residueOrbitLabel u j = (1 : ZMod N) := by
         rw [hj_eq]
         simp [residueOrbitLabel]
-      rw [if_pos hlabel, if_pos hj]
+      rw [ite_eq_left hlabel, ite_eq_left hj]
       rw [← Complex.ofReal_mul]
       have hsqrt_ne : Real.sqrt (r : ℝ) ≠ 0 :=
         Real.sqrt_ne_zero'.mpr (by exact_mod_cast hr)
@@ -724,7 +724,7 @@ lemma residueBasisOne_eq_lifted_eigenstate_average {N r : ℕ} [NeZero N]
           rw [h, hzero]
         have hj0 := (residueOrbitLabel_injective_of_order u horder) hsame
         exact hj (Fin.ext_iff.mp hj0)
-      rw [if_neg hlabel, if_neg hj, mul_zero]
+      rw [ite_eq_right hlabel, ite_eq_right hj, mul_zero]
   · rw [NormalizedVector.ket_apply]
     have hx_ne : x ≠ (1 : ZMod N) := by
       intro hx
@@ -733,7 +733,7 @@ lemma residueBasisOne_eq_lifted_eigenstate_average {N r : ℕ} [NeZero N]
       change residueOrbitLabel u (⟨0, hr⟩ : Fin r) = (x : ZMod N)
       rw [hx]
       simp [residueOrbitLabel]
-    rw [if_neg hx_ne]
+    rw [ite_eq_right hx_ne]
     rw [show (((Real.sqrt (r : ℝ))⁻¹ •
         ∑ k : Fin r, residueOrbitLiftVec u (cycleEigenstateVec r k)) :
           HilbertVector (residueRegister N)).ofLp x =

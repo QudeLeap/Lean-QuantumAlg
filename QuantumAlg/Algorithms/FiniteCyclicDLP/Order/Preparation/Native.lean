@@ -16,7 +16,7 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
 # Endpoint-width native range preparation
 
 The semantic intrinsic circuit is padded only by an untouched high prefix to
-the reviewed Fourier register width.  Padding emits no event and preserves the
+the Fourier register width `width P`.  Padding emits no event and preserves the
 literal native schedule, so the same circuit supplies both execution and proof.
 -/
 
@@ -49,8 +49,7 @@ public lemma order_le_intrinsicCapacity {N : Nat}
           rcases Finset.mem_image.mp member with ⟨index, -, rfl⟩
           exact Intrinsic.ell_lt_width expansion index)).le
 
-/-- The intrinsic active register is a suffix of the reviewed exponent
-register. -/
+/-- The intrinsic active-register width is bounded by the exponent-register width. -/
 public lemma intrinsicWidth_le (P : KnownOrderProblem G)
     (expansion : OrderExpansion P.order) :
     Intrinsic.width expansion ≤ width P := by
@@ -322,11 +321,11 @@ private lemma intrinsicGapStage_single_count (oracles : OracleModel)
         (if gap.val = 0 then 1 else 4) +
           4 * OrderPreparation.gapWidth expansion gap := by
   by_cases first : gap.val = 0
-  · simp only [Intrinsic.gapStage, if_pos first,
+  · simp only [Intrinsic.gapStage, ite_eq_left first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicInitialRotation_single_count,
       intrinsicGapHadamards_single_count]
-  · simp only [Intrinsic.gapStage, if_neg first,
+  · simp only [Intrinsic.gapStage, ite_eq_right first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicControlledRotation_single_count,
       intrinsicGapHadamards_single_count]
@@ -339,11 +338,11 @@ private lemma intrinsicGapStage_cnot_count (oracles : OracleModel)
         (if gap.val = 0 then 0 else 2) +
           OrderPreparation.gapWidth expansion gap := by
   by_cases first : gap.val = 0
-  · simp only [Intrinsic.gapStage, if_pos first,
+  · simp only [Intrinsic.gapStage, ite_eq_left first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicInitialRotation_cnot_count,
       intrinsicGapHadamards_cnot_count]
-  · simp only [Intrinsic.gapStage, if_neg first,
+  · simp only [Intrinsic.gapStage, ite_eq_right first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicControlledRotation_cnot_count,
       intrinsicGapHadamards_cnot_count]
@@ -354,11 +353,11 @@ private lemma intrinsicGapStage_unit_depth (oracles : OracleModel)
       (if gap.val = 0 then 1 else 5) +
         3 * OrderPreparation.gapWidth expansion gap := by
   by_cases first : gap.val = 0
-  · simp only [Intrinsic.gapStage, if_pos first,
+  · simp only [Intrinsic.gapStage, ite_eq_left first,
       UnitaryCircuit.evaluatedEventDepth_seq]
     rw [intrinsicInitialRotation_unit_depth,
       intrinsicGapHadamards_unit_depth]
-  · simp only [Intrinsic.gapStage, if_neg first,
+  · simp only [Intrinsic.gapStage, ite_eq_right first,
       UnitaryCircuit.evaluatedEventDepth_seq]
     rw [intrinsicControlledRotation_unit_depth,
       intrinsicGapHadamards_unit_depth]
@@ -443,11 +442,11 @@ private lemma intrinsicGapStage_toffoli_count (oracles : OracleModel)
       (model := .quantum AlgorithmGate.model oracles) (.gate .toffoli)
       (Intrinsic.gapStage oracles expansion gap).eventCost = 0 := by
   by_cases first : gap.val = 0
-  · simp only [Intrinsic.gapStage, if_pos first,
+  · simp only [Intrinsic.gapStage, ite_eq_left first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicInitialRotation_toffoli_count,
       intrinsicGapHadamards_toffoli_count]
-  · simp only [Intrinsic.gapStage, if_neg first,
+  · simp only [Intrinsic.gapStage, ite_eq_right first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicControlledRotation_toffoli_count,
       intrinsicGapHadamards_toffoli_count]
@@ -529,11 +528,11 @@ private lemma intrinsicGapStage_oracle_count (oracles : OracleModel)
       (model := .quantum AlgorithmGate.model oracles) (.oracle query)
       (Intrinsic.gapStage oracles expansion gap).eventCost = 0 := by
   by_cases first : gap.val = 0
-  · simp only [Intrinsic.gapStage, if_pos first,
+  · simp only [Intrinsic.gapStage, ite_eq_left first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicInitialRotation_oracle_count,
       intrinsicGapHadamards_oracle_count]
-  · simp only [Intrinsic.gapStage, if_neg first,
+  · simp only [Intrinsic.gapStage, ite_eq_right first,
       UnitaryCircuit.seq_eventCost, ResourcePool.count_add]
     rw [intrinsicControlledRotation_oracle_count,
       intrinsicGapHadamards_oracle_count]

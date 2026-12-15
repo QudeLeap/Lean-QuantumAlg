@@ -35,11 +35,11 @@ noncomputable section
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
-variable {model : ExecutionModel} [BitWord.Selected model] {width : Nat}
+variable {model : ExecutionModel} [BitWord.Selected model] {width baseCount : Nat}
 
 /-- A typed Store boundary for the exact unchanged callback projection. -/
 def callbackStore {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width) (spec : ModulusSpec width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)
@@ -50,7 +50,7 @@ def callbackStore {outer inner : RuntimeCtx model.kind}
 
 /-- The typed boundary is precisely the Store returned by the actual callback. -/
 lemma callbackStore_eq_callbackRecord {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width) (spec : ModulusSpec width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)
@@ -116,7 +116,8 @@ private lemma each_transported_write_avoids_scratch
 omit [BitWord.Selected model] in
 /-- All six table-output keys avoid any input backed by one of the real scratch cells. -/
 private lemma outputFree_scratch {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width) (lift : Transport outer inner)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1)))
+    (lift : Transport outer inner)
     {scratchShape observedShape : CShape}
     (scratch : CWriteRef inner scratchShape) (observed : CInputRef inner observedShape)
     (sameKeys : observed.storageKeys =
@@ -195,20 +196,20 @@ private lemma twoUnpackStore_canonical_coordinates
 /-- The exact Store returned by paid native subtraction and paired-base preparation. -/
 private def paidPairedStore {inner : RuntimeCtx model.kind}
     (environment : model.Environment)
-    (frame : WindowTables.Outer.Frame inner width) (spec : ModulusSpec width)
+    (frame : WindowTables.Outer.Frame inner width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (firstX firstY secondX targetY zeroInput : CInputRef inner (.unsignedWord width))
     (signedY : CWriteRef inner (.unsignedWord width))
     (before : Store inner × model.HiddenState) : Store inner :=
   let after := (Field.Native.subIntoWordStep
     (model := model)
     (environment := environment) spec zeroInput targetY signedY before.1).1
-  (frame.pairedBasesRecord spec firstX firstY secondX
+  (frame.pairedFamiliesRecord spec firstX firstY secondX
     (.storage signedY.toCStorageRef) environment (after, before.2)).1.1
 
 /-- The named Store is exactly the actual paid record's Store projection. -/
 private lemma paidPairedStore_eq {inner : RuntimeCtx model.kind}
     (environment : model.Environment)
-    (frame : WindowTables.Outer.Frame inner width) (spec : ModulusSpec width)
+    (frame : WindowTables.Outer.Frame inner width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (firstX firstY secondX targetY zeroInput : CInputRef inner (.unsignedWord width))
     (signedY : CWriteRef inner (.unsignedWord width))
     (before : Store inner × model.HiddenState) :
@@ -217,15 +218,15 @@ private lemma paidPairedStore_eq {inner : RuntimeCtx model.kind}
       let after := (Field.Native.subIntoWordStep
         (model := model)
         (environment := environment) spec zeroInput targetY signedY before.1).1
-      (frame.pairedBasesRecord spec firstX firstY secondX
+      (frame.pairedFamiliesRecord spec firstX firstY secondX
         (.storage signedY.toCStorageRef) environment (after, before.2)).1.1 := by
   rfl
 
-/-- The accepted paid signed-Y theorem as one named same-Store row predicate. -/
+/-- Paid signed-Y preparation determines the row predicate in the same Store. -/
 private lemma pairedRows_after_paid_signed_y
     {inner : RuntimeCtx model.kind}
     (environment : model.Environment)
-    (frame : WindowTables.Outer.Frame inner width) (curve : CurveSpec width)
+    (frame : WindowTables.Outer.Frame inner width (2 * (baseCount + 1))) (curve : CurveSpec width)
     (firstX firstY secondX targetY zeroInput : CInputRef inner (.unsignedWord width))
     (signedY : CWriteRef inner (.unsignedWord width))
     (before : Store inner × model.HiddenState)
@@ -271,7 +272,7 @@ private lemma pairedRows_after_paid_signed_y
 
 /-- The callback's returned Store is the paid tail on its actual unpacked Store. -/
 private lemma callbackStore_eq_paidPairedStore {outer inner : RuntimeCtx model.kind}
-    (frame : Frame outer width) (spec : ModulusSpec width)
+    (frame : Frame outer width (2 * (baseCount + 1))) (spec : ModulusSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)
@@ -289,7 +290,7 @@ attribute [local irreducible] paidPairedStore callbackStore callbackRecord
 
 omit [BitWord.Selected model] in
 private lemma scratch_free {outer inner : RuntimeCtx model.kind}
-    (frame : Frame outer width) (cells : Cells inner (scratchShapes width))
+    (frame : Frame outer width (2 * (baseCount + 1))) (cells : Cells inner (scratchShapes width))
     (distinct : cells.Distinct) (lift : Transport outer inner)
     (separated : cells.TransportSeparated lift) :
     let scratch := scratchOfCells cells
@@ -346,7 +347,7 @@ private lemma scratch_free {outer inner : RuntimeCtx model.kind}
 
 /-- Both paid row families are in the Store returned by this exact callback. -/
 lemma callback_rows_of_post_init_source {outer inner : RuntimeCtx model.kind}
-    (frame : WindowTables.Outer.Frame outer width) (curve : CurveSpec width)
+    (frame : WindowTables.Outer.Frame outer width (2 * (baseCount + 1))) (curve : CurveSpec width)
     (base target : CInputRef outer (PointShape width))
     (cells : Cells inner (scratchShapes width)) (distinct : cells.Distinct)
     (lift : Transport outer inner) (separated : cells.TransportSeparated lift)

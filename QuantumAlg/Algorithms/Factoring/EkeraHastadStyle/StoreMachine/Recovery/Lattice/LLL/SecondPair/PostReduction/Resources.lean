@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.SecondPair.Prefix.Resources
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.SecondPair.PostReduction
@@ -45,7 +46,9 @@ lemma postReductionInto_events (refs : Refs ctx width)
     (path : (postReductionInto (model := model) refs).Path) :
     (postReductionInto (model := model) refs).eventTrace path =
       postReductionTrace (model := model) width
-      path.2.1.1.1.2.1.toBool path.2.1.2.1.2.1.1.toBool path.2.1.2.2.2.2.1.toBool := by
+      (RoundedDiv.bodyMagnitudeNegative refs.machine.division31 path.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.machine.division31 path.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.machine.division31 path.2.1) := by
   change _ ++ (_ ++ _) = _
   rw [LatticeDotRefresh.refreshInto_events, RoundedDiv.body_events,
     LatticeArithmetic.pointReduce_events]
@@ -56,7 +59,9 @@ lemma postReductionInto_resourcePool (refs : Refs ctx width)
     (path : (postReductionInto (model := model) refs).Path) :
     (postReductionInto (model := model) refs).resourcePool path =
       ResourcePool.ofList (postReductionTrace (model := model) width
-      path.2.1.1.1.2.1.toBool path.2.1.2.1.2.1.1.toBool path.2.1.2.2.2.2.1.toBool) := by
+      (RoundedDiv.bodyMagnitudeNegative refs.machine.division31 path.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.machine.division31 path.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.machine.division31 path.2.1)) := by
   change ResourcePool.ofList ((postReductionInto (model := model) refs).eventTrace path) = _
   rw [postReductionInto_events]
 

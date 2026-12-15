@@ -30,7 +30,7 @@ lemma source_outcomePMF_eq_selected {N : Nat} (input : Input N)
         (parameterUnit parameter) (parameterTarget parameter)) = selectedOutcomePMF parameter := by
   let : NeZero N := ⟨Nat.ne_of_gt input.modulus_pos⟩
   unfold selectedOutcomePMF
-  rw [dif_pos (show 1 < N ∧ N < 2 ^ arithmeticBits N from
+  rw [dite_eq_left (show 1 < N ∧ N < 2 ^ arithmeticBits N from
     ⟨input.modulus_gt_one, modulus_lt_arithmeticCapacity N⟩)]
   apply PMF.ext
   intro outcome

@@ -26,6 +26,13 @@ making any claim about the implementation there. Its choice uses only the
 injectivity of affine encoding and cancellation in the elliptic-curve group.
 -/
 
+namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAddition
+
+/-- Every native gate contributes its literal list node and the actual execution is placed once. -/
+public def codeSizeLimit (fieldWidth : Nat) : Nat := 2 * circuitDepthBound fieldWidth + 3
+
+end QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAddition
+
 namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAddition.Execution
 noncomputable section
 
@@ -129,6 +136,7 @@ public def valid (Q : AffinePoint E)
     circuitDepthBound params.width • ResourcePool.singleton (model := model) (.gate .cnot)
   resident := QuantumAlg.Execution.SuppliedQubits.space (logicalQubitCount params.width)
   auxiliary := QuantumAlg.Execution.SuppliedQubits.space (auxiliaryQubitCount params.width)
+  codeSize := codeSizeLimit params.width
 
 end
 end QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAddition.Execution

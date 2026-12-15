@@ -7,15 +7,15 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Semantics
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.ParityVector
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row
 
 /-!
 # Actual runtime row parity and stored physical feedback
 
 The fixed row traversal reads each real table word, pays every AND/XOR and
-then branches on the actual parity cells. The physical phase template uses
-that same stored mask. A single supplied temporary classical bit is reused
-by all columns and all rows, without adding any quantum system.
+then reads the actual parity cells. The native phase uses that same stored mask.
+A single supplied temporary classical bit is reused by all columns and rows.
 -/
 
 namespace QuantumAlg.EncodedBit.WindowLookup.RuntimeRow
@@ -52,9 +52,94 @@ def rowCircuit (physical : QubitLayout encoding.width)
     (outside : ∀ index, selector.wire ≠ (target.bit index).wire) (height : Nat) :
     Circuit (.quantum AlgorithmGate.model oracles BitWord.model services) ctx ctx false :=
   (rowProgram measured parity temporary table (List.ofFn fun index : Fin columns => index)).seq
-    (.branch (MaskParity.rowInput parity) fun stored => SelectorFrame.placedCircuit
-      physical sameWires (wordMaskParityPhaseProgram physical oracles target distinct
-        selector outside (MaskParity.storedConstant stored) height))
+    (RuntimeTable.ParityVector.code (MaskParity.rowInput parity) target distinct selector outside
+      physical sameWires height)
+
+section
+
+variable (physical : QubitLayout encoding.width)
+  (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
+  (measured : CInputRef ctx (.bits wordWidth)) (parity : Fin columns → CWriteRef ctx .bit)
+  (temporary : CWriteRef ctx .bit)
+  (table : Fin columns → CInputRef ctx (.unsignedWord wordWidth)) (target : Word encoding columns)
+  (distinct : Function.Injective (fun index => (target.bit index).wire))
+  (selector : EncodedBit encoding)
+  (outside : ∀ index, selector.wire ≠ (target.bit index).wire) (height : Nat)
+
+private def parityPath (path : (rowCircuit (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table
+    target distinct selector outside height).Path) :
+    (rowProgram (oracles := oracles) (services := services) measured parity temporary table
+      (List.ofFn fun index : Fin columns => index)).Path := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  exact path.1
+
+/-- Every branch path determines one bounded parity word for the complete native phase. -/
+def phaseWord (path : (rowCircuit (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table
+    target distinct selector outside height).Path) : Fin (2 ^ columns) := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  exact RuntimeTable.ParityVector.pathWord (MaskParity.rowInput parity)
+    target distinct selector outside
+    physical sameWires height path.2
+
+private abbrev placedPhase (path : (rowCircuit (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table
+    target distinct selector outside height).Path) :
+    UnitaryCircuit AlgorithmGate.model oracles ctx.quantumLayout :=
+  unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
+    (wordMaskParityPhaseProgram physical oracles target distinct selector outside
+      (phaseWord (oracles := oracles) (services := services)
+        physical sameWires measured parity temporary table
+        target distinct selector outside height path)
+      height)
+
+/-- Paid row events precede exactly the original phase selected along the same path. -/
+lemma rowCircuit_eventTrace (path : (rowCircuit (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table
+    target distinct selector outside height).Path) :
+    (rowCircuit (oracles := oracles) (services := services)
+      physical sameWires measured parity temporary table target distinct selector outside
+      height).eventTrace path =
+      ((rowProgram (oracles := oracles) (services := services) measured parity temporary table
+        (List.ofFn fun index : Fin columns => index)).eventTrace (parityPath
+          physical sameWires measured parity temporary table
+          target distinct selector outside height path)) ++
+      (placedPhase (oracles := oracles) (services := services)
+        physical sameWires measured parity temporary table target distinct selector outside height
+        path).eventTrace BitWord.model services := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  change _ ++ (RuntimeTable.ParityVector.code (MaskParity.rowInput parity)
+    target distinct selector outside
+    physical sameWires height).eventTrace path.2 = _
+  rw [RuntimeTable.ParityVector.eventTrace_original,
+    RuntimeTable.ParityVector.nativeArm, unitaryOfEqualWires_trace]
+  rfl
+
+/-- The original phase dependency expression follows all paid parity instructions. -/
+lemma rowCircuit_eventDepth (path : (rowCircuit (oracles := oracles) (services := services)
+    physical sameWires measured parity temporary table
+    target distinct selector outside height).Path) :
+    (rowCircuit (oracles := oracles) (services := services)
+      physical sameWires measured parity temporary table target distinct selector outside
+      height).eventDepth path =
+      DepthExpr.seq ((rowProgram (oracles := oracles) (services := services)
+        measured parity temporary table
+        (List.ofFn fun index : Fin columns => index)).eventDepth (parityPath
+          physical sameWires measured parity temporary table
+          target distinct selector outside height path))
+      ((placedPhase (oracles := oracles) (services := services)
+        physical sameWires measured parity temporary table target distinct selector outside height
+        path).eventDepth BitWord.model services) := by
+  dsimp only [rowCircuit, Circuit.Path] at path
+  change DepthExpr.seq _ ((RuntimeTable.ParityVector.code (MaskParity.rowInput parity)
+    target distinct selector outside
+    physical sameWires height).eventDepth path.2) = _
+  rw [RuntimeTable.ParityVector.eventDepth_original,
+    RuntimeTable.ParityVector.nativeArm, unitaryOfEqualWires_depth]
+  rfl
+
+end
 
 /-- The actual chronological row record retains every native AND/XOR outcome. -/
 def rowRecord (measured : CInputRef ctx (.bits wordWidth))
@@ -96,7 +181,7 @@ lemma rowProgram_execute (measured : CInputRef ctx (.bits wordWidth))
         (RuntimeParity.program_execute _ _ _ environment)
         (fun reference history _ current => ih reference current) Reference state
 
-/-- The final branch value is read after all actual runtime table parity writes. -/
+/-- The final phase reads the actual values retained by the paid runtime row. -/
 def rowCircuitRecord (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
     (measured : CInputRef ctx (.bits wordWidth))
@@ -111,7 +196,10 @@ def rowCircuitRecord (physical : QubitLayout encoding.width)
         height).Path :=
   let computed := rowRecord (oracles := oracles) (services := services)
     measured parity temporary table (List.ofFn fun index : Fin columns => index) store
-  (computed.1, (computed.2, ⟨computed.1.read (MaskParity.rowInput parity), ()⟩))
+  let phase := RuntimeTable.ParityVector.record (oracles := oracles) (services := services)
+    (MaskParity.rowInput parity) target distinct selector outside
+    physical sameWires height computed.1
+  (computed.1, (computed.2, phase.2))
 
 /-- Paid parity and physical feedback use the same returned Store and complete branch path. -/
 lemma rowCircuit_execute (physical : QubitLayout encoding.width)
@@ -140,12 +228,17 @@ lemma rowCircuit_execute (physical : QubitLayout encoding.width)
           physical sameWires measured parity temporary table target distinct selector outside
             height entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
+  have phase {TailHistory : Type} [Fintype TailHistory]
+      (before : State ctx Reference (services.HiddenState × TailHistory)) :=
+    RuntimeTable.ParityVector.execute_original (MaskParity.rowInput parity)
+      target distinct selector outside physical sameWires height environment Reference before
+  unfold Circuit.ExecutesStoreUnitaryRecord at phase
   unfold rowCircuit
-  simp only [SelectorFrame.placedCircuit]
-  rw [Circuit.execute_seq, rowProgram_execute, Circuit.selectedUnitary_execute,
-    ExecutionState.applyUnitary_mapClassical]
+  rw [Circuit.execute_seq, rowProgram_execute, phase, ExecutionState.applyUnitary_mapClassical]
   simp only [State.mapHistory, ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+  refine ExecutionState.executionState_mapClassical_congr _ ?_
+  funext entry
+  simp only [rowCircuitRecord, RuntimeTable.ParityVector.record_store]
 
 end
 

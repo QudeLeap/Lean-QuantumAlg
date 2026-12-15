@@ -183,7 +183,7 @@ private lemma rounds_vector_reference (P : KnownOrderProblem G) (count : Nat)
           then (1 : ℂ) else 0) =
       if observedVector P count (store.read (samplesInput P count)) = outcomes then 1 else 0 := by
     by_cases equal : observedVector P count (store.read (samplesInput P count)) = outcomes
-    · rw [if_pos equal]
+    · rw [ite_eq_left equal]
       apply Finset.prod_eq_one
       intro index _
       have coordinate := congrArg
@@ -191,8 +191,8 @@ private lemma rounds_vector_reference (P : KnownOrderProblem G) (count : Nat)
           vector.get index) equal
       have same : observedOutcome P (store.read (sampleInput P index)) = outcomes.get index := by
         simpa only [observedVector, List.Vector.get_ofFn, samplesInput_get] using coordinate
-      exact if_pos same
-    · rw [if_neg equal]
+      exact ite_eq_left same
+    · rw [ite_eq_right equal]
       have different : ∃ index : Fin count,
           observedOutcome P (store.read (sampleInput P index)) ≠ outcomes.get index := by
         by_contra allSame
@@ -204,7 +204,7 @@ private lemma rounds_vector_reference (P : KnownOrderProblem G) (count : Nat)
           exact allSame ⟨index, different⟩
         simpa only [observedVector, List.Vector.get_ofFn, samplesInput_get] using same
       obtain ⟨index, different⟩ := different
-      exact Finset.prod_eq_zero (Finset.mem_univ index) (if_neg different)
+      exact Finset.prod_eq_zero (Finset.mem_univ index) (ite_eq_right different)
   simp only [observation] at actual
   refine actual.trans ?_
   apply congrArg (fun coefficient : ℂ =>

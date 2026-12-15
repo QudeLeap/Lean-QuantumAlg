@@ -54,7 +54,7 @@ lemma emitAt_fork (higher lower : ListPriority.Tree (Fin count)) (enabled : Bool
   cases enabled <;> cases zero : zeroPredicate (frame.subword higher.leaves) state
   all_goals
     simp only [emitAt, Bool.false_and, Bool.true_and,
-      Bool.not_false, Bool.not_true, Bool.false_eq_true, if_false, if_true,
+      Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false, ite_true,
       ListPriority.Tree.first_fork, ← frame.subwordZero_eq_allZero, zero]
 
 /-- Every strictly future supplied prefix starts in its original zero value. -/

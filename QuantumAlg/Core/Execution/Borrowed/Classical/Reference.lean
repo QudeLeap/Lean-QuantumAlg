@@ -6,6 +6,9 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Quantum.Query.Word.Instruction
+import all QuantumAlg.Core.Execution.Quantum.Gate.Instruction
+import all QuantumAlg.Core.Execution.Reference.Weighted
 import all QuantumAlg.Core.Execution.Borrowed.Empty
 import all QuantumAlg.Core.Execution.Measurement.Reference
 import all QuantumAlg.Core.Execution.Borrowed.Classical
@@ -87,6 +90,64 @@ lemma borrowedRestored_unitary_classicalReference {ctx : RuntimeCtx .quantum}
         (1 : UnitaryOperator Reference))]
   exact DensityOperator.localUnitary_reference_entry (program.matrix environment.quantum) _
     refLeft refRight
+
+/-- An operand-selected gate restores all borrowed classical-reference blocks. -/
+lemma borrowedRestored_operandGate_classicalReference {ctx : RuntimeCtx .quantum}
+    {leftToken : Type} {numeratorWidth denominatorWidth : Nat}
+    (noQuantum : ctx.borrowedQuantumWires = []) {Reference : Register}
+    {H : Type} [Fintype H]
+    (application : gates.Operands ctx leftToken numeratorWidth denominatorWidth)
+    (state : State ctx Reference (classicalOracles.HiddenState × H)) :
+    (Circuit.operandGate (allowAllocation := allowAllocation) (operations := operations)
+      (classicalOracles := classicalOracles) (oracles := oracles) application).BorrowedRestored
+      Reference state
+      ((Circuit.operandGate (allowAllocation := allowAllocation) (operations := operations)
+        (classicalOracles := classicalOracles) application).execute
+          environment Reference state) := by
+  rw [BorrowedRestored, observeBorrowedAfter_sameContext, execute_operandGate]
+  apply ExecutionState.ext
+  intro value
+  apply DensityOperator.ext
+  ext row column
+  rcases row with ⟨left, refLeft⟩
+  rcases column with ⟨right, refRight⟩
+  rw [observeBorrowed_noQuantum_entry noQuantum, observeBorrowed_noQuantum_entry noQuantum,
+    ExecutionState.mapClassical_block_referenceFiberSum,
+    ExecutionState.mapClassical_block_referenceFiberSum]
+  unfold GateModel.Operands.execute
+  rw [ExecutionState.referenceFiberSum_mapClassical]
+  exact ExecutionState.referenceFiberSum_applyLocalUnitary state
+    (fun record => application.localOperator record.1)
+    (fun record => if record.1.readBorrowedClassical = value then 1 else 0) refLeft refRight
+
+/-- A stored-word query restores all borrowed classical-reference blocks. -/
+lemma borrowedRestored_wordQuery_classicalReference {ctx : RuntimeCtx .quantum}
+    {tokenWidth arity : Nat}
+    (noQuantum : ctx.borrowedQuantumWires = []) {Reference : Register}
+    {H : Type} [Fintype H]
+    (application : oracles.WordQuery ctx tokenWidth arity)
+    (state : State ctx Reference (classicalOracles.HiddenState × H)) :
+    (Circuit.wordQuery (allowAllocation := allowAllocation) (operations := operations)
+      (classicalOracles := classicalOracles) (oracles := oracles) application).BorrowedRestored
+      Reference state
+      ((Circuit.wordQuery (allowAllocation := allowAllocation) (operations := operations)
+        (classicalOracles := classicalOracles) application).execute
+          environment Reference state) := by
+  rw [BorrowedRestored, observeBorrowedAfter_sameContext, execute_wordQuery]
+  apply ExecutionState.ext
+  intro value
+  apply DensityOperator.ext
+  ext row column
+  rcases row with ⟨left, refLeft⟩
+  rcases column with ⟨right, refRight⟩
+  rw [observeBorrowed_noQuantum_entry noQuantum, observeBorrowed_noQuantum_entry noQuantum,
+    ExecutionState.mapClassical_block_referenceFiberSum,
+    ExecutionState.mapClassical_block_referenceFiberSum]
+  unfold OracleModel.WordQuery.execute
+  rw [ExecutionState.referenceFiberSum_mapClassical]
+  exact ExecutionState.referenceFiberSum_applyLocalUnitary state
+    (fun record => application.localOperator environment record.1)
+    (fun record => if record.1.readBorrowedClassical = value then 1 else 0) refLeft refRight
 
 /-- Actual Z measurement preserves every borrowed classical-reference correlation. -/
 lemma borrowedRestored_measureZ_classicalReference {ctx : RuntimeCtx .quantum}

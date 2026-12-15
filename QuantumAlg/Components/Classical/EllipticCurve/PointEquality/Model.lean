@@ -11,10 +11,10 @@ import all QuantumAlg.Components.Classical.Model.BitWord.Selection
 import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
-# Original complete nominal point equality
+# Complete nominal point equality
 
-This pure comparison includes the infinity tag and both raw coordinate words.
-Its declarations retain their original full names and proof bodies.
+This mathematical comparison includes the infinity tag and both raw
+coordinate words.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.EllipticCurve.PointEquality

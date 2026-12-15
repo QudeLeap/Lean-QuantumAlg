@@ -48,9 +48,9 @@ lemma coefficientStep_address_toNat (width : Nat) (positive : 1 ≤ width) (desh
   change (sourceValue width positive .shift state).toNat = state.1.shift.toNat at shift
   rw [coefficientStep_address, zero]
   cases deshift with
-  | false => simpa only [Bool.false_eq_true, if_false, BitVec.add_zero] using coefficient
+  | false => simpa only [Bool.false_eq_true, ite_false, BitVec.add_zero] using coefficient
   | true =>
-      simp only [if_true, BitVec.zero_xor] at enabled ⊢
+      simp only [ite_true, BitVec.zero_xor] at enabled ⊢
       have constant := coefficientConstant_toNat width positive
       have first : (coefficientConstant width - sourceValue width positive .divisor state).toNat =
           width + 3 - 1 - state.1.divisorLength.toNat := by

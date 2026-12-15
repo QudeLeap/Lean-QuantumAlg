@@ -41,12 +41,9 @@ private lemma when_resident (success : CWriteRef ctx .bit) (body : Circuit model
     (bound : ∀ path, body.peakResidentSpace path ≤ budget)
     (path : (whenSuccessful success body).Path) :
     (whenSuccessful success body).peakResidentSpace path ≤ budget := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact (SpacePool.max_zero _).le.trans entry
-      · exact bound path
+  cases path with
+  | inl selected => exact bound selected
+  | inr _ => exact (SpacePool.max_zero _).le.trans entry
 
 omit [BitWord.Selected model] in
 private lemma serial_resident (first second : Circuit model ctx ctx)
@@ -63,12 +60,9 @@ private lemma when_auxiliary (success : CWriteRef ctx .bit) (body : Circuit mode
     (bound : ∀ path, body.peakAuxiliarySpace path ≤ budget)
     (path : (whenSuccessful success body).Path) :
     (whenSuccessful success body).peakAuxiliarySpace path ≤ budget := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact (SpacePool.max_zero _).le.trans entry
-      · exact bound path
+  cases path with
+  | inl selected => exact bound selected
+  | inr _ => exact (SpacePool.max_zero _).le.trans entry
 
 omit [BitWord.Selected model] in
 private lemma serial_auxiliary (first second : Circuit model ctx ctx)

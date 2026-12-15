@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.SecondPair.Prefix
 
 /-!
@@ -70,7 +71,9 @@ lemma secondPairPrefixInto_events (refs : Refs ctx width)
     (path : (secondPairPrefixInto (model := model) refs).Path) :
     (secondPairPrefixInto (model := model) refs).eventTrace path =
       secondPairPrefixTrace (model := model) width
-      path.2.1.1.1.2.1.toBool path.2.1.2.1.2.1.1.toBool path.2.1.2.2.2.2.1.toBool := by
+      (RoundedDiv.bodyMagnitudeNegative refs.division32 path.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.division32 path.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.division32 path.2.1) := by
   change (_ ++ (_ ++ _)) ++ (_ ++ _) = _
   rw [LatticeDotRefresh.refreshInto_events, LatticeDotRefresh.refreshInto_events,
     LatticeSecondReductionInputs.secondReductionInputsInto_events,
@@ -82,7 +85,9 @@ lemma secondPairPrefixInto_resourcePool (refs : Refs ctx width)
     (path : (secondPairPrefixInto (model := model) refs).Path) :
     (secondPairPrefixInto (model := model) refs).resourcePool path =
       ResourcePool.ofList (secondPairPrefixTrace (model := model) width
-      path.2.1.1.1.2.1.toBool path.2.1.2.1.2.1.1.toBool path.2.1.2.2.2.2.1.toBool) := by
+      (RoundedDiv.bodyMagnitudeNegative refs.division32 path.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.division32 path.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.division32 path.2.1)) := by
   change ResourcePool.ofList ((secondPairPrefixInto (model := model) refs).eventTrace path) = _
   rw [secondPairPrefixInto_events]
 

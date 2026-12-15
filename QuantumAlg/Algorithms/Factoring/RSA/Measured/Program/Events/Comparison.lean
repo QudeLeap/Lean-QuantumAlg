@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Budget
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Resources.Comparison
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events.General
 

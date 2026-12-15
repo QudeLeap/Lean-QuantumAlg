@@ -7,6 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Packed
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Readout
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Core.Execution.Measurement.Cells.Frame
 import all QuantumAlg.Core.Execution.Store.Read
 
@@ -22,6 +25,8 @@ separation; it is not an added endpoint input-state assumption.
 -/
 
 namespace QuantumAlg.ShortDLP.CompiledMAU.RuntimeRound
+
+open Fixed
 
 noncomputable section
 
@@ -47,14 +52,16 @@ lemma shortDLP_runtimePacked_read_preserved {shape : CShape} (input : CInputRef 
     exact cellsSeparate index
       ((shortDLP_runtimeReadout_key m ell width sameWires cells index) ▸ member)
   exact (Store.read_applyOp_of_not_mem_storageKeys
-    (Circuit.writeMeasurementPath (gates := AlgorithmGate.model) (oracles := .empty)
+    (Circuit.writeMeasurementPath (allowAllocation := true) (gates := AlgorithmGate.model)
+      (oracles := .empty)
       (operations := BitWord.model) (classicalOracles := .empty)
       (readouts m ell width sameWires cells) store
-      (Circuit.measurementBasisPath (gates := AlgorithmGate.model) (oracles := .empty)
+      (Circuit.measurementBasisPath (allowAllocation := true) (gates := AlgorithmGate.model)
+        (oracles := .empty)
         (operations := BitWord.model) (classicalOracles := .empty)
         (readouts m ell width sameWires cells) basis))
     (packing m ell width cells result) input resultSeparate).trans
-    (Circuit.writeMeasurementPath_read_input
+    (Circuit.writeMeasurementPath_read_input (allowAllocation := true)
       (gates := AlgorithmGate.model) (oracles := .empty)
       (operations := BitWord.model) (classicalOracles := .empty)
       (readouts m ell width sameWires cells) input separate store _)

@@ -119,6 +119,8 @@ private lemma row_body_success
     · have bit : (completed.read (.storage parity.toCStorageRef)).toBool = true :=
         Bool.eq_true_of_not_eq_false (mt parityZero.mp zero)
       simp only [bit, Bool.not_true, zero, decide_false]
+  dsimp only [validationRowBodyStep, Circuit.sequenceStoreRecord]
+  rw [validationParityCheckStep_store]
   change ((decisionChoiceStep true success (completed.read (.storage parity.toCStorageRef))
     completed).1.read (.storage success.toCStorageRef)).toBool = _
   rw [choice_success, successSame, test]
@@ -134,6 +136,7 @@ private lemma row_body_read
     (validationRowBodyStep input candidate success parity product row store).1.read other =
       store.read other := by
   dsimp only [validationRowBodyStep, Circuit.sequenceStoreRecord]
+  rw [validationParityCheckStep_store]
   refine (choice_read success _ _ other successFree).trans ?_
   refine (gf2ValidationColumns_read_other input candidate parity product row width id _
     other parityFree productFree).trans ?_

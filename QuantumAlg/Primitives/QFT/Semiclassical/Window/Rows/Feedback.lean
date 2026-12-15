@@ -59,8 +59,8 @@ lemma window_feedbackKraus_source_entry (ports : Ports ctx totalBits active)
           Partner.zeroBits active ∧
         (referenceBankCoordinates ports.wires ports.qubits Reference row).2 =
           (referenceBankCoordinates ports.wires ports.qubits Reference column).2
-  · simp only [if_pos selected]
-  · simp only [if_neg selected, zero_mul]
+  · simp only [ite_eq_left selected]
+  · simp only [ite_eq_right selected, zero_mul]
 
 /-- Actual native feedback and measured/reset recursion have precisely the source row matrix. -/
 lemma window_feedbackKraus_eq_source (ports : Ports ctx totalBits active)
@@ -91,9 +91,9 @@ lemma window_inverseCode_source_store_matrix (ports : Ports ctx totalBits active
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases written : outcomeStore active ports original outcome = stored
-  · simp only [if_pos written]
+  · simp only [ite_eq_left written]
     rw [window_feedbackKraus_eq_source]
-  · simp only [if_neg written]
+  · simp only [ite_eq_right written]
 
 end
 

@@ -6,49 +6,34 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.Factoring.ShorStyle.Specification
-public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
-public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Quantum
-public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
-public import QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Specification
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Solves
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Schedule
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Protocol
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Quantum
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Events
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Core.Base.Accounting.Context
+public import QuantumAlg.Components.GateModel.Algorithm
+public import QuantumAlg.Components.Classical.Model.BitWord
+public import QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.Reference
+public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Model
+public import QuantumAlg.Core.Algorithm.Problem
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.Reference
 
-/-!
-# Complete Shor factoring for arbitrary real failure targets
-
-One actual machine supplies original factoring success, every full joint
-output/reference fiber, borrowed restoration and all event, space and depth
-obligations. Initialization and every reused round belong to the same code.
-Unknown distinct primes are theorem-side data, never executable inputs.
--/
+/-! # The actual borrowed-modulus Shor execution and its final live frame -/
 
 namespace QuantumAlg.Factoring.ShorStyle.RealTarget
 
 noncomputable section
 
-open Canonical.DeclaredSource.Runtime
+/-- Fixed capacity and phase width declare the one ordinary native service. -/
+public abbrev executionModel (width : Nat) : ExecutionModel :=
+  .quantum AlgorithmGate.model (Canonical.DeclaredSource.model width (2 * width))
+    BitWord.model .empty
 
-/-- The full live output context at the real-target repetition count. -/
-public def post (N : Nat)
-    (η : Real) : RuntimeCtx .quantum :=
-  Machine.context pre pre_quantumWires N (Machine.RealTarget.repetitionCount N η)
+/-- Full live storage after the chronological attempts at the chosen capacity and target. -/
+@[expose] public def post (width : Nat) (η : Real) : RuntimeCtx .quantum :=
+  CapacityInput.finalContext width η
 
-/-- The actual source-calibrated execution initializes, samples, recovers, resets and packs once. -/
-public def algorithm (N : Nat) (input : Canonical.Input N)
-    (η : Real) :
-    Algorithm (ShorStyle.executionModel N) pre (post N η) (OutputShape N) :=
-  Machine.RealTarget.algorithm pre pre_quantumWires N input η
+/-- The actual capacity run consumes the original input and has just one final result pack. -/
+public def algorithm (width : Nat) (positive : 0 < width) (η : Real) :
+    Algorithm (executionModel width) (CapacityInput.pre width) (post width η)
+      (.option (.unsignedWord width)) :=
+  ⟨CapacityInput.run width positive η⟩
 
 end
 

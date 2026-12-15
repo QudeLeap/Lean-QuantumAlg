@@ -93,7 +93,7 @@ lemma p256_program_toffoli_count (signed coefficient : Bool) :
       (program 256 signed coefficient).eventCost = p256_phaseToffoli signed coefficient := by
   rw [program, GateSpec.programList_toffoli_count_eq_sum]
   cases signed <;> cases coefficient <;>
-    simp only [gates, signedGates, lowGates, nonzeroGates, Bool.false_eq_true, if_false, if_true,
+    simp only [gates, signedGates, lowGates, nonzeroGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, phase_toffoli_sum, divisor_toffoli_sum] <;> decide
 
 /-- Every retained-control conjunction has at least two controls and emits no CNOT. -/
@@ -102,7 +102,7 @@ lemma p256_program_cnot_count (signed coefficient : Bool) :
       (program 256 signed coefficient).eventCost = 0 := by
   rw [program, GateSpec.programList_cnot_count_eq_sum]
   cases signed <;> cases coefficient <;>
-    simp only [gates, signedGates, lowGates, nonzeroGates, Bool.false_eq_true, if_false, if_true,
+    simp only [gates, signedGates, lowGates, nonzeroGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, phase_cnot_sum, divisor_cnot_sum]
 
 /-- Exact single-qubit counts include all complete original negative phase and divisor masks. -/
@@ -111,7 +111,7 @@ lemma p256_program_singleQubit_count (signed coefficient : Bool) :
       (program 256 signed coefficient).eventCost = p256_phaseSingleQubit signed coefficient := by
   rw [program, GateSpec.programList_x_count_eq_sum]
   cases signed <;> cases coefficient <;>
-    simp only [gates, signedGates, lowGates, nonzeroGates, Bool.false_eq_true, if_false, if_true,
+    simp only [gates, signedGates, lowGates, nonzeroGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, phase_x_sum, divisor_x_sum] <;> decide
 
 /-- The true small native duration is its actual Toffolis plus its actual mask X instructions. -/

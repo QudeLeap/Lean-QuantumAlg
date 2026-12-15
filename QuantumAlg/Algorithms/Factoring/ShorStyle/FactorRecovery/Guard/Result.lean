@@ -38,7 +38,7 @@ private lemma guardChoice_read (source : Input N) (cells : Cells ctx N)
         (reduceStep (model := model) source cells output store).1.read (.storage
           output.toCStorageRef)
       else (store.applyOp (packOutputOp cells output)).read (.storage output.toCStorageRef) := by
-  simp only [guardChoiceStep]
+  rw [guardChoiceStep_store]
   cases store.read (activeRead cells) with
   | bit value => cases value <;> rfl
 
@@ -85,11 +85,11 @@ lemma checked_result (source : Input N) (cells : Cells ctx N)
     output.toCStorageRef) = _
   rw [guardChoice_read]
   by_cases active : (guarded.read (activeRead cells)).toBool = true
-  · rw [if_pos active, if_pos (activeIff.mp active)]
+  · rw [ite_eq_left active, ite_eq_left (activeIff.mp active)]
     exact reduce_result (model := model) source cells output guarded baseValue orderValue
       guardedBase guardedOrder
-  · rw [if_neg active, packOutput_result, if_neg active,
-      if_neg (fun accepted => active (activeIff.mpr accepted))]
+  · rw [ite_eq_right active, packOutput_result, ite_eq_right active,
+      ite_eq_right (fun accepted => active (activeIff.mpr accepted))]
 
 end
 

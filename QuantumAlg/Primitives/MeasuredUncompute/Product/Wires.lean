@@ -79,7 +79,7 @@ def permutation (wordWidth tailWidth : Nat) : Equiv.Perm (Fin (width wordWidth t
 /-- The first product input reads precisely the original trailing Work2 data port. -/
 lemma address_first (wordWidth tailWidth : Nat) (index : Fin wordWidth) :
     address wordWidth tailWidth index.val = wordWidth + 6 + index.val :=
-  if_pos index.isLt
+  ite_eq_left index.isLt
 
 /-- The second product input reads precisely the existing Y word after the shared frame. -/
 lemma address_second (wordWidth tailWidth : Nat) (index : Fin wordWidth) :
@@ -87,7 +87,7 @@ lemma address_second (wordWidth tailWidth : Nat) (index : Fin wordWidth) :
       2 * wordWidth + 6 + tailWidth + index.val := by
   have bound := index.isLt
   unfold address
-  rw [if_neg (by omega), if_pos (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_left (by omega)]
   omega
 
 /-- The accumulator uses the first n existing Work1 wires, leaving its three history bits intact. -/
@@ -95,7 +95,7 @@ lemma address_target (wordWidth tailWidth : Nat) (index : Fin wordWidth) :
     address wordWidth tailWidth (2 * wordWidth + index.val) = index.val := by
   have bound := index.isLt
   unfold address
-  rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega)]
   omega
 
 /-- The six retained padding bits keep their exact original positions between A and X. -/
@@ -103,7 +103,7 @@ lemma address_padding (wordWidth tailWidth : Nat) (index : Fin 6) :
     address wordWidth tailWidth (3 * wordWidth + index.val) = wordWidth + index.val := by
   have bound := index.isLt
   unfold address
-  rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega)]
   omega
 
 /-- Every small arithmetic field keeps its exact original position following Work2. -/
@@ -111,7 +111,7 @@ lemma address_tail (wordWidth tailWidth : Nat) (index : Fin tailWidth) :
     address wordWidth tailWidth (3 * wordWidth + 6 + index.val) =
       2 * wordWidth + 6 + index.val := by
   unfold address
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   omega
 
 end QuantumAlg.MeasuredUncompute.ProductWires

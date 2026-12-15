@@ -54,7 +54,7 @@ lemma preparationFinalize_eventTrace (refs : PreparationRefs ctx width)
     (preparationFinalize (model := model) refs).eventTrace path =
       [.classicalOperation (BitWord.selectedCoordinate (execution := model)
       (.wordResize (width + 1) width))] ++
-        negateEvents model width path.2.2.1.toBool := by
+        negateEvents model width (negateBranchZero path.2.2) := by
   change (BitWord.instruction (execution := model) refs.narrowOp).eventTrace path.1 ++
     (negateBody (model := model) (scaleRead refs.modulus) (scaleRead refs.right)
       (scaleRead refs.zero) refs.negationFlag refs.negatedRight).eventTrace path.2 = _
@@ -75,7 +75,7 @@ lemma preparationBody_eventTrace (spec : ModulusSpec width)
         ((scaleBodyEvents (model := model) width ++ scaleBodyEvents (model := model) width) ++
           ([.classicalOperation (BitWord.selectedCoordinate (execution := model)
       (.wordResize (width + 1) width))] ++
-            negateEvents model width path.2.2.2.2.1.toBool)) := by
+            negateEvents model width (negateBranchZero path.2.2.2.2))) := by
   change (((measuredDecodeInto (model := model) input refs.decoded).eventTrace path.1.1.1 ++
       (Word.Split.splitInto (model := model) refs.split).eventTrace path.1.1.2) ++
     ((ConstantWord.circuit (model := model) refs.modulusWide spec.modulus).eventTrace path.1.2.1 ++
@@ -108,9 +108,8 @@ lemma preparationScale_unitDepth (refs : PreparationRefs ctx width)
 lemma preparationFinalize_unitDepth (refs : PreparationRefs ctx width)
     (path : (preparationFinalize (model := model) refs).Path) :
     (preparationFinalize (model := model) refs).depth (fun _ => 1) path = 3 := by
-  rcases path with ⟨resizePath, testPath, value, branchPath⟩
-  cases value with
-  | bit bit => cases bit <;> rfl
+  rcases path with ⟨resizePath, testPath, branchPath⟩
+  cases branchPath <;> rfl
 
 /-- The original preparation bound includes the one actual finite-measurement packing operation. -/
 lemma preparationBody_unitDepth_le (spec : ModulusSpec width)

@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Candidate
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Semantics
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Complete records of actual pivot-record candidate construction
@@ -75,6 +76,44 @@ private lemma coefficient_execute (candidate : CWriteRef ctx (.unsignedWord widt
       · refine (idle_execute (model := model) Reference state).trans ?_
         exact ExecutionState.executionState_mapClassical_congr _ rfl
 
+/-- The fixed coefficient program retains its complete selected child path. -/
+def candidateCoefficientStep (candidate : CWriteRef ctx (.unsignedWord width))
+    (column : Fin width) (flag : CWriteRef ctx .bit) (store : Store ctx) :
+    Store ctx × (candidateCoefficient candidate column flag).Path :=
+  Circuit.ifBitStoreRecord (.storage flag.toCStorageRef)
+    (candidateCoefficientChoice (model := model) candidate column (.bit true))
+    (candidateCoefficientChoice (model := model) candidate column (.bit false))
+    (candidateCoefficientChoiceStep candidate column (.bit true))
+    (candidateCoefficientChoiceStep candidate column (.bit false)) store
+
+private lemma fixedCoefficient_execute (candidate : CWriteRef ctx (.unsignedWord width))
+    (column : Fin width) (flag : CWriteRef ctx .bit) (Reference : Register)
+    {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History)) :
+    (candidateCoefficient (model := model) candidate column flag).execute
+      environment Reference state =
+      state.mapClassical (fun entry =>
+        let actual := candidateCoefficientStep candidate column flag entry.1
+        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) :=
+  Circuit.execute_ifBitStoreRecord (.storage flag.toCStorageRef)
+    (candidateCoefficientChoice (model := model) candidate column (.bit true))
+    (candidateCoefficientChoice (model := model) candidate column (.bit false)) environment
+    (candidateCoefficientChoiceStep candidate column (.bit true))
+    (candidateCoefficientChoiceStep candidate column (.bit false))
+    (coefficient_execute candidate column (.bit true))
+    (coefficient_execute candidate column (.bit false)) Reference state
+
+/-- The fixed coefficient control has exactly the original selected complete-store update. -/
+lemma candidateCoefficient_store (candidate : CWriteRef ctx (.unsignedWord width))
+    (column : Fin width) (flag : CWriteRef ctx .bit) (store : Store ctx) :
+    (candidateCoefficientStep (model := model) candidate column flag store).1 =
+      (candidateCoefficientChoiceStep candidate column
+        (store.read (.storage flag.toCStorageRef)) store).1 := by
+  dsimp only [candidateCoefficientStep]
+  rw [Circuit.ifBitStoreRecord_store]
+  cases actual : store.read (.storage flag.toCStorageRef) with
+  | bit active => cases active <;> rfl
+
 /-- The actual masked row and equality writes precede the original coefficient branch. -/
 def candidateRowBodyStep
     (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
@@ -84,18 +123,13 @@ def candidateRowBodyStep
   Circuit.sequenceStoreRecord
     (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (.seq (BitWord.instruction (execution := model) (decisionEqualityOp work zero flag))
-      (.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)))
+      (candidateCoefficient (model := model) candidate column flag))
     (BitWord.instructionStep (execution := model) (candidateMaskOp matrix free work row))
     (Circuit.sequenceStoreRecord
       (BitWord.instruction (execution := model) (decisionEqualityOp work zero flag))
-      (.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column))
+      (candidateCoefficient (model := model) candidate column flag)
       (BitWord.instructionStep (execution := model) (decisionEqualityOp work zero flag))
-      (fun current =>
-        let value := current.read (.storage flag.toCStorageRef)
-        let actual := candidateCoefficientChoiceStep candidate column value current
-        (actual.1, ⟨value, actual.2⟩))) store
+      (candidateCoefficientStep candidate column flag)) store
 
 /-- The selected-row body preserves its full actual store/reference/history transformation. -/
 lemma gf2CandidateRowBody_execute
@@ -115,12 +149,7 @@ lemma gf2CandidateRowBody_execute
     (operation_execute (candidateMaskOp matrix free work row))
     (Circuit.execute_sequenceStoreRecord (environment := environment) (model := model) _ _ _ _
       (operation_execute (decisionEqualityOp work zero flag))
-      (fun reference {_} _ current => Circuit.execute_branchStoreRecord
-        (environment := environment) (model := model)
-        (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)
-        (candidateCoefficientChoiceStep candidate column) (coefficient_execute candidate column)
-        reference current)) Reference state
+      (fixedCoefficient_execute candidate column flag)) Reference state
 
 /-- The real equality latch is initialized and popped around the complete selected-row body. -/
 def scopedCandidateRowStep
@@ -221,9 +250,11 @@ def candidatePivotRowStep
     (free candidate zero : CWriteRef ctx (.unsignedWord width))
     (row : Fin rowCount) (column : Fin width) (store : Store ctx) :
     Store ctx × (candidatePivotRow matrix rows free candidate zero row column).Path :=
-  let value := store.read (eliminationBit rows column row)
-  let actual := candidatePivotChoiceStep matrix free candidate zero row column value store
-  (actual.1, ⟨value, actual.2⟩)
+  Circuit.ifBitStoreRecord (eliminationBit rows column row)
+    (candidatePivotChoice (model := model) matrix free candidate zero row column (.bit true))
+    (candidatePivotChoice (model := model) matrix free candidate zero row column (.bit false))
+    (candidatePivotChoiceStep matrix free candidate zero row column (.bit true))
+    (candidatePivotChoiceStep matrix free candidate zero row column (.bit false)) store
 
 /-- The actual pivot-record branch controls the full original row transformation. -/
 lemma gf2CandidatePivotRow_execute
@@ -241,11 +272,29 @@ lemma gf2CandidatePivotRow_execute
           (entry.2.1, (entry.2.2,
             (candidatePivotRowStep matrix rows free candidate zero row column entry.1).2))))
             :=
-  Circuit.execute_branchStoreRecord
-    (environment := environment) (model := model) (eliminationBit rows column row)
-    (candidatePivotChoice (model := model) matrix free candidate zero row column)
-    (candidatePivotChoiceStep matrix free candidate zero row column)
-    (pivotChoice_execute (model := model) matrix free candidate zero row column) Reference state
+  Circuit.execute_ifBitStoreRecord (eliminationBit rows column row)
+    (candidatePivotChoice (model := model) matrix free candidate zero row column (.bit true))
+    (candidatePivotChoice (model := model) matrix free candidate zero row column (.bit false))
+    environment
+    (candidatePivotChoiceStep matrix free candidate zero row column (.bit true))
+    (candidatePivotChoiceStep matrix free candidate zero row column (.bit false))
+    (pivotChoice_execute (model := model) matrix free candidate zero row column (.bit true))
+    (pivotChoice_execute (model := model) matrix free candidate zero row column (.bit false))
+    Reference state
+
+/-- The fixed pivot control preserves the original selected complete-store transformation. -/
+lemma candidatePivotRow_store
+    (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
+    (rows : CWriteRef ctx (.fixedVector width (.unsignedWord rowCount)))
+    (free candidate zero : CWriteRef ctx (.unsignedWord width))
+    (row : Fin rowCount) (column : Fin width) (store : Store ctx) :
+    (candidatePivotRowStep (model := model) matrix rows free candidate zero row column store).1 =
+      (candidatePivotChoiceStep matrix free candidate zero row column
+        (store.read (eliminationBit rows column row)) store).1 := by
+  dsimp only [candidatePivotRowStep]
+  rw [Circuit.ifBitStoreRecord_store]
+  cases actual : store.read (eliminationBit rows column row) with
+  | bit active => cases active <;> rfl
 
 /-- The actual free-mask copy precedes the original column-major chronological row records. -/
 def buildCandidateStep

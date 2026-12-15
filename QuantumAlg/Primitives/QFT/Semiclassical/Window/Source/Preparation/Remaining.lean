@@ -93,7 +93,7 @@ lemma window_source_remainingPreparation_start_column (full : Nat)
   rw [zero, window_source_futurePreparation_zero_column]
   have prefixZero : ((prodEquiv (m := 0) (n := full)).symm (coordinates.symm row)).1 = 0 :=
     Fin.fin_one_eq_zero _
-  rw [if_pos prefixZero, one_mul]
+  rw [ite_eq_left prefixZero, one_mul]
 
 /-- Remaining preparation on the original pair, with no change to that mathematical carrier. -/
 def pairedRemainingPreparation (bits consumed remaining : Nat)

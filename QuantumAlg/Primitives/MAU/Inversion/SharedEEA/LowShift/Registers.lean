@@ -120,18 +120,18 @@ lemma physicalIndex_work (width : Nat) (index : Fin (width + 3)) :
   have upper : width.size + index.val < width.size + (width + 3) := by
     have bound := index.isLt
     omega
-  simp only [physicalIndex, if_neg lower, if_pos upper, Nat.add_sub_cancel_left]
+  simp only [physicalIndex, ite_eq_right lower, ite_eq_left upper, Nat.add_sub_cancel_left]
 
 lemma physicalIndex_shift (width : Nat) (index : Fin width.size) :
     physicalIndex width index.val = (shiftBit width index).wire.val := by
   rw [shiftBit_wire]
-  simp only [physicalIndex, if_pos index.isLt]
+  simp only [physicalIndex, ite_eq_left index.isLt]
 
 lemma physicalIndex_control (width : Nat) :
     physicalIndex width (width.size + (width + 3)) = (phase2Bit width).wire.val := by
   rw [phase2Bit_wire]
   have lower : ¬width.size + (width + 3) < width.size := by omega
-  simp only [physicalIndex, if_neg lower, Nat.lt_irrefl, if_false]
+  simp only [physicalIndex, ite_eq_right lower, Nat.lt_irrefl, ite_false]
 
 /-- Every native incrementer wire already lies inside the original complete source frame. -/
 lemma physicalIndex_within (width : Nat) (index : Fin (width + 3 + width.size + 1)) :

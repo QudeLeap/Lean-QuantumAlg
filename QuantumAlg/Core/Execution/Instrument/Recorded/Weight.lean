@@ -84,12 +84,12 @@ lemma recorded_sum_norm_sq (actual : RecordedInstrument code Outcome environment
     rw [Finset.sum_eq_single original]
     · apply Finset.sum_congr rfl
       intro outcome _
-      simp only [initial, ExecutionState.ofValue_block, if_true]
+      simp only [initial, ExecutionState.ofValue_block, ite_true]
       exact trace_sandwich_vector (operator original outcome) vector bounded
     · intro other _ different
       apply Finset.sum_eq_zero
       intro outcome _
-      simp only [initial, ExecutionState.ofValue_block, if_neg different,
+      simp only [initial, ExecutionState.ofValue_block, ite_eq_right different,
         DensityOperator.zero_matrix, Matrix.mul_zero, Matrix.zero_mul, Matrix.trace_zero,
         Complex.zero_re]
     · simp

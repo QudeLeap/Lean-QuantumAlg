@@ -84,9 +84,9 @@ private lemma storedConjugation_compose {S First Second : Type}
       apply Finset.sum_congr rfl
       intro second _
       by_cases reaches : after second intermediate = stored
-      · simp only [contribution, if_pos reaches, Matrix.mul_sum, Matrix.sum_mul,
+      · simp only [contribution, ite_eq_left reaches, Matrix.mul_sum, Matrix.sum_mul,
           mul_ite, ite_mul, Matrix.mul_zero, Matrix.zero_mul]
-      · simp only [contribution, if_neg reaches, Finset.sum_const_zero]
+      · simp only [contribution, ite_eq_right reaches, Finset.sum_const_zero]
     _ = ∑ original : S, ∑ first : First, ∑ intermediate : S, ∑ second : Second,
         contribution intermediate second original first := by
       have swapped :
@@ -110,9 +110,9 @@ private lemma storedConjugation_compose {S First Second : Type}
       apply Finset.sum_congr rfl
       intro second _
       rw [Finset.sum_eq_single (before first original)]
-      · simp only [contribution, if_true, Matrix.conjTranspose_mul, Matrix.mul_assoc]
+      · simp only [contribution, ite_true, Matrix.conjTranspose_mul, Matrix.mul_assoc]
       · intro other _ different
-        simp only [contribution, if_neg (Ne.symm different), ite_self]
+        simp only [contribution, ite_eq_right (Ne.symm different), ite_self]
       · intro absent
         exact False.elim (absent (Finset.mem_univ _))
 
@@ -146,7 +146,7 @@ lemma code_instrument_store_matrix {environment : (ExecutionModel.quantum Algori
               (1 : HilbertOperator (ctx.register.prod Reference)).conjTranspose
         else 0
       simp only [Fintype.sum_unique, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   | succ n ih =>
       rw [code_succ_store]
       change (((code inverse n (tailPhysicalWires wires) (fun i => qubits i.succ)

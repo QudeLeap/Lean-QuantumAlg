@@ -121,14 +121,14 @@ lemma adMatrix_apply (F : PauliSchurFamily n b) (k a i : Fin b.dim) :
 /-- Support of the adjoint matrix: it vanishes unless `σₐ = σₖ ⊕ σᵢ`. -/
 lemma adMatrix_eq_zero (F : PauliSchurFamily n b) {k a i : Fin b.dim}
     (h : F.str a ≠ pauliXor (F.str k) (F.str i)) : adMatrix b k a i = 0 := by
-  rw [F.adMatrix_apply, if_neg h, mul_zero]
+  rw [F.adMatrix_apply, ite_eq_right h, mul_zero]
 
 /-- Non-vanishing of the adjoint matrix when the support condition holds and the strings
 anticommute. -/
 lemma adMatrix_ne_zero (F : PauliSchurFamily n b) {k a i : Fin b.dim}
     (hsupp : F.str a = pauliXor (F.str k) (F.str i))
     (hanti : pauliOmega (F.str k) (F.str i) = 1) : adMatrix b k a i ≠ 0 := by
-  rw [F.adMatrix_apply, if_pos hsupp]
+  rw [F.adMatrix_apply, ite_eq_left hsupp]
   refine mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_) ?_
   · exact rtNinv_ne_zero n
   · exact rtNinv_ne_zero n
@@ -149,8 +149,8 @@ lemma adMatrix_sq_diagonal (F : PauliSchurFamily n b) (k : Fin b.dim) :
   ext a a'
   rw [Matrix.diagonal_apply]
   by_cases ha : a = a'
-  · subst ha; rw [if_pos rfl, adMu]
-  · rw [if_neg ha, Matrix.mul_apply]
+  · subst ha; rw [ite_eq_left rfl, adMu]
+  · rw [ite_eq_right ha, Matrix.mul_apply]
     refine Finset.sum_eq_zero fun i _ => ?_
     by_cases h1 : F.str a = pauliXor (F.str k) (F.str i)
     · have h2 : F.str i ≠ pauliXor (F.str k) (F.str a') := fun hi =>
@@ -245,7 +245,7 @@ lemma conn (F : PauliSchurFamily n b) (t : Fin b.dim → ℂ)
   have hTval : ∀ z : Fin b.dim, T (F.str z) = t z := by
     intro z
     rw [hT]
-    simp only [dif_pos (F.str_mem z)]
+    simp only [dite_eq_left (F.str_mem z)]
     congr 1
     have he : (⟨F.str z, F.str_mem z⟩ : {s : Fin n → Fin 4 // F.mem s}) = F.equiv z :=
       Subtype.ext rfl

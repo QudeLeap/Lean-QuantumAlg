@@ -67,13 +67,13 @@ lemma rawMagnitude_lt_wordModulus {width : Nat}
     (raw : CShape.Word width) :
     rawMagnitude raw < CShape.wordModulus width := by
   by_cases negative : rawIsNegative raw = true
-  · simpa only [rawMagnitude, negative, if_true] using
+  · simpa only [rawMagnitude, negative, ite_true] using
       (Nat.sub_lt (CShape.wordModulus_pos width)
         (rawIsNegative_true_toNat_pos raw negative))
   · have nonnegative : rawIsNegative raw = false :=
       Bool.eq_false_of_not_eq_true negative
     rw [CShape.wordModulus]
-    simp only [rawMagnitude, nonnegative, Bool.false_eq_true, if_false]
+    simp only [rawMagnitude, nonnegative, Bool.false_eq_true, ite_false]
     simpa only [CShape.wordModulus] using raw.toNat_lt
 
 /-- The generic raw decoder agrees with the sign and magnitude used by this body. -/
@@ -98,8 +98,8 @@ lemma decodeRawSignedWord_eq_signedMagnitude {width : Nat}
     have notSmall : ¬ 2 * raw.toNat < 2 ^ width := by
       simp only [CShape.wordModulus] at powerSplit
       omega
-    rw [if_neg notSmall]
-    simp only [rawMagnitude, negative, if_true, CShape.wordModulus]
+    rw [ite_eq_right notSmall]
+    simp only [rawMagnitude, negative, ite_true, CShape.wordModulus]
     have rawLe : raw.toNat ≤ 2 ^ width := Nat.le_of_lt raw.toNat_lt
     rw [Int.ofNat_sub rawLe]
     ring
@@ -115,7 +115,7 @@ lemma decodeRawSignedWord_eq_signedMagnitude {width : Nat}
     have small : 2 * raw.toNat < 2 ^ width := by
       simp only [CShape.wordModulus] at powerSplit
       omega
-    rw [if_pos small]
+    rw [ite_eq_left small]
     simp [rawMagnitude, nonnegative]
 
 /-- A positive-width signed magnitude is at most half of the raw modulus. -/
@@ -124,14 +124,14 @@ lemma rawMagnitude_twice_le {width : Nat} (positive : 0 < width)
   have split := wordModulus_split positive
   by_cases negative : rawIsNegative raw = true
   · have high : 2 ^ (width - 1) ≤ raw.toNat := of_decide_eq_true negative
-    simp only [rawMagnitude, negative, if_true]
+    simp only [rawMagnitude, negative, ite_true]
     omega
   · have low : raw.toNat < 2 ^ (width - 1) := by
       have absent : ¬ 2 ^ (width - 1) ≤ raw.toNat := by
         simpa only [rawIsNegative, decide_eq_true_eq] using negative
       omega
     have flag : rawIsNegative raw = false := Bool.eq_false_of_not_eq_true negative
-    simp only [rawMagnitude, flag, Bool.false_eq_true, if_false]
+    simp only [rawMagnitude, flag, Bool.false_eq_true, ite_false]
     omega
 
 /-- The uncorrected doubled-magnitude dividend fits the actual one-bit-wider word. -/

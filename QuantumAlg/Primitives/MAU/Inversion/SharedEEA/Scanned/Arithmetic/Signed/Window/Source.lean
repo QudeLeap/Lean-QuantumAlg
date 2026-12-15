@@ -48,7 +48,7 @@ private lemma source_pre (width last : Nat) (fits : last + 1 ≤ width + 3) :
     ArithmeticTop.source width .pre last =
       (if 0 < last then [Addition.TTK.overflowPreGate last] else []).map
         (ArithmeticTop.mapGate width (last + 1) fits) := by
-  rw [ArithmeticTop.source, dif_pos (show last < width + 3 by omega)]
+  rw [ArithmeticTop.source, dite_eq_left (show last < width + 3 by omega)]
   split_ifs
   · rw [List.map_singleton, ArithmeticTop.map_preGate]
   · rfl
@@ -56,7 +56,7 @@ private lemma source_pre (width last : Nat) (fits : last + 1 ≤ width + 3) :
 private lemma source_carry (width last : Nat) (fits : last + 1 ≤ width + 3) :
     ArithmeticTop.source width .carry last =
       [Addition.TTK.overflowCarryGate last].map (ArithmeticTop.mapGate width (last + 1) fits) := by
-  rw [ArithmeticTop.source, dif_pos (show last < width + 3 by omega), List.map_singleton,
+  rw [ArithmeticTop.source, dite_eq_left (show last < width + 3 by omega), List.map_singleton,
     ArithmeticTop.map_carryGate]
 
 private lemma overflow_stages (last : Nat) :

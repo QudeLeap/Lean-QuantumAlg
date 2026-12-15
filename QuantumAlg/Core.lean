@@ -12,6 +12,7 @@ public import QuantumAlg.Core.ResourceModel
 public import QuantumAlg.Core.Measure
 public import QuantumAlg.Core.Algorithm
 public import QuantumAlg.Core.Execution.Measurement.Ownership
+public import QuantumAlg.Core.Execution.Circuit.Switch
 
 /-!
 # QuantumAlg core layer

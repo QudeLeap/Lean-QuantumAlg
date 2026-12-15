@@ -2004,7 +2004,7 @@ private lemma counterCorrectionBitProgram_cleanEndpoint
           (paddingCounter_controlWork_ne tail counterWidth bit)
           state (hcontrolRead.trans hbit) hworkRead]
     rw [counterCorrectionBitPayload_stepList]
-    simp only [selectedCounterUnitAt, hbit, if_true]
+    simp only [selectedCounterUnitAt, hbit, ite_true]
     exact liftedUnitMultiplicationProgram_cleanEndpoint
       tail counterWidth p hpOdd hpBound
       (counterBitUnit p hpOdd bit.val) fixed value target

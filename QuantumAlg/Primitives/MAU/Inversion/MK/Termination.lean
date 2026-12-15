@@ -296,7 +296,7 @@ lemma activeVZeroSourceBit_targetValueBit_wire_ne
       liftCoreBit_targetBit_wire_ne tail.succ counterWidth
         (RegisterBits.activeBit tail.succ counterWidth)
         (WireAddress.littleEndianWire target)
-  · rw [activeVZeroSourceBit, dif_neg hsource]
+  · rw [activeVZeroSourceBit, dite_eq_right hsource]
     simpa [activeVZeroVBit, targetValueBit] using
       liftCoreBit_targetBit_wire_ne tail.succ counterWidth
         (RegisterBits.vValueBit tail.succ counterWidth
@@ -607,13 +607,13 @@ lemma activeVZeroStep_eq_controlConditional
     EncodedBit.Word.ZeroTestLayout.step_eq_outputConditional,
     activeVZeroFinalControl_eq_predicate tail counterWidth x hcoeff]
   by_cases hp : (x.core.active && decide (x.core.v = 0)) = true
-  · rw [if_pos hp, if_pos hp]
+  · rw [ite_eq_left hp, ite_eq_left hp]
     change (activeVZeroActiveBit tail counterWidth).flip
         ((controlBit tail.succ counterWidth).flip
           ((activeVZeroActiveBit tail counterWidth).flip x)) =
       (controlBit tail.succ counterWidth).flip x
     rw [EncodedBit.flip_comm, EncodedBit.flip_flip]
-  · rw [if_neg hp, if_neg hp]
+  · rw [ite_eq_right hp, ite_eq_right hp]
     exact EncodedBit.flip_flip (activeVZeroActiveBit tail counterWidth) x
 
 /-- Control readout form of the full-state endpoint. -/
@@ -626,9 +626,9 @@ lemma activeVZeroStep_controlBit_get
         (x.core.active && decide (x.core.v = 0))) := by
   rw [activeVZeroStep_eq_controlConditional tail counterWidth x hcoeff]
   by_cases hp : (x.core.active && decide (x.core.v = 0)) = true
-  · rw [if_pos hp, EncodedBit.get_flip_self, hp]
+  · rw [ite_eq_left hp, EncodedBit.get_flip_self, hp]
     cases (controlBit tail.succ counterWidth).get x <;> rfl
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hfalse : (x.core.active && decide (x.core.v = 0)) = false :=
       Bool.eq_false_of_not_eq_true hp
     rw [hfalse, Bool.xor_false]
@@ -672,10 +672,10 @@ lemma activeVZeroStep_cleanEndpoint
         (x.shared.control ^^ (x.core.active && decide (x.core.v = 0))) := by
   rw [activeVZeroStep_eq_controlConditional tail counterWidth x hcoeff]
   by_cases hp : (x.core.active && decide (x.core.v = 0)) = true
-  · rw [if_pos hp, activeVZeroControlBit_flip_eq_update]
+  · rw [ite_eq_left hp, activeVZeroControlBit_flip_eq_update]
     refine ⟨rfl, rfl, rfl, rfl, rfl, ?_⟩
     rw [hp, Bool.xor_true]
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hfalse : (x.core.active && decide (x.core.v = 0)) = false :=
       Bool.eq_false_of_not_eq_true hp
     rw [hfalse, Bool.xor_false]
@@ -1372,7 +1372,7 @@ lemma counterOneStep_eq_controlConditional
     EncodedBit.Word.ZeroTestLayout.step_eq_outputConditional,
     positiveCounterOneFinalControl_eq_predicate n tail htail x hcoeff]
   by_cases hp : decide (x.core.counter = 1) = true
-  · rw [if_pos hp, if_pos hp]
+  · rw [ite_eq_left hp, ite_eq_left hp]
     change EncodedBit.Word.xorConstantUnloadStep (positiveCounterOneWord n tail)
       (positiveCounterOneConstant tail)
       ((controlBit n (tail + 2)).flip
@@ -1381,7 +1381,7 @@ lemma counterOneStep_eq_controlConditional
         (controlBit n (tail + 2)).flip x
     rw [positiveCounterOneUnload_control_flip_comm,
       EncodedBit.Word.xorConstantUnloadStep_after_xorConstantStep]
-  · rw [if_neg hp, if_neg hp,
+  · rw [ite_eq_right hp, ite_eq_right hp,
       EncodedBit.Word.xorConstantUnloadStep_after_xorConstantStep]
 
 /-! ### Compact positive-counter termination handoff -/

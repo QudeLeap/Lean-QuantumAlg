@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Selection
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Semantics
 
 /-!
@@ -29,29 +30,6 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 variable {kind : ProblemKind} {ctx : RuntimeCtx kind} {width : Nat}
 
-/-- The selected actual branch preserves every complete quantum-reference block. -/
-lemma selectedRecoveryChoice_execute {model : ExecutionModel}
-    {environment : model.Environment} [BitWord.Selected model]
-    {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
-    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
-    (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width)) (value : CShape.Value .bit)
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (selectedRecoveryChoice (model := model) input modulus payload value).execute
-      environment Reference state =
-      state.mapClassical (fun entry =>
-        let result := selectedRecoveryChoiceStep (model := model) input modulus payload value
-            entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · simp only [selectedRecoveryChoice, selectedRecoveryChoiceStep, CShape.Value.toBool]
-        refine (Circuit.execute_id_mapClassical environment Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · exact (withRecovery_execute input modulus payload Reference state).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
-
 /-- The actual branch and final materialization compose with their true store and path. -/
 lemma selectedRecoveryBody_execute {model : ExecutionModel}
     {environment : model.Environment} [BitWord.Selected model]
@@ -66,33 +44,83 @@ lemma selectedRecoveryBody_execute {model : ExecutionModel}
         let result := selectedRecoveryBodyStep (model := model) input modulus success payload
             output entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
+  let whenTrue := withRecovery (model := model) input modulus payload
+  let whenFalse : Circuit model ctx ctx := Circuit.id (model := model) ctx
+  let firstStep : Store ctx × model.HiddenState →
+      (Store ctx × model.HiddenState) × whenTrue.Path := fun before =>
+    let chosen := withRecoveryStep (model := model) input modulus payload before.1
+    ((chosen.1, before.2), chosen.2)
+  let secondStep : Store ctx × model.HiddenState →
+      (Store ctx × model.HiddenState) × whenFalse.Path := fun before => (before, ())
+  let selectedStep := fun before : Store ctx × model.HiddenState =>
+    Circuit.conditionalClassicalStep whenTrue whenFalse firstStep secondStep
+      (before.1.read success).toBool before
   refine (Circuit.execute_seq_mapClassical (environment := environment)
-    (.branch success (selectedRecoveryChoice (model := model) input modulus payload))
+    (.ifBit success whenTrue whenFalse)
     (BitWord.instruction (execution := model) (selectedRecoveryPackOp success payload output))
-    (fun before =>
-      let value := before.1.read success
-      let chosen := selectedRecoveryChoiceStep (model := model) input modulus payload value before.1
-      ((chosen.1, before.2), ⟨value, chosen.2⟩))
+    selectedStep
     (fun before =>
       let packed := BitWord.instructionStep (execution := model)
         (selectedRecoveryPackOp success payload output) before.1
       ((packed.1, before.2), packed.2)) ?_ ?_ Reference state).trans ?_
   · intro reference history _ initial
-    refine (Circuit.execute_branch_mapClassical (environment := environment) success _
-      (fun value before =>
-        let result := selectedRecoveryChoiceStep (model := model) input modulus payload value
-            before.1
-        ((result.1, before.2), result.2)) ?_ reference initial).trans ?_
-    · intro value reference history _ initial
-      exact (selectedRecoveryChoice_execute input modulus payload value reference initial).trans
+    refine (Circuit.execute_ifBit_mapClassical (environment := environment) success
+      whenTrue whenFalse firstStep secondStep ?_ ?_ reference initial).trans ?_
+    · intro reference history _ initial
+      exact (withRecovery_execute input modulus payload reference initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
+    · intro reference history _ initial
+      exact (Circuit.execute_id_mapClassical (environment := environment)
+        reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
     · exact ExecutionState.executionState_mapClassical_congr _ rfl
   · intro reference history _ initial
     exact (BitWord.bitWord_instruction_execute (environment := environment)
       (execution := model)
       (selectedRecoveryPackOp success payload output) initial).trans
         (ExecutionState.executionState_mapClassical_congr _ rfl)
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
+  · apply ExecutionState.executionState_mapClassical_congr
+    funext entry
+    cases chosen : entry.1.read success with
+    | bit choice =>
+      cases choice <;>
+        simp only [selectedStep, Circuit.conditionalClassicalStep, firstStep, secondStep,
+          selectedRecoveryBodyStep, selectedRecoveryStep, chosen, CShape.Value.toBool] <;> rfl
+
+/-- The recorded branch retains the incoming status even when later writes alias caller cells. -/
+lemma selectedRecoveryBodyStep_selected {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1))) (success : CInputRef ctx .bit)
+    (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
+    (output : CWriteRef ctx (OutputShape width)) (store : Store ctx) :
+    optionalRecoverySelected (selectedRecoveryBodyStep (model := model) input modulus success
+      payload output store).2.1 = (store.read success).toBool := by
+  cases chosen : store.read success with
+  | bit value =>
+    cases value <;>
+      simp only [selectedRecoveryBodyStep, selectedRecoveryStep, chosen,
+        optionalRecoverySelected, CShape.Value.toBool]
+
+private lemma selectedRecoveryStep_store {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
+    (value : CShape.Value .bit) (store : Store ctx) :
+    (selectedRecoveryStep (model := model) input modulus payload value store).1 =
+      (selectedRecoveryChoiceStep (model := model) input modulus payload value store).1 := by
+  cases value with
+  | bit value => cases value <;> rfl
+
+private lemma selectedRecoveryBodyStep_store {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1))) (success : CInputRef ctx .bit)
+    (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
+    (output : CWriteRef ctx (OutputShape width)) (store : Store ctx) :
+    (selectedRecoveryBodyStep (model := model) input modulus success payload output store).1 =
+      ((selectedRecoveryChoiceStep (model := model) input modulus payload (store.read success)
+        store).1).applyOp (selectedRecoveryPackOp success payload output) := by
+  change ((selectedRecoveryStep (model := model) input modulus payload (store.read success)
+    store).1).applyOp (selectedRecoveryPackOp success payload output) = _
+  rw [selectedRecoveryStep_store]
 
 /-- Every actual chosen branch changes at most its payload cell. -/
 lemma selectedRecoveryChoice_read_other {model : ExecutionModel}
@@ -123,8 +151,7 @@ lemma selectedRecoveryBody_read_other {model : ExecutionModel}
     (selectedRecoveryBodyStep (model := model) input modulus success payload output
         store).1.read other =
       store.read other := by
-  unfold selectedRecoveryBodyStep
-  dsimp only [BitWord.instructionStep]
+  rw [selectedRecoveryBodyStep_store]
   rw [Store.read_applyOp_of_not_mem_storageKeys _
     (selectedRecoveryPackOp success payload output) other outputFree]
   exact selectedRecoveryChoice_read_other input modulus payload _ other payloadFree store
@@ -150,6 +177,7 @@ lemma selectedRecoveryBody_result {model : ExecutionModel}
       (wordRead output) = CShape.packOption
         (.product (chosen.1.read success) (chosen.1.read (wordRead payload))) :=
     Store.read_applyOp_output chosen.1 (selectedRecoveryPackOp success payload output)
+  rw [selectedRecoveryBodyStep_store]
   change (chosen.1.applyOp (selectedRecoveryPackOp success payload output)).read
     (wordRead output) = _
   rw [packed, statusValue]
@@ -158,7 +186,7 @@ lemma selectedRecoveryBody_result {model : ExecutionModel}
   | bit value =>
       cases value
       · rfl
-      · simp only [CShape.Value.toBool, if_true, CShape.packOption_true,
+      · simp only [CShape.Value.toBool, ite_true, CShape.packOption_true,
           selectedRecoveryChoiceStep]
         exact congrArg CShape.Value.optionSome (withRecovery_value input modulus payload store)
 

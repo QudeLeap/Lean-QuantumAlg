@@ -194,10 +194,10 @@ lemma persistentAttemptStore_preserves_soundness
   rw [latches.2]
   by_cases already : (before.1.read
       (.storage (persistentAccepted ctx width scalarWidth).toCStorageRef)).toBool = true
-  · rw [if_pos already]
+  · rw [ite_eq_left already]
     exact priorSound already
   · have eligible := (latches.1.mp acceptedNow).resolve_left already
-    rw [if_neg already, if_pos eligible]
+    rw [ite_eq_right already, ite_eq_left eligible]
     exact eligible.1
 
 private lemma fold_preserves_read (curve : CurveSpec width) (modulus : ModulusSpec scalarWidth)

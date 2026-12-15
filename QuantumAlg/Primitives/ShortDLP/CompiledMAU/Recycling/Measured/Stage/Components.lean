@@ -140,7 +140,7 @@ def readoutRecord (resultCell : CWriteRef (Context base noQuantum m ell width) (
       (readout base noQuantum m ell width resultCell).Path :=
   (store.write (finiteOutput (control_qubit base noQuantum m ell width) resultCell)
       (.finite outcome),
-    ((), (outcome, ⟨.finite outcome, ()⟩)))
+    ((), measuredResetPath base noQuantum m ell width resultCell outcome))
 
 /-- The actual H/MZ/reset adapter retains complete matrix-valued overwritten Store fibers. -/
 lemma readout_retained_matrix
@@ -182,11 +182,11 @@ lemma readout_retained_matrix
       (control_qubit base noQuantum m ell width)
       (finiteOutput (control_qubit base noQuantum m ell width) resultCell) BitWord.model .empty
       original outcome = result
-  · simp only [if_pos selected, if_pos (sameRecord.trans selected)]
+  · simp only [ite_eq_left selected, ite_eq_left (sameRecord.trans selected)]
   · have notSelected : ¬ Execution.Instrument.retainedRecord (readoutRecord base noQuantum m ell
     width resultCell)
         original outcome = result := fun hit => selected (sameRecord.symm.trans hit)
-    simp only [if_neg selected, if_neg notSelected, Matrix.zero_apply]
+    simp only [ite_eq_right selected, ite_eq_right notSelected, Matrix.zero_apply]
 
 end
 

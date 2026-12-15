@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Compatibility.Coordinates
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Endpoint
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Endpoint
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Costs
@@ -115,6 +116,7 @@ lemma completedEventBudget_gate_count (N : Nat)
     (model := model N) (.gate coordinate) (fun _ => by simp) N
   have recoveryZero := declared_recovery_count_eq_zero
     (model := model N) (.gate coordinate) (fun _ => by simp) N
+  have paidMember := chargedMember_quantumCount N (.gate coordinate) (fun _ => by simp)
   cases coordinate <;>
     simp [Retry.Finite.Cleanup.completedEventBudget,
       Retry.Finite.Cleanup.eventBudget,
@@ -129,7 +131,7 @@ lemma completedEventBudget_gate_count (N : Nat)
       Batch.copyEvent, Retry.packEvent, Retry.selectionEventBudget,
       ClassicalRoutines.FirstAccepted.Direct.Optional.eventEnvelope,
       ClassicalRoutines.FirstAccepted.Direct.copyTrace,
-      sourceZero, recoveryZero] <;> ring
+      sourceZero, recoveryZero, paidMember] <;> ring
 
 /-- The independent completed-event allowance has no peripheral Toffoli
 coordinate, including the actual source, recovery, packing and reset tails. -/
@@ -143,6 +145,8 @@ lemma completedEventBudget_toffoli_zero (N : Nat)
   have recoveryZero := declared_recovery_count_eq_zero
     (model := model N) (.gate AlgorithmGate.Coordinate.toffoli)
     (fun _ => by simp) N
+  have paidMember := (chargedMember_quantumCount N (.gate .toffoli) (fun _ => by simp)).trans
+    (member_toffoli_zero N)
   simp [Retry.Finite.Cleanup.completedEventBudget,
     Retry.Finite.Cleanup.eventBudget,
     Retry.Finite.Cleanup.nextCompletedEventBudget,
@@ -152,7 +156,7 @@ lemma completedEventBudget_toffoli_zero (N : Nat)
     Batch.firstEventBudget, Batch.nextEventBudget,
     Batch.setupEventBudget, Batch.reusedSampleEventBudget,
     reuseEventBudget, Batch.sourceEventBudget,
-    preparationEventBudget, member_toffoli_zero,
+    preparationEventBudget, paidMember,
     resetEventBudget, ZReset.Bank.envelope, ZReset.eventEnvelope,
     Batch.copyEvent, Retry.packEvent, Retry.selectionEventBudget,
     ClassicalRoutines.FirstAccepted.Direct.Optional.eventEnvelope,

@@ -24,7 +24,7 @@ lemma ofWires_placeBit_wire {Source Target : Type}
     ((ofWires source target sourceOnto targetOnto wires).placeBit bit).wire = wires bit.wire := by
   apply Fin.ext
   change wireAddress source target wires bit.wire.val = (wires bit.wire).val
-  exact dif_pos bit.wire.isLt
+  exact dite_eq_left bit.wire.isLt
 
 end
 

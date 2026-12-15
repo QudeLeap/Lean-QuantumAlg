@@ -91,12 +91,12 @@ lemma streamingStep_cnot_bound (layout : Layout encoding width) (wide : 2 ≤ wi
       ((layout.finishCarryGates wide constant index).map cnotMultiplicity).sum ≤ _
   by_cases positive : 0 < index.val
   · have different : index.val ≠ 0 := by omega
-    rw [if_neg different] at compute ⊢
-    rw [if_pos positive] at extract
+    rw [ite_eq_right different] at compute ⊢
+    rw [ite_eq_left positive] at extract
     omega
   · have first : index.val = 0 := by omega
-    rw [if_pos first] at compute ⊢
-    rw [if_neg positive] at extract
+    rw [ite_eq_left first] at compute ⊢
+    rw [ite_eq_right positive] at extract
     omega
 
 /-- Every non-low streaming row includes its actual H and possible reset X. -/
@@ -135,11 +135,11 @@ private lemma streamingRows_cnot_bound (layout : Layout encoding width) (wide : 
       have earlier := ih (by omega)
       cases count with
       | zero =>
-          rw [if_pos rfl] at row
+          rw [ite_eq_left rfl] at row
           simpa only [streamingRows, wordCnotCount, List.map_nil, List.sum_nil,
             Nat.zero_add] using row
       | succ count =>
-          rw [if_neg (by omega : count + 1 ≠ 0)] at row
+          rw [ite_eq_right (by omega : count + 1 ≠ 0)] at row
           omega
 
 private lemma streamingRows_single_bound (layout : Layout encoding width) (wide : 2 ≤ width)

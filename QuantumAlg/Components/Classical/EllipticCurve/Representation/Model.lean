@@ -10,12 +10,11 @@ import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Util.Classical.EllipticCurve
 
 /-!
-# Pure canonical fixed-width point representations
+# Canonical fixed-width point representations
 
-The original nominal shape, raw code adapters and mathematical representation
-predicates retain their full names and bodies independently of machine storage.
-Infinity has its original unique tagged zero-coordinate code; affine coordinates
-remain canonical field representatives validated by the original decoder.
+The nominal shape, raw-code adapters and mathematical representation predicates
+are independent of machine storage. Infinity has a unique tagged zero-coordinate
+code; affine coordinates are canonical field representatives validated by the decoder.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.EllipticCurve

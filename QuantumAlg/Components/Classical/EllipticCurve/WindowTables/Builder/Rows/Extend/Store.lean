@@ -103,8 +103,10 @@ lemma extendRecord_store (spec : ModulusSpec width) (seed row destination : Fin 
     (environment : model.Environment) (before : Store ctx × model.HiddenState) :
     (frame.extendRecord spec seed row destination environment before).1.1 =
       frame.extendStore spec seed row destination before.1 :=
-  RowInstruction.rangeRecord_store spec frame.modulus environment 10
-    (frame.extendInstructions seed row destination) before
+  RowInstruction.rangeRecord_store_of_coefficientFree spec frame.modulus environment 10
+    (frame.extendInstructions seed row destination) before (by
+      intro index
+      fin_cases index <;> exact True.intro)
 
 /-- Every original history/reference block follows that same actual secant overwrite record. -/
 lemma extendRow_execute (spec : ModulusSpec width) (seed row destination : Fin length)

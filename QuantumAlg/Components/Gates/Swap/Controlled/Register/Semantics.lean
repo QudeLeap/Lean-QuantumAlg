@@ -90,11 +90,11 @@ public lemma controlledRegisterSwap_binaryMatrix (oracles : OracleModel) (width 
     (decoded width secondControl secondLeft secondRight)).trans ?_
   rw [complete_decoded, target_entry]
   by_cases zero : firstControl = 0
-  · rw [if_pos zero]
+  · rw [ite_eq_left zero]
     refine (if_congr (decoded_eq_iff width firstControl secondControl
       firstLeft firstRight secondLeft secondRight) rfl rfl).trans ?_
     fin_cases firstControl <;> fin_cases secondControl <;> simp_all
-  · rw [if_neg zero]
+  · rw [ite_eq_right zero]
     refine (if_congr (decoded_eq_iff width firstControl secondControl
       firstRight firstLeft secondLeft secondRight) rfl rfl).trans ?_
     fin_cases firstControl <;> fin_cases secondControl <;> simp_all

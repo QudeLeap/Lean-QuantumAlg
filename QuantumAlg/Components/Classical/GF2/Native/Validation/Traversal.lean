@@ -44,7 +44,7 @@ private lemma sample_read
     (row : Fin rowCount) (store : Store ctx) {shape : CShape} (other : CInputRef ctx shape)
     (separate : success.key ∉ other.storageKeys) :
     (validationSampleStep input candidate success row store).1.read other = store.read other := by
-  dsimp only [validationSampleStep]
+  rw [validationSampleStep_store]
   cases original : store.read (.storage success.toCStorageRef) with
   | bit value =>
     cases value
@@ -63,7 +63,7 @@ private lemma sample_success
       ((store.read (.storage success.toCStorageRef)).toBool &&
         decide (ClassicalAlgorithms.GF2.dot (ClassicalAlgorithms.TerminalDecode.eval
           (TerminalDecode.decodeInput .bigEndian ((store.read input).get row))) word = 0)) := by
-  dsimp only [validationSampleStep]
+  rw [validationSampleStep_store]
   cases original : store.read (.storage success.toCStorageRef) with
   | bit value =>
     cases value

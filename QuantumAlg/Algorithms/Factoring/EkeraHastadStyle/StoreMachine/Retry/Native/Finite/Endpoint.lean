@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Size
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
 public import QuantumAlg.Algorithms.Factoring.Common
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
@@ -13,7 +14,7 @@ public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retr
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Resources
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.State
 public import QuantumAlg.Core.Algorithm.Problem
-public import QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round
+public import QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Success
@@ -82,7 +83,8 @@ public def fixedRoundProblem (N : Nat) (totalRounds : Nat) :
   resources :=
     { events := eventEnvelope N totalRounds
       resident := base.residentSpace + additionalSpace N totalRounds
-      auxiliary := base.auxiliarySpace + additionalSpace N totalRounds }
+      auxiliary := base.auxiliarySpace + additionalSpace N totalRounds
+      codeSize := codeSizeLimit N totalRounds }
   quantumTimeLimit := depthBound N totalRounds
 
 private lemma accepts_probability (model : GoodKeyModel N) (totalRounds : Nat)
@@ -161,6 +163,7 @@ lemma algorithm_solves_fixedRound (specification : Input N) (totalRounds : Nat) 
     exact run_auxiliary_le base noQuantum specification totalRounds path
   · intro _environment _model _Reference _input _valid _initialized path _supported
     exact run_quantumTime_le base noQuantum specification totalRounds path
+  · exact run_size_le base noQuantum specification totalRounds
 
 end
 

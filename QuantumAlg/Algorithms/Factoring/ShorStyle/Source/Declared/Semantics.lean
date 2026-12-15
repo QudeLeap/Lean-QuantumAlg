@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Circuit
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Distribution
 import all QuantumAlg.Algorithms.OrderFinding.Native.Matrix
@@ -150,7 +151,7 @@ lemma sample_outcomePMF_eq {N : Nat} (input : Input N)
 
 /-- Uniform sampling keeps the original correlation between the base and its Born outcome. -/
 lemma sampled_outcomePMF_eq {N : Nat} (input : Input N) :
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind (fun sample =>
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind (fun sample =>
       (outcomePMF (sourceBounds input) (Canonical.phaseBits N) (sampleBase input sample)).map
         fun measurement => (⟨sample, measurement⟩ : SourceOutcome N)) =
       sourceOutcomePMF input := by

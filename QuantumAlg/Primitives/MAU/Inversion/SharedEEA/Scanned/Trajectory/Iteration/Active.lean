@@ -33,7 +33,7 @@ lemma active_iteration_step (fuel : Nat) (state : IterationState) (modulus count
       omega
   | succ fuel ih =>
       by_cases finished : state.divisor = 0
-      · rw [QuotientTrajectory.weight, if_pos finished, Nat.mul_zero] at within
+      · rw [QuotientTrajectory.weight, ite_eq_left finished, Nat.mul_zero] at within
         omega
       · have active := Nat.pos_of_ne_zero finished
         by_cases before : count < 4 * state.quotient.size
@@ -44,7 +44,7 @@ lemma active_iteration_step (fuel : Nat) (state : IterationState) (modulus count
                 active before iteration).symm
         · have tailWithin : count - 4 * state.quotient.size + 1 ≤
               4 * QuotientTrajectory.weight fuel (IterationState.step state) := by
-            rw [QuotientTrajectory.weight, if_neg finished] at within
+            rw [QuotientTrajectory.weight, ite_eq_right finished] at within
             omega
           let nextFrame := MacroBoundary.frame (IterationState.step state) modulus
             (IterationState.step_admissible state valid active)

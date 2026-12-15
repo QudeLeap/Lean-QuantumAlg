@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Program
-import all QuantumAlg.Core.Execution.Measured.Stage
+import all QuantumAlg.Core.Execution.Measured.FiniteStage
 import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
@@ -61,7 +61,7 @@ lemma window_stage_store_matrix (ports : Ports ctx totalBits (active + 1))
                 (nativeStageKraus ports environment.quantum Reference outcome).conjTranspose
           else 0 := by
   unfold stage nativeStageKraus
-  exact Circuit.unitary_measureZ_selected_store_matrix
+  exact Circuit.unitary_measureZ_finiteSelected_store_matrix
     (gates := AlgorithmGate.model) (oracles := .empty)
     (operations := operations) (services := services)
     (Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp (ports.wires 0) (ports.qubits 0))

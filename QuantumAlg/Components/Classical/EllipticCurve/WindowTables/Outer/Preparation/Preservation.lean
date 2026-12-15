@@ -43,8 +43,7 @@ private lemma double_read (source destination : Fin length)
     (before : Store ctx × model.HiddenState) :
     (frame.doubleRecord spec source destination environment before).1.1.read observed =
       before.1.read observed := by
-  rw [frame.doubleRecord_store]
-  exact frame.doubleStore_read_other spec source destination before.1 observed
+  exact frame.doubleRecord_read_other spec source destination environment before observed
     (free _ (by simp)) (free _ (by simp)) (free _ (by simp))
     (free _ (by simp)) (free _ (by simp)) (free _ (by simp))
 

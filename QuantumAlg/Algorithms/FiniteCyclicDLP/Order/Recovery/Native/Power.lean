@@ -72,20 +72,20 @@ public abbrev recoveryModel (_P : KnownOrderProblem G) (oracles : OracleModel) :
       input := serviceInput result
       output := result }
 
-/-- One stored candidate bit either performs the granted multiplication or
-leaves the accumulator unchanged. -/
-@[expose, implicit_reducible] public def multiplyChoice (result : CWriteRef ctx .bit)
-    (value : CShape.Value .bit) : Circuit (recoveryModel P oracles) ctx ctx :=
-  match value with
-  | .bit false => .id (model := recoveryModel P oracles) ctx
-  | .bit true => multiplyGeneratorQuery (oracles := oracles) P result
+/-- A stored bit selects the granted multiplication or the unchanged accumulator. -/
+@[expose, implicit_reducible] public def multiplyChoice
+    (bit : CInputRef ctx .bit) (result : CWriteRef ctx .bit) :
+    Circuit (recoveryModel P oracles) ctx ctx :=
+  .ifBit (model := recoveryModel P oracles) bit
+    (multiplyGeneratorQuery (oracles := oracles) P result)
+    (Circuit.id (model := recoveryModel P oracles) ctx)
 
 /-- One big-endian exponentiation step squares before the selected multiply. -/
 @[expose, implicit_reducible] public def powerStep
     (bit : CInputRef ctx .bit) (result : CWriteRef ctx .bit) :
     Circuit (recoveryModel P oracles) ctx ctx :=
-  .seq (squareQuery (oracles := oracles) P result) (.branch bit (multiplyChoice (oracles :=
-    oracles) P result))
+  .seq (squareQuery (oracles := oracles) P result)
+    (multiplyChoice (oracles := oracles) P bit result)
 
 /-- Scan every actual candidate bit from most significant to least significant. -/
 @[expose, implicit_reducible] public def powerScan {width : Nat}

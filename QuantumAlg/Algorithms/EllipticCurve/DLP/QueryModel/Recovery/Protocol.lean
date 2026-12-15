@@ -15,6 +15,7 @@ import all QuantumAlg.Core.Execution.State.Requirement
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Packing
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!
 # Independent full original-input finite declared-query ECDLP protocol
@@ -78,7 +79,8 @@ public def wholeProblem (I : ECDLPInstance E)
   resources :=
     { events := eventBudget I expansion nontrivial count
       resident := tailResidentBudget I
-      auxiliary := tailAuxiliaryBudget I }
+      auxiliary := tailAuxiliaryBudget I
+      codeSize := wholeSizeLimit I count }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (eventBudget I expansion nontrivial count)
 
@@ -88,6 +90,13 @@ public def wholeAlgorithm (I : ECDLPInstance E)
     (nontrivial : 2 ≤ (problem I).order) (count : Nat) :
     Algorithm (Sampling.executionModel I) (Sampling.pre I) (post I)
       (.option (.unsignedWord (scalarWidth I))) := ⟨run I expansion nontrivial count⟩
+
+/-- The fixed-count algorithm runs the program used by the recovery success law. -/
+public lemma wholeAlgorithm_run (I : ECDLPInstance E)
+    (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)
+    (nontrivial : 2 ≤ (problem I).order) (count : Nat) :
+    (wholeAlgorithm I expansion nontrivial count).run =
+      run I expansion nontrivial count := by rfl
 
 end
 

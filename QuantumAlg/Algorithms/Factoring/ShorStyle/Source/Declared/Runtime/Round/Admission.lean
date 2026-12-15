@@ -6,8 +6,10 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Protocol
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Entry
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.CompletionRefs
 import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
@@ -32,11 +34,13 @@ lemma initialized_admitted (base : RuntimeCtx .quantum) (noQuantum : base.quantu
     (model : NumberTheory.Factoring.SemiprimeFactorModel N) {Reference : Register}
     (original : OracleInput
       (executionModel N).classicalOracles base Reference) :
-    inputDomain (Initialized.bank base noQuantum N) model (Initialized.cells base noQuantum N)
-      (((Initialized.ready base noQuantum N).nextInput
+    inputDomain (Initialized.completionBank base noQuantum N) model
+      (Initialized.completionCells base noQuantum N)
+      (((Initialized.completionReady base noQuantum N).nextInput
         environment original).localState) := by
   constructor
-  · exact Initialized.nextInput_local_support (environment := environment) base noQuantum N original
+  · exact Initialized.nextInput_local_support (environment := environment)
+      base noQuantum N original
   · intro record positive
     exact Or.inr (Initialized.nextInput_latch_absent
         (environment := environment) base noQuantum N original record positive)
@@ -44,18 +48,18 @@ lemma initialized_admitted (base : RuntimeCtx .quantum) (noQuantum : base.quantu
 /-- The initializer's bank is owned while arbitrary borrowed classical/reference state survives. -/
 lemma initialized_noBorrowedQuantum (base : RuntimeCtx .quantum)
     (noQuantum : base.quantumWires = []) (N : Nat) :
-    (Initialized.bank base noQuantum N).borrowedQuantumWires = [] := by
+    (Initialized.completionBank base noQuantum N).borrowedQuantumWires = [] := by
   have empty := base.borrowedQuantumWires_sublist
   rw [noQuantum] at empty
-  exact (Initialized.ready base noQuantum N).borrowedQuantumWires_preserved.trans
+  exact (Initialized.completionReady base noQuantum N).borrowedQuantumWires_preserved.trans
     (List.sublist_nil.mp empty)
 
 /-- Actual complete feedback supplies both local obligations for its genuine successor. -/
 lemma nextInput_admitted (ctx : RuntimeCtx .quantum) {N : Nat}
     (model : NumberTheory.Factoring.SemiprimeFactorModel N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated cells result) {Reference : Register}
+    (separated : LegacyScan.Separated cells result) {Reference : Register}
     (original : OracleInput
       (executionModel N).classicalOracles ctx Reference)
     (admitted : inputDomain ctx model cells original.localState) :

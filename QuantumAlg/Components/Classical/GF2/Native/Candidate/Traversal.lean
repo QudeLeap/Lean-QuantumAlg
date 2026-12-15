@@ -177,23 +177,23 @@ private lemma row_bit
     simp only [CShape.wordOfNat, CShape.Value.toNat, Nat.zero_mod]
   rw [and_value, zeroNat]
   cases lookup : ClassicalAlgorithms.GF2.pivotForColumn? result column with
-  | none => simp only [Bool.false_eq_true, if_false, Bool.and_false, Bool.or_false]
+  | none => simp only [Bool.false_eq_true, ite_false, Bool.and_false, Bool.or_false]
   | some pivot =>
       by_cases same : row = pivot.row
       · subst row
-        simp only [decide_true, if_true, Bool.true_and]
+        simp only [decide_true, ite_true, Bool.true_and]
         cases bit : ClassicalAlgorithms.GF2.testBit (result.reduced pivot.row) selected with
         | false =>
             have clear := (ClassicalAlgorithms.GF2.land_freeColumnMask_eq_zero_iff_testBit_eq_false
               choice (result.reduced pivot.row)).mpr bit
-            rw [if_pos clear]
+            rw [ite_eq_left clear]
             simp only [Bool.and_false, Bool.or_false]
         | true =>
             have nonzero := (ClassicalAlgorithms.GF2.land_freeColumnMask_ne_zero_iff_testBit_eq_true
               choice (result.reduced pivot.row)).mpr bit
-            rw [if_neg nonzero, Nat.testBit_or, power_bit]
+            rw [ite_eq_right nonzero, Nat.testBit_or, power_bit]
             simp only [Bool.and_true]
-      · simp only [same, decide_false, Bool.false_eq_true, if_false,
+      · simp only [same, decide_false, Bool.false_eq_true, ite_false,
           Bool.false_and, Bool.and_false, Bool.or_false]
 
 private lemma rows_bit

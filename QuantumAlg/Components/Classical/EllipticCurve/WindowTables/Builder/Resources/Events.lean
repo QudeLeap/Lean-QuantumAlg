@@ -112,7 +112,7 @@ lemma doubleRow_pool_le (spec : ModulusSpec width) (source destination : Fin len
   intro index selected
   fin_cases index <;> first
     | exact (Field.Native.Shared.sharedAddIntoWord_resourcePool _ _ _ _ selected).le
-    | exact Field.Native.coefficientIntoWord_pool_le spec _ _ selected
+    | exact Field.Native.Shared.sharedCoefficientIntoWord_pool_le _ _ _ selected
     | exact (nativePower_scopedMultiply_pool _ _ _ _ selected).le
     | exact (Field.Native.Shared.sharedSubIntoWord_resourcePool _ _ _ _ selected).le
     | exact (Accounting.rowWrite_pool _ _ _ selected).le
@@ -185,10 +185,10 @@ lemma prepareSeed_pool_le (spec : ModulusSpec width) (level : Fin window) :
         seedEnvelope model (2 ^ window) spec level.val := by
   unfold prepareSeed seedEnvelope
   by_cases first : level.val = 0
-  · rw [if_pos first, if_pos first]
+  · rw [ite_eq_left first, ite_eq_left first]
     intro path
     exact (frame.seedRow_pool _ path).le
-  · rw [if_neg first, if_neg first]
+  · rw [ite_eq_right first, ite_eq_right first]
     exact frame.doubleRow_pool_le spec _ _
 
 /-- One actual layer pays its seed, every denominator, shared inverse and every extension. -/

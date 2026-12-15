@@ -107,8 +107,8 @@ private lemma evolved_product_diagonal {n : Nat} (marked : Fin (2 ^ n) → Bool)
       (prodEquiv (source, work))‖ ^ 2 = _
   rw [NormalizedVector.tensor_apply_prod, NormalizedVector.ket_apply]
   by_cases zero : work = 0
-  · simp only [zero, if_true, mul_one]
-  · simp only [zero, if_false, mul_zero, norm_zero, zero_pow (by decide : 2 ≠ 0)]
+  · simp only [zero, ite_true, mul_one]
+  · simp only [zero, ite_false, mul_zero, norm_zero, zero_pow (by decide : 2 ≠ 0)]
 
 /-- Every final output-block mass is the original query-readout Born fiber,
 derived from actual elementary gates and measured source wires, with the work wire retained. -/
@@ -168,9 +168,9 @@ lemma code_block_mass {n : Nat} (marked : Fin (2 ^ n) → Bool) (k : Nat)
       apply Finset.sum_congr rfl
       intro source _
       by_cases accepted : CShape.Value.bits ((zMeasure (layout n)).readout source) = output
-      · simp only [accepted, if_true, evolved_product_diagonal]
-        simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      · simp only [accepted, if_false, Complex.zero_re, Finset.sum_const_zero]
+      · simp only [accepted, ite_true, evolved_product_diagonal]
+        simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+      · simp only [accepted, ite_false, Complex.zero_re, Finset.sum_const_zero]
 
 end
 

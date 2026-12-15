@@ -78,7 +78,7 @@ lemma windowPrefix_complete (radix windows : Nat) (firstBase secondBase : G)
           Nat.FixedWidth.Radix.digit radix branch.2 (logical windows index).val)) := by
     funext product index
     simp only [paired_second, Window.addend, Fin.val_natAdd]
-    rw [if_neg (by omega), Nat.add_sub_cancel_left]
+    rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
   rw [firstUpdate, secondUpdate]
   rw [foldl_powers_reindexed windows (logical windows) secondBase _
     (fun index => radix ^ index.val * Nat.FixedWidth.Radix.digit radix branch.2 index.val)]

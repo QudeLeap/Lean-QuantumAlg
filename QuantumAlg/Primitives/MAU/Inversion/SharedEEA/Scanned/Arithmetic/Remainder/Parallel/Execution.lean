@@ -87,7 +87,7 @@ lemma program_apply_enabled (width : Nat) (positive : 1 ≤ width) (signed : Boo
   have within : prepared.2.1.toNat < width + 3 := by omega
   have middle := RemainderWindow.program_apply width positive signed environment prepared
     preparedClean preparedZero within
-  rw [control, if_pos rfl, RemainderWindow.length_congr width
+  rw [control, ite_eq_left rfl, RemainderWindow.length_congr width
     (prepared.2.1.toNat + 1) selected.length (by omega) selectedFits signed lengthEq] at middle
   have frameInput : prepared =
       (ArithmeticAlignment.Fixed.frame width selected.below).grouping addressed := rfl

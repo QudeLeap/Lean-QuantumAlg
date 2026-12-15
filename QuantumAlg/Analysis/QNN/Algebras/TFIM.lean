@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import QuantumAlg.Analysis.QNN.Core.VarianceFormula
@@ -186,7 +186,7 @@ lemma majoranaPath_connected {n : ℕ} (hn : 1 ≤ n) : (majoranaPath n).Connect
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
   unfold majoranaPath
   rw [show 2 * (1 + m) = (2 * m + 1) + 1 by omega]
-  exact SimpleGraph.pathGraph_connected (2 * m + 1)
+  exact SimpleGraph.connected_pathGraph_add_one (2 * m + 1)
 
 /-- Open-chain TFIM generators, expressed as consecutive Jordan--Wigner Majorana edges. -/
 public def gens (n : ℕ) : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :=

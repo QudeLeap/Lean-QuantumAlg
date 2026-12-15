@@ -44,13 +44,17 @@ lemma measuredFeedbackBit_events (inverse : Bool) (separation : Nat)
     (path : (feedbackBit base noQuantum m ell width inverse separation previous).Path) :
     (feedbackBit base noQuantum m ell width inverse separation previous).resourcePool path ≤
       oneQubit := by
-  change ResourcePool.ofList
-    ((feedbackProgram base noQuantum m ell width inverse separation path.1).eventTrace
-      BitWord.model .empty) ≤ _
-  unfold feedbackProgram
-  split
-  · exact le_rfl
-  · exact (show (0 : ResourcePool model) ≤ oneQubit from zero_le)
+  have arm (value : CShape.Value (.finite 2)) :
+      ResourcePool.ofList
+        ((feedbackProgram base noQuantum m ell width inverse separation value).eventTrace
+          BitWord.model .empty) ≤ oneQubit := by
+    unfold feedbackProgram
+    split
+    · exact le_rfl
+    · exact (show (0 : ResourcePool model) ≤ oneQubit from zero_le)
+  rcases path with phase | neutral
+  · exact arm (.finite 1)
+  · exact arm (.finite 0)
 
 /-- The actual chronological feedback prefix retains every prior-bit phase opportunity. -/
 lemma measuredFeedbackPrefix_events (inverse : Bool) {bits : Nat}

@@ -44,7 +44,7 @@ private lemma word_sign_ne (width : Nat) (first : Bool) (index : Fin (width + 3)
     (sourceBit width (SharedEEA.signBit width)).wire.val at values
   rw [ArithmeticTemplate.wordBit_value, sourceBit_wire, SharedEEA.signBit_wire] at values
   have within := index.isLt
-  cases first <;> simp only [Bool.false_eq_true, if_false, if_true] at values <;> omega
+  cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] at values <;> omega
 
 private def preGate (width : Nat) (index : Fin (width + 3)) : GateSpec (encoding width) :=
   .cnot (ArithmeticTemplate.wordBit width false index) (sign width)
@@ -69,7 +69,7 @@ private lemma word_below (width : Nat) (first : Bool) (index : Fin (width + 3)) 
       (SharedEEA.iterationBit width).wire.val := by
   rw [ArithmeticTemplate.wordBit_value, SharedEEA.iterationBit_wire]
   have within := index.isLt
-  cases first <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases first <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 private lemma sign_below (width : Nat) :
     (sign width).wire.val < (SharedEEA.iterationBit width).wire.val := by
@@ -83,17 +83,17 @@ private lemma source_below (width : Nat) (kind : Kind) (index : Nat)
   by_cases within : index < width + 3
   · cases kind with
     | pre =>
-        simp only [source, dif_pos within] at present
+        simp only [source, dite_eq_left within] at present
         split_ifs at present
         · simp only [List.mem_singleton] at present
           subst gate
           exact ⟨word_below width false _, sign_below width⟩
         · exact False.elim (List.not_mem_nil present)
     | carry =>
-        simp only [source, dif_pos within, List.mem_singleton] at present
+        simp only [source, dite_eq_left within, List.mem_singleton] at present
         subst gate
         exact ⟨word_below width true _, word_below width false _, sign_below width⟩
-  · simp only [source, dif_neg within, List.not_mem_nil] at present
+  · simp only [source, dite_eq_right within, List.not_mem_nil] at present
 
 private lemma address_after (width : Nat) (index : Fin (ScanMetadata.addressWidth width)) :
     (SharedEEA.iterationBit width).wire.val ≤
@@ -132,7 +132,7 @@ def payload (width : Nat) (kind : Kind) (label : Fin (2 ^ ScanMetadata.addressWi
   controlWork := by
     change (SelectionFrame.stack width ⟨ScanMetadata.addressWidth width, by omega⟩).wire ≠ _
     unfold SelectionFrame.stack
-    rw [dif_neg (by
+    rw [dite_eq_right (by
       change ScanMetadata.addressWidth width ≠ 0
       unfold ScanMetadata.addressWidth
       omega)]

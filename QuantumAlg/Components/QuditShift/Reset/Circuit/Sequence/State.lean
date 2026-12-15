@@ -85,7 +85,7 @@ private lemma resetWireToBasis_supported {allowAllocation : Bool} (wire : Fin ct
       Reference state) := by
   intro result left right refLeft refRight different
   rw [resetWireToBasis_block_entry (allowAllocation := allowAllocation)]
-  simp only [different, false_and, if_false, ite_self, Finset.sum_const_zero]
+  simp only [different, false_and, ite_false, ite_self, Finset.sum_const_zero]
 
 private lemma resetWireToBasis_preserves {allowAllocation : Bool}
     (wire focus : Fin ctx.systemCount)
@@ -213,8 +213,8 @@ lemma resetToBasis_block_entry {allowAllocation : Bool}
   · subst left
     by_cases sameRight : right = label
     · subst right
-      simp only [and_self, if_true]
-    · simp only [sameRight, and_false, if_false]
+      simp only [and_self, ite_true]
+    · simp only [sameRight, and_false, ite_false]
       have hermitian :=
         (((resetToBasis (allowAllocation := allowAllocation) implementations outputs label).execute
           environment
@@ -222,7 +222,7 @@ lemma resetToBasis_block_entry {allowAllocation : Bool}
           record).positive.isHermitian
       rw [← hermitian.apply (label, refLeft) (right, refRight),
         rowZero right sameRight label refRight refLeft, star_zero]
-  · simp only [sameLeft, false_and, if_false]
+  · simp only [sameLeft, false_and, ite_false]
     exact rowZero left sameLeft right refLeft refRight
 
 /-- The prescribed ket factors from each actual record's full conditional reference coefficient. -/

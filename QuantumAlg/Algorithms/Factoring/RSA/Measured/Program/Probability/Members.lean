@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Members
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Formula
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
 import all QuantumAlg.Util.PMF.VectorMass
 import all QuantumAlg.Core.Execution.Store.Read
@@ -100,7 +100,7 @@ lemma rsaMeasuredProbability_memberSequence_iid (batch : Fin count) (length : Na
       simp only [Circuit.forRangeReferenceKernel, memberStores,
         PMF.independentReplicateVector, PMF.pure_apply, apply_ite, ENNReal.toReal_one,
         ENNReal.toReal_zero, Complex.ofReal_one, Complex.ofReal_zero,
-        ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   | succ length ih =>
       rw [Circuit.forRangeReferenceKernel, PMF.independentReplicateVector_weighted_cons]
       rw [memberParentReferenceKernel]

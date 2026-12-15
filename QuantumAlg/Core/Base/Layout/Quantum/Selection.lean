@@ -106,7 +106,7 @@ public lemma joinSelectedBasis_selected_value (layout : QuantumLayout systemCoun
     (selection : Finset (Fin systemCount)) (selected : layout.SelectedBasis selection)
     (complement : layout.ComplementBasis selection) (index : SelectedPosition selection) :
     layout.joinSelectedBasis selection selected complement index.val = selected index := by
-  simp only [joinSelectedBasis, dif_pos index.property]
+  simp only [joinSelectedBasis, dite_eq_left index.property]
 
 /-- Reassembly restores the full finite value at every complementary wire. -/
 public lemma joinSelectedBasis_complement_value (layout : QuantumLayout systemCount)
@@ -114,7 +114,7 @@ public lemma joinSelectedBasis_complement_value (layout : QuantumLayout systemCo
     (complement : layout.ComplementBasis selection)
     (index : SelectedPosition selectionᶜ) :
     layout.joinSelectedBasis selection selected complement index.val = complement index := by
-  simp only [joinSelectedBasis, dif_neg (Finset.mem_compl.mp index.property)]
+  simp only [joinSelectedBasis, dite_eq_right (Finset.mem_compl.mp index.property)]
 
 /-- Selection and complement give an exact basis equivalence by restriction. -/
 @[expose]

@@ -38,7 +38,7 @@ lemma read_right_work2 (payload : WordPacking.Work2Payload coefficientWidth rema
   apply BitVec.eq_of_getLsbD_eq
   intro index within
   simp only [BitVec.getLsbD_extractLsb', BitVec.getLsbD_cast, WordPacking.packWork2,
-    BitVec.getLsbD_append, Nat.zero_add, within, decide_true, Bool.true_and, if_true]
+    BitVec.getLsbD_append, Nat.zero_add, within, decide_true, Bool.true_and, ite_true]
 
 /-- The first-word suffix reads its remainder independently of the coefficient and quotient. -/
 lemma read_right_work1
@@ -50,7 +50,7 @@ lemma read_right_work1
   intro index within
   have withinTail : index < quotientWidth + remainderWidth := by omega
   simp only [BitVec.getLsbD_extractLsb', BitVec.getLsbD_cast, WordPacking.packWork1,
-    BitVec.getLsbD_append, Nat.zero_add, withinTail, within, decide_true, Bool.true_and, if_true]
+    BitVec.getLsbD_append, Nat.zero_add, withinTail, within, decide_true, Bool.true_and, ite_true]
 
 /-- The macro first-word suffix contains its complete actual remainder. -/
 lemma first_remainder (state : IterationState) (modulus : Nat)

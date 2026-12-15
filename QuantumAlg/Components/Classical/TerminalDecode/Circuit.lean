@@ -47,9 +47,17 @@ def bitRefRoutine {model : ExecutionModel} [BitWord.Selected model]
     (input : CInputRef ctx .bit) (output : CWriteRef ctx (OutputShape width)) :
     Circuit model ctx ctx :=
   .seq (BitWord.instruction (execution := model) (shiftOp width output))
-    (.branch input (fun value =>
-      if value.toBool then BitWord.instruction (execution := model) (incrementOp width output)
-        else .id ctx))
+    (.ifBit input
+      (BitWord.instruction (execution := model) (incrementOp width output)) (.id ctx))
+
+/-- The selected sum arm retains its complete child path and identifies the stored bit. -/
+def bitRefSelected {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} {width : Nat}
+    (input : CInputRef ctx .bit) (output : CWriteRef ctx (OutputShape width))
+    (path : (bitRefRoutine (model := model) input output).Path) : Bool :=
+  match path.2 with
+  | Sum.inl _ => true
+  | Sum.inr _ => false
 
 /-- Literal ordered composition of the source-addressed append instructions. -/
 def foldBitRefs {model : ExecutionModel} [BitWord.Selected model]

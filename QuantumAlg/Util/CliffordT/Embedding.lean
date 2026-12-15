@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Util.CliffordT.Ring
 import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring

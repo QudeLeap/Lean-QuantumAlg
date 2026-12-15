@@ -244,7 +244,7 @@ public lemma binaryEndpoint_recoveryCircuit_pool_le (P : KnownOrderProblem G) :
           (model := Reusable.model P)
           (outputRef P)).resourcePool path ≤ recoveryEventBudget P := by
       intro path
-      simp only [recoveryEventBudget, dif_pos trivial]
+      simp only [recoveryEventBudget, dite_eq_left trivial]
       exact le_of_eq
         (ClassicalRoutines.FiniteCyclicDLP.Trivial.Native.zeroInto_resourcePool
           (model := Reusable.model P) (outputRef P) path)
@@ -261,7 +261,7 @@ public lemma binaryEndpoint_recoveryCircuit_pool_le (P : KnownOrderProblem G) :
           trivial) (sampleCount P)
           (retainedSample P) (outputRef P)).resourcePool path ≤ recoveryEventBudget P := by
       intro path
-      simp only [recoveryEventBudget, dif_neg trivial]
+      simp only [recoveryEventBudget, dite_eq_right trivial]
       exact OrderRecovery.Native.recoveryInto_pool_le (oracles := Binary.Oracle.model P) P
         (recoverySpec P trivial)
         (sampleCount P) (retainedSample P) (outputRef P) path
@@ -285,7 +285,7 @@ public lemma binaryEndpoint_recoveryCircuit_depth_le (P : KnownOrderProblem G)
           (model := Reusable.model P)
           (outputRef P)).depth duration path ≤ recoveryDepthLimit P duration := by
       intro path
-      simp only [recoveryDepthLimit, dif_pos trivial]
+      simp only [recoveryDepthLimit, dite_eq_left trivial]
       exact le_of_eq
         (ClassicalRoutines.FiniteCyclicDLP.Trivial.Native.zeroInto_durationDepth
           (model := Reusable.model P) (outputRef P) duration path)
@@ -303,7 +303,7 @@ public lemma binaryEndpoint_recoveryCircuit_depth_le (P : KnownOrderProblem G)
           (retainedSample P) (outputRef P)).depth duration path ≤
             recoveryDepthLimit P duration := by
       intro path
-      simp only [recoveryDepthLimit, dif_neg trivial]
+      simp only [recoveryDepthLimit, dite_eq_right trivial]
       exact OrderRecovery.Native.recoveryInto_depth_le (oracles := Binary.Oracle.model P) P
         (recoverySpec P trivial)
         (sampleCount P) (retainedSample P) (outputRef P) duration path

@@ -39,7 +39,7 @@ private lemma phase_weight_decomposition {shape : CShape} (ctx : RuntimeCtx .qua
   cases measured : store.read (Iteration.phaseInput ctx N) with
   | bits phase =>
       simp only [sourceRead, measured, phaseRead, CShape.Value.bits.injEq,
-        mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- The actual source law remains jointly conditional on every original real input value. -/
 lemma iteration_input_source_reference (ctx : RuntimeCtx .quantum) (N : Nat)

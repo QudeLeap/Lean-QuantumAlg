@@ -71,7 +71,7 @@ lemma comparisonLayout_low_output (layout : Layout encoding width) (wide : 2 ≤
 /-- The same original reduction flag is exactly the high comparison carry output. -/
 lemma comparisonLayout_high_output (layout : Layout encoding width) (wide : 2 ≤ width) :
     (layout.comparisonLayout wide).output ⟨width - 1, by omega⟩ = layout.flag := by
-  simp only [comparisonLayout, comparisonOutputPort, dif_neg (by omega : width - 1 ≠ 0),
+  simp only [comparisonLayout, comparisonOutputPort, dite_eq_right (by omega : width - 1 ≠ 0),
     dite_true, flag]
 
 /-- Every middle comparison carry output is precisely its supplied arbitrary dirty port. -/
@@ -79,8 +79,8 @@ lemma comparisonLayout_middle_output (layout : Layout encoding width) (wide : 2 
     (index : Fin (width - 2)) :
     (layout.comparisonLayout wide).output ⟨index.val + 1, by omega⟩ = layout.dirty index := by
   simp only [comparisonLayout, comparisonOutputPort,
-    dif_neg (by have inside := index.isLt; omega : index.val + 1 ≠ 0),
-    dif_neg (by have inside := index.isLt; omega : index.val + 1 ≠ width - 1)]
+    dite_eq_right (by have inside := index.isLt; omega : index.val + 1 ≠ 0),
+    dite_eq_right (by have inside := index.isLt; omega : index.val + 1 ≠ width - 1)]
   rfl
 
 end

@@ -145,7 +145,7 @@ public lemma nativeLayer_quantumTime (applications : List (GateModel.Application
       rw [LayerPart.layerPart_join_depth, LayerPart.layerPart_native_depth]
       change max 1 ((nativeLayer rest _).evaluatedEventDepth _) = _
       rw [ih]
-      simp only [List.cons_ne_nil, if_false]
+      simp only [List.cons_ne_nil, ite_false]
       split <;> rfl
 
 /-- The same empty/nonempty depth law holds when every native event has duration one. -/
@@ -161,7 +161,7 @@ public lemma nativeLayer_unitDepth (applications : List (GateModel.Application g
       rw [LayerPart.layerPart_join_depth, LayerPart.layerPart_native_depth]
       change max 1 ((nativeLayer rest _).evaluatedEventDepth _) = _
       rw [ih]
-      simp only [List.cons_ne_nil, if_false]
+      simp only [List.cons_ne_nil, ite_false]
       split <;> rfl
 
 end

@@ -59,7 +59,7 @@ def prev {L : ℕ} (j : Fin L) : Fin L :=
   by_cases h : j.val + 1 < L
   · simp [h]
   · have hj : j.val = L - 1 := by omega
-    simpa only [if_neg h, ↓reduceIte] using hj.symm
+    simpa only [ite_eq_right h, ↓reduceIte] using hj.symm
 
 @[simp] lemma next_prev {L : ℕ} (j : Fin L) : next (prev j) = j := by
   apply Fin.ext

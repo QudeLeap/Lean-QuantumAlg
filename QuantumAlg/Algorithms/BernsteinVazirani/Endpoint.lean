@@ -20,6 +20,7 @@ import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Distribution
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Restoration
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Resources
+import all QuantumAlg.Primitives.WalshHadamard.Readout.Size
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Space
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Problem
@@ -67,6 +68,7 @@ resident and auxiliary space are at most n+1 dimension-two systems and 2n
 classical bits, with no systems at other dimensions. Unit-event depth is at
 most `1+(if n=0 then 3 else 4)+n+1`. At n=0 no measurement is performed and
 packing still emits one actual event.
+The complete fixed program has exactly `8*n+23` stored syntax nodes.
 **Success.** Exact recovery with probability one, together with mandatory
 joint restoration of the borrowed classical input and external reference.
 **Source.** The hidden inner-product problem and exact one-query recovery in
@@ -83,12 +85,22 @@ measurement writes and classical packing are additionally accounted for.
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => []
   resources :=
-    { events := eventBudget n, resident := spaceBudget n, auxiliary := spaceBudget n }
-  quantumTimeLimit := depthBudget n
+    { events :=
+        (n + 1) • ResourcePool.singleton (model := model n) (.preparation (2 : ℕ+)) +
+        ((2 * n + 2) • ResourcePool.singleton (model := model n)
+          (.gate AlgorithmGate.Coordinate.singleQubit) +
+          ResourcePool.singleton (model := model n) (.oracle XorOracle.Coordinate.xor)) +
+        (n • ResourcePool.singleton (model := model n) (.measurement (2 : ℕ+)) +
+          ResourcePool.singleton (model := model n)
+            (.classicalOperation (Resource.ClassicalOpLabel.nominalEncoding (.packFiniteBits n))))
+      resident := SpacePool.ofCounts [(.classicalBits, 2 * n), (.quantumSystems 2, n + 1)]
+      auxiliary := SpacePool.ofCounts [(.classicalBits, 2 * n), (.quantumSystems 2, n + 1)]
+      codeSize := 8 * n + 23 }
+  quantumTimeLimit := 1 + (if n = 0 then 3 else 4) + n + 1
 
 /-- The actual native execution recovers every hidden string with probability one,
 preserving borrowed correlations and satisfying the independent complete resource bounds. -/
-public theorem main (n : Nat) :
+@[entrypoint] public theorem main (n : Nat) :
     ∃ candidate : Algorithm (model n) pre (post n) (.bits n),
       Algorithm.Solves candidate (problem n) := by
   refine ⟨algorithm n, ?_⟩
@@ -115,12 +127,18 @@ public theorem main (n : Nat) :
   · intro _actual _hidden _Reference _input _valid _initialized path _supported
     exact le_of_eq (code_events n path)
   · intro _actual _hidden _Reference _input _valid _initialized path _supported
-    exact code_residentSpace n path
+    have bounded := code_residentSpace n path
+    rw [spaceFormula_eq_literal] at bounded
+    exact bounded
   · intro _actual _hidden _Reference _input _valid _initialized path _supported
-    exact code_auxiliarySpace n path
+    have bounded := code_auxiliarySpace n path
+    rw [spaceFormula_eq_literal] at bounded
+    exact bounded
   · intro _actual _hidden _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (code_depth n path)
+  · change (code n).size ≤ 8 * n + 23
+    exact (code_size n).le
 
 end
 

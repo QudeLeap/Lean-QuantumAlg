@@ -10,12 +10,11 @@ import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Coefficient.Encodin
 import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!
-# Original pure signed-coefficient reduction
+# Signed-coefficient reduction
 
-The original widened operand width, two's-complement decoding, sign/magnitude
-reduction and canonical residue theorems are independent of the old machine
-interpreter. Their existing declaration names and bodies are preserved here.
-No inverse correctness or runtime input assumption is added by this model.
+The widened operand width, two's-complement decoding, sign/magnitude reduction
+and canonical residue theorems are independent of a machine interpreter.
+They do not establish inverse correctness or add runtime input assumptions.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.NumberTheory.Checked.SignedReduction
@@ -99,8 +98,8 @@ lemma rawCanonicalNat_lt_modulus {width : Nat}
   · by_cases remainderZero : rawMagnitudeRemainder spec raw = 0
     · simp [rawCanonicalNat, negative, remainderZero,
         modulusSpec_modulus_pos spec]
-    · simp only [rawCanonicalNat, negative, if_true, remainderZero,
-        if_false]
+    · simp only [rawCanonicalNat, negative, ite_true, remainderZero,
+        ite_false]
       omega
   · have nonnegative : rawIsNegative raw = false :=
       Bool.eq_false_of_not_eq_true negative
@@ -150,8 +149,8 @@ lemma decodeRawSignedWord_eq_signedMagnitude {width : Nat}
       exact of_decide_eq_true negative
     have notSmall : ¬ 2 * raw.toNat < 2 ^ signedWidth width := by
       omega
-    rw [if_neg notSmall]
-    simp only [rawMagnitude, negative, if_true, CShape.wordModulus]
+    rw [ite_eq_right notSmall]
+    simp only [rawMagnitude, negative, ite_true, CShape.wordModulus]
     have rawLe : raw.toNat ≤ 2 ^ signedWidth width :=
       Nat.le_of_lt raw.toNat_lt
     rw [Int.ofNat_sub rawLe]
@@ -169,7 +168,7 @@ lemma decodeRawSignedWord_eq_signedMagnitude {width : Nat}
       exact Nat.lt_of_not_ge notThreshold
     have small : 2 * raw.toNat < 2 ^ signedWidth width := by
       omega
-    rw [if_pos small]
+    rw [ite_eq_left small]
     simp [rawMagnitude, nonnegative]
 
 @[simp] lemma residueOfInt_natCast_val {width : Nat}

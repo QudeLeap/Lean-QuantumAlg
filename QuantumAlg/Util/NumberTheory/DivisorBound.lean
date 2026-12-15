@@ -247,8 +247,7 @@ lemma card_divisors_pow_eight_le_of_local
       simp only [Finset.prod_pow]
     _ ≤ ∏ p ∈ n.primeFactors,
         (2 ^ correction p * p ^ n.factorization p) := by
-      exact Finset.prod_le_prod (fun _p _hp => Nat.zero_le _)
-        hlocal
+      exact Finset.prod_le_prod hlocal
     _ = 2 ^ (∑ p ∈ n.primeFactors, correction p) * n := by
       rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
       rw [← Nat.prod_factorization_eq_prod_primeFactors]
@@ -382,18 +381,18 @@ lemma prime_power_nine_bound
   by_cases hlarge : 512 ≤ p
   · have hcorrection : primePowerNineCorrectionBits p = 0 := by
       unfold primePowerNineCorrectionBits
-      simp only [if_neg (by omega : ¬ p < 3),
-        if_neg (by omega : ¬ p < 5),
-        if_neg (by omega : ¬ p < 7),
-        if_neg (by omega : ¬ p < 11),
-        if_neg (by omega : ¬ p < 13),
-        if_neg (by omega : ¬ p < 19),
-        if_neg (by omega : ¬ p < 29),
-        if_neg (by omega : ¬ p < 37),
-        if_neg (by omega : ¬ p < 67),
-        if_neg (by omega : ¬ p < 131),
-        if_neg (by omega : ¬ p < 257),
-        if_neg (by omega : ¬ p < 512)]
+      simp only [ite_eq_right (by omega : ¬ p < 3),
+        ite_eq_right (by omega : ¬ p < 5),
+        ite_eq_right (by omega : ¬ p < 7),
+        ite_eq_right (by omega : ¬ p < 11),
+        ite_eq_right (by omega : ¬ p < 13),
+        ite_eq_right (by omega : ¬ p < 19),
+        ite_eq_right (by omega : ¬ p < 29),
+        ite_eq_right (by omega : ¬ p < 37),
+        ite_eq_right (by omega : ¬ p < 67),
+        ite_eq_right (by omega : ¬ p < 131),
+        ite_eq_right (by omega : ¬ p < 257),
+        ite_eq_right (by omega : ¬ p < 512)]
     rw [hcorrection, pow_zero, one_mul]
     calc
       (a + 1) ^ 9 ≤ (2 ^ a) ^ 9 :=
@@ -486,18 +485,18 @@ lemma sum_primeFactor_nine_corrections_le (n : Nat) :
       exact hnot (Finset.mem_filter.mpr ⟨hp, hpLt⟩)
     have hpGe : 512 ≤ p := Nat.le_of_not_gt hpNotLt
     unfold primePowerNineCorrectionBits
-    simp only [if_neg (by omega : ¬ p < 3),
-      if_neg (by omega : ¬ p < 5),
-      if_neg (by omega : ¬ p < 7),
-      if_neg (by omega : ¬ p < 11),
-      if_neg (by omega : ¬ p < 13),
-      if_neg (by omega : ¬ p < 19),
-      if_neg (by omega : ¬ p < 29),
-      if_neg (by omega : ¬ p < 37),
-      if_neg (by omega : ¬ p < 67),
-      if_neg (by omega : ¬ p < 131),
-      if_neg (by omega : ¬ p < 257),
-      if_neg (by omega : ¬ p < 512)]
+    simp only [ite_eq_right (by omega : ¬ p < 3),
+      ite_eq_right (by omega : ¬ p < 5),
+      ite_eq_right (by omega : ¬ p < 7),
+      ite_eq_right (by omega : ¬ p < 11),
+      ite_eq_right (by omega : ¬ p < 13),
+      ite_eq_right (by omega : ¬ p < 19),
+      ite_eq_right (by omega : ¬ p < 29),
+      ite_eq_right (by omega : ¬ p < 37),
+      ite_eq_right (by omega : ¬ p < 67),
+      ite_eq_right (by omega : ¬ p < 131),
+      ite_eq_right (by omega : ¬ p < 257),
+      ite_eq_right (by omega : ¬ p < 512)]
   rw [hsum, ← sum_wheelCandidate_nine_corrections]
   apply Finset.sum_le_sum_of_subset
   intro p hp
@@ -522,7 +521,7 @@ lemma card_divisors_pow_nine_le_of_local
       simp only [Finset.prod_pow]
     _ ≤ ∏ p ∈ n.primeFactors,
         (2 ^ correction p * p ^ n.factorization p) := by
-      exact Finset.prod_le_prod (fun _p _hp => Nat.zero_le _) hlocal
+      exact Finset.prod_le_prod hlocal
     _ = 2 ^ (∑ p ∈ n.primeFactors, correction p) * n := by
       rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
       rw [← Nat.prod_factorization_eq_prod_primeFactors]

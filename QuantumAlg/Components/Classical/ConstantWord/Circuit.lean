@@ -47,25 +47,33 @@ variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {width : Nat}
 
 /-- Append one compilation-time bit with its real selected native instructions. -/
-def append (output : CWriteRef ctx (.unsignedWord width)) : Bool → Circuit model ctx ctx
-  | false => .seq (BitWord.instruction (execution := model) (shiftOp output)) (.id ctx)
-  | true => .seq (BitWord.instruction (execution := model) (shiftOp output))
-      (BitWord.instruction (execution := model) (incrementOp output))
+def append (output : CWriteRef ctx (.unsignedWord width)) (bit : Bool)
+    (allowAllocation : Bool := true) : Circuit model ctx ctx allowAllocation :=
+  match bit with
+  | false =>
+      (BitWord.instruction (execution := model) (shiftOp output) allowAllocation).seq (.id ctx)
+  | true =>
+      (BitWord.instruction (execution := model) (shiftOp output) allowAllocation).seq
+        (BitWord.instruction (execution := model) (incrementOp output) allowAllocation)
 
 /-- Literal sequential composition of all supplied compilation-time bits. -/
-def fold (output : CWriteRef ctx (.unsignedWord width)) : List Bool → Circuit model ctx ctx
-  | [] => .id ctx
-  | bit :: remaining => .seq (append (model := model) output bit)
-      (fold output remaining)
+def fold (output : CWriteRef ctx (.unsignedWord width)) (bits : List Bool)
+    (allowAllocation : Bool := true) : Circuit model ctx ctx allowAllocation :=
+  match bits with
+  | [] => Circuit.id (model := model) (allowAllocation := allowAllocation) ctx
+  | bit :: remaining => (append (model := model) output bit allowAllocation).seq
+      (fold output remaining allowAllocation)
 
 /-- The compilation-time bits in the order consumed by the actual shifts. -/
 def constantBits (width constant : Nat) : Fin width → Bool :=
   fun index => constant.testBit index.rev.val
 
 /-- Load a constant modulo the intrinsic target-word width using the literal native fold. -/
-def circuit (output : CWriteRef ctx (.unsignedWord width)) (constant : Nat) :
-    Circuit model ctx ctx :=
-  fold (model := model) output (List.ofFn (constantBits width constant))
+def circuit (output : CWriteRef ctx (.unsignedWord width)) (constant : Nat)
+    (allowAllocation : Bool := true) :
+    Circuit model ctx ctx allowAllocation :=
+  fold (model := model) (allowAllocation := allowAllocation) output
+    (List.ofFn (constantBits width constant))
 
 end
 

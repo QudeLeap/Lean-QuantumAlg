@@ -10,6 +10,8 @@ public import QuantumAlg.Components.Classical.FirstAccepted.Circuit
 public import QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Core.Execution.Classical.Composition
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
+import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Exact block semantics of the native first-accepted selector
@@ -55,38 +57,11 @@ public lemma firstAccepted_copy_execute (inputs : Inputs ctx width) (refs : Refs
     State.mapHistory, ExecutionState.executionState_mapClassical_comp, Function.comp_def]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-/-- Store update and dependent path selected by one actual take-bit value. -/
-public def copyChoiceStep (inputs : Inputs ctx width) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (store : Store ctx) : Store ctx ×
-      (if value.toBool then copyBody (model := model) inputs refs else Circuit.id (model := model)
-        ctx).Path :=
-  match value with
-  | .bit false => (store, ())
-  | .bit true => copyStep (model := model) inputs refs store
-
-public lemma copyChoice_execute (inputs : Inputs ctx width) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (Reference : Register)
-    {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
-    (if value.toBool then copyBody (model := model) inputs refs else Circuit.id (model := model)
-      ctx).execute environment Reference state =
-      state.mapClassical (fun entry =>
-        let result := copyChoiceStep (model := model) inputs refs value entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  cases value with
-  | bit bit =>
-      cases bit
-      · exact (Circuit.execute_id_mapClassical (environment := environment) Reference state).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
-      · exact (firstAccepted_copy_execute (model := model) inputs refs Reference state).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
-
-
 /-- The store and dependent path chosen by the actual take bit. -/
 public def conditionalStep (inputs : Inputs ctx width) (refs : Refs ctx width)
     (store : Store ctx) : Store ctx × (conditionalCopy (model := model) inputs refs).Path :=
-  let value := store.read (cellRead refs.take)
-  let selected := copyChoiceStep (model := model) inputs refs value store
-  (selected.1, ⟨value, selected.2⟩)
+  Circuit.ifBitStoreRecord (cellRead refs.take) (copyBody (model := model) inputs refs)
+    (.id ctx) (copyStep (model := model) inputs refs) (fun before => (before, ())) store
 
 /-- The branch maps each input block through its own stored take value. -/
 public lemma firstAccepted_conditional_execute (inputs : Inputs ctx width) (refs : Refs ctx width)
@@ -96,15 +71,16 @@ public lemma firstAccepted_conditional_execute (inputs : Inputs ctx width) (refs
       state.mapClassical (fun entry =>
         let result := conditionalStep (model := model) inputs refs entry.1
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  refine (Circuit.execute_branch_mapClassical (environment := environment) (cellRead refs.take) _
-    (fun value before =>
-      let result := copyChoiceStep (model := model) inputs refs value before.1
-      ((result.1, before.2), result.2))
-    (fun value reference history _ state =>
-      (copyChoice_execute (model := model) inputs refs value reference state).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
-
+  refine Circuit.execute_ifBitStoreRecord (cellRead refs.take)
+    (copyBody (model := model) inputs refs) (.id ctx) environment
+    (copyStep (model := model) inputs refs) (fun before => (before, ()))
+    (fun reference {_} _ current => firstAccepted_copy_execute inputs refs reference current)
+    ?_ Reference state
+  intro reference history _ current
+  rw [Circuit.execute_id_mapClassical]
+  apply ExecutionState.executionState_mapClassical_congr_decision
+  intro row
+  rfl
 
 /-- The concrete store and real nested path of the complete selector. -/
 public def step (inputs : Inputs ctx width) (refs : Refs ctx width) (store : Store ctx) :
@@ -146,11 +122,8 @@ public lemma firstAccepted_step_store (inputs : Inputs ctx width) (refs : Refs c
       if (decision.read (cellRead refs.take)).toBool then
         copyStore inputs refs decision else decision := by
   dsimp only [step, conditionalStep]
-  change (copyChoiceStep (model := model) inputs refs
-    ((decisionStore inputs refs store).read (cellRead refs.take))
-    (decisionStore inputs refs store)).1 = _
-  cases value : (decisionStore inputs refs store).read (cellRead refs.take) with
-  | bit bit => cases bit <;> rfl
+  rw [Circuit.ifBitStoreRecord_store]
+  rfl
 
 end
 

@@ -65,8 +65,8 @@ public lemma executionState_marginalLeft_mapClassical [DecidableEq D]
   apply Finset.sum_congr rfl
   intro original _
   by_cases same : read original = value
-  · simp only [same, if_true]
-  · simp only [same, if_false, Finset.sum_const_zero]
+  · simp only [same, ite_true]
+  · simp only [same, ite_false, Finset.sum_const_zero]
 
 /-- Move only the reference coordinates so the first reference factor can be observed away. -/
 @[expose] public def referenceFrameBasis :

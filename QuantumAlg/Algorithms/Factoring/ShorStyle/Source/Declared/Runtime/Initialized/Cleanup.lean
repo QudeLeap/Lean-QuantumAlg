@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.CompletionRefs
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Cleanup
 import all QuantumAlg.Core.Execution.Restart.Sequence
@@ -31,15 +32,15 @@ lemma nextInput_admitted (base : RuntimeCtx .quantum) (noQuantum : base.quantumW
     {N : Nat} (model : NumberTheory.Factoring.SemiprimeFactorModel N) {Reference : Register}
     (original : OracleInput
       (executionModel N).classicalOracles base Reference) :
-    Round.inputDomain (Iteration.context (bank base noQuantum N) N) model
-      (Completion.cells (bank base noQuantum N) N (cells base noQuantum N))
+    Round.inputDomain (Iteration.context (completionBank base noQuantum N) N) model
+      (Completion.cells (completionBank base noQuantum N) N (completionCells base noQuantum N))
       ((code base noQuantum N (Probability.Input.ofSemiprimeModel model)).nextInput
         (environment (Probability.Input.ofSemiprimeModel model)) original).localState := by
   let input := Probability.Input.ofSemiprimeModel model
-  have actual := Round.nextInput_admitted (bank base noQuantum N) model
-    (bank_wires base noQuantum N) (cells base noQuantum N) (result base noQuantum N)
-    (Initialized.separated base noQuantum N) ((ready base noQuantum N).nextInput (environment
-      input) original)
+  have actual := Round.nextInput_admitted (completionBank base noQuantum N) model
+    (bank_wires base noQuantum N) (completionCells base noQuantum N) (result base noQuantum N)
+    (Initialized.separated base noQuantum N)
+    ((completionReady base noQuantum N).nextInput (environment input) original)
     (Round.initialized_admitted (environment := environment input) base noQuantum model original)
   simpa only [code, Circuit.nextInput_seq] using actual
 
@@ -47,14 +48,15 @@ lemma nextInput_admitted (base : RuntimeCtx .quantum) (noQuantum : base.quantumW
 lemma restartCleanup (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
     (N : Nat) (input : Input N) {environment : (executionModel N).Environment} :
     Circuit.RestartCleanup (code base noQuantum N input) environment :=
-  Circuit.RestartCleanup.after (environment := environment) (ready base noQuantum N)
-    (Completion.code (bank base noQuantum N) N input (bank_wires base noQuantum N)
-      (cells base noQuantum N) (result base noQuantum N))
+  Circuit.RestartCleanup.after (environment := environment) (completionReady base noQuantum N)
+    (Completion.code (completionBank base noQuantum N) N input (bank_wires base noQuantum N)
+      (completionCells base noQuantum N) (result base noQuantum N))
     (fun Reference {_} _ state => Circuit.borrowedRestored_of_noBorrowedQuantum
-      (ready base noQuantum N) environment (base_noBorrowedQuantum base noQuantum) Reference state)
-    (Round.restartCleanup (environment := environment) (bank base noQuantum N) N input
+      (completionReady base noQuantum N) environment (base_noBorrowedQuantum base noQuantum)
+        Reference state)
+    (Round.restartCleanup (environment := environment) (completionBank base noQuantum N) N input
       (bank_wires base noQuantum N)
-      (cells base noQuantum N) (result base noQuantum N)
+      (completionCells base noQuantum N) (result base noQuantum N)
       (Round.initialized_noBorrowedQuantum base noQuantum N))
 
 end

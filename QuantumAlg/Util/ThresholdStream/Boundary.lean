@@ -41,7 +41,7 @@ lemma forward_count {Data : Type*} (action boundary : Nat → Data → Data) (en
       cases enabled with
       | false => simp [forwardStep]
       | true =>
-          simp only [forwardStep, Bool.true_and, if_true]
+          simp only [forwardStep, Bool.true_and, ite_true]
           apply Prod.ext
           · by_cases below : count < last
             · have current : count ≤ last := by omega
@@ -63,6 +63,6 @@ lemma forward_complete {Data : Type*} (action boundary : Nat → Data → Data) 
         else state, false) := by
   rw [forward_count]
   have ended : ¬count ≤ last := by omega
-  simp only [if_neg ended, decide_eq_false ended, Bool.and_false]
+  simp only [ite_eq_right ended, decide_eq_false ended, Bool.and_false]
 
 end QuantumAlg.ThresholdStream.Boundary

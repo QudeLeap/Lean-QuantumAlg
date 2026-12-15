@@ -31,13 +31,13 @@ lemma flatMap_bounded_range_mask {Data : Type*} (count start : Nat)
     apply List.flatMap_congr
     intro index member
     have within := List.mem_range.mp member
-    simp only [dif_pos within, total]
+    simp only [dite_eq_left within, total]
   rw [masked, flatMap_range_mask, flatMap_range_eq_flatten_ofFn]
   apply congrArg List.flatten
   apply congrArg (fun entries : Fin (count - start) → List Data => List.ofFn entries)
   funext index
   have within : index.val + start < count := by have := index.isLt; omega
-  simp only [total, dif_pos within]
+  simp only [total, dite_eq_left within]
 
 /-- Flattening singleton finite words retains exactly the original indexed list. -/
 lemma flatten_ofFn_singleton {Data : Type*} {count : Nat} (action : Fin count → Data) :

@@ -34,8 +34,8 @@ lemma selectClassical_applyUnitary (state : ExecutionState C R)
   intro entry
   apply DensityOperator.ext
   by_cases same : read entry = selected
-  · simp only [selectClassical_block, applyUnitary_block, same, if_true]
-  · simp only [selectClassical_block, applyUnitary_block, same, if_false,
+  · simp only [selectClassical_block, applyUnitary_block, same, ite_true]
+  · simp only [selectClassical_block, applyUnitary_block, same, ite_false,
       DensityOperator.zero_matrix, DensityOperator.applyUnitary_matrix,
       Matrix.mul_zero, Matrix.zero_mul]
 
@@ -48,8 +48,8 @@ lemma selectClassical_measureZ [Fintype O] [DecidableEq O]
   apply ExecutionState.ext
   rintro ⟨entry, outcome⟩
   by_cases same : read entry = selected
-  · simp only [selectClassical_block, measureZ_block, same, if_true]
-  · simp only [selectClassical_block, measureZ_block, same, if_false,
+  · simp only [selectClassical_block, measureZ_block, same, ite_true]
+  · simp only [selectClassical_block, measureZ_block, same, ite_false,
       ZMeasurement.branch_zero]
 
 end

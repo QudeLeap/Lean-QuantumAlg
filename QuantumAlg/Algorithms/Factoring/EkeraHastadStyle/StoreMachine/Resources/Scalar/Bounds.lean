@@ -12,11 +12,10 @@ import all QuantumAlg.Primitives.MAU.Addition.Gidney.Resources
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Resources
 
 /-!
-# Polynomial bounds for the original width-only resource formulas
+# Polynomial bounds for width-dependent resource formulas
 
-These inequalities preserve the numerical certificate independently of the
-retired execution wrapper. They do not identify the formula with another
-algorithm's actual resource accounting.
+These inequalities bound the stated numerical formulas. They do not identify
+a formula with the actual resource accounting of an executable algorithm.
 -/
 
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.OracleModel
@@ -104,7 +103,7 @@ private lemma stageBound_le_square {b : Nat} (wide : 512 ≤ b) :
   have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le' positive 2
   have linearLeSquare : b ≤ b ^ 2 := le_self_pow positive (by decide)
   unfold MAU.Multiplication.Accumulate.Gidney.stageEventBound
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   change 4 * (3 * (2 * (4 * (MAU.Addition.Gidney.constantOffsetEventBound (2 * b) +
     2 * b) + 2) + 2 * (MAU.Addition.Gidney.constantOffsetEventBound (1 + 2 * b) +
       MAU.Addition.Gidney.constantOffsetEventBound (2 * b) + 1))) ≤ _

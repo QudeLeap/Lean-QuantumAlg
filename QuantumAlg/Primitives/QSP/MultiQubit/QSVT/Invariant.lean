@@ -69,7 +69,7 @@ def sourcePhaseProjector {N : Nat} (left right : OrthogonalProjector N) (remaini
 /-- Source-aligned signal oracle in the projected-QSVT phase sequence:
 odd remaining length uses `U`, even remaining length uses `U†`
 [GSLW19, BlockHam.tex:738-745]. -/
-def sourcePhaseSignal {N : Nat} (U : UnitaryOperator (Qubits N)) (remaining : ℕ) :
+noncomputable def sourcePhaseSignal {N : Nat} (U : UnitaryOperator (Qubits N)) (remaining : ℕ) :
     UnitaryOperator (Qubits N) :=
   if remaining % 2 = 0 then U.dagger else U
 
@@ -811,7 +811,7 @@ lemma odd_signal_on_rightVec {N : Nat} {U : UnitaryOperator (Qubits N)}
     (sourcePhaseSignal U remaining).applyVec block.rightVec =
       (block.σ : ℂ) • block.leftVec +
         ((Real.sqrt (1 - block.σ ^ 2) : ℝ) : ℂ) • block.leftPerp := by
-  rw [sourcePhaseSignal, if_neg hremaining]
+  rw [sourcePhaseSignal, ite_eq_right hremaining]
   exact block.U_right
 
 lemma odd_signal_on_rightPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -821,7 +821,7 @@ lemma odd_signal_on_rightPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
     (sourcePhaseSignal U remaining).applyVec block.rightPerp =
       ((Real.sqrt (1 - block.σ ^ 2) : ℝ) : ℂ) • block.leftVec +
         (-(block.σ : ℂ)) • block.leftPerp := by
-  rw [sourcePhaseSignal, if_neg hremaining]
+  rw [sourcePhaseSignal, ite_eq_right hremaining]
   simpa [neg_smul] using block.U_rightPerp
 
 lemma even_signal_on_leftVec {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -831,7 +831,7 @@ lemma even_signal_on_leftVec {N : Nat} {U : UnitaryOperator (Qubits N)}
     (sourcePhaseSignal U remaining).applyVec block.leftVec =
       (block.σ : ℂ) • block.rightVec +
         ((Real.sqrt (1 - block.σ ^ 2) : ℝ) : ℂ) • block.rightPerp := by
-  rw [sourcePhaseSignal, if_pos hremaining]
+  rw [sourcePhaseSignal, ite_eq_left hremaining]
   exact block.Udag_left
 
 lemma even_signal_on_leftPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -841,7 +841,7 @@ lemma even_signal_on_leftPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
     (sourcePhaseSignal U remaining).applyVec block.leftPerp =
       ((Real.sqrt (1 - block.σ ^ 2) : ℝ) : ℂ) • block.rightVec +
         (-(block.σ : ℂ)) • block.rightPerp := by
-  rw [sourcePhaseSignal, if_pos hremaining]
+  rw [sourcePhaseSignal, ite_eq_left hremaining]
   simpa [neg_smul] using block.Udag_leftPerp
 
 end SourceTwoDimensionalSingularBlock
@@ -960,7 +960,7 @@ lemma singularValuePolynomial_applyVec_rightVec_of_even {N L : Nat}
         block.rightVec =
       P.eval (1 : Complex) • block.rightVec := by
   unfold singularValuePolynomial evenSingularValuePolynomial
-  rw [if_pos hL]
+  rw [ite_eq_left hL]
   rw [HilbertOperator.mul_applyVec, HilbertOperator.mul_applyVec, block.right_support,
     polynomialOperator_applyVec_of_eigenvector (evenSquareQuotient P)
       ((projectedUnitaryBlock left right U).conjTranspose *
@@ -983,7 +983,7 @@ lemma singularValuePolynomial_applyVec_rightVec_of_odd {N L : Nat}
       P.eval (1 : Complex) • block.leftVec := by
   unfold singularValuePolynomial oddSingularValuePolynomial
   have hnot : ¬ L % 2 = 0 := by omega
-  rw [if_neg hnot]
+  rw [ite_eq_right hnot]
   rw [HilbertOperator.mul_applyVec,
     polynomialOperator_applyVec_of_eigenvector (oddSquareQuotient P)
       ((projectedUnitaryBlock left right U).conjTranspose *
@@ -999,7 +999,7 @@ lemma odd_signal_on_rightVec {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceUnitSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 ≠ 0) :
     (sourcePhaseSignal U remaining).applyVec block.rightVec = block.leftVec := by
-  rw [sourcePhaseSignal, if_neg hremaining]
+  rw [sourcePhaseSignal, ite_eq_right hremaining]
   exact block.U_right
 
 lemma even_signal_on_leftVec {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -1007,7 +1007,7 @@ lemma even_signal_on_leftVec {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceUnitSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 = 0) :
     (sourcePhaseSignal U remaining).applyVec block.leftVec = block.rightVec := by
-  rw [sourcePhaseSignal, if_pos hremaining]
+  rw [sourcePhaseSignal, ite_eq_left hremaining]
   exact block.Udag_left
 
 end SourceUnitSingularBlock
@@ -1147,7 +1147,7 @@ lemma odd_signal_on_rightVec {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceRightKernelSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 ≠ 0) :
     (sourcePhaseSignal U remaining).applyVec block.rightVec = block.leftPerp := by
-  rw [sourcePhaseSignal, if_neg hremaining]
+  rw [sourcePhaseSignal, ite_eq_right hremaining]
   exact block.U_right
 
 lemma even_signal_on_leftPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -1155,7 +1155,7 @@ lemma even_signal_on_leftPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceRightKernelSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 = 0) :
     (sourcePhaseSignal U remaining).applyVec block.leftPerp = block.rightVec := by
-  rw [sourcePhaseSignal, if_pos hremaining]
+  rw [sourcePhaseSignal, ite_eq_left hremaining]
   exact block.Udag_leftPerp
 
 end SourceRightKernelSingularBlock
@@ -1198,7 +1198,7 @@ lemma odd_signal_on_rightPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceLeftKernelSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 ≠ 0) :
     (sourcePhaseSignal U remaining).applyVec block.rightPerp = block.leftVec := by
-  rw [sourcePhaseSignal, if_neg hremaining]
+  rw [sourcePhaseSignal, ite_eq_right hremaining]
   exact block.U_rightPerp
 
 lemma even_signal_on_leftVec {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -1206,7 +1206,7 @@ lemma even_signal_on_leftVec {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceLeftKernelSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 = 0) :
     (sourcePhaseSignal U remaining).applyVec block.leftVec = block.rightPerp := by
-  rw [sourcePhaseSignal, if_pos hremaining]
+  rw [sourcePhaseSignal, ite_eq_left hremaining]
   exact block.Udag_left
 
 end SourceLeftKernelSingularBlock
@@ -1311,7 +1311,7 @@ lemma odd_signal_on_rightPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceComplementSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 ≠ 0) :
     (sourcePhaseSignal U remaining).applyVec block.rightPerp = block.leftPerp := by
-  rw [sourcePhaseSignal, if_neg hremaining]
+  rw [sourcePhaseSignal, ite_eq_right hremaining]
   exact block.U_rightPerp
 
 lemma even_signal_on_leftPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
@@ -1319,7 +1319,7 @@ lemma even_signal_on_leftPerp {N : Nat} {U : UnitaryOperator (Qubits N)}
     (block : SourceComplementSingularBlock U left right) {remaining : ℕ}
     (hremaining : remaining % 2 = 0) :
     (sourcePhaseSignal U remaining).applyVec block.leftPerp = block.rightPerp := by
-  rw [sourcePhaseSignal, if_pos hremaining]
+  rw [sourcePhaseSignal, ite_eq_left hremaining]
   exact block.Udag_leftPerp
 
 end SourceComplementSingularBlock

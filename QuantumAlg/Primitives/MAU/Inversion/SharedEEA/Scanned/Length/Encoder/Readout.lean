@@ -30,7 +30,7 @@ lemma clean_of_prefix_zero (width : Nat) (field : Field) (first : Bool) (state :
   intro index later
   change (SelectionFrame.stack width index).get state = false
   unfold SelectionFrame.stack
-  rw [dif_neg (show index.val ≠ 0 by omega), prefixBit_get, zero]
+  rw [dite_eq_right (show index.val ≠ 0 by omega), prefixBit_get, zero]
   exact BitVec.getMsbD_zero
 
 /-- The retained encoder root is exactly the original EEA control. -/

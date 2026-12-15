@@ -9,7 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Space
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
 
 /-!

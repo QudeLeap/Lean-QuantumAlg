@@ -71,8 +71,8 @@ private lemma atScalar_factor (ports : Ports ctx totalBits active) (current : Fi
   | cons previous rest ih =>
       rw [atScalar, ih, oneScalar_factor]
       by_cases zero : (basis (ports.wires current)).val = 0
-      · simp only [if_pos zero, mul_one]
-      · simp only [atPhase, if_neg zero]
+      · simp only [ite_eq_left zero, mul_one]
+      · simp only [atPhase, ite_eq_right zero]
 
 private lemma wordScalar_list_product (ports : Ports ctx totalBits active) (stored : Store ctx)
     (basis : ctx.register.Index) (current : List (Fin active)) :
@@ -102,8 +102,8 @@ lemma window_feedback_scalar_phaseBasis (ports : Ports ctx totalBits active) (st
     rw [coordinates]
     exact Fin.ext_iff
   by_cases selected : (basis (ports.wires index)).val = 0
-  · simp only [if_pos selected, if_pos (zero.mpr selected)]
-  · simp only [if_neg selected, if_neg (fun equality => selected (zero.mp equality))]
+  · simp only [ite_eq_left selected, ite_eq_left (zero.mpr selected)]
+  · simp only [ite_eq_right selected, ite_eq_right (fun equality => selected (zero.mp equality))]
 
 /-- The actual signed source recurrence is the same negative partner Fourier row. -/
 lemma window_signedSource_partner (count : Nat) :

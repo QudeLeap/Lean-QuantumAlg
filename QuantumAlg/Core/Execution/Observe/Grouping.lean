@@ -81,9 +81,9 @@ lemma observeSelected_mapClassical
       apply Finset.sum_congr rfl
       intro value _
       by_cases selected : read value = result
-      · simp only [selected, if_true, f,
+      · simp only [selected, ite_true, f,
           DensityOperator.observeSelection_entry]
-      · simp only [selected, if_false, f, Finset.sum_const_zero]
+      · simp only [selected, ite_false, f, Finset.sum_const_zero]
     _ = (((observeSelected layout selection Reference state).mapClassical read).block
           result).matrix row column := by
       simp only [ExecutionState.mapClassical_block_matrix, Matrix.sum_apply,

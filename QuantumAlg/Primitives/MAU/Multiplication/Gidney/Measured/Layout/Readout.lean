@@ -37,14 +37,14 @@ lemma multiplicationSourceWord_bit (layout : Layout encoding width) (state : Dat
     (index : Nat) (inside : index < width) :
     (layout.sourceWord state).toNat.testBit index =
       (layout.source ⟨index, inside⟩).get state := by
-  rw [BitVec.testBit_toNat, sourceWord, BitVec.getLsbD_ofFnLE, dif_pos inside]
+  rw [BitVec.testBit_toNat, sourceWord, BitVec.getLsbD_ofFnLE, dite_eq_left inside]
 
 /-- Every bounded target bit is its original physical accumulator readout. -/
 lemma multiplicationTargetWord_bit (layout : Layout encoding width) (state : Data)
     (index : Nat) (inside : index < width) :
     (layout.targetWord state).toNat.testBit index =
       (layout.target ⟨index, inside⟩).get state := by
-  rw [BitVec.testBit_toNat, targetWord, BitVec.getLsbD_ofFnLE, dif_pos inside]
+  rw [BitVec.testBit_toNat, targetWord, BitVec.getLsbD_ofFnLE, dite_eq_left inside]
 
 /-- The selected row's global control is the original multiplication control. -/
 lemma reductionLayout_control (layout : Layout encoding width) (selector : Fin width) :

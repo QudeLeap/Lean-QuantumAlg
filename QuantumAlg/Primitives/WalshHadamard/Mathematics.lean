@@ -159,17 +159,13 @@ def flipBit (x : Fin (2 ^ n)) (k : Fin n) : Fin (2 ^ n) :=
 
 lemma bit_flipBit (x : Fin (2 ^ n)) (k k' : Fin n) :
     bit (flipBit x k) k' = (bit x k' ^^ decide (k = k')) := by
-  change (x.val ^^^ 2 ^ k.val).testBit k'.val = (bit x k' ^^ decide (k = k'))
-  rw [Nat.testBit_xor, Nat.testBit_two_pow]
-  congr 1
-  rw [decide_eq_decide]
-  exact Fin.val_inj
+  simp only [bit, flipBit, Nat.testBit_xor, Nat.testBit_two_pow, Fin.ext_iff]
 
 lemma flipBit_flipBit (x : Fin (2 ^ n)) (k : Fin n) :
     flipBit (flipBit x k) k = x := by
   unfold flipBit
   ext
-  simp
+  simp [Nat.xor_assoc, Nat.xor_self]
 
 lemma flipBit_ne (x : Fin (2 ^ n)) (k : Fin n) : flipBit x k ≠ x := by
   intro h
@@ -266,10 +262,10 @@ lemma sum_walshSign_mul_walshSign_eq (y s : Fin (2 ^ n)) :
       if y = s then ((2 ^ n : ℕ) : ℂ) else 0 := by
   by_cases hys : y = s
   · subst hys
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp only [walshSign_mul_self, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, mul_one]
-  · rw [if_neg hys, sum_walshSign_mul_walshSign hys]
+  · rw [ite_eq_right hys, sum_walshSign_mul_walshSign hys]
 
 @[simp]
 lemma invSqrtCard_mul_self (n : ℕ) :
@@ -320,10 +316,10 @@ public def hadamardLayerOperator (n : ℕ) : UnitaryOperator (Qubits n) :=
         _ = (1 : HilbertOperator (Qubits n)) y s := by
               by_cases hys : y = s
               · subst s
-                rw [if_pos rfl, Matrix.one_apply_eq]
+                rw [ite_eq_left rfl, Matrix.one_apply_eq]
                 exact inv_mul_cancel₀
                   (Nat.cast_ne_zero.mpr (pow_ne_zero n two_ne_zero))
-              · rw [if_neg hys, Matrix.one_apply_ne hys, mul_zero])
+              · rw [ite_eq_right hys, Matrix.one_apply_ne hys, mul_zero])
 
 @[simp]
 lemma hadamardLayerOperator_apply (n : ℕ) (y x : Fin (2 ^ n)) :

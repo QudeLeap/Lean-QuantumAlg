@@ -6,9 +6,11 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Batches
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Zero
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Sampled
 
 /-!
 # All-count algorithm endpoint for independently completed EH batches
@@ -51,7 +53,8 @@ public def completedAllProblem (input : Input N) (count : Nat) :
           | 0 => Cleanup.eventBudget N 0
           | laterCount + 1 => Cleanup.completedEventBudget N laterCount
         resident := additionalSpace N count + base.residentSpace
-        auxiliary := additionalSpace N count + base.auxiliarySpace }
+        auxiliary := additionalSpace N count + base.auxiliarySpace
+        codeSize := originalCompletedSize N count }
     quantumTimeLimit := match count with
       | 0 => Cleanup.durationBudget N Resource.Event.quantumDuration 0
       | laterCount + 1 => Cleanup.completedQuantumTimeBudget N laterCount }

@@ -63,8 +63,8 @@ private def prefixWires (total count : Nat) (fits : count ≤ total) :
     change prefixAddress count (prefixInverse count index.val) = index.val
     by_cases inside : index.val < count
     · by_cases next : index.val + 1 < count
-      · rw [prefixInverse, if_pos inside, if_pos next, prefixAddress, if_pos next,
-          if_neg (by omega)]
+      · rw [prefixInverse, ite_eq_left inside, ite_eq_left next, prefixAddress, ite_eq_left next,
+          ite_eq_right (by omega)]
         omega
       · have last : count = index.val + 1 := by omega
         rw [last]

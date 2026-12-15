@@ -9,7 +9,7 @@ module
 import all QuantumAlg.Primitives.ZReset.Circuit
 import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Classical.Composition
-import all QuantumAlg.Core.Execution.Selected.Unitary
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
@@ -46,11 +46,11 @@ private lemma filter_map {C D : Type} [Fintype C] [Fintype D] [DecidableEq D]
   simp only [ExecutionState.filterClassical_block, ExecutionState.mapClassical,
     apply_ite DensityOperator.matrix, DensityOperator.zero_matrix]
   by_cases selected : predicate result
-  · rw [if_pos selected]
+  · rw [ite_eq_left selected]
     apply Finset.sum_congr rfl
     intro entry _
     by_cases same : update entry = result <;> simp [same, selected]
-  · rw [if_neg selected]
+  · rw [ite_eq_right selected]
     symm
     apply Finset.sum_eq_zero
     intro entry _
@@ -144,46 +144,23 @@ private lemma filter_seq {allowAllocation : Bool}
       (history.1, (history.2.1.1, (history.2.1.2, history.2.2)))) predicate).trans ?_
   rw [secondFrame, firstFrame, Circuit.execute_seq]
 
-private lemma filter_branch {allowAllocation : Bool}
-    {model : ExecutionModel} {environment : model.Environment}
-    {ctx : RuntimeCtx model.kind}
-    {shape : CShape}
-    (input : CInputRef ctx shape) (body : shape.Value → Circuit model ctx ctx allowAllocation)
+/-- Complete stored selection leaves the actual store predicate unchanged. -/
+private lemma filter_finiteUnitary {allowAllocation : Bool}
+    {gates : GateModel} {oracles : OracleModel}
+    {environment : (ExecutionModel.quantum gates oracles .empty services).Environment}
+    {ctx : RuntimeCtx .quantum} {dimension : ℕ+}
+    (input : CInputRef ctx (.finite dimension))
+    (program : Fin dimension → UnitaryCircuit gates oracles ctx.quantumLayout)
     (predicate : Store ctx → Prop)
-    (bodyFrame : ∀ value (Reference : Register) {History : Type} [Fintype History]
-      (state : State ctx Reference (model.HiddenState × History)),
-      ((body value).execute
-      environment Reference state).filterClassical (fun entry => predicate entry.1) =
-        (body value).execute
-      environment Reference (state.filterClassical (fun entry => predicate entry.1)))
     (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    ((Circuit.branch input body).execute environment Reference state).filterClassical
-        (fun entry => predicate entry.1) =
-      (Circuit.branch input body).execute environment Reference
-        (state.filterClassical (fun entry => predicate entry.1)) := by
-  apply ExecutionState.ext
-  intro result
-  apply DensityOperator.ext
-  simp only [ExecutionState.filterClassical_block, apply_ite DensityOperator.matrix,
-    DensityOperator.zero_matrix, Circuit.execute_branch_block_matrix]
-  have part (value : shape.Value) :
-      (((body value).execute environment Reference
-        ((state.filterClassical (fun entry => predicate entry.1)).selectClassical
-          (fun entry => entry.1.read input) value)).mapHistory
-            (fun history =>
-              (history.1, (history.2.1,
-                (⟨value, history.2.2⟩ : (Circuit.branch input body).Path))))).block result =
-      if predicate result.1 then
-        ((((body value).execute environment Reference
-          (state.selectClassical (fun entry => entry.1.read input) value)).mapHistory
-            (fun history =>
-              (history.1, (history.2.1,
-                (⟨value, history.2.2⟩ : (Circuit.branch input body).Path))))).block result)
-      else DensityOperator.zero (Register.prod ctx.register Reference) := by
-    rw [filter_select, ← bodyFrame, ← filter_mapHistory, ExecutionState.filterClassical_block]
-  simp_rw [part]
-  by_cases selected : predicate result.1 <;> simp [selected]
+    (state : State ctx Reference (services.HiddenState × History)) :
+    ((Circuit.finiteSelectedUnitary (allowAllocation := allowAllocation)
+      (operations := .empty) (classicalOracles := services) input program).execute
+        environment Reference state).filterClassical (fun entry => predicate entry.1) =
+      (Circuit.finiteSelectedUnitary (allowAllocation := allowAllocation)
+        (operations := .empty) (classicalOracles := services) input program).execute
+        environment Reference (state.filterClassical (fun entry => predicate entry.1)) := by
+  simp only [Circuit.finiteSelectedUnitary_execute, filter_map, filter_applyUnitary]
 
 /-- Selecting an untouched structural read commutes with the actual write-bearing measurement. -/
 private lemma filter_measurement_read {allowAllocation : Bool}
@@ -235,20 +212,16 @@ lemma zReset_execute_filter_read {allowAllocation : Bool}
       (circuit (allowAllocation := allowAllocation) (services := services) wire output
           realizations).execute environment Reference
         (state.filterClassical (fun entry => entry.1.read observed = value)) := by
-  let body : (CShape.finite (ctx.quantumLayout.wire wire).dimension).Value →
-      Circuit (.quantum gates oracles .empty services) ctx ctx allowAllocation :=
-    fun result => .unitary (realizations (-result.toFin)).circuit
-  have selectedFrame := filter_branch (environment := environment)
-    (allowAllocation := allowAllocation) (.storage
-      output.toCStorageRef) body
+  let program : Fin (ctx.quantumLayout.wire wire).dimension →
+      UnitaryCircuit gates oracles ctx.quantumLayout :=
+    fun result => (realizations (-result)).circuit
+  have selectedFrame := filter_finiteUnitary (environment := environment)
+    (allowAllocation := allowAllocation) (.storage output.toCStorageRef) program
     (fun store => store.read observed = value)
-    (fun _selected _reference {_history} _historyFinite part =>
-      filter_unitary (allowAllocation := allowAllocation) part _ (fun store => store.read observed =
-          value))
   exact filter_seq (allowAllocation := allowAllocation)
     (Circuit.measureZ (allowAllocation := allowAllocation)
       (classicalOracles := services) (gates := gates) (oracles := oracles) wire output)
-    (.branch (.storage output.toCStorageRef) body)
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef) program)
     (fun store => store.read observed = value)
     (fun reference {_history} _historyFinite initial =>
       filter_measurement_read (allowAllocation := allowAllocation) wire output observed separate

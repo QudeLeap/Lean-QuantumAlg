@@ -6,11 +6,13 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Real
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Selected.Projected
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import QuantumAlg.Components.Oracle.BlockEncoding
 public import QuantumAlg.Components.Oracle.UnitarySource.Model
 public import QuantumAlg.Components.Oracle.SignalProcessing
+import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Selected.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Regroup
@@ -87,7 +89,8 @@ private lemma positive_realization (m n : Nat) {L : Nat} {P : Polynomial ℝ}
       nativeGateCount word.eventCost ≤ 15 * ((40 * m + 3) * L + 2) ∧
       ResourcePool.count
         (model := .quantum AlgorithmGate.model (UnitarySource.model (m + n) false true false))
-        (.gate .toffoli) word.eventCost = 0 := by
+        (.gate .toffoli) word.eventCost = 0 ∧
+      word.size ≤ 30 * (5 + (80 * m + 13) * L) := by
   let phases := realPhases source
   let raw := KnownZero.Total.zeroBlockCircuit (m := m) (n := n) false phases
   have length : phases.length = L := realPhases_length source
@@ -97,7 +100,7 @@ private lemma positive_realization (m n : Nat) {L : Nat} {P : Polynomial ℝ}
         (.gate .singleQubit) := by
     rw [KnownZero.Total.totalZeroBlockCircuit_events, KnownZero.Total.totalCircuit_events,
       length]
-  refine ⟨expand raw, ?_, ?_, ?_, ?_, toffoliExpansion_expanded_toffoli_count raw⟩
+  refine ⟨expand raw, ?_, ?_, ?_, ?_, toffoliExpansion_expanded_toffoli_count raw, ?_⟩
   · intro U A encoding hermitian
     have projected := Native.circuit_of_real_certificate U
       (OrthogonalProjector.zeroAncilla m n) (OrthogonalProjector.zeroAncilla m n) false
@@ -141,9 +144,11 @@ private lemma positive_realization (m n : Nat) {L : Nat} {P : Polynomial ℝ}
       Nat.mul_one]
     exact Nat.add_le_add_right (KnownZero.Total.totalRealBudget_native_gate_bound (m := m) (n :=
       n) false L) 2
+  · simpa only [raw, length] using
+      KnownZero.Total.expandedZeroBlockCircuit_size_le (m := m) (n := n) false phases
 
 /-- The independently selected target retains full-state action and every native resource bound. -/
-lemma exists_real_target_execution (m n : Nat) {L : Nat} {P : Polynomial ℝ}
+lemma exists_real_target_execution_with_size (m n : Nat) {L : Nat} {P : Polynomial ℝ}
     (source : ReflectionQSPPhaseSynthesis.RealBoundedMatchingParity L P) :
     ∃ word : UnitaryCircuit AlgorithmGate.model (UnitarySource.model (m + n) false true false)
         (QuantumSignature.qubits ((1 + m) + n)).canonicalPlacement.layout,
@@ -158,7 +163,8 @@ lemma exists_real_target_execution (m n : Nat) {L : Nat} {P : Polynomial ℝ}
       nativeGateCount word.eventCost ≤ 15 * ((40 * m + 3) * L + 2) ∧
       ResourcePool.count
         (model := .quantum AlgorithmGate.model (UnitarySource.model (m + n) false true false))
-        (.gate .toffoli) word.eventCost = 0 := by
+        (.gate .toffoli) word.eventCost = 0 ∧
+      word.size ≤ if L = 0 then 1 else 30 * (5 + (80 * m + 13) * L) := by
   by_cases zero : L = 0
   · subst L
     let polynomial := realPolynomialToComplex P
@@ -168,7 +174,7 @@ lemma exists_real_target_execution (m n : Nat) {L : Nat} {P : Polynomial ℝ}
     have degree : polynomial.natDegree = 0 := by
       rw [realPolynomialToComplex_natDegree]
       exact Nat.eq_zero_of_le_zero source.degree_le
-    refine ⟨word.castQubitWidth (Nat.add_assoc 1 m n).symm, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨word.castQubitWidth (Nat.add_assoc 1 m n).symm, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro U A _encoding _hermitian
       constructor
       · rw [regroup_one_binaryMatrix, Scalar.circuit_source_matrix]
@@ -185,15 +191,40 @@ lemma exists_real_target_execution (m n : Nat) {L : Nat} {P : Polynomial ℝ}
       omega
     · rw [UnitaryCircuit.castQubitWidth_eventCost, Scalar.circuit_events]
       simp [ResourcePool.count, ResourcePool.singleton]
-  · obtain ⟨word, semantic, cost, depth, gates, toffoli⟩ :=
+    · rw [UnitaryCircuit.castQubitWidth_size]
+      change 1 ≤ 1
+      exact le_rfl
+  · obtain ⟨word, semantic, cost, depth, gates, toffoli, staticSize⟩ :=
       positive_realization m n source (Nat.pos_of_ne_zero zero)
-    refine ⟨word.castQubitWidth (Nat.add_assoc 1 m n).symm, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨word.castQubitWidth (Nat.add_assoc 1 m n).symm, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro U A encoding hermitian
       simpa only [regroup_one_binaryMatrix] using semantic U A encoding hermitian
     · simpa only [UnitaryCircuit.castQubitWidth_eventCost] using cost
     · simpa only [UnitaryCircuit.castQubitWidth_evaluatedEventDepth] using depth
     · simpa only [UnitaryCircuit.castQubitWidth_eventCost] using gates
     · simpa only [UnitaryCircuit.castQubitWidth_eventCost] using toffoli
+    · simpa only [UnitaryCircuit.castQubitWidth_size, zero, ↓reduceIte] using staticSize
+
+/-- The same selected word retains the full target and every existing native resource bound. -/
+lemma exists_real_target_execution (m n : Nat) {L : Nat} {P : Polynomial ℝ}
+    (source : ReflectionQSPPhaseSynthesis.RealBoundedMatchingParity L P) :
+    ∃ word : UnitaryCircuit AlgorithmGate.model (UnitarySource.model (m + n) false true false)
+        (QuantumSignature.qubits ((1 + m) + n)).canonicalPlacement.layout,
+      (∀ (U : UnitaryOperator (Qubits (m + n))) (A : HilbertOperator (Qubits n)),
+        ExactBlockEncoding m n U A → A.IsHermitian →
+      (word.binaryMatrix (UnitarySource.interpretation U false true false)) = realTarget U source ∧
+      ExactBlockEncoding (1 + m) n (word.binaryMatrix
+        (UnitarySource.interpretation U false true false))
+        (polynomialOperator (realPolynomialToComplex P) A)) ∧
+      word.eventCost = realBudget m n L ∧
+      word.evaluatedEventDepth (fun _ => 1) ≤ 15 * ((40 * m + 4) * L + 2) ∧
+      nativeGateCount word.eventCost ≤ 15 * ((40 * m + 3) * L + 2) ∧
+      ResourcePool.count
+        (model := .quantum AlgorithmGate.model (UnitarySource.model (m + n) false true false))
+        (.gate .toffoli) word.eventCost = 0 := by
+  obtain ⟨word, semantic, cost, depth, gates, toffoli, _staticSize⟩ :=
+    exists_real_target_execution_with_size m n source
+  exact ⟨word, semantic, cost, depth, gates, toffoli⟩
 
 /-- The full independently specified unitary has the required Hermitian polynomial block. -/
 public lemma realTarget_block {m n L : Nat} {P : Polynomial ℝ}

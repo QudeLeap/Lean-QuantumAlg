@@ -49,8 +49,8 @@ def selectionPayloadCell (ctx : RuntimeCtx kind) (width : Nat) :
   CWriteRef.workspaceHead ctx ctx.canonicalFreshKey (FiniteCyclicDLP.OutputShape width)
     ctx.canonicalFreshKey_fresh
 
-/-- The actual stored status selects the original recovery component or identity. -/
-def selectedRecoveryChoice {model : ExecutionModel} [BitWord.Selected model]
+/-- A literal-status helper identifies either fixed child for store proofs. -/
+private def selectedRecoveryChoice {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
     (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
@@ -58,8 +58,8 @@ def selectedRecoveryChoice {model : ExecutionModel} [BitWord.Selected model]
   if value.toBool then NormalizedRecovery.Native.withRecovery (model := model) input modulus
       payload else .id ctx
 
-/-- Actual selected store and path, including the unchanged store on failure. -/
-def selectedRecoveryChoiceStep {model : ExecutionModel} [BitWord.Selected model]
+/-- Literal-child store semantics, including the unchanged store on failure. -/
+private def selectedRecoveryChoiceStep {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
     (modulus : CInputRef ctx (.unsignedWord (width + 1)))
     (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
@@ -83,8 +83,29 @@ def selectedRecoveryBody {model : ExecutionModel} [BitWord.Selected model]
     (modulus : CInputRef ctx (.unsignedWord (width + 1))) (success : CInputRef ctx .bit)
     (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
     (output : CWriteRef ctx (OutputShape width)) : Circuit model ctx ctx :=
-  .seq (.branch success (selectedRecoveryChoice (model := model) input modulus payload))
+  .seq (.ifBit success
+    (NormalizedRecovery.Native.withRecovery (model := model) input modulus payload) (.id ctx))
     (BitWord.instruction (execution := model) (selectedRecoveryPackOp success payload output))
+
+/-- The original input status selects one fixed child and retains that child's actual sum arm. -/
+def selectedRecoveryStep {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
+    (value : CShape.Value .bit) (store : Store ctx) :
+    Store ctx × ((NormalizedRecovery.Native.withRecovery (model := model) input modulus
+      payload).Path ⊕ Unit) :=
+  match value with
+  | .bit true =>
+      let chosen := NormalizedRecovery.Native.withRecoveryStep (model := model) input modulus
+        payload store
+      (chosen.1, Sum.inl chosen.2)
+  | .bit false => (store, Sum.inr ())
+
+/-- The true fixed branch performs normalized recovery; the false branch is identity. -/
+def optionalRecoverySelected {α β : Type} : α ⊕ β → Bool
+  | .inl _ => true
+  | .inr _ => false
 
 /-- Actual selection followed by the actual common output write. -/
 def selectedRecoveryBodyStep {model : ExecutionModel} [BitWord.Selected model]
@@ -94,10 +115,10 @@ def selectedRecoveryBodyStep {model : ExecutionModel} [BitWord.Selected model]
     (output : CWriteRef ctx (OutputShape width)) (store : Store ctx) :
     Store ctx × (selectedRecoveryBody (model := model) input modulus success payload output).Path :=
   let value := store.read success
-  let chosen := selectedRecoveryChoiceStep (model := model) input modulus payload value store
+  let chosen := selectedRecoveryStep (model := model) input modulus payload value store
   let packed := BitWord.instructionStep (execution := model)
     (selectedRecoveryPackOp success payload output) chosen.1
-  (packed.1, (⟨value, chosen.2⟩, packed.2))
+  (packed.1, (chosen.2, packed.2))
 
 /-- The real suffix is placed below its fresh payload allocation. -/
 def selectedRecoveryPlaced {model : ExecutionModel} [BitWord.Selected model]

@@ -74,12 +74,12 @@ lemma batch_zero (half : Fin 2)
   intro row _
   by_cases agree : Circuit.measurementLabelsAgree (readouts base noQuantum n count half)
       row column
-  · rw [if_pos agree, Finset.mul_sum, Finset.sum_mul]
+  · rw [ite_eq_left agree, Finset.mul_sum, Finset.sum_mul]
     apply Finset.sum_eq_zero
     intro original _
     by_cases sameStore : writtenStore (allowAllocation := allowAllocation) (oracles := oracles)
         base noQuantum n count half original row = stored
-    · rw [if_pos sameStore]
+    · rw [ite_eq_left sameStore]
       have columnStore : writtenStore (allowAllocation := allowAllocation) (oracles := oracles)
           base noQuantum n count half original column = stored :=
         (writtenStore_equal (allowAllocation := allowAllocation) (oracles := oracles)
@@ -88,15 +88,15 @@ lemma batch_zero (half : Fin 2)
       · have absent := correction_written_column
           (environment := environment) (allowAllocation := allowAllocation)
           (oracles := oracles) base noQuantum n count half original left row
-        rw [sameStore, if_neg leftOutside, zero_mul] at absent
+        rw [sameStore, ite_eq_right leftOutside, zero_mul] at absent
         rw [absent, zero_mul, zero_mul]
       · have absent := correction_written_column
           (environment := environment) (allowAllocation := allowAllocation)
           (oracles := oracles) base noQuantum n count half original right column
-        rw [columnStore, if_neg rightOutside, zero_mul] at absent
+        rw [columnStore, ite_eq_right rightOutside, zero_mul] at absent
         rw [absent, star_zero, mul_zero]
-    · rw [if_neg sameStore, mul_zero, zero_mul]
-  · rw [if_neg agree, mul_zero, zero_mul]
+    · rw [ite_eq_right sameStore, mul_zero, zero_mul]
+  · rw [ite_eq_right agree, mul_zero, zero_mul]
 
 private lemma first_not_selected_second (index : Fin n) :
     positions base noQuantum n count 0 index ∉
@@ -162,13 +162,13 @@ lemma second_preserves_first
           (stored.read (QubitReadouts.input (cells base noQuantum n count)))).matrix
             environment.quantum right column =
           0 := by
-        rw [correction_entry, if_neg sameRight, mul_zero]
+        rw [correction_entry, ite_eq_right sameRight, mul_zero]
       rw [absent, star_zero, mul_zero]
   · have absent : (correction (oracles := oracles) base noQuantum n count 1
         (stored.read (QubitReadouts.input (cells base noQuantum n count)))).matrix
           environment.quantum left row = 0 :=
         by
-      rw [correction_entry, if_neg sameLeft, mul_zero]
+      rw [correction_entry, ite_eq_right sameLeft, mul_zero]
     rw [absent, zero_mul, zero_mul]
 
 /-- Both actual batches establish the original zero bank in every final store/reference block. -/
@@ -181,8 +181,8 @@ lemma code_seeded {Reference : Register} {History : Type} [Fintype History]
   by_cases zero : left = (context base noQuantum n count).quantumLayout.zeroLabel ∧
       right = (context base noQuantum n count).quantumLayout.zeroLabel
   · obtain ⟨rfl, rfl⟩ := zero
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · rw [if_neg zero]
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · rw [ite_eq_right zero]
     have reassociate := congrArg
       (fun density : DensityOperator
         (Register.prod (context base noQuantum n count).register Reference) =>

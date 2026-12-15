@@ -80,7 +80,7 @@ lemma nativeHadamard_reference_matrix_entry {n : Nat}
       (bankCoordinates wires qubits column.1).2 <;>
     by_cases referenceSame : row.2 = column.2 <;>
     simp only [tailSame, complementSame, referenceSame, and_self, false_and,
-      and_false, if_true, if_false, mul_one, mul_zero]
+      and_false, ite_true, ite_false, mul_one, mul_zero]
 
 end
 

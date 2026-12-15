@@ -6,10 +6,12 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Complex
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Selected.Real
 public import QuantumAlg.Components.Oracle.BlockEncoding
 public import QuantumAlg.Components.Oracle.UnitarySource.Model
 public import QuantumAlg.Components.Oracle.SignalProcessing
+import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Complex
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Complex
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Regroup
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Certificate
@@ -188,7 +190,7 @@ public lemma complexTarget_block {m n L : Nat}
     exact (complexPhases_correct U A encoding hermitian P degree (Nat.succ_pos k) bounded).2
 
 /-- Exact realization of the selected mathematical target with the original native budget. -/
-lemma exists_complex_target_execution (m n : Nat) {L : Nat}
+lemma exists_complex_target_execution_with_size (m n : Nat) {L : Nat}
     (P : Polynomial ℂ) (degree : P.natDegree ≤ L)
     (bounded : ∀ x : ℝ, x ∈ Set.Icc (-1 : ℝ) 1 → Complex.normSq (P.eval (x : ℂ)) ≤ 1) :
     ∃ word : UnitaryCircuit AlgorithmGate.model (UnitarySource.model (m + n) true true false)
@@ -201,12 +203,13 @@ lemma exists_complex_target_execution (m n : Nat) {L : Nat}
       nativeGateCount word.eventCost ≤ 15 * ((40 * m + 20) * L + 19) ∧
       ResourcePool.count
         (model := .quantum AlgorithmGate.model (UnitarySource.model (m + n) true true false))
-        (.gate .toffoli) word.eventCost = 0 := by
+        (.gate .toffoli) word.eventCost = 0 ∧
+      word.size ≤ if L = 0 then 1 else 30 * (50 + (80 * m + 80) * L) := by
   cases L with
   | zero =>
     let word := Scalar.circuit (UnitarySource.model (m + n) true true false) m n
       ((1 / 4 : ℂ) * P.coeff 0) (Scalar.quarter_coefficient_bound P bounded)
-    refine ⟨word.castQubitWidth (Nat.add_assoc 1 m n).symm, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨word.castQubitWidth (Nat.add_assoc 1 m n).symm, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro U
       simpa only [complexTarget] using
         (show _ = scalarDilationWithSourceAncillas (m := m) (n := n) _ _ from by
@@ -220,6 +223,9 @@ lemma exists_complex_target_execution (m n : Nat) {L : Nat}
       omega
     · rw [UnitaryCircuit.castQubitWidth_eventCost, Scalar.circuit_events]
       simp [ResourcePool.count, ResourcePool.singleton]
+    · rw [UnitaryCircuit.castQubitWidth_size]
+      change 1 ≤ 1
+      exact le_rfl
   | succ k =>
     let data := complexPhases P degree (Nat.succ_pos k) bounded
     let raw := KnownZero.Total.Four.complexWord (m := m) (n := n) data.phases data.realAngle
@@ -230,7 +236,8 @@ lemma exists_complex_target_execution (m n : Nat) {L : Nat}
     have events : raw.eventCost
       = KnownZero.Total.Four.complexBudget (m := m) (n := n) ((k + 1) - 1) := by
       rw [KnownZero.Total.Four.totalComplexWord_events, length]
-    refine ⟨(expand raw).castQubitWidth (by simp only [complexAncillas]; omega), ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨(expand raw).castQubitWidth (by simp only [complexAncillas]; omega),
+      ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro U
       have same : ((expand raw).binaryMatrix
         (UnitarySource.interpretation U true true false)) = complexPhaseOperator U data := by
@@ -257,6 +264,32 @@ lemma exists_complex_target_execution (m n : Nat) {L : Nat}
       simpa only [events] using bound
     · rw [UnitaryCircuit.castQubitWidth_eventCost]
       exact toffoliExpansion_expanded_toffoli_count raw
+    · rw [UnitaryCircuit.castQubitWidth_size]
+      have sizeBound := (toffoliExpansion_size_le raw).trans
+        (Nat.mul_le_mul_left 30 (KnownZero.Total.Four.complexWord_size_le
+          (m := m) (n := n) data.phases data.realAngle data.imaginaryAngle
+          data.realConstant data.imaginaryConstant))
+      simpa only [length, Nat.sub_add_cancel (Nat.succ_pos k), Nat.succ_ne_zero,
+        ↓reduceIte] using sizeBound
+
+/-- The same selected word retains the full target and every existing native resource bound. -/
+lemma exists_complex_target_execution (m n : Nat) {L : Nat}
+    (P : Polynomial ℂ) (degree : P.natDegree ≤ L)
+    (bounded : ∀ x : ℝ, x ∈ Set.Icc (-1 : ℝ) 1 → Complex.normSq (P.eval (x : ℂ)) ≤ 1) :
+    ∃ word : UnitaryCircuit AlgorithmGate.model (UnitarySource.model (m + n) true true false)
+        (QuantumSignature.qubits (complexAncillas m L + n)).canonicalPlacement.layout,
+      (∀ U : UnitaryOperator (Qubits (m + n)),
+        word.binaryMatrix (UnitarySource.interpretation U true true false) =
+          complexTarget U P degree bounded) ∧
+      word.eventCost = complexBudget m n L ∧
+      word.evaluatedEventDepth (fun _ => 1) ≤ 15 * ((40 * m + 21) * L + 20) ∧
+      nativeGateCount word.eventCost ≤ 15 * ((40 * m + 20) * L + 19) ∧
+      ResourcePool.count
+        (model := .quantum AlgorithmGate.model (UnitarySource.model (m + n) true true false))
+        (.gate .toffoli) word.eventCost = 0 := by
+  obtain ⟨word, semantic, cost, depth, gates, toffoli, _staticSize⟩ :=
+    exists_complex_target_execution_with_size m n P degree bounded
+  exact ⟨word, semantic, cost, depth, gates, toffoli⟩
 
 end
 end QuantumAlg.QSP.MultiQubit.QSVT.Execution.Selected

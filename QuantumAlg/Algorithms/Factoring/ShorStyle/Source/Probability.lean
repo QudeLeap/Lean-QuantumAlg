@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform.Event
 import QuantumAlg.Init
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Distribution
 import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Analysis
@@ -159,7 +160,7 @@ def unitParameter {N : Nat} (input : Input N) (unit : (ZMod N)ˣ) :
   .product (.unsignedWord (sampledBaseIndex input unit))
     (.product (.bit false) (CShape.wordOfNat (modulusBits N) 0))
 
-private lemma nativeSourcePMF_eq_of_base_eq
+lemma nativeSourcePMF_eq_of_base_eq
     {N x y t width : Nat} (baseEq : x = y)
     (left : ModExpOracleAccess N x t width)
     (right : ModExpOracleAccess N y t width) :
@@ -478,9 +479,9 @@ cylinder has probability at least one sixteenth. -/
 lemma firstProposalGoodMass_ge_oneSixteenth {N : Nat}
     (model : NumberTheory.Factoring.SemiprimeFactorModel N) (odd : ¬ Even N) :
     (1 : ENNReal) / 16 ≤
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).toOuterMeasure
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).toOuterMeasure
         (firstProposalGoodBits model) := by
-  rw [PMF.toOuterMeasure_uniformOfFintype_apply]
+  rw [finiteUniformPMF_set]
   have cardEq :
       Fintype.card
           ↥(firstProposalGoodBits model :
@@ -576,7 +577,7 @@ lemma honestAttemptSuccessFloor_le_goodOutcomeProbability {N : Nat}
     rintro measurement ⟨recoverable, _support⟩
     exact ⟨unit, good, parameterEq, recoverable⟩
   have combined := PMF.bind_eventProbability_ge_goodMass_mul
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N)))
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N)))
     (fun sample =>
       (sourceSampleOutcomePMF input sample).map fun measurement =>
         ({ sample := sample, measurement := measurement } :

@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Teleportation.Parallel.NativeMatrices
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates

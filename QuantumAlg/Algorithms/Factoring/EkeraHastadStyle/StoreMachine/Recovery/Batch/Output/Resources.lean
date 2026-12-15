@@ -10,6 +10,12 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recover
 import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Core.Execution.Trace.Bounds
 
+/-!
+# Resources for the batched factor-recovery output
+
+Native events and chronological resource bounds account for both fixed output instructions.
+-/
+
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeBatchRecoveryOutput
 
 open Execution

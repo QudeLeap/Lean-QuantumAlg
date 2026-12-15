@@ -7,13 +7,14 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Store
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.ParityVector
 
 /-!
 # Actual paid parity and stored physical feedback on every joint input block
 
 The selected physical phase is evaluated from the actual chronological final
 Store of the native XOR instructions. The output record retains all native
-parity results and the actual stored-vector branch read. Every incoming
+parity results and the selected native phase path. Every incoming
 Store/history collision and arbitrary external reference remains explicit.
 -/
 
@@ -41,7 +42,9 @@ def rowCircuitRecord (physical : QubitLayout encoding.width)
       physical sameWires measured parity table target distinct selector outside height).Path :=
   let computed := rowRecord (oracles := oracles) (services := services) measured parity table
     (List.ofFn fun index : Fin columns => index) store
-  (computed.1, (computed.2, ⟨computed.1.read (rowInput parity), ()⟩))
+  let phase := RuntimeTable.ParityVector.record (oracles := oracles) (services := services)
+    (rowInput parity) target distinct selector outside physical sameWires height computed.1
+  (computed.1, (computed.2, phase.2))
 
 /-- The actual paid row phase is selected from each original Store's true computed parity cells. -/
 lemma rowCircuit_execute (physical : QubitLayout encoding.width)
@@ -68,13 +71,18 @@ lemma rowCircuit_execute (physical : QubitLayout encoding.width)
           let result := rowCircuitRecord (oracles := oracles) (services := services)
             physical sameWires measured parity table target distinct selector outside height entry.1
           (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
+  have phase {TailHistory : Type} [Fintype TailHistory]
+      (before : State ctx Reference (services.HiddenState × TailHistory)) :=
+    RuntimeTable.ParityVector.execute_original (rowInput parity)
+      target distinct selector outside physical sameWires height environment Reference before
+  unfold Circuit.ExecutesStoreUnitaryRecord at phase
   unfold rowCircuit
-  simp only [SelectorFrame.placedCircuit]
-  rw [Circuit.execute_seq, rowProgram_execute, Circuit.selectedUnitary_execute,
-    ExecutionState.applyUnitary_mapClassical]
+  rw [Circuit.execute_seq, rowProgram_execute, phase, ExecutionState.applyUnitary_mapClassical]
   simp only [State.mapHistory, ExecutionState.executionState_mapClassical_comp,
     Function.comp_def]
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+  refine ExecutionState.executionState_mapClassical_congr _ ?_
+  funext entry
+  simp only [rowCircuitRecord, RuntimeTable.ParityVector.record_store]
 
 end
 

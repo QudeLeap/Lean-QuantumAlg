@@ -10,7 +10,7 @@ import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Construction
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Instrument
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage.Blocks
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Recursion
-import all QuantumAlg.Core.Execution.Measured.Stage
+import all QuantumAlg.Core.Execution.Measured.FiniteStage
 import all QuantumAlg.Core.Execution.Store.History
 import all QuantumAlg.Core.Execution.Store.Blocks
 
@@ -67,7 +67,7 @@ lemma stageCode_lowering_store_matrix {environment : (ExecutionModel.quantum
         ⟨environment.quantum, environment.classical⟩)
         Reference state |>.filterClassical
           (fun entry => entry.1 = stored)).quantumMarginal.matrix := by
-  have fine := Circuit.unitary_measureZ_selected_store_matrix
+  have fine := Circuit.unitary_measureZ_finiteSelected_store_matrix
     (operations := .empty) (services := .empty)
     (SemiclassicalFourierGate.hadamardAt ctx.quantumLayout .empty head headQubit)
     head result (selectedPhase inverse tail tailQubits) environment state stored
@@ -80,9 +80,9 @@ lemma stageCode_lowering_store_matrix {environment : (ExecutionModel.quantum
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases written : original.1.write result (.finite outcome) = stored
-  · simp only [if_pos written, qftSemiclassical_refinedSelectedPhase_matrix,
+  · simp only [ite_eq_left written, qftSemiclassical_refinedSelectedPhase_matrix,
       SemiclassicalFourierGate.semiclassicalFourier_hadamardAt_matrix, nativeStageKraus]
-  · simp only [if_neg written]
+  · simp only [ite_eq_right written]
 
 /-- Lowering also preserves the original stored-block sum, without fixing any input cell. -/
 lemma stageCode_store_binary_blocks_matrix {environment : (ExecutionModel.quantum
@@ -238,7 +238,7 @@ lemma code_instrument_store_matrix {environment : (ExecutionModel.quantum
               (1 : HilbertOperator (ctx.register.prod Reference)).conjTranspose
         else 0
       simp only [Fintype.sum_unique, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   | succ n ih =>
       rw [code_succ_store]
       refine (ih (tailPhysicalWires wires) (fun i => qubits i.succ)

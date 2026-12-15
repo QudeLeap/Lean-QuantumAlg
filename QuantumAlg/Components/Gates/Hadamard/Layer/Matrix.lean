@@ -84,7 +84,7 @@ private lemma lastGate_entry (oracles : OracleModel) (width : Nat)
     have same : application.embedding.position (0 : Fin 1) = index.val := Subsingleton.elim _ _
     exact False.elim ((Finset.mem_compl.mp index.property)
       (same ▸ Finset.mem_map_of_mem application.embedding.position (Finset.mem_univ (0 : Fin 1))))
-  rw [Gate.singleQubitAt_matrix_entry, if_pos complement, mul_one]
+  rw [Gate.singleQubitAt_matrix_entry, ite_eq_left complement, mul_one]
   congr 1
 
 /-- Exact full tensor entries, including all phases, of the generated parallel native word. -/

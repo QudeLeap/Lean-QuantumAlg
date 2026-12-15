@@ -128,22 +128,17 @@ lemma decisionResult_pool_le (shared : Proposal.SharedRefs ctx width)
     (path : (chooseResult (model := model) shared scratch gcdResult).Path) :
     (chooseResult (model := model) shared scratch gcdResult).resourcePool path ≤
       resultEnvelope model width := by
-  rcases path with ⟨value, selected⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (factorBody (model := model) scratch gcdResult).Path at selected
-        change ResourcePool.ofList
-          ((factorBody (model := model) scratch gcdResult).eventTrace selected) ≤ _
-        rw [factor_trace (model := model) scratch gcdResult selected]
-        exact le_add_of_nonneg_left
-          (zero_le : (0 : ResourcePool model) ≤ ResourcePool.ofList (unitEvents model width))
-      · change (unitBody (model := model) shared scratch).Path at selected
-        change ResourcePool.ofList
-          ((unitBody (model := model) shared scratch).eventTrace selected) ≤ _
-        rw [unit_trace (model := model) shared scratch selected]
-        exact le_add_of_nonneg_right
-          (zero_le : (0 : ResourcePool model) ≤ ResourcePool.ofList (factorEvents model width))
+  rcases path with unitPath | factorPath
+  · change ResourcePool.ofList
+      ((unitBody (model := model) shared scratch).eventTrace unitPath) ≤ _
+    rw [unit_trace (model := model) shared scratch unitPath]
+    exact le_add_of_nonneg_right
+      (zero_le : (0 : ResourcePool model) ≤ ResourcePool.ofList (factorEvents model width))
+  · change ResourcePool.ofList
+      ((factorBody (model := model) scratch gcdResult).eventTrace factorPath) ≤ _
+    rw [factor_trace (model := model) scratch gcdResult factorPath]
+    exact le_add_of_nonneg_left
+      (zero_le : (0 : ResourcePool model) ≤ ResourcePool.ofList (unitEvents model width))
 
 /-- The accepted trace contains its actual GCD path and selected result path. -/
 lemma decisionAccepted_eventTrace (shared : Proposal.SharedRefs ctx width)
@@ -222,18 +217,13 @@ lemma decisionAcceptance_pool_le (shared : Proposal.SharedRefs ctx width)
     (path : (chooseAccepted (model := model) shared scratch gcdResult).Path) :
     (chooseAccepted (model := model) shared scratch gcdResult).resourcePool path ≤
       acceptedEnvelope model width := by
-  rcases path with ⟨value, selected⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model)
-          (clearWordOp scratch.candidate)).Path at selected
-        change ResourcePool.ofList ((BitWord.instruction (execution := model)
-          (clearWordOp scratch.candidate)).eventTrace selected) ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace (execution := model)
-          (clearWordOp scratch.candidate) selected]
-        exact rejected_pool_le model width
-      · exact decisionAccepted_pool_le shared scratch gcdResult selected
+  rcases path with acceptedPath | rejectedPath
+  · exact decisionAccepted_pool_le shared scratch gcdResult acceptedPath
+  · change ResourcePool.ofList ((BitWord.instruction (execution := model)
+      (clearWordOp scratch.candidate)).eventTrace rejectedPath) ≤ _
+    rw [BitWord.bitWord_instruction_eventTrace (execution := model)
+      (clearWordOp scratch.candidate) rejectedPath]
+    exact rejected_pool_le model width
 
 /-- Every path of the full native decision satisfies its independently stated resource pool. -/
 lemma decision_pool_le (shared : Proposal.SharedRefs ctx width)

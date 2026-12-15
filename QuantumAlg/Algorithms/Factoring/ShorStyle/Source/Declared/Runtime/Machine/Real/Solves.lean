@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Protocol
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Solves
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
@@ -81,6 +82,7 @@ lemma countAlgorithm_solves (base : RuntimeCtx .quantum)
   · intro _actual _model _Reference _original _valid _admitted path _supported
     exact code_depth_le base noQuantum N input
       count Resource.Event.quantumDuration path
+  · exact Machine.code_size_le base noQuantum N input count
 
 /-- The directly selected real-target execution satisfies the full independent contract. -/
 lemma shorRealTarget_machine_solves (base : RuntimeCtx .quantum)

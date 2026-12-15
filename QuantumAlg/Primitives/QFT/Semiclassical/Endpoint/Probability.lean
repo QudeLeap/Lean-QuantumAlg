@@ -109,7 +109,7 @@ private lemma measured_bank_mass {R Reference : Register}
     if index.1 = outcome then (matrix index index).re else 0) =
       (∑ reference : Reference.Index, matrix (outcome, reference) (outcome, reference)).re
   rw [Fintype.sum_prod_type, Finset.sum_comm]
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true, Complex.re_sum]
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, Complex.re_sum]
 
 /-- All outcome masses are the diagonal entries of the independent transformed local input. -/
 lemma algorithm_result_probability {environment : (ExecutionModel.quantum
@@ -160,7 +160,7 @@ private lemma forward_amplitude (n : Nat) (state : NormalizedVector (Qubits n))
   change (idealOperator false n).applyVec (state : HilbertVector (Qubits n))
     (qftReverseBits n frequency) = _
   rw [UnitaryOperator.applyVec_apply]
-  simp only [idealOperator_entry, Bool.false_eq_true, if_false, qftReverseBits_involutive,
+  simp only [idealOperator_entry, Bool.false_eq_true, ite_false, qftReverseBits_involutive,
     QFTOperator_entry]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl

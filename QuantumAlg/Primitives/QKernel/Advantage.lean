@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Primitives.QKernel.DiscreteLogConcept
 import all QuantumAlg.Primitives.QKernel.DiscreteLogConcept
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 /-!

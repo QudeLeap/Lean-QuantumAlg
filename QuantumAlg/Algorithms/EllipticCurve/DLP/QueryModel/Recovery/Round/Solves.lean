@@ -20,6 +20,7 @@ import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!
 # The actual complete ECDLP round solves its independent protocol
@@ -84,6 +85,8 @@ public lemma ecdlpRecovery_round_solves (I : ECDLPInstance E)
       Resource.Event.quantumDuration
       (roundEventBudget I expansion nontrivial) path
       (ecdlpRecovery_round_events_le I expansion nontrivial path)
+  · change (round I expansion nontrivial).size ≤ roundSizeLimit I
+    exact full_round_size_le I expansion nontrivial
 
 end
 

@@ -49,6 +49,13 @@ def candidateCoefficientChoice (candidate : CWriteRef ctx (.unsignedWord width))
   | .bit false => materializePivotColumn (model := model) candidate column
   | .bit true => .id ctx
 
+/-- The stored equality bit chooses between two fixed coefficient programs. -/
+def candidateCoefficient (candidate : CWriteRef ctx (.unsignedWord width))
+    (column : Fin width) (flag : CWriteRef ctx .bit) : Circuit model ctx ctx :=
+  .ifBit (.storage flag.toCStorageRef)
+    (candidateCoefficientChoice (model := model) candidate column (.bit true))
+    (candidateCoefficientChoice (model := model) candidate column (.bit false))
+
 /-- The reduced row is masked and compared before the actual coefficient branch. -/
 def candidateRowBody (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
     (free candidate zero work : CWriteRef ctx (.unsignedWord width))
@@ -56,8 +63,7 @@ def candidateRowBody (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWo
     Circuit model ctx ctx :=
   .seq (BitWord.instruction (execution := model) (candidateMaskOp matrix free work row))
     (.seq (BitWord.instruction (execution := model) (decisionEqualityOp work zero flag))
-      (.branch (.storage flag.toCStorageRef)
-        (candidateCoefficientChoice (model := model) candidate column)))
+      (candidateCoefficient (model := model) candidate column flag))
 
 /-- The selected row runs below its actual masked word and equality flag. -/
 def placedCandidateRow (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))
@@ -96,8 +102,9 @@ def candidatePivotRow (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedW
     (rows : CWriteRef ctx (.fixedVector width (.unsignedWord rowCount)))
     (free candidate zero : CWriteRef ctx (.unsignedWord width))
     (row : Fin rowCount) (column : Fin width) : Circuit model ctx ctx :=
-  .branch (eliminationBit rows column row)
-    (candidatePivotChoice (model := model) matrix free candidate zero row column)
+  .ifBit (eliminationBit rows column row)
+    (candidatePivotChoice (model := model) matrix free candidate zero row column (.bit true))
+    (candidatePivotChoice (model := model) matrix free candidate zero row column (.bit false))
 
 /-- The original free-mask copy is followed by increasing columns and then increasing rows. -/
 def buildCandidate (matrix : CWriteRef ctx (.fixedVector rowCount (.unsignedWord width)))

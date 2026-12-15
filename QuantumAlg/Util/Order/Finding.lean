@@ -209,10 +209,9 @@ lemma orderOf_zmodUnitOfCoprime_eq_input_order {N a r : ℕ}
     have hle := hinput.minimal m hpos hmod
     omega
 
-/-- The source-level `OrderFinding.Input` minimality condition identifies the
-same order as the unit-group carrier used by the modular-multiplication
-circuit. This removes a downstream handoff where Shor's gcd bridge had to
-assume `orderOf (unitOfCoprime a) = r` separately from the order-finding input. -/
+/-- The `OrderFinding.Input` minimality condition identifies the multiplicative
+order of the unit used by the modular-multiplication circuit with the input's
+stated order. No separate equality hypothesis about that unit's order is needed. -/
 lemma orderOf_unitOfCoprime_eq_input_order {N n a r : ℕ}
     (D : ModularMultiplicationDomain N n) (hinput : OrderFinding.Input N a r) :
     orderOf (D.unitOfCoprime a hinput.coprime) = r := by

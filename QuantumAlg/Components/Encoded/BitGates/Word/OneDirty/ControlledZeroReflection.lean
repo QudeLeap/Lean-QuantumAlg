@@ -142,13 +142,14 @@ private lemma controlledNegativeZeroPhase_applyVec (state : Data) :
             (GateSpec.stepList layout.reflectionWord.complementGates state)))).vec) = _
   simp only [controlled_complemented_condition]
   by_cases active : control.get state = true ∧ layout.reflectedZero state
-  · rw [if_pos active, if_pos active]
+  · rw [ite_eq_left active, ite_eq_left active]
     rw [← neg_one_smul ℂ
       (NormalizedVector.ket (R := physical.toQuantum.register)
         (physical.basisEquiv.symm
           (encoding.encode (GateSpec.stepList layout.reflectionWord.complementGates state)))).vec]
     rw [UnitaryCircuit.applyVec_smul, list_applyVec, complementGates_reverse_restore]
-  · rw [if_neg active, if_neg active, list_applyVec, complementGates_reverse_restore, one_smul]
+  · rw [ite_eq_right active, ite_eq_right active, list_applyVec, complementGates_reverse_restore,
+      one_smul]
 
 /-- Positive source reflection: its controlled global minus is one actual Pauli Z. -/
 def controlledZeroReflectionProgram :

@@ -8,6 +8,7 @@ module
 
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Selection
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
 import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!

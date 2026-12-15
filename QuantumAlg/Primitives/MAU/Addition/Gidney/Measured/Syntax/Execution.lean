@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Execution.Unitary
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual full retained blocks of each native adder instruction
@@ -127,25 +128,21 @@ lemma circuit_block_matrix (physical : QubitLayout encoding.width)
           (original.1, (original.2.1, (original.2.2, ()))) := rfl
       by_cases selected : (original.1, (original.2.1, (original.2.2, ()))) = result
       · have actualSelected := sameRecord.trans selected
-        simp only [if_pos selected, if_pos actualSelected]
+        simp only [ite_eq_left selected, ite_eq_left actualSelected]
         rfl
       · have actualNotSelected : ¬ actualHistoryRecord (oracles := oracles)
             (operations := operations) (services := services) physical sameWires output
             (.native gates) original default = result :=
           fun actualSelected => selected (sameRecord.symm.trans actualSelected)
-        simp only [if_neg selected, if_neg actualNotSelected]
+        simp only [ite_eq_right selected, ite_eq_right actualNotSelected]
   | vent target record =>
       exact EncodedBit.MeasuredUncompute.placedCircuit_block_matrix target physical ctx
         sameWires (finiteOutput
           (EncodedBit.MeasuredUncompute.placedWire_qubit target physical ctx sameWires)
           (output record)) environment state result left right
   | phase target record =>
-      change Store ctx × (services.HiddenState ×
-        (History × (Σ _ : (CShape.finite 2).Value, Unit))) at result
       let input := CInputRef.storage (output record).toCStorageRef
-      let program := fun value : (CShape.finite 2).Value =>
-        unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (phaseProgram (oracles := oracles) physical target value.toFin)
+      let program := placedPhaseProgram (oracles := oracles) physical sameWires target
       have actual := congrArg
         (fun matrix : HilbertOperator (Register.prod ctx.register Reference) => matrix left right)
         (selected_matrix input program environment state result)
@@ -159,17 +156,19 @@ lemma circuit_block_matrix (physical : QubitLayout encoding.width)
       simp only [Fintype.sum_unique]
       have sameRecord : actualHistoryRecord (oracles := oracles) (operations := operations)
           (services := services) physical sameWires output (.phase target record) original default =
-          (original.1, (original.2.1, (original.2.2, ⟨original.1.read input, ()⟩))) := rfl
+          (original.1, original.2.1, original.2.2, Circuit.finiteSelectedPath
+            input program (original.1.read input).toFin) := rfl
       by_cases selected :
-          (original.1, (original.2.1, (original.2.2, ⟨original.1.read input, ()⟩))) = result
+          (original.1, original.2.1, original.2.2, Circuit.finiteSelectedPath
+            input program (original.1.read input).toFin) = result
       · have actualSelected := sameRecord.trans selected
-        simp only [if_pos selected, if_pos actualSelected]
+        simp only [ite_eq_left selected, ite_eq_left actualSelected]
         rfl
       · have actualNotSelected : ¬ actualHistoryRecord (oracles := oracles)
             (operations := operations) (services := services) physical sameWires output
             (.phase target record) original default = result :=
           fun actualSelected => selected (sameRecord.symm.trans actualSelected)
-        simp only [if_neg selected, if_neg actualNotSelected]
+        simp only [ite_eq_right selected, ite_eq_right actualNotSelected]
 
 end
 

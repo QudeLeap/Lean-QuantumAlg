@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Parallel
 import all QuantumAlg.Components.Encoded.BitGates.Realization
@@ -16,9 +17,9 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
 # Actual numerator Hadamard, Z writes, and stored-result X reset
 
 The original numerator receives the existing Hadamard layer. Its Z
-outcomes are written to the actual finite result cells, whose structural
-read selects the parallel X reset layer. The finite label below only
-indexes this compiled gate family; no packed word is allocated or written.
+outcomes are written to the actual finite result cells. Each retained cell
+selects the X or identity arm on its own numerator wire in the fixed
+parallel layer. The finite label below specifies the selected matrix.
 Every numerator, input and EEA history wire remains live throughout
 [LYL+26, sec_point_add/sec_point_add.tex:67-81].
 -/
@@ -71,7 +72,7 @@ lemma member_ket (width : Nat) (value : CShape.Value (.fixedVector width (.finit
 def reset (width : Nat) (allowAllocation : Bool := true) :
     Circuit (.quantum AlgorithmGate.model .empty) (NumeratorMeasurement.context width)
       (NumeratorMeasurement.context width) allowAllocation :=
-  NumeratorRuntime.selected width (member width) allowAllocation
+  Native.code width allowAllocation
 
 /-- The native Hadamard layer acts only on the original numerator word. -/
 def hadamardMember (width : Nat) :
@@ -85,7 +86,7 @@ def hadamard (width : Nat) (allowAllocation : Bool := true) :
       (NumeratorMeasurement.context width) allowAllocation :=
   NumeratorRuntime.code width (hadamardMember width) allowAllocation
 
-/-- Actual H gates, actual Z writes, then a branch reading those same stored finite results. -/
+/-- Actual H gates, actual Z writes, then the fixed parallel correction on those cells. -/
 def code (width : Nat) (allowAllocation : Bool := true) :
     Circuit (.quantum AlgorithmGate.model .empty) (NumeratorMeasurement.context width)
       (NumeratorMeasurement.context width) allowAllocation :=
@@ -93,30 +94,33 @@ def code (width : Nat) (allowAllocation : Bool := true) :
     (.seq (Circuit.measurementSequence (NumeratorMeasurement.readouts width))
       (reset width allowAllocation))
 
-/-- Each selected reset charges exactly its concrete X gate multiplicity. -/
+/-- The actual correction charges precisely its selected native X gates. -/
 lemma reset_cost (width : Nat) (path : (reset width).Path) :
-    (reset width).resourcePool path =
-      EncodedBit.Word.BasisLoad.xCount (outcome path.1) •
-        ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
-          (.gate .singleQubit) := by
-  change ResourcePool.ofList (NumeratorRuntime.program width (member width path.1)).eventTrace = _
-  rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost, NumeratorRuntime.program_cost]
-  change (UnitaryCircuit.onCanonicalBinarySuffix (encoding width).width
-    (NumeratorResetParallel.program (outcome path.1))).eventCost = _
-  exact (UnitaryCircuit.onCanonicalBinarySuffix_eventCost (encoding width).width
-    (NumeratorResetParallel.program (outcome path.1))).trans
-      (NumeratorResetParallel.program_eventCost (outcome path.1))
+    (reset width).resourcePool path = Native.selectedCount width true path •
+      ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
+        (.gate .singleQubit) :=
+  Native.code_cost width true path
 
 /-- Its independent allowance contains at most one X correction per existing numerator bit. -/
-lemma reset_budget (width : Nat) (path : (reset width).Path) :
-    (reset width).resourcePool path ≤ width •
+lemma reset_budget_at (width : Nat) (allowAllocation : Bool)
+    (path : (reset width allowAllocation).Path) :
+    (reset width allowAllocation).resourcePool path ≤ width •
       ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
         (.gate .singleQubit) := by
-  rw [reset_cost]
+  obtain ⟨chosen, bound, exactPool⟩ := Native.code_pool width allowAllocation path
+  change (Native.code width allowAllocation).resourcePool path ≤ _
+  rw [exactPool]
   apply ResourcePool.le_iff_count.mpr
   intro event
   rw [ResourcePool.count_nsmul, ResourcePool.count_nsmul]
-  exact Nat.mul_le_mul_right _ (EncodedBit.Word.BasisLoad.basisLoad_count_le (outcome path.1))
+  exact Nat.mul_le_mul_right _ bound
+
+/-- The default correction fits the same independent X allowance. -/
+lemma reset_budget (width : Nat) (path : (reset width).Path) :
+    (reset width).resourcePool path ≤ width •
+      ResourcePool.singleton (model := .quantum AlgorithmGate.model .empty)
+        (.gate .singleQubit) :=
+  reset_budget_at width true path
 
 end
 

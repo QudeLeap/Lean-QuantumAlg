@@ -7,20 +7,21 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Algorithm.Problem
+public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Execution.Borrowed.State
 
 /-!
 # Correctness and native bounds for the same actual execution
 
-Every obligation ranges over every oracle environment and specification witness,
-normalized inputs and all external reference
-extensions admitted by the local caller and joint service initialization
-contracts. Success uses the joint initial
-classical value and actual output. State promises observe actual final values
+The execution obligations range over every oracle environment and specification
+witness, normalized inputs and every external reference extension admitted by
+the local caller and joint service initialization contracts. Success uses the
+joint initial classical value and actual output. State promises observe actual final values
 and sum unobserved histories. Borrowed restoration is a separate mandatory
 comparison of the complete borrowed classical-quantum-reference state.
 
+Static syntax size constrains every stored subtree of the fixed candidate, independently of inputs.
 Event counts, resident and auxiliary peaks, and quantum computation time are constrained only on
 positive-probability paths of that very execution. The limits belong to the
 independent problem, never to a caller-supplied account of the run.
@@ -90,6 +91,9 @@ public structure Solves {allowAllocation : Bool} {model : ExecutionModel}
       ∀ path,
       algorithm.run.Supports environment Reference input.state path →
         algorithm.quantumTime path ≤ problem.quantumTimeLimit
+  /-- The entire fixed syntax tree meets the independent limit, including untaken branches.
+  This static property has no environment, witness, input or execution-path quantifier. -/
+  codeSize : algorithm.run.code.size ≤ problem.resources.codeSize
 
 end
 

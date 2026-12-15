@@ -67,7 +67,7 @@ def inverseStep {width : Nat} (state : Registers width) : Registers width :=
 private lemma step_inverseStep (width : Nat) (state : Registers width) :
     step (inverseStep state) = state := by
   rcases state with ⟨word1, word2, lengthT, lengthQ, lengthR, shift, flags, control⟩
-  cases control <;> simp only [inverseStep, step, Bool.false_eq_true, if_false, if_true,
+  cases control <;> simp only [inverseStep, step, Bool.false_eq_true, ite_false, ite_true,
     BitVec.sub_add_cancel]
 
 /-- The literal native adjoint performs finite decrement with the same fully restored work. -/
@@ -91,7 +91,7 @@ lemma step_retained {width : Nat} (state : Registers width) :
       (step state).shift = state.shift ∧ (step state).flags = state.flags ∧
       (step state).control = state.control := by
   cases selected : state.control <;> simp only [step, selected, Bool.false_eq_true,
-    if_false, if_true, and_self]
+    ite_false, ite_true, and_self]
 
 /-- The control-zero branch retains the entire input frame exactly. -/
 lemma program_apply_closed (width : Nat) (state : Registers width)
@@ -102,7 +102,7 @@ lemma program_apply_closed (width : Nat) (state : Registers width)
       NormalizedVector.ket ((QubitLayout.canonical _).basisEquiv.symm
         ((encoding width).encode state)) := by
   rw [(program_realizes width).apply_encoded_ket]
-  simp only [step, closed, Bool.false_eq_true, if_false]
+  simp only [step, closed, Bool.false_eq_true, ite_false]
 
 /-- The quotient operation retains every actual event of the placed native HRS incrementer. -/
 lemma program_eventTrace (width : Nat) :

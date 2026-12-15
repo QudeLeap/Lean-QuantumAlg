@@ -48,11 +48,11 @@ lemma rawPrefix_preXor (length : Nat) :
   rw [rawPrefix_tail length 1 .preXor (fun index => [rawSum length index]) (by
     intro index
     by_cases within : index < length
-    · simp only [rawSource, dif_pos within]
+    · simp only [rawSource, dite_eq_left within]
       by_cases positive : 0 < index
-      · simp only [if_pos positive, if_pos (show 1 ≤ index by omega)]
-      · simp only [if_neg positive, if_neg (show ¬1 ≤ index by omega)]
-    · simp only [rawSource, dif_neg within])]
+      · simp only [ite_eq_left positive, ite_eq_left (show 1 ≤ index by omega)]
+      · simp only [ite_eq_right positive, ite_eq_right (show ¬1 ≤ index by omega)]
+    · simp only [rawSource, dite_eq_right within])]
   rw [ListThreshold.flatten_ofFn_singleton]
   rfl
 
@@ -67,12 +67,12 @@ private lemma rawPrefix_chain (length : Nat) (stage : Stage)
       else [] := by
     rcases chain with rfl | rfl <;>
       (by_cases within : index < length
-       · simp only [rawSource, dif_pos within]
+       · simp only [rawSource, dite_eq_left within]
          by_cases internal : 2 ≤ index
-         · simp only [dif_pos internal, if_pos internal, action,
-             dif_pos (show 0 < index by omega)]
-         · simp only [dif_neg internal, if_neg internal]
-       · simp only [rawSource, dif_neg within])
+         · simp only [dite_eq_left internal, ite_eq_left internal, action,
+             dite_eq_left (show 0 < index by omega)]
+         · simp only [dite_eq_right internal, ite_eq_right internal]
+       · simp only [rawSource, dite_eq_right within])
   rw [rawPrefix_tail length 2 stage action source]
   have entries : (fun index : Fin (length - 2) =>
       action ⟨index.val + 2, by have := index.isLt; omega⟩) =
@@ -80,7 +80,7 @@ private lemma rawPrefix_chain (length : Nat) (stage : Stage)
         [rawChain length ⟨index.val + 2, by have := index.isLt; omega⟩
           (by change 0 < index.val + 2; omega)]) := by
     funext index
-    simp only [action, dif_pos (show 0 < index.val + 2 by omega)]
+    simp only [action, dite_eq_left (show 0 < index.val + 2 by omega)]
   rw [entries, ListThreshold.flatten_ofFn_singleton, Addition.TTK.descendingXorGates,
     List.reverse_reverse]
   apply congrArg List.ofFn
@@ -112,11 +112,11 @@ lemma rawPrefix_carry (length : Nat) :
         if 1 ≤ index then action ⟨index, within⟩ else []
       else [] := by
     by_cases within : index < length
-    · simp only [rawSource, dif_pos within]
+    · simp only [rawSource, dite_eq_left within]
       by_cases positive : 0 < index
-      · simp only [dif_pos positive, if_pos (show 1 ≤ index by omega), action]
-      · simp only [dif_neg positive, if_neg (show ¬1 ≤ index by omega)]
-    · simp only [rawSource, dif_neg within]
+      · simp only [dite_eq_left positive, ite_eq_left (show 1 ≤ index by omega), action]
+      · simp only [dite_eq_right positive, ite_eq_right (show ¬1 ≤ index by omega)]
+    · simp only [rawSource, dite_eq_right within]
   rw [rawPrefix_tail length 1 .carry action source]
   have entries : (fun index : Fin (length - 1) =>
       action ⟨index.val + 1, by have := index.isLt; omega⟩) =
@@ -124,7 +124,7 @@ lemma rawPrefix_carry (length : Nat) :
         [rawCarry length ⟨index.val + 1, by have := index.isLt; omega⟩
           (by change 0 < index.val + 1; omega)]) := by
     funext index
-    simp only [action, dif_pos (show 0 < index.val + 1 by omega)]
+    simp only [action, dite_eq_left (show 0 < index.val + 1 by omega)]
   rw [entries, ListThreshold.flatten_ofFn_singleton, Addition.TTK.carryGates]
   apply congrArg List.ofFn
   funext index
@@ -146,11 +146,11 @@ lemma rawPrefix_descendingUncompute (length : Nat) :
         if 1 ≤ index then action ⟨index, within⟩ else []
       else [] := by
     by_cases within : index < length
-    · simp only [rawSource, dif_pos within]
+    · simp only [rawSource, dite_eq_left within]
       by_cases positive : 0 < index
-      · simp only [dif_pos positive, if_pos (show 1 ≤ index by omega), action]
-      · simp only [dif_neg positive, if_neg (show ¬1 ≤ index by omega)]
-    · simp only [rawSource, dif_neg within]
+      · simp only [dite_eq_left positive, ite_eq_left (show 1 ≤ index by omega), action]
+      · simp only [dite_eq_right positive, ite_eq_right (show ¬1 ≤ index by omega)]
+    · simp only [rawSource, dite_eq_right within]
   rw [rawPrefix_tail length 1 .descendingUncompute action source]
   have entries : (fun index : Fin (length - 1) =>
       action ⟨index.val + 1, by have := index.isLt; omega⟩) =
@@ -159,7 +159,7 @@ lemma rawPrefix_descendingUncompute (length : Nat) :
           (by change 0 < index.val + 1; omega),
           rawSum length ⟨index.val + 1, by have := index.isLt; omega⟩]) := by
     funext index
-    simp only [action, dif_pos (show 0 < index.val + 1 by omega)]
+    simp only [action, dite_eq_left (show 0 < index.val + 1 by omega)]
   rw [entries, List.reverse_flatten, List.map_ofFn, Addition.TTK.descendingUncomputeGates]
   apply congrArg List.flatten
   apply congrArg List.reverse
@@ -179,8 +179,8 @@ lemma rawPrefix_finalXor (length : Nat) :
   rw [rawPrefix_tail length 0 .finalXor (fun index => [rawSum length index]) (by
     intro index
     by_cases within : index < length
-    · simp only [rawSource, dif_pos within, if_pos (Nat.zero_le index)]
-    · simp only [rawSource, dif_neg within])]
+    · simp only [rawSource, dite_eq_left within, ite_eq_left (Nat.zero_le index)]
+    · simp only [rawSource, dite_eq_right within])]
   simp only [Nat.sub_zero, Nat.add_zero]
   rw [ListThreshold.flatten_ofFn_singleton]
   rfl

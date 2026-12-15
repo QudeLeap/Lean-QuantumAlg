@@ -53,6 +53,22 @@ public lemma hadamardLayer_circuit_eventCost (oracles : OracleModel) (width : Na
         UnitaryCircuit.tensor_native_eventCost, ih, Gate.singleQubitAt_eventCost,
         add_nsmul, one_nsmul]
 
+/-- A nonempty parallel layer has the duration of one actual Hadamard instruction. -/
+public lemma hadamardLayer_circuit_duration (oracles : OracleModel) (width : Nat)
+    (duration : Resource.Event (.quantum AlgorithmGate.model oracles) → Nat) :
+    (circuit oracles width).evaluatedEventDepth duration =
+      if width = 0 then 0 else duration (.gate .singleQubit) := by
+  induction width with
+  | zero => rfl
+  | succ width ih =>
+      rw [circuit, UnitaryCircuit.castLayout_evaluatedEventDepth,
+        UnitaryCircuit.tensor_native_evaluatedEventDepth]
+      change max ((circuit oracles width).evaluatedEventDepth duration)
+        (duration (.gate .singleQubit)) = _
+      rw [ih]
+      simp only [Nat.succ_ne_zero, ite_false]
+      split <;> simp
+
 /-- Empty layers have no dependency; all nonempty disjoint layers have depth one. -/
 public lemma hadamardLayer_circuit_unit_depth (oracles : OracleModel) (width : Nat) :
     (circuit oracles width).evaluatedEventDepth (fun _ => 1) =

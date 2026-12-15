@@ -89,8 +89,8 @@ lemma observeBorrowed_entry (Reference : Register)
   apply Finset.sum_congr rfl
   intro label _
   by_cases same : label.1.readBorrowedClassical = value
-  · simp only [same, if_true]
-  · simp only [same, if_false, Matrix.zero_apply]
+  · simp only [same, ite_true]
+  · simp only [same, ite_false, Matrix.zero_apply]
 
 /-- Transport a joint observation only along equality of its actual ordered interfaces. -/
 def transportBorrowed {sourceShape targetShape : CShape}

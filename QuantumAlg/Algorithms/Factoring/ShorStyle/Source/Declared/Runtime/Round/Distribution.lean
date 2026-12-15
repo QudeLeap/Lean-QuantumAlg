@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Sound
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Weights.Probability
 import all QuantumAlg.Core.Execution.Reference.Probability.Kernel
@@ -50,9 +51,9 @@ private lemma completionKernel_indicator {N : Nat} (input : Input N)
 
 /-- Actual complete-round readout has the source kernel conditioned on the real incoming latch. -/
 lemma Completion.latch_toPMF (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated cells result)
+    (separated : LegacyScan.Separated cells result)
     {Reference : Register} {History : Type} [Fintype History]
     (state : State ctx Reference ((executionModel N).HiddenState × History))
     (seeded : BasisSeeded.Holds ctx.quantumLayout.zeroLabel state)
@@ -62,9 +63,9 @@ lemma Completion.latch_toPMF (ctx : RuntimeCtx .quantum) (N : Nat) (input : Inpu
       (((Completion.code ctx N input sameWires cells result).execute_mass
         (environment input) Reference state).trans
         normalized)).map
-      (fun entry => NativeFactorScan.latchValue (Completion.cells ctx N cells) entry.1) =
+      (fun entry => LegacyScan.latchValue (Completion.cells ctx N cells) entry.1) =
     (state.toPMF normalized).bind
-      (fun entry => completionKernel input (NativeFactorScan.latchValue cells entry.1)) := by
+      (fun entry => completionKernel input (LegacyScan.latchValue cells entry.1)) := by
   apply ExecutionState.toPMF_map_eq_bind_of_referenceFiberSum state
     ((Completion.code ctx N input sameWires cells result).execute
       (environment input) Reference state) normalized
@@ -77,7 +78,7 @@ lemma Completion.latch_toPMF (ctx : RuntimeCtx .quantum) (N : Nat) (input : Inpu
   refine actual.trans ?_
   apply congrArg (fun observe => ExecutionState.referenceFiberSum state observe left right)
   funext entry basis
-  exact completionKernel_indicator input (NativeFactorScan.latchValue cells entry.1) value
+  exact completionKernel_indicator input (LegacyScan.latchValue cells entry.1) value
 
 end
 

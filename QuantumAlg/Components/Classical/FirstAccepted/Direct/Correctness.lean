@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Exact first-success meaning of actual stored-bit selection
@@ -21,30 +22,6 @@ noncomputable section
 variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {width : Nat}
 
-private lemma eligibleArmStep_store (eligible : CInputRef ctx .bit)
-    (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (store : Store ctx) :
-    (eligibleArmStep (model := model) eligible candidate refs value store).1 =
-      if value.toBool then
-        (store.applyOp (selectedOp candidate refs)).applyOp (acceptedOp eligible refs)
-      else store := by
-  cases value with
-  | bit value => cases value <;> rfl
-
-private lemma pendingArmStep_store (eligible : CInputRef ctx .bit)
-    (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (store : Store ctx) :
-    (pendingArmStep (model := model) eligible candidate refs value store).1 =
-      if value.toBool then store
-      else if (store.read eligible).toBool then
-        (store.applyOp (selectedOp candidate refs)).applyOp (acceptedOp eligible refs)
-      else store := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact eligibleArmStep_store eligible candidate refs (store.read eligible) store
-      · rfl
-
 /-- Actual first-success execution changes only the store selected by its two existing
 predicates. -/
 lemma step_store (eligible : CInputRef ctx .bit)
@@ -53,8 +30,9 @@ lemma step_store (eligible : CInputRef ctx .bit)
       if (store.read (writeInput refs.accepted)).toBool then store
       else if (store.read eligible).toBool then
         (store.applyOp (selectedOp candidate refs)).applyOp (acceptedOp eligible refs)
-      else store :=
-  pendingArmStep_store eligible candidate refs (store.read (writeInput refs.accepted)) store
+      else store := by
+  rw [step, Circuit.ifBitStoreRecord_store]
+  simp only [pendingArmStep, Circuit.ifBitStoreRecord_store, copyStep, BitWord.instructionStep]
 
 /-- All actual caller reads outside the two persistent results survive first-success selection. -/
 lemma into_callerFrame (eligible : CInputRef ctx .bit)
@@ -110,12 +88,12 @@ lemma into_correct (eligible : CInputRef ctx .bit)
   · rw [step_store]
     cases accepted : (store.read (writeInput refs.accepted)).toBool <;>
       cases eligibleValue : (store.read eligible).toBool <;>
-        simp only [Bool.false_eq_true, if_false, if_true, Bool.false_or, Bool.true_or,
+        simp only [Bool.false_eq_true, ite_false, ite_true, Bool.false_or, Bool.true_or,
           acceptedResult, eligibleValue, accepted]
   · rw [step_store]
     cases accepted : (store.read (writeInput refs.accepted)).toBool <;>
       cases eligibleValue : (store.read eligible).toBool <;>
-        simp only [Bool.false_eq_true, if_false, if_true, Bool.not_false, Bool.not_true,
+        simp only [Bool.false_eq_true, ite_false, ite_true, Bool.not_false, Bool.not_true,
           Bool.true_and, Bool.false_and, selectedResult]
 
 /-- Both original source inputs survive the actual chosen branch under structural separation. -/

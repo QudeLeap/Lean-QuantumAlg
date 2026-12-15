@@ -686,7 +686,7 @@ private lemma fullPreparedTarget_apply (P : KnownOrderProblem G)
     simpa only [Prod.snd] using workspaceSemantic
   rw [pairRangeVec_apply, leftSemantic, rightSemantic]
   by_cases tailIdentity : tail = 0
-  · rw [if_pos tailIdentity]
+  · rw [ite_eq_left tailIdentity]
     have physicalIdentity :
         (QuantumLayout.appendBasisEquiv (OrderOracle.exponentLayout P)
           (Oracle.workspaceLayout P)
@@ -695,8 +695,8 @@ private lemma fullPreparedTarget_apply (P : KnownOrderProblem G)
             (Oracle.workspaceLayout P).zeroLabel := by
       apply (Oracle.workspaceBasisEquiv P).injective
       rw [Oracle.binaryOracle_workspaceBasisEquiv_zero, tailSemantic, tailIdentity]
-    rw [if_pos physicalIdentity, mul_one]
-  · rw [if_neg tailIdentity]
+    rw [ite_eq_left physicalIdentity, mul_one]
+  · rw [ite_eq_right tailIdentity]
     have physicalNotIdentity :
         (QuantumLayout.appendBasisEquiv (OrderOracle.exponentLayout P)
           (Oracle.workspaceLayout P)
@@ -707,7 +707,7 @@ private lemma fullPreparedTarget_apply (P : KnownOrderProblem G)
       apply tailIdentity
       rw [← tailSemantic, physicalIdentity,
         Oracle.binaryOracle_workspaceBasisEquiv_zero]
-    rw [if_neg physicalNotIdentity, mul_zero]
+    rw [ite_eq_right physicalNotIdentity, mul_zero]
 
 
 public lemma binaryFourier_preparedVec_apply (P : KnownOrderProblem G)

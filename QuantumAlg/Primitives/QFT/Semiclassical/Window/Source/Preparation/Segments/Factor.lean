@@ -80,11 +80,12 @@ private lemma identity_pair_entry {R S : Register} (row column : (R.prod S).Inde
   by_cases first : row.1 = column.1
   · by_cases second : row.2 = column.2
     · have same : row = column := Prod.ext first second
-      simp only [Matrix.one_apply, if_pos same, if_pos first, if_pos second, mul_one]
+      simp only [Matrix.one_apply, ite_eq_left same, ite_eq_left first, ite_eq_left second, mul_one]
     · have different : row ≠ column := fun same => second (congrArg Prod.snd same)
-      simp only [Matrix.one_apply, if_neg different, if_pos first, if_neg second, mul_zero]
+      simp only [Matrix.one_apply, ite_eq_right different, ite_eq_left first, ite_eq_right second,
+        mul_zero]
   · have different : row ≠ column := fun same => first (congrArg Prod.fst same)
-    simp only [Matrix.one_apply, if_neg different, if_neg first, zero_mul]
+    simp only [Matrix.one_apply, ite_eq_right different, ite_eq_right first, zero_mul]
 
 /-- Saved-source preparation keeps literal identity on physical and reference coordinates. -/
 lemma window_source_savedPreparation_reference {ctx : RuntimeCtx .quantum}

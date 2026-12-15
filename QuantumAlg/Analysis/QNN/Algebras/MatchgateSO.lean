@@ -16,8 +16,8 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Group.Defs
-public import Mathlib.Data.Complex.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Set.Defs
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Defs
@@ -109,8 +109,8 @@ lemma ω (a b : Fin (2 * n)) :
     pauliOmega (F.v a) (F.v b) = if a = b then 0 else 1 := by
   by_cases h : a = b
   · subst h
-    rw [if_pos rfl, pauliOmega_self_zero]
-  · rw [if_neg h, F.anti a b h]
+    rw [ite_eq_left rfl, pauliOmega_self_zero]
+  · rw [ite_eq_right h, F.anti a b h]
 
 /-- The Pauli label of the Hermitian Majorana quadratic indexed by an unordered edge. -/
 def edgeLabel (e : Sym2 (Fin (2 * n))) : Fin n → Fin 4 :=
@@ -133,7 +133,7 @@ lemma edgeLabel_ne_zero {e : Sym2 (Fin (2 * n))} (he : ¬ e.IsDiag) :
         rw [edgeLabel_mk] at hcong
         simpa only [Pi.zero_apply] using
           hcong.trans (by rw [pauliOmega_comm (F.v a) 0, pauliOmega_zero_left])
-      rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add, F.ω a b, if_neg he] at hω
+      rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add, F.ω a b, ite_eq_right he] at hω
       exact one_ne_zero hω
 
 /-- The edge-to-quadratic-label map is injective on complete-graph edges. -/
@@ -164,9 +164,9 @@ lemma edgeLabel_injective_on_edges :
         by_contra hnot
         push Not at hnot
         have hleft : pauliOmega (F.v a) (pauliXor (F.v a) (F.v b)) = 1 := by
-          rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add, F.ω a b, if_neg hab]
+          rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add, F.ω a b, ite_eq_right hab]
         have hright : pauliOmega (F.v a) (pauliXor (F.v c) (F.v d)) = 0 := by
-          rw [pauliOmega_xor_right, F.ω a c, F.ω a d, if_neg hnot.1, if_neg hnot.2]
+          rw [pauliOmega_xor_right, F.ω a c, F.ω a d, ite_eq_right hnot.1, ite_eq_right hnot.2]
           decide
         rw [h] at hleft
         rw [hright] at hleft
@@ -182,7 +182,7 @@ lemma edgeLabel_injective_on_edges :
           by_contra hbd
           have hω : pauliOmega (F.v b) (F.v d) = 0 := by
             rw [hlabel, pauliOmega_self_zero]
-          rw [F.ω b d, if_neg hbd] at hω
+          rw [F.ω b d, ite_eq_right hbd] at hω
           exact one_ne_zero hω
         subst hb_eq_d
         rfl
@@ -198,7 +198,7 @@ lemma edgeLabel_injective_on_edges :
           by_contra hbc
           have hω : pauliOmega (F.v b) (F.v c) = 0 := by
             rw [hlabel, pauliOmega_self_zero]
-          rw [F.ω b c, if_neg hbc] at hω
+          rw [F.ω b c, ite_eq_right hbc] at hω
           exact one_ne_zero hω
         subst hb_eq_c
         exact Sym2.eq_swap
@@ -230,9 +230,9 @@ lemma matchgateSOB_ortho (i j : Fin (Fintype.card (MatchgateSOEdge n))) :
     rtNinv_conj, ← mul_assoc, rtNinv_mul_self, pauliMat_hsInner]
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl, if_pos rfl, one_div,
+    rw [ite_eq_left rfl, ite_eq_left rfl, one_div,
       inv_mul_cancel₀ (pow_ne_zero n (by norm_num : (2 : ℂ) ≠ 0))]
-  · rw [if_neg h, if_neg ?_, mul_zero]
+  · rw [ite_eq_right h, ite_eq_right ?_, mul_zero]
     intro he
     exact h ((matchgateSOEdgeEquiv (n := n)).injective
       (F.edgeLabel_injective_on_edges he))
@@ -303,7 +303,7 @@ lemma matchgateSOMem_xor_of_anticomm {s t : Fin n → Fin 4}
               exact pauliXor_cancel_right (F.v a) (F.v b) (F.v c)
             · have hzero : pauliOmega (F.edgeLabel s(a, b)) (F.edgeLabel s(c, d)) = 0 := by
                 rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a d, F.ω b c, F.ω b d,
-                  if_neg hac, if_neg had, if_neg hbc, if_neg hbd]
+                  ite_eq_right hac, ite_eq_right had, ite_eq_right hbc, ite_eq_right hbd]
                 decide
               rw [hzero] at hω
               exact absurd hω zero_ne_one
@@ -349,7 +349,7 @@ lemma edgeLabel_omega_shared_left {a b c : Fin (2 * n)}
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     pauliOmega (F.edgeLabel s(a, b)) (F.edgeLabel s(a, c)) = 1 := by
   rw [F.edgeLabel_omega_mk, F.ω a a, F.ω a c, F.ω b a, F.ω b c,
-    if_pos rfl, if_neg hac, if_neg (Ne.symm hab), if_neg hbc]
+    ite_eq_left rfl, ite_eq_right hac, ite_eq_right (Ne.symm hab), ite_eq_right hbc]
   decide
 
 lemma matchgateSO_conn_const (T : (Fin n → Fin 4) → ℂ)
@@ -396,7 +396,8 @@ lemma matchgateSO_conn_const (T : (Fin n → Fin 4) → ℂ)
               (F.matchgateSOMem_edgeLabel ⟨s(c, a), hz₂⟩)
               (by
                 rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a a, F.ω b c,
-                  F.ω b a, if_neg hac, if_pos rfl, if_neg hbc, if_neg (Ne.symm hab)]
+                  F.ω b a, ite_eq_right hac, ite_eq_left rfl, ite_eq_right hbc,
+                    ite_eq_right (Ne.symm hab)]
                 decide)
         · by_cases hbc : b = c
           · subst hbc
@@ -405,7 +406,7 @@ lemma matchgateSO_conn_const (T : (Fin n → Fin 4) → ℂ)
               (F.matchgateSOMem_edgeLabel ⟨s(b, d), hz₂⟩)
               (by
                 rw [F.edgeLabel_omega_mk, F.ω a b, F.ω a d, F.ω b b,
-                  F.ω b d, if_neg hab, if_neg had, if_pos rfl, if_neg hcd]
+                  F.ω b d, ite_eq_right hab, ite_eq_right had, ite_eq_left rfl, ite_eq_right hcd]
                 decide)
           · by_cases hbd : b = d
             · subst hbd
@@ -414,7 +415,7 @@ lemma matchgateSO_conn_const (T : (Fin n → Fin 4) → ℂ)
                 (F.matchgateSOMem_edgeLabel ⟨s(c, b), hz₂⟩)
                 (by
                   rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a b, F.ω b c,
-                    F.ω b b, if_neg hac, if_neg hab, if_neg hbc, if_pos rfl]
+                    F.ω b b, ite_eq_right hac, ite_eq_right hab, ite_eq_right hbc, ite_eq_left rfl]
                   decide)
             · have hz : F.matchgateSOMem (F.edgeLabel s(a, c)) :=
                 F.matchgateSOMem_edgeLabel (matchgateSOEdgeOfNe a c hac)
@@ -425,7 +426,8 @@ lemma matchgateSO_conn_const (T : (Fin n → Fin 4) → ℂ)
                 hT _ _ hz (F.matchgateSOMem_edgeLabel ⟨s(c, d), hz₂⟩)
                   (by
                     rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a d, F.ω c c,
-                      F.ω c d, if_neg hac, if_neg had, if_pos rfl, if_neg hcd]
+                      F.ω c d, ite_eq_right hac, ite_eq_right had, ite_eq_left rfl,
+                        ite_eq_right hcd]
                     decide)
               exact hleft.trans hright
 
@@ -470,21 +472,22 @@ lemma matchgateSO_sep_witness (hn : 3 ≤ n) {x y : Fin n → Fin 4}
           · refine ⟨F.edgeLabel s(a, b), F.matchgateSOMem_edgeLabel ⟨s(a, b), hz₁⟩, ?_⟩
             rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add]
             rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a a, F.ω b c,
-              F.ω b a, if_neg hac, if_pos rfl, if_neg hbc, if_neg (Ne.symm hab)]
+              F.ω b a, ite_eq_right hac, ite_eq_left rfl, ite_eq_right hbc,
+                ite_eq_right (Ne.symm hab)]
             decide
         · by_cases hbc : b = c
           · subst hbc
             refine ⟨F.edgeLabel s(a, b), F.matchgateSOMem_edgeLabel ⟨s(a, b), hz₁⟩, ?_⟩
             rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add]
             rw [F.edgeLabel_omega_mk, F.ω a b, F.ω a d, F.ω b b,
-              F.ω b d, if_neg hab, if_neg had, if_pos rfl, if_neg hcd]
+              F.ω b d, ite_eq_right hab, ite_eq_right had, ite_eq_left rfl, ite_eq_right hcd]
             decide
           · by_cases hbd : b = d
             · subst hbd
               refine ⟨F.edgeLabel s(a, b), F.matchgateSOMem_edgeLabel ⟨s(a, b), hz₁⟩, ?_⟩
               rw [pauliOmega_xor_right, pauliOmega_self_zero, zero_add]
               rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a b, F.ω b c,
-                F.ω b b, if_neg hac, if_neg hab, if_neg hbc, if_pos rfl]
+                F.ω b b, ite_eq_right hac, ite_eq_right hab, ite_eq_right hbc, ite_eq_left rfl]
               decide
             · have hm : 4 < 2 * n := by omega
               obtain ⟨r, hra, hrb, hrc, hrd⟩ := exists_fin_ne_four hm a b c d
@@ -497,7 +500,7 @@ lemma matchgateSO_sep_witness (hn : 3 ≤ n) {x y : Fin n → Fin 4}
               have hright :
                   pauliOmega (F.edgeLabel s(a, r)) (F.edgeLabel s(c, d)) = 0 := by
                 rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a d, F.ω r c,
-                  F.ω r d, if_neg hac, if_neg had, if_neg hrc, if_neg hrd]
+                  F.ω r d, ite_eq_right hac, ite_eq_right had, ite_eq_right hrc, ite_eq_right hrd]
                 decide
               rw [hleft, hright]
               decide
@@ -607,7 +610,7 @@ private lemma pauliMat_edge_mem_graphDLA_of_isPath
         have hac_ne : a ≠ c := hac.ne
         have hω : pauliOmega (F.edgeLabel s(a, c)) (F.edgeLabel s(c, b)) = 1 := by
           rw [F.edgeLabel_omega_mk, F.ω a c, F.ω a b, F.ω c c,
-            F.ω c b, if_neg hac_ne, if_neg hab, if_pos rfl, if_neg hcb]
+            F.ω c b, ite_eq_right hac_ne, ite_eq_right hab, ite_eq_left rfl, ite_eq_right hcb]
           decide
         have hbracket : ⁅pauliMat (F.edgeLabel s(a, c)),
             pauliMat (F.edgeLabel s(c, b))⁆ ∈ dynamicalLieAlgebra (F.graphGens G) :=

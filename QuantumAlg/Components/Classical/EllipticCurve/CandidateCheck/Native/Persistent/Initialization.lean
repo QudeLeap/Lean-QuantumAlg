@@ -98,7 +98,7 @@ lemma retainPersistent_failure_weight (width scalarWidth : Nat)
   apply Finset.sum_congr rfl
   intro entry _
   dsimp only
-  rw [(allocation_latches width scalarWidth entry.1).1, if_pos rfl, Effect.weight_one]
+  rw [(allocation_latches width scalarWidth entry.1).1, ite_eq_left rfl, Effect.weight_one]
 
 end
 

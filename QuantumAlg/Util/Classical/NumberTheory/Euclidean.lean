@@ -116,7 +116,7 @@ lemma euclidRun_gcd (fuel : Nat) (state : State) :
   | succ fuel inductionHypothesis =>
       by_cases finished : state.first = 0
       · simp [run, finished]
-      · simp only [run, finished, if_false]
+      · simp only [run, finished, ite_false]
         rw [inductionHypothesis (step state)]
         exact (euclidStep_gcd state).symm
 
@@ -151,7 +151,7 @@ lemma euclidRun_first_eq_zero_of_first_lt :
           Nat.le_of_lt_succ firstRange
         have stepRange : (step state).first < fuel :=
           Nat.lt_of_lt_of_le stepDecrease stateLeFuel
-        simp only [run, finished, if_false]
+        simp only [run, finished, ite_false]
         exact inductionHypothesis (step state) stepRange
 
 /-- Two genuine Euclidean remainder steps reduce a leading coordinate below
@@ -229,7 +229,7 @@ lemma euclidRun_first_eq_zero_of_first_lt_pow :
             simp [gcdFuel]
             omega
           rw [fuelEq]
-          simpa only [run, finished, if_false, next, nextFinished] using suffix
+          simpa only [run, finished, ite_false, next, nextFinished] using suffix
 
 /-- A sufficiently fuelled run returns the initial mathematical GCD. -/
 lemma euclidRun_result_eq_gcd_of_first_lt (fuel : Nat) (state : State)
@@ -251,7 +251,7 @@ lemma euclidPath_length_le_fuel (fuel : Nat) (state : State) :
   | succ fuel inductionHypothesis =>
       by_cases finished : state.first = 0
       · simp [path, finished]
-      · simp only [path, finished, if_false, List.length_cons]
+      · simp only [path, finished, ite_false, List.length_cons]
         exact Nat.succ_le_succ (inductionHypothesis (step state))
 
 /-- Every state recorded in the path is an actual active pre-state. -/
@@ -262,7 +262,7 @@ lemma euclidPath_mem_active {fuel : Nat} {state visited : State}
   | succ fuel inductionHypothesis =>
       by_cases finished : state.first = 0
       · simp [path, finished] at membership
-      · simp only [path, finished, if_false, List.mem_cons] at membership
+      · simp only [path, finished, ite_false, List.mem_cons] at membership
         rcases membership with same | later
         · subst visited
           exact finished

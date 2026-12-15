@@ -45,8 +45,8 @@ private lemma indicator_transport {Source Target : Type}
     @ite ℂ (basis.symm row = column) (sourceDecision _ _) 1 0 =
       @ite ℂ (row = basis column) (targetDecision _ _) 1 0 := by
   by_cases same : basis.symm row = column
-  · rw [if_pos same, if_pos (basis.symm_apply_eq.mp same)]
-  · rw [if_neg same, if_neg (fun equal => same (basis.symm_apply_eq.mpr equal))]
+  · rw [ite_eq_left same, ite_eq_left (basis.symm_apply_eq.mp same)]
+  · rw [ite_eq_right same, ite_eq_right (fun equal => same (basis.symm_apply_eq.mpr equal))]
 
 private lemma unitary_column_of_ket {count : Nat} {layout : QuantumLayout count}
     (code : UnitaryCircuit AlgorithmGate.model .empty layout)

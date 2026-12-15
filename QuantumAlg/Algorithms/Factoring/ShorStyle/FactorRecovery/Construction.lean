@@ -130,23 +130,25 @@ def guardOrder (cells : Cells ctx N) : Circuit model ctx ctx :=
         (.seq (BitWord.instruction (execution := model) (positiveEvenOp cells))
             (BitWord.instruction (execution := model) (acceptedOrderOp cells)))))
 
+/-- Select the fixed native reduction or none-pack program using the actual guard. -/
+def guardChoice (source : Input N) (cells : Cells ctx N)
+    (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) : Circuit model ctx ctx :=
+  .ifBit (activeRead cells) (reduce (model := model) source cells output)
+    (BitWord.instruction (execution := model) (packOutputOp cells output))
+
 /-- Only the actual true guard executes the half-order reduction; false is really packed as none. -/
 def checkedOrder (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) : Circuit model ctx ctx :=
-  .seq (guardOrder (model := model) cells)
-    (.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output)))
+  .seq (guardOrder (model := model) cells) (guardChoice (model := model) source cells output)
 
 /-- Preserve the original sampler early-factor priority using its actual stored flag. -/
 def dispatch (source : Input N) (parameter : CInputRef ctx (ParameterShape
     (modulusBits N)))
     (cells : Cells ctx N) (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) :
     Circuit model ctx ctx :=
-  .branch (.first (.second parameter))
-    (fun value => if value.toBool then BitWord.instruction (execution := model) (packEarlyOp
-        parameter output)
-      else checkedOrder (model := model) source cells output)
+  .ifBit (.first (.second parameter))
+    (BitWord.instruction (execution := model) (packEarlyOp parameter output))
+    (checkedOrder (model := model) source cells output)
 
 /-- Actual non-even prefix: stored base packing, native recovery and nominal order decoding. -/
 def recovered (source : Input N) (parameter : CInputRef ctx (ParameterShape

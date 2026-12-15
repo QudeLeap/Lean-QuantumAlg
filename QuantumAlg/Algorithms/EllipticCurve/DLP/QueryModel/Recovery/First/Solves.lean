@@ -16,6 +16,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Suc
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Weighted
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Size
 
 /-!
 # Complete original-input first-cycle acceptance
@@ -102,6 +103,8 @@ public lemma ecdlpRecovery_firstRound_solves (I : ECDLPInstance E)
       Resource.Event.quantumDuration
       (firstRoundEventBudget I expansion nontrivial) path
       (ecdlpRecovery_firstRound_events_le I expansion nontrivial path)
+  · change (firstRound I expansion nontrivial).size ≤ firstRoundSizeLimit I
+    exact full_firstRound_size_le I expansion nontrivial
 
 end
 

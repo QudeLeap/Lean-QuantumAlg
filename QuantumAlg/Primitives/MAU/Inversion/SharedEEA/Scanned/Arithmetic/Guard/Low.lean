@@ -60,12 +60,12 @@ private lemma phasePattern_step (width : Nat) (expected : Fin 3 → Bool) (state
       predicateFlip (flag width 4) (patternCondition width false expected) state := by
   rw [phaseGates_step]
   simp only [flags_matches_three, predicateFlip, patternCondition, Bool.false_eq_true,
-    if_false, Bool.and_true]
+    ite_false, Bool.and_true]
   change (if state.1.flags.iteration then
     if state.1.flags.first = expected 0 ∧ state.1.flags.second = expected 1 ∧
       state.1.flags.sign = expected 2 then (flag width 4).flip state else state else state) = _
   cases state.1.flags.iteration <;>
-    simp only [Bool.false_eq_true, if_false, if_true, Bool.false_and,
+    simp only [Bool.false_eq_true, ite_false, ite_true, Bool.false_and,
       Bool.true_and, decide_eq_true_eq]
 
 private lemma nonzeroPattern_step (width : Nat) (expected : Fin 3 → Bool) (state : Data width) :
@@ -73,7 +73,7 @@ private lemma nonzeroPattern_step (width : Nat) (expected : Fin 3 → Bool) (sta
       predicateFlip (flag width 4) (patternCondition width true expected) state := by
   rw [nonzeroGates_step]
   simp only [nonzeroStep, flags_matches_three, predicateFlip, patternCondition,
-    if_true, Bool.decide_and]
+    ite_true, Bool.decide_and]
   rfl
 
 private lemma patternCondition_stable (width : Nat) (nonzero : Bool)
@@ -113,22 +113,22 @@ lemma lowGates_step (width : Nat) (coefficient : Bool) (state : Data width) :
     GateSpec.stepList (lowGates width coefficient) state = lowStep width coefficient state := by
   cases coefficient with
   | false =>
-      simp only [lowGates, Bool.false_eq_true, if_false, GateSpec.stepList_append,
+      simp only [lowGates, Bool.false_eq_true, ite_false, GateSpec.stepList_append,
         nonzeroPattern_step, threePatterns]
       unfold predicateFlip patternCondition lowStep
       have truth := patternTruth false state.1.flags.iteration state.1.flags.first
         state.1.flags.second state.1.flags.sign (decide (state.1.divisorLength ≠ 0))
-      simpa only [Bool.false_eq_true, if_false, if_true, Matrix.cons_val_zero,
+      simpa only [Bool.false_eq_true, ite_false, ite_true, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
         iteration_get] using
         congrArg (fun selected : Bool => if selected then (flag width 4).flip state else state)
           truth
   | true =>
-      simp only [lowGates, if_true, GateSpec.stepList_append, phasePattern_step, threePatterns]
+      simp only [lowGates, ite_true, GateSpec.stepList_append, phasePattern_step, threePatterns]
       unfold predicateFlip patternCondition lowStep
       have truth := patternTruth true state.1.flags.iteration state.1.flags.first
         state.1.flags.second state.1.flags.sign (decide (state.1.divisorLength ≠ 0))
-      simpa only [if_true, Bool.false_eq_true, if_false, Bool.and_true,
+      simpa only [ite_true, Bool.false_eq_true, ite_false, Bool.and_true,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
         Matrix.tail_cons, iteration_get] using
         congrArg (fun selected : Bool => if selected then (flag width 4).flip state else state)
@@ -149,13 +149,13 @@ lemma lowGates_length_le (width : Nat) (coefficient : Bool) :
       if coefficient then 3 * 41 else 3 * (41 + (10 * (width.size + 4) + 1)) := by
   cases coefficient with
   | false =>
-      simp only [lowGates, Bool.false_eq_true, if_false, List.length_append]
+      simp only [lowGates, Bool.false_eq_true, ite_false, List.length_append]
       have first := nonzeroGates_length_le width 3 (by decide) ![false, false, false]
       have second := nonzeroGates_length_le width 3 (by decide) ![false, false, true]
       have third := nonzeroGates_length_le width 3 (by decide) ![false, true, false]
       omega
   | true =>
-      simp only [lowGates, if_true, List.length_append]
+      simp only [lowGates, ite_true, List.length_append]
       have first := phaseGates_length_le width 3 (by decide) ![true, false, false]
       have second := phaseGates_length_le width 3 (by decide) ![true, true, false]
       have third := phaseGates_length_le width 3 (by decide) ![true, true, true]

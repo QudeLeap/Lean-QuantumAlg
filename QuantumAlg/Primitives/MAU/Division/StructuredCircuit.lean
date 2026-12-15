@@ -1592,7 +1592,7 @@ lemma productRowWorkspaceTruncatedShiftedRow_ne_of_mem_ne
     exact hij (truncatedShiftedRowIndex_injective offset hiValid hjValid h)
   unfold productRowWorkspaceTruncatedShiftedRowWord
   dsimp
-  rw [dif_pos hiValid, dif_pos hjValid]
+  rw [dite_eq_left hiValid, dite_eq_left hjValid]
   change
     (productWorkspaceBit n (productRowEncoding n)
       ((productRowWord n).bit
@@ -1819,7 +1819,7 @@ lemma productRowTruncatedShiftedLoadStep_get_rowBit_of_target_ne
           (mem_truncatedShiftedRowSources n offset bit).mp hmem
         unfold productRowWorkspaceTruncatedShiftedRowWord
         dsimp
-        rw [dif_pos hvalid]
+        rw [dite_eq_left hvalid]
         change
           (productWorkspaceBit n (productRowEncoding n)
             ((productRowWord n).bit
@@ -2387,7 +2387,7 @@ lemma productRowTruncatedShiftedUnloadStep_get_rowBit_of_target_ne
           (mem_truncatedShiftedRowSources n offset bit).mp hsource
         unfold productRowWorkspaceTruncatedShiftedRowWord
         dsimp
-        rw [dif_pos hvalid]
+        rw [dite_eq_left hvalid]
         change
           (productWorkspaceBit n (productRowEncoding n)
             ((productRowWord n).bit
@@ -2902,7 +2902,7 @@ lemma productRowAddCarryStage_get_workCarry_natAddCarry
         rw [hrec]
         unfold PlainAdder.Schedule.CarryWorkLayout.carryInput
         by_cases hzero : j.val = 0
-        · rw [dif_pos hzero]
+        · rw [dite_eq_left hzero]
           have hdata :=
             PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
               (productRowAddCarryWorkLayout n) x
@@ -2910,7 +2910,7 @@ lemma productRowAddCarryStage_get_workCarry_natAddCarry
           simp [productRowAddCarryWorkLayout,
             PlainAdder.Schedule.CarryWorkLayout.lowIndex,
             Nat.BinaryArithmetic.natAddCarry, hzero, hflagState]
-        · rw [dif_neg hzero]
+        · rw [dite_eq_right hzero]
           let p :=
             PlainAdder.Schedule.CarryWorkLayout.previousWorkIndex j hzero
           have hpLt : p.val < m := by
@@ -2950,7 +2950,7 @@ lemma productRowAddCarryBeforeSum_get_natAddCarry
   have hflagState : x.1.1.flag = false := by
     simpa using hflag
   by_cases hzero : i.val = 0
-  · rw [dif_pos hzero]
+  · rw [dite_eq_left hzero]
     have hdata :=
       PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_dataCarry
         (productRowAddCarryWorkLayout n) x
@@ -2960,7 +2960,7 @@ lemma productRowAddCarryBeforeSum_get_natAddCarry
         x.2.val x.1.1.quotientScratch.val i.val
     rw [hflagState]
     simp [Nat.BinaryArithmetic.natAddCarry, hzero]
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     have hjLt : i.val - 1 < n - 1 := by
       have hi := i.isLt
       omega
@@ -3219,7 +3219,7 @@ lemma productRowAddCleanupSumGatesAt_get_denominator
   unfold PlainAdder.Schedule.CarryWorkLayout.cleanupSumGatesAt
   by_cases hzero : i.val = 0
   · simpa [hzero] using productRowAddSumGatesAt_get_denominator n i x
-  · rw [dif_neg hzero]
+  · rw [dite_eq_right hzero]
     rw [EncodedBit.GateSpec.stepList_append]
     rw [productRowAddCarryOutCleanupGatesAt_get_denominator]
     exact productRowAddSumGatesAt_get_denominator n i x

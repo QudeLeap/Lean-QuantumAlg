@@ -89,7 +89,7 @@ public lemma reset_samples_reference (P : KnownOrderProblem G) (count : Nat)
         if basis = (context P count).quantumLayout.zeroLabel ∧
           basis = (context P count).quantumLayout.zeroLabel then coefficient else 0) =
         coefficient := by
-    simp only [and_self, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [and_self, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   exact (Finset.sum_congr rfl (fun basis _ => entries basis)).trans (single _)
 
 /-- The actual native word acts on the zero column of every stored reference block. -/
@@ -199,8 +199,8 @@ private lemma runtime_probability (P : KnownOrderProblem G) (count : Nat)
   apply Finset.sum_congr rfl
   intro basis _
   by_cases same : Binary.readout P basis = outcome
-  · simp only [same, if_true, ENNReal.toReal_ofReal (sq_nonneg _)]
-  · simp only [same, if_false]
+  · simp only [same, ite_true, ENNReal.toReal_ofReal (sq_nonneg _)]
+  · simp only [same, ite_false]
 
 /-- A fresh sample has its source Born weight jointly with any retained stable sample weight. -/
 private lemma round_outcome_weighted_reference (P : KnownOrderProblem G) {count : Nat}

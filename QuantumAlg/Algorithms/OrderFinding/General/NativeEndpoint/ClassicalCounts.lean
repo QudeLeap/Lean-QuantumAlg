@@ -12,7 +12,10 @@ public import QuantumAlg.Algorithms.OrderFinding.Oracle
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.ClassicalCounts
+import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint.Contract
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
+import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
+import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Resources
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Depth.WeightedCost
@@ -37,11 +40,11 @@ private lemma sampling_classicalCount (t width : Nat) :
 
 private lemma eventBudget_classicalCount (t width : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-      (eventBudget t width) =
+      (SourceRuntimeEndpoint.eventBudget t width) =
       4 * (t + 1) + 5 +
-        2 * (t + 1) * (2 * width + 18 + 6 * (t + 1)) := by
-  rw [eventBudget, ResourcePool.weightedCount_add, sampling_classicalCount,
-    ClassicalRoutines.OrderRecovery.Native.eventEnvelope_classicalCount]
+        2 * (t + 1) * (17 + 6 * (t + 1)) := by
+  rw [SourceRuntimeEndpoint.eventBudget, ResourcePool.weightedCount_add, sampling_classicalCount,
+    ClassicalRoutines.OrderRecovery.Native.Runtime.eventEnvelope_classicalCount]
   omega
 
 /-- The problem's independent event allowance has an explicit classical weight. -/
@@ -50,8 +53,9 @@ public lemma generalOrderFinding_problem_classicalOperations {width : Nat}
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       (problem spec x t).resources.events =
       4 * (t + 1) + 5 +
-        2 * (t + 1) * (2 * width + 18 + 6 * (t + 1)) :=
-  eventBudget_classicalCount t width
+        2 * (t + 1) * (17 + 6 * (t + 1)) := by
+  rw [literal_matches_runtime]
+  exact eventBudget_classicalCount t width
 
 /-- Every path of the same public algorithm fits the classical-operation allowance. -/
 public lemma generalOrderFinding_algorithm_classicalOperations_le {width : Nat}
@@ -60,9 +64,9 @@ public lemma generalOrderFinding_algorithm_classicalOperations_le {width : Nat}
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       ((algorithm spec t).run.code.resourcePool path) ≤
       4 * (t + 1) + 5 +
-        2 * (t + 1) * (2 * width + 18 + 6 * (t + 1)) := by
+        2 * (t + 1) * (17 + 6 * (t + 1)) := by
   have bounded := ResourcePool.weightedCount_mono
-    Resource.Event.classicalOperationWeight (code_events_le spec t path)
+    Resource.Event.classicalOperationWeight (SourceRuntimeEndpoint.code_events_le t width path)
   exact bounded.trans_eq (eventBudget_classicalCount t width)
 
 end

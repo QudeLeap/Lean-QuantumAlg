@@ -67,8 +67,8 @@ public def feedbackCode (inverse : Bool) {n : Nat}
     (qubits : ∀ i, (ctx.quantumLayout.wire (wires i)).dimension = 2)
     {dimension : ℕ+} (result : CWriteRef ctx (.finite dimension)) :
     Circuit (.quantum SemiclassicalFourierGate.model .empty) ctx ctx false :=
-  .branch (.storage result.toCStorageRef)
-    (fun value => .unitary (selectedPhase inverse wires qubits value))
+  Circuit.finiteSelectedUnitary (.storage result.toCStorageRef)
+    (fun value => selectedPhase inverse wires qubits (.finite value))
 
 /-- The entire native adaptive schedule, with exactly the original physical wire order. -/
 public def code (inverse : Bool) :

@@ -107,9 +107,9 @@ lemma branch_intertwines (operator : HilbertOperator S) (phase : ℂ) (outcome :
   rcases row with ⟨bit, seed⟩
   by_cases zero : bit = 0
   · subst bit
-    simp only [Prod.mk.injEq, true_and, if_true]
+    simp only [Prod.mk.injEq, true_and, ite_true]
     exact (Fintype.sum_ite_eq' seed (fun index => source index column)).symm
-  · simp only [zero, if_false, Prod.mk.injEq, Ne.symm zero, false_and,
+  · simp only [zero, ite_false, Prod.mk.injEq, Ne.symm zero, false_and,
       Finset.sum_const_zero]
 
 /-- Generic rectangular Kraus conjugation, used only after an actual intertwiner is proved. -/
@@ -190,8 +190,8 @@ lemma controlledAction_matrix (coefficient : (ZMod modulus.val)ˣ) :
       Equiv.mulLeft_symm, Equiv.coe_fn_mk,
       Fin.coe_ofNat_eq_mod, Nat.mod_succ, ↓reduceIte, pairEq, true_and, one_ne_zero]
     split_ifs with same
-    · exact (if_pos same).symm
-    · exact (if_neg same).symm
+    · exact (ite_eq_left same).symm
+    · exact (ite_eq_right same).symm
 
 /-- Exact source matrix of the actual phase gate beside the untouched unit carrier. -/
 lemma phase_matrix (angle : ℝ) :

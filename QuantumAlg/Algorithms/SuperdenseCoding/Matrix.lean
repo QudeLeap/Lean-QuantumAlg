@@ -6,10 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.SuperdenseCoding.Construction
+public import QuantumAlg.Algorithms.SuperdenseCoding.Word
 public import QuantumAlg.Primitives.BellPair.Construction
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
+import all QuantumAlg.Algorithms.SuperdenseCoding.Word
 import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
 import all QuantumAlg.Algorithms.SuperdenseCoding.Mathematics
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary

@@ -97,9 +97,9 @@ lemma corrected_toNat (value threshold : BitVec width) :
       if threshold.toNat ≤ value.toNat then value.toNat - threshold.toNat else value.toNat := by
   rw [corrected_eq]
   by_cases selected : threshold.toNat ≤ value.toNat
-  · rw [if_pos selected, if_pos selected]
+  · rw [ite_eq_left selected, ite_eq_left selected]
     exact BitVec.toNat_sub_of_le (by simpa only [BitVec.le_def] using selected)
-  · simp only [if_neg selected]
+  · simp only [ite_eq_right selected]
 
 /-- Complement the borrow bit, then swap it with the corrected old remainder's highest bit. -/
 def extract (value threshold : BitVec (width + 1)) : Bool × BitVec (width + 1) :=
@@ -154,11 +154,11 @@ lemma rewind_extract (value threshold : BitVec (width + 1))
   unfold rewind
   rw [digit]
   by_cases selected : threshold.toNat ≤ value.toNat
-  · simp only [selected, decide_true, if_true]
-    rw [BitVec.toNat_add, restoredNat, if_pos selected, Nat.sub_add_cancel selected,
+  · simp only [selected, decide_true, ite_true]
+    rw [BitVec.toNat_add, restoredNat, ite_eq_left selected, Nat.sub_add_cancel selected,
       Nat.mod_eq_of_lt value.isLt]
-  · simp only [selected, decide_false, Bool.false_eq_true, if_false]
-    simpa only [if_neg selected] using restoredNat
+  · simp only [selected, decide_false, Bool.false_eq_true, ite_false]
+    simpa only [ite_eq_right selected] using restoredNat
 
 /-- Distinct reachable old remainder words are never merged by the actual quotient extraction. -/
 lemma extract_injective (threshold : BitVec (width + 1))

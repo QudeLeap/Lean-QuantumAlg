@@ -6,10 +6,11 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Core.Execution.State
 public import QuantumAlg.Algorithms.SuperdenseCoding.Matrix
 import all QuantumAlg.Algorithms.SuperdenseCoding.Matrix
 import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
-import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
+import all QuantumAlg.Algorithms.SuperdenseCoding.Word
 import all QuantumAlg.Core.Execution.QubitReadouts
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Store
@@ -131,6 +132,14 @@ public lemma superdense_written_output (count : Nat) (bits : SuperdenseMessage c
   change CShape.Value.product _ _ = CShape.Value.product _ _
   rw [written_result_cell, written_result_cell]
   rfl
+
+/-- Only nonzero actual input blocks constrain the real classical input cell. -/
+public def messageSupported (count : Nat) (bits : SuperdenseMessage count)
+    {Reference : Register} {History : Type} [Fintype History]
+    (state : State (context count) Reference
+      (ClassicalOracleModel.empty.HiddenState × History)) : Prop :=
+  ∀ entry, (state.block entry).mass ≠ 0 →
+    entry.1.read (messageInput count) = messageValue bits
 
 end
 end QuantumAlg.SuperdenseCoding.Execution

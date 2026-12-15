@@ -82,7 +82,7 @@ lemma target_entry (seed : R.Index) (reference : DensityOperator Reference)
     reference.matrix leftRef rightRef = _
   rw [NormalizedVector.ket_apply, NormalizedVector.ket_apply]
   by_cases first : left = seed <;> by_cases second : right = seed <;>
-    simp only [first, second, and_self, and_false, false_and, if_true, if_false,
+    simp only [first, second, and_self, and_false, false_and, ite_true, ite_false,
       star_one, star_zero, one_mul, zero_mul, mul_zero]
 
 /-- A complete entry formula is precisely a scalar multiple of the independent target. -/

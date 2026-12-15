@@ -85,12 +85,9 @@ private lemma choose_pool_le
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (choose (model := model) halfPower cells output).Path) :
     (choose (model := model) halfPower cells output).resourcePool path ≤ rightEnvelope model N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact right_pool_le halfPower cells output path
-      · exact (pack_pool cells output path).le.trans pack_budget_le
+  cases path with
+  | inl selected => exact (pack_pool cells output selected).le.trans pack_budget_le
+  | inr selected => exact right_pool_le halfPower cells output selected
 
 /-- The selected actual factor-recovery path fits the independent native coordinate ledger. -/
 lemma code_pool_le (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
@@ -126,13 +123,11 @@ private lemma choose_unitDepth_le
     (path : (choose (model := model) halfPower cells output).Path) :
     (choose (model := model) halfPower cells output).depth (fun _ => 1) path ≤
       NativeHalfGCD.depthBound true N + 5 := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact right_unitDepth_le halfPower cells output path
-      · change 2 ≤ NativeHalfGCD.depthBound true N + 5
-        omega
+  cases path with
+  | inl _ =>
+      change 2 ≤ NativeHalfGCD.depthBound true N + 5
+      omega
+  | inr selected => exact right_unitDepth_le halfPower cells output selected
 
 /-- The depth bound includes every selected serial arithmetic and packaging dependency. -/
 lemma code_unitDepth_le (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
@@ -152,7 +147,7 @@ lemma code_unitDepth_le (halfPower : CInputRef ctx (.unsignedWord (modulusBits N
 /-- The independent depth formula is linear in the actual widened GCD width. -/
 lemma depthBound_eq (N : Nat) : depthBound N = 24 * (modulusBits N + 1) + 35 := by
   unfold depthBound NativeHalfGCD.depthBound
-  simp only [Bool.false_eq_true, if_false, if_true]
+  simp only [Bool.false_eq_true, ite_false, ite_true]
   omega
 
 end

@@ -37,8 +37,8 @@ lemma reduction_commonAlpha_norm_sq (constant : BitVec width) :
       NormalizedVector.invSqrt2 ^ (2 * (width - 2)) : ℂ)‖ ^ 2 =
         if constant = 0 then 1 else (2 : ℝ)⁻¹ ^ (2 * (width - 2)) := by
   by_cases zero : constant = 0
-  · simp only [if_pos zero, norm_one, one_pow]
-  · rw [if_neg zero, if_neg zero]
+  · simp only [ite_eq_left zero, norm_one, one_pow]
+  · rw [ite_eq_right zero, ite_eq_right zero]
     exact Measured.Layout.adder_commonAlpha_norm_sq _
 
 /-- Each actual record has its common norm factor on every original clean-helper expansion. -/

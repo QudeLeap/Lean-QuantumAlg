@@ -54,12 +54,12 @@ private lemma pair_left (width : Nat) (selected index : Fin width)
   change ControlledSwap.qubitAction _ _ _ basis _ = _
   unfold ControlledSwap.qubitAction
   by_cases zero : basis (control width) = 0
-  · rw [if_pos zero, if_pos zero]
-  · rw [if_neg zero, if_neg zero]
+  · rw [ite_eq_left zero, ite_eq_left zero]
+  · rw [ite_eq_right zero, ite_eq_right zero]
     by_cases same : index = selected
     · subst index
-      rw [if_pos rfl, Equiv.swap_apply_left]
-    · rw [if_neg same, Equiv.swap_apply_of_ne_of_ne
+      rw [ite_eq_left rfl, Equiv.swap_apply_left]
+    · rw [ite_eq_right same, Equiv.swap_apply_of_ne_of_ne
         (fun equal => same (left_injective width equal)) (words_disjoint width index selected)]
 
 private lemma pair_right (width : Nat) (selected index : Fin width)
@@ -70,12 +70,12 @@ private lemma pair_right (width : Nat) (selected index : Fin width)
   change ControlledSwap.qubitAction _ _ _ basis _ = _
   unfold ControlledSwap.qubitAction
   by_cases zero : basis (control width) = 0
-  · rw [if_pos zero, if_pos zero]
-  · rw [if_neg zero, if_neg zero]
+  · rw [ite_eq_left zero, ite_eq_left zero]
+  · rw [ite_eq_right zero, ite_eq_right zero]
     by_cases same : index = selected
     · subst index
-      rw [if_pos rfl, Equiv.swap_apply_right]
-    · rw [if_neg same, Equiv.swap_apply_of_ne_of_ne
+      rw [ite_eq_left rfl, Equiv.swap_apply_right]
+    · rw [ite_eq_right same, Equiv.swap_apply_of_ne_of_ne
         (words_disjoint width selected index).symm
         (fun equal => same (right_injective width equal))]
 

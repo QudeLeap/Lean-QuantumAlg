@@ -70,8 +70,8 @@ private lemma hadamard_head_tail_sum {B T R : Type} [Fintype B] [Fintype T] [Fin
     · have excluded : ¬(row.1.1 = middle.1.1 ∧ row.2 = middle.2) := by
         intro same
         exact different (Prod.ext (Prod.ext same.1.symm selected.1) selected.2)
-      simp only [if_neg excluded, zero_mul]
-    · simp only [if_neg selected, mul_zero]
+      simp only [ite_eq_right excluded, zero_mul]
+    · simp only [ite_eq_right selected, mul_zero]
   · intro absent
     exact False.elim (absent (Finset.mem_univ _))
 
@@ -208,25 +208,25 @@ lemma window_preparation_matrix_entry (environment : OracleModel.empty.Interpret
         apply congrArg₂ (fun left right : Complex => left * right)
         · by_cases selected : (coordinates row).1.1 = middle.1.1 ∧
               (coordinates row).2 = middle.2
-          · simp only [if_pos selected]
-          · simp only [if_neg selected]
+          · simp only [ite_eq_left selected]
+          · simp only [ite_eq_right selected]
         · apply congrArg (fun value : Complex =>
             Gate.HOp middle.1.1 (coordinates column).1.1 * value)
           by_cases selected : middle.1.2 = (coordinates column).1.2 ∧
               middle.2 = (coordinates column).2
-          · simp only [if_pos selected]
-          · simp only [if_neg selected]
+          · simp only [ite_eq_left selected]
+          · simp only [ite_eq_right selected]
       · by_cases same : (coordinates row).2 = (coordinates column).2
         · have originalSame :
               (referenceBankCoordinates ports.wires ports.qubits Reference row).2 =
                 (referenceBankCoordinates ports.wires ports.qubits Reference column).2 := same
-          simp only [if_pos same, if_pos originalSame]
+          simp only [ite_eq_left same, ite_eq_left originalSame]
           exact (bankHadamard_succ count (coordinates row).1.1 (coordinates column).1.1
             (coordinates row).1.2 (coordinates column).1.2).symm
         · have originalDifferent :
               (referenceBankCoordinates ports.wires ports.qubits Reference row).2 ≠
                 (referenceBankCoordinates ports.wires ports.qubits Reference column).2 := same
-          simp only [if_neg same, if_neg originalDifferent]
+          simp only [ite_eq_right same, ite_eq_right originalDifferent]
 
 /-- A genuinely zero selected input bank has the exact uniform amplitude, with full remainder. -/
 lemma window_preparation_zero_column (ports : Ports ctx totalBits active)

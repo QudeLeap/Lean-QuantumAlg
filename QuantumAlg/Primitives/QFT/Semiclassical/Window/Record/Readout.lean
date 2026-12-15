@@ -70,7 +70,7 @@ private lemma identity_block_matrix
       exact different (Prod.ext (congrArg (fun entry => entry.1) same)
         (Prod.ext (congrArg (fun entry => entry.2.1) same)
           (congrArg (fun entry => entry.2.2.1) same)))
-    exact if_neg excluded
+    exact ite_eq_right excluded
   · intro absent
     exact False.elim (absent (Finset.mem_univ _))
 

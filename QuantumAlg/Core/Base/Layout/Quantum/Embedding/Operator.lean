@@ -87,7 +87,7 @@ public lemma liftOperator_applyVec_mergeVector
   rw [← Equiv.sum_comp embedding.splitBasis.symm summand, Fintype.sum_prod_type]
   simp only [summand, liftOperator_entry, mergeVector_apply, Equiv.apply_symm_apply,
     mul_ite, ite_mul, mul_one, mul_zero, zero_mul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true, UnitaryOperator.applyVec_apply]
+    Finset.mem_univ, ite_true, UnitaryOperator.applyVec_apply]
   rw [Finset.sum_mul]
   simp only [mul_assoc]
   rfl
@@ -104,7 +104,7 @@ public lemma liftOperator_entry_of_surjective (embedding : Embedding source targ
     have absent := Finset.mem_compl.mp index.property
     obtain ⟨original, equality⟩ := onto index.val
     exact False.elim (absent (equality ▸ Finset.mem_map_of_mem _ (Finset.mem_univ original)))
-  rw [if_pos same, mul_one]
+  rw [ite_eq_left same, mul_one]
 
 /-- Extending identity on an embedded subsystem is identity on every ambient wire. -/
 public lemma embedding_liftOperator_one (embedding : Embedding source target) :
@@ -122,7 +122,7 @@ public lemma embedding_liftOperator_one (embedding : Embedding source target) :
     · have complement : (embedding.splitBasis row).2 ≠ (embedding.splitBasis column).2 := by
         intro equal
         exact same (embedding.splitBasis.injective (Prod.ext selected equal))
-      simp only [same, selected, complement, if_false, if_true, mul_zero]
-    · simp only [same, selected, if_false, zero_mul]
+      simp only [same, selected, complement, ite_false, ite_true, mul_zero]
+    · simp only [same, selected, ite_false, zero_mul]
 
 end QuantumAlg.QuantumLayout.Embedding

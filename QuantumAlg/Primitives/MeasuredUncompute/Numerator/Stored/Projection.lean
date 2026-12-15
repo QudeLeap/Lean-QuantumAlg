@@ -111,15 +111,15 @@ lemma actual_density (width : Nat) {Reference : Register} {History : Type} [Fint
   rw [ZMeasurement.branch_matrix]
   by_cases first : word width left = NumeratorReset.outcome (stored.read (input width))
   · by_cases second : word width right = NumeratorReset.outcome (stored.read (input width))
-    · rw [if_pos ⟨first, second⟩, NumeratorMeasuredSupport.matrix_entry,
-        if_pos (first.trans second.symm), source_entry]
+    · rw [ite_eq_left ⟨first, second⟩, NumeratorMeasuredSupport.matrix_entry,
+        ite_eq_left (first.trans second.symm), source_entry]
       apply congrArg (fun weight => ExecutionState.weightedMatrixEntry state weight
         (left, leftRef) (right, rightRef))
       funext original
       rw [writes width original.1 left _ first]
-    · rw [if_neg (fun both => second both.2), NumeratorMeasuredSupport.matrix_entry,
-        if_neg (fun same => second (same.symm.trans first))]
-  · rw [if_neg (fun both => first both.1)]
+    · rw [ite_eq_right (fun both => second both.2), NumeratorMeasuredSupport.matrix_entry,
+        ite_eq_right (fun same => second (same.symm.trans first))]
+  · rw [ite_eq_right (fun both => first both.1)]
     exact NumeratorMeasuredSupport.row_zero width state stored left right leftRef rightRef first
 
 end

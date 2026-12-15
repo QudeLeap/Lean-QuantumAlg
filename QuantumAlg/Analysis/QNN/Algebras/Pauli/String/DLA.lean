@@ -114,9 +114,9 @@ lemma pauliStr_hsInner {n : ℕ} (s t : Fin n → Fin 4) :
   rw [Finset.prod_congr rfl fun k _ => hterm k]
   by_cases h : s = t
   · subst h; simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     obtain ⟨k, hk⟩ := Function.ne_iff.mp h
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (ite_eq_right hk)
 
 /-! ### Tracelessness of non-identity Pauli strings -/
 
@@ -133,9 +133,9 @@ lemma pauliStr_zero {n : ℕ} : pauliStr (0 : Fin n → Fin 4) = 1 := by
   rw [Matrix.one_apply]
   by_cases h : i = j
   · subst h; simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     obtain ⟨k, hk⟩ := Function.ne_iff.mp h
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [Matrix.one_apply, if_neg hk])
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [Matrix.one_apply, ite_eq_right hk])
 
 /-- A non-identity Pauli string is traceless: `Tr[P_s] = ∏ₖ Tr[σ_{sₖ}] = 0` whenever some
 qubit carries a non-identity factor. -/
@@ -225,9 +225,10 @@ lemma suB_ortho (n : ℕ) (i j : Fin (2 ^ n * 2 ^ n - 1)) :
     rtNinv_mul_self, pauliMat_hsInner]
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl, if_pos rfl, one_div,
+    rw [ite_eq_left rfl, ite_eq_left rfl, one_div,
       inv_mul_cancel₀ (pow_ne_zero n (by norm_num : (2 : ℂ) ≠ 0))]
-  · rw [if_neg h, if_neg (fun he => h ((nzEquiv n).injective (Subtype.ext he))), mul_zero]
+  · rw [ite_eq_right h, ite_eq_right (fun he => h ((nzEquiv n).injective (Subtype.ext he))),
+      mul_zero]
 
 lemma suB_linearIndependent (n : ℕ) : LinearIndependent ℂ (suB n) := by
   rw [Fintype.linearIndependent_iff]

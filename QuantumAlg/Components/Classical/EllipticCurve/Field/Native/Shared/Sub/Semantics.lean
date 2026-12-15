@@ -88,7 +88,7 @@ lemma subStore_preserves (left right : CInputRef ctx (.unsignedWord width))
   unfold subStore
   repeat rw [Store.read_applyOp_of_not_mem_storageKeys]
   all_goals first
-    | rfl | exact leftFree | exact rightFree | exact augmentedFree | exact differenceFree
+    | exact leftFree | exact rightFree | exact augmentedFree | exact differenceFree
 
 /-- The stored difference is exactly the finite arithmetic expression on the original inputs. -/
 lemma subStore_difference (left right : CInputRef ctx (.unsignedWord width))

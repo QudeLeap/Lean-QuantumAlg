@@ -116,8 +116,8 @@ private lemma shiftMatrix_mem_unitaryGroup :
         Option.some.injEq]
       simp only [finCycle_one_symm_apply_eq_iff]
       by_cases h : i.val = (j.val + 1) % d
-      · rw [if_pos h.symm, if_pos h]
-      · rw [if_neg (Ne.symm h), if_neg h]
+      · rw [ite_eq_left h.symm, ite_eq_left h]
+      · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
     simpa [hshift] using hperm
 
 /-- The finite clock operator, carrying its unitary invariant. -/
@@ -201,7 +201,7 @@ lemma clockRoot_ne_one_of_pos_lt (hd : d ≠ 0) {r : ℕ} (h0 : 0 < r) (hr : r <
 lemma sum_clockRoot_pow (hd : d ≠ 0) (e : ℕ) :
     (∑ j : Fin d, clockRoot d ^ (j.val * e)) = if e % d = 0 then (d : ℂ) else 0 := by
   by_cases he : e % d = 0
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     have hpow : ∀ j : Fin d, clockRoot d ^ (j.val * e) = 1 := by
       intro j
       rw [← clockRoot_pow_mod_add hd (j.val * e)]
@@ -209,7 +209,7 @@ lemma sum_clockRoot_pow (hd : d ≠ 0) (e : ℕ) :
         rw [Nat.mul_mod, he, mul_zero, Nat.zero_mod]
       rw [hmod, pow_zero]
     simp [hpow]
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     have hne : clockRoot d ^ e ≠ 1 := by
       have hr : e % d ≠ 0 := he
       have hmod : (e % d) < d := Nat.mod_lt e (Nat.pos_of_ne_zero hd)
@@ -247,10 +247,10 @@ lemma clock_shift_mul_eq_omega_smul :
   · ext i j
     simp [clockMatrix_coe, shiftMatrix_coe]
     by_cases hδ : (j.val + 1) % d = i.val
-    · rw [if_pos hδ, if_pos hδ]
+    · rw [ite_eq_left hδ, ite_eq_left hδ]
       rw [← hδ, ← pow_succ']
       exact clockRoot_pow_mod_add hd0 (j.val + 1)
-    · rw [if_neg hδ, if_neg hδ]
+    · rw [ite_eq_right hδ, ite_eq_right hδ]
 
 /-- `X[d]` is the permutation matrix of `(finCycle 1)⁻¹`. -/
 lemma shiftMatrix_eq_permMatrix [NeZero d] :
@@ -262,8 +262,8 @@ lemma shiftMatrix_eq_permMatrix [NeZero d] :
     Option.some.injEq]
   simp only [finCycle_one_symm_apply_eq_iff]
   by_cases h : i.val = (j.val + 1) % d
-  · rw [if_pos h.symm, if_pos h]
-  · rw [if_neg (Ne.symm h), if_neg h]
+  · rw [ite_eq_left h.symm, ite_eq_left h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 /-- Powers of a permutation matrix are permutation matrices of the powers. -/
 lemma permMatrix_pow (σ : Equiv.Perm (Fin d)) (k : ℕ) :
@@ -373,10 +373,10 @@ lemma shiftMatrix_pow_apply_add [NeZero d] (k : Fin d) (a b : Fin d) :
     (X[d] ^ k.val) a b = if a = b + k then 1 else 0 := by
   rw [shiftMatrix_pow_apply]
   by_cases h : ((finCycle (1 : Fin d))⁻¹ ^ k.val) a = b
-  · rw [if_pos h]
-    rw [if_pos ((finCycle_pow_inv_eq_iff k a b).mp h)]
-  · rw [if_neg h]
-    rw [if_neg (mt (finCycle_pow_inv_eq_iff k a b).mpr h)]
+  · rw [ite_eq_left h]
+    rw [ite_eq_left ((finCycle_pow_inv_eq_iff k a b).mp h)]
+  · rw [ite_eq_right h]
+    rw [ite_eq_right (mt (finCycle_pow_inv_eq_iff k a b).mpr h)]
 
 /-- `(ω^b)⁻¹ = ω^((d - b % d) % d)`. -/
 lemma clockRoot_inv_pow (hd : d ≠ 0) (b : ℕ) :
@@ -488,7 +488,7 @@ lemma zx_uzx_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) (m n : Fin d) :
     shiftMatrix_pow_apply_add, Fin.val_add]
   rw [Finset.sum_eq_single (m - k)]
   · have hk : m = (m - k) + k := (fin_sub_add_cancel m k).symm
-    rw [if_pos hk]
+    rw [ite_eq_left hk]
     have h1 : clockRoot d ^ (m.val * j.val) = clockRoot d ^ (j.val * m.val) := by
       congr 1
       rw [mul_comm]
@@ -499,7 +499,7 @@ lemma zx_uzx_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) (m n : Fin d) :
       rw [mul_comm]
     rw [h1, h2]
   · intro x hx hxk
-    rw [if_neg]
+    rw [ite_eq_right]
     intro hm
     apply hxk
     apply Fin.ext
@@ -527,13 +527,13 @@ lemma zx_uzx_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) (m n : Fin d) :
 lemma s2_k0_mod {m n : ℕ} (hm : m < d) (hn : n < d) :
     (m + d - n) % d = if n ≤ m then m - n else m + d - n := by
   by_cases hge : n ≤ m
-  · rw [if_pos hge]
+  · rw [ite_eq_left hge]
     have hx : m + d - n = (m - n) + d := by omega
     rw [hx]
     have hlt : m - n < d := by omega
     rw [Nat.add_comm, Nat.add_mod, Nat.mod_self, zero_add, Nat.mod_mod,
       Nat.mod_eq_of_lt hlt]
-  · rw [if_neg hge]
+  · rw [ite_eq_right hge]
     have hlt : m + d - n < d := by omega
     rw [Nat.mod_eq_of_lt hlt]
 
@@ -541,7 +541,7 @@ lemma s2_k0_sub {m n : ℕ} (hm : m < d) (hn : n < d) :
     (m + d - (m + d - n) % d) % d = n := by
   by_cases hge : n ≤ m
   · have hk0 : (m + d - n) % d = m - n := by
-      rw [s2_k0_mod hm hn, if_pos hge]
+      rw [s2_k0_mod hm hn, ite_eq_left hge]
     rw [hk0]
     have hx : m + d - (m - n) = d + n := by
       have hm' : m = n + (m - n) := (Nat.add_sub_of_le hge).symm
@@ -550,7 +550,7 @@ lemma s2_k0_sub {m n : ℕ} (hm : m < d) (hn : n < d) :
     rw [hx]
     rw [Nat.add_mod, Nat.mod_self, zero_add, Nat.mod_mod, Nat.mod_eq_of_lt hn]
   · have hk0 : (m + d - n) % d = m + d - n := by
-      rw [s2_k0_mod hm hn, if_neg hge]
+      rw [s2_k0_mod hm hn, ite_eq_right hge]
     rw [hk0]
     have hx : m + d - (m + d - n) = n := by omega
     rw [hx]
@@ -560,13 +560,13 @@ lemma s2_k0_add {m n : ℕ} (hm : m < d) (hn : n < d) :
     (n + (m + d - n) % d) % d = m := by
   by_cases hge : n ≤ m
   · have hk0 : (m + d - n) % d = m - n := by
-      rw [s2_k0_mod hm hn, if_pos hge]
+      rw [s2_k0_mod hm hn, ite_eq_left hge]
     rw [hk0]
     have hx : n + (m - n) = m := Nat.add_sub_of_le hge
     rw [hx]
     rw [Nat.mod_eq_of_lt hm]
   · have hk0 : (m + d - n) % d = m + d - n := by
-      rw [s2_k0_mod hm hn, if_neg hge]
+      rw [s2_k0_mod hm hn, ite_eq_right hge]
     rw [hk0]
     have hx : n + (m + d - n) = m + d := by omega
     rw [hx]
@@ -598,7 +598,7 @@ lemma s2_k0_eq {m n k : ℕ} (hm : m < d) (hn : n < d) (hk : k < d) :
     rw [h]
     by_cases hge : n ≤ m
     · have hr : (m + d - n) % d = m - n := by
-        rw [s2_k0_mod hm hn, if_pos hge]
+        rw [s2_k0_mod hm hn, ite_eq_left hge]
       rw [hr]
       have hx : m + 2 * d - n - (m - n) = 2 * d := by
         have hm' : m = n + (m - n) := (Nat.add_sub_of_le hge).symm
@@ -607,7 +607,7 @@ lemma s2_k0_eq {m n k : ℕ} (hm : m < d) (hn : n < d) (hk : k < d) :
       rw [hx]
       simp
     · have hr : (m + d - n) % d = m + d - n := by
-        rw [s2_k0_mod hm hn, if_neg hge]
+        rw [s2_k0_mod hm hn, ite_eq_right hge]
       rw [hr]
       have hx : m + 2 * d - n - (m + d - n) = d := by
         have h1 : m + 2 * d - n = (m + d - n) + d := by omega
@@ -677,14 +677,14 @@ lemma matrix_transpose_decompose (U : Matrix (Fin d) (Fin d) ℂ) :
           apply Fin.ext
           rw [Fin.val_add]
           exact s2_k0_add m.isLt n.isLt
-        rw [if_pos he0, hsub, hadd]
+        rw [ite_eq_left he0, hsub, hadd]
       · intro k hk hne
         have he : (m.val + 2 * d - n.val - k.val) % d ≠ 0 := by
           intro hz
           apply hne
           apply Fin.ext
           simpa using (s2_k0_eq m.isLt n.isLt k.isLt).mp hz
-        rw [if_neg he]
+        rw [ite_eq_right he]
         ring
       · intro h
         exact False.elim (h (Finset.mem_univ k0))
@@ -759,14 +759,14 @@ lemma clockMatrix_conjTranspose [NeZero d] :
   rw [clockMatrix_inv_pow_apply 1]
   by_cases hab : b = a
   · subst hab
-    rw [if_pos rfl]
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
+    rw [ite_eq_left rfl]
     rw [star_pow]
     rw [star_clockRoot (NeZero.ne d)]
     rw [inv_pow]
     simp
-  · rw [if_neg hab]
-    rw [if_neg (by intro h; exact hab h.symm)]
+  · rw [ite_eq_right hab]
+    rw [ite_eq_right (by intro h; exact hab h.symm)]
     simp
 
 /-- `X† = X⁻¹` for the shift matrix. -/

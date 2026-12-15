@@ -67,7 +67,7 @@ lemma program_trivial_ket (modulus : Nat) (trivial : ¬1 < modulus)
     InverseRuntimeFrame.selectedBasis_eq_basisEquiv modulus.size basis
   have placed := InverseRuntimeFrame.program_apply_ket modulus.size native
     sourceBasis sourceBasis actual basis basis selected selected
-  simpa only [program, nativeProgram, dif_neg trivial, native] using placed
+  simpa only [program, nativeProgram, dite_eq_right trivial, native] using placed
 
 /-- Only the target word changes, by XOR with the mathematical modular inverse. -/
 def outputOld (modulus : Nat) (old : (before modulus.size).register.Index)
@@ -150,7 +150,7 @@ lemma program_prepared_input (modulus : Nat) (nontrivial : 1 < modulus)
     exact congrArg
       (QubitLayout.canonical (OutputCopy.encoding modulus.size).width).basisEquiv.symm word
   have done := placed initial final
-  simpa only [program, nativeProgram, dif_pos nontrivial] using done
+  simpa only [program, nativeProgram, dite_eq_left nontrivial] using done
 
 /-- One selected-model unitary instruction runs the complete inverse. -/
 def body (modulus : Nat) :

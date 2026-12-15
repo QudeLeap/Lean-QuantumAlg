@@ -47,7 +47,7 @@ lemma remainingState_roundInitial {kind : ProblemKind}
     IntegerSqrt.RoundInitial (wideInput refs) refs.round observation := by
   have halfValue :
       (observation.read (writeInput refs.round.half)).toNat = 2 ^ remaining := by
-    simpa only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, if_false,
+    simpa only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false,
       Nat.add_sub_cancel] using state.half
   have powerStrict : 2 ^ remaining < 2 ^ (remaining + 1) :=
     Nat.pow_lt_pow_right (by decide : 1 < 2) (Nat.lt_succ_self remaining)
@@ -76,7 +76,7 @@ lemma remainingState_after_round {kind : ProblemKind}
     (separation : Separation refs) : RemainingState remaining refs after := by
   have halfBefore :
       (before.read (writeInput refs.round.half)).toNat = 2 ^ remaining := by
-    simpa only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, if_false,
+    simpa only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false,
       Nat.add_sub_cancel] using state.half
   have inputFrame : after.read (wideInput refs) = before.read (wideInput refs) :=
     holds.callerFrame (wideInput refs) separation.round.1
@@ -87,7 +87,7 @@ lemma remainingState_after_round {kind : ProblemKind}
     cases remaining with
     | zero => rfl
     | succ remaining =>
-        simp only [if_false, Nat.succ_ne_zero, pow_succ, Nat.add_sub_cancel]
+        simp only [ite_false, Nat.succ_ne_zero, pow_succ, Nat.add_sub_cancel]
         exact Nat.mul_div_left _ (by decide : 0 < 2)
   have lowerAfter :
       (after.read (writeInput refs.round.root)).toNat *
@@ -112,7 +112,7 @@ lemma remainingState_after_round {kind : ProblemKind}
     by_cases selected :
         IntegerSqrt.midpoint refs.round before * IntegerSqrt.midpoint refs.round before ≤
           (before.read (wideInput refs)).toNat
-    · rw [if_pos selected] at rootValue
+    · rw [ite_eq_left selected] at rootValue
       unfold IntegerSqrt.midpoint at rootValue
       change (after.read (writeInput refs.round.root)).toNat =
         (before.read (writeInput refs.round.root)).toNat +
@@ -121,7 +121,7 @@ lemma remainingState_after_round {kind : ProblemKind}
       rw [rootValue, halfBefore]
       rw [doubledPower] at bounded
       omega
-    · rw [if_neg selected] at rootValue
+    · rw [ite_eq_right selected] at rootValue
       change (after.read (writeInput refs.round.root)).toNat =
         (before.read (writeInput refs.round.root)).toNat at rootValue
       have bounded := state.bounded

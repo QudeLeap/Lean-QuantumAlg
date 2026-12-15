@@ -13,13 +13,13 @@ import all QuantumAlg.Components.Classical.GF2.Native.State
 import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
-# Actual selected-pivot writes in the original seven-cell layout
+# Selected-pivot writes in the seven-cell layout
 
-The real marker instructions, two lexical one-hot masks and full elimination
-produce all four original mutable fields. The original allocator supplies the
-cell distinctness used internally; no matrix or used-mask alias condition is
-added to the algorithm's input domain. This owner states actual field values,
-leaving the ordered-column prefix and pure pivot-list interpretation downstream.
+Marker instructions, two lexical one-hot masks and elimination determine the
+four mutable fields. The allocator supplies cell distinctness internally, without
+adding a matrix or used-mask alias condition to the algorithm's input domain.
+These field-value identities do not specify the ordered-column prefix or interpret
+its pure pivot list.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.GF2.Native

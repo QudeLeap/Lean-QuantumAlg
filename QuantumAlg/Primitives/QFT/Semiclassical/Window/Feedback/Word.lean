@@ -161,14 +161,14 @@ lemma inverseCode_instrument_store_matrix (ports : Ports ctx totalBits active)
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases written : outcomeStore active ports original outcome = stored
-  · simp only [if_pos written]
+  · simp only [ite_eq_left written]
     refine (congrArg
       (fun density : HilbertOperator (ctx.register.prod Reference) =>
         outcomeKraus environment.quantum Reference active ports outcome * density *
           (outcomeKraus environment.quantum Reference active ports outcome).conjTranspose)
       (priorFeedback_store_matrix ports (List.finRange active) environment state original)).trans ?_
     simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc]
-  · simp only [if_neg written]
+  · simp only [ite_eq_right written]
 
 end
 

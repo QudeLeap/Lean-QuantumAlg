@@ -43,14 +43,17 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data}
 
 local notation "native" => splitLookupProgram lookup physical OracleModel.empty
   (frame.cycleTarget lookup outsideAddress outsideStack) table height
-local notation "code" => frame.cycleCircuit (services := services) lookup outsideAddress
-  outsideStack physical sameWires table height output mask parity
 local notation "tailCode" => frame.circuit (services := services) physical sameWires
   output mask parity (splitTable table)
 
 /-- The original same-word lookup and measurement-unlookup keep their complete actual pools. -/
-lemma cycleCircuit_resourcePool (path : (code).Path) :
-    (code).resourcePool path = (native).eventCost BitWord.model services +
+lemma cycleCircuit_resourcePool
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
+    (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).resourcePool path = (native).eventCost BitWord.model services +
       (tailCode).resourcePool path.2 := by
   dsimp only [cycleCircuit, SelectorFrame.placedCircuit, Circuit.Path] at path
   change ResourcePool.ofList (_ ++ _) = _
@@ -62,10 +65,15 @@ lemma cycleCircuit_resourcePool (path : (code).Path) :
     unitaryOfEqualWires_cost]
   rfl
 
-private lemma cycleCircuit_gate_count (coordinate : AlgorithmGate.Coordinate) (path : (code).Path) :
+private lemma cycleCircuit_gate_count (coordinate : AlgorithmGate.Coordinate)
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate coordinate)
-      ((code).resourcePool path) =
+      ((frame.cycleCircuit (services := services) lookup outsideAddress
+        outsideStack physical sameWires table
+        height output mask parity).resourcePool path) =
         ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate coordinate)
           (native).eventCost + ResourcePool.count
             (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate coordinate)
@@ -88,10 +96,15 @@ private lemma cycleCircuit_gate_count (coordinate : AlgorithmGate.Coordinate) (p
       table height output mask parity path)).trans (arithmetic _)
 
 /-- The real same-word lookup plus both real unary traversals pay these native Toffolis. -/
-lemma cycleCircuit_toffoli_count_le (covered : resultWidth ≤ 2 ^ height) (path : (code).Path) :
+lemma cycleCircuit_toffoli_count_le (covered : resultWidth ≤ 2 ^ height)
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate .toffoli)
-      ((code).resourcePool path) ≤
+      ((frame.cycleCircuit (services := services) lookup outsideAddress
+        outsideStack physical sameWires table
+        height output mask parity).resourcePool path) ≤
         (2 * 2 ^ (highRemaining + lowWidth + 1) - 4) +
           (2 * (2 ^ lowWidth - 1) + (2 * 2 ^ (highRemaining + 1) - 4)) := by
   refine (frame.cycleCircuit_gate_count lookup outsideAddress outsideStack physical sameWires
@@ -102,10 +115,15 @@ lemma cycleCircuit_toffoli_count_le (covered : resultWidth ≤ 2 ^ height) (path
     (frame.circuit_toffoli_count_le physical sameWires output mask parity (splitTable table) path.2)
 
 /-- Actual lookup masks, unary cleanup and paid phase fan-in/inverse CNOTs all remain charged. -/
-lemma cycleCircuit_cnot_count_le (covered : resultWidth ≤ 2 ^ height) (path : (code).Path) :
+lemma cycleCircuit_cnot_count_le (covered : resultWidth ≤ 2 ^ height)
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate .cnot)
-      ((code).resourcePool path) ≤
+      ((frame.cycleCircuit (services := services) lookup outsideAddress
+        outsideStack physical sameWires table
+        height output mask parity).resourcePool path) ≤
         (2 * (2 ^ (highRemaining + lowWidth) - 1) +
           2 * 2 ^ (highRemaining + lowWidth) * (2 * resultWidth - 1)) +
           (2 * (2 ^ lowWidth - 1) + (2 * 2 ^ (highRemaining + 1) * 2 ^ lowWidth - 2)) := by
@@ -118,10 +136,14 @@ lemma cycleCircuit_cnot_count_le (covered : resultWidth ≤ 2 ^ height) (path : 
 
 /-- All selector X, physical result H/reset X and unary/feedback single-qubit gates are paid. -/
 lemma cycleCircuit_singleQubit_count_le (covered : resultWidth ≤ 2 ^ height)
-    (path : (code).Path) :
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.gate .singleQubit)
-      ((code).resourcePool path) ≤
+      ((frame.cycleCircuit (services := services) lookup outsideAddress
+        outsideStack physical sameWires table
+        height output mask parity).resourcePool path) ≤
         (2 * 2 ^ (highRemaining + lowWidth + 1) - 2) +
           (2 * resultWidth + 2 + (4 * 2 ^ (highRemaining + 1) - 2)) := by
   refine (frame.cycleCircuit_gate_count lookup outsideAddress outsideStack physical sameWires
@@ -146,9 +168,14 @@ private lemma native_classical_weight :
 
 /-- The paid native pack and every actual measured-mask parity row retain
 their own operation count. -/
-lemma cycleCircuit_classical_weight_le (path : (code).Path) :
+lemma cycleCircuit_classical_weight_le
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-      ((code).resourcePool path) ≤
+      ((frame.cycleCircuit (services := services) lookup outsideAddress
+        outsideStack physical sameWires table
+        height output mask parity).resourcePool path) ≤
         1 + 2 ^ (highRemaining + 1) * 2 ^ lowWidth * (resultWidth + 1) := by
   have pools := frame.cycleCircuit_resourcePool lookup outsideAddress outsideStack physical
     sameWires table height output mask parity path
@@ -165,10 +192,15 @@ lemma cycleCircuit_classical_weight_le (path : (code).Path) :
 
 /-- The original physical result word is measured once and no lookup/feedback
 native program adds MZ. -/
-lemma cycleCircuit_measurement_count (path : (code).Path) :
+lemma cycleCircuit_measurement_count
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
     ResourcePool.count
       (model := .quantum AlgorithmGate.model .empty BitWord.model services) (.measurement (2 : ℕ+))
-      ((code).resourcePool path) = resultWidth := by
+      ((frame.cycleCircuit (services := services) lookup outsideAddress
+        outsideStack physical sameWires table
+        height output mask parity).resourcePool path) = resultWidth := by
   have pools := frame.cycleCircuit_resourcePool lookup outsideAddress outsideStack physical
     sameWires table height output mask parity path
   have arithmetic
@@ -190,8 +222,13 @@ lemma cycleCircuit_measurement_count (path : (code).Path) :
         path.2)
 
 /-- Actual lookup mask layers and all original reset/unary/feedback layers keep their depth. -/
-lemma cycleCircuit_quantumTime_le (path : (code).Path) :
-    (code).depth Resource.Event.quantumDuration path ≤
+lemma cycleCircuit_quantumTime_le
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
+    (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).depth Resource.Event.quantumDuration path ≤
       (2 + 10 * (2 ^ (highRemaining + lowWidth) - 1) +
         2 * 2 ^ (highRemaining + lowWidth) * (2 * height + 1)) +
         (2 + 2 * (2 ^ lowWidth + lowWidth) +
@@ -208,9 +245,16 @@ lemma cycleCircuit_quantumTime_le (path : (code).Path) :
   exact Nat.add_le_add first last
 
 /-- The actual complete load/unlookup pair uses precisely its caller's existing peak context. -/
-lemma cycleCircuit_spaces (path : (code).Path) :
-    (code).peakResidentSpace path = ctx.residentSpace ∧
-    (code).peakAuxiliarySpace path = ctx.auxiliarySpace :=
+lemma cycleCircuit_spaces
+    (path : (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).Path) :
+    (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).peakResidentSpace path = ctx.residentSpace ∧
+    (frame.cycleCircuit (services := services) lookup outsideAddress
+      outsideStack physical sameWires table
+      height output mask parity).peakAuxiliarySpace path = ctx.auxiliarySpace :=
   ⟨Circuit.fixed_peakResidentSpace _ _, Circuit.fixed_peakAuxiliarySpace _ _⟩
 
 end

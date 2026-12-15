@@ -6,6 +6,9 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Third.Sign
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Third.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Second.Resources
@@ -21,7 +24,7 @@ original resources, including the full borrowed-reference joint state.
 
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeNearestPlaneThree
 
-open Execution
+open Execution ClassicalRoutines.NumberTheory.SignedWord
 
 noncomputable section
 
@@ -39,19 +42,32 @@ def phaseTrace (width : Nat) (denominatorNegative numeratorNegative : Bool)
       (LatticeNearestPlaneSecond.phaseTrace width secondMagnitude secondCorrection secondRestore ++
         LatticeNearestPlaneFirst.phaseTrace width firstMagnitude firstCorrection firstRestore)
 
+private def pathTrace (refs : Refs ctx width) (path : (threeInto refs).Path) :
+    List (Resource.Event model) :=
+  let third := thirdRefs refs
+  let second := secondRefs refs
+  let first := firstRefs refs
+  let thirdSuffix := path.1.2
+  let thirdDivision := thirdSuffix.2.2.1
+  let secondDivision := path.2.1.2.2.1
+  let firstDivision := path.2.2.2.2.1
+  phaseTrace width
+    (magnitudeNegative (writeInput third.denominator) (writeInput third.division.negative)
+      third.denominatorMagnitude thirdSuffix.1.2)
+    (LatticeNearestPlaneThird.numeratorSignNegative third thirdSuffix.2.1)
+    (RoundedDiv.bodyMagnitudeNegative third.division thirdDivision)
+    (RoundedDiv.bodyCorrectionNegative third.division thirdDivision)
+    (RoundedDiv.bodyRestoreNegative third.division thirdDivision)
+    (RoundedDiv.bodyMagnitudeNegative second.division secondDivision)
+    (RoundedDiv.bodyCorrectionNegative second.division secondDivision)
+    (RoundedDiv.bodyRestoreNegative second.division secondDivision)
+    (RoundedDiv.bodyMagnitudeNegative first.division firstDivision)
+    (RoundedDiv.bodyCorrectionNegative first.division firstDivision)
+    (RoundedDiv.bodyRestoreNegative first.division firstDivision)
+
 /-- The chronological actual path has exactly the independent native instruction trace. -/
 lemma threeInto_events (refs : Refs ctx width) (path : (threeInto refs).Path) :
-    (threeInto refs).eventTrace path =
-      let thirdSuffix := path.1.2
-      let thirdDivision := thirdSuffix.2.2.1
-      let secondDivision := path.2.1.2.2.1
-      let firstDivision := path.2.2.2.2.1
-      phaseTrace width thirdSuffix.1.2.1.toBool thirdSuffix.2.1.1.toBool
-        thirdDivision.1.1.2.1.toBool thirdDivision.2.1.2.1.1.toBool
-        thirdDivision.2.2.2.2.1.toBool secondDivision.1.1.2.1.toBool
-        secondDivision.2.1.2.1.1.toBool secondDivision.2.2.2.2.1.toBool
-        firstDivision.1.1.2.1.toBool firstDivision.2.1.2.1.1.toBool
-        firstDivision.2.2.2.2.1.toBool := by
+    (threeInto refs).eventTrace path = pathTrace refs path := by
   change _ ++ (_ ++ _) = _
   rw [LatticeNearestPlaneThird.thirdInto_events, LatticeNearestPlaneSecond.secondInto_events,
     LatticeNearestPlaneFirst.firstInto_events]
@@ -59,19 +75,8 @@ lemma threeInto_events (refs : Refs ctx width) (path : (threeInto refs).Path) :
 
 /-- Native multiplicities are counted from the same independently specified instructions. -/
 lemma threeInto_resourcePool (refs : Refs ctx width) (path : (threeInto refs).Path) :
-    (threeInto refs).resourcePool path =
-      let thirdSuffix := path.1.2
-      let thirdDivision := thirdSuffix.2.2.1
-      let secondDivision := path.2.1.2.2.1
-      let firstDivision := path.2.2.2.2.1
-      ResourcePool.ofList (phaseTrace width thirdSuffix.1.2.1.toBool thirdSuffix.2.1.1.toBool
-        thirdDivision.1.1.2.1.toBool thirdDivision.2.1.2.1.1.toBool
-        thirdDivision.2.2.2.2.1.toBool secondDivision.1.1.2.1.toBool
-        secondDivision.2.1.2.1.1.toBool secondDivision.2.2.2.2.1.toBool
-        firstDivision.1.1.2.1.toBool firstDivision.2.1.2.1.1.toBool
-        firstDivision.2.2.2.2.1.toBool) := by
-  change ResourcePool.ofList ((threeInto refs).eventTrace path) = _
-  rw [threeInto_events]
+    (threeInto refs).resourcePool path = ResourcePool.ofList (pathTrace refs path) :=
+  congrArg ResourcePool.ofList (threeInto_events refs path)
 
 /-- At most 128 native instructions execute across all three actual coordinate reductions. -/
 lemma threeInto_eventCount_le (refs : Refs ctx width) (path : (threeInto refs).Path) :

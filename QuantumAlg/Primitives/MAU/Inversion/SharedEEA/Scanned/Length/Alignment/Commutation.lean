@@ -29,7 +29,7 @@ private lemma word_output (width : Nat) (field : Field) (first : Bool)
   have within := output.rev.isLt
   cases field <;> cases first <;>
     simp only [outputBit, SharedEEA.coefficientLengthBit_wire, SharedEEA.divisorLengthBit_wire,
-      Bool.false_eq_true, if_false, if_true] at values <;> omega
+      Bool.false_eq_true, ite_false, ite_true] at values <;> omega
 
 private lemma control_output (width : Nat) (field : Field) (first : Bool)
     (control output : Fin width.size) :

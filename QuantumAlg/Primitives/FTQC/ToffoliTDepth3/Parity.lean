@@ -43,7 +43,7 @@ lemma parityTDepth3_diagonal (oracles : OracleModel) (environment : oracles.Inte
         Parity.cnot10_apply, Parity.cnot20_apply, Parity.cnot12_apply,
         prodEquiv, finProdFinEquiv, Fin.divNat, Fin.modNat, Parity.cczMatrix,
         Toffoli7TProof.sqrtTwo_sq, Complex.I_sq, Fin.ext_iff];
-        simp <;> try ring_nf)
+        simp; try ring_nf)
     all_goals
       norm_num [Toffoli7TProof.sqrtTwo_sq, Toffoli7TProof.sqrtTwo_four,
         Complex.I_pow_eq_pow_mod, Complex.I_sq, Complex.I_pow_three, Fin.ext_iff]

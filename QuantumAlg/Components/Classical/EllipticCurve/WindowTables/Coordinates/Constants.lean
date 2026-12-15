@@ -54,16 +54,20 @@ lemma doubleRecord_read_modulus (spec : ModulusSpec width) (source destination :
     (environment : model.Environment) (before : Store ctx × model.HiddenState) :
     (frame.doubleRecord spec source destination environment before).1.1.read
       (wordRead frame.modulus) = before.1.read (wordRead frame.modulus) := by
-  rw [frame.doubleRecord_store]
-  exact frame.doubleStore_read_modulus spec source destination before.1
+  apply frame.doubleRecord_read_other
+  · change frame.x.key ∉ [frame.modulus.key]
+    simpa only [List.mem_singleton] using Ne.symm (modulus_array_key_ne frame.modulus frame.x)
+  · change frame.y.key ∉ [frame.modulus.key]
+    simpa only [List.mem_singleton] using Ne.symm (modulus_array_key_ne frame.modulus frame.y)
+  all_goals exact frame.scalar_modulus_free _
 
 /-- The complete real chronological record retains exactly that same protected curve input. -/
 lemma doubleRecord_read_curveA (spec : ModulusSpec width) (source destination : Fin length)
     (environment : model.Environment) (before : Store ctx × model.HiddenState) :
     (frame.doubleRecord spec source destination environment before).1.1.read frame.curveA =
       before.1.read frame.curveA := by
-  rw [frame.doubleRecord_store]
-  exact frame.doubleStore_read_curveA spec source destination before.1
+  apply frame.doubleRecord_read_other
+  all_goals exact frame.protectedCoefficient _ (by simp)
 
 end
 

@@ -38,9 +38,9 @@ lemma comparisonCount_eq (width : Nat) (pivot : Fin (2 ^ width + 1))
     ResourcePool.count focus (comparisonProgram width pivot).eventCost =
       comparisonCount width pivot focus := by
   by_cases zero : pivot.val = 0
-  · rw [gidneyComparison_eventCost, if_pos zero, comparisonCount, if_pos zero]
+  · rw [gidneyComparison_eventCost, ite_eq_left zero, comparisonCount, ite_eq_left zero]
     exact ResourcePool.count_zero _
-  · rw [gidneyComparison_eventCost, if_neg zero, comparisonCount, if_neg zero,
+  · rw [gidneyComparison_eventCost, ite_eq_right zero, comparisonCount, ite_eq_right zero,
       ResourcePool.count_add, ResourcePool.count_add, oneDirtyCount_eq,
       oneDirtyCount_eq, ResourcePool.count_singleton]
 

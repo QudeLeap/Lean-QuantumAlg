@@ -78,7 +78,7 @@ private lemma complete_steps (width : Nat) (state : ControlledFrame.Data width)
       ((SharedEEA.TerminalBoundary.body (predicateStep width state).1.1,
         (predicateStep width state).1.2), (predicateStep width state).2) = step width state := by
   cases selected : state.2.1 <;>
-    simp only [predicateStep, step, selected, Bool.false_eq_true, if_false, if_true,
+    simp only [predicateStep, step, selected, Bool.false_eq_true, ite_false, ite_true,
       SharedEEA.TerminalBoundary.step, ControlledBoundaryBody.source_disabled state.1.1 control]
 
 /-- Full native source semantics return all pool and external work on both external branches. -/

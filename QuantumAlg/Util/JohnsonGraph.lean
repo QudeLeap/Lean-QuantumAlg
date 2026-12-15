@@ -406,7 +406,7 @@ lemma decodeOpt_embed (R : JohnsonVertex N r) : decodeOpt N r (embed R) = some R
   rw [decodeOpt]
   have h_mem : embed R ∈ activeSet (N := N) (r := r) := by
     rw [activeSet]; exact Finset.mem_image.mpr ⟨R, Finset.mem_univ _, rfl⟩
-  rw [dif_pos h_mem]
+  rw [dite_eq_left h_mem]
   congr 1
   apply embed_injective
   -- Goal: embed (Classical.choose (existsEmbed N r (embed R) h_mem)) = embed R
@@ -509,7 +509,7 @@ noncomputable def transitionMatrix (hr_pos : 0 < r) (hr_lt_N : r < N) : Matrix.S
         by_cases hmem : i ∈ activeSet (N := N) (r := r)
         · let h_exists := existsEmbed N r i hmem
           have h_decode : decodeOpt N r i = some (Classical.choose h_exists) := by
-            rw [decodeOpt, dif_pos hmem]
+            rw [decodeOpt, dite_eq_left hmem]
           rw [h_decode] at h_i
           have hR_eq := Option.some_inj.mp h_i
           -- hR_eq: R = Classical.choose h_exists
@@ -517,7 +517,7 @@ noncomputable def transitionMatrix (hr_pos : 0 < r) (hr_lt_N : r < N) : Matrix.S
           -- h_emb: embed (Classical.choose h_exists) = i
           rw [hR_eq] at h_emb
           exact h_emb
-        · rw [decodeOpt, dif_neg hmem] at h_i
+        · rw [decodeOpt, dite_eq_right hmem] at h_i
           simp at h_i
       -- Active-vertex summand: 1/d for neighbours, 0 otherwise
       let f (y : Fin (2 ^ N)) : ℝ :=
@@ -571,10 +571,10 @@ lemma decodeOpt_eq_none_iff (i : Fin (2 ^ N)) :
     decodeOpt N r i = none ↔ i ∉ activeSet (N := N) (r := r) := by
   constructor
   · intro h hmem
-    rw [decodeOpt, dif_pos hmem] at h
+    rw [decodeOpt, dite_eq_left hmem] at h
     simp at h
   · intro h
-    rw [decodeOpt, dif_neg h]
+    rw [decodeOpt, dite_eq_right h]
 
 /-- Converse of `decodeOpt_embed`: if `decodeOpt` returns `some R`, then `embed R = i`.
 Together with `decodeOpt_embed`, this gives a bijection between the active set
@@ -584,7 +584,7 @@ lemma embed_of_decodeOpt_eq_some {i : Fin (2 ^ N)} {R : JohnsonVertex N r}
   by_cases hmem : i ∈ activeSet (N := N) (r := r)
   · let h_exists := existsEmbed N r i hmem
     have h_decode : decodeOpt N r i = some (Classical.choose h_exists) := by
-      rw [decodeOpt, dif_pos hmem]
+      rw [decodeOpt, dite_eq_left hmem]
     rw [h_decode] at h
     have hR_eq := Option.some_inj.mp h
     -- hR_eq: R = Classical.choose h_exists
@@ -592,7 +592,7 @@ lemma embed_of_decodeOpt_eq_some {i : Fin (2 ^ N)} {R : JohnsonVertex N r}
     -- h_emb: embed (Classical.choose h_exists) = i
     rw [hR_eq] at h_emb
     exact h_emb
-  · rw [decodeOpt, dif_neg hmem] at h
+  · rw [decodeOpt, dite_eq_right hmem] at h
     simp at h
 
 /-- Padding-padding entry: the self-loop identity block. -/

@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Execution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Output
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Reference
@@ -60,7 +61,7 @@ lemma samplerRetained_toPMF (ctx : RuntimeCtx model.kind) {N : Nat} (input : Inp
     ((circuit (model := model) ctx N).execute environment Reference state).toPMF
         (samplerRetained_normalized ctx N Reference state normalized) =
       (state.toPMF normalized).bind (fun original =>
-        (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+        (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
           (fun value => (resultStore input original.1 value,
             (original.2.1,
               (original.2.2, resultPath (model := model) ctx N original.1 value))))) := by
@@ -92,12 +93,12 @@ lemma samplerRetained_toPMF (ctx : RuntimeCtx model.kind) {N : Nat} (input : Inp
     (uniformChoice_toPMF state normalized
       ⟨2 ^ residueSamplingBits N, Nat.two_pow_pos _⟩)
   refine sampledLaw.trans ((PMF.map_bind (state.toPMF normalized)
-    (fun original => (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+    (fun original => (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
       (fun sample => (original, sample))) update).trans ?_)
   apply congrArg (fun continuation => (state.toPMF normalized).bind continuation)
   funext original
   exact PMF.map_comp (fun sample => (original, sample))
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))) update
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))) update
 
 omit [BitWord.Selected model] in
 /-- The complete mathematical result store reads the independently specified source value. -/
@@ -118,17 +119,17 @@ lemma samplerRetained_output_toPMF (ctx : RuntimeCtx model.kind) {N : Nat} (inpu
     (((circuit (model := model) ctx N).execute environment Reference state).toPMF
         (samplerRetained_normalized ctx N Reference state normalized)).map
           (fun record => (output ctx N).eval record.1) =
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map (outputValue input) := by
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map (outputValue input) := by
   rw [samplerRetained_toPMF ctx input Reference state normalized, PMF.map_bind]
   have independent (original : Store ctx × (model.HiddenState × History)) :
-      ((PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+      ((finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
         (fun value => (resultStore input original.1 value,
           (original.2.1, (original.2.2, resultPath (model := model) ctx N original.1 value))))).map
             (fun record => (output ctx N).eval record.1) =
-        (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map (outputValue input) := by
+        (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map (outputValue input) := by
     rw [PMF.map_comp]
     apply congrArg (fun update =>
-      (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map update)
+      (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map update)
     funext value
     exact samplerRetained_output_resultStore ctx input original.1 value
   simp only [independent, PMF.bind_const]

@@ -54,7 +54,8 @@ lemma nativeBatchReuse_sampled_wires
       (runtimeLayout (shortLogBits N) (tradeoffBits N) (arithmeticBits N)).wires) :
     (sampledContext base N).quantumWires =
       (runtimeLayout (shortLogBits N) (tradeoffBits N) (arithmeticBits N)).wires :=
-  (ShorStyle.Canonical.Sampler.Retained.samplerNative_quantumWires base N).trans sameWires
+  (show (sampledContext base N).quantumWires = base.quantumWires from rfl).trans
+    sameWires
 
 /-- Sixteen chronological packed results are retained around that same existing bank. -/
 def context : RuntimeCtx .quantum :=

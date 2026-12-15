@@ -184,20 +184,6 @@ lemma peakAuxiliarySpace_classicalQuery
       ctx.auxiliarySpace :=
   SpacePool.max_zero _
 
-/-- A branch visits exactly the contexts of the body selected by its stored value. -/
-lemma peakResidentSpace_branch {shape : CShape}
-    (input : CInputRef ctx shape) (body : shape.Value → Circuit model ctx ctx allowAllocation)
-    (path : (Circuit.branch input body).Path) :
-    (Circuit.branch input body).peakResidentSpace path =
-      (body path.1).peakResidentSpace path.2 := rfl
-
-/-- Auxiliary space follows the same selected branch body. -/
-lemma peakAuxiliarySpace_branch {shape : CShape}
-    (input : CInputRef ctx shape) (body : shape.Value → Circuit model ctx ctx allowAllocation)
-    (path : (Circuit.branch input body).Path) :
-    (Circuit.branch input body).peakAuxiliarySpace path =
-      (body path.1).peakAuxiliarySpace path.2 := rfl
-
 /-- Actual lexical entry and exit add the parent context to the body's complete resident peak. -/
 lemma peakResidentSpace_workspace (key : StorageKey) (shape : CShape)
     (fresh : key ∉ ctx.keys)

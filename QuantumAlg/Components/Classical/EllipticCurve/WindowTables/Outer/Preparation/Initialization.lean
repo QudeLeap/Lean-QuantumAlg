@@ -26,7 +26,7 @@ open Execution ClassicalAlgorithms.Modular ClassicalAlgorithms.EllipticCurve
 noncomputable section
 
 variable {model : ExecutionModel} [BitWord.Selected model]
-  {ctx : RuntimeCtx model.kind} {width : Nat} (frame : Frame ctx width)
+  {ctx : RuntimeCtx model.kind} {width : Nat} (frame : Frame ctx width 34)
 
 /-- The Store projection of the existing actual initialization record. -/
 def initializedStore (spec : ModulusSpec width) (coefficient : Nat)

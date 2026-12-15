@@ -25,6 +25,30 @@ positions. Their cleanliness is a caller obligation at the arithmetic
 boundary; this static frame does not assert that an EEA call occurred.
 -/
 
+namespace QuantumAlg.NumberTheory.SharedEEA.ScanMetadata
+
+/-- The P-256 address retains ten bits, including the carry from two nine-bit lengths. -/
+lemma p256_addressWidth : addressWidth 256 = 10 := by decide
+
+/-- The shared arithmetic pool has exactly the selected twenty-one physical bits. -/
+lemma p256_poolWidth : poolWidth 256 = 21 := by rw [poolWidth, p256_addressWidth]
+
+/-- A P-256 Work1 selector retains exactly 259 valid target leaves. -/
+lemma p256_targetCount : 256 + 3 = 259 := by decide
+
+end QuantumAlg.NumberTheory.SharedEEA.ScanMetadata
+
+namespace QuantumAlg.MAU.Inversion.SharedEEA.Scanned
+
+open NumberTheory.SharedEEA
+
+/-- The complete P-256 inversion frame is 559 original systems plus the 21-bit pool. -/
+lemma p256_encoding_width : (encoding 256).width = 580 := by
+  rw [encoding_width, ScanMetadata.p256_poolWidth]
+  decide
+
+end QuantumAlg.MAU.Inversion.SharedEEA.Scanned
+
 namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.P256.Point.Frame
 
 noncomputable section

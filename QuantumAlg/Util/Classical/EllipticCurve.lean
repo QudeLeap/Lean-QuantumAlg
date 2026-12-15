@@ -210,7 +210,7 @@ lemma decode_encode {width : Nat} (spec : CurveSpec width) (point : Point spec) 
         simp [encode, Code.IsInfinity]
       have hFinite : Code.IsFinite spec (encode spec (.some x y h : Point spec)) :=
         encode_some_isFinite spec x y h
-      rw [decode, dif_neg hInfinity, dif_pos hFinite]
+      rw [decode, dite_eq_right hInfinity, dite_eq_left hFinite]
       simp only [encode, Code.xField, Code.yField, coordinateWord,
         ZMod.natCast_zmod_val]
 
@@ -335,7 +335,7 @@ lemma encode_eq_of_decode_eq_some {width : Nat} (spec : CurveSpec width)
     subst point
     exact encode_infinity spec
   by_cases hFinite : code.IsFinite spec
-  · rw [decode, dif_neg hInfinity, dif_pos hFinite] at decoded
+  · rw [decode, dite_eq_right hInfinity, dite_eq_left hFinite] at decoded
     have pointEq :
         point = .some (Code.xField spec code) (Code.yField spec code)
           ((spec.affineEquation_iff_nonsingular (Code.xField spec code)

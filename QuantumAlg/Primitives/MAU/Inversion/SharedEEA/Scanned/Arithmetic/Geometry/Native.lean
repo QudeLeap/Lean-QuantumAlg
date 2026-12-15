@@ -72,7 +72,7 @@ lemma nativeCoefficientGates_step (width : Nat) (positive : 1 ≤ width) (deshif
     GateSpec.stepList (nativeCoefficientGates width positive deshift) state =
       coefficientStep width positive deshift state := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       GateSpec.stepList_append, nativeConstantGates_step, nativeFieldGates_step,
       coefficientStep]
 

@@ -36,7 +36,7 @@ lemma modularWord_ventIndices (layout : Layout encoding width) (wide : 2 ≤ wid
     ventIndices (layout.modularWord wide modulus constant) =
       List.ofFn (fun record : Fin (width - 2) => record) ++
         List.ofFn (fun record : Fin (width - 2) => record) := by
-  rw [modularWord, if_neg nonzero]
+  rw [modularWord, ite_eq_right nonzero]
   simp only [ventIndices_append, ventIndices, List.nil_append, List.append_nil,
     Measured.Layout.adderWord_ventIndices]
 

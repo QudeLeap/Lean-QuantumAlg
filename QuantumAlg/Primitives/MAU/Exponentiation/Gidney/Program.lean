@@ -77,8 +77,8 @@ private lemma stage_unit_word (exponentWidth width : Nat)
     exponentWidth width modulus positive base bit exponent
     (unitResidueWord modulus positive seed) (unitResidueWord_valid modulus positive seed)
   cases selected : exponent.val.testBit bit.val
-  · simpa only [selectedUnit, selected, Bool.false_eq_true, if_false, one_mul] using actual
-  · simpa only [selectedUnit, selected, if_true, unitProductWord_unitResidueWord] using actual
+  · simpa only [selectedUnit, selected, Bool.false_eq_true, ite_false, one_mul] using actual
+  · simpa only [selectedUnit, selected, ite_true, unitProductWord_unitResidueWord] using actual
 
 /-- The zero auxiliary word is returned at every boundary of an arbitrary static stage list. -/
 lemma gidneyExponentBits_unit_word (exponentWidth width : Nat)

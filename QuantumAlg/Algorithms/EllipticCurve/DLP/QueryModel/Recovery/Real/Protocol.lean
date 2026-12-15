@@ -61,6 +61,14 @@ public def realWholeAlgorithm (I : ECDLPInstance E)
       (.option (.unsignedWord (scalarWidth I))) :=
   wholeAlgorithm I expansion nontrivial (realRepetitionCount I η)
 
+/-- The real target uses the recovery run at the direct logarithmic count. -/
+public lemma realWholeAlgorithm_run (I : ECDLPInstance E)
+    (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)
+    (nontrivial : 2 ≤ (problem I).order) (η : Real) :
+    (realWholeAlgorithm I expansion nontrivial η).run =
+      run I expansion nontrivial (realRepetitionCount I η) :=
+  wholeAlgorithm_run I expansion nontrivial (realRepetitionCount I η)
+
 /-- All seven actual execution obligations retain the original public threshold. -/
 public lemma realWholeAlgorithm_solves (I : ECDLPInstance E)
     (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)

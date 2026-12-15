@@ -264,8 +264,8 @@ lemma xgcdRun_toEuclid (fuel : Nat) (state : State) :
           if state.first = 0 then state.toEuclid
           else Euclid.run fuel (Euclid.step state.toEuclid)
       by_cases finished : state.first = 0
-      · rw [if_pos finished, if_pos finished]
-      · rw [if_neg finished, if_neg finished]
+      · rw [ite_eq_left finished, ite_eq_left finished]
+      · rw [ite_eq_right finished, ite_eq_right finished]
         rw [inductionHypothesis (step state), xgcdStep_toEuclid]
 
 /-- Forgetting coefficients maps the actual XGCD path to the GCD path. -/
@@ -283,9 +283,9 @@ lemma xgcdPath_toEuclid (fuel : Nat) (state : State) :
           else state.toEuclid ::
             Euclid.path fuel (Euclid.step state.toEuclid)
       by_cases finished : state.first = 0
-      · rw [if_pos finished, if_pos finished]
+      · rw [ite_eq_left finished, ite_eq_left finished]
         rfl
-      · rw [if_neg finished, if_neg finished, List.map_cons]
+      · rw [ite_eq_right finished, ite_eq_right finished, List.map_cons]
         rw [inductionHypothesis (step state), xgcdStep_toEuclid]
 
 /-- The extended path and its underlying Euclidean path have equal length. -/
@@ -303,7 +303,7 @@ lemma xgcdPath_mem_active {fuel : Nat} {state visited : State}
   | succ fuel inductionHypothesis =>
       by_cases finished : state.first = 0
       · simp [path, finished] at membership
-      · simp only [path, finished, if_false, List.mem_cons] at membership
+      · simp only [path, finished, ite_false, List.mem_cons] at membership
         rcases membership with same | later
         · subst visited
           exact finished
@@ -394,7 +394,7 @@ lemma xgcdRun_represents (fuel : Nat) {state : State} {left right : Nat}
   | succ fuel inductionHypothesis =>
       by_cases finished : state.first = 0
       · simpa [run, finished] using representation
-      · simp only [run, finished, if_false]
+      · simp only [run, finished, ite_false]
         exact inductionHypothesis (xgcdStep_represents representation)
 
 /-- A fuelled run that reached zero returns exactly the tuple selected by

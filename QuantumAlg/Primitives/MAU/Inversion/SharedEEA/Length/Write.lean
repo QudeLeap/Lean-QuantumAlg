@@ -105,11 +105,11 @@ private lemma position_indices_step (width : Nat) (field : Field) (key : BitVec 
   | cons bit rest ih =>
       rw [List.flatMap_cons, GateSpec.stepList_append, LengthPredicate.gates_step]
       by_cases selected : LengthPredicate.Selected field key firstWord position state
-      · rw [if_pos selected, ih]
-        simp only [LengthPredicate.selected_output_flip, if_pos selected,
+      · rw [ite_eq_left selected, ih]
+        simp only [LengthPredicate.selected_output_flip, ite_eq_left selected,
           Word.xorConstantIndicesStep, List.foldl_cons, target]
-      · rw [if_neg selected, ih, if_neg selected]
-        rw [if_neg selected]
+      · rw [ite_eq_right selected, ih, ite_eq_right selected]
+        rw [ite_eq_right selected]
 
 /-- One candidate has a complete-register conditional finite constant-XOR action. -/
 lemma positionGates_step (width : Nat) (field : Field) (key : BitVec width.size)
@@ -137,7 +137,7 @@ private lemma unmatched_indices_step (width : Nat) (field : Field) (key : BitVec
       rw [List.flatMap_cons, GateSpec.stepList_append, positionGates_step]
       have absent : ¬LengthPredicate.Selected field key firstWord head state :=
         fun selected => unmatched selected.1
-      rw [if_neg absent]
+      rw [ite_eq_right absent]
       exact ih
 
 private lemma indices_step (width : Nat) (field : Field) (key : BitVec width.size)
@@ -154,7 +154,7 @@ private lemma indices_step (width : Nat) (field : Field) (key : BitVec width.siz
       by_cases selected : region width field key - head.val = value
       · have chosen : LengthPredicate.Selected field key firstWord head state :=
           ⟨matched, input.trans selected.symm⟩
-        rw [if_pos chosen]
+        rw [ite_eq_left chosen]
         have labels : positionConstant width field key head = constant width value :=
           congrArg (constant width) selected
         rw [labels]
@@ -176,11 +176,11 @@ private lemma indices_step (width : Nat) (field : Field) (key : BitVec width.siz
           exact distinct.notMem (same ▸ present)
         have present : ∃ index ∈ head :: rest, region width field key - index.val = value :=
           ⟨head, List.mem_cons_self, selected⟩
-        rw [if_neg noMore, if_pos present]
+        rw [ite_eq_right noMore, ite_eq_left present]
       · have absent : ¬LengthPredicate.Selected field key firstWord head state := by
           intro chosen
           exact selected (chosen.2.symm.trans input)
-        rw [if_neg absent, ih distinct.tail state matched input]
+        rw [ite_eq_right absent, ih distinct.tail state matched input]
         have selection :
             (∃ index ∈ head :: rest, region width field key - index.val = value) ↔
               ∃ index ∈ rest, region width field key - index.val = value := by
@@ -207,7 +207,7 @@ lemma gates_step (width : Nat) (field : Field) (key : BitVec width.size) (firstW
       then Word.xorConstantStep (target width field)
         (constant width (payloadValue field key firstWord state).size) state else state := by
   by_cases matched : boundaryValue field state = key
-  · rw [if_pos matched]
+  · rw [ite_eq_left matched]
     let length := (payloadValue field key firstWord state).size
     have bounded : length ≤ region width field key :=
       Nat.size_le.mpr (payloadValue_fits field key firstWord state)
@@ -221,18 +221,18 @@ lemma gates_step (width : Nat) (field : Field) (key : BitVec width.size) (firstW
         refine ⟨chosen, List.mem_ofFn.mpr ⟨chosen, rfl⟩, ?_⟩
         change region width field key - (region width field key - length) = length
         omega
-      exact if_pos present
+      exact ite_eq_left present
     · have zero : length = 0 := by omega
       have absent : ¬∃ index ∈ List.ofFn (fun index : Fin (region width field key) => index),
           region width field key - index.val = length := by
         rintro ⟨index, _, chosen⟩
         have indexBound := index.isLt
         omega
-      rw [if_neg absent]
+      rw [ite_eq_right absent]
       have labels : constant width (payloadValue field key firstWord state).size =
           constant width 0 := congrArg (constant width) zero
       rw [labels, xor_zero]
-  · rw [if_neg matched]
+  · rw [ite_eq_right matched]
     exact unmatched_indices_step width field key firstWord _ state matched
 
 /-- Exact complete-state realization of the same emitted elementary gate list. -/

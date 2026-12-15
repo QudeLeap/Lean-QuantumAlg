@@ -713,7 +713,7 @@ private lemma nontrivial_sourceSuccessProbability_eq {n : Nat}
           Set.indicator_of_mem, QubitLayout.basisPMF_apply]
         rw [congrArg (fun state : NormalizedVector (Qubits n) => state j)
           (evolvedState_vector marked ht_pos ht_lt k)]
-        simp only [if_true]
+        simp only [ite_true]
       · simp [SuccessfulIndex, hj]
     _ = ENNReal.ofReal
         (∑ j ∈ markedIndices marked,

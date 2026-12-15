@@ -56,7 +56,7 @@ lemma zeroRun_output_probability {model : ExecutionModel}
         Effect.one (Register.prod ctx.register Reference)
       else Effect.zero (Register.prod ctx.register Reference))) = 1
   rw [zeroRetained_execute, ExecutionState.effectWeight_mapClassical_decision]
-  simp only [zeroRetainedStep_store, Store.read_write_same, if_true]
+  simp only [zeroRetainedStep_store, Store.read_write_same, ite_true]
   rw [ExecutionState.effectWeight_mapClassical_decision]
   change ENNReal.ofReal (∑ entry, (Effect.one (Register.prod ctx.register Reference)).weight
     (initial.state.block entry)) = 1

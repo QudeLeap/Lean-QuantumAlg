@@ -43,7 +43,7 @@ lemma extractCarryGates_target (layout : Layout encoding width) (index : Fin (wi
     (layout.target ⟨index.val, by omega⟩).get (stepList (layout.extractCarryGates index) state) =
       ((layout.target ⟨index.val, by omega⟩).get state ^^
         (layout.carryHelper index.val).get state) := by
-  rw [extractCarryGates, dif_pos positive]
+  rw [extractCarryGates, dite_eq_left positive]
   change (layout.target ⟨index.val, by omega⟩).get
     (cnotStep (layout.carryHelper index.val) (layout.dirty ⟨index.val - 1, by omega⟩)
       (cnotStep (layout.carryHelper index.val) (layout.target ⟨index.val, by omega⟩) state)) = _
@@ -57,7 +57,7 @@ lemma extractCarryGates_dirty (layout : Layout encoding width) (index : Fin (wid
         (stepList (layout.extractCarryGates index) state) =
       ((layout.dirty ⟨index.val - 1, by omega⟩).get state ^^
         (layout.carryHelper index.val).get state) := by
-  rw [extractCarryGates, dif_pos positive]
+  rw [extractCarryGates, dite_eq_left positive]
   change (layout.dirty ⟨index.val - 1, by omega⟩).get
     (cnotStep (layout.carryHelper index.val) (layout.dirty ⟨index.val - 1, by omega⟩)
       (cnotStep (layout.carryHelper index.val) (layout.target ⟨index.val, by omega⟩) state)) = _
@@ -72,7 +72,7 @@ lemma streamingStep_incoming_zero (layout : Layout encoding width) (wide : 2 ≤
     (state : Data) :
     (layout.carryHelper index.val).get
       (wordLabel (layout.streamingStep wide constant index) state) = false := by
-  rw [streamingStep_label, if_pos positive,
+  rw [streamingStep_label, ite_eq_left positive,
     finishCarryGates_preserves layout wide constant index (layout.carryHelper index.val).get
       (get_flip_of_wire_ne (layout.nextCarry wide index) (layout.carryHelper index.val)
         (layout.carryHelper_nextCarry_ne wide index).symm), reset_get]
@@ -90,7 +90,7 @@ lemma streamingStep_target (layout : Layout encoding width) (wide : 2 ≤ width)
       (get_flip_of_wire_ne (layout.nextCarry wide index) (layout.target _)
         (layout.target_nextCarry_ne wide index).symm)]
   by_cases positive : 0 < index.val
-  · rw [if_pos positive, if_pos positive,
+  · rw [ite_eq_left positive, ite_eq_left positive,
       reset_get_other (layout.carryHelper index.val) (layout.target _)
         (layout.target_clean_ne _ _).symm,
       extractCarryGates_target layout index positive,
@@ -98,7 +98,8 @@ lemma streamingStep_target (layout : Layout encoding width) (wide : 2 ≤ width)
         (get_flip_of_wire_ne (layout.nextCarry wide index) (layout.target _)
           (layout.target_nextCarry_ne wide index).symm),
       computeCarryGates_incoming]
-  · rw [if_neg positive, if_neg positive, extractCarryGates_step_zero layout index (by omega),
+  · rw [ite_eq_right positive, ite_eq_right positive,
+      extractCarryGates_step_zero layout index (by omega),
       computeCarryGates_preserves layout wide constant index (layout.target _).get
         (get_flip_of_wire_ne (layout.nextCarry wide index) (layout.target _)
           (layout.target_nextCarry_ne wide index).symm), Bool.xor_false]

@@ -118,7 +118,11 @@ lemma rsaMeasuredProbability_positiveRun_output_reference (input : Input N) (lat
     funext entry _basis
     exact congrArg weight
       (rsaMeasuredProbability_positiveRun_output base noQuantum N input laterCount entry.1)
-  rw [observation]
+  let executed := (positiveRun base noQuantum N input laterCount).execute
+    environment Reference state
+  have observed := congrArg (fun read =>
+    ExecutionState.referenceFiberSum executed read left right) observation
+  refine observed.trans ?_
   refine (rsaMeasuredParent_positiveCode_parent_referenceFiberSum base noQuantum N input
     laterCount environment
     (state.mapClassical (fun entry => (entry.1, (entry.2, entry.1))))

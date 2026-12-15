@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Tail
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Seed
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
@@ -35,75 +36,6 @@ variable {environment :
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 variable {source : RuntimeCtx .quantum} {N length : Nat}
-
-/-- The original chronological option values select their first populated entry. -/
-def firstValue
-    (values : (CShape.fixedVector length (LatticeBatchRecoveryOutput.OutputShape N)).Value) :
-    (LatticeBatchRecoveryOutput.OutputShape N).Value :=
-  (List.ofFn (fun index => values.get index)).foldl Optional.retainValue .optionNone
-
-/-- The complete actual tail differs from retained allocation by exactly the selected write. -/
-lemma tail_store
-    (inputs : Fin length → CInputRef source (LatticeBatchRecoveryOutput.OutputShape N))
-    (before : Store source) (hidden : RuntimeRound.model.HiddenState) :
-    (step (environment := environment) inputs (before, hidden)).1.1 =
-      (before.pushRetained (resultKey source) (LatticeBatchRecoveryOutput.OutputShape N)
-        source.canonicalFreshKey_fresh).write (resultRef source N)
-          (firstValue (before.read (.fixedVector inputs))) := by
-  have actual := Optional.Allocation.into_store (environment := environment)
-    (model := RuntimeRound.model)
-    (fun index => liftInput source N (inputs index)) (resultRef source N)
-    (before.pushRetained (resultKey source) (LatticeBatchRecoveryOutput.OutputShape N)
-        source.canonicalFreshKey_fresh, hidden)
-  have reads : (fun index =>
-      (before.pushRetained (resultKey source) (LatticeBatchRecoveryOutput.OutputShape N)
-        source.canonicalFreshKey_fresh).read (liftInput source N (inputs index))) =
-      (fun index => before.read (inputs index)) :=
-    funext (fun index => Store.read_pushRetained_underRetained before _ _ _ (inputs index))
-  unfold Optional.Allocation.value at actual
-  rw [reads] at actual
-  exact actual
-
-/-- The selected physical output is exactly the first success in the original source order. -/
-lemma tail_output
-    (inputs : Fin length → CInputRef source (LatticeBatchRecoveryOutput.OutputShape N))
-    (before : Store source) (hidden : RuntimeRound.model.HiddenState) :
-    (step (environment := environment)
-      inputs (before, hidden)).1.1.read (.storage (resultRef source N).toCStorageRef) =
-      firstValue (before.read (.fixedVector inputs)) := by
-  rw [tail_store]
-  exact Store.read_write_same _ _ _
-
-/-- Every original structural source read survives allocation and the complete selection. -/
-lemma tail_callerFrame
-    (inputs : Fin length → CInputRef source (LatticeBatchRecoveryOutput.OutputShape N))
-    (before : Store source) (hidden : RuntimeRound.model.HiddenState)
-    {shape : CShape} (other : CInputRef source shape) :
-    (step (environment := environment)
-      inputs (before, hidden)).1.1.read (liftInput source N other) = before.read other := by
-  rw [tail_store]
-  exact (Store.read_write_of_not_mem_storageKeys _ _ _ _
-    (result_avoids_input source N other)).trans
-      (Store.read_pushRetained_underRetained before _ _ _ other)
-
-/-- Complete retained-record preservation keeps the full joint quantum-reference marginal. -/
-lemma tail_quantumMarginal
-    (inputs : Fin length → CInputRef source (LatticeBatchRecoveryOutput.OutputShape N)) :
-    Circuit.RetainedQuantumPreserved (environment := environment) (tail inputs) :=
-  Circuit.RetainedRecord.quantumPreserved (environment := environment) _ _ (tail_execute inputs)
-
-/-- Actual retained allocation and selection restore arbitrary borrowed interfaces jointly. -/
-lemma tail_borrowedRestored
-    (inputs : Fin length → CInputRef source (LatticeBatchRecoveryOutput.OutputShape N))
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State source Reference (RuntimeRound.model.HiddenState × History)) :
-    (tail inputs).BorrowedRestored Reference state ((tail inputs).execute
-      environment Reference state) := by
-  unfold tail
-  apply Circuit.borrowedRestored_seq
-  · exact Circuit.borrowedRestored_retain (environment := environment)
-      (model := RuntimeRound.model) _ _ _ state
-  · exact Optional.Allocation.into_borrowedRestored (model := RuntimeRound.model) _ _ Reference _
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
 

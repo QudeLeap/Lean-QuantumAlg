@@ -55,19 +55,6 @@ private lemma wordHadamard_gate_count (physical : QubitLayout encoding.width)
     ResourcePool.count_singleton]
   cases coordinate <;> simp
 
-private lemma wordX_gate_count_le (physical : QubitLayout encoding.width)
-    (target : Word encoding width)
-    (distinct : Function.Injective fun index => (target.bit index).wire)
-    (constant : Fin (2 ^ width)) (coordinate : AlgorithmGate.Coordinate) :
-    ResourcePool.count (model := .quantum AlgorithmGate.model oracles) (.gate coordinate)
-      (wordXProgram physical oracles target distinct constant).eventCost ≤
-        if AlgorithmGate.Coordinate.singleQubit = coordinate then width else 0 := by
-  rw [← UnitaryCircuit.ofList_eventTrace_eq_eventCost,
-    wordXProgram_eventTrace, ResourcePool.ofList_replicate,
-    ResourcePool.count_scale, ResourcePool.count_singleton]
-  have bounded := Word.constantOneIndices_length_le constant
-  cases coordinate <;> simp_all
-
 private lemma resultReadouts_gate_count (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
     (target : Word encoding width) (output : Fin width → CWriteRef ctx (.finite 2))
@@ -100,11 +87,9 @@ lemma measuredResetWordCircuit_gate_count_le (physical : QubitLayout encoding.wi
       (.gate coordinate) ((measuredResetWordCircuit physical sameWires target distinct
         output mask).resourcePool path) ≤
       if AlgorithmGate.Coordinate.singleQubit = coordinate then 2 * width else 0 := by
-  dsimp only [measuredResetWordCircuit, Circuit.Path] at path
+  dsimp only [measuredResetWordCircuit, measuredResetWordGrouped, Circuit.Path] at path
   have first := wordHadamard_gate_count (oracles := oracles) physical target distinct coordinate
-  have last := wordX_gate_count_le (oracles := oracles) physical target distinct
-    (resultConstant path.2.2.2.1) coordinate
-  unfold measuredResetWordCircuit
+  unfold measuredResetWordCircuit measuredResetWordGrouped
   rw [Circuit.resourcePool_count_seq, Circuit.resourcePool_count_seq,
     Circuit.resourcePool_count_seq, placed_gate_count, resultReadouts_gate_count]
   have packed : ResourcePool.count
@@ -117,16 +102,17 @@ lemma measuredResetWordCircuit_gate_count_le (physical : QubitLayout encoding.wi
     rw [ResourcePool.count_singleton]
     rfl
   rw [packed, first]
-  change (if AlgorithmGate.Coordinate.singleQubit = coordinate then width else 0) +
-    (0 + (0 + ResourcePool.count
-      (model := .quantum AlgorithmGate.model oracles BitWord.model services) (.gate coordinate)
-      ((Circuit.unitary (operations := BitWord.model) (classicalOracles := services)
-        (allowAllocation := false)
-        (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-          (wordXProgram physical oracles target distinct
-            (resultConstant path.2.2.2.1)))).resourcePool path.2.2.2.2))) ≤ _
-  rw [placed_gate_count]
-  split_ifs at last ⊢ <;> omega
+  obtain ⟨selected, selectedLe, trace⟩ :=
+    resultGroupedCorrection_eventTrace physical sameWires target output oracles distinct
+      services path.2.2.2
+  unfold Circuit.resourcePool
+  rw [trace, ResourcePool.ofList_replicate, ResourcePool.count_scale]
+  cases coordinate with
+  | singleQubit =>
+      simp [xEvent]
+      omega
+  | cnot => simp [xEvent]
+  | toffoli => simp [xEvent]
 
 end
 

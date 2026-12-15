@@ -72,11 +72,13 @@ private lemma complementReference_operator {count : Nat} (layout : QuantumLayout
   by_cases sameSelected : row.2.1 = column.2.1
   · by_cases sameReference : row.2.2 = column.2.2
     · have same := pairEquality.mpr ⟨sameSelected, sameReference⟩
-      simp only [if_pos sameSelected, if_pos sameReference, if_pos same, one_mul, mul_one]
+      simp only [ite_eq_left sameSelected, ite_eq_left sameReference, ite_eq_left same, one_mul,
+        mul_one]
     · have different : row.2 ≠ column.2 := fun same => sameReference (pairEquality.mp same).2
-      simp only [if_pos sameSelected, if_neg sameReference, if_neg different, mul_zero]
+      simp only [ite_eq_left sameSelected, ite_eq_right sameReference, ite_eq_right different,
+        mul_zero]
   · have different : row.2 ≠ column.2 := fun same => sameSelected (pairEquality.mp same).1
-    simp only [if_neg sameSelected, if_neg different, zero_mul, mul_zero]
+    simp only [ite_eq_right sameSelected, ite_eq_right different, zero_mul, mul_zero]
 
 namespace DensityOperator
 

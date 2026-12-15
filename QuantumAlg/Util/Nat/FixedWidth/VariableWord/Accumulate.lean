@@ -66,11 +66,11 @@ lemma variableWordPrefix_val {width : Nat} (modulus : Fin (2 ^ width + 1))
         (variableWordPrefix modulus first second target count) count).val = _
       rw [accumulateSelected_succ, selectedBitContribution_eq_if]
       by_cases selected : first.val.testBit count = true
-      · rw [variableWordStep, if_pos selected, if_pos selected,
+      · rw [variableWordStep, ite_eq_left selected, ite_eq_left selected,
           accumulateWordPrefix_full modulus (2 ^ count) second _ canonical,
           inductionHypothesis, stageConstantResidue]
         simp only [Nat.add_mod, Nat.mod_mod, Nat.mul_comm]
-      · rw [variableWordStep, if_neg selected, if_neg selected, Nat.add_zero,
+      · rw [variableWordStep, ite_eq_right selected, ite_eq_right selected, Nat.add_zero,
           ← inductionHypothesis, Nat.mod_eq_of_lt canonical]
 
 /-- The full bit-pair sum is the modular product of the two original inputs. -/

@@ -55,7 +55,7 @@ private lemma grouped_width {width : Nat} (window : Window width) :
 lemma physicalIndex_focus {width : Nat} (window : Window width)
     (index : Fin (2 * window.length + 1)) :
     physicalIndex window index.val = ArithmeticWindowCoordinates.physicalIndex window index.val :=
-  if_pos index.isLt
+  ite_eq_left index.isLt
 
 private lemma complement_injective {width : Nat} (window : Window width) :
     Function.Injective
@@ -95,21 +95,21 @@ lemma physicalIndex_injective {width : Nat} (window : Window width) :
   change physicalIndex window left.val = physicalIndex window right.val at same
   unfold physicalIndex at same
   by_cases leftFocus : left.val < 2 * window.length + 1
-  · rw [if_pos leftFocus] at same
+  · rw [ite_eq_left leftFocus] at same
     by_cases rightFocus : right.val < 2 * window.length + 1
-    · rw [if_pos rightFocus] at same
+    · rw [ite_eq_left rightFocus] at same
       exact congrArg (fun index : Fin (2 * window.length + 1) => index.val)
         (ArithmeticWindowCoordinates.physicalIndex_injective window
           (a₁ := ⟨left.val, leftFocus⟩) (a₂ := ⟨right.val, rightFocus⟩) same)
-    · rw [if_neg rightFocus] at same
+    · rw [ite_eq_right rightFocus] at same
       exact False.elim (focus_ne_complement window ⟨left.val, leftFocus⟩
         ⟨right.val - (2 * window.length + 1), by omega⟩ same)
-  · rw [if_neg leftFocus] at same
+  · rw [ite_eq_right leftFocus] at same
     by_cases rightFocus : right.val < 2 * window.length + 1
-    · rw [if_pos rightFocus] at same
+    · rw [ite_eq_left rightFocus] at same
       exact False.elim (focus_ne_complement window ⟨right.val, rightFocus⟩
         ⟨left.val - (2 * window.length + 1), by omega⟩ same.symm)
-    · rw [if_neg rightFocus] at same
+    · rw [ite_eq_right rightFocus] at same
       have values := congrArg
         (fun index : Fin (2 * (window.above + window.below) + 4 * width.size + 4) =>
           index.val)

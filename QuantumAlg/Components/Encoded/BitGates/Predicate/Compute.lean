@@ -71,9 +71,9 @@ lemma program_apply_encoded_ket (prepare select : UnitaryCircuit AlgorithmGate.m
     UnitaryCircuit.applyNormalized_seq, selectActual]
   simp only [predicateFlip]
   by_cases enabled : predicate state = true
-  · rw [if_pos enabled, if_pos enabled, ← commute]
+  · rw [ite_eq_left enabled, ite_eq_left enabled, ← commute]
     exact restore prepare prepared environment prepareActual (output.flip state)
-  · rw [if_neg enabled, if_neg enabled]
+  · rw [ite_eq_right enabled, ite_eq_right enabled]
     exact restore prepare prepared environment prepareActual state
 
 end

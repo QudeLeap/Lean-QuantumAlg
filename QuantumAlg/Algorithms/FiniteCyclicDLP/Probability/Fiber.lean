@@ -18,6 +18,8 @@ public import QuantumAlg.Util.Complex
 import all QuantumAlg.Util.Complex
 public import QuantumAlg.Util.FiniteCyclicDLP
 import all QuantumAlg.Util.FiniteCyclicDLP
+public import QuantumAlg.Util.FiniteCyclicDLP.SecretInput
+import all QuantumAlg.Util.FiniteCyclicDLP.SecretInput
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Data.ZMod.Basic
 
@@ -49,36 +51,6 @@ namespace Probability
 universe u
 
 variable {G : Type u} [Group G]
-
-/-- The secret witness needed to identify the useful raw Fourier outcomes.
-No classical recovery result is included in this input. -/
-public structure SecretInput (P : KnownOrderProblem G) where
-  /-- Advertised discrete logarithm modulo the known generator order. -/
-  secret : ZMod P.order
-  /-- The advertised scalar generates the problem target. -/
-  target_eq_generator_pow : P.generator ^ secret.val = P.target
-
-/-- The source-scoped target membership and known finite generator order
-supply a bounded secret witness for the probability proof. This is a proof
-parameter, not an executable input or an enumeration of group elements. -/
-public noncomputable def SecretInput.ofKnownOrderProblem
-    (P : KnownOrderProblem G) : SecretInput P := by
-  classical
-  have finiteGenerator : IsOfFinOrder P.generator :=
-    orderOf_ne_zero_iff.mp (by
-      rw [← P.order_eq_orderOf]
-      exact P.order_ne_zero)
-  have existsN : ∃ n : Nat, n ∈ Finset.range (orderOf P.generator) ∧
-      P.generator ^ n = P.target := Finset.mem_image.mp
-    (finiteGenerator.mem_zpowers_iff_mem_range_orderOf.mp P.target_mem_zpowers)
-  let n := Classical.choose existsN
-  have ⟨nRange, hpow⟩ := Classical.choose_spec existsN
-  have bounded : n < P.order := by
-    rw [P.order_eq_orderOf]
-    exact Finset.mem_range.mp nRange
-  let _ : NeZero P.order := ⟨P.order_ne_zero⟩
-  exact ⟨(n : ZMod P.order), by
-    simpa only [ZMod.val_natCast_of_lt bounded] using hpow⟩
 
 /-- The canonical bounded natural representative of a residue modulo the
 problem order. -/
@@ -560,25 +532,44 @@ private lemma abs_phaseAngle_le_pi_div_three (P : KnownOrderProblem G)
       mul_le_mul_of_nonneg_left hratio (by positivity)
     _ = Real.pi / 3 := by ring
 
-private lemma one_half_le_re_selectedErrorPhase (P : KnownOrderProblem G)
-    (input : SecretInput P) (unit : (ZMod P.order)ˣ)
-    (tail b : Fin P.order) :
-    (1 : ℝ) / 2 ≤ (selectedErrorPhase P input unit tail b).re := by
-  have hphase :
-      selectedErrorPhase P input unit tail b =
-        Complex.exp ((phaseAngle P input unit tail b : ℝ) * Complex.I) := by
-    unfold selectedErrorPhase
-    congr 2
-    unfold phaseAngle
-    push_cast
-    ring
-  rw [hphase]
-  rw [Complex.exp_ofReal_mul_I_re, ← Real.cos_abs,
-    ← Real.cos_pi_div_three]
-  exact Real.cos_le_cos_of_nonneg_of_le_pi
-    (abs_nonneg _)
-    (by nlinarith [Real.pi_pos])
-    (abs_phaseAngle_le_pi_div_three P input unit tail b)
+private lemma selectedErrorPhase_eq_exp (P : KnownOrderProblem G)
+    (input : SecretInput P) (unit : (ZMod P.order)ˣ) (tail b : Fin P.order) :
+    selectedErrorPhase P input unit tail b =
+      Complex.exp ((phaseAngle P input unit tail b : ℝ) * Complex.I) := by
+  unfold selectedErrorPhase
+  congr 2
+  unfold phaseAngle
+  push_cast
+  ring
+
+private lemma centered_phase_sum_lower_bound {n : Nat} (angle : Fin n → ℝ)
+    (lower : ∀ b, -(Real.pi / 3) ≤ angle b) (upper : ∀ b, angle b ≤ 0) :
+    n * (Real.sqrt 3 / 2) ≤ ‖∑ b, Complex.exp ((angle b : ℂ) * Complex.I)‖ := by
+  let rotation := Complex.exp (((Real.pi / 6 : ℝ) : ℂ) * Complex.I)
+  have unitNorm : ‖rotation‖ = 1 := by
+    change ‖Complex.exp (((Real.pi / 6 : ℝ) : ℂ) * Complex.I)‖ = 1
+    rw [Complex.norm_exp, Complex.mul_re]
+    simp
+  have projected (b : Fin n) : Real.sqrt 3 / 2 ≤
+      (rotation * Complex.exp ((angle b : ℂ) * Complex.I)).re := by
+    have bound : |Real.pi / 6 + angle b| ≤ Real.pi / 6 := by
+      rw [abs_le]
+      constructor <;> linarith [lower b, upper b]
+    have cosine := Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg (Real.pi / 6 + angle b))
+      (by linarith [Real.pi_pos] : Real.pi / 6 ≤ Real.pi) bound
+    rw [Real.cos_pi_div_six, Real.cos_abs] at cosine
+    change _ ≤ (Complex.exp (((Real.pi / 6 : ℝ) : ℂ) * Complex.I) * _).re
+    rw [← Complex.exp_add, ← add_mul, ← Complex.ofReal_add, Complex.exp_ofReal_mul_I_re]
+    exact cosine
+  calc
+    (n : ℝ) * (Real.sqrt 3 / 2) = ∑ _b : Fin n, Real.sqrt 3 / 2 := by simp
+    _ ≤ ∑ b, (rotation * Complex.exp ((angle b : ℂ) * Complex.I)).re :=
+      Finset.sum_le_sum fun b _ => projected b
+    _ = (rotation * ∑ b, Complex.exp ((angle b : ℂ) * Complex.I)).re := by
+      rw [Finset.mul_sum, Complex.re_sum]
+    _ ≤ ‖rotation * ∑ b, Complex.exp ((angle b : ℂ) * Complex.I)‖ :=
+      Complex.re_le_norm _
+    _ = _ := by rw [norm_mul, unitNorm, one_mul]
 
 @[simp] lemma norm_selectedTailPhase (P : KnownOrderProblem G)
     (unit : (ZMod P.order)ˣ) (tail : Fin P.order) :
@@ -586,10 +577,11 @@ private lemma one_half_le_re_selectedErrorPhase (P : KnownOrderProblem G)
   rw [selectedTailPhase, Complex.norm_exp]
   simp
 
-public lemma half_order_le_norm_sum_selectedFiberPhase
+/-- Centering the one-sided phase interval strengthens the selected-fibre bound. -/
+public lemma centered_order_le_norm_sum_selectedFiberPhase
     (P : KnownOrderProblem G) (input : SecretInput P)
     (unit : (ZMod P.order)ˣ) (tail : Fin P.order) :
-    (P.order : ℝ) / 2 ≤
+    (P.order : ℝ) * (Real.sqrt 3 / 2) ≤
       ‖∑ b : Fin P.order, selectedFiberPhase P input unit tail b‖ := by
   have hsum :
       (∑ b : Fin P.order, selectedFiberPhase P input unit tail b) =
@@ -600,21 +592,25 @@ public lemma half_order_le_norm_sum_selectedFiberPhase
     intro b _
     exact selectedFiberPhase_eq_tail_mul_error P input unit tail b
   rw [hsum, norm_mul, norm_selectedTailPhase, one_mul]
-  calc
-    (P.order : ℝ) / 2 = ∑ _b : Fin P.order, ((1 : ℝ) / 2) := by
-      rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ,
-        Fintype.card_fin, div_eq_mul_inv]
-      norm_num
-    _ ≤ ∑ b : Fin P.order,
-        (selectedErrorPhase P input unit tail b).re :=
-      Finset.sum_le_sum fun b _ =>
-        one_half_le_re_selectedErrorPhase P input unit tail b
-    _ = (∑ b : Fin P.order,
-        selectedErrorPhase P input unit tail b).re := by
-      rw [Complex.re_sum]
-    _ ≤ ‖∑ b : Fin P.order,
-        selectedErrorPhase P input unit tail b‖ :=
-      Complex.re_le_norm _
+  simp_rw [selectedErrorPhase_eq_exp]
+  apply centered_phase_sum_lower_bound
+  · intro b
+    exact (abs_le.mp (abs_phaseAngle_le_pi_div_three P input unit tail b)).1
+  · intro b
+    unfold phaseAngle
+    exact neg_nonpos.mpr (by positivity)
+
+public lemma half_order_le_norm_sum_selectedFiberPhase
+    (P : KnownOrderProblem G) (input : SecretInput P)
+    (unit : (ZMod P.order)ˣ) (tail : Fin P.order) :
+    (P.order : ℝ) / 2 ≤
+      ‖∑ b : Fin P.order, selectedFiberPhase P input unit tail b‖ := by
+  have one_le_root : (1 : ℝ) ≤ Real.sqrt 3 := by
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_le_sqrt (by norm_num)
+  refine le_trans ?_ (centered_order_le_norm_sum_selectedFiberPhase P input unit tail)
+  rw [div_eq_mul_inv]
+  exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
 private lemma invSqrtOrder_mul_self (P : KnownOrderProblem G) :
     invSqrtOrder P.order * invSqrtOrder P.order =

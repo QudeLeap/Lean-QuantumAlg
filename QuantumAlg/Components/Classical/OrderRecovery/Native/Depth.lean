@@ -28,21 +28,20 @@ lemma nativeRecovery_selection_unitDepth_le (cells : ScanCells ctx modulusWidth 
     (remainder : CInputRef ctx (.unsignedWord width))
     (path : (selectCandidate (model := model) cells remainder).Path) :
     (selectCandidate (model := model) cells remainder).depth (fun _ => 1) path ≤ 5 := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (advanceCursor (model := model) cells.cursor remainder cells.zero).Path at path
-        change (advanceCursor (model := model) cells.cursor remainder cells.zero).depth
-          (fun _ => 1) path ≤ 5
-        rw [nativeCursor_advance_unitDepth]
-      · change (acceptCursor (model := model) (cellRead cells.cursor.candidate)
-          (cellRead cells.valid) cells.selected cells.accepted cells.cursor.active).Path at path
-        change (acceptCursor (model := model) (cellRead cells.cursor.candidate)
-          (cellRead cells.valid) cells.selected cells.accepted cells.cursor.active).depth
-          (fun _ => 1) path ≤ 5
-        rw [nativeCursor_accept_unitDepth]
-        decide
+  cases path with
+  | inr path =>
+    change (advanceCursor (model := model) cells.cursor remainder cells.zero).Path at path
+    change (advanceCursor (model := model) cells.cursor remainder cells.zero).depth
+      (fun _ => 1) path ≤ 5
+    rw [nativeCursor_advance_unitDepth]
+  | inl path =>
+    change (acceptCursor (model := model) (cellRead cells.cursor.candidate)
+      (cellRead cells.valid) cells.selected cells.accepted cells.cursor.active).Path at path
+    change (acceptCursor (model := model) (cellRead cells.cursor.candidate)
+      (cellRead cells.valid) cells.selected cells.accepted cells.cursor.active).depth
+      (fun _ => 1) path ≤ 5
+    rw [nativeCursor_accept_unitDepth]
+    decide
 
 /-- Candidate materialization, modular validation and selection all contribute to visit depth. -/
 lemma nativeRecovery_visit_unitDepth_le (spec : ModulusSpec modulusWidth)
@@ -90,12 +89,9 @@ lemma nativeRecovery_slot_unitDepth_le (spec : ModulusSpec modulusWidth)
     (path : (scanSlot (model := model) spec base cells).Path) :
     (scanSlot (model := model) spec base cells).depth (fun _ => 1) path ≤
       2 * modulusWidth + 16 + 6 * width := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.zero_le _
-      · exact nativeRecovery_activeVisit_unitDepth_le spec base cells path
+  cases path with
+  | inr _ => exact Nat.zero_le _
+  | inl path => exact nativeRecovery_activeVisit_unitDepth_le spec base cells path
 
 /-- The actual finite path vector has the sum of its slot dependency depths. -/
 lemma nativeRecovery_scan_unitDepth_le (spec : ModulusSpec modulusWidth)
@@ -134,13 +130,12 @@ lemma nativeRecovery_initialization_unitDepth_le (sample : CInputRef ctx (.bits 
     (phaseBits + 1) * (1 + 1) at decoded
   omega
 
-/-- Complete actual recovery obeys its independent setup, scan and packing duration bound. -/
-lemma nativeRecovery_into_unitDepth_le
+private lemma recovery_body_unitDepth_le
     (spec : ClassicalAlgorithms.OrderRecovery.Spec modulusWidth phaseBits)
     (base : CInputRef ctx (.canonicalResidue modulusWidth))
     (sample : CInputRef ctx (.bits phaseBits)) (output : CWriteRef ctx (outputShape phaseBits))
-    (path : (into (model := model) spec base sample output).Path) :
-    (into (model := model) spec base sample output).depth (fun _ => 1) path ≤
+    (path : (recoveryBody (model := model) spec base sample output).Path) :
+    (recoveryBody (model := model) spec base sample output).depth (fun _ => 1) path ≤
       unitDepthBound modulusWidth phaseBits := by
   change (initializeScan (model := model) ctx modulusWidth phaseBits sample).depth
     (fun _ => 1) path.1 +
@@ -159,5 +154,15 @@ lemma nativeRecovery_into_unitDepth_le
   unfold unitDepthBound
   change _ ≤ 2 * (phaseBits + 1) * (2 * modulusWidth + 16 + 6 * (phaseBits + 1)) at scanned
   omega
+
+/-- Complete actual recovery obeys its independent setup, scan and packing duration bound. -/
+lemma nativeRecovery_into_unitDepth_le
+    (spec : ClassicalAlgorithms.OrderRecovery.Spec modulusWidth phaseBits)
+    (base : CInputRef ctx (.canonicalResidue modulusWidth))
+    (sample : CInputRef ctx (.bits phaseBits)) (output : CWriteRef ctx (outputShape phaseBits))
+    (path : (into (model := model) spec base sample output).Path) :
+    (into (model := model) spec base sample output).depth (fun _ => 1) path ≤
+      unitDepthBound modulusWidth phaseBits :=
+  recovery_body_unitDepth_le spec base sample output path
 
 end QuantumAlg.ClassicalRoutines.OrderRecovery.Native

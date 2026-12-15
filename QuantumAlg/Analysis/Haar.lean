@@ -8,31 +8,20 @@ module
 
 import QuantumAlg.Init
 import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic
 
 /-!
-# Haar averages (twirl) over finite invariant ensembles
+# Twirls over finite invariant ensembles
 
-This module builds the Haar-moment prerequisites for the QML trainability results, scoped to the
-genuinely achievable core (the `t = 1`, first-moment / adjoint twirl) following the
-**invariant-average ⟹ projection** route.
+For a finite unitary group representation, averaging `X ↦ g X g†` gives an
+idempotent map whose image lies in the commutant. Under the stated commutant
+hypothesis, the trace determines its scalar value. The concrete Pauli average
+satisfies `(1/4) Σ_P P X P† = (tr X / 2) • 1` (`pauliTwirl_eq`).
 
-## What is genuinely proved vs. assumed
-
-* **Proved (this file):**
-  - For a finite subgroup `H` of the unitary group, the twirl `T_H(X) = (1/|H|) Σ_{g∈H} g X g†`
-    is a projection onto the commutant of `H`: it is fixed by conjugation by every `V ∈ H`
-    (`unitaryTwirl_conj`), commutes with every `V ∈ H` (`unitaryTwirl_commute`), and is idempotent
-    (`unitaryTwirl_idem`). This is the finite invariant-measure instance of the Haar twirl.
-  - The single-qubit **Pauli 1-design** identity (`pauliTwirl_eq`):
-    `(1/4) Σ_P P X P† = (tr X / 2)·1`,
-    the canonical Haar first moment (depolarizing channel) computed concretely.
-
-* **Documented gap (not assumed as an `axiom`):** a normalized Haar *measure* on the full unitary
-  group `U(N)` and the resulting general first-moment value `T(X) = (tr X / N)·1` need `U(N)` as a
-  compact topological group, which Mathlib does not yet provide. The general second-moment / SWAP
-  commutant (t=2) and arbitrary t-designs are tracked as follow-up work.
+These finite sums give the invariant-average form of the first-moment twirl.
+The module does not construct normalized Haar measure on the full unitary group
+or establish general second moments or arbitrary unitary designs.
 -/
 
 section

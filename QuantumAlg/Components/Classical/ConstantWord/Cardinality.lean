@@ -26,8 +26,8 @@ lemma loaderTrace_length_le (bits : List Bool) :
   | nil => rfl
   | cons bit remaining ih =>
     cases bit <;> simp only [loaderTrace, List.flatMap_cons, Bool.false_eq_true,
-      if_false, List.append_nil, List.length_append, List.length_cons, List.length_nil,
-      if_true] at * <;> omega
+      ite_false, List.append_nil, List.length_append, List.length_cons, List.length_nil,
+      ite_true] at * <;> omega
 
 /-- The existing public constant representation supplies exactly the declared number of bits. -/
 lemma constantLoader_length_le (value : Nat) :

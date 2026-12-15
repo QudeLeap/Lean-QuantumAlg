@@ -6,11 +6,14 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Batches
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution.Moments
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.AllKeys
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Coordinates
+import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Classical.Predicate
+import all QuantumAlg.Core.Execution.Measurement.Fibers
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
@@ -36,6 +39,18 @@ open Execution ClassicalRoutines.FirstAccepted.Direct
 noncomputable section
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
+
+private lemma identity_store_fiber {execution : ExecutionModel} {ctx : RuntimeCtx execution.kind}
+    (environment : execution.Environment)
+    {Reference : Register} {History : Type} [Fintype History]
+    (state : State ctx Reference (execution.HiddenState × History))
+    (weight : Store ctx → ℂ) (left right : Reference.Index) :
+    ExecutionState.referenceFiberSum
+      ((Circuit.id (allowAllocation := true) (model := execution) ctx).execute
+        environment Reference state) (fun entry _ => weight entry.1) left right =
+      ExecutionState.referenceFiberSum state (fun entry _ => weight entry.1) left right := by
+  rw [Circuit.execute_id_mapClassical (model := execution) (allowAllocation := true)
+    environment Reference state, ExecutionState.referenceFiberSum_mapClassical]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) {N : Nat}
 variable {environment : (model N).Environment}
@@ -83,9 +98,10 @@ lemma firstCompleted_selected_reference (input : Input N)
           (Retry.selectionRefs base noQuantum N).selection entry.1)) left right =
       ExecutionState.referenceFiberSum entered
         (fun entry _ => weight (Optional.selectedValue
-          (Retry.selectionRefs base noQuantum N).selection entry.1)) left right := by
-    rw [Circuit.execute_id_mapClassical (model := model N),
-      ExecutionState.referenceFiberSum_mapClassical]
+          (Retry.selectionRefs base noQuantum N).selection entry.1)) left right :=
+    identity_store_fiber (sourceEnvironment input) entered
+      (fun store => weight (Optional.selectedValue
+        (Retry.selectionRefs base noQuantum N).selection store)) left right
   have firstLaw := Retry.first_factor_reference base noQuantum N input
     state normalized weight left right
   have combined := (Circuit.referenceFiberSum_execute_seq earlier
@@ -134,9 +150,10 @@ lemma firstCompleted_reference (input : Input N)
           (Retry.selectionRefs base noQuantum N).selection entry.1)) left right =
       ExecutionState.referenceFiberSum entered
         (fun entry _ => weight (Optional.selectedValue
-          (Retry.selectionRefs base noQuantum N).selection entry.1)) left right := by
-    rw [Circuit.execute_id_mapClassical (model := model N),
-      ExecutionState.referenceFiberSum_mapClassical]
+          (Retry.selectionRefs base noQuantum N).selection entry.1)) left right :=
+    identity_store_fiber (sourceEnvironment input) entered
+      (fun store => weight (Optional.selectedValue
+        (Retry.selectionRefs base noQuantum N).selection store)) left right
   have firstLaw := Retry.first_factor_reference base noQuantum N input
     state normalized weight left right
   have combined := (Circuit.referenceFiberSum_execute_seq earlier
@@ -302,7 +319,7 @@ lemma firstCompleted_query_count (input : Input N)
         (Cleanup.reset base noQuantum N).resourcePool path.2) = _
   simp only [ResourcePool.count_add, Cleanup.first_count, Cleanup.terminal_reset_zero,
     Retry.packEvent, ResourcePool.count_singleton,
-    reduceCtorEq, if_false, add_zero, zero_add]
+    reduceCtorEq, ite_false, add_zero, zero_add]
 
 /-- The actual first segment pays its preparation, recovery, pack and reset. -/
 lemma firstCompleted_resourcePool_le (input : Input N)
@@ -406,6 +423,10 @@ lemma firstCompletedAlgorithm_solves (input : Input N) :
     exact firstCompleted_peakAuxiliarySpace_le base noQuantum input path
   · intro _environment _witness _Reference _original _valid _initialized path _supported
     exact firstCompleted_depth_le base noQuantum input Resource.Event.quantumDuration path
+  · have bounded := originalFirstCompleted_size_le base noQuantum N input
+    exact bounded.trans (by
+      change originalFirstCompletedSize N ≤ originalCompletedSize N 1
+      simp [originalCompletedSize])
 
 /-- The first completed segment ends with a measured and jointly restored zero-bank boundary. -/
 lemma firstCompleted_restartCleanup (input : Input N) :

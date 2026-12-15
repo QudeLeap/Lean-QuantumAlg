@@ -8,6 +8,8 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Dispatch
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
+
 /-!
 # Complete state equations of actual complete-addition dispatch
 
@@ -27,18 +29,6 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 variable {model : ExecutionModel} {environment : model.Environment} {ctx : RuntimeCtx
   model.kind} {width : Nat}
 
-private def classifierBranchBodyRecord (whenTrue whenFalse : Circuit model ctx ctx)
-    (trueRecord : Store ctx × model.HiddenState →
-      (Store ctx × model.HiddenState) × whenTrue.Path)
-    (falseRecord : Store ctx × model.HiddenState →
-      (Store ctx × model.HiddenState) × whenFalse.Path)
-    (value : CShape.Value .bit) :
-    Store ctx × model.HiddenState →
-      (Store ctx × model.HiddenState) × (if value.toBool then whenTrue else whenFalse).Path :=
-  match value with
-  | .bit true => trueRecord
-  | .bit false => falseRecord
-
 private def classifierBranchRecord (input : CInputRef ctx .bit)
     (whenTrue whenFalse : Circuit model ctx ctx)
     (trueRecord : Store ctx × model.HiddenState →
@@ -48,20 +38,8 @@ private def classifierBranchRecord (input : CInputRef ctx .bit)
     (entry : Store ctx × model.HiddenState) :
     (Store ctx × model.HiddenState) ×
       (classifierBranch (model := model) input whenTrue whenFalse).Path :=
-  let value := entry.1.read input
-  let result := classifierBranchBodyRecord whenTrue whenFalse trueRecord falseRecord value entry
-  (result.1, ⟨value, result.2⟩)
-
-private lemma classifierBranchBodyRecord_store (whenTrue whenFalse : Circuit model ctx ctx)
-    (trueRecord : Store ctx × model.HiddenState →
-      (Store ctx × model.HiddenState) × whenTrue.Path)
-    (falseRecord : Store ctx × model.HiddenState →
-      (Store ctx × model.HiddenState) × whenFalse.Path)
-    (value : CShape.Value .bit) (entry : Store ctx × model.HiddenState) :
-    (classifierBranchBodyRecord whenTrue whenFalse trueRecord falseRecord value entry).1.1 =
-      if value.toBool then (trueRecord entry).1.1 else (falseRecord entry).1.1 := by
-  cases value with
-  | bit flag => cases flag <;> rfl
+  Circuit.conditionalClassicalStep whenTrue whenFalse trueRecord falseRecord
+    (entry.1.read input).toBool entry
 
 private lemma classifierBranchRecord_store (input : CInputRef ctx .bit)
     (whenTrue whenFalse : Circuit model ctx ctx)
@@ -73,8 +51,9 @@ private lemma classifierBranchRecord_store (input : CInputRef ctx .bit)
     (classifierBranchRecord input whenTrue whenFalse trueRecord falseRecord entry).1.1 =
       if (entry.1.read input).toBool then (trueRecord entry).1.1
       else (falseRecord entry).1.1 := by
-  exact classifierBranchBodyRecord_store whenTrue whenFalse trueRecord falseRecord
-    (entry.1.read input) entry
+  change (Circuit.conditionalClassicalStep whenTrue whenFalse trueRecord falseRecord
+    (entry.1.read input).toBool entry).1.1 = _
+  cases (entry.1.read input).toBool <;> rfl
 
 private lemma classifierBranchRecord_execute (input : CInputRef ctx .bit)
     (whenTrue whenFalse : Circuit model ctx ctx)
@@ -100,15 +79,10 @@ private lemma classifierBranchRecord_execute (input : CInputRef ctx .bit)
         let result := classifierBranchRecord input whenTrue whenFalse
           trueRecord falseRecord (entry.1, entry.2.1)
         (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
-  apply Circuit.execute_branch_mapClassical (environment := environment) input
-    (fun value => if value.toBool then whenTrue else whenFalse)
-    (classifierBranchBodyRecord whenTrue whenFalse trueRecord falseRecord)
-  intro value reference history _ initial
-  cases value with
-  | bit flag =>
-    cases flag
-    · exact falseEquation reference initial
-    · exact trueEquation reference initial
+  have executed := Circuit.execute_ifBit_mapClassical (environment := environment)
+    input whenTrue whenFalse trueRecord falseRecord trueEquation falseEquation Reference state
+  refine executed.trans ?_
+  exact ExecutionState.executionState_mapClassical_congr state rfl
 
 /-- The actual nested branches record their real selected arm and every real predicate value. -/
 def dispatchRecord (classifier : Classifier ctx width) (arms : Case → Circuit model ctx ctx)

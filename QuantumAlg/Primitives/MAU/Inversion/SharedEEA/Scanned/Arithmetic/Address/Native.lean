@@ -56,7 +56,7 @@ lemma nativeFieldGates_bitDisjoint (width : Nat) (positive : 1 ≤ width)
     GateSpec.bitDisjoint (sourceBit width observed) gate := by
   have original : gate ∈ (placement width positive field).nativeGates := by
     cases subtract <;>
-      simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true, List.mem_reverse]
+      simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true, List.mem_reverse]
         using present
   exact (placement width positive field).nativeGates_bitDisjoint (sourceBit width observed)
     (fun index => ArithmeticGeometry.source_outside width positive field observed outside
@@ -98,7 +98,7 @@ lemma nativeCoefficientGates_step (width : Nat) (positive : 1 ≤ width) (deshif
     GateSpec.stepList (nativeCoefficientGates width positive deshift) state =
       coefficientStep width positive deshift state := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       GateSpec.stepList_append, nativeConstantGates_step, nativeFieldGates_step, coefficientStep]
 
 /-- Every actual fixed address word excludes the original quantum operands and source flags. -/
@@ -115,7 +115,7 @@ lemma nativeCoefficientGates_bitDisjoint (width : Nat) (positive : 1 ≤ width) 
       have members : gate ∈ nativeConstantGates width (coefficientConstant width) ∨
           gate ∈ nativeFieldGates width positive .divisor true ∨
           gate ∈ nativeFieldGates width positive .shift true := by
-        simpa only [nativeCoefficientGates, if_true, List.mem_append] using present
+        simpa only [nativeCoefficientGates, ite_true, List.mem_append] using present
       rcases members with constant | divisor | shift
       · exact nativeConstantGates_bitDisjoint width _ observed gate constant
       · exact nativeFieldGates_bitDisjoint width positive .divisor true

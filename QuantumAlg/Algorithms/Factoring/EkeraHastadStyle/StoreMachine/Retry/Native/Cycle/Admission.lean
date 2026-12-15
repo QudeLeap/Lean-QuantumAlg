@@ -53,8 +53,8 @@ lemma seeded_input {model : ExecutionModel} {ctx : RuntimeCtx model.kind}
   rw [blocks]
   by_cases supported : left = seed ∧ right = seed
   · obtain ⟨rfl, rfl⟩ := supported
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · rw [if_neg supported]
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · rw [ite_eq_right supported]
     by_cases leftSeed : left = seed
     · exact DensityOperator.joint_column_zero_of_marginal_diagonal_zero
         (input.caller.state.block original) right
@@ -103,7 +103,7 @@ lemma seedDomain_of_seeded {model : ExecutionModel} {ctx : RuntimeCtx model.kind
       matrix (basis, reference) (basis, reference))
     (BasisSeeded.store_matrix input.state original)
   exact grouped.trans ((seeded original basis basis reference reference).trans
-    (if_neg (fun same => different same.1)))
+    (ite_eq_right (fun same => different same.1)))
 
 /-- Actual prefix outputs satisfy the next seed domain without altering hidden service state. -/
 lemma nextInput_seedDomain {model : ExecutionModel} {environment : model.Environment}

@@ -83,21 +83,22 @@ lemma measuredResetWordCircuit_classical_weight (physical : QubitLayout encoding
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       ((measuredResetWordCircuit physical sameWires target distinct output mask).resourcePool
         path) = 1 := by
-  dsimp only [measuredResetWordCircuit, Circuit.Path] at path
-  unfold measuredResetWordCircuit
+  dsimp only [measuredResetWordCircuit, measuredResetWordGrouped, Circuit.Path] at path
+  unfold measuredResetWordCircuit measuredResetWordGrouped
   rw [classicalWeight_seq, classicalWeight_seq, classicalWeight_seq,
     pure_classical_weight, resultReadouts_classical_weight]
   have packed : ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       ((MaskParity.instruction (oracles := oracles) (services := services)
         (resultPackOp output mask)).resourcePool path.2.2.1) = 1 := rfl
   rw [packed]
-  change 0 + (0 + (1 + ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-    ((Circuit.unitary (operations := BitWord.model) (classicalOracles := services)
-      (allowAllocation := false)
-      (unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-        (wordXProgram physical oracles target distinct (resultConstant path.2.2.2.1)))).resourcePool
-          path.2.2.2.2))) = 1
-  rw [pure_classical_weight]
+  obtain ⟨selected, _, trace⟩ :=
+    resultGroupedCorrection_eventTrace physical sameWires target output oracles distinct
+      services path.2.2.2
+  unfold Circuit.resourcePool
+  rw [trace, ResourcePool.ofList_replicate, ResourcePool.scale,
+    ResourcePool.weightedCount_nsmul, ResourcePool.weightedCount_singleton]
+  change 0 + (0 + (1 + selected * 0)) = 1
+  omega
 
 end
 

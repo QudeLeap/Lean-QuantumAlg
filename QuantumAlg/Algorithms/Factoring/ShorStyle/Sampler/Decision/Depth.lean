@@ -76,20 +76,15 @@ lemma decisionResult_depth_le (shared : Proposal.SharedRefs ctx width)
     (path : (chooseResult (model := model) shared scratch gcdResult).Path) :
     (chooseResult (model := model) shared scratch gcdResult).depth duration path ≤
       resultDuration width duration := by
-  rcases path with ⟨value, selected⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (factorBody (model := model) scratch gcdResult).Path at selected
-        change (factorBody (model := model) scratch gcdResult).depth duration selected ≤ _
-        rcases selected with ⟨left, right⟩
-        simp only [factorBody, Circuit.depth_seq, BitWord.bitWord_instruction_depth]
-        exact Nat.le_max_right _ _
-      · change (unitBody (model := model) shared scratch).Path at selected
-        change (unitBody (model := model) shared scratch).depth duration selected ≤ _
-        rcases selected with ⟨left, right⟩
-        simp only [unitBody, Circuit.depth_seq, BitWord.bitWord_instruction_depth]
-        exact Nat.le_max_left _ _
+  rcases path with unitPath | factorPath
+  · change (unitBody (model := model) shared scratch).depth duration unitPath ≤ _
+    rcases unitPath with ⟨left, right⟩
+    simp only [unitBody, Circuit.depth_seq, BitWord.bitWord_instruction_depth]
+    exact Nat.le_max_left _ _
+  · change (factorBody (model := model) scratch gcdResult).depth duration factorPath ≤ _
+    rcases factorPath with ⟨left, right⟩
+    simp only [factorBody, Circuit.depth_seq, BitWord.bitWord_instruction_depth]
+    exact Nat.le_max_right _ _
 
 /-- The accepted path includes each real GCD and comparison dependency. -/
 lemma decisionAccepted_depth_le (shared : Proposal.SharedRefs ctx width)
@@ -128,18 +123,13 @@ lemma decisionAcceptance_depth_le (shared : Proposal.SharedRefs ctx width)
       max (acceptedDuration width duration)
         (duration (.classicalOperation (BitWord.selectedCoordinate (execution := model)
           (.wordBinary .bitXor width)))) := by
-  rcases path with ⟨value, selected⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model)
-          (clearWordOp scratch.candidate)).Path at selected
-        change (BitWord.instruction (execution := model)
-          (clearWordOp scratch.candidate)).depth duration selected ≤ _
-        rw [BitWord.bitWord_instruction_depth]
-        exact Nat.le_max_right _ _
-      · exact (decisionAccepted_depth_le shared scratch gcdResult duration selected).trans
-          (Nat.le_max_left _ _)
+  rcases path with acceptedPath | rejectedPath
+  · exact (decisionAccepted_depth_le shared scratch gcdResult duration acceptedPath).trans
+      (Nat.le_max_left _ _)
+  · change (BitWord.instruction (execution := model)
+      (clearWordOp scratch.candidate)).depth duration rejectedPath ≤ _
+    rw [BitWord.bitWord_instruction_depth]
+    exact Nat.le_max_right _ _
 
 /-- The complete actual decision satisfies the independently stated native duration bound. -/
 lemma decision_depth_le (shared : Proposal.SharedRefs ctx width)

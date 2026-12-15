@@ -288,8 +288,8 @@ lemma roundStep_correct {model : ExecutionModel} [BitWord.Selected model]
     change (if (prefixResult.read (writeInput refs.take)).toBool then _ else _) = _
     rw [prefixValues.2]
     by_cases selected : midpoint refs store * midpoint refs store ≤ (store.read input).toNat
-    · simpa only [selectedRoot, selected, decide_true, if_true] using prefixValues.1
-    · simp only [selectedRoot, selected, decide_false, Bool.false_eq_true, if_false]
+    · simpa only [selectedRoot, selected, decide_true, ite_true] using prefixValues.1
+    · simp only [selectedRoot, selected, decide_false, Bool.false_eq_true, ite_false]
       exact congrArg CShape.Value.toNat rootAfterPrefix
   have rootAfterHalf := Store.read_applyOp_of_not_mem_storageKeys afterRoot (halfOp refs)
     (writeInput refs.root) (rootAvoids (cell := .half) (by intro equal; cases equal))

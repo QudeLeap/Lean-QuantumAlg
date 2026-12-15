@@ -86,12 +86,12 @@ lemma controlledXorConstantStep_eq_selected (control : EncodedBit encoding)
       change GateSpec.stepList (rest.map fun bit => .cnot control (target.bit bit) (separate bit))
         (cnotStep control (target.bit index) state) = _
       cases selected : control.get state
-      · simp only [cnotStep, selected, Bool.false_eq_true, if_false]
+      · simp only [cnotStep, selected, Bool.false_eq_true, ite_false]
         rw [ih]
-        simp only [selected, Bool.false_eq_true, if_false]
-      · simp only [cnotStep, selected, if_true]
+        simp only [selected, Bool.false_eq_true, ite_false]
+      · simp only [cnotStep, selected, ite_true]
         rw [ih, retained]
-        simp only [selected, if_true]
+        simp only [selected, ite_true]
         rfl
 
 end

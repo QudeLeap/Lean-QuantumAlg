@@ -44,13 +44,13 @@ lemma leafGates_step (label : Fin count) (current : Fin (depth + 1)) (state : Da
       cases enabled : (frame.stack.bit current).get state <;>
         cases marked : (frame.source.bit label).get state
       · simpa only [List.map_cons, GateSpec.stepList, GateSpec.step, toffoliStep,
-          enabled, marked, Bool.false_and, Bool.false_eq_true, if_false] using ih state
+          enabled, marked, Bool.false_and, Bool.false_eq_true, ite_false] using ih state
       · simpa only [List.map_cons, GateSpec.stepList, GateSpec.step, toffoliStep,
-          enabled, marked, Bool.false_and, Bool.false_eq_true, if_false] using ih state
+          enabled, marked, Bool.false_and, Bool.false_eq_true, ite_false] using ih state
       · simpa only [List.map_cons, GateSpec.stepList, GateSpec.step, toffoliStep,
-          enabled, marked, Bool.true_and, Bool.false_eq_true, if_false] using ih state
+          enabled, marked, Bool.true_and, Bool.false_eq_true, ite_false] using ih state
       · simpa only [List.map_cons, GateSpec.stepList, GateSpec.step, toffoliStep,
-          enableRead, sourceRead, enabled, marked, Bool.true_and, if_true] using
+          enableRead, sourceRead, enabled, marked, Bool.true_and, ite_true] using
             ih ((frame.output.bit index).flip state)
 
 end

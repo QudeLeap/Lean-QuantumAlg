@@ -151,7 +151,7 @@ private lemma gates_left_word (width : Nat) (state : Registers width) :
       else (firstWordBit width ⟨index, within⟩).get state at entry
   rw [firstWordBit_get, secondWordBit_get, firstWordBit_get] at entry
   cases selected : state.control <;>
-    simpa only [selected, Bool.false_eq_true, if_false, if_true] using entry
+    simpa only [selected, Bool.false_eq_true, ite_false, ite_true] using entry
 
 private lemma gates_right_word (width : Nat) (state : Registers width) :
     (GateSpec.stepList (gates width) state).secondWord =
@@ -169,7 +169,7 @@ private lemma gates_right_word (width : Nat) (state : Registers width) :
       else (secondWordBit width ⟨index, within⟩).get state at entry
   rw [secondWordBit_get, firstWordBit_get, secondWordBit_get] at entry
   cases selected : state.control <;>
-    simpa only [selected, Bool.false_eq_true, if_false, if_true] using entry
+    simpa only [selected, Bool.false_eq_true, ite_false, ite_true] using entry
 
 /-- Complete shared-word exchange on the selected branch; all other fields are retained. -/
 def step {width : Nat} (state : Registers width) : Registers width :=

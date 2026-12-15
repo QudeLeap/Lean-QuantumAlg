@@ -186,7 +186,7 @@ lemma sourceWindow_phaseThree {width : Nat} (instruction : Instruction)
   change (if bound : state.coefficientLength.toNat + 1 ≤ width + 3 then
     some (CoefficientWindowOrientation.coefficientWindow width
       (state.coefficientLength.toNat + 1) bound) else none) = _
-  rw [dif_pos fits]
+  rw [dite_eq_left fits]
 
 /-- Phase four reads every aligned coefficient bit, excluding the actual divisor and fraction. -/
 lemma sourceWindow_phaseFour {width : Nat} (instruction : Instruction)
@@ -203,7 +203,7 @@ lemma sourceWindow_phaseFour {width : Nat} (instruction : Instruction)
   change (if bound : state.divisorLength.toNat + state.shift.toNat ≤ width + 3 then
     some (CoefficientWindowOrientation.coefficientWindow width
       (width + 3 - state.divisorLength.toNat - state.shift.toNat) (by omega)) else none) = _
-  rw [dif_pos fits]
+  rw [dite_eq_left fits]
 
 private def identity (width : Nat) : UnitaryCircuit AlgorithmGate.model .empty
     (QubitLayout.canonical (encoding width).width).toQuantum :=

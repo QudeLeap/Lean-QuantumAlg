@@ -26,8 +26,6 @@ open scoped BigOperators
 
 attribute [local instance] Classical.decEq
 
-attribute [local instance] Classical.propDecidable
-
 private lemma sandwich_retained_sum {Original Outcome Result : Type}
     [Fintype Original] [Fintype Outcome] [DecidableEq Result] {R : Register}
     (record : Original → Outcome → Result) (parts : Original → Outcome → HilbertOperator R)
@@ -43,8 +41,8 @@ private lemma sandwich_retained_sum {Original Outcome Result : Type}
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases selected : record original outcome = result
-  · rw [if_pos selected, if_pos selected]
-  · simp only [if_neg selected, Matrix.mul_zero, Matrix.zero_mul]
+  · rw [ite_eq_left selected, ite_eq_left selected]
+  · simp only [ite_eq_right selected, Matrix.mul_zero, Matrix.zero_mul]
 
 private lemma unitary_retained_blocks {Original Outcome Result : Type}
     [Fintype Original] [Fintype Outcome] [Fintype Result] [DecidableEq Result] {R : Register}
@@ -111,9 +109,9 @@ private lemma feed_composed_sum
   apply Finset.sum_congr rfl
   intro lastOutcome _
   by_cases selected : lastRecord (firstRecord original firstOutcome) lastOutcome = result
-  · rw [if_pos selected, if_pos selected]
+  · rw [ite_eq_left selected, ite_eq_left selected]
     exact feedKraus_sandwich _ _ _ _
-  · rw [if_neg selected, if_neg selected]
+  · rw [ite_eq_right selected, ite_eq_right selected]
 
 private lemma feed_composed_retained_blocks
     {Original FirstOutcome Intermediate LastOutcome Result : Type}
@@ -188,16 +186,29 @@ lemma instrument_feed_blocks (head : Instrument first FirstOutcome environment)
                 (instrumentFeedOperator head tail Reference feed original.1
                   firstOutcome lastOutcome).conjTranspose
           else 0 := by
-  exact feed_composed_retained_blocks state (first.execute environment Reference state)
+  refine feed_composed_retained_blocks
+    (Original := Store ctx × (services.HiddenState × History))
+    (Intermediate := Store ctx × (services.HiddenState × (History × first.Path)))
+    (Result := Store ctx × (services.HiddenState × ((History × first.Path) × last.Path)))
+    (R := ctx.register.prod Reference) state (first.execute environment Reference state)
     (fun incoming => last.execute environment Reference incoming)
     (retainedRecord (services := services) head.record)
     (retainedRecord (services := services) tail.record)
     (fun original outcome => referenceLift Reference (head.operator original.1 outcome))
     (fun middle outcome => referenceLift Reference (tail.operator middle.1 outcome))
-    (fun selected => (head.blocks Reference state selected).trans
-      (sum_condition_decisions _ _ _ _))
-    (fun incoming selected => (tail.blocks Reference incoming selected).trans
-      (sum_condition_decisions _ _ _ _)) feed result
+    ?_ ?_ feed result
+  · intro selected
+    exact head.blocks Reference state selected
+  · intro incoming selected
+    refine (tail.blocks Reference incoming selected).trans ?_
+    apply Finset.sum_congr rfl
+    intro middle _
+    apply Finset.sum_congr rfl
+    intro outcome _
+    by_cases chosen : retainedRecord (services := services) tail.record
+        middle outcome = selected
+    · simp only [ite_eq_left chosen]
+    · simp only [ite_eq_right chosen]
 
 end
 

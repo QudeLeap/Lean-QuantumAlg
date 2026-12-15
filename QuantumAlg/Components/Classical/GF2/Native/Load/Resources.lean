@@ -97,35 +97,33 @@ private lemma decoder_bit_duration (input : CInputRef ctx .bit)
     (path : (TerminalDecode.bitRefRoutine input loader).Path) :
     (TerminalDecode.bitRefRoutine input loader).depth duration path =
       (((TerminalDecode.bitRefRoutine input loader).eventTrace path).map duration).sum := by
-  rcases path with ⟨shiftPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model)
-            (TerminalDecode.shiftOp width loader)).depth duration shiftPath + 0 =
-          (((BitWord.instruction (execution := model)
-            (TerminalDecode.shiftOp width loader)).eventTrace shiftPath ++ []).map duration).sum
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_eventTrace]
-        change duration (TerminalDecode.shiftEvent (model := model) width) + 0 =
-          ([TerminalDecode.shiftEvent (model := model) width].map duration).sum
-        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
-      · change (BitWord.instruction (execution := model)
-            (TerminalDecode.incrementOp width loader)).Path at branchPath
-        change (BitWord.instruction (execution := model)
-            (TerminalDecode.shiftOp width loader)).depth duration shiftPath +
+  rcases path with ⟨shiftPath, selectedPath⟩
+  cases selectedPath with
+  | inr branchPath =>
+      change (BitWord.instruction (execution := model)
+          (TerminalDecode.shiftOp width loader)).depth duration shiftPath + 0 =
+        (((BitWord.instruction (execution := model)
+          (TerminalDecode.shiftOp width loader)).eventTrace shiftPath ++ []).map duration).sum
+      rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_eventTrace]
+      change duration (TerminalDecode.shiftEvent (model := model) width) + 0 =
+        ([TerminalDecode.shiftEvent (model := model) width].map duration).sum
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  | inl branchPath =>
+      change (BitWord.instruction (execution := model)
+          (TerminalDecode.shiftOp width loader)).depth duration shiftPath +
+        (BitWord.instruction (execution := model)
+          (TerminalDecode.incrementOp width loader)).depth duration branchPath =
+        (((BitWord.instruction (execution := model)
+            (TerminalDecode.shiftOp width loader)).eventTrace shiftPath ++
           (BitWord.instruction (execution := model)
-            (TerminalDecode.incrementOp width loader)).depth duration branchPath =
-          (((BitWord.instruction (execution := model)
-              (TerminalDecode.shiftOp width loader)).eventTrace shiftPath ++
-            (BitWord.instruction (execution := model)
-              (TerminalDecode.incrementOp width loader)).eventTrace branchPath).map duration).sum
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
-          BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
-        change duration (TerminalDecode.shiftEvent (model := model) width) +
-          duration (TerminalDecode.incrementEvent (model := model) width) =
-          ([TerminalDecode.shiftEvent (model := model) width,
-            TerminalDecode.incrementEvent (model := model) width].map duration).sum
-        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
+            (TerminalDecode.incrementOp width loader)).eventTrace branchPath).map duration).sum
+      rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
+        BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+      change duration (TerminalDecode.shiftEvent (model := model) width) +
+        duration (TerminalDecode.incrementEvent (model := model) width) =
+        ([TerminalDecode.shiftEvent (model := model) width,
+          TerminalDecode.incrementEvent (model := model) width].map duration).sum
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
 
 private lemma decoder_duration (loader : CWriteRef ctx (.unsignedWord width))
     (inputs : List (CInputRef ctx .bit)) (duration : Resource.Event model → Nat)

@@ -10,7 +10,7 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Space
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Resources
 
 /-!
-# Reviewed scalar resources of the actual sequential finite-cyclic endpoint
+# Scalar resources of the actual sequential finite-cyclic endpoint
 
 The formulas are projections of the same complete event and live-space
 allowances. All terminal reset gates are included; checked recovery contributes
@@ -25,7 +25,7 @@ universe u
 
 variable {G : Type u} [Group G] [Fintype G]
 
-/-- The native gate ceilings have the reviewed polynomial forms. -/
+/-- The native gate ceilings satisfy the stated polynomial bounds in the register width. -/
 public lemma widthResourceBounds (P : KnownOrderProblem G) :
     (publicCoordinates P).cnotGates ≤ sampleCount P *
       (2 * (OrderPreparation.width P) ^ 2 + 4 * OrderPreparation.width P +

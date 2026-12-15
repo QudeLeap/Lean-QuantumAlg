@@ -122,7 +122,7 @@ public lemma placeAt_applyNormalized_ket_of_eq
   rw [outputSelected, complementUnchanged] at rowCharacterization
   by_cases same : row = targetOutput
   · have parts := rowCharacterization.mp same
-    rw [if_pos same, if_pos parts.1, if_pos parts.2, one_mul]
+    rw [ite_eq_left same, ite_eq_left parts.1, ite_eq_left parts.2, one_mul]
   · have notParts :
         selectedInput source target position dimensions row ≠ sourceOutput ∨
           target.restrictComplementBasis (Finset.univ.map position) row ≠
@@ -131,8 +131,8 @@ public lemma placeAt_applyNormalized_ket_of_eq
       push Not at neither
       exact same (rowCharacterization.mpr neither)
     rcases notParts with selectedDifferent | complementDifferent
-    · rw [if_neg same, if_neg selectedDifferent, zero_mul]
-    · rw [if_neg same, if_neg complementDifferent, mul_zero]
+    · rw [ite_eq_right same, ite_eq_right selectedDifferent, zero_mul]
+    · rw [ite_eq_right same, ite_eq_right complementDifferent, mul_zero]
 
 end
 

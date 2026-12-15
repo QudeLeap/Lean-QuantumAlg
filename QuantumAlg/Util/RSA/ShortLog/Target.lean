@@ -57,7 +57,7 @@ lemma centeredValue_eq_shortLogTargetCoordinate (m ell : Nat)
   rw [negationEq]
   simp only [NumberTheory.centeredResidue, Nat.mod_eq_of_lt complementLt]
   unfold centeredValue
-  rw [if_neg valueZero]
+  rw [ite_eq_right valueZero]
   cases sumEq : ell + m with
   | zero =>
       have modulusOne : modulus = 1 := by simp [modulus, sumEq]
@@ -73,14 +73,14 @@ lemma centeredValue_eq_shortLogTargetCoordinate (m ell : Nat)
           rw [halfEq] at belowHalf
           rw [modulusEq]
           omega
-        rw [if_pos belowHalf, if_neg upperHalf]
+        rw [ite_eq_left belowHalf, ite_eq_right upperHalf]
         rw [Nat.cast_sub (Nat.le_of_lt valueLt)]
         omega
       · have lowerHalf : 2 * (modulus - value) ≤ modulus := by
           rw [halfEq] at belowHalf
           rw [modulusEq]
           omega
-        rw [if_neg belowHalf, if_pos lowerHalf]
+        rw [ite_eq_right belowHalf, ite_eq_left lowerHalf]
         exact (Nat.cast_sub (Nat.le_of_lt valueLt)).symm
 
 end QuantumAlg.RSA.ShortLogTarget

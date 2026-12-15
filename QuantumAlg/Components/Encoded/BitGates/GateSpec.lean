@@ -836,7 +836,7 @@ lemma controlledWithWorkStep_eq_self_of_control_false
           (EncodedBit.toffoliStep control work target y) = x
       have hmiddle : EncodedBit.toffoliStep control work target y = y := by
         unfold EncodedBit.toffoliStep
-        rw [if_neg (by simp [hcontrolY])]
+        rw [ite_eq_right (by simp [hcontrolY])]
       rw [hmiddle]
       dsimp [y]
       exact EncodedBit.toffoliStep_toffoliStep sourceA sourceB work
@@ -882,7 +882,7 @@ lemma controlledWithWorkStep_eq_step_of_control_true
       · have hmiddle :
             EncodedBit.toffoliStep control work target y = target.flip y := by
           unfold EncodedBit.toffoliStep
-          rw [if_pos (by simp [hcontrolY, hworkY, hcontrols])]
+          rw [ite_eq_left (by simp [hcontrolY, hworkY, hcontrols])]
         have htargetWork :
             EncodedBit.toffoliStep sourceA sourceB work (target.flip y) =
               work.flip (target.flip y) := by
@@ -901,12 +901,12 @@ lemma controlledWithWorkStep_eq_step_of_control_true
             dsimp [y]
             rw [EncodedBit.toffoliStep_get_of_target_ne sourceA sourceB work
               sourceB (Ne.symm hwork.2.1)]
-          rw [if_pos (by simpa [ha, hb] using hcontrols)]
+          rw [ite_eq_left (by simpa [ha, hb] using hcontrols)]
         have horig :
             EncodedBit.toffoliStep sourceA sourceB target x =
               target.flip x := by
           unfold EncodedBit.toffoliStep
-          rw [if_pos hcontrols]
+          rw [ite_eq_left hcontrols]
         rw [hmiddle, htargetWork, horig]
         rw [EncodedBit.flip_comm work target y]
         have hworkUndo : work.flip y = x := by
@@ -924,7 +924,7 @@ lemma controlledWithWorkStep_eq_step_of_control_true
               EncodedBit.toffoliStep sourceA sourceB work y =
                 work.flip y := by
             unfold EncodedBit.toffoliStep
-            rw [if_pos hcontrolsY]
+            rw [ite_eq_left hcontrolsY]
           rw [← htoffoliY]
           dsimp [y]
           exact EncodedBit.toffoliStep_toffoliStep sourceA sourceB work
@@ -933,7 +933,7 @@ lemma controlledWithWorkStep_eq_step_of_control_true
       · have hmiddle :
             EncodedBit.toffoliStep control work target y = y := by
           unfold EncodedBit.toffoliStep
-          rw [if_neg (by simp [hcontrolY, hworkY, hcontrols])]
+          rw [ite_eq_right (by simp [hcontrolY, hworkY, hcontrols])]
         rw [hmiddle]
         have houter :
             EncodedBit.toffoliStep sourceA sourceB work y = x := by
@@ -943,7 +943,7 @@ lemma controlledWithWorkStep_eq_step_of_control_true
         have horig :
             EncodedBit.toffoliStep sourceA sourceB target x = x := by
           unfold EncodedBit.toffoliStep
-          rw [if_neg hcontrols]
+          rw [ite_eq_right hcontrols]
         rw [houter, horig]
 
 /-- Clean-work controlled version of a list of encoded-bit gates. -/

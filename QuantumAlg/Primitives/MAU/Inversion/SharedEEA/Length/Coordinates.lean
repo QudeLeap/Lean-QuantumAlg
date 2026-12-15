@@ -88,7 +88,7 @@ lemma payloadBit_wire (width : Nat) (field : Field) (key : BitVec width.size) (f
     (index : Fin (region width field key)) :
     (payloadBit width field key firstWord index).wire.val =
       (if firstWord then 0 else width + 3) + (payloadPosition width field key index).val := by
-  cases firstWord <;> simp only [payloadBit, Bool.false_eq_true, if_false, if_true,
+  cases firstWord <;> simp only [payloadBit, Bool.false_eq_true, ite_false, ite_true,
     firstWordBit_wire, secondWordBit_wire, Nat.zero_add]
 
 /-- All payload sources belong to the original two work words. -/
@@ -97,7 +97,7 @@ lemma payloadBit_before_lengths (width : Nat) (field : Field) (key : BitVec widt
     (payloadBit width field key firstWord index).wire.val < 2 * (width + 3) := by
   rw [payloadBit_wire]
   have within := (payloadPosition width field key index).isLt
-  cases firstWord <;> simp only [Bool.false_eq_true, if_false, if_true] <;> omega
+  cases firstWord <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- Each selected original word is read without repeating a wire. -/
 lemma payloadBit_injective (width : Nat) (field : Field) (key : BitVec width.size)
@@ -133,7 +133,7 @@ lemma boundaryBit_wire (width : Nat) (field : Field) (index : Fin width.size) :
     (boundaryBit width field index).wire.val =
       2 * (width + 3) + (if field = .coefficient then 2 * width.size else 0) + index.val := by
   cases field <;> simp only [boundaryBit, divisorLengthBit_wire, coefficientLengthBit_wire,
-    reduceCtorEq, if_true, if_false, Nat.add_zero]
+    reduceCtorEq, ite_true, ite_false, Nat.add_zero]
 
 /-- The actual output field is disjoint from its boundary-key field. -/
 lemma boundary_output_ne (width : Nat) (field : Field) (input output : Fin width.size) :

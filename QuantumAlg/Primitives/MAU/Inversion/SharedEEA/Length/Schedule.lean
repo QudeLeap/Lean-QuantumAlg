@@ -82,7 +82,7 @@ private lemma matching_step (width : Nat) (field : Field) (key : BitVec width.si
     (firstWord : Bool) (state : Registers width) (matched : boundaryValue field state = key) :
     GateSpec.stepList (LengthWrite.gates width field key firstWord) state =
       step width field firstWord state := by
-  rw [LengthField.gates_step_eq, if_pos matched]
+  rw [LengthField.gates_step_eq, ite_eq_left matched]
   unfold step
   rw [matched]
 
@@ -103,8 +103,8 @@ private lemma keys_step (width : Nat) (field : Field) (firstWord : Bool)
           exact distinct.notMem (matched ▸ present)
         have present : boundaryValue field state ∈ head :: rest :=
           List.mem_cons.mpr (Or.inl matched)
-        rw [if_neg absent, if_pos present]
-      · rw [LengthField.gates_step_eq, if_neg matched, ih distinct.tail state]
+        rw [ite_eq_right absent, ite_eq_left present]
+      · rw [LengthField.gates_step_eq, ite_eq_right matched, ih distinct.tail state]
         simp only [List.mem_cons, matched, false_or]
 
 /-- Actual native gate list for every retained key and its complete leading-position writer. -/
@@ -115,7 +115,7 @@ def gates (width : Nat) (field : Field) (firstWord : Bool) : List (GateSpec (enc
 lemma gates_step (width : Nat) (field : Field) (firstWord : Bool) (state : Registers width) :
     GateSpec.stepList (gates width field firstWord) state = step width field firstWord state := by
   rw [gates, keys_step width field firstWord _ (keys_nodup width) state,
-    if_pos (mem_keys width _)]
+    ite_eq_left (mem_keys width _)]
 
 /-- Literal reversal of every emitted elementary gate has the precise complete inverse action. -/
 lemma gates_reverse_step (width : Nat) (field : Field) (firstWord : Bool)

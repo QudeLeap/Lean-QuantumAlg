@@ -21,6 +21,7 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Resourc
 import all QuantumAlg.Components.Classical.FirstAccepted.Resources
 import all QuantumAlg.Primitives.ZReset.Bank
 import all QuantumAlg.Primitives.ZReset.Resources
+import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 
@@ -38,18 +39,6 @@ namespace QuantumAlg.Factoring.ShorStyle.Canonical.DeclaredSource.Runtime.Scalar
 open ClassicalRoutines
 
 noncomputable section
-
-private lemma classical_weight_le_card {model : ExecutionModel} (pool : ResourcePool model) :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight pool ≤ pool.card := by
-  have bounded := Multiset.sum_map_le_sum_map Resource.Event.classicalOperationWeight
-    (fun _ : Resource.Event model => 1) (s := pool)
-    (fun event _ => by cases event <;> simp [Resource.Event.classicalOperationWeight])
-  simpa only [ResourcePool.weightedCount, Multiset.map_const', Multiset.sum_replicate,
-    Nat.nsmul_eq_mul, Nat.mul_one] using bounded
-
-private lemma unit_weight_card {model : ExecutionModel} (pool : ResourcePool model) :
-    ResourcePool.weightedCount (fun _ => 1) pool = pool.card := by
-  simp [ResourcePool.weightedCount, Multiset.map_const']
 
 /-- One complete actual round has a width-only ceiling before any fixed-instance substitution. -/
 lemma completion_card_le (N : Nat) :
@@ -69,7 +58,7 @@ lemma machine_depth_scalar (N : Nat) (count : Nat) :
     ResourcePool.weightedCount (fun _ => 1) (Machine.eventEnvelope N count) ≤
       wholeRunDepth N count := by
   have complete := Nat.mul_le_mul_left count (completion_card_le N)
-  rw [unit_weight_card]
+  rw [ResourcePool.weightedCount_unit]
   simp only [Machine.eventEnvelope, Initialized.readyEnvelope, Finite.eventEnvelope,
     Multiset.card_add, ResourcePool.scale, Multiset.card_nsmul, ResourcePool.singleton,
     Multiset.card_replicate]
@@ -173,13 +162,13 @@ lemma machine_measurement_count (N : Nat) (count : Nat)
 lemma machine_classical_operations_le (N : Nat) (count : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
         (Machine.eventEnvelope N count) ≤ classicalOperations N count := by
-  have sampled := (classical_weight_le_card
+  have sampled := (ResourcePool.classical_weight_le_card
     (Sampler.Retained.nativeEnvelope (executionModel N) N)).trans_eq
       (Sampler.Retained.samplerRetainedEnvelope_card (executionModel N) N)
-  have recovered := (classical_weight_le_card
+  have recovered := (ResourcePool.classical_weight_le_card
     (FactorRecovery.NativeFactorTail.eventEnvelope (executionModel N) N)).trans
       (recovery_card_le (executionModel N) N)
-  have selected := (classical_weight_le_card
+  have selected := (ResourcePool.classical_weight_le_card
     (FirstAccepted.nativeEnvelope (executionModel N) (modulusBits N))).trans_eq
       (FirstAccepted.firstAccepted_nativeEnvelope_card (executionModel N) (modulusBits N))
   have roundBound : ResourcePool.weightedCount Resource.Event.classicalOperationWeight

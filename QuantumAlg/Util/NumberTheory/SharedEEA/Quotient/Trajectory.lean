@@ -42,12 +42,12 @@ def weight : Nat → IterationState → Nat
 /-- A terminal mathematical trace has no additional macro states. -/
 lemma activeRun_finished (fuel : Nat) (state : IterationState) (finished : state.divisor = 0) :
     activeRun fuel state = state := by
-  cases fuel <;> simp only [activeRun, if_pos finished]
+  cases fuel <;> simp only [activeRun, ite_eq_left finished]
 
 /-- A terminal mathematical trace contains no extra quotient contribution. -/
 lemma weight_finished (fuel : Nat) (state : IterationState) (finished : state.divisor = 0) :
     weight fuel state = 0 := by
-  cases fuel <;> simp only [weight, if_pos finished]
+  cases fuel <;> simp only [weight, ite_eq_left finished]
 
 /-- Every actual macro state retains strictly ordered remainders, including its terminal state. -/
 lemma activeRun_ordered (fuel : Nat) (state : IterationState)
@@ -57,8 +57,8 @@ lemma activeRun_ordered (fuel : Nat) (state : IterationState)
   | zero => exact ordered
   | succ fuel inductionHypothesis =>
     by_cases finished : state.divisor = 0
-    · simpa only [activeRun, if_pos finished] using ordered
-    · rw [activeRun, if_neg finished]
+    · simpa only [activeRun, ite_eq_left finished] using ordered
+    · rw [activeRun, ite_eq_right finished]
       exact inductionHypothesis (IterationState.step state)
         (IterationState.step_divisor_lt state (Nat.pos_of_ne_zero finished))
 
@@ -70,8 +70,8 @@ lemma activeRun_gcd (fuel : Nat) (state : IterationState) :
   | zero => rfl
   | succ fuel inductionHypothesis =>
     by_cases finished : state.divisor = 0
-    · simp only [activeRun, if_pos finished]
-    · rw [activeRun, if_neg finished]
+    · simp only [activeRun, ite_eq_left finished]
+    · rw [activeRun, ite_eq_right finished]
       exact (inductionHypothesis (IterationState.step state)).trans (IterationState.step_gcd state)
 
 /-- The squared local factors telescope along every fully completed active trajectory. -/
@@ -83,18 +83,18 @@ lemma square_bound : ∀ (fuel : Nat) (state : IterationState),
     simp only [weight, activeRun, Nat.pow_zero, Nat.one_mul, le_refl]
   · intro state ordered finished
     by_cases done : state.divisor = 0
-    · simp only [weight, activeRun, if_pos done, Nat.pow_zero, Nat.one_mul, le_refl]
+    · simp only [weight, activeRun, ite_eq_left done, Nat.pow_zero, Nat.one_mul, le_refl]
     · have nextDone : (IterationState.step state).divisor = 0 := by
-        simpa only [activeRun, if_neg done] using finished
-      simpa only [weight, activeRun, if_neg done, Nat.add_zero] using
+        simpa only [activeRun, ite_eq_right done] using finished
+      simpa only [weight, activeRun, ite_eq_right done, Nat.add_zero] using
         QuotientPotential.terminal_step_square state ordered (Nat.pos_of_ne_zero done) nextDone
   · intro fuel inductionHypothesis _ state ordered finished
     by_cases done : state.divisor = 0
-    · simp only [weight, activeRun, if_pos done, Nat.pow_zero, Nat.one_mul, le_refl]
+    · simp only [weight, activeRun, ite_eq_left done, Nat.pow_zero, Nat.one_mul, le_refl]
     · have active := Nat.pos_of_ne_zero done
       by_cases nextDone : (IterationState.step state).divisor = 0
-      · rw [weight, if_neg done, weight_finished _ _ nextDone, Nat.add_zero,
-          activeRun, if_neg done, activeRun_finished _ _ nextDone]
+      · rw [weight, ite_eq_right done, weight_finished _ _ nextDone, Nat.add_zero,
+          activeRun, ite_eq_right done, activeRun_finished _ _ nextDone]
         exact QuotientPotential.terminal_step_square state ordered active nextDone
       · have nextActive := Nat.pos_of_ne_zero nextDone
         have twiceOrdered : (IterationState.step (IterationState.step state)).divisor <
@@ -102,7 +102,7 @@ lemma square_bound : ∀ (fuel : Nat) (state : IterationState),
           IterationState.step_divisor_lt (IterationState.step state) nextActive
         have twiceFinished :
             (activeRun fuel (IterationState.step (IterationState.step state))).divisor = 0 := by
-          simpa only [activeRun, if_neg done, if_neg nextDone] using finished
+          simpa only [activeRun, ite_eq_right done, ite_eq_right nextDone] using finished
         have remainingBound := inductionHypothesis
           (IterationState.step (IterationState.step state)) twiceOrdered twiceFinished
         calc
@@ -110,7 +110,7 @@ lemma square_bound : ∀ (fuel : Nat) (state : IterationState),
               (2 ^ weight fuel (IterationState.step (IterationState.step state)) *
                 (activeRun fuel
                   (IterationState.step (IterationState.step state))).remainder ^ 2) := by
-            simp only [weight, activeRun, if_neg done, if_neg nextDone, Nat.pow_add]
+            simp only [weight, activeRun, ite_eq_right done, ite_eq_right nextDone, Nat.pow_add]
             ring
           _ ≤ 2 ^ (state.quotient.size + (IterationState.step state).quotient.size) *
               (IterationState.step (IterationState.step state)).remainder ^ 2 :=
@@ -125,8 +125,8 @@ lemma linear_bound (fuel : Nat) (state : IterationState) :
   | zero => simp only [weight, activeRun, Nat.pow_zero, Nat.one_mul, le_refl]
   | succ fuel inductionHypothesis =>
     by_cases done : state.divisor = 0
-    · simp only [weight, activeRun, if_pos done, Nat.pow_zero, Nat.one_mul, le_refl]
-    · rw [weight, if_neg done, activeRun, if_neg done]
+    · simp only [weight, activeRun, ite_eq_left done, Nat.pow_zero, Nat.one_mul, le_refl]
+    · rw [weight, ite_eq_right done, activeRun, ite_eq_right done]
       calc
         _ ≤ 2 ^ state.quotient.size * (IterationState.step state).remainder :=
           (QuotientPotential.step_strict state (Nat.pos_of_ne_zero done)).le
@@ -139,7 +139,7 @@ lemma linear_bound (fuel : Nat) (state : IterationState) :
 /-- A nonempty active prefix retains the strict factor needed for the source lower bound. -/
 lemma linear_strict (fuel : Nat) (state : IterationState) (active : 0 < state.divisor) :
     state.remainder < 2 ^ weight (fuel + 1) state * (activeRun (fuel + 1) state).remainder := by
-  rw [weight, if_neg (Nat.ne_of_gt active), activeRun, if_neg (Nat.ne_of_gt active)]
+  rw [weight, ite_eq_right (Nat.ne_of_gt active), activeRun, ite_eq_right (Nat.ne_of_gt active)]
   calc
     _ < 2 ^ state.quotient.size * (IterationState.step state).remainder :=
       QuotientPotential.step_strict state active

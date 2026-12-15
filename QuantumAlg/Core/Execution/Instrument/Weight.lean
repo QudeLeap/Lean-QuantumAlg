@@ -50,8 +50,8 @@ private lemma retained_trace_sum {Original Outcome Result : Type}
     apply Finset.sum_congr rfl
     intro outcome _
     by_cases selected : record original outcome = result
-    · rw [if_pos selected, if_pos selected]
-    · simp only [if_neg selected, Matrix.mul_zero, Matrix.trace_zero, Complex.zero_re]
+    · rw [ite_eq_left selected, ite_eq_left selected]
+    · simp only [ite_eq_right selected, Matrix.mul_zero, Matrix.trace_zero, Complex.zero_re]
   simp_rw [expanded]
   calc
     _ = ∑ original, ∑ result, ∑ outcome, if record original outcome = result then
@@ -67,7 +67,7 @@ private lemma retained_trace_sum {Original Outcome Result : Type}
       intro original _
       apply Finset.sum_congr rfl
       intro outcome _
-      simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 private lemma trace_sandwich_vector {R : Register} (operator : HilbertOperator R)
     (vector : HilbertVector R) (bounded : ‖vector‖ ≤ 1) :
@@ -139,10 +139,10 @@ lemma instrument_storeEvent_weight
         (referenceLift Reference (actual.operator original.1 outcome)).conjTranspose)).trace.re = _
   unfold recordEventEffect
   by_cases selected : event (actual.record original.1 outcome).1 = true
-  · rw [if_pos selected, if_pos selected]
+  · rw [ite_eq_left selected, ite_eq_left selected]
     change ((1 : HilbertOperator (ctx.register.prod Reference)) * _).trace.re = _
     rw [Matrix.one_mul]
-  · rw [if_neg selected, if_neg selected]
+  · rw [ite_eq_right selected, ite_eq_right selected]
     change ((0 : HilbertOperator (ctx.register.prod Reference)) * _).trace.re = _
     rw [Matrix.zero_mul, Matrix.trace_zero, Complex.zero_re]
 
@@ -171,13 +171,13 @@ lemma instrument_storeEvent_subnormalized
   · apply Finset.sum_congr rfl
     intro outcome _
     by_cases selected : event (actual.record original.1 outcome).1 = true
-    · simp only [if_pos selected, ExecutionState.ofValue_block, if_true]
+    · simp only [ite_eq_left selected, ExecutionState.ofValue_block, ite_true]
       exact trace_sandwich_vector _ vector bounded
-    · simp only [if_neg selected]
+    · simp only [ite_eq_right selected]
   · intro other _ different
     apply Finset.sum_eq_zero
     intro outcome _
-    simp only [ExecutionState.ofValue_block, if_neg different, DensityOperator.zero_matrix,
+    simp only [ExecutionState.ofValue_block, ite_eq_right different, DensityOperator.zero_matrix,
       Matrix.mul_zero, Matrix.zero_mul, Matrix.trace_zero, Complex.zero_re, ite_self]
   · simp
 

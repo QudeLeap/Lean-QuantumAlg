@@ -105,8 +105,8 @@ public lemma code_store_entry (I : ECDLPInstance E) (A : Access I)
         apply Finset.sum_congr rfl
         intro original _
         by_cases writes : writtenStore I original left = stored
-        · simp only [writes, if_true, one_mul]
-        · simp only [writes, if_false, zero_mul, mul_zero]
+        · simp only [writes, ite_true, one_mul]
+        · simp only [writes, ite_false, zero_mul, mul_zero]
   · rfl
 
 end

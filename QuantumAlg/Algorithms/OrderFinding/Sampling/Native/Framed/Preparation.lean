@@ -69,11 +69,11 @@ lemma preparedZero_vector (t width : Nat) :
   · subst basis
     have selected : binary.symm 0 =
         (Sampling.Native.runtimeLayout t width).zeroLabel := same.mpr rfl
-    simp only [selected, if_true]
+    simp only [selected, ite_true]
   · have rejected : binary.symm basis ≠
         (Sampling.Native.runtimeLayout t width).zeroLabel :=
       fun selected => value (same.mp selected)
-    simp only [rejected, value, if_false]
+    simp only [rejected, value, ite_false]
 
 end
 

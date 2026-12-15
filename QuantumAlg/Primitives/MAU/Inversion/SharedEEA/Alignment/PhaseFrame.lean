@@ -6,8 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Phase.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Alignment.BlockLaws
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Macro.Boundary
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Remainder.Phase.Frame
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Alignment.Window
 

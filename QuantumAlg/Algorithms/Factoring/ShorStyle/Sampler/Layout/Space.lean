@@ -63,7 +63,8 @@ lemma samplerLayout_stage_resident_le (ctx : RuntimeCtx kind) (width : Nat)
     intro axis
     cases axis <;>
       simp [context, availableCtx, selectedCtx, acceptedCtx, eligibleCtx, belowCtx,
-        positiveCtx, extendedCtx, candidateCtx, gcdCtx, modulusCtx, SpacePool.ofShape] <;> omega
+        positiveCtx, extendedCtx, candidateCtx, gcdCtx, modulusCtx, SpacePool.ofShape]
+  all_goals omega
 
 /-- Every actual partial allocation fits the complete layout's auxiliary space. -/
 lemma samplerLayout_stage_auxiliary_le (ctx : RuntimeCtx kind) (width : Nat)
@@ -75,6 +76,7 @@ lemma samplerLayout_stage_auxiliary_le (ctx : RuntimeCtx kind) (width : Nat)
     intro axis
     cases axis <;>
       simp [context, availableCtx, selectedCtx, acceptedCtx, eligibleCtx, belowCtx,
-        positiveCtx, extendedCtx, candidateCtx, gcdCtx, modulusCtx, SpacePool.ofShape] <;> omega
+        positiveCtx, extendedCtx, candidateCtx, gcdCtx, modulusCtx, SpacePool.ofShape]
+  all_goals omega
 
 end QuantumAlg.Factoring.ShorStyle.Canonical.Sampler.Layout

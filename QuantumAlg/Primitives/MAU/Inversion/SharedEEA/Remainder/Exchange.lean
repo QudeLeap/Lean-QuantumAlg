@@ -103,8 +103,8 @@ private lemma selected_source (width : Nat) (state : Registers width)
     SelectionSchedule.sourceStep width state = SelectionSwap.exchange width
       ⟨state.coefficientLength.toNat + state.quotientLength.toNat + 1, within⟩ state := by
   unfold SelectionSchedule.sourceStep
-  simp only [first, Bool.false_eq_true, if_false, dif_pos within, SelectionKey.phaseSelected,
-    second, Bool.false_xor, if_true]
+  simp only [first, Bool.false_eq_true, ite_false, dite_eq_left within, SelectionKey.phaseSelected,
+    second, Bool.false_xor, ite_true]
 
 /-- The real selector and length increment write incoming Sign at the actual source position. -/
 lemma source_word (width : Nat) (state : Registers width)

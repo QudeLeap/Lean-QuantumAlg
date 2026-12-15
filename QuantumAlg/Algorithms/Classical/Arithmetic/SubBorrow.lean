@@ -6,12 +6,13 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Core.Algorithm
-public import QuantumAlg.Components.Classical.Model.BitWord.Execution
+public import QuantumAlg.Algorithms.Classical.Arithmetic.SubBorrow.Program
+import all QuantumAlg.Algorithms.Classical.Arithmetic.SubBorrow.Program
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Execution.Circuit.Restoration
+import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Algorithm.RelationalLaws
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
@@ -44,62 +45,6 @@ noncomputable section
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
-/-- Two unsigned words of the same declared width. -/
-public abbrev inputShape (width : Nat) : CShape :=
-  .product (.unsignedWord width) (.unsignedWord width)
-
-/-- The wrapped low word and the borrow out; there is no input borrow. -/
-public abbrev outputShape (width : Nat) : CShape :=
-  .product (.unsignedWord width) .bit
-
-/-- The actual borrowed input is stored under key zero. -/
-@[reducible] public def inputContext (width : Nat) : RuntimeCtx .classical :=
-  RuntimeCtx.empty.addBorrowedInput ⟨0⟩ (inputShape width) (by decide)
-
-private lemma resultFresh (width : Nat) :
-    (⟨1⟩ : StorageKey) ∉ (inputContext width).keys := by
-  change (⟨1⟩ : StorageKey) ∉ [⟨0⟩]
-  decide
-
-/-- The complete final context retains the input and the allocated result. -/
-@[reducible] public def outputContext (width : Nat) : RuntimeCtx .classical :=
-  (inputContext width).addRetained ⟨1⟩ (outputShape width) (resultFresh width)
-
-/-- Read both actual input words without materializing another cell. -/
-public def inputRef (width : Nat) : CInputRef (inputContext width) (inputShape width) :=
-  .storage (CStorageRef.borrowedInputHead RuntimeCtx.empty ⟨0⟩ (inputShape width) (by decide))
-
-private def resultWrite (width : Nat) :
-    CWriteRef (outputContext width) (outputShape width) :=
-  CWriteRef.retainedHead (inputContext width) ⟨1⟩ (outputShape width) (resultFresh width)
-
-private def resultRead (width : Nat) :
-    CInputRef (outputContext width) (outputShape width) :=
-  .storage (resultWrite width).toCStorageRef
-
-private def subBorrowOp (width : Nat) :
-    ClassicalOp (inputShape width) (outputShape width)
-      (outputContext width) (outputContext width) :=
-  .subBorrow width (outputContext width)
-    ((inputRef width).underRetained ⟨1⟩ (outputShape width) (resultFresh width))
-    (resultWrite width)
-
-private def code (width : Nat) :
-    Circuit (.classical BitWord.model .empty)
-      (inputContext width) (outputContext width) :=
-  .seq (.retain (model := .classical BitWord.model .empty)
-    (inputContext width) ⟨1⟩ (outputShape width) (resultFresh width))
-    (BitWord.instruction (execution := .classical BitWord.model .empty)
-      (subBorrowOp width))
-
-/-- Exact wrapped-difference reconstruction and borrow-out for the initial operands. -/
-@[expose] public def accepts (width : Nat) (store : Execution.Store (inputContext width))
-    (output : (outputShape width).Value) : Prop :=
-  let input := store.read (inputRef width)
-  input.first.toNat + output.second.toBool.toNat * 2 ^ width =
-      input.second.toNat + output.first.toNat ∧
-    output.second.toBool = decide (input.first.toNat < input.second.toNat)
-
 /-- Independent subtraction-with-borrow specification.
 
 **Input.** Two unsigned `width`-bit words, with no input borrow. All intrinsic
@@ -124,19 +69,11 @@ classical instruction bound does not describe the paper's quantum gate count.
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => []
   resources :=
-    { events := ResourcePool.singleton (model := .classical BitWord.model .empty)
-        (.classicalOperation (.subBorrow width))
-      resident := fun .classicalBits => 3 * width + 1
-      auxiliary := fun .classicalBits => width + 1 }
+    { events := ResourcePool.singleton (.classicalOperation (.subBorrow width))
+      resident := SpacePool.ofCounts [(.classicalBits, 3 * width + 1)]
+      auxiliary := SpacePool.ofCounts [(.classicalBits, width + 1)]
+      codeSize := 3 }
   quantumTimeLimit := 0
-
-/-- Allocate the result, subtract the actual operands, and list every live key. -/
-public def algorithm (width : Nat) :
-    Algorithm (.classical BitWord.model .empty) (inputContext width) (outputContext width)
-      (outputShape width) where
-  run :=
-    { code := code width
-      output := Output.all (outputContext width) (.read (resultRead width)) }
 
 private def finalStore (width : Nat) (store : Execution.Store (inputContext width)) :
     Execution.Store (outputContext width) :=
@@ -190,7 +127,7 @@ private lemma actual_events (width : Nat) (path : (code width).Path) :
 
 private lemma actual_resident (width : Nat) (path : (code width).Path) :
     (code width).peakResidentSpace path ≤
-      (fun .classicalBits => 3 * width + 1 : SpacePool .classical) := by
+      (SpacePool.ofCounts [(.classicalBits, 3 * width + 1)] : SpacePool .classical) := by
   intro axis
   cases axis
   change Nat.max (width + width)
@@ -201,7 +138,7 @@ private lemma actual_resident (width : Nat) (path : (code width).Path) :
 
 private lemma actual_auxiliary (width : Nat) (path : (code width).Path) :
     (code width).peakAuxiliarySpace path ≤
-      (fun .classicalBits => width + 1 : SpacePool .classical) := by
+      (SpacePool.ofCounts [(.classicalBits, width + 1)] : SpacePool .classical) := by
   intro axis
   cases axis
   change Nat.max 0 (Nat.max (width + 1) (Nat.max (width + 1) 0)) ≤ width + 1
@@ -266,7 +203,7 @@ private lemma restores_borrowed (width : Nat)
     (code width) environment (by rfl) reference state
 
 /-- The concrete native subtraction run solves the independent arithmetic and storage contract. -/
-public theorem main (width : Nat) :
+@[entrypoint] public theorem main (width : Nat) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate (problem width) := by
   refine ⟨algorithm width, ?_⟩
   constructor
@@ -284,6 +221,8 @@ public theorem main (width : Nat) :
     exact actual_auxiliary width path
   · intro _environment _witness _Reference _input _valid _initialization _path _supported
     exact le_of_eq (Circuit.quantumTime_classicalModel _ _)
+  · change (code width).size ≤ 3
+    exact Nat.le_refl 3
 
 end
 

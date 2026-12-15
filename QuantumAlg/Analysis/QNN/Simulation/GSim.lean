@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 public import Mathlib.Analysis.Normed.Algebra.Exponential
-import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import QuantumAlg.Analysis.QNN.Interface.CasimirInvariant
 import all QuantumAlg.Analysis.QNN.Interface.CasimirInvariant
@@ -17,7 +16,7 @@ public import QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Algebras.SimpleDLA
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Analysis.Matrix.Normed
@@ -573,7 +572,7 @@ lemma gsimHeisenbergStep_coords (b : DLAHermBasis gens)
     simp [Matrix.mulVec, dotProduct, gsimCoords, hsInner]
   · intro x _ hx
     have horth : hsInner (b.B i) (b.B x) = 0 := by
-      simpa [if_neg (Ne.symm hx)] using b.ortho i x
+      simpa [ite_eq_right (Ne.symm hx)] using b.ortho i x
     rw [horth, mul_zero]
   · intro hi
     exact False.elim (hi (Finset.mem_univ i))

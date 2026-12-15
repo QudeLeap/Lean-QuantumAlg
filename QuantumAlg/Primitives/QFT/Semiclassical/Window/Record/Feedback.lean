@@ -116,7 +116,7 @@ private def selectedStoreRecord (ports : Ports ctx totalBits active)
     (store : Store ctx) (_outcome : Unit) :
     Store ctx × (selected (oracles := .empty) (operations := operations)
       (services := services) ports previous current).Path :=
-  (store, ⟨store.read (.storage (ports.results previous).toCStorageRef), ()⟩)
+  (store, selectedStoredPath ports previous current store)
 
 /-- The real guarded branch keeps exactly the stored value it actually reads. -/
 def oneStoreRecord (ports : Ports ctx totalBits active)
@@ -161,9 +161,7 @@ private lemma selected_record_matrix (ports : Ports ctx totalBits active)
                 environment.quantum) (1 : UnitaryOperator Reference) :
                   HilbertOperator (ctx.register.prod Reference)).conjTranspose
         else 0 := by
-  dsimp only [selected, Circuit.Path] at result
-  unfold selected
-  rw [Circuit.selectedUnitary_execute, ExecutionState.mapClassical_block_matrix]
+  rw [selected_execute, ExecutionState.mapClassical_block_matrix]
   simp only [Fintype.sum_unique, ExecutionState.applyUnitary_block,
     DensityOperator.applyUnitary_matrix]
   apply Finset.sum_congr rfl
@@ -197,7 +195,7 @@ private lemma identity_record_matrix
       exact different (Prod.ext (congrArg (fun entry => entry.1) same)
         (Prod.ext (congrArg (fun entry => entry.2.1) same)
           (congrArg (fun entry => entry.2.2.1) same)))
-    exact if_neg excluded
+    exact ite_eq_right excluded
   · intro absent
     exact False.elim (absent (Finset.mem_univ _))
 
@@ -238,11 +236,11 @@ lemma one_record_matrix (ports : Ports ctx totalBits active)
       intro original _
       apply Finset.sum_congr rfl
       intro outcome _
-      simp only [oneOperator, if_pos prior])
+      simp only [oneOperator, ite_eq_left prior])
     (by
       intro prior reference history _ input selectedResult
       refine (identity_record_matrix environment reference input selectedResult).trans ?_
-      simp only [Fintype.sum_unique, oneOperator, if_neg prior,
+      simp only [Fintype.sum_unique, oneOperator, ite_eq_right prior,
         Execution.Instrument.retainedRecord,
         Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
       apply Finset.sum_congr rfl

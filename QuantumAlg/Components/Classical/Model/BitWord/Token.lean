@@ -42,6 +42,8 @@ public inductive Token : CShape → CShape → Type where
   | divRem (numeratorWidth divisorWidth : Nat) :
       Token (.product (.unsignedWord numeratorWidth) (.unsignedWord divisorWidth))
         (.product (.unsignedWord numeratorWidth) (.unsignedWord divisorWidth))
+  /-- Copy a binary outcome into an existing cell of the same shape. -/
+  | copyBinaryOutcome : Token (.finite 2) (.finite 2)
   | packFiniteBits (count : Nat) : Token (.fixedVector count (.finite 2)) (.bits count)
   | packProduct (left right : CShape) : Token (.product left right) (.product left right)
   | packBoundedSignedWord (width : Nat) : Token (.unsignedWord width) (.boundedSignedWord width)
@@ -81,6 +83,7 @@ public def coordinate {input output : CShape} : Token input output → Resource.
   | .subBorrow width => .subBorrow width
   | .mulFull leftWidth rightWidth => .mulFull leftWidth rightWidth
   | .divRem numeratorWidth divisorWidth => .divRem numeratorWidth divisorWidth
+  | .copyBinaryOutcome => .bit .copy
   | .packFiniteBits count => .nominalEncoding (.packFiniteBits count)
   | .packProduct left right => .nominalEncoding (.packProduct left.bitWidth right.bitWidth)
   | .packBoundedSignedWord width => .nominalEncoding (.packBoundedSignedWord width)

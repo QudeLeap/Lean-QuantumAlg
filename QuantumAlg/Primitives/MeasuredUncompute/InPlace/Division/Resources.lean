@@ -233,8 +233,7 @@ private lemma correction_depth (width : Nat) (modulus : Fin (2 ^ width + 1))
     (path : (NumeratorCorrection.code width modulus).Path) :
     (NumeratorCorrection.code width modulus).depth (fun _ => 1) path ≤
       (NativeProductCorrection.nativeBudget width).card :=
-  (native_depth width (NumeratorCorrection.member width modulus path.1) path.2).trans
-      (Multiset.card_le_card (NumeratorCorrection.code_budget width modulus path))
+  NumeratorCorrection.code_depth width modulus path
 
 private lemma body_depth (modulus : Nat) (prime : Nat.Prime modulus)
     (path : (body modulus prime).Path) :
@@ -313,8 +312,10 @@ private lemma body_visited (modulus : Nat) (prime : Nat.Prime modulus)
     frame = NumeratorMeasurement.context modulus.size := by
   change frame ∈ [_] ++ ([_] ++
     ((NumeratorReset.code modulus.size).visitedContexts path.2.2.1 ++
-      ([_] ++ ([_] ++ [_])))) at present
-  rw [NumeratorReset.visited] at present
+      ([_] ++ ((NumeratorCorrection.code modulus.size
+        (InPlaceArithmetic.modulusWord modulus)).visitedContexts path.2.2.2.2.1 ++
+        [_])))) at present
+  rw [NumeratorReset.visited, NumeratorCorrection.code_visitedContexts] at present
   simpa using present
 
 private lemma after_le_resident (width : Nat) :

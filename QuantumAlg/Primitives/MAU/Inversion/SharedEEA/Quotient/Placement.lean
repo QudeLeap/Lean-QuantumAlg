@@ -127,7 +127,7 @@ lemma physical_fixed (width wire : Nat)
       wire < 2 * (width + 3) + 4 * width.size)) :
     physicalEquiv width wire = wire := by
   change physicalMap width wire = wire
-  simp only [physicalMap, if_neg outsideQuotient, if_neg outsideShift]
+  simp only [physicalMap, ite_eq_right outsideQuotient, ite_eq_right outsideShift]
 
 /-- The entire original dirty Work1 keeps its physical positions. -/
 lemma physical_firstWord (width : Nat) (index : Fin (width + 3)) :
@@ -257,7 +257,7 @@ lemma placement_grouping (width : Nat) (state : Registers width) :
     rw [shiftBit_get, quotientLengthBit_get] at actual
     exact actual
   · have actual := fixed_read width state (phase1Bit width)
-      (physical_control_region width _ (by rw [phase1Bit_wire]; try omega))
+      (physical_control_region width _ (by rw [phase1Bit_wire]))
     rw [phase1Bit_get, phase1Bit_get] at actual
     exact actual
   · have actual := fixed_read width state (phase2Bit width)

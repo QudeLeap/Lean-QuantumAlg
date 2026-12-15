@@ -29,16 +29,10 @@ noncomputable section
 variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {rowCount width : Nat}
 
-/-- The original success-controlled stages share the same literal false identity arm. -/
-private def successChoice (body : Circuit model ctx ctx) :
-    CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .id ctx
-  | .bit true => body
-
 /-- Each original conditional reads the current actual success cell before selecting its body. -/
 private def whenSuccessful (success : CWriteRef ctx .bit) (body : Circuit model ctx ctx) :
     Circuit model ctx ctx :=
-  .branch (.storage success.toCStorageRef) (successChoice body)
+  .ifBit (.storage success.toCStorageRef) body (.id ctx)
 
 /-- The original pivot-mask complement retains its actual fixed machine width. -/
 def complementPivotMaskOp (columns : CWriteRef ctx (.unsignedWord width)) :

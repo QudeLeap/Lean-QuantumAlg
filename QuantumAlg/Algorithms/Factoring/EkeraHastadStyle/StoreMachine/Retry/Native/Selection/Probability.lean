@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Decode
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Decode
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
 public import QuantumAlg.Core.Algorithm.ClassicalOp
 
@@ -68,11 +70,6 @@ lemma batch_outputValue_none_atCount {N sampleCount : Nat} (specification : Inpu
     (LatticeBatchRecoveryOutput.outputValue (N := N)) none CShape.Value.optionNone
   intro value
   cases value <;> simp [LatticeBatchRecoveryOutput.outputValue]
-
-/-- Read the natural payload of the actual nominal optional word as a mathematical observation. -/
-public def decodeFactor {N : Nat} : (LatticeBatchRecoveryOutput.OutputShape N).Value → Option Nat
-  | .optionNone => none
-  | .optionSome word => some word.toNat
 
 private lemma decodedDistribution_none {N : Nat}
     (distribution : PMF (LatticeBatchRecoveryOutput.OutputShape N).Value) :

@@ -53,9 +53,9 @@ lemma rawSignedSignMagnitude {width : Nat} (widthPositive : 0 < width)
         _ = -(rawMagnitude raw : Int) := by
           rw [SignedWord.RoundedDiv.decodeRawSignedWord_eq_signedMagnitude widthPositive raw,
             negative]
-          simp only [if_pos True.intro]
+          simp only [ite_eq_left True.intro]
     have magnitudePositive : 0 < rawMagnitude raw := by
-      simpa only [rawMagnitude, CShape.wordModulus, negative, if_true] using
+      simpa only [rawMagnitude, CShape.wordModulus, negative, ite_true] using
         (Nat.sub_pos_of_lt raw.toNat_lt)
     have magnitudePositiveInt : (0 : Int) < (rawMagnitude raw : Int) := by
       exact_mod_cast magnitudePositive
@@ -78,7 +78,7 @@ lemma rawSignedSignMagnitude {width : Nat} (widthPositive : 0 < width)
         _ = (rawMagnitude raw : Int) := by
           rw [SignedWord.RoundedDiv.decodeRawSignedWord_eq_signedMagnitude widthPositive raw,
             nonnegative]
-          simp only [Bool.false_eq_true, if_false]
+          simp only [Bool.false_eq_true, ite_false]
     have valueNonnegative : 0 ≤ value := by
       rw [valueEq]
       exact Int.natCast_nonneg _

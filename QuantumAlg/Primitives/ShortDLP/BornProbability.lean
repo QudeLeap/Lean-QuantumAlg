@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import QuantumAlg.Init
 import all QuantumAlg.Util.PMF
 import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
@@ -725,7 +726,7 @@ lemma firstRegisterBornPMF_eq_uniform
     (htarget : x = g ^ secret)
     (horder : oracleFiberSpan params secret ≤ orderOf g) :
     firstRegisterBornPMF encoding g x =
-      PMF.uniformOfFintype (Fin (2 ^ firstBits params)) := by
+      finiteUniformPMF (Fin (2 ^ firstBits params)) := by
   classical
   apply PMF.ext
   intro j
@@ -751,7 +752,7 @@ lemma firstRegisterBornPMF_eq_uniform
   rw [hmarginal,
     sum_pairBornProbability_fixedFirst_eq
       encoding g x secret j htarget horder]
-  simp [PMF.uniformOfFintype_apply, ENNReal.ofReal_inv_of_pos]
+  simp [finiteUniformPMF_apply, ENNReal.ofReal_inv_of_pos]
 
 /-! ## Actual narrow-good and tau-good event masses -/
 
@@ -870,11 +871,11 @@ lemma tauGoodBornMass_eq_pairSum
   intro leftRight _hleftRight
   by_cases hgood :
       TauGoodPair params secret τ (prodEquiv.symm leftRight)
-  · rw [if_pos hgood, if_pos hgood]
+  · rw [ite_eq_left hgood, ite_eq_left hgood]
     simpa only [Equiv.apply_symm_apply] using
       shortDLPBornOutcomeProbability_eq_pairBornProbability encoding g x
         (prodEquiv.symm leftRight)
-  · rw [if_neg hgood, if_neg hgood]
+  · rw [ite_eq_right hgood, ite_eq_right hgood]
 
 /-- Reindex the actual bad-event mass as the nested sum over the bad
 second-register outcomes for every first-register outcome. -/

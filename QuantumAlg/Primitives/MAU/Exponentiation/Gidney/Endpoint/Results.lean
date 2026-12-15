@@ -174,18 +174,15 @@ public lemma gidneyExponentiation_stateRequirement_count (exponentWidth width : 
 public lemma gidneyExponentiation_resident_budget (exponentWidth width : Nat)
     (modulus : Fin (2 ^ width + 1)) (positive : 0 < modulus.val) (base : (ZMod modulus.val)ˣ) :
     (problem exponentWidth width modulus positive base).resources.resident =
-      space (exponentWidth + 3 * width) := (rfl)
+      space (exponentWidth + 3 * width) := literal_space _
 
 /-- The supplied exponent and target are excluded from auxiliary space; only
 the two internally prepared words are charged. -/
 public lemma gidneyExponentiation_auxiliary_budget (exponentWidth width : Nat)
     (modulus : Fin (2 ^ width + 1)) (positive : 0 < modulus.val) (base : (ZMod modulus.val)ˣ) :
     (problem exponentWidth width modulus positive base).resources.auxiliary =
-      space (2 * width) := (rfl)
+      space (2 * width) := literal_space _
 
-set_option maxHeartbeats 800000 in
--- The endpoint proof expands both the native execution trace and the borrowed-register
--- observation; the larger budget is confined to this theorem.
 /-- Actual preparation and XOR exponentiation satisfy the complete independent native problem. -/
 public lemma gidneyExponentiation_solves
     (exponentWidth width : Nat) (modulus : Fin (2 ^ width + 1))

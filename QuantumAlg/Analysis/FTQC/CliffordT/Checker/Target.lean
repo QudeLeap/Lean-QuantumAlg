@@ -63,7 +63,7 @@ lemma target_cos_bounds (j : ℕ) :
   by_cases h1 : j = 1
   · subst j
     norm_num [cosLower, cosUpper, halfAngle, show (2 : ℝ) * Real.pi / 4 = Real.pi / 2 by ring]
-  simp only [cosLower, cosUpper, if_neg h0, if_neg h1, halfAngle]
+  simp only [cosLower, cosUpper, ite_eq_right h0, ite_eq_right h1, halfAngle]
   constructor
   · apply le_trans _ (TrigEnclosure.cosLo_le_cos (j + 1) 20 (by omega))
     exact_mod_cast RationalBounds.roundDown_le (TrigEnclosure.cosLo (j + 1) 20)
@@ -79,7 +79,7 @@ lemma target_sin_bounds (j : ℕ) :
   by_cases h1 : j = 1
   · subst j
     norm_num [sinLower, sinUpper, halfAngle, show (2 : ℝ) * Real.pi / 4 = Real.pi / 2 by ring]
-  simp only [sinLower, sinUpper, if_neg h0, if_neg h1, halfAngle]
+  simp only [sinLower, sinUpper, ite_eq_right h0, ite_eq_right h1, halfAngle]
   constructor
   · apply le_trans _ (TrigEnclosure.sinLo_le_sin (j + 1) 20 (by omega))
     exact_mod_cast RationalBounds.roundDown_le (TrigEnclosure.sinLo (j + 1) 20)

@@ -85,10 +85,10 @@ public lemma singleQubitAt_last_matrix_entry (oracles : OracleModel) (width : Na
     (Fin.last width) rfl row column environment).trans ?_
   by_cases same : (fun index : Fin width => row index.castSucc) =
       (fun index : Fin width => column index.castSucc)
-  · rw [if_pos ((final_complement width operator row column).mpr same), if_pos same]
+  · rw [ite_eq_left ((final_complement width operator row column).mpr same), ite_eq_left same]
     rfl
-  · rw [if_neg (fun equal => same ((final_complement width operator row column).mp equal)),
-      if_neg same]
+  · rw [ite_eq_right (fun equal => same ((final_complement width operator row column).mp equal)),
+      ite_eq_right same]
     rfl
 
 end

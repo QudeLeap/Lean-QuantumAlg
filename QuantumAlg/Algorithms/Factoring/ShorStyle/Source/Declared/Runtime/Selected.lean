@@ -9,14 +9,14 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Program
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Born
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Query.Record
 
 /-!
 # Full stored-base selection on the declared Shor bank
 
-The selected member acts on each original complete store, hidden state and
-history. Its actual branch path records precisely the stored parameter read.
-The full operator is tensored with identity on every external reference.
+The selected member acts on each complete Store, hidden state and history.
+Its physical path records the selected base, and the complete parameter is
+read from the preserved actual Store.
 -/
 
 namespace QuantumAlg.Factoring.ShorStyle.Canonical.DeclaredSource.Runtime
@@ -32,7 +32,7 @@ variable (base : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 
 variable {environment : (executionModel N).Environment}
 
-/-- The actual stored-value branch preserves the entire old record and reference operator. -/
+/-- The selected physical query preserves the complete input and records its actual base. -/
 lemma selected_execute (parameter : CInputRef base (ParameterShape (modulusBits N)))
     {Reference : Register} {History : Type} [Fintype History]
     (state : State (Storage.context base N) Reference
@@ -43,8 +43,35 @@ lemma selected_execute (parameter : CInputRef base (ParameterShape (modulusBits 
           (entry.1.read (Storage.liftInput base N parameter))).matrix environment.quantum)
         (1 : UnitaryOperator Reference)).mapClassical
           (fun entry => (entry.1, (entry.2.1,
-            (entry.2.2, ⟨entry.1.read (Storage.liftInput base N parameter), ()⟩)))) :=
-  Circuit.selectedUnitary_execute _ _ environment state
+            (entry.2.2, selectedPath base N sameWires parameter entry.1)))) := by
+  let wires := selectedWires base N sameWires
+  let input := selectedInput base N parameter
+  have actual := CapacityQuery.code_record wires (.first input) environment Reference state
+    (fun _ _ => trivial)
+  unfold Circuit.ExecutesStoreUnitaryRecord at actual
+  have operatorLaw : CapacityQuery.operator wires (.first input) environment =
+      fun store => (member N ((Storage.quantumWires base N).trans sameWires)
+        (store.read input)).matrix environment.quantum :=
+    funext (CapacityQuery.original_parameter_operator
+      ((Storage.quantumWires base N).trans sameWires) input environment)
+  rewrite [operatorLaw] at actual
+  exact actual
+
+/-- Read the complete original history label from the unchanged physical query Store. -/
+lemma selected_original_execute (parameter : CInputRef base (ParameterShape (modulusBits N)))
+    {Reference : Register} {History : Type} [Fintype History]
+    (state : State (Storage.context base N) Reference
+      ((executionModel N).HiddenState × History)) :
+    ((selected base N sameWires parameter).execute environment Reference state).mapClassical
+      (CapacityQuery.recordParameter (selectedInput base N parameter)) =
+      (state.applyUnitary fun entry => UnitaryOperator.prodTensor
+        ((member N ((Storage.quantumWires base N).trans sameWires)
+          (entry.1.read (selectedInput base N parameter))).matrix environment.quantum)
+        (1 : UnitaryOperator Reference)).mapClassical
+          (fun entry => (entry.1, (entry.2.1,
+            (entry.2.2, (entry.1.read (selectedInput base N parameter), ()))))) :=
+  CapacityQuery.original_parameter_record ((Storage.quantumWires base N).trans sameWires)
+    (selectedInput base N parameter) environment state
 
 /-- A complete store chooses its own granted member, preserving its full reference matrix. -/
 lemma selected_store_matrix (parameter : CInputRef base (ParameterShape (modulusBits N)))
@@ -59,7 +86,8 @@ lemma selected_store_matrix (parameter : CInputRef base (ParameterShape (modulus
           (original.read (Storage.liftInput base N parameter))).matrix environment.quantum)
         (1 : UnitaryOperator Reference))
         (state.filterClassical (fun entry => entry.1 = original)).quantumMarginal).matrix :=
-  Circuit.selectedUnitary_store_matrix _ _ environment state original
+  CapacityQuery.original_parameter_store_matrix ((Storage.quantumWires base N).trans sameWires)
+    (selectedInput base N parameter) environment state original
 
 /-- Every original complete store has the actual source vector and its own reference block. -/
 lemma selected_seed_entry (parameter : CInputRef base (ParameterShape (modulusBits N)))

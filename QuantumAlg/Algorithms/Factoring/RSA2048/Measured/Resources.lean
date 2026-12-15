@@ -6,10 +6,12 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Coordinates
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Measurements
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Count
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Budget
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.SuffixResources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Gates
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Counts
 import all
@@ -188,14 +190,6 @@ lemma rsaMeasured2048_model_quantumTimeLimit_eq {N : Nat}
     rsaMeasured2048_model_gateCountLimit_eq model, rsaMeasured2048_model_gateCountLimit_eq model]
   norm_num [gateCountBound, quantumTimeBound]
 
-private lemma rsaMeasured2048_classicalWeight_le_card (pool : ResourcePool Model) :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight pool ≤ pool.card := by
-  have bound := Multiset.sum_map_le_sum_map Resource.Event.classicalOperationWeight
-    (fun _ : Resource.Event Model => 1) (s := pool)
-    (fun event _ => by cases event <;> simp [Resource.Event.classicalOperationWeight])
-  simpa only [ResourcePool.weightedCount, Multiset.map_const', Multiset.sum_replicate,
-    Nat.nsmul_eq_mul, Nat.mul_one] using bound
-
 private lemma rsaMeasured2048_round_classicalWeight (m ell width N : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
       (RSA.Measured.Program.roundEventBudget m ell width N) = 1 := by
@@ -218,13 +212,13 @@ private lemma rsaMeasured2048_four_classicalWeight (N : Nat) :
         LatticeFixedBatchRecoveryMachine.eventCountBound
           (modulusBits N) (shortLogBits N) (tradeoffBits N)
           (RSA.ShortLogWidths.coordinateWidth N (shortLogBits N) (tradeoffBits N)) 18) + 1 := by
-  have sourceBound := (rsaMeasured2048_classicalWeight_le_card
+  have sourceBound := (ResourcePool.classical_weight_le_card
     (ShorStyle.Canonical.Sampler.Retained.nativeEnvelope Model N)).trans_eq
       (ShorStyle.Canonical.Sampler.Retained.samplerRetainedEnvelope_card Model N)
   have recoveryBound := LatticeFixedBatchRecoveryMachine.eventEnvelope_classicalWeight_le
     (model := Model) N 18
   unfold LatticePairCandidateRecovery.Width LatticeWideLllMachine.Width at recoveryBound
-  have selectionBound := (rsaMeasured2048_classicalWeight_le_card
+  have selectionBound := (ResourcePool.classical_weight_le_card
     (FirstAccepted.Direct.Optional.Allocation.eventEnvelope Model (modulusBits N) 4)).trans_eq
       (FirstAccepted.Direct.Optional.Allocation.eventEnvelope_card Model (modulusBits N) 4)
   change ResourcePool.weightedCount Resource.Event.classicalOperationWeight

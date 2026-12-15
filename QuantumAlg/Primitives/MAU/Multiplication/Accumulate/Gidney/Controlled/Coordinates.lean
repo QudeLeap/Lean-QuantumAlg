@@ -91,7 +91,7 @@ lemma biFlip_coordinate_bounds (width : Nat) (large : 3 ≤ width)
           4 * tCount (Addition.Gidney.biFlipBodyGates width pivot) := by
     have gateEq : Addition.Gidney.biFlipGates width pivot =
         Addition.Gidney.largeBiFlipGates width large pivot := by
-      rw [Addition.Gidney.biFlipGates, dif_neg (show ¬width ≤ 2 by omega)]
+      rw [Addition.Gidney.biFlipGates, dite_eq_right (show ¬width ≤ 2 by omega)]
     rw [gateEq]
     exact controlRightList_native_counts _ _ _ _ _ _ _
   have body := biFlipBody_bounds width pivot

@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Cycle.InputProtocol
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Endpoint
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Size
 
 /-!
 # All-input exact source law for the actual native finite retry
@@ -32,7 +33,23 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) {N : Nat}
 
-/-- The complete native algorithm's independent finite-count all-input contract. -/
+/-- Native factoring after a fixed number of batches.
+
+**Input.**
+- Any modulus $N > 1$, a count $k$ and a caller with no incoming quantum bank.
+**Output.**
+- Select the first populated result. Accept a divisor strictly between $1$ and $N$.
+  The state requirement covers all wires and the reference for every optional result.
+**Resource budget.**
+- Zero batches allocate only an empty result. For positive counts, event, depth,
+  space and code bounds cover sampling, any bank reuse, recovery and selection.
+**Success.**
+- The exact probability is $1 - q^k$ for the single-batch source failure mass $q$.
+  This identity applies even to keys outside the conditional success estimate.
+**Source.**
+- [EH17, source.tex:878-966] supplies the RSA reduction. The finite native execution
+  proves the failure power and the costs of ordered selection.
+-/
 def problem (input : Input N) (count : Nat) :
     Problem RuntimeRound.model base (context base noQuantum N count)
       (LatticeBatchRecoveryOutput.OutputShape N) where
@@ -45,7 +62,8 @@ def problem (input : Input N) (count : Nat) :
   resources :=
     { events := eventEnvelope N count
       resident := base.residentSpace + additionalSpace N count
-      auxiliary := base.auxiliarySpace + additionalSpace N count }
+      auxiliary := base.auxiliarySpace + additionalSpace N count
+      codeSize := codeSizeLimit N count }
   quantumTimeLimit := depthBound N count
 
 private lemma accepted_iff_populated (input : Input N) (count : Nat)
@@ -129,6 +147,7 @@ lemma solves (input : Input N) (count : Nat) :
     exact run_auxiliary_le base noQuantum input count path
   · intro _environment _witness _Reference _original _valid _initialized path _supported
     exact run_quantumTime_le base noQuantum input count path
+  · exact run_size_le base noQuantum input count
 
 end
 

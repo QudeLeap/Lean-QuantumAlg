@@ -32,7 +32,7 @@ open Execution
 local instance (proposition : Prop) : Decidable proposition := Classical.propDecidable proposition
 
 attribute [local implicit_reducible] Feedback.one Feedback.selected feedbackAt priorFeedback
-  afterHead stage readout inverseCode
+  afterHead stage stageSelected readout inverseCode
 
 variable {ctx : RuntimeCtx .quantum} {totalBits active : Nat}
     {operations : ClassicalOpModel} {services : ClassicalOracleModel}
@@ -157,20 +157,25 @@ lemma feedbackOne_pool_le (ports : Ports ctx totalBits active)
         (.gate .singleQubit) := by
   classical
   by_cases prior : ports.past previous
-  · rw [Feedback.one_of_past ports previous current prior, if_pos prior]
+  · rw [Feedback.one_of_past ports previous current prior, ite_eq_left prior]
     intro path
-    change ResourcePool.ofList
-      ((Feedback.phaseProgram ports previous current path.1).eventTrace operations services) ≤ _
-    rw [Feedback.phaseProgram_eventTrace]
-    split_ifs
-    · simp only [one_nsmul]; exact le_rfl
-    · exact zero_le
+    cases path with
+    | inl equalPath =>
+        change ResourcePool.ofList
+          ((Feedback.phaseProgram ports previous current (.finite 1)).eventTrace
+            operations services) ≤ _
+        simp [Feedback.phaseProgram_eventTrace, CShape.Value.toFin]
+    | inr otherPath =>
+        change ResourcePool.ofList
+          ((Feedback.phaseProgram ports previous current (.finite 0)).eventTrace
+            operations services) ≤ _
+        simp [Feedback.phaseProgram_eventTrace, CShape.Value.toFin]
   · have skipped : Feedback.one (operations := operations) (services := services)
         ports previous current = Circuit.id
           (model := .quantum AlgorithmGate.model .empty operations services)
           (allowAllocation := false) ctx := by
-      rw [Feedback.one, if_neg prior]
-    rw [skipped, if_neg prior]
+      rw [Feedback.one, ite_eq_right prior]
+    rw [skipped, ite_eq_right prior]
     intro path
     exact le_rfl
 
@@ -248,27 +253,30 @@ lemma stage_pool_le (ports : Ports ctx totalBits (active + 1))
           (model := .quantum AlgorithmGate.model .empty operations services)
           (.measurement (2 : ℕ+)) := by
   have correction := afterHead_pool_le (operations := operations) (services := services)
-    ports path.2.2.1
+    ports (stageSelected ports path)
   have measured : ResourcePool.singleton
       (model := .quantum AlgorithmGate.model .empty operations services)
       (.measurement (ctx.quantumLayout.wire (ports.wires 0)).dimension) =
         ResourcePool.singleton
           (model := .quantum AlgorithmGate.model .empty operations services)
           (.measurement (2 : ℕ+)) := by rw [ports.qubits 0]
+  unfold Circuit.resourcePool
+  rw [stage_eventTrace]
   change ResourcePool.ofList
       ((Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp (ports.wires 0)
         (ports.qubits 0)).eventTrace operations services) +
     (ResourcePool.singleton
       (model := .quantum AlgorithmGate.model .empty operations services)
       (.measurement (ctx.quantumLayout.wire (ports.wires 0)).dimension) +
-      ResourcePool.ofList ((afterHead ports path.2.2.1).eventTrace operations services)) ≤ _
+      ResourcePool.ofList ((afterHead ports (stageSelected ports path)).eventTrace
+          operations services)) ≤ _
   rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost _ operations services,
     UnitaryCircuit.ofList_eventTrace_eq_eventCost _ operations services, measured]
   change ResourcePool.singleton
       (model := .quantum AlgorithmGate.model .empty operations services) (.gate .singleQubit) +
     (ResourcePool.singleton
       (model := .quantum AlgorithmGate.model .empty operations services) (.measurement (2 : ℕ+)) +
-        (afterHead ports path.2.2.1).eventCost operations services) ≤ _
+        (afterHead ports (stageSelected ports path)).eventCost operations services) ≤ _
   refine (add_le_add (le_refl (ResourcePool.singleton
     (model := .quantum AlgorithmGate.model .empty operations services) (.gate .singleQubit)))
     (add_le_add (le_refl (ResourcePool.singleton
@@ -359,6 +367,8 @@ private lemma stage_measurement_count (ports : Ports ctx totalBits (active + 1))
         (.measurement (ctx.quantumLayout.wire (ports.wires 0)).dimension)) = 1 := by
     rw [ports.qubits 0]
     simp only [ResourcePool.count_singleton, ↓reduceIte]
+  unfold Circuit.resourcePool
+  rw [stage_eventTrace]
   change ResourcePool.count
     (model := .quantum AlgorithmGate.model .empty operations services) (.measurement (2 : ℕ+))
       (ResourcePool.ofList ((Gate.singleQubitAt ctx.quantumLayout .empty Gate.HOp
@@ -366,7 +376,8 @@ private lemma stage_measurement_count (ports : Ports ctx totalBits (active + 1))
       (ResourcePool.singleton
         (model := .quantum AlgorithmGate.model .empty operations services)
         (.measurement (ctx.quantumLayout.wire (ports.wires 0)).dimension) +
-        ResourcePool.ofList ((afterHead ports path.2.2.1).eventTrace operations services))) = 1
+        ResourcePool.ofList ((afterHead ports (stageSelected ports path)).eventTrace
+          operations services))) = 1
   rw [ResourcePool.count_add, ResourcePool.count_add]
   rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost _ operations services,
     UnitaryCircuit.ofList_eventTrace_eq_eventCost _ operations services,

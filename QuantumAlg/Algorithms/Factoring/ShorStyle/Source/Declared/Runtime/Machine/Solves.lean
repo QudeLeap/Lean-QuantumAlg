@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Protocol
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Solves
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
@@ -79,6 +80,7 @@ lemma shorDeclared_machine_solves (base : RuntimeCtx .quantum)
   · intro _actual _model _Reference _original _valid _admitted path _supported
     exact code_depth_le base noQuantum N input
       (retryCount N budget) Resource.Event.quantumDuration path
+  · exact code_size_le base noQuantum N input (retryCount N budget)
 
 end
 

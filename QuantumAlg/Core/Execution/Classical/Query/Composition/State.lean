@@ -46,11 +46,11 @@ private lemma kernelChoice_mapOutcome {C A B : Type}
     apply Finset.sum_congr rfl
     intro outcome _
     by_cases same : result = update value outcome
-    · simp only [same, if_true, kernelChoice_block_matrix]
-    · simp only [same, if_false, ENNReal.toReal_zero, zero_smul,
+    · simp only [same, ite_true, kernelChoice_block_matrix]
+    · simp only [same, ite_false, ENNReal.toReal_zero, zero_smul,
         Prod.mk.injEq, true_and, Ne.symm same]
   · intro other _ different
-    simp only [Prod.mk.injEq, different, false_and, if_false, Finset.sum_const_zero]
+    simp only [Prod.mk.injEq, different, false_and, ite_false, Finset.sum_const_zero]
   · intro absent
     exact (absent (Finset.mem_univ value)).elim
 

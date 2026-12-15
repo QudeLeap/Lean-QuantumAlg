@@ -23,6 +23,11 @@ import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Semantics
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
+public import QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint.Execution
+import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint.Execution
+import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint.NativeSize
+import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
+import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-!
 # Complete three-word native variable modular multiplication
@@ -40,55 +45,6 @@ noncomputable section
 open Execution.OwnedQubits
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
-
-private lemma supplied_wires (width : Nat) :
-    (QubitLayout.canonical (encoding width).width).toQuantum.wires =
-      (context (3 * width)).quantumLayout.wires := by
-  rw [(variableGidney_interface width).1]
-  exact Execution.OwnedQubits.canonical_wires (3 * width)
-
-private def nativeOperator (width : Nat) (modulus : Fin (2 ^ width + 1)) :
-    UnitaryOperator (context (3 * width)).register :=
-  UnitaryOperator.reindex
-    (Execution.basisOfEqualWires
-      (QubitLayout.canonical (encoding width).width).toQuantum
-      (context (3 * width)).quantumLayout (supplied_wires width))
-    (UnitaryOperator.reindex
-      (QubitLayout.canonical (encoding width).width).basisEquiv.symm
-      (wordVariableOperator width modulus))
-
-private def nativeProgram (width : Nat) (modulus : Fin (2 ^ width + 1)) :
-    UnitaryCircuit AlgorithmGate.model .empty (context (3 * width)).quantumLayout :=
-  Execution.unitaryOfEqualWires
-    (QubitLayout.canonical (encoding width).width).toQuantum
-    (context (3 * width)).quantumLayout (supplied_wires width)
-      (program width modulus)
-
-private lemma native_matrix {environment : OracleModel.empty.Interpretation}
-    (width : Nat) (modulus : Fin (2 ^ width + 1)) :
-    (nativeProgram width modulus).matrix environment = nativeOperator width modulus := by
-  unfold nativeOperator
-  have sourceMatrix : (program width modulus).matrix environment =
-      UnitaryOperator.reindex
-        (QubitLayout.canonical (encoding width).width).basisEquiv.symm
-          (wordVariableOperator width modulus) := by
-    have binary := congrArg
-      (UnitaryOperator.reindex
-        (QubitLayout.canonical (encoding width).width).basisEquiv.symm)
-      (variableGidney_matrix (environment := environment) width modulus)
-    change UnitaryOperator.reindex
-        (QubitLayout.canonical (encoding width).width).basisEquiv.symm
-          (UnitaryOperator.reindex
-            (QubitLayout.canonical (encoding width).width).basisEquiv
-            ((program width modulus).matrix environment)) = _ at binary
-    rw [UnitaryOperator.unitaryOperator_reindex_cancel] at binary
-    exact binary
-  rw [nativeProgram, Execution.unitaryOfEqualWires_matrix, sourceMatrix]
-
-private def code (width : Nat) (modulus : Fin (2 ^ width + 1)) :
-    Circuit (.quantum AlgorithmGate.model .empty)
-      (context (3 * width)) (context (3 * width)) :=
-  .unitary (nativeProgram width modulus)
 
 /-- Independent complete variable-product execution contract.
 
@@ -108,6 +64,8 @@ MAC gate bound. This charges every literal gate-local control expansion.
 Resident and owned auxiliary pools
 both contain the three supplied words, exactly 3*width dimension-two
 systems. The run allocates no other quantum or classical storage.
+Stored syntax counts both nodes per gate, both nodes per first-input stage,
+and three nodes for the initial identity, physical placement and wrapper.
 
 **Success.** The unit result has probability one; the full-state target
 holds for every input. Width zero is the empty, zero-event instance.
@@ -117,24 +75,27 @@ instantiated with exact pivot-flip offsets [G17, paper.tex:319-334].
 -/
 public def problem (width : Nat) (modulus : Fin (2 ^ width + 1)) :
     Problem (.quantum AlgorithmGate.model .empty)
-      (context (3 * width)) (context (3 * width)) .unit where
-  Witness := Unit
-  valid := fun _ _ _ => True
-  initialization := fun _ _ _ => True
-  accepts := fun _ _ _ _ => True
-  successLB := fun _ _ => ⟨1, le_rfl⟩
-  states := fun _ _ => [StateRequirement.unitary (nativeOperator width modulus)]
-  resources :=
-    { events := nativeBudget width
-      resident := space (3 * width)
-      auxiliary := space (3 * width) }
-  quantumTimeLimit := eventBound width
-
-/-- Execute the actual three-word circuit and retain its complete output. -/
-public def algorithm (width : Nat) (modulus : Fin (2 ^ width + 1)) :
-    Algorithm (.quantum AlgorithmGate.model .empty)
-      (context (3 * width)) (context (3 * width)) .unit where
-  run := { code := code width modulus, output := Output.all (context (3 * width)) .unit }
+      (context (3 * width)) (context (3 * width)) .unit :=
+  let offset := width * (39 * Nat.clog 2 width + 1)
+  let extended := (1 + width) * (39 * Nat.clog 2 (1 + width) + 1)
+  let biFlip := 4 * (offset + width) + 2
+  let comparison := extended + offset + 1
+  let modularOffset := 3 * (2 * biFlip + 2 * comparison)
+  let stage := 4 * (width * (if width ≤ 2 then 9 else 4 * modularOffset))
+  { Witness := Unit
+    valid := fun _ _ _ => True
+    initialization := fun _ _ _ => True
+    accepts := fun _ _ _ _ => True
+    successLB := fun _ _ => ⟨1, le_rfl⟩
+    states := fun _ _ => [StateRequirement.unitary (nativeOperator width modulus)]
+    resources :=
+      { events := width • (stage •
+          ResourcePool.ofList (model := .quantum AlgorithmGate.model .empty)
+            [.gate .singleQubit, .gate .cnot, .gate .toffoli])
+        resident := SpacePool.ofCounts [(.quantumSystems 2, 3 * width)]
+        auxiliary := SpacePool.ofCounts [(.quantumSystems 2, 3 * width)]
+        codeSize := 2 * (width * stage) + 2 * width + 3 }
+    quantumTimeLimit := width * stage }
 
 private lemma actual_events (width : Nat) (modulus : Fin (2 ^ width + 1))
     (path : (code width modulus).Path) :
@@ -174,8 +135,13 @@ private lemma actual_depth (width : Nat) (modulus : Fin (2 ^ width + 1))
   rw [nativeProgram, Execution.unitaryOfEqualWires_depth]
   exact variableGidney_unit_depth width modulus
 
+private lemma literal_space (width : Nat) :
+    space width = SpacePool.ofCounts [(.quantumSystems 2, width)] := by
+  ext axis
+  cases axis <;> simp [space, SpacePool.spacePool_apply_ofCounts]
+
 /-- The exact arithmetic, complete output and explicit budgets hold for the same actual run. -/
-public theorem main (width : Nat) (modulus : Fin (2 ^ width + 1)) :
+@[entrypoint] public theorem main (width : Nat) (modulus : Fin (2 ^ width + 1)) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate (problem width modulus) := by
   refine ⟨algorithm width modulus, ?_⟩
   constructor
@@ -200,12 +166,20 @@ public theorem main (width : Nat) (modulus : Fin (2 ^ width + 1)) :
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     exact actual_events width modulus path
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_resident width modulus path
+    have bounded := actual_resident width modulus path
+    rw [literal_space] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
-    exact actual_auxiliary width modulus path
+    have bounded := actual_auxiliary width modulus path
+    rw [literal_space] at bounded
+    exact bounded
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact actual_depth width modulus path
+  · change 1 + (nativeProgram width modulus).size ≤ 2 * eventBound width + 2 * width + 3
+    rw [nativeProgram, Execution.unitaryOfEqualWires_size, program_size]
+    have counted := variableGidney_event_count width modulus
+    omega
 
 end
 

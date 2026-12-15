@@ -8,6 +8,7 @@ module
 
 import all
   QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Classification
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Actual conditional signed-coefficient magnitude
@@ -33,8 +34,8 @@ def magnitudeCopyOp (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     ClassicalOp (.unsignedWord (signedWidth width)) (.unsignedWord (signedWidth width)) ctx ctx :=
   .wordUnary .copy (signedWidth width) ctx raw work
 
-/-- The original branch has three instructions for a negative coefficient and one otherwise. -/
-def magnitudeChoice {model : ExecutionModel} [BitWord.Selected model]
+/-- A proof helper for the two literal magnitude children. -/
+private def magnitudeChoice {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (work : CWriteRef ctx (.unsignedWord (signedWidth width)))
     (value : CShape.Value .bit) : Circuit model ctx ctx :=
@@ -44,17 +45,8 @@ def magnitudeChoice {model : ExecutionModel} [BitWord.Selected model]
         (BitWord.instruction (execution := model) (signUnaryOp .increment work)))
   else BitWord.instruction (execution := model) (magnitudeCopyOp raw work)
 
-/-- The literal chosen store is obtained by the same actual operations. -/
-def magnitudeChoiceStore (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
-    (work : CWriteRef ctx (.unsignedWord (signedWidth width)))
-    (value : CShape.Value .bit) (store : Store ctx) : Store ctx :=
-  if value.toBool then
-    ((store.applyOp (magnitudeCopyOp raw work)).applyOp (signUnaryOp .complement work)).applyOp
-      (signUnaryOp .increment work)
-  else store.applyOp (magnitudeCopyOp raw work)
-
 /-- The native path records precisely the selected sequence. -/
-def magnitudeChoiceStep {model : ExecutionModel} [BitWord.Selected model]
+private def magnitudeChoiceStep {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (work : CWriteRef ctx (.unsignedWord (signedWidth width)))
     (value : CShape.Value .bit) (store : Store ctx) :
@@ -74,7 +66,11 @@ def signedMagnitude {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (work : CWriteRef ctx (.unsignedWord (signedWidth width)))
     (negative : CInputRef ctx .bit) : Circuit model ctx ctx :=
-  .branch negative (magnitudeChoice (model := model) raw work)
+  .ifBit negative
+    (.seq (BitWord.instruction (execution := model) (magnitudeCopyOp raw work))
+      (.seq (BitWord.instruction (execution := model) (signUnaryOp .complement work))
+        (BitWord.instruction (execution := model) (signUnaryOp .increment work))))
+    (BitWord.instruction (execution := model) (magnitudeCopyOp raw work))
 
 /-- Complete actual selected store and classical branch history. -/
 def signedMagnitudeStep {model : ExecutionModel} [BitWord.Selected model]
@@ -82,12 +78,16 @@ def signedMagnitudeStep {model : ExecutionModel} [BitWord.Selected model]
     (work : CWriteRef ctx (.unsignedWord (signedWidth width)))
     (negative : CInputRef ctx .bit) (store : Store ctx) :
     Store ctx × (signedMagnitude (model := model) raw work negative).Path :=
-  let value := store.read negative
-  let chosen := magnitudeChoiceStep (model := model) raw work value store
-  (chosen.1, ⟨value, chosen.2⟩)
+  match store.read negative with
+  | .bit true =>
+      let chosen := magnitudeChoiceStep (model := model) raw work (.bit true) store
+      (chosen.1, Sum.inl chosen.2)
+  | .bit false =>
+      let chosen := magnitudeChoiceStep (model := model) raw work (.bit false) store
+      (chosen.1, Sum.inr chosen.2)
 
-/-- Both literal branches preserve complete quantum-reference blocks and the original history. -/
-lemma magnitudeChoice_execute {model : ExecutionModel}
+/-- Each literal magnitude child preserves complete quantum blocks and the original history. -/
+private lemma magnitudeChoice_execute {model : ExecutionModel}
     {environment : model.Environment} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (value : CShape.Value .bit)
@@ -127,15 +127,40 @@ lemma signedMagnitude_execute {model : ExecutionModel}
       ((signedMagnitudeStep (model := model) raw work negative entry.1).1,
         (entry.2.1, (entry.2.2, (signedMagnitudeStep (model := model) raw work negative
           entry.1).2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) negative (magnitudeChoice (model := model) raw work)
-    (fun value before =>
-      let result := magnitudeChoiceStep (model := model) raw work value before.1
-      ((result.1, before.2), result.2)) ?_ Reference state).trans ?_
-  · intro value reference history _ initial
-    exact (magnitudeChoice_execute (model := model) raw work value reference initial).trans
-      (ExecutionState.executionState_mapClassical_congr _ rfl)
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
+  let whenTrue := magnitudeChoice (model := model) raw work (.bit true)
+  let whenFalse := magnitudeChoice (model := model) raw work (.bit false)
+  let firstStep := fun before : Store ctx × model.HiddenState =>
+    let chosen := magnitudeChoiceStep (model := model) raw work (.bit true) before.1
+    ((chosen.1, before.2), chosen.2)
+  let secondStep := fun before : Store ctx × model.HiddenState =>
+    let chosen := magnitudeChoiceStep (model := model) raw work (.bit false) before.1
+    ((chosen.1, before.2), chosen.2)
+  refine (Circuit.execute_ifBit_mapClassical (environment := environment) negative
+    whenTrue whenFalse firstStep secondStep ?_ ?_ Reference state).trans ?_
+  · intro reference history _ initial
+    exact (magnitudeChoice_execute (model := model) raw work (.bit true)
+      reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
+  · intro reference history _ initial
+    exact (magnitudeChoice_execute (model := model) raw work (.bit false)
+      reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
+  · apply ExecutionState.executionState_mapClassical_congr
+    funext entry
+    cases selected : entry.1.read negative with
+    | bit choice =>
+      cases choice <;>
+        simp only [signedMagnitudeStep, selected, CShape.Value.toBool,
+          Circuit.conditionalClassicalStep, firstStep, secondStep] <;> rfl
+
+/-- The actual sum-tagged record preserves the same chosen full Store. -/
+private lemma signedMagnitudeStep_store {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
+    (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (negative : CInputRef ctx .bit)
+    (store : Store ctx) :
+    (signedMagnitudeStep (model := model) raw work negative store).1 =
+      (magnitudeChoiceStep (model := model) raw work (store.read negative) store).1 := by
+  cases selected : store.read negative with
+  | bit choice =>
+    cases choice <;> simp only [signedMagnitudeStep, selected]
 
 /-- The selected exact fixed-width arithmetic, without a sign-correctness assumption. -/
 def magnitudeWord (raw : CShape.Word (signedWidth width)) (negative : Bool) :
@@ -144,7 +169,7 @@ def magnitudeWord (raw : CShape.Word (signedWidth width)) (negative : Bool) :
     (Resource.WordUnaryOpcode.eval .complement (signedWidth width) raw) else raw
 
 /-- The actual chosen output equals its exact fixed-width word for arbitrary original stores. -/
-lemma magnitudeChoice_value {model : ExecutionModel} [BitWord.Selected model]
+private lemma magnitudeChoice_value {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (value : CShape.Value .bit)
     (store : Store ctx) :
@@ -175,9 +200,9 @@ lemma magnitudeWord_original_toNat (raw : CShape.Word (signedWidth width)) :
     (magnitudeWord raw (rawIsNegative raw)).toNat = rawMagnitude raw := by
   unfold magnitudeWord rawMagnitude
   by_cases negative : rawIsNegative raw = true
-  · simp only [negative, if_true]
+  · simp only [negative, ite_true]
     exact complementIncrement_toNat raw (rawIsNegative_true_toNat_pos raw negative)
-  · simp only [negative, Bool.false_eq_true, if_false]
+  · simp only [negative, Bool.false_eq_true, ite_false]
 
 /-- The actual selector yields the original magnitude after its preceding classification. -/
 lemma signedMagnitude_original_value {model : ExecutionModel} [BitWord.Selected model]
@@ -189,12 +214,10 @@ lemma signedMagnitude_original_value {model : ExecutionModel} [BitWord.Selected 
     ((signedMagnitudeStep (model := model) raw work negative store).1.read (signedRead
       work)).toNat =
       rawMagnitude (store.read raw) := by
-  change ((magnitudeChoiceStep (model := model) raw work (store.read negative) store).1.read
-    (signedRead work)).toNat = _
-  rw [magnitudeChoice_value, classified, magnitudeWord_original_toNat]
+  rw [signedMagnitudeStep_store, magnitudeChoice_value, classified, magnitudeWord_original_toNat]
 
 /-- Every actual branch preserves all reads outside its one work-word destination. -/
-lemma magnitudeChoice_read_other {model : ExecutionModel} [BitWord.Selected model]
+private lemma magnitudeChoice_read_other {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (raw : CInputRef ctx (.unsignedWord (signedWidth width)))
     (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (value : CShape.Value .bit)
     {shape : CShape} (other : CInputRef ctx shape) (separate : work.key ∉ other.storageKeys)
@@ -221,8 +244,14 @@ lemma signedMagnitude_read_other {model : ExecutionModel} [BitWord.Selected mode
     {shape : CShape} (other : CInputRef ctx shape) (separate : work.key ∉ other.storageKeys)
     (store : Store ctx) :
     (signedMagnitudeStep (model := model) raw work negative store).1.read other = store.read
-      other :=
-  magnitudeChoice_read_other raw work (store.read negative) other separate store
+      other := by
+  rw [signedMagnitudeStep_store]
+  exact magnitudeChoice_read_other raw work (store.read negative) other separate store
+
+/-- The actual negative-magnitude arm is the left branch of the fixed selector. -/
+def magnitudeBranchNegative {left right : Type} : left ⊕ right → Bool
+  | .inl _ => true
+  | .inr _ => false
 
 /-- Independent original copy-only or copy, complement, increment event sequence. -/
 def signedMagnitudeEvents (model : ExecutionModel) [BitWord.Selected model] (width : Nat)
@@ -244,27 +273,26 @@ lemma signedMagnitude_eventTrace {model : ExecutionModel} [BitWord.Selected mode
     (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (negative : CInputRef ctx .bit)
     (path : (signedMagnitude (model := model) raw work negative).Path) :
     (signedMagnitude (model := model) raw work negative).eventTrace path =
-      signedMagnitudeEvents model width path.1.toBool := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path at path
-        change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).eventTrace
-          path = _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        rfl
-      · change ((BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path ×
-          ((BitWord.instruction (execution := model) (signUnaryOp .complement work)).Path ×
-            (BitWord.instruction (execution := model) (signUnaryOp .increment work)).Path)) at path
-        change ((BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).eventTrace
-          path.1 ++ ((BitWord.instruction (execution := model)
-            (signUnaryOp .complement work)).eventTrace path.2.1 ++
-              (BitWord.instruction (execution := model) (signUnaryOp .increment work)).eventTrace
-                path.2.2)) = _
-        rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace,
-          BitWord.bitWord_instruction_eventTrace]
-        rfl
+      signedMagnitudeEvents model width (magnitudeBranchNegative path) := by
+  cases path with
+  | inl path =>
+    change ((BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path ×
+      ((BitWord.instruction (execution := model) (signUnaryOp .complement work)).Path ×
+        (BitWord.instruction (execution := model) (signUnaryOp .increment work)).Path)) at path
+    change ((BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).eventTrace
+      path.1 ++ ((BitWord.instruction (execution := model)
+        (signUnaryOp .complement work)).eventTrace path.2.1 ++
+          (BitWord.instruction (execution := model) (signUnaryOp .increment work)).eventTrace
+            path.2.2)) = _
+    rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace,
+      BitWord.bitWord_instruction_eventTrace]
+    rfl
+  | inr path =>
+    change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path at path
+    change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).eventTrace
+      path = _
+    rw [BitWord.bitWord_instruction_eventTrace]
+    rfl
 
 /-- The resource pool is obtained from the same selected true event trace. -/
 lemma signedMagnitude_resourcePool {model : ExecutionModel} [BitWord.Selected model]
@@ -272,7 +300,7 @@ lemma signedMagnitude_resourcePool {model : ExecutionModel} [BitWord.Selected mo
     (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (negative : CInputRef ctx .bit)
     (path : (signedMagnitude (model := model) raw work negative).Path) :
     (signedMagnitude (model := model) raw work negative).resourcePool path =
-      ResourcePool.ofList (signedMagnitudeEvents model width path.1.toBool) :=
+      ResourcePool.ofList (signedMagnitudeEvents model width (magnitudeBranchNegative path)) :=
   congrArg ResourcePool.ofList (signedMagnitude_eventTrace raw work negative path)
 
 /-- Arbitrary native durations charge the selected sequential operations exactly. -/
@@ -282,26 +310,25 @@ lemma signedMagnitude_durationDepth {model : ExecutionModel} [BitWord.Selected m
     (duration : Resource.Event model → Nat)
     (path : (signedMagnitude (model := model) raw work negative).Path) :
     (signedMagnitude (model := model) raw work negative).depth duration path =
-      ((signedMagnitudeEvents model width path.1.toBool).map duration).sum := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path at path
-        change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).depth
-          duration path = _
-        rw [BitWord.bitWord_instruction_depth]
-        rfl
-      · change ((BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path ×
-          ((BitWord.instruction (execution := model) (signUnaryOp .complement work)).Path ×
-            (BitWord.instruction (execution := model) (signUnaryOp .increment work)).Path)) at path
-        rcases path with ⟨first, second, third⟩
-        change (Circuit.seq (BitWord.instruction (execution := model) (magnitudeCopyOp raw work))
-          (.seq (BitWord.instruction (execution := model) (signUnaryOp .complement work))
-            (BitWord.instruction (execution := model) (signUnaryOp .increment work)))).depth
-              duration (first, (second, third)) = _
-        simp only [Circuit.depth_seq, BitWord.bitWord_instruction_depth]
-        rfl
+      ((signedMagnitudeEvents model width (magnitudeBranchNegative path)).map duration).sum := by
+  cases path with
+  | inl path =>
+    change ((BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path ×
+      ((BitWord.instruction (execution := model) (signUnaryOp .complement work)).Path ×
+        (BitWord.instruction (execution := model) (signUnaryOp .increment work)).Path)) at path
+    rcases path with ⟨first, second, third⟩
+    change (Circuit.seq (BitWord.instruction (execution := model) (magnitudeCopyOp raw work))
+      (.seq (BitWord.instruction (execution := model) (signUnaryOp .complement work))
+        (BitWord.instruction (execution := model) (signUnaryOp .increment work)))).depth
+          duration (first, (second, third)) = _
+    simp only [Circuit.depth_seq, BitWord.bitWord_instruction_depth]
+    rfl
+  | inr path =>
+    change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).Path at path
+    change (BitWord.instruction (execution := model) (magnitudeCopyOp raw work)).depth
+      duration path = _
+    rw [BitWord.bitWord_instruction_depth]
+    rfl
 
 /-- The original branch has depth three on a negative sign and one otherwise. -/
 lemma signedMagnitude_depth {model : ExecutionModel} [BitWord.Selected model]
@@ -309,10 +336,8 @@ lemma signedMagnitude_depth {model : ExecutionModel} [BitWord.Selected model]
     (work : CWriteRef ctx (.unsignedWord (signedWidth width))) (negative : CInputRef ctx .bit)
     (path : (signedMagnitude (model := model) raw work negative).Path) :
     (signedMagnitude (model := model) raw work negative).depth (fun _ => 1) path =
-      if path.1.toBool then 3 else 1 := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value => cases value <;> rfl
+      if (magnitudeBranchNegative path) then 3 else 1 := by
+  cases path <;> rfl
 
 /-- Both magnitude branches retain exactly the actual resident context. -/
 lemma signedMagnitude_resident {model : ExecutionModel} [BitWord.Selected model]
@@ -321,15 +346,14 @@ lemma signedMagnitude_resident {model : ExecutionModel} [BitWord.Selected model]
     (path : (signedMagnitude (model := model) raw work negative).Path) :
     (signedMagnitude (model := model) raw work negative).peakResidentSpace path =
       ctx.residentSpace := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change SpacePool.max ctx.residentSpace 0 = _
-        exact SpacePool.max_zero _
-      · change SpacePool.max ctx.residentSpace (SpacePool.max ctx.residentSpace
-          (SpacePool.max ctx.residentSpace 0)) = _
-        simp only [SpacePool.max_zero, SpacePool.max_self]
+  cases path with
+  | inl path =>
+    change SpacePool.max ctx.residentSpace (SpacePool.max ctx.residentSpace
+      (SpacePool.max ctx.residentSpace 0)) = _
+    simp only [SpacePool.max_zero, SpacePool.max_self]
+  | inr path =>
+    change SpacePool.max ctx.residentSpace 0 = _
+    exact SpacePool.max_zero _
 
 /-- Both magnitude branches retain exactly the actual auxiliary context. -/
 lemma signedMagnitude_auxiliary {model : ExecutionModel} [BitWord.Selected model]
@@ -338,15 +362,14 @@ lemma signedMagnitude_auxiliary {model : ExecutionModel} [BitWord.Selected model
     (path : (signedMagnitude (model := model) raw work negative).Path) :
     (signedMagnitude (model := model) raw work negative).peakAuxiliarySpace path =
       ctx.auxiliarySpace := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change SpacePool.max ctx.auxiliarySpace 0 = _
-        exact SpacePool.max_zero _
-      · change SpacePool.max ctx.auxiliarySpace (SpacePool.max ctx.auxiliarySpace
-          (SpacePool.max ctx.auxiliarySpace 0)) = _
-        simp only [SpacePool.max_zero, SpacePool.max_self]
+  cases path with
+  | inl path =>
+    change SpacePool.max ctx.auxiliarySpace (SpacePool.max ctx.auxiliarySpace
+      (SpacePool.max ctx.auxiliarySpace 0)) = _
+    simp only [SpacePool.max_zero, SpacePool.max_self]
+  | inr path =>
+    change SpacePool.max ctx.auxiliarySpace 0 = _
+    exact SpacePool.max_zero _
 
 end
 

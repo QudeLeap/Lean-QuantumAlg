@@ -89,7 +89,7 @@ lemma placeBit_wire (sourceOnto : Function.Surjective source.encode)
   apply Fin.ext
   calc
     _ = (placement.completedWires (placement.paddedBit bit).wire).val :=
-      dif_pos (placement.paddedBit bit).wire.isLt
+      dite_eq_left (placement.paddedBit bit).wire.isLt
     _ = _ := congrArg Fin.val (placement.completedWires_source bit.wire)
 
 /-- The original finite primitive is emitted on its actual native subsystem wires. -/

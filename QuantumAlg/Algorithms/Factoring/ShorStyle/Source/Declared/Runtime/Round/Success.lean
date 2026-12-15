@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Distribution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
 
@@ -85,16 +86,16 @@ lemma completionKernel_success_floor {N : Nat}
 /-- The full real round attains the original floor from every independently admitted sound input. -/
 lemma Completion.latch_success (ctx : RuntimeCtx .quantum) {N : Nat}
     (model : NumberTheory.Factoring.SemiprimeFactorModel N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (separated : NativeFactorScan.Separated cells result)
+    (separated : LegacyScan.Separated cells result)
     {Reference : Register} {History : Type} [Fintype History]
     (state : State ctx Reference
       ((executionModel N).HiddenState × History))
     (seeded : BasisSeeded.Holds ctx.quantumLayout.zeroLabel state)
     (normalized : state.IsNormalized)
     (admitted : ∀ record, 0 < (state.block record).mass →
-      SoundLatch model (NativeFactorScan.latchValue cells record.1)) :
+      SoundLatch model (LegacyScan.latchValue cells record.1)) :
     Probability.honestAttemptSuccessFloor N ≤
       ((((Completion.code ctx N (Probability.Input.ofSemiprimeModel model)
         sameWires cells result).execute
@@ -103,7 +104,7 @@ lemma Completion.latch_success (ctx : RuntimeCtx .quantum) {N : Nat}
             sameWires cells result).execute_mass
               (environment (Probability.Input.ofSemiprimeModel model)) Reference state).trans
                 normalized)).map
-              (fun entry => NativeFactorScan.latchValue (Completion.cells ctx N cells)
+              (fun entry => LegacyScan.latchValue (Completion.cells ctx N cells)
                 entry.1)).toOuterMeasure
       {value | Probability.ReturnedDeclaredFactor model value} := by
   classical
@@ -111,9 +112,9 @@ lemma Completion.latch_success (ctx : RuntimeCtx .quantum) {N : Nat}
   rw [Completion.latch_toPMF ctx N input sameWires cells result separated state seeded normalized]
   let distribution := state.toPMF normalized
   let kernel := fun (entry : Store ctx × ((executionModel N).HiddenState × History)) =>
-    completionKernel input (NativeFactorScan.latchValue cells entry.1)
+    completionKernel input (LegacyScan.latchValue cells entry.1)
   let exceptional := fun (entry : Store ctx × ((executionModel N).HiddenState × History)) =>
-    ¬ SoundLatch model (NativeFactorScan.latchValue cells entry.1)
+    ¬ SoundLatch model (LegacyScan.latchValue cells entry.1)
   have inherited := PMF.bind_eventProbability_ge_goodMass_mul distribution kernel exceptional
     (Probability.ReturnedDeclaredFactor model) (Probability.honestAttemptSuccessFloor N)
     (fun entry good => completionKernel_success_floor model _ (not_not.mp good))

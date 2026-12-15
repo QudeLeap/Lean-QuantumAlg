@@ -55,7 +55,7 @@ lemma originalPlaced_length_bound (extra : Nat) (selector : Fin (extra + 3))
     (originalPlacedStageGates extra selector modulus constant).length ≤
       stageEventBound (extra + 3) := by
   simpa only [originalPlacedStageGates, List.length_map, stageEventBound,
-    if_neg (show ¬extra + 3 ≤ 2 by omega)] using
+    ite_eq_right (show ¬extra + 3 ≤ 2 by omega)] using
       originalCanonical_length_bound extra modulus constant
 /-- An arbitrary external word beside the original source and target words. -/
 abbrev OuterRegisters (outerWidth width : Nat) :=
@@ -177,11 +177,11 @@ lemma twoPivot_step (outerWidth extra : Nat) (address : Fin outerWidth)
   · have inner := relocate_step extra selector (pushedPivot extra pivot) state.2
     rw [FullPlacement.step, pushedPivot_step] at inner
     simpa only [twoPivot, twoPivotOutput, stepList_append, outerLift_step,
-      outerControl_step, enabled, if_true, relocate, pushedPivot, List.map_append,
+      outerControl_step, enabled, ite_true, relocate, pushedPivot, List.map_append,
       stepList_append, FullPlacement.step] using congrArg (fun body => (state.1, body)) inner
   · have twice := relocated_B_twice extra selector pivot state.2
     simpa only [twoPivot, twoPivotOutput, stepList_append, outerLift_step,
-      outerControl_step, enabled, Bool.false_eq_true, if_false]
+      outerControl_step, enabled, Bool.false_eq_true, ite_false]
       using congrArg (fun body => (state.1, body)) twice
 
 /-- Three actual doubly selected pivots on the original two-word placement. -/
@@ -207,10 +207,10 @@ lemma twoStage_step (outerWidth extra : Nat) (address : Fin outerWidth)
       stepList_append, stepList_append] at inner
     simp only [pushedPivot_step] at inner
     simpa only [twoStage, stepList_append, twoPivot_step, twoPivotOutput,
-      enabled, if_true, FullPlacement.step, Equiv.apply_symm_apply]
+      enabled, ite_true, FullPlacement.step, Equiv.apply_symm_apply]
       using congrArg (fun body => (state.1, body)) inner
   · simp only [twoStage, stepList_append, twoPivot_step, twoPivotOutput,
-      enabled, Bool.false_eq_true, if_false]
+      enabled, Bool.false_eq_true, ite_false]
 
 /-- The external full word and the original two-word source are preserved exactly. -/
 lemma twoStage_restores (outerWidth extra : Nat) (address : Fin outerWidth)
@@ -238,9 +238,9 @@ lemma originalControlled_step (outerWidth width : Nat) (address : Fin outerWidth
     stepList (originalControlled outerWidth width address body) state =
       (state.1, if state.1.val.testBit address.val then stepList body state.2 else state.2) := by
   by_cases small : width ≤ 1
-  · simp only [originalControlled, dif_pos small]
+  · simp only [originalControlled, dite_eq_left small]
     rw [controlSmallList_step, outerBit_get]
-  · simp only [originalControlled, dif_neg small]
+  · simp only [originalControlled, dite_eq_right small]
     exact outerControl_step outerWidth width (by omega) address body state
 
 /-- The width-complete stage keeps literal small paths and optimizes larger widths. -/
@@ -586,9 +586,9 @@ lemma originalControlled_length (outerWidth width : Nat) (address : Fin outerWid
     (body : List (GateSpec (encoding width))) :
     (originalControlled outerWidth width address body).length ≤ 4 * body.length := by
   by_cases small : width ≤ 1
-  · simp only [originalControlled, dif_pos small, List.length_map]
+  · simp only [originalControlled, dite_eq_left small, List.length_map]
     omega
-  · simp only [originalControlled, dif_neg small, outerControl]
+  · simp only [originalControlled, dite_eq_right small, outerControl]
     exact controlRightList_length_bound _ _ _ _ _ _ _
 
 /-- The exact stage savings are coordinates and time of the same emitted native circuit. -/
@@ -645,7 +645,7 @@ lemma twoStageGates_bound (outerWidth : Nat) : (width : Nat) →
           (originalPlacedStageGates extra selector modulus constant) =
           outerControl outerWidth (extra + 3) (by omega) address
             (originalPlacedStageGates extra selector modulus constant) := by
-        rw [originalControlled, dif_neg (show ¬extra + 3 ≤ 1 by omega)]
+        rw [originalControlled, dite_eq_right (show ¬extra + 3 ≤ 1 by omega)]
       rw [original, savings] at old
       change (originalPlacedStageGates extra selector modulus constant).length ≤ _ at stage
       omega

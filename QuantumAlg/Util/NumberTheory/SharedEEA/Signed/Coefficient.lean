@@ -75,7 +75,7 @@ lemma addBit_fits (value coefficient : BitVec width) (digit : Bool)
     (addBit value coefficient digit).toNat < 2 ^ width := by
   rw [addBit_toNat value coefficient digit below room]
   cases digit with
-  | false => simpa only [Bool.false_eq_true, if_false, Nat.add_zero] using value.isLt
+  | false => simpa only [Bool.false_eq_true, ite_false, Nat.add_zero] using value.isLt
   | true => exact room
 
 /-- The signed addition clears the high Sign bit, including its wraparound branch. -/
@@ -122,7 +122,7 @@ lemma rewind_addBit (value coefficient : BitVec width) (digit : Bool)
     apply BitVec.eq_of_toNat_eq
     cases digit with
     | false =>
-      simp only [Bool.false_eq_true, if_false, addBit_low value coefficient false below room,
+      simp only [Bool.false_eq_true, ite_false, addBit_low value coefficient false below room,
         Nat.add_zero]
     | true =>
       change (((addBit value coefficient true).setWidth width) - coefficient).toNat = value.toNat

@@ -42,16 +42,13 @@ private lemma trim_pool_le (output : CWriteRef ctx (.unsignedWord (width + 1)))
     (trim (model := model) output).resourcePool path ≤
       ResourcePool.singleton (.classicalOperation (BitWord.selectedCoordinate (execution := model)
         (.wordBinary .bitXor (width + 1)))) := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact zero_le
-      · change (BitWord.instruction (execution := model) (clearOp output)).Path at path
-        change ResourcePool.ofList
-          ((BitWord.instruction (execution := model) (clearOp output)).eventTrace path) ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        exact le_rfl
+  cases path with
+  | inl path =>
+      change ResourcePool.ofList
+        ((BitWord.instruction (execution := model) (clearOp output)).eventTrace path) ≤ _
+      rw [BitWord.bitWord_instruction_eventTrace]
+      exact le_rfl
+  | inr _ => exact zero_le
 
 private lemma tail_pool_le (successor : Bool)
     (output : CWriteRef ctx (.unsignedWord (width + 1))) (path : (tail (model := model) successor
@@ -90,12 +87,9 @@ lemma code_pool_le (successor : Bool) (input : CInputRef ctx (.unsignedWord widt
 private lemma trim_unitDepth_le (output : CWriteRef ctx (.unsignedWord (width + 1)))
     (path : (trim (model := model) output).Path) : (trim (model := model) output).depth (fun _ =>
       1) path ≤ 1 := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact Nat.zero_le _
-      · exact le_rfl
+  cases path with
+  | inl _ => exact le_rfl
+  | inr _ => exact Nat.zero_le _
 
 /-- The genuine successor has two serial events and the predecessor has at most three. -/
 lemma code_unitDepth_le (successor : Bool) (input : CInputRef ctx (.unsignedWord width))
@@ -112,9 +106,7 @@ lemma code_unitDepth_le (successor : Bool) (input : CInputRef ctx (.unsignedWord
 private lemma trim_visited (output : CWriteRef ctx (.unsignedWord (width + 1)))
     (path : (trim (model := model) output).Path) : (trim (model := model) output).visitedContexts
       path = [ctx] := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value => cases value <;> rfl
+  cases path <;> rfl
 
 /-- Every actually visited context is the original context, including the selected trim arm. -/
 lemma code_visited (successor : Bool) (input : CInputRef ctx (.unsignedWord width))

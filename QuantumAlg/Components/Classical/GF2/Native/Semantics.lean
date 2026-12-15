@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Components.Classical.GF2.Native
 import all QuantumAlg.Components.Classical.GF2.Native.Echelon.Semantics
 import all QuantumAlg.Components.Classical.GF2.Native.Candidate.Semantics
@@ -52,39 +53,11 @@ private lemma idle_execute (Reference : Register) {History : Type} [Fintype Hist
     Reference state).trans
     (ExecutionState.executionState_mapClassical_congr _ rfl)
 
-private def successChoiceStep (body : Circuit model ctx ctx)
-    (record : Store ctx → Store ctx × body.Path) (value : CShape.Value .bit)
-    (store : Store ctx) : Store ctx × (successChoice body value).Path :=
-  match value with
-  | .bit false => (store, ())
-  | .bit true => record store
-
-omit [BitWord.Selected model] in
-private lemma successChoice_execute (body : Circuit model ctx ctx)
-    (record : Store ctx → Store ctx × body.Path)
-    (equation : ∀ (Reference : Register) {History : Type} [Fintype History]
-      (state : State ctx Reference (model.HiddenState × History)), body.execute environment
-        Reference state =
-        state.mapClassical (fun entry =>
-          ((record entry.1).1, (entry.2.1, (entry.2.2, (record entry.1).2)))))
-    (value : CShape.Value .bit) (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (successChoice body value).execute environment Reference state =
-      state.mapClassical (fun entry => ((successChoiceStep body record value entry.1).1,
-        (entry.2.1, (entry.2.2, (successChoiceStep body record value entry.1).2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · refine (idle_execute (model := model) Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · exact equation Reference state
-
 private def whenSuccessfulStep (success : CWriteRef ctx .bit) (body : Circuit model ctx ctx)
     (record : Store ctx → Store ctx × body.Path) (store : Store ctx) :
     Store ctx × (whenSuccessful success body).Path :=
-  let value := store.read (.storage success.toCStorageRef)
-  let actual := successChoiceStep body record value store
-  (actual.1, ⟨value, actual.2⟩)
+  Circuit.ifBitStoreRecord (.storage success.toCStorageRef) body (.id ctx)
+    record (fun current => (current, ())) store
 
 omit [BitWord.Selected model] in
 private lemma whenSuccessful_execute (success : CWriteRef ctx .bit)
@@ -100,10 +73,11 @@ private lemma whenSuccessful_execute (success : CWriteRef ctx .bit)
     (whenSuccessful success body).execute environment Reference state =
       state.mapClassical (fun entry => ((whenSuccessfulStep success body record entry.1).1,
         (entry.2.1, (entry.2.2, (whenSuccessfulStep success body record entry.1).2)))) :=
-  Circuit.execute_branchStoreRecord
-    (environment := environment) (model := model) (.storage success.toCStorageRef)
-    (successChoice body)
-    (successChoiceStep body record) (successChoice_execute body record equation) Reference state
+  Circuit.execute_ifBitStoreRecord (.storage success.toCStorageRef) body (.id ctx)
+    environment record (fun current => (current, ())) equation
+    (fun reference {_} _ current =>
+      (idle_execute (environment := environment) (model := model) reference current).trans
+        (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state
 
 /-- The actual terminal instruction writes the original optional encoding of current latches. -/
 def packOutputStep (success : CWriteRef ctx .bit)

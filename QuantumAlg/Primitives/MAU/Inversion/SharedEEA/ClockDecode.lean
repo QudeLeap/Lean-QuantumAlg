@@ -72,9 +72,9 @@ private lemma bit_iterate (width : Nat) (index : Fin (width.size + 2))
         else rotateFrame state (((clockBit width index).get state).toNat * count)) = _
       rw [control_rotateFrame]
       cases selected : (clockBit width index).get state with
-      | false => simp only [Bool.false_eq_true, if_false, Bool.toNat_false, Nat.zero_mul]
+      | false => simp only [Bool.false_eq_true, ite_false, Bool.toNat_false, Nat.zero_mul]
       | true =>
-          simp only [if_true, Bool.toNat_true, Nat.one_mul]
+          simp only [ite_true, Bool.toNat_true, Nat.one_mul]
           exact rotateFrame_comp state count 1
 
 /-- Fixed repetition of the existing real single-clock-bit decoder sweep. -/

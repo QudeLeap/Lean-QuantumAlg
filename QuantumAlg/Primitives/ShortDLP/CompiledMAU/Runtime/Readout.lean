@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Core.Execution.FiniteReadout
 import all QuantumAlg.Core.Execution.Measurement.Readout
 import all QuantumAlg.Core.Measure.Distribution
@@ -21,6 +21,8 @@ is independent of all stored values and imposes no quantum-state assumption.
 -/
 
 namespace QuantumAlg.ShortDLP.CompiledMAU.RuntimeRound
+
+open Fixed
 
 noncomputable section
 

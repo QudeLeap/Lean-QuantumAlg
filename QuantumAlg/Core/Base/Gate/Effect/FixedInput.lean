@@ -42,7 +42,7 @@ lemma basisSliceEffect_weight_of_pure (effect : Effect (R.prod Reference)) (labe
     apply DensityOperator.ext
     ext left right
     simp only [DensityOperator.basisSlice_matrix, DensityOperator.ofPure_matrix,
-      represented, NormalizedVector.ket_apply, if_true, one_mul]
+      represented, NormalizedVector.ket_apply, ite_true, one_mul]
   rw [weight_basisSlice_of_factor (R := R) (Reference := Reference) effect
     (DensityOperator.ofPure input) label factor, sliced]
 

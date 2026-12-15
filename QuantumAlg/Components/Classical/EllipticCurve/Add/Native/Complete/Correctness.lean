@@ -59,7 +59,7 @@ private lemma classifyValues_encoded_finite (spec : CurveSpec width)
       else .generic := by
   simp only [classifyValues, encodePoint, encodeCode, ClassicalAlgorithms.EllipticCurve.encode,
     CShape.Value.ellipticCurvePointInfinityTag, CShape.Value.ellipticCurvePointX,
-    CShape.Value.ellipticCurvePointY, Bool.false_eq_true, if_false,
+    CShape.Value.ellipticCurvePointY, Bool.false_eq_true, ite_false,
     coordinateWord_eq_iff, coordinateWord_zero_iff]
 
 private lemma additionOutputValue_encoded_represents (spec : CurveSpec width)
@@ -83,18 +83,18 @@ private lemma additionOutputValue_encoded_represents (spec : CurveSpec width)
       rw [additionOutputValue, classifyValues_encoded_finite]
       by_cases sameX : x₁ = x₂
       · subst x₂
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         by_cases sameY : y₁ = y₂
         · subst y₂
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           by_cases zeroY : y₁ = 0
           · subst y₁
-            rw [if_pos rfl]
+            rw [ite_eq_left rfl]
             change PointRepresents spec (.ellipticCurvePoint true 0 0)
               (ClassicalAlgorithms.EllipticCurve.Double.eval spec (.some x₁ 0 h₁))
             rw [double_eval_eq_infinity_of_y_eq_zero]
             exact encodePoint_represents spec 0
-          · rw [if_neg zeroY]
+          · rw [ite_eq_right zeroY]
             have notInverse : (.some x₁ y₁ h₁ : Pure.Point spec) ≠ -(.some x₁ y₁ h₁) := by
               intro inverse
               rw [WeierstrassCurve.Affine.Point.neg_some] at inverse
@@ -105,7 +105,7 @@ private lemma additionOutputValue_encoded_represents (spec : CurveSpec width)
             exact doublingOutputValue_represents_add_of_selected spec
               (CShape.unpackEllipticCurvePoint width (encodePoint spec (.some x₁ y₁ h₁)))
               x₁ y₁ h₁ rfl rfl selected
-        · rw [if_neg sameY]
+        · rw [ite_eq_right sameY]
           have inverse : (.some x₁ y₁ h₁ : Pure.Point spec) = -(.some x₁ y₂ h₂) := by
             rcases (WeierstrassCurve.Affine.Point.X_eq_iff
               (W := spec.curve.toWeierstrassCurve.toAffine)).mp rfl with equal | inverse
@@ -115,7 +115,7 @@ private lemma additionOutputValue_encoded_represents (spec : CurveSpec width)
             (ClassicalAlgorithms.EllipticCurve.Add.eval spec (.some x₁ y₁ h₁) (.some x₁ y₂ h₂))
           rw [ClassicalAlgorithms.EllipticCurve.Add.eval, inverse, neg_add_cancel]
           exact encodePoint_represents spec 0
-      · rw [if_neg sameX]
+      · rw [ite_eq_right sameX]
         have distinct : (.some x₁ y₁ h₁ : Pure.Point spec) ≠ (.some x₂ y₂ h₂) := by
           intro equal
           exact sameX (WeierstrassCurve.Affine.Point.some.inj equal).1

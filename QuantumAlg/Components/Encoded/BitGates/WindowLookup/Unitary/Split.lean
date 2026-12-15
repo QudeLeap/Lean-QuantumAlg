@@ -68,12 +68,12 @@ private lemma splitLookupStep_composition (frame : SelectorFrame encoding width)
     cases (frame.stack ⟨0, by omega⟩).get state <;> rfl
   rw [leftStep]
   cases value : (frame.stack ⟨0, by omega⟩).get state
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [undo]
     dsimp only [enabledLookupStep, splitLookupStep]
     rw [readXor, value]
     rfl
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [EncodedBit.flip_flip]
     dsimp only [enabledLookupStep, splitLookupStep]
     rw [value]

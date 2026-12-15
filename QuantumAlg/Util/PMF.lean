@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 public import QuantumAlg.Init
 public import QuantumAlg.Util.Combinatorics
 import all QuantumAlg.Util.Combinatorics
@@ -121,7 +122,7 @@ public lemma map_apply_of_injective {Sample Target : Type}
   rw [PMF.map_apply]
   refine (tsum_eq_single sample ?_).trans ?_
   · intro candidate hcandidate
-    rw [if_neg]
+    rw [ite_eq_right]
     exact hinjective.ne hcandidate.symm
   · simp
 
@@ -325,11 +326,11 @@ lemma independentPair_sameEventProbability_eq {Sample : Type}
         else 0 := by
     rw [PMF.toOuterMeasure_map_apply]
     by_cases hfirst : event first
-    · rw [if_pos hfirst]
+    · rw [ite_eq_left hfirst]
       apply congrArg distribution.toOuterMeasure
       ext second
       simp [hfirst]
-    · rw [if_neg hfirst]
+    · rw [ite_eq_right hfirst]
       simp [hfirst]
   simp_rw [hsecond]
   rw [pow_two]
@@ -353,13 +354,13 @@ lemma independentPair_sameEventProbability_eq {Sample : Type}
 /-- Point mass of two independent draws from the finite uniform PMF. -/
 lemma independentPair_uniformOfFintype_apply (Sample : Type)
     [Fintype Sample] [Nonempty Sample] (pair : Sample × Sample) :
-    independentPair (PMF.uniformOfFintype Sample) pair =
+    independentPair (finiteUniformPMF Sample) pair =
       (Fintype.card Sample : ENNReal)⁻¹ *
         (Fintype.card Sample : ENNReal)⁻¹ := by
   classical
   rcases pair with ⟨first, second⟩
   rw [independentPair, PMF.bind_apply]
-  simp only [PMF.uniformOfFintype_apply, PMF.map_apply, tsum_fintype]
+  simp only [finiteUniformPMF_apply, PMF.map_apply, tsum_fintype]
   rw [Finset.sum_eq_single first]
   · rw [Finset.sum_eq_single second]
     · simp
@@ -374,7 +375,7 @@ lemma independentPair_uniformOfFintype_apply (Sample : Type)
 lemma independentPair_uniformOfFintype_finset (Sample : Type)
     [Fintype Sample] [Nonempty Sample]
     (event : Finset (Sample × Sample)) :
-    (independentPair (PMF.uniformOfFintype Sample)).toOuterMeasure event =
+    (independentPair (finiteUniformPMF Sample)).toOuterMeasure event =
       event.card * ((Fintype.card Sample : ENNReal)⁻¹ *
         (Fintype.card Sample : ENNReal)⁻¹) := by
   classical
@@ -453,7 +454,7 @@ lemma bind_eventProbability_ge_goodMass_mul
       intro input
       by_cases hexceptional : exceptional input
       · simp [hexceptional]
-      · simp only [hexceptional, not_false_eq_true, if_true]
+      · simp only [hexceptional, not_false_eq_true, ite_true]
         exact mul_le_mul_right (hbranch input hexceptional) _
     _ = (distribution.bind kernel).toOuterMeasure
         {output | event output} :=
@@ -538,10 +539,10 @@ lemma independentReplicate_containsEventProbability_le {Sample : Type}
             if event sample then 1 else tailMass := by
         rw [PMF.toOuterMeasure_map_apply]
         by_cases hsample : event sample
-        · rw [if_pos hsample]
+        · rw [ite_eq_left hsample]
           exact ((independentReplicate distribution count).toOuterMeasure_apply_eq_one_iff
             _).2 (by simp [ContainsEvent, hsample])
-        · rw [if_neg hsample]
+        · rw [ite_eq_right hsample]
           apply congrArg (fun set : Set (List Sample) =>
             (independentReplicate distribution count).toOuterMeasure set)
           ext samples
@@ -713,7 +714,7 @@ lemma independentReplicate_failureProbability_eq {Sample : Type}
         rw [PMF.toOuterMeasure_map_apply]
         by_cases hsample : event sample
         · simp [ContainsEvent, hsample]
-        · rw [if_neg hsample]
+        · rw [ite_eq_right hsample]
           apply congrArg (fun set : Set (List Sample) =>
             (independentReplicate distribution count).toOuterMeasure set)
           ext samples
@@ -824,7 +825,7 @@ lemma independentReplicate_exactlyOneProbability_eq {Sample : Type}
                 failureMass ^ (count - 1) := by
         rw [PMF.toOuterMeasure_map_apply]
         by_cases hsample : event sample
-        · rw [if_pos hsample,
+        · rw [ite_eq_left hsample,
             ← independentReplicate_zeroEventProbability_eq
               distribution event count]
           apply congrArg
@@ -833,7 +834,7 @@ lemma independentReplicate_exactlyOneProbability_eq {Sample : Type}
             EventCount event samples = 0
           rw [eventCount_cons_of_true event sample samples hsample]
           omega
-        · rw [if_neg hsample, ← ih]
+        · rw [ite_eq_right hsample, ← ih]
           apply congrArg
           ext samples
           change EventCount event (sample :: samples) = 1 ↔

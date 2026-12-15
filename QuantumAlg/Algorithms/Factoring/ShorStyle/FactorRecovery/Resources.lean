@@ -62,25 +62,20 @@ lemma guardOrder_pool (cells : Cells ctx N) (path : (guardOrder (model := model)
 
 private lemma checkedBranch_pool_le (source : Input N) (cells : Cells ctx N)
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
-    (path : (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).Path) :
-    (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).resourcePool
+    (path : (guardChoice (model := model) source cells output).Path) :
+    (guardChoice (model := model) source cells output).resourcePool
             path ≤
       ResourcePool.max (packBudget model N) (reduceEnvelope model N) := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · change (BitWord.instruction (execution := model) (packOutputOp cells output)).Path at path
-        change ResourcePool.ofList
-          ((BitWord.instruction (execution := model) (packOutputOp cells output)).eventTrace path)
-              ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        exact ResourcePool.le_max_left _ _
-      · exact (reduce_pool_le source cells output path).trans (ResourcePool.le_max_right _ _)
+  cases path with
+  | inl path =>
+    exact (reduce_pool_le source cells output path).trans (ResourcePool.le_max_right _ _)
+  | inr path =>
+    change (BitWord.instruction (execution := model) (packOutputOp cells output)).Path at path
+    change ResourcePool.ofList
+      ((BitWord.instruction (execution := model) (packOutputOp cells output)).eventTrace path)
+          ≤ _
+    rw [BitWord.bitWord_instruction_eventTrace]
+    exact ResourcePool.le_max_left _ _
 
 /-- Actual order rejection still consumes its output pack after the complete runtime guard. -/
 lemma checkedOrder_pool_le (source : Input N) (cells : Cells ctx N)
@@ -89,9 +84,7 @@ lemma checkedOrder_pool_le (source : Input N) (cells : Cells ctx N)
     (checkedOrder (model := model) source cells output).resourcePool path ≤ checkedEnvelope model
         N := by
   change ResourcePool.ofList ((guardOrder (model := model) cells).eventTrace path.1 ++
-    (Circuit.branch (activeRead cells)
-      (fun value => if value.toBool then reduce (model := model) source cells output
-        else BitWord.instruction (execution := model) (packOutputOp cells output))).eventTrace
+    (guardChoice (model := model) source cells output).eventTrace
             path.2) ≤ _
   rw [ResourcePool.ofList_append]
   exact add_le_add (guardOrder_pool cells path.1).le
@@ -104,19 +97,18 @@ lemma dispatch_pool_le (source : Input N)
     (path : (dispatch (model := model) source parameter cells output).Path) :
     (dispatch (model := model) source parameter cells output).resourcePool path ≤ dispatchEnvelope
         model N := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · exact (checkedOrder_pool_le source cells output path).trans
-          (ResourcePool.le_max_right _ _)
-      · change (BitWord.instruction (execution := model)
-          (packEarlyOp parameter output)).Path at path
-        change ResourcePool.ofList
-          ((BitWord.instruction (execution := model) (packEarlyOp parameter output)).eventTrace
-              path) ≤ _
-        rw [BitWord.bitWord_instruction_eventTrace]
-        exact ResourcePool.le_max_left _ _
+  cases path with
+  | inl path =>
+    change (BitWord.instruction (execution := model)
+      (packEarlyOp parameter output)).Path at path
+    change ResourcePool.ofList
+      ((BitWord.instruction (execution := model) (packEarlyOp parameter output)).eventTrace
+          path) ≤ _
+    rw [BitWord.bitWord_instruction_eventTrace]
+    exact ResourcePool.le_max_left _ _
+  | inr path =>
+    exact (checkedOrder_pool_le source cells output path).trans
+      (ResourcePool.le_max_right _ _)
 
 /-- The stored base and measured word enter the complete real native order-recovery program. -/
 lemma recovered_pool_le (source : Input N)
@@ -171,13 +163,13 @@ lemma code_pool_le (source : Input N)
     by_cases exceptional : 2 < N ∧ Even N
     · have same : code (model := model) source parameter phase cells output = evenModulus (model
         := model) cells output :=
-        if_pos exceptional
+        ite_eq_left exceptional
       rw [same]
-      simpa only [eventEnvelope, if_pos exceptional] using evenModulus_pool_le cells output
+      simpa only [eventEnvelope, ite_eq_left exceptional] using evenModulus_pool_le cells output
     · have same : code (model := model) source parameter phase cells output =
-          recovered (model := model) source parameter phase cells output := if_neg exceptional
+          recovered (model := model) source parameter phase cells output := ite_eq_right exceptional
       rw [same]
-      simpa only [eventEnvelope, if_neg exceptional] using
+      simpa only [eventEnvelope, ite_eq_right exceptional] using
         recovered_pool_le source parameter phase cells output
   exact allPaths path
 

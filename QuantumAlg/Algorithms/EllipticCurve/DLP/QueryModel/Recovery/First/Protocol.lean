@@ -14,6 +14,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Protocol
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Failure
 import all QuantumAlg.Core.Execution.State.Requirement
+import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!
 # Independent original-input protocol of the first complete ECDLP cycle
@@ -67,7 +68,8 @@ public def firstRoundProblem (I : ECDLPInstance E)
   resources :=
     { events := firstRoundEventBudget I expansion nontrivial
       resident := roundResidentBudget I
-      auxiliary := roundAuxiliaryBudget I }
+      auxiliary := roundAuxiliaryBudget I
+      codeSize := firstRoundSizeLimit I }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (firstRoundEventBudget I expansion nontrivial)
 

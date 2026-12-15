@@ -48,18 +48,18 @@ lemma iterate_frame (fuel : Nat) (state : IterationState) (modulus : Nat)
   | succ fuel inductionHypothesis =>
     by_cases finished : state.divisor = 0
     · simp only [QuotientTrajectory.weight, QuotientTrajectory.activeRun,
-        SignedTrajectory.retainedIteration, if_pos finished, Nat.mul_zero,
+        SignedTrajectory.retainedIteration, ite_eq_left finished, Nat.mul_zero,
         Function.iterate_zero_apply]
     · have active := Nat.pos_of_ne_zero finished
       have count : 4 * QuotientTrajectory.weight (fuel + 1) state =
           4 * QuotientTrajectory.weight fuel (IterationState.step state) +
             4 * state.quotient.size := by
-        rw [QuotientTrajectory.weight, if_neg finished]
+        rw [QuotientTrajectory.weight, ite_eq_right finished]
         omega
       rw [count, Function.iterate_add_apply,
         NativeMacrostep.native_frame state modulus valid conserved coprime active iteration]
       simpa only [QuotientTrajectory.activeRun, SignedTrajectory.retainedIteration,
-        if_neg finished] using
+        ite_eq_right finished] using
         inductionHypothesis (IterationState.step state)
           (IterationState.step_admissible state valid active)
           ((IterationState.step_balance state).trans conserved)

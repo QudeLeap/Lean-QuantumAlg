@@ -17,6 +17,7 @@ public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Counts
 public import QuantumAlg.Util.Nat.ChooseTwo
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Endpoint
+import all QuantumAlg.Util.Order.Finding.Widths
 
 /-! # Exact dyadic sampling at the minimum target width -/
 
@@ -39,7 +40,7 @@ public lemma canonicalExactOrderFinding_algorithm_solves (N x t : Nat) :
 public lemma canonicalExactOrderFinding_accepts_iff
     (N x t : Nat) (environment : (Sampling.Native.model t (targetWidth N)).Environment)
     (witness : Witness N x t (targetWidth N))
-    (before : Execution.Store Sampling.Native.pre) (word : Fin (2 ^ t)) :
+    (before : Execution.Store (Runtime.inputContext (targetWidth N))) (word : Fin (2 ^ t)) :
     (problem N x t).accepts environment witness before (.unsignedWord word) ↔
       ∃ sample : Fin witness.order,
         word.val = sample.val * (2 ^ t / witness.order) := by
@@ -48,8 +49,7 @@ public lemma canonicalExactOrderFinding_accepts_iff
 /-- The complete sample uses only the phase and minimum target registers. -/
 public lemma canonicalExactOrderFinding_problem_qubits (N x t : Nat) :
     (problem N x t).resources.resident (.quantumSystems 2) = t + targetWidth N := by
-  simpa [problem] using
-    (exactOrderFinding_problem_quantum_systems N x t (targetWidth N) 2).1
+  simp [problem, SpacePool.ofCounts, targetWidth]
 
 /-- Standard gate and query counts belong to the same complete exact-grid execution. -/
 public lemma canonicalExactOrderFinding_algorithm_nativeCounts (N t : Nat)

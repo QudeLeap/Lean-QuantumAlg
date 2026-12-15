@@ -64,13 +64,34 @@ variable {ctx : RuntimeCtx model.kind} {width : Nat}
 /-- The actual loaded total inverse contributes no quantum event on every original input. -/
 lemma coefficient_count_zero (spec : ModulusSpec width)
     (input : CInputRef ctx (.unsignedWord width)) (output : CWriteRef ctx (.unsignedWord width))
-    (path : (coefficientIntoWord (model := model) spec input output).Path) :
+    (path : (Field.Native.coefficientIntoWord (model := model) spec input output).Path) :
     ResourcePool.count focus
-      ((coefficientIntoWord (model := model) spec input output).resourcePool path) = 0 := by
+      ((Field.Native.coefficientIntoWord (model := model)
+        spec input output).resourcePool path) = 0 := by
   have actual := Multiset.count_le_of_le focus (coefficientIntoWord_pool_le spec input output path)
   have allowance := coefficientEnvelope_count_zero focus nativeFree spec
   change Multiset.count focus (coefficientEnvelope model spec) = 0 at allowance
-  change Multiset.count focus ((coefficientIntoWord spec input output).resourcePool path) = 0
+  change Multiset.count focus
+    ((Field.Native.coefficientIntoWord spec input output).resourcePool path) = 0
+  exact Nat.eq_zero_of_le_zero (actual.trans_eq allowance)
+
+/-- Copying the actual modulus and executing the raw arithmetic contributes only native events. -/
+lemma sharedCoefficient_count_zero (input : CInputRef ctx (.unsignedWord width))
+    (modulus : CInputRef ctx (.unsignedWord (width + 1)))
+    (output : CWriteRef ctx (.unsignedWord width))
+    (path : (Field.Native.Shared.coefficientIntoWord (model := model) input modulus output).Path) :
+    ResourcePool.count focus
+      ((Field.Native.Shared.coefficientIntoWord (model := model)
+        input modulus output).resourcePool path) = 0 := by
+  have reversed (coordinate) : (.classicalOperation coordinate : Resource.Event model) ≠ focus :=
+    (nativeFree coordinate).symm
+  have allowance : ResourcePool.count focus (sharedCoefficientEnvelope model width) = 0 := by
+    simp [sharedCoefficientEnvelope, rawEnvelope, initializationEvents, activeEvents,
+      coefficientUpdateEvents, rawOutputEvents, signedReductionEnvelope, signClassificationEvents,
+      signedMagnitudeEvents, finalCorrectionEvents, negativeCorrectionEvents, reductionEvents,
+      reversed]
+  have actual := Multiset.count_le_of_le focus
+    (sharedCoefficientIntoWord_pool_le input modulus output path)
   exact Nat.eq_zero_of_le_zero (actual.trans_eq allowance)
 
 /-- Existing full-product/division/resize storage introduces no quantum event. -/

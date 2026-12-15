@@ -54,8 +54,9 @@ def arithmeticTrace (width : Nat) (negates : Bool) : List (Resource.Event model)
 /-- The actual branch path selects negation precisely in the nonzero below-half arm. -/
 def selectedNegation (refs : Refs ctx width) (path : (finishInto refs).Path) : Bool :=
   match path with
-  | ⟨.bit true, _⟩ => false
-  | ⟨.bit false, selected⟩ => selected.1.toBool
+  | .inl _ => false
+  | .inr (.inl _) => true
+  | .inr (.inr _) => false
 
 /-- Independent native formula for the complete centered-target call. -/
 def centeredTrace (width : Nat) (negates : Bool) : List (Resource.Event model) :=
@@ -69,27 +70,22 @@ private lemma prepare_events (refs : Refs ctx width) (path : (prepareInto refs).
 
 private lemma finish_events (refs : Refs ctx width) (path : (finishInto refs).Path) :
     (finishInto refs).eventTrace path = arithmeticTrace width (selectedNegation refs path) := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · rcases path with ⟨flag, path⟩
-      cases flag with
-      | bit flag =>
-        cases flag
-        · dsimp only [halfArm] at path ⊢
-          change (BitWord.instruction (execution := model)
-            (subOp refs refs.modulus refs.a)).eventTrace path = _
-          rw [BitWord.bitWord_instruction_eventTrace]
-          rfl
-        · change (negateInto refs).eventTrace path = _
-          change _ ++ _ = _
-          rw [BitWord.bitWord_instruction_eventTrace,
-            BitWord.bitWord_instruction_eventTrace]
-          rfl
-    · dsimp only [finishArm] at path ⊢
+  cases path with
+  | inl path =>
+    change (BitWord.instruction (execution := model)
+      (subOp refs refs.a refs.a)).eventTrace path = _
+    rw [BitWord.bitWord_instruction_eventTrace]
+    rfl
+  | inr path =>
+    cases path with
+    | inl path =>
+      change (negateInto refs).eventTrace path = _
+      change _ ++ _ = _
+      rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+      rfl
+    | inr path =>
       change (BitWord.instruction (execution := model)
-        (subOp refs refs.a refs.a)).eventTrace path = _
+        (subOp refs refs.modulus refs.a)).eventTrace path = _
       rw [BitWord.bitWord_instruction_eventTrace]
       rfl
 
@@ -132,19 +128,17 @@ lemma centeredTargetInto_eventCount_le (refs : Refs ctx width)
 
 private lemma finish_depth (refs : Refs ctx width) (path : (finishInto refs).Path) :
     (finishInto refs).depth (fun _ => 1) path ≤ 2 := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · rcases path with ⟨flag, path⟩
-      cases flag with
-      | bit flag =>
-        cases flag
-        · change 1 ≤ 2
-          omega
-        · change 2 ≤ 2
-          omega
-    · change 1 ≤ 2
+  cases path with
+  | inl _ =>
+    change 1 ≤ 2
+    omega
+  | inr path =>
+    cases path with
+    | inl _ =>
+      change 2 ≤ 2
+      exact le_rfl
+    | inr _ =>
+      change 1 ≤ 2
       omega
 
 /-- Unit-duration depth includes the chronological comparisons and selected arithmetic. -/
@@ -178,29 +172,28 @@ private lemma half_borrowedRestored (refs : Refs ctx width) (Reference : Registe
     (state : State ctx Reference (model.HiddenState × History)) :
     (halfInto refs).BorrowedRestored Reference state
       ((halfInto refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment) _ _ Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact Circuit.borrowedRestored_classical (environment := environment) _ _
-    · exact Circuit.borrowedRestored_seq (environment := environment) _ _ state
-        (Circuit.borrowedRestored_classical
-          (environment := environment) _ _) (Circuit.borrowedRestored_classical (environment :=
-          environment) _ _)
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (writeInput refs.belowHalf)).toBool) (negateInto refs)
+    (BitWord.instruction (execution := model) (subOp refs refs.modulus refs.a))
+    environment Reference
+    (fun {_} _ current => Circuit.borrowedRestored_seq (environment := environment) _ _ current
+      (Circuit.borrowedRestored_classical (environment := environment) _ _)
+      (Circuit.borrowedRestored_classical (environment := environment) _ _))
+    (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment) _
+      current) state
 
 private lemma finish_borrowedRestored (refs : Refs ctx width) (Reference : Register)
     {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
     (finishInto refs).BorrowedRestored Reference state
-      ((finishInto refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment) _ _ Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact half_borrowedRestored refs Reference state
-    · exact Circuit.borrowedRestored_classical (environment := environment) _ _
+      ((finishInto refs).execute environment Reference state) :=
+  Circuit.borrowedRestored_conditional
+    (fun store => (store.read (writeInput refs.isZero)).toBool)
+    (BitWord.instruction (execution := model) (subOp refs refs.a refs.a)) (halfInto refs)
+    environment Reference
+    (fun {_} _ current => Circuit.borrowedRestored_classical (environment := environment) _
+      current)
+    (fun {_} _ current => half_borrowedRestored refs Reference current) state
 
 /-- Actual comparison and selected arithmetic restore every borrowed-reference correlation. -/
 lemma centeredTargetInto_borrowedRestored (refs : Refs ctx width) (Reference : Register)
@@ -216,18 +209,14 @@ private lemma finish_visited (refs : Refs ctx width) (path : (finishInto refs).P
     (visited : RuntimeCtx model.kind)
     (present : visited ∈ (finishInto refs).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · rcases path with ⟨flag, path⟩
-      cases flag with
-      | bit flag =>
-        cases flag
-        · exact List.mem_singleton.mp present
-        · change visited ∈ [ctx, ctx] at present
-          simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
-    · exact List.mem_singleton.mp present
+  cases path with
+  | inl _ => exact List.mem_singleton.mp present
+  | inr path =>
+    cases path with
+    | inl _ =>
+      change visited ∈ [ctx, ctx] at present
+      simpa only [List.mem_cons, List.not_mem_nil, or_false, or_self] using present
+    | inr _ => exact List.mem_singleton.mp present
 
 /-- Every selected native instruction retains the complete original supplied context. -/
 lemma centeredTargetInto_visited (refs : Refs ctx width)

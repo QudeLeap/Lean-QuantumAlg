@@ -55,11 +55,11 @@ lemma mask_eq_original (width : Nat) (field : Field) (first : Bool)
             2 ^ width.size else 0 := by
     rw [retainedControl, retainedKey, firstPosition]
     by_cases enabled : state.1.control = true
-    · simp only [enabled, if_true]
+    · simp only [enabled, ite_true]
       congr 1
       rw [← LengthBoundary.region_eq]
       exact (LengthAlignment.clipped_size width field first state).symm
-    · simp only [enabled, Bool.false_eq_true, if_false]
+    · simp only [enabled, Bool.false_eq_true, ite_false]
   have actualMask :
       (LengthCopy.mask width (decide (LengthClip.narrow width))
         (step width field first capacity state)).toNat =
@@ -72,9 +72,9 @@ lemma mask_eq_original (width : Nat) (field : Field) (first : Bool)
     · have encodedFits : encoded.2.1.toNat < 2 ^ width.size := by
         rw [firstPosition]
         by_cases enabled : state.1.control = true
-        · rw [if_pos enabled]
+        · rw [ite_eq_left enabled]
           exact (Nat.sub_le (width + 3) _).trans_lt narrowCase
-        · rw [if_neg enabled]
+        · rw [ite_eq_right enabled]
           exact Nat.two_pow_pos width.size
       rw [decide_eq_true narrowCase,
         LengthClip.prepareStep_mask_toNat width field encoded narrowCase prefixClean

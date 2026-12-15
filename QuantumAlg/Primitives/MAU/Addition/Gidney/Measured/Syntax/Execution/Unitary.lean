@@ -6,14 +6,16 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
+import all QuantumAlg.Core.Execution.Interpret.Laws
+import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Components.GateModel.Algorithm
 
 /-!
 # Actual native and selected-native blocks with concrete path carriers
 
-These equations keep the native Unit path and the actual stored-value Sigma
-path explicit. They avoid unfolding an unrelated dependent instruction family
+These equations keep the native Unit path and the actual finite selector path
+explicit. They avoid unfolding an unrelated dependent instruction family
 when transporting complete original Store/history/reference blocks.
 -/
 
@@ -63,42 +65,47 @@ lemma native_matrix (program : UnitaryCircuit AlgorithmGate.model oracles ctx.qu
   simpa only [acted, update, ExecutionState.applyUnitary_block,
     DensityOperator.applyUnitary_matrix] using pushed
 
-/-- Exact selected-native blocks retain the actual value read from the caller Store. -/
-lemma selected_matrix {shape : CShape} (input : CInputRef ctx shape)
-    (program : shape.Value → UnitaryCircuit AlgorithmGate.model oracles ctx.quantumLayout)
+/-- Exact fixed-selector blocks retain the actual value read from the caller Store. -/
+lemma selected_matrix {dimension : ℕ+} (input : CInputRef ctx (.finite dimension))
+    (program : Fin dimension → UnitaryCircuit AlgorithmGate.model oracles ctx.quantumLayout)
     (environment : (ExecutionModel.quantum AlgorithmGate.model oracles operations
       services).Environment)
     {Reference : Register} {History : Type} [Fintype History]
     (state : State ctx Reference (services.HiddenState × History))
-    (result : Store ctx × (services.HiddenState × (History × (Σ _ : shape.Value, Unit)))) :
-    (((Circuit.branch (model := .quantum AlgorithmGate.model oracles operations services)
-      (shape := shape) (allowAllocation := false) input (fun value =>
-      Circuit.unitary (operations := operations) (classicalOracles := services)
-        (program value))).execute environment Reference state).block result).matrix =
+    (result : Store ctx × (services.HiddenState × (History ×
+      (Circuit.finiteSelectedUnitary (allowAllocation := false)
+        (operations := operations) (classicalOracles := services) input program).Path))) :
+    (((Circuit.finiteSelectedUnitary (allowAllocation := false)
+      (operations := operations) (classicalOracles := services) input program).execute
+        environment Reference state).block result).matrix =
       ∑ original : Store ctx × (services.HiddenState × History),
-        if (original.1, (original.2.1, (original.2.2, ⟨original.1.read input, ()⟩))) =
-            result then
+        if (original.1, (original.2.1, (original.2.2,
+            Circuit.finiteSelectedPath (allowAllocation := false)
+              (operations := operations) (classicalOracles := services) input program
+              (original.1.read input).toFin))) = result then
           let operator := UnitaryOperator.prodTensor
-            ((program (original.1.read input)).matrix environment.quantum)
+            ((program (original.1.read input).toFin).matrix environment.quantum)
             (1 : UnitaryOperator Reference)
           (operator : HilbertOperator (Register.prod ctx.register Reference)) *
             (state.block original).matrix *
               (operator : HilbertOperator (Register.prod ctx.register Reference)).conjTranspose
         else 0 := by
+  let code := Circuit.finiteSelectedUnitary (allowAllocation := false)
+    (operations := operations) (classicalOracles := services) input program
   let acted := state.applyUnitary fun entry => UnitaryOperator.prodTensor
-    ((program (entry.1.read input)).matrix environment.quantum) (1 : UnitaryOperator Reference)
+    ((program (entry.1.read input).toFin).matrix environment.quantum)
+    (1 : UnitaryOperator Reference)
   let update : Store ctx × (services.HiddenState × History) →
-      Store ctx × (services.HiddenState × (History × (Σ _ : shape.Value, Unit))) :=
-    fun entry => (entry.1, (entry.2.1, (entry.2.2, ⟨entry.1.read input, ()⟩)))
-  have actual : (Circuit.branch
-      (model := .quantum AlgorithmGate.model oracles operations services) (shape := shape)
-      (allowAllocation := false) input (fun value => Circuit.unitary (operations := operations)
-        (classicalOracles := services) (program value))).execute environment Reference state =
-      acted.mapClassical update :=
-    (Circuit.selectedUnitary_execute input program environment state).trans
+      Store ctx × (services.HiddenState × (History × code.Path)) :=
+    fun entry => (entry.1, (entry.2.1, (entry.2.2,
+      Circuit.finiteSelectedPath (allowAllocation := false)
+        (operations := operations) (classicalOracles := services) input program
+        (entry.1.read input).toFin)))
+  have actual : code.execute environment Reference state = acted.mapClassical update :=
+    (Circuit.finiteSelectedUnitary_execute input program environment state).trans
       (ExecutionState.executionState_mapClassical_congr acted rfl)
   refine (congrArg (fun final : State ctx Reference
-    (services.HiddenState × (History × (Σ _ : shape.Value, Unit))) =>
+    (services.HiddenState × (History × code.Path)) =>
       (final.block result).matrix) actual).trans ?_
   have pushed := ExecutionState.mapClassical_block_matrix acted update result
   simpa only [acted, update, ExecutionState.applyUnitary_block,

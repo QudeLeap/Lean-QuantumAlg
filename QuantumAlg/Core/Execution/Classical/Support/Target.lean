@@ -8,6 +8,13 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Support
 
+/-!
+# Target states under classical observation
+
+Summing unobserved stores preserves a mixed-state promise determined by the
+actual observed result.
+-/
+
 namespace QuantumAlg.ExecutionState
 
 noncomputable section
@@ -27,12 +34,12 @@ lemma mapClassical_mixed_target {C D : Type} [Fintype C] [Fintype D] [DecidableE
   apply Finset.sum_congr rfl
   intro entry _
   by_cases selected : read entry = result
-  · simp only [selected, if_true]
+  · simp only [selected, ite_true]
     have actual := holds entry
     change (state.block entry).matrix =
       (state.block entry).mass • (target (read entry)).matrix at actual
     simpa only [selected] using actual
-  · simp only [selected, if_false, zero_smul]
+  · simp only [selected, ite_false, zero_smul]
 
 end
 

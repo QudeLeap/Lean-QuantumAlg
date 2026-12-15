@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Recovery.Batch.Values
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
@@ -92,7 +93,7 @@ lemma fixedBatchOutputPMF_some_sound {N factor : Nat} (input : Input N)
 /-- One complete internally sampled batch: sample the residue once, then run
 the fixed-member sixteen-measurement law and closed recovery. -/
 def sampledBatchOutputPMF {N : Nat} (input : Input N) : PMF (Option Nat) :=
-  (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind
+  (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind
     (fixedBatchOutputPMF input)
 
 /-- Every successful internally sampled batch output is a nontrivial factor. -/
@@ -130,7 +131,7 @@ lemma fixedBatchOutputPMFAtCount_some_sound {N factor sampleCount : Nat} (input 
 the fixed-member repeated-measurement law and closed recovery. -/
 def sampledBatchOutputPMFAtCount {N : Nat} (input : Input N)
     (sampleCount : Nat) : PMF (Option Nat) :=
-  (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).bind
+  (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).bind
     (fun sample => fixedBatchOutputPMFAtCount input sample sampleCount)
 
 /-- Every successful internally sampled batch output is a nontrivial factor. -/

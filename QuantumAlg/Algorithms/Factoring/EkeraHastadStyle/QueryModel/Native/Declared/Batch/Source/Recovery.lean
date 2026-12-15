@@ -6,7 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Source.Distribution
+public import QuantumAlg.Util.PMF.Uniform
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Source.Law
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
 import all QuantumAlg.Core.Measure.Distribution
 
@@ -175,7 +176,7 @@ canonical sampled batch output law. -/
 lemma sourceDistribution_map_recoverValue {N : Nat} (input : Input N) :
     (sourceDistribution input).map recoverValue = sampledBatchOutputPMF input := by
   rw [sourceDistribution, PMF.map_bind]
-  apply congrArg (PMF.bind (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))))
+  apply congrArg (PMF.bind (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))))
   funext source
   exact sourceValue_distribution_map_recoverValue input source
 

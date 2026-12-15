@@ -90,6 +90,44 @@ lemma updates_read_other_row (spec : ModulusSpec width)
         ((instructions 0).update spec modulus store) (fun index => different index.succ)).trans
           ((instructions 0).update_read_other_row spec modulus store array row (different 0))
 
+variable {model : ExecutionModel} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
+
+/-- The actual record retains unvisited rows even when the stored modulus is not canonical. -/
+lemma record_read_other_row (instruction : RowInstruction ctx width length)
+    (spec : ModulusSpec width) (modulus : CWriteRef ctx (.unsignedWord (width + 1)))
+    (environment : model.Environment) (before : Store ctx × model.HiddenState)
+    (array : CWriteRef ctx (.fixedVector length (.unsignedWord width)))
+    (row : Fin length) (different : instruction.writtenRow ≠ some row) :
+    (instruction.record spec modulus environment before).1.1.read (rowRead array row) =
+      before.1.read (rowRead array row) := by
+  cases instruction with
+  | add _ _ output | sub _ _ output | multiply _ _ output | coefficient _ output =>
+      apply record_read_other
+      change output.key ∉ [array.key]
+      simpa only [List.mem_singleton] using word_array_key_ne output array
+  | write written index input =>
+      apply rowWrite_read_of_row_ne
+      intro same
+      exact different (congrArg some same.symm)
+
+/-- Every actual indexed record preserves an unvisited complete coordinate word. -/
+lemma rangeRecord_read_other_row (spec : ModulusSpec width)
+    (modulus : CWriteRef ctx (.unsignedWord (width + 1))) (environment : model.Environment)
+    (count : Nat) (instructions : Fin count → RowInstruction ctx width length)
+    (before : Store ctx × model.HiddenState)
+    (array : CWriteRef ctx (.fixedVector length (.unsignedWord width))) (row : Fin length)
+    (different : ∀ index, (instructions index).writtenRow ≠ some row) :
+    (rangeRecord spec modulus environment count instructions before).1.1.read (rowRead array row) =
+      before.1.read (rowRead array row) := by
+  induction count generalizing before with
+  | zero => rfl
+  | succ count ih =>
+      exact (ih (fun index => instructions index.succ)
+        ((instructions 0).record spec modulus environment before).1
+        (fun index => different index.succ)).trans
+          ((instructions 0).record_read_other_row spec modulus environment before array row
+            (different 0))
+
 end RowInstruction
 
 end

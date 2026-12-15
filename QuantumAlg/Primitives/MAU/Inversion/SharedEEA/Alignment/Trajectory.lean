@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Macro.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Alignment.Advance
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Division.Trajectory
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Alignment.Test

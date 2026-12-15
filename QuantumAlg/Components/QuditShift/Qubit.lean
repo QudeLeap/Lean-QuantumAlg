@@ -136,7 +136,7 @@ public lemma qubitShiftCircuit_matrix (oracles : OracleModel)
       operator layout wire amount := by
   by_cases zero : amount = 0
   · subst amount
-    rw [qubitShiftCircuit, if_pos rfl, UnitaryCircuit.identity_matrix, zero_shift_operator]
+    rw [qubitShiftCircuit, ite_eq_left rfl, UnitaryCircuit.identity_matrix, zero_shift_operator]
   · have dimension : (layout.wire wire).dimension.val = 2 := congrArg PNat.val qubit
     have amountOne : amount = 1 := by
       apply Fin.ext
@@ -146,7 +146,7 @@ public lemma qubitShiftCircuit_matrix (oracles : OracleModel)
       calc
         amount.val = 1 := by omega
         _ = 1 % (layout.wire wire).dimension.val := by rw [dimension]
-    rw [qubitShiftCircuit, if_neg zero, amountOne]
+    rw [qubitShiftCircuit, ite_eq_right zero, amountOne]
     exact x_application_operator layout wire qubit
 
 /-- Default-model qubit corrections use the same exact-realization interface as custom models. -/
@@ -162,7 +162,7 @@ public lemma qubitShiftCircuit_events (oracles : OracleModel)
     (services : ClassicalOracleModel := .empty) :
     (qubitShiftCircuit layout wire qubit oracles amount).eventTrace operations services =
       if amount = 0 then [] else [.gate .singleQubit] := by
-  by_cases zero : amount = 0 <;> simp only [qubitShiftCircuit, zero, if_true, if_false]
+  by_cases zero : amount = 0 <;> simp only [qubitShiftCircuit, zero, ite_true, ite_false]
   all_goals rfl
 
 end

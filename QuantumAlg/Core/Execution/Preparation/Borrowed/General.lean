@@ -55,10 +55,10 @@ lemma prepareContext_mapClassical
   apply Finset.sum_congr rfl
   intro label _
   by_cases matching : update label = value
-  · simp only [matching, if_true]
+  · simp only [matching, ite_true]
     exact prepareContext_joined_entry state key layout fresh disjoint prepared label
       newRow newColumn oldRow oldColumn
-  · simp only [matching, if_false, Matrix.zero_apply, mul_zero]
+  · simp only [matching, ite_false, Matrix.zero_apply, mul_zero]
 
 omit [Fintype D] in
 /-- Every original classical block keeps its complete borrowed-reference observation. -/

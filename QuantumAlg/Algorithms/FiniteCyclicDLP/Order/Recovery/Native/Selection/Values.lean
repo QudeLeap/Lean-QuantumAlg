@@ -112,7 +112,7 @@ public lemma recoveryValue_some_mem (P : KnownOrderProblem G)
   by_cases accepted : attemptAcceptedValue P spec (inputs index) = true
   · refine ⟨index, accepted, ?_⟩
     exact Option.some.inj (by
-      simpa only [attemptOption, accepted, if_true] using member)
+      simpa only [attemptOption, accepted, ite_true] using member)
   · simp only [attemptOption, accepted] at member
     cases member
 
@@ -135,14 +135,14 @@ public lemma recoveryValue_eq_some_of_accepted (P : KnownOrderProblem G)
     by_cases accepted : attemptAcceptedValue P spec (inputs index) = true
     · have same : attemptCandidateValue spec (inputs index) = value :=
         Option.some.inj (by
-          simpa only [attemptOption, accepted, if_true] using actual)
+          simpa only [attemptOption, accepted, ite_true] using actual)
       exact same.symm.trans (unique index accepted)
     · simp only [attemptOption, accepted] at actual
       cases actual
   have chosen : some word ∈ candidates := by
     obtain ⟨index, accepted⟩ := present
     apply List.mem_ofFn.mpr
-    exact ⟨index, by simp only [attemptOption, accepted, if_true, unique index accepted]⟩
+    exact ⟨index, by simp only [attemptOption, accepted, ite_true, unique index accepted]⟩
   have result := retained_unique candidates word members chosen
   unfold recoveryValue
   change (match candidates.foldl FirstAccepted.retainFirst none with

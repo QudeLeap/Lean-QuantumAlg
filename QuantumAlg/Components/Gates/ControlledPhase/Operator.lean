@@ -42,14 +42,14 @@ public def qftControlledPhaseOperator {n : Nat} (control target : Fin n)
       ext i j
       by_cases hij : i = j
       · subst j
-        rw [Matrix.mul_apply, Matrix.one_apply, if_pos rfl]
+        rw [Matrix.mul_apply, Matrix.one_apply, ite_eq_left rfl]
         simp only [Matrix.star_apply]
         rw [Finset.sum_eq_single i]
         · simp only [Matrix.diagonal_apply_eq]
           by_cases hphase :
               i.val.testBit (WireAddress.bitIndex control).val &&
                 i.val.testBit (WireAddress.bitIndex target).val
-          · simp only [qftControlledPhaseFactor, hphase, if_pos]
+          · simp only [qftControlledPhaseFactor, hphase, ite_eq_left]
             change Complex.exp ((angle : Complex) * Complex.I) *
                 starRingEnd Complex
                   (Complex.exp ((angle : Complex) * Complex.I)) = 1
@@ -58,7 +58,7 @@ public def qftControlledPhaseOperator {n : Nat} (control target : Fin n)
         · intro k _ hki
           rw [Matrix.diagonal_apply_ne _ (Ne.symm hki), zero_mul]
         · simp
-      · rw [Matrix.mul_apply, Matrix.one_apply, if_neg hij]
+      · rw [Matrix.mul_apply, Matrix.one_apply, ite_eq_right hij]
         simp only [Matrix.star_apply]
         apply Finset.sum_eq_zero
         intro k _

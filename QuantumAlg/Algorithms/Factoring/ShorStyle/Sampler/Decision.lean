@@ -81,9 +81,8 @@ def factorBody (scratch : Proposal.ScratchRefs ctx width)
 def chooseResult (shared : Proposal.SharedRefs ctx width)
     (scratch : Proposal.ScratchRefs ctx width)
     (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) : Circuit model ctx ctx :=
-  .branch (FirstAccepted.cellRead scratch.positive) (fun value =>
-    if value.toBool then unitBody (model := model) shared scratch
-      else factorBody (model := model) scratch gcdResult)
+  .ifBit (FirstAccepted.cellRead scratch.positive)
+    (unitBody (model := model) shared scratch) (factorBody (model := model) scratch gcdResult)
 
 /-- Compute the GCD, overwrite the now-consumed extended candidate with one, and test equality. -/
 def acceptedBody (shared : Proposal.SharedRefs ctx width)
@@ -103,9 +102,9 @@ def acceptedBody (shared : Proposal.SharedRefs ctx width)
 def chooseAccepted (shared : Proposal.SharedRefs ctx width)
     (scratch : Proposal.ScratchRefs ctx width)
     (gcdResult : CWriteRef ctx (.unsignedWord (width + 1))) : Circuit model ctx ctx :=
-  .branch (FirstAccepted.cellRead shared.selector.accepted) (fun value =>
-    if value.toBool then acceptedBody (model := model) shared scratch gcdResult
-      else BitWord.instruction (execution := model) (clearWordOp scratch.candidate))
+  .ifBit (FirstAccepted.cellRead shared.selector.accepted)
+    (acceptedBody (model := model) shared scratch gcdResult)
+    (BitWord.instruction (execution := model) (clearWordOp scratch.candidate))
 
 /-- Complete actual parameter preparation after the ordered proposal scan. -/
 def circuit (shared : Proposal.SharedRefs ctx width) (scratch : Proposal.ScratchRefs ctx width)

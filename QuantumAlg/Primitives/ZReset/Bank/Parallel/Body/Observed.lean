@@ -55,7 +55,7 @@ lemma filter_store_matrix_sum {History : Type} [Fintype History] {Reference : Re
     by_cases selected : predicate stored <;> simp [selected]
   simp_rw [distribute]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true, ite_mul, one_mul, zero_mul]
+  simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, ite_mul, one_mul, zero_mul]
 
 /-- The actual writes preserve any predicate that each declared destination preserves. -/
 lemma writtenStore_predicate (positions : Fin width ≃ Fin ctx.systemCount)
@@ -102,7 +102,7 @@ lemma body_observed_entry (positions : Fin width ≃ Fin ctx.systemCount)
     (state : State ctx Reference (services.HiddenState × History))
     (left right : ctx.register.Index) (leftRef rightRef : Reference.Index) :
     (((body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).execute
+      (operations := operations) (services := services) positions qubits cells distinct).execute
         environment Reference state).filterClassical
           (fun entry => predicate entry.1)).quantumMarginal.matrix
       (left, leftRef) (right, rightRef) =
@@ -114,7 +114,7 @@ lemma body_observed_entry (positions : Fin width ≃ Fin ctx.systemCount)
   rw [filter_store_matrix_sum]
   simp_rw [body_store_entry positions qubits cells distinct]
   by_cases zero : left = ctx.quantumLayout.zeroLabel ∧ right = ctx.quantumLayout.zeroLabel
-  · simp only [if_pos zero]
+  · simp only [ite_eq_left zero]
     have distribute (stored : Store ctx) :
         (if predicate stored then
           ∑ basis : ctx.register.Index,
@@ -139,9 +139,9 @@ lemma body_observed_entry (positions : Fin width ≃ Fin ctx.systemCount)
     apply Finset.sum_congr rfl
     intro basis _
     rw [Finset.sum_comm, ExecutionState.filterClassical_matrix_weighted]
-    simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true, preserved,
+    simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true, preserved,
       ExecutionState.weightedMatrixEntry, ite_mul, one_mul, zero_mul]
-  · simp only [if_neg zero, ite_self, Finset.sum_const_zero]
+  · simp only [ite_eq_right zero, ite_self, Finset.sum_const_zero]
 
 end
 

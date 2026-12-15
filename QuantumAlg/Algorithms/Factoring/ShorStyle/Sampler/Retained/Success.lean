@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Run
 
 /-!
@@ -35,13 +36,13 @@ lemma samplerRetained_run_relationalDistribution (ctx : RuntimeCtx model.kind) {
     (input : Execution.OracleInput model.classicalOracles ctx Reference) :
     (run (model := model) ctx N).relationalDistribution environment input =
       (input.state.toPMF input.normalized).bind (fun original =>
-        (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+        (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
           (fun value => (original.1, outputValue specification value))) := by
   have mapped := congrArg (fun distribution : PMF (run (model := model) ctx N).Record =>
     distribution.map (fun record => (record.2.2.1, (output ctx N).eval record.1)))
       (samplerRetained_run_distribution (environment := environment) ctx specification input)
   refine mapped.trans ((PMF.map_bind (input.state.toPMF input.normalized)
-    (fun original => (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map
+    (fun original => (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map
       (fun value => (resultStore specification original.1 value,
         (original.2, (original.1, resultPath (model := model) ctx N original.1 value)))))
     (fun record => (record.2.2.1, (output ctx N).eval record.1))).trans ?_)
@@ -49,7 +50,7 @@ lemma samplerRetained_run_relationalDistribution (ctx : RuntimeCtx model.kind) {
   funext original
   rw [PMF.map_comp]
   apply congrArg (fun update =>
-    (PMF.uniformOfFintype (Fin (2 ^ residueSamplingBits N))).map update)
+    (finiteUniformPMF (Fin (2 ^ residueSamplingBits N))).map update)
   funext value
   exact congrArg (Prod.mk original.1)
     (samplerRetained_output_resultStore ctx specification original.1 value)

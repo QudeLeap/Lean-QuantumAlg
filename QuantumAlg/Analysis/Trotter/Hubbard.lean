@@ -77,7 +77,7 @@ lemma secondOrderCommutatorSum_le_coarseBound {L : ℕ} (hL : Even L) (τ u μ :
     (colourHamiltonian_opNorm_le hL τ 0) (colourHamiltonian_opNorm_le hL τ 1)
   rw [plaqFamily, onsiteHamiltonian_centered]
   simp only [coarseCommutatorBound, Nat.cast_pow] at h ⊢
-  convert h using 1 <;> first | rfl | ring
+  convert h using 1; ring
 
 /-- The extensive coefficient multiplying `t³/r²` in the repeated-step error. -/
 @[expose] def localErrorCoefficient (L : ℕ) (τ u : ℝ) : ℝ :=

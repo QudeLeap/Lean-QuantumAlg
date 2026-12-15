@@ -9,12 +9,11 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Model
 
 /-!
-# Original fixed-width signed-reduction bridges
+# Fixed-width signed-reduction bridges
 
-The original sign-threshold and two's-complement magnitude arithmetic is
-independent of machine execution. Existing names and proof bodies are
-preserved, including the positive-width and nonzero-input conditions used
-only inside the actual lexical signed-reduction implementation.
+The sign-threshold and two's-complement magnitude identities are independent
+of machine execution. Positive-width and nonzero-input conditions are explicit
+where needed by the lexical signed-reduction implementation.
 -/
 
 namespace QuantumAlg.ClassicalRoutines.NumberTheory.Checked.SignedReduction

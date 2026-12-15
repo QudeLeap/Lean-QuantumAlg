@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication
+import QuantumAlg.Primitives.Arithmetic.PlainAdder
 public import QuantumAlg.Util.EllipticCurve
 import all QuantumAlg.Util.EllipticCurve
 import Lean.Elab.Tactic.Omega
@@ -62,7 +62,6 @@ def basePointYNat : Nat :=
 def fieldWidth : Nat :=
   Nat.clog 2 primeModulus
 
-set_option exponentiation.threshold 260 in
 /-- The derived P-256 field width is 256 bits. -/
 lemma fieldWidth_eq_256 : fieldWidth = 256 := by
   change Nat.clog 2 primeModulus = 256
@@ -79,7 +78,6 @@ lemma fieldWidth_eq_256 : fieldWidth = 256 := by
       (Nat.lt_clog_iff_pow_lt (by norm_num)).2 hpower
     exact Nat.succ_le_iff.mpr hclog
 
-set_option exponentiation.threshold 260 in
 /-- The standard modulus fits strictly inside its derived binary carrier. -/
 lemma primeModulus_lt_capacity : primeModulus < 2 ^ fieldWidth := by
   rw [fieldWidth_eq_256, show (256 : Nat) = 16 * 16 by norm_num, pow_mul]
@@ -132,19 +130,6 @@ public structure CurveCertificate where
   nonsingular :
     (4 : ZMod fieldModulus) * coefficientA ^ 3 +
         (27 : ZMod fieldModulus) * coefficientB ^ 2 ≠ 0
-
-/-- Parameterized modular-arithmetic data derived from the certified modulus. -/
-@[implicit_reducible]
-def arithmeticParameters (cert : CurveCertificate) :
-    PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.Parameters where
-  width := fieldWidth
-  widthPos := by rw [fieldWidth_eq_256]; norm_num
-  modulus := modulusWord
-  one_lt_modulus := (by norm_num : 1 < 3).trans three_lt_fieldModulus
-  modulusPos := lt_trans (by norm_num) three_lt_fieldModulus
-  modulusOdd := by
-    exact cert.prime.odd_of_ne_two
-      (ne_of_gt ((by norm_num : 2 < 3).trans three_lt_fieldModulus))
 
 /-- The standard P-256 short-Weierstrass curve. -/
 public def curve (cert : CurveCertificate) :

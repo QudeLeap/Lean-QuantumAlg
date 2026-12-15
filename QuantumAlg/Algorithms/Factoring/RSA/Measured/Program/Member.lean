@@ -8,7 +8,9 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Born
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Parent
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Kernel
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Seed
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Parent.Kernel
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Terminal
 import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 
@@ -111,16 +113,8 @@ lemma rsaMeasuredParent_member_seeded (input : Input N) (count : Nat) (batch : F
       (MeasuredRSAModel.HiddenState × History)) :
     BasisSeeded.Holds (memberSeed base noQuantum N count)
       ((member base noQuantum N input count batch index).execute environment Reference state) :=
-  Round.measuredRound_seeded (environment := environment)
-    (Recycling.ClassicalFrame.context base N count)
-    (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-    (FirstAccepted.cellRead (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.parameterRef base N count batch)))
-    (measuredRSA_arithmeticBits_atLeastTwo input) (modulusWord N)
-    (parameterGenerator N) (parameterTargetWord N)
-    (bankWrite base noQuantum N count (Recycling.ClassicalFrame.packedRef base N count batch index))
-    state
+  ProductDispatch.Member.seeded base noQuantum N count
+    input batch index environment state
 
 /-- Actual fresh measured output propagates every complete parent/reference observation. -/
 lemma rsaMeasuredParent_member_parent_referenceFiberSum (input : Input N)
@@ -138,18 +132,8 @@ lemma rsaMeasuredParent_member_parent_referenceFiberSum (input : Input N)
       ExecutionState.referenceFiberSum state
         (fun entry _ => memberParentReferenceKernel base N count batch index weight
           (parentStoreAt base noQuantum N count entry.1)) left right := by
-  have positive : 0 < (modulusWord N).toNat := by
-    rw [measuredRSA_modulusWord_toNat]
-    exact Nat.zero_lt_of_lt input.modulus_gt_one
-  refine (Round.measuredRound_parent_referenceFiberSum
-    (Recycling.ClassicalFrame.context base N count)
-    (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-    (FirstAccepted.cellRead (Recycling.ClassicalFrame.parameterRef base N count batch))
-    (modulusWord N) (measuredRSA_arithmeticBits_atLeastTwo input)
-    (parameterGenerator N) (parameterTargetWord N) positive
-    (Recycling.ClassicalFrame.packedRef base N count batch index)
-    environment Reference state seeded weight left right).trans ?_
+  refine (ProductDispatch.Member.parent_reference_kernel base noQuantum N count
+    input batch index environment Reference state seeded weight left right).trans ?_
   apply congrArg (fun observe => ExecutionState.referenceFiberSum state observe left right)
   funext entry _basis
   exact rsaMeasuredParent_member_kernel_terminal base noQuantum N input count batch index

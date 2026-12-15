@@ -65,7 +65,7 @@ public lemma operatorAt_ofPerm (permutation : Equiv.Perm source.Basis) :
   have matching := permutationAt_eq_iff source target position dimensions permutation row column
   by_cases actual : permutationAt source target position dimensions permutation row = column
   · obtain ⟨localMatch, complementMatch⟩ := matching.mp actual
-    rw [if_pos actual, if_pos localMatch, if_pos complementMatch, one_mul]
+    rw [ite_eq_left actual, ite_eq_left localMatch, ite_eq_left complementMatch, one_mul]
   · by_cases localMatch :
         permutation (selectedInput source target position dimensions row) =
           selectedInput source target position dimensions column
@@ -73,8 +73,8 @@ public lemma operatorAt_ofPerm (permutation : Equiv.Perm source.Basis) :
           target.restrictComplementBasis (Finset.univ.map position) row ≠
             target.restrictComplementBasis (Finset.univ.map position) column :=
         fun same => actual (matching.mpr ⟨localMatch, same⟩)
-      rw [if_neg actual, if_pos localMatch, if_neg complementMismatch, mul_zero]
-    · rw [if_neg actual, if_neg localMatch, zero_mul]
+      rw [ite_eq_right actual, ite_eq_left localMatch, ite_eq_right complementMismatch, mul_zero]
+    · rw [ite_eq_right actual, ite_eq_right localMatch, zero_mul]
 
 end
 

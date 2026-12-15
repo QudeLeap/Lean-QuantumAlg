@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Compatibility.Coordinates
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Resources
@@ -43,40 +44,17 @@ def classicalOperationBound (N : Nat) : Nat → Nat
       (ResourcePool.weightedCount Resource.Event.classicalOperationWeight
           (Batch.sourceEventBudget N) +
         ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-          (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35) + 1
+          (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 +
+          16 * normalizationClassicalAllowance N) + 1
 
 /-- The closed width ceiling includes the sixteen additional persistent sample packs per batch. -/
 def scalarClassicalOperationBound (N : Nat) : Nat → Nat
   | 0 => 0
   | count + 1 => (count + 1) *
-      (44 * modulusBits N + 198 +
+      (44 * modulusBits N + 198 + 16 * normalizationClassicalAllowance N +
         LatticeFixedBatchRecoveryMachine.eventCountBound
           (modulusBits N) (shortLogBits N) (tradeoffBits N)
           (RSA.ShortLogWidths.coordinateWidth N (shortLogBits N) (tradeoffBits N))) + 1
-
-private lemma word_classicalWeight {gates : GateModel} {oracles : OracleModel}
-    {width : Nat} {layout : QuantumLayout width}
-    (word : UnitaryCircuit gates oracles layout)
-    (operations : ClassicalOpModel) (services : ClassicalOracleModel) :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-      (word.eventCost operations services) = 0 := by
-  apply ResourcePool.weightedCount_eq_zero_of_mem
-  intro event emitted
-  cases event with
-  | classicalOperation coordinate =>
-      have absent := UnitaryCircuit.unitaryCircuit_event_count_classical_context
-        word operations services (.classicalOperation coordinate)
-      have positive := Multiset.count_pos.mpr emitted
-      change 0 < ResourcePool.count (.classicalOperation coordinate)
-        (word.eventCost operations services) at positive
-      rw [absent] at positive
-      exact False.elim (Nat.not_lt_zero _ positive)
-  | _ => rfl
-
-private lemma member_classicalWeight (N : Nat) :
-    ResourcePool.weightedCount Resource.Event.classicalOperationWeight (memberEventBudget N) =
-      1 := by
-  simp [memberEventBudget, word_classicalWeight, Resource.Event.classicalOperationWeight]
 
 private lemma reset_classicalWeight (N : Nat) :
     ResourcePool.weightedCount Resource.Event.classicalOperationWeight
@@ -96,11 +74,12 @@ private lemma first_classicalWeight (N : Nat) :
       ResourcePool.weightedCount Resource.Event.classicalOperationWeight
         (Batch.sourceEventBudget N) +
       ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-        (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 := by
+        (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 +
+        16 * normalizationClassicalAllowance N := by
   simp only [Retry.firstEventBudget, Batch.Recovery.firstEventBudget, Batch.firstEventBudget,
     Batch.setupEventBudget, Batch.reusedSampleEventBudget, reuseEventBudget,
     ResourcePool.weightedCount_add, ResourcePool.weightedCount_nsmul,
-    ResourcePool.weightedCount_singleton, preparationEventBudget, member_classicalWeight,
+    ResourcePool.weightedCount_singleton, preparationEventBudget, chargedMember_classicalWeight,
     reset_classicalWeight, selection_classicalWeight, Batch.copyEvent]
   simp only [Resource.Event.classicalOperationWeight]
   omega
@@ -111,11 +90,12 @@ private lemma next_classicalWeight (N : Nat) :
       ResourcePool.weightedCount Resource.Event.classicalOperationWeight
         (Batch.sourceEventBudget N) +
       ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-        (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 := by
+        (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 +
+        16 * normalizationClassicalAllowance N := by
   simp only [Retry.nextEventBudget, Batch.Recovery.nextEventBudget, Batch.nextEventBudget,
     Batch.reusedSampleEventBudget, reuseEventBudget,
     ResourcePool.weightedCount_add, ResourcePool.weightedCount_nsmul,
-    ResourcePool.weightedCount_singleton, member_classicalWeight,
+    ResourcePool.weightedCount_singleton, chargedMember_classicalWeight,
     reset_classicalWeight, selection_classicalWeight, Batch.copyEvent,
     Resource.Event.classicalOperationWeight]
   omega
@@ -158,8 +138,10 @@ lemma declaredCleanup_classicalOperationBound_le_scalar (N : Nat) (count : Nat) 
       have batch : ResourcePool.weightedCount Resource.Event.classicalOperationWeight
             (Batch.sourceEventBudget N) +
           ResourcePool.weightedCount Resource.Event.classicalOperationWeight
-            (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 ≤
-          44 * modulusBits N + 198 + LatticeFixedBatchRecoveryMachine.eventCountBound
+            (LatticeFixedBatchRecoveryMachine.eventEnvelope (model := model N) N) + 35 +
+            16 * normalizationClassicalAllowance N ≤
+          44 * modulusBits N + 198 + 16 * normalizationClassicalAllowance N +
+            LatticeFixedBatchRecoveryMachine.eventCountBound
             (modulusBits N) (shortLogBits N) (tradeoffBits N)
             (RSA.ShortLogWidths.coordinateWidth N (shortLogBits N) (tradeoffBits N)) := by omega
       exact Nat.add_le_add_right (Nat.mul_le_mul_left (count + 1) batch) 1

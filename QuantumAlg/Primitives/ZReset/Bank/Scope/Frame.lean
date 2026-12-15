@@ -78,16 +78,14 @@ private lemma reset_filter_selector {gates : GateModel} {oracles : OracleModel}
       (ZReset.circuit (services := services) wire output realizations).execute
         ⟨environment.quantum, environment.classical⟩ Reference
         (state.filterClassical (fun entry => selector entry.1 = value)) := by
-  let body : (CShape.finite (ctx.quantumLayout.wire wire).dimension).Value →
-      Circuit (.quantum gates oracles .empty services) ctx ctx := fun result =>
-    .unitary (realizations (-result.toFin)).circuit
-  have selected := filter_branch (environment := environment) (.storage output.toCStorageRef) body
-    (fun store => selector store = value)
-    (fun _selected _reference {_history} _historyFinite part =>
-      filter_unitary part _ (fun store => selector store = value))
+  let program : Fin (ctx.quantumLayout.wire wire).dimension →
+      UnitaryCircuit gates oracles ctx.quantumLayout :=
+    fun result => (realizations (-result)).circuit
+  have selected := filter_finiteUnitary (allowAllocation := true) (environment := environment)
+    (.storage output.toCStorageRef) program (fun store => selector store = value)
   exact filter_seq (Circuit.measureZ (allowAllocation := true) (classicalOracles := services)
     (gates := gates) (oracles := oracles) wire output)
-    (.branch (.storage output.toCStorageRef) body)
+    (Circuit.finiteSelectedUnitary (.storage output.toCStorageRef) program)
     (fun store => selector store = value)
     (fun reference {_history} _historyFinite initial =>
       measurement_filter_selector wire output selector preserved value reference initial)

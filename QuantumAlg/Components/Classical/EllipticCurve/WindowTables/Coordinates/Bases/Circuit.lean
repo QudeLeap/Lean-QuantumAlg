@@ -39,6 +39,16 @@ def baseStep (spec : ModulusSpec width) (source destination : Fin length) :
   .seq (frame.doubleCircuit spec source destination)
     (Circuit.forRange 15 (fun _ => frame.doubleCircuit spec destination destination))
 
+/-- Sixteen actual runtime doublings use the same stored modulus and destination. -/
+def runtimeBaseStep (source destination : Fin length) : Circuit model ctx ctx :=
+  .seq (frame.runtimeDoubleCircuit source destination)
+    (Circuit.forRange 15 (fun _ => frame.runtimeDoubleCircuit destination destination))
+
+/-- Erasing the unused specification preserves the complete original base-step program. -/
+lemma baseStep_eq_runtimeBaseStep (spec : ModulusSpec width) (source destination : Fin length) :
+    frame.baseStep (model := model) spec source destination =
+      frame.runtimeBaseStep source destination := rfl
+
 variable {baseCount : Nat} (frame : CoordinateFrame ctx width (baseCount + 1))
 
 /-- Existing row zero and every successive window base are constructed by their real paid code. -/

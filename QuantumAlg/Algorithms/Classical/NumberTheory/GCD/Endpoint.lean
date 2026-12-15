@@ -6,12 +6,12 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Core.Algorithm
-public import QuantumAlg.Components.Classical.Model.BitWord.Execution
-public import QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
+public import QuantumAlg.Algorithms.Classical.NumberTheory.GCD.Program
+import all QuantumAlg.Algorithms.Classical.NumberTheory.GCD.Program
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Core.Execution.Circuit.Weighted
+import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Algorithm.RelationalLaws
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
@@ -19,6 +19,10 @@ import all QuantumAlg.Components.Classical.Word
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Preservation
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Space
+import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
+import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
+import all QuantumAlg.Components.Classical.Model.BitWord.Selection
+import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-!
 # Total native fixed-width GCD endpoint
@@ -38,44 +42,6 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 open ClassicalRoutines.NumberTheory.GCD
 
-/-- Two intrinsically bounded unsigned words, including the unique zero-width pair. -/
-public abbrev inputShape (width : Nat) : CShape :=
-  .product (.unsignedWord width) (.unsignedWord width)
-
-/-- One intrinsically bounded unsigned greatest-common-divisor result. -/
-public abbrev outputShape (width : Nat) : CShape := .unsignedWord width
-
-/-- The actual input pair is borrowed classical storage under key zero. -/
-@[reducible] public def inputContext (width : Nat) : RuntimeCtx .classical :=
-  RuntimeCtx.empty.addBorrowedInput ⟨0⟩ (inputShape width) (by decide)
-
-private lemma resultFresh (width : Nat) :
-    (⟨1⟩ : StorageKey) ∉ (inputContext width).keys := by
-  change (⟨1⟩ : StorageKey) ∉ [⟨0⟩]
-  decide
-
-/-- The final context keeps the complete borrowed pair and the actual retained result. -/
-@[reducible] public def outputContext (width : Nat) : RuntimeCtx .classical :=
-  (inputContext width).addRetained ⟨1⟩ (outputShape width) (resultFresh width)
-
-/-- Read the existing input pair structurally. -/
-public def inputRef (width : Nat) : CInputRef (inputContext width) (inputShape width) :=
-  .storage (CStorageRef.borrowedInputHead RuntimeCtx.empty ⟨0⟩ (inputShape width) (by decide))
-
-private def resultRead (width : Nat) : CInputRef (outputContext width) (outputShape width) :=
-  retainedRead (inputContext width) width ⟨1⟩ (resultFresh width)
-
-private def code (width : Nat) : Circuit (.classical BitWord.model .empty) (inputContext width)
-  (outputContext width) :=
-  retainedCircuit (model := .classical BitWord.model .empty) (inputRef width) ⟨1⟩ (resultFresh
-    width)
-
-/-- The actual unsigned output contains the greatest common divisor of the original operands. -/
-@[expose] public def accepts (width : Nat) (store : Execution.Store (inputContext width))
-    (output : (outputShape width).Value) : Prop :=
-  output.toNat = Nat.gcd (store.read (inputRef width)).first.toNat
-    (store.read (inputRef width)).second.toNat
-
 /-- Independent total fixed-width GCD specification.
 
 **Input.**
@@ -89,7 +55,7 @@ private def code (width : Nat) : Circuit (.classical BitWord.model .empty) (inpu
   iterations, and one final copy, with every native operation coordinate kept.
 - At most `7 * width + 1` resident and `5 * width + 1` auxiliary classical
   bits, including the retained result and the temporary division pair.
-- No quantum systems or quantum depth are required.
+- The circuit stores 28 nodes. It uses no quantum systems or quantum time.
 **Success.**
 - The exact relation holds with probability one. The borrowed pair retains
   its complete joint correlations with every external reference.
@@ -107,22 +73,27 @@ private def code (width : Nat) : Circuit (.classical BitWord.model .empty) (inpu
   successLB := fun _ _ => ⟨1, le_rfl⟩
   states := fun _ _ => []
   resources :=
-    { events := nativeEnvelope (.classical BitWord.model .empty) width
-      resident := fun .classicalBits => 7 * width + 1
-      auxiliary := fun .classicalBits => 5 * width + 1 }
+    { events := ResourcePool.ofList (model := .classical BitWord.model .empty)
+        [.classicalOperation (.wordUnary .copy width), .classicalOperation (.wordUnary .copy width),
+          .classicalOperation (.wordBinary .equal width), .classicalOperation (.bit .not)] +
+        (ResourcePool.scale (2 * width + 1)
+          (ResourcePool.ofList (model := .classical BitWord.model .empty)
+            [.classicalOperation (.divRem width width),
+              .classicalOperation (.wordUnary .copy width),
+              .classicalOperation (.wordUnary .copy width),
+              .classicalOperation (.wordBinary .equal width), .classicalOperation (.bit .not)]) +
+          ResourcePool.singleton (model := .classical BitWord.model .empty)
+            (.classicalOperation (.wordUnary .copy width)))
+      resident := SpacePool.ofCounts [(.classicalBits, 7 * width + 1)]
+      auxiliary := SpacePool.ofCounts [(.classicalBits, 5 * width + 1)]
+      codeSize := 28 }
   quantumTimeLimit := 0
 
-/-- Execute the expanded circuit and explicitly list every final live key. -/
-public def algorithm (width : Nat) :
-    Algorithm (.classical BitWord.model .empty) (inputContext width) (outputContext width)
-      (outputShape width) where
-  run :=
-    { code := code width
-      output := Output.all (outputContext width) (.read (resultRead width)) }
-
-/-- Both actual final live keys appear in the complete output manifest. -/
-public lemma gcdNative_output_listing (width : Nat) :
-    (algorithm width).run.output.listing = (outputContext width).keys := (rfl)
+private lemma literal_events (width : Nat) :
+    (problem width).resources.events = nativeEnvelope (.classical BitWord.model .empty) width := by
+  unfold problem nativeEnvelope initializationEvents remainderEvents
+  unfold ClassicalAlgorithms.NumberTheory.Euclid.gcdFuel BitWord.selectedCoordinate
+  rfl
 
 private noncomputable def finalStore (width : Nat) (store : Execution.Store (inputContext width)) :
     Execution.Store (outputContext width) :=
@@ -144,7 +115,7 @@ private lemma finalStore_accepts (width : Nat) (store : Execution.Store (inputCo
 
 private lemma actual_resident (width : Nat) (path : (code width).Path) :
     (code width).peakResidentSpace path ≤
-      (fun .classicalBits => 7 * width + 1 : SpacePool .classical) := by
+      (SpacePool.ofCounts [(.classicalBits, 7 * width + 1)] : SpacePool .classical) := by
   refine (gcdRetained_resident_le (model := .classical BitWord.model .empty)
     (inputRef width) ⟨1⟩ (resultFresh width) path).trans ?_
   intro axis
@@ -154,7 +125,7 @@ private lemma actual_resident (width : Nat) (path : (code width).Path) :
 
 private lemma actual_auxiliary (width : Nat) (path : (code width).Path) :
     (code width).peakAuxiliarySpace path ≤
-      (fun .classicalBits => 5 * width + 1 : SpacePool .classical) := by
+      (SpacePool.ofCounts [(.classicalBits, 5 * width + 1)] : SpacePool .classical) := by
   refine (gcdRetained_auxiliary_le (model := .classical BitWord.model .empty)
     (inputRef width) ⟨1⟩ (resultFresh width) path).trans ?_
   intro axis
@@ -211,7 +182,7 @@ private lemma success_probability (width : Nat)
   exact finalStore_accepts width store.1
 
 /-- The complete expanded native GCD algorithm meets its independent total contract. -/
-public theorem main (width : Nat) :
+@[entrypoint] public theorem main (width : Nat) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate (problem width) := by
   refine ⟨algorithm width, ?_⟩
   constructor
@@ -225,6 +196,8 @@ public theorem main (width : Nat) :
     exact Circuit.borrowedRestored_of_noBorrowedQuantum
       (code width) environment (by rfl) reference state
   · intro _environment _witness _Reference _input _valid _initialization path _supported
+    change (code width).resourcePool path ≤ (problem width).resources.events
+    rw [literal_events]
     exact gcdRetained_pool_le (model := .classical BitWord.model .empty) (inputRef width) ⟨1⟩
       (resultFresh width) path
   · intro _environment _witness _Reference _input _valid _initialization path _supported
@@ -233,6 +206,10 @@ public theorem main (width : Nat) :
     exact actual_auxiliary width path
   · intro _environment _witness _Reference _input _valid _initialization path _supported
     exact le_of_eq (Circuit.quantumTime_classicalModel _ _)
+  · change (code width).size ≤ 28
+    unfold code
+    exact le_of_eq (retainedCircuit_size (model := .classical BitWord.model .empty)
+      (inputRef width) ⟨1⟩ (resultFresh width))
 
 end
 

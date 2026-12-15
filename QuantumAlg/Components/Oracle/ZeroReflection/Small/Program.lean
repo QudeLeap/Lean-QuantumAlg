@@ -134,7 +134,7 @@ lemma program_matrix (oracles : OracleModel)
     HilbertOperator.applyVec_ket] at actual
   simp only [UnitaryOperator.applyVec, HilbertOperator.applyVec_ket] at expected
   by_cases zero : column = 0
-  · rw [if_pos zero] at actual expected
+  · rw [ite_eq_left zero] at actual expected
     change ((program oracles width physical small).matrix environment)
         (physical.basisEquiv.symm row)
         (physical.basisEquiv.symm (column)) =
@@ -145,7 +145,7 @@ lemma program_matrix (oracles : OracleModel)
     rw [NormalizedVector.ket_apply] at actual expected
     simp only [Equiv.symm_apply_eq, Equiv.apply_symm_apply] at actual
     exact actual.trans expected.symm
-  · rw [if_neg zero] at actual expected
+  · rw [ite_eq_right zero] at actual expected
     change ((program oracles width physical small).matrix environment)
         (physical.basisEquiv.symm row)
         (physical.basisEquiv.symm (column)) =

@@ -9,6 +9,7 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Eliminate
 import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Complete records of actual selected-pivot row elimination
@@ -114,13 +115,15 @@ def eliminateTargetStep (matrix : CWriteRef ctx (.fixedVector rowCount (.unsigne
     Store ctx × (eliminateTarget matrix pivot target column).Path :=
   staticRecord (target = pivot) (instDecidableEqFin rowCount target pivot)
     (.id (model := model) ctx)
-    (.branch (eliminationBit matrix target column)
-      (eliminationChoice (model := model) matrix pivot target))
+    (.ifBit (eliminationBit matrix target column)
+      (eliminationChoice (model := model) matrix pivot target (.bit true))
+      (eliminationChoice (model := model) matrix pivot target (.bit false)))
     (fun current => (current, ()))
-    (fun current =>
-      let value := current.read (eliminationBit matrix target column)
-      let actual := eliminationChoiceStep matrix pivot target value current
-      (actual.1, ⟨value, actual.2⟩)) store
+    (Circuit.ifBitStoreRecord (eliminationBit matrix target column)
+      (eliminationChoice (model := model) matrix pivot target (.bit true))
+      (eliminationChoice (model := model) matrix pivot target (.bit false))
+      (eliminationChoiceStep matrix pivot target (.bit true))
+      (eliminationChoiceStep matrix pivot target (.bit false))) store
 
 /-- Every complete quantum-reference block follows the original actual target decision. -/
 lemma gf2EliminateTarget_execute
@@ -136,24 +139,29 @@ lemma gf2EliminateTarget_execute
             (eliminateTargetStep matrix pivot target column entry.1).2)))) := by
   exact staticRecord_execute (target = pivot) (instDecidableEqFin rowCount target pivot)
     (.id (model := model) ctx)
-    (.branch (eliminationBit matrix target column)
-      (eliminationChoice (model := model) matrix pivot target))
+    (.ifBit (eliminationBit matrix target column)
+      (eliminationChoice (model := model) matrix pivot target (.bit true))
+      (eliminationChoice (model := model) matrix pivot target (.bit false)))
     (fun current => (current, ()))
-    (fun current =>
-      let value := current.read (eliminationBit matrix target column)
-      let actual := eliminationChoiceStep matrix pivot target value current
-      (actual.1, ⟨value, actual.2⟩))
+    (Circuit.ifBitStoreRecord (eliminationBit matrix target column)
+      (eliminationChoice (model := model) matrix pivot target (.bit true))
+      (eliminationChoice (model := model) matrix pivot target (.bit false))
+      (eliminationChoiceStep matrix pivot target (.bit true))
+      (eliminationChoiceStep matrix pivot target (.bit false)))
     (fun reference {_} _ current => by
       refine (Circuit.execute_id_mapClassical
         (environment := environment) (model := model) reference current).trans ?_
       congr 1
       exact Subsingleton.elim _ _)
     (fun reference {_} _ current =>
-      Circuit.execute_branchStoreRecord
-        (environment := environment) (model := model) (eliminationBit matrix target column)
-        (eliminationChoice (model := model) matrix pivot target)
-        (eliminationChoiceStep matrix pivot target)
-        (eliminationChoice_execute (model := model) matrix pivot target) reference current)
+      Circuit.execute_ifBitStoreRecord (eliminationBit matrix target column)
+        (eliminationChoice (model := model) matrix pivot target (.bit true))
+        (eliminationChoice (model := model) matrix pivot target (.bit false)) environment
+        (eliminationChoiceStep matrix pivot target (.bit true))
+        (eliminationChoiceStep matrix pivot target (.bit false))
+        (eliminationChoice_execute (model := model) matrix pivot target (.bit true))
+        (eliminationChoice_execute (model := model) matrix pivot target (.bit false))
+        reference current)
     Reference state
 
 omit [BitWord.Selected model] in
@@ -181,8 +189,9 @@ lemma gf2EliminateTarget_store
   dsimp only [eliminateTargetStep]
   rw [staticRecord_store]
   by_cases same : target = pivot
-  · simp only [if_pos same]
-  · simp only [if_neg same]
+  · simp only [ite_eq_left same]
+  · simp only [ite_eq_right same]
+    rw [Circuit.ifBitStoreRecord_store]
     cases selected : store.read (eliminationBit matrix target column) with
     | bit bit => cases bit <;> rfl
 

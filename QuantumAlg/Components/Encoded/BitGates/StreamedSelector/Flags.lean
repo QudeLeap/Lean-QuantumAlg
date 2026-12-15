@@ -95,7 +95,7 @@ lemma foldBitsAt_eq_label_flags (frame : SelectorFrame encoding width)
       cases chosen : bits ⟨depth, by omega⟩ with
       | false =>
           simp only [SelectorFrame.addressLabelAt, read, chosen, Bool.not_false,
-            Bool.and_true, Bool.and_false, Bool.false_eq_true, if_false]
+            Bool.and_true, Bool.and_false, Bool.false_eq_true, ite_false]
           rw [leftIH, foldBitsAt_false]
           apply foldl_flags_congr
           intro label present
@@ -111,7 +111,7 @@ lemma foldBitsAt_eq_label_flags (frame : SelectorFrame encoding width)
           simp [different]
       | true =>
           simp only [SelectorFrame.addressLabelAt, read, chosen, Bool.not_true,
-            Bool.and_false, Bool.and_true, if_true]
+            Bool.and_false, Bool.and_true, ite_true]
           rw [foldBitsAt_false, rightIH]
           have leftOff : (labelsAt left offset (SelectorFrame.left_bound bounded)).foldl
               (fun value label => action label false value) state =

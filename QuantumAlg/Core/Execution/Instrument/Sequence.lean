@@ -79,7 +79,14 @@ def RecordedInstrument.seq (head : RecordedInstrument first FirstOutcome environ
               (tail.operator (original.1, original.2.1) outcome)).conjTranspose)
       (by
         intro selected
-        exact (tail.blocks Reference middle selected).trans (sum_condition_decisions _ _ _ _))
+        refine (tail.blocks Reference middle selected).trans ?_
+        apply Finset.sum_congr rfl
+        intro original _
+        apply Finset.sum_congr rfl
+        intro outcome _
+        by_cases chosen : sourceFullRetainedRecord tail.record original outcome = selected
+        · simp only [ite_eq_left chosen]
+        · simp only [ite_eq_right chosen])
       wrap result
     refine remapped.trans ?_
     dsimp only [middle]
@@ -109,10 +116,10 @@ def RecordedInstrument.seq (head : RecordedInstrument first FirstOutcome environ
     rw [sameRecord]
     by_cases selected : sourceFullRetainedRecord
         (sourceRecordedSequenceRecord head tail) original (firstOutcome, lastOutcome) = result
-    · rw [if_pos selected, if_pos selected]
+    · rw [ite_eq_left selected, ite_eq_left selected]
       simp only [sourceFullRetainedRecord, referenceLift_mul,
         Matrix.conjTranspose_mul, mul_assoc]
-    · rw [if_neg selected, if_neg selected]
+    · rw [ite_eq_right selected, ite_eq_right selected]
 
 end
 

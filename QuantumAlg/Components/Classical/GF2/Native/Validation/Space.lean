@@ -51,14 +51,16 @@ private lemma rowBody_resident
   refine (Circuit.peakResidentSpace_seq
     (BitWord.instruction (execution := model) (pivotClearOp parity))
     (.seq (Circuit.forRange width (validationColumn input candidate parity product row))
-      (.branch (.storage parity.toCStorageRef) (decisionChoice true success))) path).trans ?_
+      (validationParityCheck parity success)) path).trans ?_
   unfold BitWord.instruction
   rw [Circuit.peakResidentSpace_classical, Circuit.peakResidentSpace_seq]
   apply SpacePool.max_eq_left
   refine SpacePool.max_le (Circuit.forRange_resident_le width _ _ le_rfl
     (fun column path => (column_resident input candidate parity product row column path).le)
     path.2.1) ?_
-  exact (choice_resident true success path.2.2.1 path.2.2.2).le
+  cases path.2.2 with
+  | inl child => exact (choice_resident true success (.bit true) child).le
+  | inr child => exact (choice_resident true success (.bit false) child).le
 
 /-- An executed row has both real bit cells plus the full resident context. -/
 lemma gf2ValidationRow_resident
@@ -92,16 +94,14 @@ lemma gf2ValidationSample_resident_le
     (row : Fin rowCount) (path : (validationSample input candidate success row).Path) :
     (validationSample input candidate success row).peakResidentSpace path ≤
       SpacePool.ofShape .bit + (SpacePool.ofShape .bit + ctx.residentSpace) := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · refine (SpacePool.max_zero _).le.trans ?_
-        intro axis
-        change ctx.residentSpace axis ≤ SpacePool.ofShape .bit axis +
-          (SpacePool.ofShape .bit axis + ctx.residentSpace axis)
-        omega
-      · exact (gf2ValidationRow_resident input candidate success row path).le
+  cases path with
+  | inl child => exact (gf2ValidationRow_resident input candidate success row child).le
+  | inr _ =>
+      refine (SpacePool.max_zero _).le.trans ?_
+      intro axis
+      change ctx.residentSpace axis ≤ SpacePool.ofShape .bit axis +
+        (SpacePool.ofShape .bit axis + ctx.residentSpace axis)
+      omega
 
 /-- Actual row scopes are reused; the final marker keeps the whole original resident context. -/
 lemma gf2ValidationSamples_resident_le
@@ -149,14 +149,16 @@ private lemma rowBody_auxiliary
   refine (Circuit.peakAuxiliarySpace_seq
     (BitWord.instruction (execution := model) (pivotClearOp parity))
     (.seq (Circuit.forRange width (validationColumn input candidate parity product row))
-      (.branch (.storage parity.toCStorageRef) (decisionChoice true success))) path).trans ?_
+      (validationParityCheck parity success)) path).trans ?_
   unfold BitWord.instruction
   rw [Circuit.peakAuxiliarySpace_classical, Circuit.peakAuxiliarySpace_seq]
   apply SpacePool.max_eq_left
   refine SpacePool.max_le (Circuit.forRange_auxiliary_le width _ _ le_rfl
     (fun column path => (column_auxiliary input candidate parity product row column path).le)
     path.2.1) ?_
-  exact (choice_auxiliary true success path.2.2.1 path.2.2.2).le
+  cases path.2.2 with
+  | inl child => exact (choice_auxiliary true success (.bit true) child).le
+  | inr child => exact (choice_auxiliary true success (.bit false) child).le
 
 /-- An executed row has both real bit cells plus the full auxiliary context. -/
 lemma gf2ValidationRow_auxiliary
@@ -190,16 +192,14 @@ lemma gf2ValidationSample_auxiliary_le
     (row : Fin rowCount) (path : (validationSample input candidate success row).Path) :
     (validationSample input candidate success row).peakAuxiliarySpace path ≤
       SpacePool.ofShape .bit + (SpacePool.ofShape .bit + ctx.auxiliarySpace) := by
-  rcases path with ⟨value, path⟩
-  cases value with
-  | bit value =>
-      cases value
-      · refine (SpacePool.max_zero _).le.trans ?_
-        intro axis
-        change ctx.auxiliarySpace axis ≤ SpacePool.ofShape .bit axis +
-          (SpacePool.ofShape .bit axis + ctx.auxiliarySpace axis)
-        omega
-      · exact (gf2ValidationRow_auxiliary input candidate success row path).le
+  cases path with
+  | inl child => exact (gf2ValidationRow_auxiliary input candidate success row child).le
+  | inr _ =>
+      refine (SpacePool.max_zero _).le.trans ?_
+      intro axis
+      change ctx.auxiliarySpace axis ≤ SpacePool.ofShape .bit axis +
+        (SpacePool.ofShape .bit axis + ctx.auxiliarySpace axis)
+      omega
 
 /-- Actual row scopes are reused; the final marker keeps the whole original auxiliary context. -/
 lemma gf2ValidationSamples_auxiliary_le

@@ -9,6 +9,7 @@ module
 public import QuantumAlg.Core.Algorithm.AlgorithmRun
 public import QuantumAlg.Core.Algorithm.Problem
 public import QuantumAlg.Core.Algorithm.Solves
+public import QuantumAlg.Core.Algorithm.Solves.Budget
 public import QuantumAlg.Core.Algorithm.Composition.Embedding.Solves
 public import QuantumAlg.Core.Algorithm.Composition.Parallel.Solves
 

@@ -59,7 +59,7 @@ lemma doubleRecord_coordinateValue (curve : CurveSpec width) (source destination
     CoordinateValue curve (returned.read (rowRead frame.x destination))
       (returned.read (rowRead frame.y destination)) (point + point) := by
   dsimp only
-  rw [frame.doubleRecord_store]
+  rw [frame.doubleRecord_store curve.field source destination environment before loaded]
   exact frame.doubleStore_coordinateValue curve source destination before.1 point
     loaded curveValue input doubled
 

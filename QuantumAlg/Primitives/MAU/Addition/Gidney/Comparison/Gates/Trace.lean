@@ -39,9 +39,9 @@ lemma gidneyComparisonGates_trace (width : Nat) (pivot : Fin (2 ^ width + 1)) :
     (comparisonGates width pivot).map (event .empty) =
       (comparisonProgram width pivot).eventTrace := by
   by_cases zero : pivot.val = 0
-  · rw [comparisonGates, if_pos zero, comparisonProgram, if_pos zero]
+  · rw [comparisonGates, ite_eq_left zero, comparisonProgram, ite_eq_left zero]
     rfl
-  · rw [comparisonGates, if_neg zero, comparisonProgram, if_neg zero]
+  · rw [comparisonGates, ite_eq_right zero, comparisonProgram, ite_eq_right zero]
     simp only [positiveComparisonGates, List.map_append, gidneyPackedOffsetGates_trace,
       gidneyLowOffsetGates_trace, positiveComparisonProgram, UnitaryCircuit.seq_eventTrace]
     rfl

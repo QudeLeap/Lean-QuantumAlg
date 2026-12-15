@@ -7,10 +7,12 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Construction
+public import QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Budget
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Algorithms.Teleportation.Construction
+import all QuantumAlg.Algorithms.Teleportation.Native.Words
+import all QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Budget
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 import all QuantumAlg.Core.Base.UnitaryCircuit
@@ -39,30 +41,6 @@ namespace QuantumAlg.QuantumTeleportation.Parallel.Resources
 noncomputable section
 
 open QuantumAlg.Execution Gate
-
-/-- One original Alice block emits one CNOT and one Hadamard gate. -/
-@[expose] public def aliceBudget : ResourcePool model :=
-  ResourcePool.singleton (model := model) (.gate .cnot) +
-    ResourcePool.singleton (model := model) (.gate .singleQubit)
-
-/-- The actual stored pair selects at most two native one-qubit corrections. -/
-@[expose] public def correctionBudget : ResourcePool model :=
-  2 • ResourcePool.singleton (model := model) (.gate .singleQubit)
-
-/-- Independent limit: n CNOTs, at most 3n one-qubit gates, and 2n actual measurements. -/
-@[expose] public def eventBudget (count : Nat) : ResourcePool model :=
-  count • aliceBudget + (count * 2) • ResourcePool.singleton (model := model) (.gate .singleQubit) +
-    (count * 2) • ResourcePool.singleton (model := model) (.measurement (2 : ℕ+))
-
-/-- All supplied quantum systems and actual result cells stay live. -/
-@[expose] public def residentBudget (count : Nat) : SpacePool .quantum
-  | .classicalBits => 2 * count
-  | .quantumSystems dimension => if dimension = 2 then 3 * count else 0
-
-/-- Supplied quantum systems are excluded; the real retained result cells are auxiliary. -/
-@[expose] public def auxiliaryBudget (count : Nat) : SpacePool .quantum
-  | .classicalBits => 2 * count
-  | .quantumSystems _ => 0
 
 private lemma block_alice_events : Block.aliceWord.eventCost = aliceBudget := by
   let first := UnitaryCircuit.onBinaryPrefix 1 Block.aliceCnot
@@ -121,31 +99,38 @@ lemma correctionWord_events (count : Nat) (bits : Fin count → Bool × Bool) :
           add_le_add (block_correction_events _ _) (ih _)
         _ = (count + 1) • correctionBudget := by rw [succ_nsmul, add_comm]
 
-/-- Both upper-bound summands come from the actual word and the actual measurement path. -/
+private lemma correction_resources (count : Nat)
+    (path : (Feedback.code count .empty .empty .empty).Path) :
+    (Feedback.code count .empty .empty .empty).resourcePool path ≤
+      (count * 2) • ResourcePool.singleton (model := Parallel.model) (.gate .singleQubit) := by
+  rw [Circuit.resourcePool, Feedback.code_eventTrace, ResourcePool.ofList_replicate]
+  apply ResourcePool.le_iff_count.mpr
+  intro event
+  rw [ResourcePool.count_scale, ResourcePool.count_nsmul]
+  apply Nat.mul_le_mul_right
+  simpa only [Nat.mul_comm] using Feedback.selectedCount_le count .empty .empty .empty path
+
+/-- The original complete native and measurement event budget remains valid on every full path. -/
 lemma code_events (count : Nat) (path : (code count).Path) :
     (code count).resourcePool path ≤ eventBudget count := by
   change ResourcePool.ofList ((onContext count (aliceWord count)).eventTrace ++
     ((Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
       (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
       (readouts count)).eventTrace path.2.1 ++
-        (selectedCorrection count path.2.2.1).eventTrace)) ≤ _
+        (Feedback.code count .empty .empty .empty).eventTrace path.2.2)) ≤ _
   rw [ResourcePool.ofList_append, ResourcePool.ofList_append,
-    UnitaryCircuit.ofList_eventTrace_eq_eventCost, UnitaryCircuit.ofList_eventTrace_eq_eventCost]
+    UnitaryCircuit.ofList_eventTrace_eq_eventCost]
   change (aliceWord count).eventCost +
     ((Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
       (oracles := .empty) (operations := .empty) (classicalOracles := .empty)
       (readouts count)).resourcePool path.2.1 +
-        (correctionWord count (storedBits path.2.2.1)).eventCost) ≤ _
-  have measured := QubitReadouts.measurement_resources (allowAllocation := false)
+        (Feedback.code count .empty .empty .empty).resourcePool path.2.2) ≤ _
+  have actualMeasurements := QubitReadouts.measurement_resources (allowAllocation := false)
     (gates := AlgorithmGate.model) (oracles := .empty) (operations := .empty) (services := .empty)
     (measuredPosition count) (measuredPosition_dimension count) (resultCell count) path.2.1
-  have combined := add_le_add (aliceWord_events count).le
-    (add_le_add measured.le (correctionWord_events count (storedBits path.2.2.1)))
-  refine combined.trans_eq ?_
-  change count • aliceBudget +
-    ((count * 2) • ResourcePool.singleton (model := model) (.measurement (2 : ℕ+)) +
-      count • correctionBudget) = _
-  rw [eventBudget, correctionBudget, ← mul_nsmul]
+  refine (add_le_add (aliceWord_events count).le
+    (add_le_add actualMeasurements.le (correction_resources count path.2.2))).trans_eq ?_
+  unfold eventBudget
   ac_rfl
 
 private lemma finiteTwo_bits : CShape.bitWidth (.finite 2) = 1 := by decide
@@ -189,8 +174,6 @@ lemma code_space (count : Nat) (path : (code count).Path) :
   ⟨((code count).fixed_peakResidentSpace path).trans (context_resident count),
     ((code count).fixed_peakAuxiliarySpace path).trans (context_auxiliary count)⟩
 
-/-- The empty bank has no gates; each nonempty bank has two sequential two-layer stages. -/
-@[expose] public def timeBudget (count : Nat) : Nat := if count = 0 then 0 else 4
 
 
 end

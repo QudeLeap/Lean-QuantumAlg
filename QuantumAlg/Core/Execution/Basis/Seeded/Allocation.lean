@@ -53,7 +53,7 @@ private lemma outside_entry (seed : ctx.register.Index) (state : State ctx Refer
     (fun matrix : HilbertOperator (Register.prod ctx.register Reference) =>
       matrix (left, leftRef) (right, rightRef))
     (store_matrix state original)).trans
-      ((seeded original left right leftRef rightRef).trans (if_neg outside))
+      ((seeded original left right leftRef rightRef).trans (ite_eq_right outside))
 
 /-- Changing only the actual finite history keeps every complete store seed block. -/
 lemma mapHistory (seed : ctx.register.Index) (state : State ctx Reference History)
@@ -62,8 +62,8 @@ lemma mapHistory (seed : ctx.register.Index) (state : State ctx Reference Histor
   intro original left right leftRef rightRef
   by_cases supported : left = seed ∧ right = seed
   · obtain ⟨rfl, rfl⟩ := supported
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · refine Eq.trans ?_ (if_neg supported).symm
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · refine Eq.trans ?_ (ite_eq_right supported).symm
     have entries := mapStore_entry_zero state id (fun entry => update entry.2) original
       (left, leftRef) (right, rightRef)
       (outside_entry seed state seeded left right leftRef rightRef supported)
@@ -114,8 +114,8 @@ private lemma retain_raw (seed : ctx.register.Index) (state : State ctx Referenc
   intro original left right leftRef rightRef
   by_cases supported : left = seed ∧ right = seed
   · obtain ⟨rfl, rfl⟩ := supported
-    exact (if_pos ⟨rfl, rfl⟩).symm
-  · refine Eq.trans ?_ (if_neg supported).symm
+    exact (ite_eq_left ⟨rfl, rfl⟩).symm
+  · refine Eq.trans ?_ (ite_eq_right supported).symm
     have entries := mapStore_entry_zero state
       (fun store => store.pushRetained key shape fresh) (fun entry => (entry.2, ())) original
       (left, leftRef) (right, rightRef)

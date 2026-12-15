@@ -100,16 +100,16 @@ lemma complete_decoded (width : Nat) (value : Fin 2) (first second : Fin (2 ^ wi
     split <;> rw [decoded_control]
   · intro index
     rw [(action.2 index).1, decoded_control]
-    simp only [List.mem_finRange, if_true]
+    simp only [List.mem_finRange, ite_true]
     by_cases zero : value = 0
-    · rw [if_pos zero, if_pos zero]
-    · rw [if_neg zero, if_neg zero, decoded_right, decoded_left]
+    · rw [ite_eq_left zero, ite_eq_left zero]
+    · rw [ite_eq_right zero, ite_eq_right zero, decoded_right, decoded_left]
   · intro index
     rw [(action.2 index).2, decoded_control]
-    simp only [List.mem_finRange, if_true]
+    simp only [List.mem_finRange, ite_true]
     by_cases zero : value = 0
-    · rw [if_pos zero, if_pos zero]
-    · rw [if_neg zero, if_neg zero, decoded_left, decoded_right]
+    · rw [ite_eq_left zero, ite_eq_left zero]
+    · rw [ite_eq_right zero, ite_eq_right zero, decoded_left, decoded_right]
 
 end
 

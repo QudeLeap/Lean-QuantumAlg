@@ -81,6 +81,44 @@ lemma gf2ValidationColumn_execute
     (operation_execute (validationProductOp input candidate product row column))
     (operation_execute (validationParityOp parity product)) Reference state
 
+/-- The fixed parity arms retain the actual selected path and entire resulting store. -/
+def validationParityCheckStep (parity success : CWriteRef ctx .bit) (store : Store ctx) :
+    Store ctx × (validationParityCheck parity success).Path :=
+  Circuit.ifBitStoreRecord (.storage parity.toCStorageRef)
+    (decisionChoice (model := model) true success (.bit true))
+    (decisionChoice (model := model) true success (.bit false))
+    (decisionChoiceStep true success (.bit true))
+    (decisionChoiceStep true success (.bit false)) store
+
+private lemma parityCheck_execute (parity success : CWriteRef ctx .bit)
+    (Reference : Register) {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History)) :
+    (validationParityCheck (model := model) parity success).execute environment Reference state =
+      state.mapClassical (fun entry =>
+        ((validationParityCheckStep parity success entry.1).1,
+          (entry.2.1, (entry.2.2, (validationParityCheckStep parity success entry.1).2)))) :=
+  Circuit.execute_ifBitStoreRecord (.storage parity.toCStorageRef)
+    (decisionChoice (model := model) true success (.bit true))
+    (decisionChoice (model := model) true success (.bit false)) environment
+    (decisionChoiceStep true success (.bit true))
+    (decisionChoiceStep true success (.bit false))
+    (decisionChoice_execute (model := model) true success (.bit true))
+    (decisionChoice_execute (model := model) true success (.bit false)) Reference state
+
+/-- The actual two-arm record retains the original parity-dependent store transformation. -/
+lemma validationParityCheckStep_store (parity success : CWriteRef ctx .bit) (store : Store ctx) :
+    (validationParityCheckStep parity success store).1 =
+      (decisionChoiceStep true success (store.read (.storage parity.toCStorageRef)) store).1 := by
+  change (Circuit.ifBitStoreRecord _ _ _ _ _ _).1 = _
+  rw [Circuit.ifBitStoreRecord_store]
+  have selected (value : CShape.Value .bit) (current : Store ctx) :
+      (if value.toBool then (decisionChoiceStep true success (.bit true) current).1
+        else (decisionChoiceStep true success (.bit false) current).1) =
+        (decisionChoiceStep true success value current).1 := by
+    cases value with
+    | bit value => cases value <;> rfl
+  exact selected _ _
+
 /-- The actual row starts with clear, then columns, then the current stored parity branch. -/
 def validationRowBodyStep (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
     (candidate : CWriteRef ctx (.unsignedWord width))
@@ -90,20 +128,15 @@ def validationRowBodyStep (input : CInputRef ctx (.fixedVector rowCount (.bits w
     (BitWord.instruction (execution := model) (pivotClearOp parity))
     (.seq (Circuit.forRange width
         (validationColumn (model := model) input candidate parity product row))
-      (.branch (.storage parity.toCStorageRef)
-        (decisionChoice (model := model) true success)))
+      (validationParityCheck (model := model) parity success))
     (BitWord.instructionStep (execution := model) (pivotClearOp parity))
     (Circuit.sequenceStoreRecord
       (Circuit.forRange width
         (validationColumn (model := model) input candidate parity product row))
-      (.branch (.storage parity.toCStorageRef)
-        (decisionChoice (model := model) true success))
+      (validationParityCheck (model := model) parity success)
       (Circuit.forRangeStoreRecord width _
         (validationColumnStep (model := model) input candidate parity product row))
-      (fun current =>
-        let value := current.read (.storage parity.toCStorageRef)
-        let actual := decisionChoiceStep true success value current
-        (actual.1, ⟨value, actual.2⟩))) store
+      (validationParityCheckStep parity success)) store
 
 /-- The original full row body follows the same real finite record for every complete state. -/
 lemma gf2ValidationRowBody_execute
@@ -124,11 +157,7 @@ lemma gf2ValidationRowBody_execute
     (Circuit.execute_sequenceStoreRecord (environment := environment) (model := model) _ _ _ _
       (Circuit.execute_forRangeStoreRecord (environment := environment) (model := model) width _ _
         (gf2ValidationColumn_execute (model := model) input candidate parity product row))
-      (fun reference {_} _ current => Circuit.execute_branchStoreRecord
-        (environment := environment) (model := model)
-        (.storage parity.toCStorageRef) (decisionChoice (model := model) true success)
-        (decisionChoiceStep true success) (decisionChoice_execute (model := model) true success)
-        reference current))
+      (parityCheck_execute (model := model) parity success))
     Reference state
 
 /-- The real product cell is pushed and popped around the complete actual row body. -/
@@ -213,9 +242,11 @@ def validationSampleStep (input : CInputRef ctx (.fixedVector rowCount (.bits wi
     (candidate : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
     (row : Fin rowCount) (store : Store ctx) :
     Store ctx × (validationSample input candidate success row).Path :=
-  let value := store.read (.storage success.toCStorageRef)
-  let actual := validationRowChoiceStep input candidate success row value store
-  (actual.1, ⟨value, actual.2⟩)
+  Circuit.ifBitStoreRecord (.storage success.toCStorageRef)
+    (validationRowChoice (model := model) input candidate success row (.bit true))
+    (validationRowChoice (model := model) input candidate success row (.bit false))
+    (validationRowChoiceStep input candidate success row (.bit true))
+    (validationRowChoiceStep input candidate success row (.bit false)) store
 
 /-- The actual current success value controls the complete original row transformation. -/
 lemma gf2ValidationSample_execute
@@ -229,11 +260,32 @@ lemma gf2ValidationSample_execute
         ((validationSampleStep input candidate success row entry.1).1,
           (entry.2.1, (entry.2.2,
             (validationSampleStep input candidate success row entry.1).2)))) :=
-  Circuit.execute_branchStoreRecord
-    (environment := environment) (model := model) (.storage success.toCStorageRef)
-    (validationRowChoice (model := model) input candidate success row)
-    (validationRowChoiceStep input candidate success row)
-    (rowChoice_execute (model := model) input candidate success row) Reference state
+  Circuit.execute_ifBitStoreRecord (.storage success.toCStorageRef)
+    (validationRowChoice (model := model) input candidate success row (.bit true))
+    (validationRowChoice (model := model) input candidate success row (.bit false)) environment
+    (validationRowChoiceStep input candidate success row (.bit true))
+    (validationRowChoiceStep input candidate success row (.bit false))
+    (rowChoice_execute (model := model) input candidate success row (.bit true))
+    (rowChoice_execute (model := model) input candidate success row (.bit false)) Reference state
+
+/-- The fixed success arms select exactly the original complete row store transformation. -/
+lemma validationSampleStep_store
+    (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
+    (candidate : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
+    (row : Fin rowCount) (store : Store ctx) :
+    (validationSampleStep input candidate success row store).1 =
+      (validationRowChoiceStep input candidate success row
+        (store.read (.storage success.toCStorageRef)) store).1 := by
+  change (Circuit.ifBitStoreRecord _ _ _ _ _ _).1 = _
+  rw [Circuit.ifBitStoreRecord_store]
+  have selected (value : CShape.Value .bit) (current : Store ctx) :
+      (if value.toBool then (validationRowChoiceStep input candidate success row
+          (.bit true) current).1
+        else (validationRowChoiceStep input candidate success row (.bit false) current).1) =
+        (validationRowChoiceStep input candidate success row value current).1 := by
+    cases value with
+    | bit value => cases value <;> rfl
+  exact selected _ _
 
 /-- The actual row records always precede the original final success self-AND. -/
 def validateSamplesStep (input : CInputRef ctx (.fixedVector rowCount (.bits width)))

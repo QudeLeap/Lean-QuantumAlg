@@ -93,7 +93,7 @@ lemma secondDenominator_true_eq
     (P Q : AffinePoint E) (hforward : GenericAddDomain P Q) :
     Semantics.secondDenominator true P.x P.y Q.x Q.y =
       Q.x - genericAddX E P Q := by
-  rw [Semantics.secondDenominator, if_pos rfl]
+  rw [Semantics.secondDenominator, ite_eq_left rfl]
   rw [selectedSlope_true_eq_genericAddSlope E P Q hforward]
   simp [genericAddX,
     genericAddXFromSlope, toWeierstrassCurve,
@@ -131,7 +131,7 @@ lemma selectedOutputX_true
     (P Q : AffinePoint E) (hforward : GenericAddDomain P Q) :
     Semantics.selectedOutputX true P.x P.y Q.x Q.y =
       genericAddX E P Q := by
-  rw [Semantics.selectedOutputX, if_pos rfl,
+  rw [Semantics.selectedOutputX, ite_eq_left rfl,
     secondDenominator_true_eq E P Q hforward]
   ring
 
@@ -140,7 +140,7 @@ lemma selectedOutputY_true
     (P Q : AffinePoint E) (hforward : GenericAddDomain P Q) :
     Semantics.selectedOutputY true P.x P.y Q.x Q.y =
       genericAddY E P Q := by
-  rw [Semantics.selectedOutputY, if_pos rfl,
+  rw [Semantics.selectedOutputY, ite_eq_left rfl,
     selectedSlope_true_eq_genericAddSlope E P Q hforward,
     secondDenominator_true_eq E P Q hforward]
   have line := slope_mul_denominator E P Q hforward

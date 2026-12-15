@@ -102,12 +102,13 @@ private lemma xor2_apply {q r : Fin m} (hqr : q ≠ r) (g h : Fin 4) (k : Fin m)
   simp only [pauliXor]
   by_cases hq : k = q
   · subst hq
-    rw [Function.update_self, Function.update_of_ne hqr, Pi.zero_apply, if_pos rfl,
+    rw [Function.update_self, Function.update_of_ne hqr, Pi.zero_apply, ite_eq_left rfl,
       show xor4 g 0 = g from by fin_cases g <;> rfl]
-  · rw [Function.update_of_ne hq, Pi.zero_apply, if_neg hq]
+  · rw [Function.update_of_ne hq, Pi.zero_apply, ite_eq_right hq]
     by_cases hr : k = r
-    · subst hr; rw [Function.update_self, if_pos rfl, show xor4 0 h = h from by fin_cases h <;> rfl]
-    · rw [Function.update_of_ne hr, Pi.zero_apply, if_neg hr]; decide
+    · subst hr; rw [Function.update_self, ite_eq_left rfl,
+        show xor4 0 h = h from by fin_cases h <;> rfl]
+    · rw [Function.update_of_ne hr, Pi.zero_apply, ite_eq_right hr]; decide
 
 /-- Reading off a three-site witness `σ_0^{g₀} ⊕ σ_p^{gₚ} ⊕ σ_r^{gᵣ}` at an index
 (`0,p,r` distinct). -/
@@ -122,7 +123,6 @@ private lemma xor3_apply [NeZero m] {p r : Fin m} (h0p : (0 : Fin m) ≠ p) (h0r
       | (fin_cases g0 <;> rfl)
       | (fin_cases gp <;> rfl)
       | (fin_cases gr <;> rfl)
-      | decide
       | simp_all
 
 /-- With at least three qubits, any two sites miss a third. -/
@@ -178,12 +178,12 @@ lemma exists_so_anticomm {d : Fin m → Fin 4} (hm : 2 ≤ m) (hd : d ≠ 0) :
     let _ : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.mpr hm
     obtain ⟨r, hr⟩ := exists_ne q
     refine ⟨pauliXor (Function.update 0 q 1) (Function.update 0 r 2), ?_, ?_⟩
-    · rw [yCount_eq_one (s := r) (by rw [xor2_apply (Ne.symm hr), if_neg hr, if_pos rfl])
+    · rw [yCount_eq_one (s := r) (by rw [xor2_apply (Ne.symm hr), ite_eq_right hr, ite_eq_left rfl])
         (fun k hk => by
           rw [xor2_apply (Ne.symm hr)]
           by_cases hkq : k = q
-          · rw [if_pos hkq]; decide
-          · rw [if_neg hkq, if_neg hk]; decide)]
+          · rw [ite_eq_left hkq]; decide
+          · rw [ite_eq_right hkq, ite_eq_right hk]; decide)]
       decide
     · rw [pauliOmega_xor_left, pauliOmega_update_single_left, pauliOmega_update_single_left, hq]
       have hdr : omega4 2 (d r) = 0 := by
@@ -217,13 +217,14 @@ private lemma exists_so_common (hm : 3 ≤ m) [NeZero m] {x : Fin m → Fin 4}
     · -- A-gen: z = X₀ · Y_q
       obtain ⟨q, hq0, hqXZ⟩ := hq
       refine ⟨pauliXor (Function.update 0 0 1) (Function.update 0 q 2), ?_, ?_,
-        ha0 _ (by rw [xor2_apply (Ne.symm hq0), if_pos rfl])⟩
-      · rw [yCount_eq_one (s := q) (by rw [xor2_apply (Ne.symm hq0), if_neg hq0, if_pos rfl])
+        ha0 _ (by rw [xor2_apply (Ne.symm hq0), ite_eq_left rfl])⟩
+      · rw [yCount_eq_one (s := q) (by rw [xor2_apply (Ne.symm hq0), ite_eq_right hq0,
+          ite_eq_left rfl])
           (fun k hk => by
             rw [xor2_apply (Ne.symm hq0)]
             by_cases hk0 : k = 0
-            · rw [if_pos hk0]; decide
-            · rw [if_neg hk0, if_neg hk]; decide)]
+            · rw [ite_eq_left hk0]; decide
+            · rw [ite_eq_right hk0, ite_eq_right hk]; decide)]
         decide
       · rw [pauliOmega_xor_left, pauliOmega_update_single_left, pauliOmega_update_single_left, hI]
         rcases hqXZ with h | h <;> rw [h] <;> decide
@@ -240,17 +241,18 @@ private lemma exists_so_common (hm : 3 ≤ m) [NeZero m] {x : Fin m → Fin 4}
         · exact absurd ⟨r, hr0, Or.inr h⟩ hq
       refine ⟨pauliXor (pauliXor (Function.update 0 0 1) (Function.update 0 p 1))
         (Function.update 0 r 2), ?_, ?_,
-        ha0 _ (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), if_pos rfl])⟩
+        ha0 _ (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), ite_eq_left rfl])⟩
       · rw [yCount_eq_one (s := r)
-          (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), if_neg hr0, if_neg hrp,
-            if_pos rfl])
+          (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), ite_eq_right hr0,
+            ite_eq_right hrp,
+            ite_eq_left rfl])
           (fun k hk => by
             rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp)]
             by_cases hk0 : k = 0
-            · rw [if_pos hk0]; decide
-            · rw [if_neg hk0]; by_cases hkp : k = p
-              · rw [if_pos hkp]; decide
-              · rw [if_neg hkp, if_neg hk]; decide)]
+            · rw [ite_eq_left hk0]; decide
+            · rw [ite_eq_right hk0]; by_cases hkp : k = p
+              · rw [ite_eq_left hkp]; decide
+              · rw [ite_eq_right hkp, ite_eq_right hk]; decide)]
         decide
       · rw [pauliOmega_xor_left, pauliOmega_xor_left, pauliOmega_update_single_left,
           pauliOmega_update_single_left, pauliOmega_update_single_left, hI, hp]
@@ -260,13 +262,14 @@ private lemma exists_so_common (hm : 3 ≤ m) [NeZero m] {x : Fin m → Fin 4}
     · -- B-gen: z = X₀ · Y_q
       obtain ⟨q, hq0, hqIY⟩ := hq
       refine ⟨pauliXor (Function.update 0 0 1) (Function.update 0 q 2), ?_, ?_,
-        ha0 _ (by rw [xor2_apply (Ne.symm hq0), if_pos rfl])⟩
-      · rw [yCount_eq_one (s := q) (by rw [xor2_apply (Ne.symm hq0), if_neg hq0, if_pos rfl])
+        ha0 _ (by rw [xor2_apply (Ne.symm hq0), ite_eq_left rfl])⟩
+      · rw [yCount_eq_one (s := q) (by rw [xor2_apply (Ne.symm hq0), ite_eq_right hq0,
+          ite_eq_left rfl])
           (fun k hk => by
             rw [xor2_apply (Ne.symm hq0)]
             by_cases hk0 : k = 0
-            · rw [if_pos hk0]; decide
-            · rw [if_neg hk0, if_neg hk]; decide)]
+            · rw [ite_eq_left hk0]; decide
+            · rw [ite_eq_right hk0, ite_eq_right hk]; decide)]
         decide
       · rw [pauliOmega_xor_left, pauliOmega_update_single_left, pauliOmega_update_single_left, hY]
         rcases hqIY with h | h <;> rw [h] <;> decide
@@ -286,18 +289,19 @@ private lemma exists_so_common (hm : 3 ≤ m) [NeZero m] {x : Fin m → Fin 4}
       have hxr := hall r hr0
       refine ⟨pauliXor (pauliXor (Function.update 0 0 1) (Function.update 0 ⟨1, by omega⟩ 2))
         (Function.update 0 r (if x r = 1 then 3 else 1)), ?_, ?_,
-        ha0 _ (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), if_pos rfl])⟩
+        ha0 _ (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), ite_eq_left rfl])⟩
       · rw [yCount_eq_one (s := (⟨1, by omega⟩ : Fin m))
-          (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), if_neg hp0, if_pos rfl])
+          (by rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp), ite_eq_right hp0,
+            ite_eq_left rfl])
           (fun k hk => by
             rw [xor3_apply (Ne.symm hp0) (Ne.symm hr0) (Ne.symm hrp)]
             by_cases hk0 : k = 0
-            · rw [if_pos hk0]; decide
-            · rw [if_neg hk0]; by_cases hkp : k = ⟨1, by omega⟩
+            · rw [ite_eq_left hk0]; decide
+            · rw [ite_eq_right hk0]; by_cases hkp : k = ⟨1, by omega⟩
               · exact absurd hkp hk
-              · rw [if_neg hkp]; by_cases hkr : k = r
-                · rw [if_pos hkr]; split <;> decide
-                · rw [if_neg hkr]; decide)]
+              · rw [ite_eq_right hkp]; by_cases hkr : k = r
+                · rw [ite_eq_left hkr]; split <;> decide
+                · rw [ite_eq_right hkr]; decide)]
         decide
       · rw [pauliOmega_xor_left, pauliOmega_xor_left, pauliOmega_update_single_left,
           pauliOmega_update_single_left, pauliOmega_update_single_left, hY]

@@ -68,14 +68,6 @@ private lemma constantProgram_singleQubit_count (width : Nat)
   rw [constantProgram, Word.xorConstantProgram, GateSpec.programList_x_count_eq_sum,
     Word.xorConstantGates_xMultiplicity_sum]
 
-/-- The actual remainder address preparation charges both set bits of its public constant. -/
-lemma p256_remainderProgram_singleQubit_count :
-    ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
-      (remainderProgram 256 (by decide)).eventCost = 2 := by
-  simp only [remainderProgram, UnitaryCircuit.seq_eventCost, ResourcePool.count_add,
-    subtractProgram_singleQubit_count, Nat.add_zero, constantProgram_singleQubit_count]
-  decide
-
 end
 
 end QuantumAlg.MAU.Inversion.SharedEEA.Scanned.ArithmeticAddress

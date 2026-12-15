@@ -103,7 +103,7 @@ lemma qubitClifford_commutant_normal_form
   simp only [Quaternion.re_smul, Quaternion.imI_smul, Quaternion.imJ_smul,
     Quaternion.imK_smul] at hJ03 hJ00 hJ11 hJ12
   simp only [quaternionMatrix, Bool.false_eq_true, ↓reduceIte, quaternionBasis,
-    Fin.isValue, cons_val, smul_eq_mul, mul_zero, sqrtTwoEval_apply,
+    Fin.isValue, smul_eq_mul, mul_zero, sqrtTwoEval_apply,
     QuadraticAlgebra.re_zero, Rat.cast_zero, QuadraticAlgebra.im_zero, zero_mul,
     add_zero, Complex.ofReal_zero, mul_one, QuadraticAlgebra.re_one, Rat.cast_one,
     QuadraticAlgebra.im_one, Complex.ofReal_one, one_mul, zero_add, neg_zero,
@@ -112,7 +112,7 @@ lemma qubitClifford_commutant_normal_form
     cons_val_one, Complex.I_mul_I, neg_mul, mul_neg, Finset.sum_neg_distrib,
     neg_neg] at hI01 hI02 hI10 hI13
   simp only [quaternionMatrix, Bool.false_eq_true, ↓reduceIte, quaternionBasis,
-    Fin.isValue, cons_val, smul_eq_mul, mul_zero, sqrtTwoEval_apply,
+    Fin.isValue, smul_eq_mul, mul_zero, sqrtTwoEval_apply,
     QuadraticAlgebra.re_zero, Rat.cast_zero, QuadraticAlgebra.im_zero, zero_mul,
     add_zero, Complex.ofReal_zero, mul_one, QuadraticAlgebra.re_one, Rat.cast_one,
     QuadraticAlgebra.im_one, Complex.ofReal_one, one_mul, zero_add, neg_zero,

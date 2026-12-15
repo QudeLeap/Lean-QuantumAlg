@@ -127,7 +127,7 @@ lemma native_postShift_secondWord (state : IterationState) (modulus count : Nat)
   change (GuardedShift.step true after).secondWord = _
   rw [GuardedShift.step_eq_source modulus.size true after clean]
   unfold GuardedShift.sourceStep
-  rw [first, if_pos rfl, second]
+  rw [first, ite_eq_left rfl, second]
   change after.secondWord.rotateLeft 1 = _
   exact native_word_then_rotation state modulus count valid conserved active beforeEnd iteration
 

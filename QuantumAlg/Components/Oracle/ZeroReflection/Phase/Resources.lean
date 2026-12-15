@@ -184,7 +184,7 @@ lemma program_eventCost (oracles : OracleModel) (phases controls : Nat)
     (control_work_ne phases (extra + 2) control work different)
   change (program oracles phases (extra + 2) physical control work different).eventCost =
     _ at actual
-  rw [gatePool, if_neg (by omega), if_neg (by omega)] at actual
+  rw [gatePool, ite_eq_right (by omega), ite_eq_right (by omega)] at actual
   exact actual
 
 lemma program_unitDepth (oracles : OracleModel) (phases controls : Nat)

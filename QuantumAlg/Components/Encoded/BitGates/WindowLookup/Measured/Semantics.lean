@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Semantics
-import all QuantumAlg.Core.Execution.Measurement.Sequence.Matrix
-import all QuantumAlg.Core.Execution.Selected.Store
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Tree.Mask
 
 /-!
 # Exact instrument of the actual parallel word measurement and reset
@@ -32,20 +30,8 @@ variable {Data : Type} {encoding : BinaryLabelEncoding Data}
   {ctx : RuntimeCtx .quantum} {oracles : OracleModel} {services : ClassicalOracleModel}
   {width : Nat}
 
-/-- The real final Store after the named outcome writes and paid packing instruction. -/
-def measuredWordFinalStore (physical : QubitLayout encoding.width)
-    (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
-    (target : Word encoding width) (output : Fin width → CWriteRef ctx (.finite 2))
-    (mask : CWriteRef ctx (.bits width)) (store : Store ctx)
-    (path : (Circuit.measurementSequence (gates := AlgorithmGate.model) (oracles := oracles)
-      (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
-      (resultReadouts physical sameWires target output)).Path) : Store ctx :=
-  (Circuit.writeMeasurementPath (gates := AlgorithmGate.model) (oracles := oracles)
-    (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
-    (resultReadouts physical sameWires target output) store path).applyOp (resultPackOp output mask)
-
-/-- The actual stored-mask selected physical X correction for this real original Store and path. -/
-def measuredWordCorrection (physical : QubitLayout encoding.width)
+/-- The actual reset returns its Store and full fixed outcome path. -/
+def measuredWordStep (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
     (target : Word encoding width)
     (distinct : Function.Injective (fun index => (target.bit index).wire))
@@ -54,13 +40,18 @@ def measuredWordCorrection (physical : QubitLayout encoding.width)
     (path : (Circuit.measurementSequence (gates := AlgorithmGate.model) (oracles := oracles)
       (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
       (resultReadouts physical sameWires target output)).Path) :
-    UnitaryCircuit AlgorithmGate.model oracles ctx.quantumLayout :=
-  unitaryOfEqualWires physical.toQuantum ctx.quantumLayout sameWires
-    (wordXProgram physical oracles target distinct
-      (resultConstant ((measuredWordFinalStore (oracles := oracles) (services := services)
-        physical sameWires target output mask store path).read (.storage mask.toCStorageRef))))
+    Store ctx × (measuredResetWordCircuit (oracles := oracles) (services := services)
+      physical sameWires target distinct output mask).Path :=
+  let measured := Circuit.writeMeasurementPath (gates := AlgorithmGate.model) (oracles := oracles)
+    (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
+    (resultReadouts physical sameWires target output) store path
+  let packed := MaskParity.instructionStep (oracles := oracles) (services := services)
+    (resultPackOp output mask) measured
+  (packed.1, ((), (path, (packed.2, resultGroupedPath physical sameWires target output distinct
+    oracles services packed.1))))
 
-/-- Every old record, actual measured outcome, packed value and stored branch read is retained. -/
+/-- The real record retains the measured outcome, paid packed value
+and each fixed correction path. -/
 def measuredWordRecord (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
     (target : Word encoding width)
@@ -73,30 +64,30 @@ def measuredWordRecord (physical : QubitLayout encoding.width)
     Store ctx × (services.HiddenState × (History ×
       (measuredResetWordCircuit (oracles := oracles) (services := services)
         physical sameWires target distinct output mask).Path)) :=
-  let measured := Circuit.writeMeasurementPath (gates := AlgorithmGate.model) (oracles := oracles)
-    (operations := BitWord.model) (classicalOracles := services) (allowAllocation := false)
-    (resultReadouts physical sameWires target output) entry.1 path
-  let packed := MaskParity.instructionStep (oracles := oracles) (services := services)
-    (resultPackOp output mask) measured
-  (packed.1, (entry.2.1, (entry.2.2,
-    ((), (path, (packed.2, ⟨packed.1.read (.storage mask.toCStorageRef), ()⟩))))))
+  let result := measuredWordStep (oracles := oracles) (services := services)
+    physical sameWires target distinct output mask entry.1 path
+  (result.1, (entry.2.1, (entry.2.2, result.2)))
 
-private lemma resultPack_execute (output : Fin width → CWriteRef ctx (.finite 2))
-    (mask : CWriteRef ctx (.bits width))
+private lemma groupedCorrection_apply (physical : QubitLayout encoding.width)
+    (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
+    (target : Word encoding width)
+    (distinct : Function.Injective (fun index => (target.bit index).wire))
+    (output : Fin width → CWriteRef ctx (.finite 2))
     (environment : (ExecutionModel.quantum AlgorithmGate.model oracles BitWord.model
-      services).Environment)
-    (Reference : Register) {History : Type} [Fintype History]
+      services).Environment) (Reference : Register) {History : Type} [Fintype History]
     (state : State ctx Reference (services.HiddenState × History)) :
-    (MaskParity.instruction (resultPackOp output mask)).execute environment Reference state =
-      state.mapClassical (fun entry =>
-        let result := MaskParity.instructionStep (oracles := oracles) (services := services)
-          (resultPackOp output mask) entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))) :=
-  Circuit.execute_classical_mapClassical environment
-    (BitWord.application (resultPackOp output mask))
-    (resultPackOp output mask).eval (BitWord.bitWord_application_evaluate _) Reference state
+    (resultGroupedCorrection physical sameWires target output oracles distinct services).execute
+      environment Reference state =
+      (state.applyUnitary fun entry => UnitaryOperator.prodTensor
+        (resultGroupedOperator physical sameWires target output distinct environment.quantum
+          entry.1) (1 : UnitaryOperator Reference)).mapClassical
+        (fun entry => (entry.1, (entry.2.1, (entry.2.2,
+          resultGroupedPath physical sameWires target output distinct oracles
+            services entry.1)))) :=
+  resultGroupedCorrection_execute physical sameWires target output distinct services environment
+    Reference state
 
-/-- Full actual word instrument, with real packing/branch reads on each intermediate Store. -/
+/-- The actual word instrument keeps the real pack and outcome reads in each Store. -/
 lemma measuredResetWordCircuit_execute (physical : QubitLayout encoding.width)
     (sameWires : physical.toQuantum.wires = ctx.quantumLayout.wires)
     (target : Word encoding width)
@@ -123,13 +114,15 @@ lemma measuredResetWordCircuit_execute (physical : QubitLayout encoding.width)
             (1 : UnitaryOperator Reference)).mapClassical (fun entry =>
               measuredWordRecord physical sameWires target distinct output mask
                 entry.1 entry.2) := by
-  unfold measuredResetWordCircuit
+  unfold measuredResetWordCircuit measuredResetWordGrouped
   rw [Circuit.execute_seq, Circuit.execute_unitary, Circuit.execute_seq,
     Circuit.measurementSequence_execute_joint, Circuit.execute_seq, resultPack_execute,
-    Circuit.selectedUnitary_execute]
+    groupedCorrection_apply]
   simp only [State.mapHistory, ExecutionState.mapClassical_measureZ,
     ExecutionState.applyUnitary_mapClassical, ExecutionState.executionState_mapClassical_comp,
     Function.comp_def]
+  simp only [MaskParity.instructionStep, resultGroupedOperator_eq_packed, measuredWordCorrection,
+    measuredWordFinalStore]
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 end

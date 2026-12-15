@@ -10,7 +10,7 @@ public import QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
+import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 
 /-!
 # Actual counts, quantum time, and scratch peaks for parallel bank reset
@@ -45,38 +45,44 @@ lemma measure_resourcePool
   QubitReadouts.measurement_resources (allowAllocation := allowAllocation) positions (fun index =>
     qubits (positions index)) cells path
 
-/-- Stored-result selection counts exactly its actual one outcomes, with no correction for zero. -/
+variable (distinct : Function.Injective (fun index => (cells index).key))
+
+/-- The actual correction counts the selected X events of its complete fixed tree path. -/
 lemma selected_resourcePool
     (path : (selected (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path) :
-    (selected (allowAllocation := allowAllocation) positions qubits cells).resourcePool path =
-      Correction.xCount ctx.systemCount
-        (fun wire => QubitReadouts.mask path.1 (positions.symm wire)) •
-      ResourcePool.singleton
-        (model := .quantum AlgorithmGate.model oracles operations services) (.gate .singleQubit) :=
-          by
-  rcases path with ⟨value, unitPath⟩
-  let program := Correction.program ctx.quantumLayout qubits oracles
-    (fun wire => QubitReadouts.mask value (positions.symm wire))
-  exact (UnitaryCircuit.ofList_eventTrace_eq_eventCost program operations services).trans
-    (Correction.program_eventCost_context ctx.quantumLayout qubits oracles _ operations services)
+      (operations := operations) (services := services) positions qubits cells distinct).Path) :
+    ∃ corrections ≤ ctx.systemCount,
+      Circuit.resourcePool
+        (selected (allowAllocation := allowAllocation) positions qubits cells distinct) path =
+        corrections • ResourcePool.singleton
+          (model := .quantum AlgorithmGate.model oracles operations services)
+          (.gate .singleQubit) :=
+  Gate.ClassicalMask.roleCorrection_resourcePool
+    (Function.Embedding.refl (Fin ctx.systemCount)) qubits
+    (fun wire => cells (positions.symm wire))
+    (distinct.comp positions.symm.injective) oracles operations services path
 
-/-- The complete fixed body contains precisely the measured wires and its selected X events. -/
+/-- A body path has every native Z write and exactly its selected X events. -/
 lemma body_resourcePool
     (path : (body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path) :
-    (body (allowAllocation := allowAllocation) positions qubits cells).resourcePool path =
-      width • ResourcePool.singleton
-        (model := .quantum AlgorithmGate.model oracles operations services)
+      (operations := operations) (services := services) positions qubits cells distinct).Path) :
+    ∃ corrections ≤ ctx.systemCount,
+      Circuit.resourcePool
+        (body (allowAllocation := allowAllocation) positions qubits cells distinct) path =
+        width • ResourcePool.singleton
+          (model := .quantum AlgorithmGate.model oracles operations services)
           (.measurement (2 : ℕ+)) +
-      Correction.xCount ctx.systemCount
-        (fun wire => QubitReadouts.mask path.2.1 (positions.symm wire)) •
-      ResourcePool.singleton
-        (model := .quantum AlgorithmGate.model oracles operations services) (.gate .singleQubit) :=
-          by
-  change (measure (allowAllocation := allowAllocation) positions qubits cells).resourcePool path.1 +
-    (selected (allowAllocation := allowAllocation) positions qubits cells).resourcePool path.2 = _
-  rw [measure_resourcePool, selected_resourcePool]
+        corrections • ResourcePool.singleton
+          (model := .quantum AlgorithmGate.model oracles operations services)
+          (.gate .singleQubit) := by
+  obtain ⟨corrections, bounded, actual⟩ :=
+    selected_resourcePool positions qubits cells distinct path.2
+  refine ⟨corrections, bounded, ?_⟩
+  change Circuit.resourcePool
+      (measure (allowAllocation := allowAllocation) positions qubits cells) path.1 +
+    Circuit.resourcePool
+      (selected (allowAllocation := allowAllocation) positions qubits cells distinct) path.2 = _
+  rw [measure_resourcePool, actual]
 
 /-- Measurements retain their real events while contributing zero canonical quantum duration. -/
 lemma measure_quantumTime
@@ -88,39 +94,36 @@ lemma measure_quantumTime
     Resource.Event.quantumDuration path).trans ?_
   simp [Circuit.zEvent, Resource.Event.quantumDuration]
 
-/-- An actual branch executes at most one layer of native corrections. -/
+/-- An actual correction path executes at most one disjoint native layer. -/
 lemma selected_quantumTime_le
     (path : (selected (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path) :
-    (selected (allowAllocation := allowAllocation) positions qubits cells).quantumTime path ≤ 1 :=
-      by
-  let program := Correction.program ctx.quantumLayout qubits oracles
-    (fun wire => QubitReadouts.mask path.1 (positions.symm wire))
-  change (Circuit.unitary (allowAllocation := allowAllocation) (operations := operations)
-    (classicalOracles := services) program).quantumTime path.2 ≤ 1
-  apply (Circuit.quantumTime_le_unitDepth _ path.2).trans
-  change DepthExpr.depthEval (fun _ => 1) (program.eventDepth operations services) ≤ 1
-  rw [UnitaryCircuit.unitaryCircuit_unit_depth_classical_context]
-  exact Correction.program_unitDepth_le ctx.quantumLayout qubits oracles _
+      (operations := operations) (services := services) positions qubits cells distinct).Path) :
+    Circuit.quantumTime
+      (selected (allowAllocation := allowAllocation) positions qubits cells distinct) path ≤ 1 :=
+  Gate.ClassicalMask.roleCorrection_quantumTime_le
+    (Function.Embedding.refl (Fin ctx.systemCount)) qubits
+    (fun wire => cells (positions.symm wire))
+    (distinct.comp positions.symm.injective) oracles operations services path
 
 /-- Real measurement and feed-forward surround exactly one possible correction layer. -/
 lemma body_quantumTime_le
     (path : (body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path) :
-    (body (allowAllocation := allowAllocation) positions qubits cells).quantumTime path ≤ 1 := by
+      (operations := operations) (services := services) positions qubits cells distinct).Path) :
+    Circuit.quantumTime
+      (body (allowAllocation := allowAllocation) positions qubits cells distinct) path ≤ 1 := by
   refine (Circuit.quantumTime_seq
     (measure (allowAllocation := allowAllocation) positions qubits cells)
-    (selected (allowAllocation := allowAllocation) positions qubits cells)
+    (selected (allowAllocation := allowAllocation) positions qubits cells distinct)
     path.1 path.2).trans_le ?_
   rw [measure_quantumTime, Nat.zero_add]
-  exact selected_quantumTime_le positions qubits cells path.2
+  exact selected_quantumTime_le positions qubits cells distinct path.2
 
 private lemma body_visited
     (path : (body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path)
+      (operations := operations) (services := services) positions qubits cells distinct).Path)
     (visited : RuntimeCtx .quantum)
     (present : visited ∈ (body (allowAllocation := allowAllocation) positions qubits
-      cells).visitedContexts path) : visited = ctx := by
+      cells distinct).visitedContexts path) : visited = ctx := by
   change visited ∈ List.append (α := RuntimeCtx .quantum)
     ((Circuit.measurementSequence (allowAllocation := allowAllocation)
       (gates := AlgorithmGate.model) (oracles := oracles) (operations := operations)
@@ -141,25 +144,27 @@ private lemma body_visited
 /-- The fixed body has no resident storage beyond its real supplied context. -/
 lemma body_peakResidentSpace
     (path : (body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path) :
-    (body (allowAllocation := allowAllocation) positions qubits cells).peakResidentSpace path =
+      (operations := operations) (services := services) positions qubits cells distinct).Path) :
+    Circuit.peakResidentSpace
+      (body (allowAllocation := allowAllocation) positions qubits cells distinct) path =
       ctx.residentSpace := by
   apply le_antisymm
   · apply Circuit.peakResidentSpace_le_of_visited
     intro visited present
-    rw [body_visited positions qubits cells path visited present]
+    rw [body_visited positions qubits cells distinct path visited present]
   · exact Circuit.input_residentSpace_le_peak _ path
 
 /-- The fixed body introduces no hidden auxiliary cells. -/
 lemma body_peakAuxiliarySpace
     (path : (body (allowAllocation := allowAllocation) (oracles := oracles)
-      (operations := operations) (services := services) positions qubits cells).Path) :
-    (body (allowAllocation := allowAllocation) positions qubits cells).peakAuxiliarySpace path =
+      (operations := operations) (services := services) positions qubits cells distinct).Path) :
+    Circuit.peakAuxiliarySpace
+      (body (allowAllocation := allowAllocation) positions qubits cells distinct) path =
       ctx.auxiliarySpace := by
   apply le_antisymm
   · apply Circuit.peakAuxiliarySpace_le_of_visited
     intro visited present
-    rw [body_visited positions qubits cells path visited present]
+    rw [body_visited positions qubits cells distinct path visited present]
   · exact Circuit.input_auxiliarySpace_le_peak _ path
 
 /-- The actual parent reset uses one possible correction layer and no quantum allocation. -/
@@ -174,7 +179,7 @@ lemma code_quantumTime_le
   · rw [code_nonzero qubits empty]
     intro path
     rw [Circuit.quantumTime, Workspace.scope_depth]
-    exact body_quantumTime_le _ _ _ _
+    exact body_quantumTime_le _ _ _ _ _
 
 /-- Every parent path contains exactly one Z write per wire and its actual selected X count. -/
 lemma code_resourcePool
@@ -200,15 +205,17 @@ lemma code_resourcePool
       (operations := operations) (services := services)
       (Workspace.wireEquiv ctx ctx.systemCount) (work_qubits qubits)
       (Workspace.reference ctx ctx.systemCount)
+      (Workspace.reference_key_injective ctx ctx.systemCount)
     let actual := Workspace.pathEquiv
       (model := .quantum AlgorithmGate.model oracles operations services)
       ctx ctx.systemCount fixed path
-    refine ⟨Correction.xCount (Workspace.context ctx ctx.systemCount).systemCount
-      (fun wire => QubitReadouts.mask actual.2.1
-        ((Workspace.wireEquiv ctx ctx.systemCount).symm wire)), ?_, ?_⟩
-    · exact (Correction.xCount_le _ _).trans_eq
-        (Workspace.context_systemCount ctx ctx.systemCount)
-    · rw [Workspace.scope_resourcePool, body_resourcePool]
+    obtain ⟨corrections, bounded, pool⟩ := body_resourcePool
+      (Workspace.wireEquiv ctx ctx.systemCount) (work_qubits qubits)
+      (Workspace.reference ctx ctx.systemCount)
+      (Workspace.reference_key_injective ctx ctx.systemCount) actual
+    refine ⟨corrections, bounded.trans_eq (Workspace.context_systemCount ctx ctx.systemCount), ?_⟩
+    rw [Workspace.scope_resourcePool]
+    exact pool
 
 /-- The independent native envelope has one Z write and at most one X for every bank wire. -/
 lemma code_resourcePool_le
@@ -265,7 +272,7 @@ lemma code_peakResidentSpace
     intro path
     exact Workspace.scope_peakResidentSpace
       (model := .quantum AlgorithmGate.model oracles operations services) ctx ctx.systemCount _
-      (body_peakResidentSpace _ _ _) path
+      (body_peakResidentSpace _ _ _ _) path
 
 /-- Peak auxiliary storage counts the same real parent-owned scalar result bits. -/
 lemma code_peakAuxiliarySpace
@@ -281,7 +288,7 @@ lemma code_peakAuxiliarySpace
     intro path
     exact Workspace.scope_peakAuxiliarySpace
       (model := .quantum AlgorithmGate.model oracles operations services) ctx ctx.systemCount _
-      (body_peakAuxiliarySpace _ _ _) path
+      (body_peakAuxiliarySpace _ _ _ _) path
 
 end
 

@@ -97,13 +97,7 @@ lemma second_advance_correct (refs : Refs ctx width) (separation : Separation re
       (secondAdvanceStep (model := model) refs store).1 refs.machine.basis basis ∧
       refs.machine.PhaseRepresents (secondAdvanceStep (model := model) refs store).1
         (if passes then .done else .first) := by
-  change LatticeMetricMachine.BasisRawRepresents
-    (secondAdvanceArmStep (model := model) refs
-      (store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef)) store).1
-    refs.machine.basis basis ∧ refs.machine.PhaseRepresents
-      (secondAdvanceArmStep (model := model) refs
-        (store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef)) store).1
-      (if passes then .done else .first)
+  rw [secondAdvanceStep_store]
   cases observed : store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef) with
   | bit flag =>
     have equal : flag = passes := by simpa only [observed, CShape.Value.toBool] using decision

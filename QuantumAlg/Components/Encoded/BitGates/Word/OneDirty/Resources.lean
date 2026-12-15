@@ -63,10 +63,10 @@ lemma borrowedAndGates_event (gate : GateSpec encoding)
     (present : gate ∈ layout.borrowedAndGates) :
     gate.event oracles = .gate .toffoli := by
   by_cases empty : tail = 0
-  · rw [borrowedAndGates, if_pos empty] at present
+  · rw [borrowedAndGates, ite_eq_left empty] at present
     obtain rfl := List.mem_singleton.mp present
     exact finalGate_event oracles layout
-  · rw [borrowedAndGates, if_neg empty, dirtyConjunctionGates] at present
+  · rw [borrowedAndGates, ite_eq_right empty, dirtyConjunctionGates] at present
     rcases List.mem_append.mp present with first | second
     · exact sandwich_event oracles layout _ (andGates_event oracles layout) gate first
     · exact sandwich_event oracles layout _
@@ -89,8 +89,8 @@ variable {controls : Nat} (layout : OneDirtyLayout (encoding := encoding) contro
 /-- The independent formula counts the actual elementary schedule. -/
 lemma gates_length : layout.gates.length = gateCount controls := by
   by_cases small : controls < 3
-  · rw [layout.gates_length_of_small small, gateCount, if_pos small]
-  · rw [layout.gates_length_of_large (Nat.le_of_not_gt small), gateCount, if_neg small]
+  · rw [layout.gates_length_of_small small, gateCount, ite_eq_left small]
+  · rw [layout.gates_length_of_large (Nat.le_of_not_gt small), gateCount, ite_eq_right small]
     rfl
 
 private lemma balancedGates_event (large : 3 ≤ controls) (gate : GateSpec encoding)
@@ -140,7 +140,7 @@ lemma gates_events : layout.gates.map (GateSpec.event oracles) =
     cases controls with
     | zero => rfl
     | succ controls =>
-      rw [if_neg (by omega), if_neg (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       exact layout.gates_events_of_two_le oracles (by omega)
 
 /-- The sequential elementary program has exactly the same independent unit-event depth. -/
@@ -159,7 +159,7 @@ lemma gateCount_of_five_le (large : 5 ≤ controls) :
     gateCount controls = 8 * (controls - 3) := by
   have partition := width_partition controls
   change firstWidth controls + secondWidth controls = controls at partition
-  rw [gateCount, if_neg (by omega : ¬controls < 3)]
+  rw [gateCount, ite_eq_right (by omega : ¬controls < 3)]
   change 2 * ((if firstWidth controls - 2 = 0 then 1 else 4 * (firstWidth controls - 2)) +
     (if secondWidth controls - 1 = 0 then 1 else 4 * (secondWidth controls - 1))) = _
   have firstPositive : firstWidth controls - 2 ≠ 0 := by
@@ -168,7 +168,7 @@ lemma gateCount_of_five_le (large : 5 ≤ controls) :
   have secondPositive : secondWidth controls - 1 ≠ 0 := by
     dsimp only [secondWidth, firstWidth]
     omega
-  rw [if_neg firstPositive, if_neg secondPositive]
+  rw [ite_eq_right firstPositive, ite_eq_right secondPositive]
   omega
 
 end OneDirtyLayout

@@ -35,24 +35,30 @@ variable {model : ExecutionModel} [BitWord.Selected model]
   {ctx : RuntimeCtx model.kind} {width : Nat}
 
 /-- Store and exact path of the literal shift and compile-selected increment. -/
-def appendStep (output : CWriteRef ctx (.unsignedWord width)) :
-    (bit : Bool) → Store ctx → Store ctx × (append (model := model) output bit).Path
-  | false, store =>
+def appendStep (output : CWriteRef ctx (.unsignedWord width)) (bit : Bool) (store : Store ctx)
+    (allowAllocation : Bool := true) :
+    Store ctx × (append (model := model) output bit allowAllocation).Path :=
+  match bit with
+  | false =>
       let first := BitWord.instructionStep (execution := model) (shiftOp output) store
+        allowAllocation
       (first.1, (first.2, ()))
-  | true, store =>
+  | true =>
       let first := BitWord.instructionStep (execution := model) (shiftOp output) store
+        allowAllocation
       let last := BitWord.instructionStep (execution := model) (incrementOp output) first.1
+        allowAllocation
       (last.1, (first.2, last.2))
 
 /-- Every compiled bit follows its actual instruction sequence on the full joint state. -/
-lemma constantWord_append_execute (output : CWriteRef ctx (.unsignedWord width))
+lemma constantWord_append_executeWithPermission (output : CWriteRef ctx (.unsignedWord width))
     (bit : Bool) {environment : model.Environment}
     (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (append (model := model) output bit).execute environment Reference state =
+    (state : State ctx Reference (model.HiddenState × History))
+    (allowAllocation : Bool) :
+    (append (model := model) output bit allowAllocation).execute environment Reference state =
       state.mapClassical (fun entry =>
-        let result := appendStep (model := model) output bit entry.1
+        let result := appendStep (model := model) output bit entry.1 allowAllocation
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
   cases bit <;>
     simp only [append, Circuit.execute_seq, BitWord.bitWord_instruction_execute,
@@ -96,13 +102,61 @@ lemma constantWord_append_read_other (output : CWriteRef ctx (.unsignedWord widt
       (Store.read_applyOp_of_not_mem_storageKeys store (shiftOp output) other separate)
 
 /-- The real store and nested path of the literal compilation-time list. -/
-def foldStep (output : CWriteRef ctx (.unsignedWord width)) :
-    (bits : List Bool) → Store ctx → Store ctx × (fold (model := model) output bits).Path
-  | [], store => (store, ())
-  | bit :: remaining, store =>
-      let first := appendStep (model := model) output bit store
-      let last := foldStep output remaining first.1
+def foldStep (output : CWriteRef ctx (.unsignedWord width)) (bits : List Bool)
+    (store : Store ctx) (allowAllocation : Bool := true) :
+    Store ctx × (fold (model := model) output bits allowAllocation).Path :=
+  match bits with
+  | [] => (store, ())
+  | bit :: remaining =>
+      let first := appendStep (model := model) output bit store allowAllocation
+      let last := foldStep output remaining first.1 allowAllocation
       (last.1, (first.2, last.2))
+
+/-- The complete literal fold preserves every incoming quantum-reference matrix block. -/
+lemma constantWord_fold_executeWithPermission (output : CWriteRef ctx (.unsignedWord width))
+    (bits : List Bool) {environment : model.Environment}
+    (Reference : Register) {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History))
+    (allowAllocation : Bool) :
+    (fold (model := model) output bits allowAllocation).execute environment Reference state =
+      state.mapClassical (fun entry =>
+        let result := foldStep (model := model) output bits entry.1 allowAllocation
+        (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
+  induction bits generalizing Reference History with
+  | nil =>
+      exact (Circuit.execute_id_mapClassical
+        (environment := environment) (model := model) (allowAllocation := allowAllocation)
+        Reference state).trans
+        (ExecutionState.executionState_mapClassical_congr _ rfl)
+  | cons bit remaining ih =>
+      refine (Circuit.execute_seq_mapClassical (environment := environment)
+        (append (model := model) output bit allowAllocation)
+        (fold (model := model) output remaining allowAllocation)
+        (fun before =>
+          let result := appendStep (model := model) output bit before.1 allowAllocation
+          ((result.1, before.2), result.2))
+        (fun before =>
+          let result := foldStep (model := model) output remaining before.1 allowAllocation
+          ((result.1, before.2), result.2)) ?_ ?_ Reference state).trans ?_
+      · intro reference history _ input
+        exact (constantWord_append_executeWithPermission (model := model) output bit reference input
+          allowAllocation).trans
+          (ExecutionState.executionState_mapClassical_congr _ rfl)
+      · intro reference history _ input
+        exact (ih reference input).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
+      · exact ExecutionState.executionState_mapClassical_congr _ rfl
+
+/-- Every compiled bit follows its actual instruction sequence on the full joint state. -/
+lemma constantWord_append_execute (output : CWriteRef ctx (.unsignedWord width))
+    (bit : Bool) {environment : model.Environment}
+    (Reference : Register) {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History)) :
+    (append (model := model) output bit).execute environment Reference state =
+      state.mapClassical (fun entry =>
+        let result := appendStep (model := model) output bit entry.1
+        (result.1, (entry.2.1, (entry.2.2, result.2)))) :=
+  constantWord_append_executeWithPermission (model := model) (environment := environment)
+    output bit Reference state true
 
 /-- The complete literal fold preserves every incoming quantum-reference matrix block. -/
 lemma constantWord_fold_execute (output : CWriteRef ctx (.unsignedWord width))
@@ -112,27 +166,24 @@ lemma constantWord_fold_execute (output : CWriteRef ctx (.unsignedWord width))
     (fold (model := model) output bits).execute environment Reference state =
       state.mapClassical (fun entry =>
         let result := foldStep (model := model) output bits entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  induction bits generalizing Reference History with
-  | nil =>
-      exact (Circuit.execute_id_mapClassical
-        (environment := environment) (model := model) Reference state).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)
-  | cons bit remaining ih =>
-      refine (Circuit.execute_seq_mapClassical (environment := environment)
-        (append (model := model) output bit) (fold (model := model) output remaining)
-        (fun before =>
-          let result := appendStep (model := model) output bit before.1
-          ((result.1, before.2), result.2))
-        (fun before =>
-          let result := foldStep (model := model) output remaining before.1
-          ((result.1, before.2), result.2)) ?_ ?_ Reference state).trans ?_
-      · intro reference history _ input
-        exact (constantWord_append_execute (model := model) output bit reference input).trans
-          (ExecutionState.executionState_mapClassical_congr _ rfl)
-      · intro reference history _ input
-        exact (ih reference input).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
-      · exact ExecutionState.executionState_mapClassical_congr _ rfl
+        (result.1, (entry.2.1, (entry.2.2, result.2)))) :=
+  constantWord_fold_executeWithPermission (model := model) (environment := environment)
+    output bits Reference state true
+
+/-- A change in allocation permission preserves the Store written by this literal loader. -/
+lemma foldStep_sameStore (output : CWriteRef ctx (.unsignedWord width))
+    (allowAllocation : Bool) (bits : List Bool) (store : Store ctx) :
+    (foldStep (model := model) output bits store allowAllocation).1 =
+      (foldStep (model := model) output bits store).1 := by
+  induction bits generalizing store with
+  | nil => rfl
+  | cons bit tail tailEq =>
+    have headEq : (appendStep (model := model) output bit store allowAllocation).1 =
+        (appendStep (model := model) output bit store).1 := by cases bit <;> rfl
+    change (foldStep (model := model) output tail
+      (appendStep (model := model) output bit store allowAllocation).1 allowAllocation).1 =
+      (foldStep (model := model) output tail (appendStep (model := model) output bit store).1).1
+    rw [headEq, tailEq]
 
 /-- Target reads of the genuine fold obey the existing pure wrapping accumulator. -/
 lemma constantWord_fold_read (output : CWriteRef ctx (.unsignedWord width))

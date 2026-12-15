@@ -104,7 +104,7 @@ lemma main_bit (word : BitVec (width + 3)) (index : Nat) (within : index < width
     _ = (((main word ++ high word) ++ last word)).getMsbD index :=
       congrArg (fun value : BitVec (width + 3) => value.getMsbD index) (reassemble word).symm
     _ = _ := by
-      simp only [BitVec.getMsbD_append, if_neg (show ¬width + 2 ≤ index by omega),
-        if_neg (show ¬width ≤ index by omega)]
+      simp only [BitVec.getMsbD_append, ite_eq_right (show ¬width + 2 ≤ index by omega),
+        ite_eq_right (show ¬width ≤ index by omega)]
 
 end QuantumAlg.NumberTheory.SharedEEA.WordUnloading

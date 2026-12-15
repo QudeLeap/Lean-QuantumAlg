@@ -11,15 +11,16 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultipl
 import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
--- Intentional exception: machine-readable source-owner markers keep full module names on one line.
-set_option linter.style.longLine false
-
 /-!
 # QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Schedule
 
 Public declarations for
 `QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Schedule`.
 -/
+
+-- Intentional exception: machine-readable source-owner markers keep full module names on one line.
+set_option linter.style.longLine false
+
 variable [params :
   QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.Parameters]
 

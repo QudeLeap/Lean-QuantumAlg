@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Space
 
@@ -45,7 +46,7 @@ lemma context_resident (ctx : RuntimeCtx .quantum) (N count : Nat) :
 /-- Every actual finite path counts its caller, retained results and full resident workspace. -/
 lemma body_resident_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (body ctx N input sameWires cells result count).Path) :
     (body ctx N input sameWires cells result count).peakResidentSpace path ≤
@@ -77,7 +78,7 @@ lemma body_resident_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 /-- The one real final pack retains every existing resident entry without extra scratch. -/
 lemma code_resident_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (code ctx N input sameWires count cells result).Path) :
     (code ctx N input sameWires count cells result).peakResidentSpace path ≤
@@ -91,7 +92,7 @@ lemma code_resident_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
         (context ctx N count).residentSpace :=
       Circuit.peakResidentSpace_classical (model := executionModel N)
         (BitWord.application
-          (NativeFactorScan.packOp (Finite.cells ctx N count cells) (liftWrite ctx N count result)))
+          (LegacyScan.packOp (Finite.cells ctx N count cells) (liftWrite ctx N count result)))
         packedPath
     exact (packed.trans (context_resident ctx N count)).le.trans (fun axis => by
       simp only [additionalSpace, Pi.add_apply]
@@ -110,7 +111,7 @@ lemma context_auxiliary (ctx : RuntimeCtx .quantum) (N count : Nat) :
 /-- Every actual finite path counts its caller, retained results and full auxiliary workspace. -/
 lemma body_auxiliary_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (body ctx N input sameWires cells result count).Path) :
     (body ctx N input sameWires cells result count).peakAuxiliarySpace path ≤
@@ -142,7 +143,7 @@ lemma body_auxiliary_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
 /-- The one real final pack retains every existing auxiliary entry without extra scratch. -/
 lemma code_auxiliary_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
     (sameWires : ctx.quantumWires = (layout N).wires) (count : Nat)
-    (cells : NativeFactorScan.Cells ctx N)
+    (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (code ctx N input sameWires count cells result).Path) :
     (code ctx N input sameWires count cells result).peakAuxiliarySpace path ≤
@@ -156,7 +157,7 @@ lemma code_auxiliary_le (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
         (context ctx N count).auxiliarySpace :=
       Circuit.peakAuxiliarySpace_classical (model := executionModel N)
         (BitWord.application
-          (NativeFactorScan.packOp (Finite.cells ctx N count cells) (liftWrite ctx N count result)))
+          (LegacyScan.packOp (Finite.cells ctx N count cells) (liftWrite ctx N count result)))
         packedPath
     exact (packed.trans (context_auxiliary ctx N count)).le.trans (fun axis => by
       simp only [additionalSpace, Pi.add_apply]

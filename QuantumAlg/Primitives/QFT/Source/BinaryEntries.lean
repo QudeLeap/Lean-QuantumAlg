@@ -74,12 +74,12 @@ lemma qftSource_leading_binaryMatrix_pair (oracles : OracleModel) (n : Nat)
       ((QuantumSignature.qubitsIndexEquiv n).symm columnTail : Fin n → Fin 2) then 1 else 0) =
     if rowTail = columnTail then value else 0
   by_cases same : rowTail = columnTail
-  · rw [if_pos (congrArg (QuantumSignature.qubitsIndexEquiv n).symm same), if_pos same,
+  · rw [ite_eq_left (congrArg (QuantumSignature.qubitsIndexEquiv n).symm same), ite_eq_left same,
       mul_one]
   · have different : (QuantumSignature.qubitsIndexEquiv n).symm rowTail ≠
         (QuantumSignature.qubitsIndexEquiv n).symm columnTail :=
       fun equal => same ((QuantumSignature.qubitsIndexEquiv n).symm.injective equal)
-    rw [if_neg different, if_neg same, mul_zero]
+    rw [ite_eq_right different, ite_eq_right same, mul_zero]
 
 lemma qftSource_tail_binaryMatrix_pair (oracles : OracleModel) (n : Nat)
     (body : UnitaryCircuit FourierGate.model oracles (QFTPrimitive.layout n))

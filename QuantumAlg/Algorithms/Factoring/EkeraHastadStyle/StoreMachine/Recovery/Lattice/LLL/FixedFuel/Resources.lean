@@ -48,21 +48,14 @@ private lemma secondAdvance_count (refs : Refs ctx width) (path : (secondAdvance
 private lemma firstAdvance_depth (refs : Refs ctx width) (path : (firstAdvanceInto (model :=
     model) refs).Path) :
     (firstAdvanceInto (model := model) refs).depth (fun _ => 1) path ≤ 1 := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · change 0 ≤ 1
-      decide
-    · change 1 ≤ 1
-      rfl
+  cases path with
+  | inl _ => exact Nat.le_refl 1
+  | inr _ => exact Nat.zero_le 1
 
 private lemma secondAdvance_depth (refs : Refs ctx width) (path : (secondAdvanceInto (model
     := model) refs).Path) :
     (secondAdvanceInto (model := model) refs).depth (fun _ => 1) path = 1 := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag => cases flag <;> rfl
+  cases path <;> rfl
 
 /-- Each actual first driver path uses at most 67 native classical instructions. -/
 lemma firstStepInto_eventCount_le (refs : Refs ctx width) (path : (firstStepInto (model :=
@@ -116,34 +109,22 @@ lemma secondStepInto_depth_le (refs : Refs ctx width) (path : (secondStepInto (m
 lemma stepInto_eventCount_le (refs : Refs ctx width) (path : (stepInto (model := model)
     refs).Path) :
     ((stepInto (model := model) refs).eventTrace path).length ≤ 130 := by
-  rcases path with ⟨done, path⟩
-  cases done with
-  | bit done =>
-    cases done
-    · rcases path with ⟨second, path⟩
-      cases second with
-      | bit second =>
-        cases second
-        · exact (firstStepInto_eventCount_le refs path).trans (by decide)
-        · exact secondStepInto_eventCount_le refs path
-    · change 0 ≤ 130
-      decide
+  cases path with
+  | inl _ => exact Nat.zero_le 130
+  | inr path =>
+      cases path with
+      | inl path => exact secondStepInto_eventCount_le refs path
+      | inr path => exact (firstStepInto_eventCount_le refs path).trans (by decide)
 
 /-- Every actual iteration satisfies the independent worst-case depth bound 130. -/
 lemma stepInto_depth_le (refs : Refs ctx width) (path : (stepInto (model := model) refs).Path) :
     (stepInto (model := model) refs).depth (fun _ => 1) path ≤ 130 := by
-  rcases path with ⟨done, path⟩
-  cases done with
-  | bit done =>
-    cases done
-    · rcases path with ⟨second, path⟩
-      cases second with
-      | bit second =>
-        cases second
-        · exact (firstStepInto_depth_le refs path).trans (by decide)
-        · exact secondStepInto_depth_le refs path
-    · change 0 ≤ 130
-      decide
+  cases path with
+  | inl _ => exact Nat.zero_le 130
+  | inr path =>
+      cases path with
+      | inl path => exact secondStepInto_depth_le refs path
+      | inr path => exact (firstStepInto_depth_le refs path).trans (by decide)
 
 /-- A fixed number of actual iterations uses at most 130 times that many native operations. -/
 lemma fixedFuelInto_eventCount_le (fuel : Nat) (refs : Refs ctx width)
@@ -173,17 +154,16 @@ private lemma firstAdvance_borrowedRestored (refs : Refs ctx width) (Reference :
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (firstAdvanceInto (model := model) refs).BorrowedRestored Reference state
       ((firstAdvanceInto (model := model) refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment)
-    (.storage refs.first.lovasz.passes.toCStorageRef)
-    (firstAdvanceArm (model := model) refs) Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact Circuit.borrowedRestored_id
-        (environment := environment) (model := model) (ctx := ctx) state
-    · exact LatticePhaseControl.transitionInto_borrowedRestored refs.machine .firstPass
-        Reference state
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (.storage refs.first.lovasz.passes.toCStorageRef)).toBool)
+    (firstAdvanceArm (model := model) refs (.bit true))
+    (firstAdvanceArm (model := model) refs (.bit false)) environment Reference
+    (fun {_} _ current =>
+      LatticePhaseControl.transitionInto_borrowedRestored refs.machine .firstPass
+      Reference current)
+    (fun {_} _ current =>
+      Circuit.borrowedRestored_id
+      (environment := environment) (model := model) (ctx := ctx) current) state
 
 /-- The complete actual first driver restores its full borrowed-reference joint state. -/
 lemma firstStepInto_borrowedRestored (refs : Refs ctx width) (Reference : Register)
@@ -203,17 +183,16 @@ private lemma secondAdvance_borrowedRestored (refs : Refs ctx width) (Reference 
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (secondAdvanceInto (model := model) refs).BorrowedRestored Reference state
       ((secondAdvanceInto (model := model) refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment)
-    (.storage refs.second.branch.lovasz.passes.toCStorageRef)
-    (secondAdvanceArm (model := model) refs) Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact LatticePhaseControl.transitionInto_borrowedRestored refs.machine .secondFail
-        Reference state
-    · exact LatticePhaseControl.transitionInto_borrowedRestored refs.machine .secondPass
-        Reference state
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (.storage refs.second.branch.lovasz.passes.toCStorageRef)).toBool)
+    (secondAdvanceArm (model := model) refs (.bit true))
+    (secondAdvanceArm (model := model) refs (.bit false)) environment Reference
+    (fun {_} _ current =>
+      LatticePhaseControl.transitionInto_borrowedRestored refs.machine .secondPass
+      Reference current)
+    (fun {_} _ current =>
+      LatticePhaseControl.transitionInto_borrowedRestored refs.machine .secondFail
+      Reference current) state
 
 /-- The complete actual second driver restores its full borrowed-reference joint state. -/
 lemma secondStepInto_borrowedRestored (refs : Refs ctx width) (Reference : Register)
@@ -233,30 +212,29 @@ private lemma nonDone_borrowedRestored (refs : Refs ctx width) (Reference : Regi
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (nonDoneStepInto (model := model) refs).BorrowedRestored Reference state
       ((nonDoneStepInto (model := model) refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch
-    (environment := environment) (phaseInput refs.machine.secondPhase)
-    (nonDoneArm (model := model) refs) Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact firstStepInto_borrowedRestored refs Reference state
-    · exact secondStepInto_borrowedRestored refs Reference state
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (phaseInput refs.machine.secondPhase)).toBool)
+    (nonDoneArm (model := model) refs (.bit true))
+    (nonDoneArm (model := model) refs (.bit false)) environment Reference
+    (fun {_} _ current =>
+      secondStepInto_borrowedRestored refs Reference current)
+    (fun {_} _ current =>
+      firstStepInto_borrowedRestored refs Reference current) state
 
 /-- Terminal identity and every actual nonterminal branch restore all borrowed correlations. -/
 lemma stepInto_borrowedRestored (refs : Refs ctx width) (Reference : Register)
     {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
     (stepInto (model := model) refs).BorrowedRestored Reference state
       ((stepInto (model := model) refs).execute environment Reference state) := by
-  apply Circuit.borrowedRestored_branch (environment := environment) (phaseInput refs.machine.done)
-    (stepArm (model := model) refs) Reference _ state
-  intro flag History _ state
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact nonDone_borrowedRestored refs Reference state
-    · exact Circuit.borrowedRestored_id
-        (environment := environment) (model := model) (ctx := ctx) state
+  exact Circuit.borrowedRestored_conditional
+    (fun store => (store.read (phaseInput refs.machine.done)).toBool)
+    (stepArm (model := model) refs (.bit true))
+    (stepArm (model := model) refs (.bit false)) environment Reference
+    (fun {_} _ current =>
+      Circuit.borrowedRestored_id
+      (environment := environment) (model := model) (ctx := ctx) current)
+    (fun {_} _ current =>
+      nonDone_borrowedRestored refs Reference current) state
 
 /-- Every finite actual driver run restores the complete borrowed-reference joint state. -/
 lemma fixedFuelInto_borrowedRestored (fuel : Nat) (refs : Refs ctx width) (Reference : Register)
@@ -271,12 +249,7 @@ private lemma firstAdvance_visited (refs : Refs ctx width)
     (path : (firstAdvanceInto (model := model) refs).Path) (visited : RuntimeCtx model.kind)
     (present : visited ∈ (firstAdvanceInto (model := model) refs).visitedContexts path) :
       visited = ctx := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact List.mem_singleton.mp present
-    · exact List.mem_singleton.mp present
+  cases path <;> exact List.mem_singleton.mp present
 
 /-- Every actual first driver instruction uses the complete supplied context. -/
 lemma firstStepInto_visited (refs : Refs ctx width) (path : (firstStepInto (model := model)
@@ -296,12 +269,7 @@ private lemma secondAdvance_visited (refs : Refs ctx width)
     (path : (secondAdvanceInto (model := model) refs).Path) (visited : RuntimeCtx model.kind)
     (present : visited ∈ (secondAdvanceInto (model := model) refs).visitedContexts path) :
       visited = ctx := by
-  rcases path with ⟨flag, path⟩
-  cases flag with
-  | bit flag =>
-    cases flag
-    · exact List.mem_singleton.mp present
-    · exact List.mem_singleton.mp present
+  cases path <;> exact List.mem_singleton.mp present
 
 /-- Every actual second driver instruction uses the complete supplied context. -/
 lemma secondStepInto_visited (refs : Refs ctx width) (path : (secondStepInto (model := model)
@@ -322,17 +290,12 @@ lemma stepInto_visited (refs : Refs ctx width) (path : (stepInto (model := model
     (visited : RuntimeCtx model.kind) (present : visited ∈ (stepInto (model := model)
       refs).visitedContexts path) :
     visited = ctx := by
-  rcases path with ⟨done, path⟩
-  cases done with
-  | bit done =>
-    cases done
-    · rcases path with ⟨second, path⟩
-      cases second with
-      | bit second =>
-        cases second
-        · exact firstStepInto_visited refs path visited present
-        · exact secondStepInto_visited refs path visited present
-    · exact List.mem_singleton.mp present
+  cases path with
+  | inl _ => exact List.mem_singleton.mp present
+  | inr path =>
+      cases path with
+      | inl path => exact secondStepInto_visited refs path visited present
+      | inr path => exact firstStepInto_visited refs path visited present
 
 /-- Every actual finite run visits only its complete original supplied live context. -/
 lemma fixedFuelInto_visited (fuel : Nat) (refs : Refs ctx width)

@@ -96,7 +96,7 @@ lemma reverseProgram_apply_nativeWord (width : Nat) (positive : 1 ≤ width)
           else state))) := by
   cases enabled : state.1.control with
   | false =>
-      simpa only [enabled, Bool.false_eq_true, if_false] using
+      simpa only [enabled, Bool.false_eq_true, ite_false] using
         reverseProgram_apply_disabled width kind environment state clean zero enabled
   | true =>
       let before := GateSpec.stepList
@@ -112,7 +112,7 @@ lemma reverseProgram_apply_nativeWord (width : Nat) (positive : 1 ≤ width)
       have beforeWithin : before.2.1.toNat < width + 3 := by rw [address]; exact within
       have forward := forwardProgram_apply_nativeWord width positive kind environment before
         beforeClean beforeZero beforeWithin
-      rw [control, if_pos rfl, address] at forward
+      rw [control, ite_eq_left rfl, address] at forward
       have restored : GateSpec.stepList
           (nativeWord width kind state.2.1.toNat) before = state :=
         nativeWord_forward_reverse width kind _ state
@@ -122,7 +122,7 @@ lemma reverseProgram_apply_nativeWord (width : Nat) (positive : 1 ≤ width)
           (UnitaryCircuit.Realizes.dagger_applyNormalized_applyNormalized
             (forwardProgram width kind) (reverseProgram width kind)
             (reverseProgram_matrix width kind environment) _)
-      simpa only [enabled, if_true] using inverse
+      simpa only [enabled, ite_true] using inverse
 
 end
 

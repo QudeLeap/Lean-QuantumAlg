@@ -111,8 +111,8 @@ lemma code_block_mass {width : Nat} (unitary : UnitaryOperator (Qubits width))
       by_cases accepted :
           CShape.Value.finite (cardinality := 2)
             ((prodEquiv (m := 1) (n := width)).symm basis).1 = output
-      · simp only [accepted, if_true, pure_diagonal_re]
-      · simp only [accepted, if_false, Complex.zero_re]
+      · simp only [accepted, ite_true, pure_diagonal_re]
+      · simp only [accepted, ite_false, Complex.zero_re]
 
 /-- The real stored zero outcome has exactly the registered real-overlap probability. -/
 lemma code_zero_mass {width : Nat} (unitary : UnitaryOperator (Qubits width))
@@ -143,7 +143,7 @@ lemma code_zero_mass {width : Nat} (unitary : UnitaryOperator (Qubits width))
       have different : CShape.Value.finite (cardinality := 2) (1 : Fin 2) ≠
           CShape.Value.finite (cardinality := 2) (0 : Fin 2) := by
         decide
-      simp only [fiber, Equiv.symm_apply_apply, if_true, different, if_false, add_zero]
+      simp only [fiber, Equiv.symm_apply_apply, ite_true, different, ite_false, add_zero]
     _ = _ := hadamardTest_probQubit0_zero (U := unitary) input
 
 end

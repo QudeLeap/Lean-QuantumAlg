@@ -14,7 +14,7 @@ import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resourc
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 import all QuantumAlg.Core.Execution.Trace.Preparation
 import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Space
+import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Accounting
 
 /-!
 # Independent simultaneous space of the actual single-bank RSA parent
@@ -193,33 +193,6 @@ private lemma source_spaces {ctx : RuntimeCtx .quantum} (N : Nat)
         (model := Model) N (FirstAccepted.cellRead sample) parameter path.2⟩
 
 omit configuration in
-private lemma round_spaces (frame : RuntimeCtx .quantum)
-    (frameNoQuantum : frame.quantumWires = []) (m ell width : Nat) {shape : CShape}
-    (parameter : CInputRef (ShortDLP.CompiledMAU.Recycling.Measured.context
-      frame frameNoQuantum m ell width) shape)
-    (wide : 2 ≤ width) (modulus : BitVec width)
-    (generator target : shape.Value → (ZMod modulus.toNat)ˣ)
-    (result : CWriteRef (ShortDLP.CompiledMAU.Recycling.Measured.context
-      frame frameNoQuantum m ell width) (.bits (ShortDLP.CompiledMAU.Recycling.resultBits m ell)))
-    (path : (ShortDLP.CompiledMAU.Recycling.Measured.Round.code
-      frame frameNoQuantum m ell width parameter wide modulus generator target result).Path) :
-    (ShortDLP.CompiledMAU.Recycling.Measured.Round.code
-      frame frameNoQuantum m ell width
-      parameter wide modulus generator target result).peakResidentSpace path ≤
-      (ShortDLP.CompiledMAU.Recycling.Measured.context
-        frame frameNoQuantum m ell width).residentSpace + bankResetScratch width ∧
-    (ShortDLP.CompiledMAU.Recycling.Measured.Round.code
-      frame frameNoQuantum m ell width
-      parameter wide modulus generator target result).peakAuxiliarySpace path ≤
-      (ShortDLP.CompiledMAU.Recycling.Measured.context
-        frame frameNoQuantum m ell width).auxiliarySpace + bankResetScratch width := by
-  have resident := ShortDLP.CompiledMAU.Recycling.Measured.Round.measuredRound_resident
-    frame frameNoQuantum m ell width parameter wide modulus generator target result path
-  have auxiliary := ShortDLP.CompiledMAU.Recycling.Measured.Round.measuredRound_auxiliary
-    frame frameNoQuantum m ell width parameter wide modulus generator target result path
-  exact ⟨resident.trans_le (add_comm _ _).le, auxiliary.trans_le (add_comm _ _).le⟩
-
-omit configuration in
 private lemma prepare_spaces (frame : RuntimeCtx .quantum)
     (frameNoQuantum : frame.quantumWires = []) (m ell width N : Nat)
     (path : (ShortDLP.CompiledMAU.Recycling.Measured.prepare frame frameNoQuantum m ell width
@@ -373,17 +346,11 @@ private lemma member_spaces (input : Input N) (count : Nat) (batch : Fin count) 
         (readyContext base noQuantum N count).residentSpace + temporarySpace N ∧
       (member base noQuantum N input count batch index).peakAuxiliarySpace path ≤
         (readyContext base noQuantum N count).auxiliarySpace + temporarySpace N := by
-  have bound := round_spaces (Recycling.ClassicalFrame.context base N count)
-    (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-    (FirstAccepted.cellRead (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.parameterRef base N count batch)))
-    (measuredRSA_arithmeticBits_atLeastTwo input) (modulusWord N)
-    (parameterGenerator N) (parameterTargetWord N)
-    (bankWrite base noQuantum N count
-      (Recycling.ClassicalFrame.packedRef base N count batch index)) path
-  exact ⟨bound.1.trans (add_le_add le_rfl (bankResetScratch_le N)),
-    bound.2.trans (add_le_add le_rfl (bankResetScratch_le N))⟩
+  have bound := ProductDispatch.Member.space base noQuantum N count input batch index path
+  have resident := bound.1.trans_le (add_comm _ _).le
+  have auxiliary := bound.2.trans_le (add_comm _ _).le
+  exact ⟨resident.trans (add_le_add le_rfl (bankResetScratch_le N)),
+    auxiliary.trans (add_le_add le_rfl (bankResetScratch_le N))⟩
 
 private lemma members_spaces (input : Input N) (count : Nat) (batch : Fin count)
     (path : (members base noQuantum N input count batch).Path) :

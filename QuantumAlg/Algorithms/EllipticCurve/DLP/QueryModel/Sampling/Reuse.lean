@@ -131,7 +131,7 @@ private lemma resetSequence_local {allowAllocation : Bool}
   induction items with
   | nil => trivial
   | cons head tail induction =>
-      exact ⟨⟨trivial, fun _ => trivial⟩, induction⟩
+      exact ⟨⟨trivial, Circuit.finiteSelectedUnitary_isLocal _ _⟩, induction⟩
 
 private lemma readoutSequence_local {allowAllocation : Bool}
     {ctx : RuntimeCtx .quantum} {oracles : OracleModel}

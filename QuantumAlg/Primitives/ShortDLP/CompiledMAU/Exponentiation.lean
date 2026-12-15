@@ -51,7 +51,7 @@ lemma exponentiationProgram_valid (bits width N : Nat) (positive : 0 < N)
     exponentiationProgram bits width N unit =
       MAU.Exponentiation.Gidney.program bits width ⟨N, Nat.lt_succ_of_le fitted⟩ unit := by
   unfold exponentiationProgram
-  exact (dif_pos positive).trans (dif_pos fitted)
+  exact (dite_eq_left positive).trans (dite_eq_left fitted)
 
 /-- An oversized modulus selects the literal zero-event identity program. -/
 lemma exponentiationProgram_unfitted (bits width N : Nat) (positive : 0 < N)
@@ -60,7 +60,7 @@ lemma exponentiationProgram_unfitted (bits width N : Nat) (positive : 0 < N)
       UnitaryCircuit.identity AlgorithmGate.model .empty
         (QubitLayout.canonical (bits + workspaceBits width)).toQuantum := by
   unfold exponentiationProgram
-  exact (dif_pos positive).trans (dif_neg unfitted)
+  exact (dite_eq_left positive).trans (dite_eq_right unfitted)
 
 /-- A nonpositive modulus selects the literal zero-event identity program. -/
 lemma exponentiationProgram_nonpositive (bits width N : Nat) (nonpositive : ¬ 0 < N)
@@ -68,7 +68,7 @@ lemma exponentiationProgram_nonpositive (bits width N : Nat) (nonpositive : ¬ 0
     exponentiationProgram bits width N unit =
       UnitaryCircuit.identity AlgorithmGate.model .empty
         (QubitLayout.canonical (bits + workspaceBits width)).toQuantum :=
-  dif_neg nonpositive
+  dite_eq_right nonpositive
 
 /-- Total finite selected-unit arithmetic on the same three fields. -/
 def exponentiationRawStep (bits width N : Nat) (unit : (ZMod N)ˣ)
@@ -88,20 +88,20 @@ lemma exponentiationRawStep_valid (bits width N : Nat) (positive : 0 < N)
       MAU.Exponentiation.Gidney.outputForBits ⟨N, Nat.lt_succ_of_le fitted⟩ unit
         (List.ofFn fun bit : Fin bits => bit) := by
   funext input
-  exact (dif_pos positive).trans (dif_pos fitted)
+  exact (dite_eq_left positive).trans (dite_eq_left fitted)
 
 /-- The oversized-modulus action is the identity on every complete register label. -/
 lemma exponentiationRawStep_unfitted (bits width N : Nat) (positive : 0 < N)
     (unfitted : ¬ N ≤ 2 ^ width) (unit : (ZMod N)ˣ) :
     exponentiationRawStep bits width N unit = id := by
   funext input
-  exact (dif_pos positive).trans (dif_neg unfitted)
+  exact (dite_eq_left positive).trans (dite_eq_right unfitted)
 
 /-- The nonpositive-modulus action is the identity on every complete register label. -/
 lemma exponentiationRawStep_nonpositive (bits width N : Nat) (nonpositive : ¬ 0 < N)
     (unit : (ZMod N)ˣ) : exponentiationRawStep bits width N unit = id := by
   funext input
-  exact dif_neg nonpositive
+  exact dite_eq_right nonpositive
 
 /-- The literal selected-power gate sequence realizes its complete finite action. -/
 lemma exponentiationRaw_realizes (bits width N : Nat) (unit : (ZMod N)ˣ) :

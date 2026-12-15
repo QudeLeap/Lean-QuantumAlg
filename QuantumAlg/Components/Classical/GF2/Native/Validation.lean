@@ -51,6 +51,12 @@ def validationColumn (input : CInputRef ctx (.fixedVector rowCount (.bits width)
       (validationProductOp input candidate product row column))
     (BitWord.instruction (execution := model) (validationParityOp parity product))
 
+/-- The current parity selects between two stored failure and identity arms. -/
+def validationParityCheck (parity success : CWriteRef ctx .bit) : Circuit model ctx ctx :=
+  .ifBit (.storage parity.toCStorageRef)
+    (decisionChoice (model := model) true success (.bit true))
+    (decisionChoice (model := model) true success (.bit false))
+
 /-- Real parity clear and the complete column traversal precede the stored parity branch. -/
 def validationRowBody (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
     (candidate : CWriteRef ctx (.unsignedWord width))
@@ -58,7 +64,7 @@ def validationRowBody (input : CInputRef ctx (.fixedVector rowCount (.bits width
   .seq (BitWord.instruction (execution := model) (pivotClearOp parity))
     (.seq (Circuit.forRange width
       (validationColumn (model := model) input candidate parity product row))
-      (.branch (.storage parity.toCStorageRef) (decisionChoice (model := model) true success)))
+      (validationParityCheck (model := model) parity success))
 
 variable {kind : ProblemKind} {ctx : RuntimeCtx kind}
 
@@ -109,8 +115,9 @@ def validationRowChoice (input : CInputRef ctx (.fixedVector rowCount (.bits wid
 def validationSample (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
     (candidate : CWriteRef ctx (.unsignedWord width)) (success : CWriteRef ctx .bit)
     (row : Fin rowCount) : Circuit model ctx ctx :=
-  .branch (.storage success.toCStorageRef)
-    (validationRowChoice (model := model) input candidate success row)
+  .ifBit (.storage success.toCStorageRef)
+    (validationRowChoice (model := model) input candidate success row (.bit true))
+    (validationRowChoice (model := model) input candidate success row (.bit false))
 
 /-- The original row traversal always retains its final real success self-AND. -/
 def validateSamples (input : CInputRef ctx (.fixedVector rowCount (.bits width)))

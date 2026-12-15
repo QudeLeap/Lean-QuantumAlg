@@ -73,7 +73,7 @@ lemma gates_preserves {Value : Type} (project : Data → Value) :
   | succ length ih =>
       intro layout constant untouched state
       by_cases positive : 0 < length
-      · rw [gates, dif_pos positive]
+      · rw [gates, dite_eq_left positive]
         simp only [stepList_append]
         rw [ascendingTop_preserves layout constant positive project (untouched _),
           topOffsetGates_preserves layout constant project (untouched _),
@@ -82,7 +82,7 @@ lemma gates_preserves {Value : Type} (project : Data → Value) :
           descendingTop_preserves layout constant positive project (untouched _)]
       · have zero : length = 0 := by omega
         subst length
-        rw [gates, dif_neg (by omega : ¬ 0 < 0), lowWord_step]
+        rw [gates, dite_eq_right (by omega : ¬ 0 < 0), lowWord_step]
         split_ifs
         · exact untouched _ state
         · rfl

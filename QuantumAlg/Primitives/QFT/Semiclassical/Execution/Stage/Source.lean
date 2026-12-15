@@ -73,7 +73,7 @@ lemma selectedPhase_eq_sourceFeedbackMatrix {environment : OracleModel.empty.Int
   by_cases same : row = column
   · subst column
     simp only [sourceFeedbackMatrix, Matrix.diagonal_apply]
-  · simp only [sourceFeedbackMatrix, Matrix.diagonal_apply, if_neg same]
+  · simp only [sourceFeedbackMatrix, Matrix.diagonal_apply, ite_eq_right same]
 
 /-- Tensoring with the arbitrary external reference is an explicit identity extension. -/
 def sourceFeedbackReference (inverse : Bool) {n : Nat}

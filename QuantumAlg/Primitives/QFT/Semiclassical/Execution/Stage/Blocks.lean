@@ -40,9 +40,9 @@ private lemma stored_matrix_sum_history {Reference : Register} {History : Type}
     if entry.1 = stored then (state.block entry).matrix else 0) = _
   rw [Fintype.sum_prod_type]
   rw [Finset.sum_eq_single stored]
-  · simp only [if_true]
+  · simp only [ite_true]
   · intro other _ different
-    simp only [if_neg different, Finset.sum_const_zero]
+    simp only [ite_eq_right different, Finset.sum_const_zero]
   · intro absent
     exact False.elim (absent (Finset.mem_univ _))
 
@@ -80,9 +80,9 @@ lemma nativeStage_store_blocks_matrix {environment : (ExecutionModel.quantum Alg
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases written : original.write result (.finite outcome) = stored
-  · simp only [if_pos written]
+  · simp only [ite_eq_left written]
     rw [← Matrix.sum_mul, ← Matrix.mul_sum, ← stored_matrix_sum_history]
-  · simp only [if_neg written, Finset.sum_const_zero]
+  · simp only [ite_eq_right written, Finset.sum_const_zero]
 
 /-- Actual finite measurement values use the same two source outcome bits. -/
 lemma nativeStage_store_binary_blocks_matrix {environment : (ExecutionModel.quantum

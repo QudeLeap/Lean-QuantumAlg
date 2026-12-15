@@ -45,8 +45,8 @@ lemma activeRun_balance (fuel : Nat) (state : IterationState) :
   | zero => rfl
   | succ fuel inductionHypothesis =>
     by_cases finished : state.divisor = 0
-    · simp only [QuotientTrajectory.activeRun, if_pos finished]
-    · rw [QuotientTrajectory.activeRun, if_neg finished, inductionHypothesis,
+    · simp only [QuotientTrajectory.activeRun, ite_eq_left finished]
+    · rw [QuotientTrajectory.activeRun, ite_eq_right finished, inductionHypothesis,
         IterationState.step_balance]
 
 /-- Every reached macro state satisfies the invariant needed to encode its exact shared words. -/
@@ -56,8 +56,8 @@ lemma activeRun_admissible (fuel : Nat) (state : IterationState) (valid : state.
   | zero => exact valid
   | succ fuel inductionHypothesis =>
     by_cases finished : state.divisor = 0
-    · simpa only [QuotientTrajectory.activeRun, if_pos finished] using valid
-    · rw [QuotientTrajectory.activeRun, if_neg finished]
+    · simpa only [QuotientTrajectory.activeRun, ite_eq_left finished] using valid
+    · rw [QuotientTrajectory.activeRun, ite_eq_right finished]
       exact inductionHypothesis (IterationState.step state)
         (IterationState.step_admissible state valid (Nat.pos_of_ne_zero finished))
 

@@ -103,8 +103,10 @@ lemma tangentRecord_store (spec : ModulusSpec width) (row : Fin length)
     (environment : model.Environment) (before : Store ctx × model.HiddenState) :
     (frame.tangentRecord spec row environment before).1.1 =
       frame.tangentStore spec row before.1 :=
-  RowInstruction.rangeRecord_store spec frame.modulus environment 3
-    (frame.tangentInstructions row) before
+  RowInstruction.rangeRecord_store_of_coefficientFree spec frame.modulus environment 3
+    (frame.tangentInstructions row) before (by
+      intro index
+      fin_cases index <;> exact True.intro)
 
 /-- The same denominator record retains every incoming history and arbitrary Reference block. -/
 lemma tangentDenominatorRow_execute (spec : ModulusSpec width) (row : Fin length)

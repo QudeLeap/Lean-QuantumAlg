@@ -87,7 +87,7 @@ lemma source_eq_marginal (width : Nat) {Reference : Register} {History : Type} [
             (NumeratorReset.outcome (stored.read (input width))))) = stored) = state := by
     apply ExecutionState.ext
     intro entry
-    simp only [ExecutionState.filterClassical_block, write_representative, if_true]
+    simp only [ExecutionState.filterClassical_block, write_representative, ite_true]
   exact congrArg ExecutionState.quantumMarginal selected
 
 /-- The finite labels enumerate actual stores; this equivalence allocates no packed register. -/

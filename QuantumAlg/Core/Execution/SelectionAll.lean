@@ -44,7 +44,7 @@ lemma joinSelectedBasis_all {count : Nat} (layout : QuantumLayout count)
     layout.joinSelectedBasis Finset.univ selected complement =
       layout.allSelectedBasisEquiv.symm selected := by
   funext index
-  simp only [joinSelectedBasis, Finset.mem_univ, dif_pos]
+  simp only [joinSelectedBasis, Finset.mem_univ, dite_eq_left]
   rfl
 
 end QuantumLayout

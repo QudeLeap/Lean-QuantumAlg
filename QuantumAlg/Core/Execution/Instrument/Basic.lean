@@ -144,8 +144,8 @@ def seq (head : Instrument first FirstOutcome environment)
         (fun store outcomes => sequenceRetainedRecord
           (operations := operations) (services := services) first second head.record tail.record
           store outcomes.1 outcomes.2) original (firstOutcome, secondOutcome) = result
-    · rw [if_pos selected, if_pos selected, referenceLift_mul]
-    · rw [if_neg selected, if_neg selected]
+    · rw [ite_eq_left selected, ite_eq_left selected, referenceLift_mul]
+    · rw [ite_eq_right selected, ite_eq_right selected]
 
 /-- Complete local-Kraus records imply exact naturality on any untouched reference unitary. -/
 lemma reference_unitary {Outcome : Type} [Fintype Outcome]

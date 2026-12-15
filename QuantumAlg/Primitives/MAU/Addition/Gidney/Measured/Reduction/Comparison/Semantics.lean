@@ -64,7 +64,7 @@ lemma comparisonGates_step (layout : Layout encoding width) (wide : 2 ≤ width)
           (active && decide ((layout.sourceWord state).toNat < threshold.toNat)) := by
       rw [carry, helper]
       exact comparisonCarry_below threshold (layout.sourceWord state) positive active
-    rw [comparisonGates, if_neg zero]
+    rw [comparisonGates, ite_eq_right zero]
     simp only [stepList_append]
     rw [comparisonCarry_step layout wide (-threshold) computed low]
     change stepList layout.activePairGates
@@ -73,8 +73,8 @@ lemma comparisonGates_step (layout : Layout encoding width) (wide : 2 ≤ width)
           layout.flag.flip computed else computed)) = _
     rw [comparisonFlagCnot_mask, mask]
     by_cases below : active && decide ((layout.sourceWord state).toNat < threshold.toNat)
-    · rw [if_pos below, if_pos below, activePairGates_flag_flip, activePairGates_twice]
-    · rw [if_neg below, if_neg below, activePairGates_twice]
+    · rw [ite_eq_left below, ite_eq_left below, activePairGates_flag_flip, activePairGates_twice]
+    · rw [ite_eq_right below, ite_eq_right below, activePairGates_twice]
 
 /-- The compiler realizes the same literal native word before its clean-subspace specialization. -/
 lemma comparisonProgram_realizes_fold (layout : Layout encoding width) (wide : 2 ≤ width)

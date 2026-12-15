@@ -8,7 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.SuperdenseCoding.Admission
 import all QuantumAlg.Algorithms.SuperdenseCoding.Admission
-import all QuantumAlg.Algorithms.SuperdenseCoding.Channel
+import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.ReadoutLaw
 import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
 import all QuantumAlg.Core.Execution.Borrowed.Support
 import all QuantumAlg.Core.Execution.Classical.Branch
@@ -42,22 +42,24 @@ private lemma measured_output_of_positive
     (entry : Store (context count) × (ClassicalOracleModel.empty.HiddenState ×
       (History × (Circuit.measurementSequence (allowAllocation := false)
         (gates := AlgorithmGate.model) (oracles := .empty)
-        (operations := .empty) (classicalOracles := .empty) (readouts count)).Path)))
+        (operations := BitWord.model) (classicalOracles := .empty) (readouts count)).Path)))
     (positive : 0 < ((((Circuit.measurementSequence (allowAllocation := false)
       (gates := AlgorithmGate.model) (oracles := .empty)
-        (operations := .empty) (classicalOracles := .empty) (readouts count)).execute environment)
+        (operations := BitWord.model) (classicalOracles := .empty)
+        (readouts count)).execute environment)
         Reference state).block entry).mass) :
     entry.1.read (resultInput count) = messageValue bits := by
   by_contra wrong
   let final := ((Circuit.measurementSequence (allowAllocation := false)
     (gates := AlgorithmGate.model) (oracles := .empty)
-        (operations := .empty) (classicalOracles := .empty) (readouts count)).execute environment)
+        (operations := BitWord.model) (classicalOracles := .empty)
+        (readouts count)).execute environment)
       Reference state
   let bad := final.filterClassical (fun record =>
     record.1.read (resultInput count) ≠ messageValue bits)
   have zero : bad.mass = 0 := by
     rw [← ExecutionState.quantumMarginal_mass,
-      superdense_measurement_wrong_output_zero environment count bits state pure,
+      native_measurement_wrong_output_zero environment count bits state pure,
         DensityOperator.zero_mass]
   have bound := ExecutionState.block_mass_le bad entry
   change (bad.block entry).mass ≤ bad.mass at bound
@@ -65,7 +67,7 @@ private lemma measured_output_of_positive
   have same : bad.block entry = final.block entry := by
     change (final.filterClassical (fun record =>
       record.1.read (resultInput count) ≠ messageValue bits)).block entry = final.block entry
-    rw [ExecutionState.filterClassical_block, if_pos wrong]
+    rw [ExecutionState.filterClassical_block, ite_eq_left wrong]
   rw [same] at bound
   exact (not_lt_of_ge bound) positive
 
@@ -107,12 +109,13 @@ public lemma superdense_code_output_of_positive
       (ClassicalOracleModel.empty.HiddenState × (History × (code count).Path)))
     (positive : 0 < ((((code count).execute environment) Reference state).block entry).mass) :
     entry.1.read (resultInput count) = messageValue bits := by
-  exact seq_output_of_positive environment (selected count)
+  exact seq_output_of_positive environment (decodeStoredMessage count)
     (Circuit.measurementSequence (allowAllocation := false) (gates := AlgorithmGate.model)
-      (oracles := .empty) (operations := .empty) (classicalOracles := .empty) (readouts count))
+      (oracles := .empty) (operations := BitWord.model) (classicalOracles := .empty)
+        (readouts count))
     state (fun store => store.read (resultInput count) = messageValue bits)
     (measured_output_of_positive environment count bits _
-      (selected_localState environment count bits state supported initial)) entry positive
+      (native_selected_localState environment count bits state supported initial)) entry positive
 
 /-- Positive records of the standard complete run return the actual decoded message. -/
 public lemma superdense_run_output_of_positive

@@ -64,7 +64,7 @@ lemma of_entries (seed : ctx.register.Index) (state : State ctx Reference Histor
   have seedValue :
       (state.filterClassical (fun entry => entry.1 = original)).quantumMarginal.matrix
           (seed, leftRef) (seed, rightRef) = coefficient original leftRef rightRef :=
-    atSeed.trans (seedFactor.trans (if_pos ⟨rfl, rfl⟩))
+    atSeed.trans (seedFactor.trans (ite_eq_left ⟨rfl, rfl⟩))
   exact (entries original left right leftRef rightRef).trans
     ((ket_factor seed left right (coefficient original leftRef rightRef)).trans
       (congrArg (fun value : ℂ => if left = seed ∧ right = seed then value else 0)
@@ -89,7 +89,7 @@ lemma reference_entry (seed : ctx.register.Index) (state : State ctx Reference H
     intro basis _
     simpa only [and_self] using seeded original basis basis leftRef rightRef
   exact entries.trans (by
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true])
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true])
 
 /-- A local unitary acts on the actual seed column and preserves the complete reference entry. -/
 lemma unitary_entry (seed : ctx.register.Index) (state : State ctx Reference History)
@@ -115,7 +115,7 @@ lemma unitary_entry (seed : ctx.register.Index) (state : State ctx Reference His
   rw [DensityOperator.localUnitary_block]
   simp only [Matrix.mul_apply, Matrix.submatrix_apply, Matrix.conjTranspose_apply, atSeed,
     ite_and, mul_ite, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 /-- Forgetting history groups precisely the actual density blocks of each complete store. -/
 lemma store_matrix (state : State ctx Reference History) (original : Store ctx) :
@@ -128,7 +128,7 @@ lemma store_matrix (state : State ctx Reference History) (original : Store ctx) 
   apply Finset.sum_congr rfl
   intro entry _
   by_cases same : entry.1 = original <;>
-    simp only [ExecutionState.filterClassical_block, same, if_true, if_false,
+    simp only [ExecutionState.filterClassical_block, same, ite_true, ite_false,
       DensityOperator.zero_matrix]
 
 /-- Reference observations can sum complete actual store blocks before summing local labels. -/
@@ -194,7 +194,7 @@ lemma readout_entry {Outcome : Type} [Fintype Outcome] [DecidableEq Outcome]
     intro original _
     rw [← Finset.mul_sum, reference_entry seed state seeded]
     by_cases same : read original = outcome <;>
-      simp only [same, if_true, if_false, one_mul, zero_mul]
+      simp only [same, ite_true, ite_false, one_mul, zero_mul]
   have actual := congrArg
     (fun matrix : HilbertOperator (Register.prod ctx.register Reference) =>
       matrix (left, leftRef) (right, rightRef)) (readout_matrix state read outcome)
@@ -211,13 +211,13 @@ lemma readout_entry {Outcome : Type} [Fintype Outcome] [DecidableEq Outcome]
     intro original
     rw [seeded original left right leftRef rightRef]
     by_cases observed : read original = outcome
-    · simp only [if_pos observed]
-    · simp only [if_neg observed, ite_self]
+    · simp only [ite_eq_left observed]
+    · simp only [ite_eq_right observed, ite_self]
   simp only [entries]
   by_cases supported : left = seed ∧ right = seed
   · simp only [supported]
     exact fiber.symm
-  · simp only [supported, if_false, Finset.sum_const_zero]
+  · simp only [supported, ite_false, Finset.sum_const_zero]
 
 end
 

@@ -102,7 +102,7 @@ open EncodedBit LengthCoordinates
 private lemma p256_activation_singleQubit_count :
     ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .singleQubit)
       (activationProgram 256).eventCost = 2 := by
-  rw [activationProgram, activationGates, if_pos (by decide : narrow 256),
+  rw [activationProgram, activationGates, ite_eq_left (by decide : narrow 256),
     GateSpec.programList_eventCost, activeGates_events, ResourcePool.count_ofList]
   decide
 

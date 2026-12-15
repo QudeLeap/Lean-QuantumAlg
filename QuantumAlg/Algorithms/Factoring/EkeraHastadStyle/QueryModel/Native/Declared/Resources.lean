@@ -7,6 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Readouts
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Resources
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
@@ -25,50 +27,36 @@ open Execution
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
 
-/-- The selected branch emits exactly the placed stage's native event trace. -/
-lemma selected_eventTrace (parameter : CInputRef base (ParameterShape N))
-    (path : (selected base noQuantum N parameter).Path) :
-    (selected base noQuantum N parameter).eventTrace path =
-      (Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)
-        path.1).eventTrace BitWord.model .empty := rfl
-
-/-- The path's charged pool is derived from that exact selected circuit. -/
+/-- The actual selected circuit meets the independent event ledger on all paths. -/
 lemma selected_resourcePool (parameter : CInputRef base (ParameterShape N))
     (path : (selected base noQuantum N parameter).Path) :
-    (selected base noQuantum N parameter).resourcePool path =
-      (Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)
-        path.1).eventCost BitWord.model .empty := by
-  rw [Circuit.resourcePool, selected_eventTrace]
-  exact UnitaryCircuit.ofList_eventTrace_eq_eventCost _ BitWord.model .empty
+    (selected base noQuantum N parameter).resourcePool path ≤
+      StoredOperands.compatibleSelectedEvents N :=
+  (StoredOperands.compatibleSelected_accounted base noQuantum N parameter (fun _ => 1) path).1
 
-/-- Every selected runtime parameter costs exactly one declared group query,
-also inside the active bit-word classical model. -/
+/-- Every selected execution emits the original count of each nonclassical event. -/
+lemma selected_quantumCount (parameter : CInputRef base (ParameterShape N))
+    (event : Resource.Event (model N))
+    (nonClassical : ∀ coordinate, event ≠ .classicalOperation coordinate)
+    (path : (selected base noQuantum N parameter).Path) :
+    ResourcePool.count event ((selected base noQuantum N parameter).resourcePool path) =
+      ResourcePool.count event (StoredOperands.originalUnitaryEvents N) :=
+  StoredOperands.compatibleSelected_quantumCount base noQuantum N parameter event nonClassical path
+
+/-- The actual compute and release path contains exactly one original group invocation. -/
 lemma selected_groupQueryCount (parameter : CInputRef base (ParameterShape N))
     (path : (selected base noQuantum N parameter).Path) :
     ResourcePool.count (model := model N) (.oracle .groupOperation)
       ((selected base noQuantum N parameter).resourcePool path) = 1 := by
-  rw [selected_resourcePool,
+  rw [selected_quantumCount base noQuantum N parameter (.oracle .groupOperation)
+    (fun _ different => by cases different)]
+  let wires := Native.nativeOracle_context_wires base noQuantum N
+  let value := Native.zeroParameter N
+  rw [← StoredOperands.originalMember_pool wires value,
+    UnitaryCircuit.ofList_eventTrace_eq_eventCost
+      (Native.declaredMember N wires value) BitWord.model .empty,
     UnitaryCircuit.unitaryCircuit_event_count_classical_context]
-  exact Native.declaredMember_groupQueryCount N
-    (Native.nativeOracle_context_wires base noQuantum N) path.1
-
-private lemma readouts_events
-    (path : (Circuit.measurementSequence (allowAllocation := true) (gates := AlgorithmGate.model)
-      (oracles := ShortDLP.declaredModel N (Native.parameters N))
-      (operations := BitWord.model)
-      (readouts base noQuantum N)).Path) :
-    (Circuit.measurementSequence (allowAllocation := true) (gates := AlgorithmGate.model)
-      (oracles := ShortDLP.declaredModel N (Native.parameters N))
-      (operations := BitWord.model)
-      (readouts base noQuantum N)).eventTrace path =
-      List.replicate (measurementBits N)
-        (Circuit.zEvent (gates := AlgorithmGate.model)
-          (oracles := ShortDLP.declaredModel N (Native.parameters N))
-          (operations := BitWord.model) 2) := by
-  rw [Circuit.measurementSequence_eventTrace, readouts, List.map_ofFn]
-  simp only [Native.nativeOracle_context_qubits N
-    (Native.nativeOracle_context_wires base noQuantum N)]
-  exact List.ofFn_const _ _
+  exact Native.declaredMember_groupQueryCount N wires value
 
 /-- The actual one-shot path contains bank preparation, the selected declared
 stage, every source exponent measurement, and one paid bit packing. -/
@@ -76,8 +64,7 @@ lemma code_eventTrace (parameter : CInputRef base (ParameterShape N))
     (path : (code base noQuantum N parameter).Path) :
     (code base noQuantum N parameter).eventTrace path =
       (prepare base noQuantum N).eventTrace path.1 ++
-        (Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)
-          path.2.2.1.1).eventTrace BitWord.model .empty ++
+        (selected base noQuantum N parameter).eventTrace path.2.2.1 ++
         (List.replicate (measurementBits N)
           (Circuit.zEvent (gates := AlgorithmGate.model)
             (oracles := ShortDLP.declaredModel N (Native.parameters N))
@@ -93,8 +80,7 @@ lemma code_eventTrace (parameter : CInputRef base (ParameterShape N))
             (operations := BitWord.model)
             (readouts base noQuantum N)).eventTrace path.2.2.2.1 ++
             [.classicalOperation (.nominalEncoding (.packFiniteBits (measurementBits N)))]))) = _
-  rw [MeasurementCells.allocate_eventTrace,
-    selected_eventTrace, readouts_events]
+  rw [MeasurementCells.allocate_eventTrace, readouts_events]
   simp only [List.nil_append, List.append_nil, List.append_assoc]
 
 /-- Forgetting order in that exact path yields the preparation charge, the
@@ -103,8 +89,7 @@ lemma code_resourcePool (parameter : CInputRef base (ParameterShape N))
     (path : (code base noQuantum N parameter).Path) :
     (code base noQuantum N parameter).resourcePool path =
       ResourcePool.ofList ((prepare base noQuantum N).eventTrace path.1) +
-        ((Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)
-          path.2.2.1.1).eventCost BitWord.model .empty +
+        ((selected base noQuantum N parameter).resourcePool path.2.2.1 +
           ((measurementBits N) • ResourcePool.singleton
             (Circuit.zEvent (gates := AlgorithmGate.model)
               (oracles := ShortDLP.declaredModel N (Native.parameters N))
@@ -116,8 +101,7 @@ lemma code_resourcePool (parameter : CInputRef base (ParameterShape N))
   rw [Circuit.resourcePool, code_eventTrace]
   simp only [ResourcePool.ofList_append, ResourcePool.ofList_cons,
     ResourcePool.ofList_nil, add_zero,
-    UnitaryCircuit.ofList_eventTrace_eq_eventCost,
-    ResourcePool.ofList_replicate, ResourcePool.scale, add_assoc]
+    ResourcePool.ofList_replicate, ResourcePool.scale, add_assoc, Circuit.resourcePool]
 
 private lemma prepare_groupQueryCount
     (path : (prepare base noQuantum N).Path) :
@@ -139,14 +123,7 @@ lemma code_groupQueryCount (parameter : CInputRef base (ParameterShape N))
   rw [code_resourcePool, ResourcePool.count_add,
     ResourcePool.count_add, ResourcePool.count_add,
     prepare_groupQueryCount]
-  have stage :
-      ResourcePool.count (model := model N) (.oracle .groupOperation)
-        ((Native.declaredMember N (Native.nativeOracle_context_wires base noQuantum N)
-          path.2.2.1.1).eventCost BitWord.model .empty) = 1 := by
-    rw [UnitaryCircuit.unitaryCircuit_event_count_classical_context]
-    exact Native.declaredMember_groupQueryCount N
-      (Native.nativeOracle_context_wires base noQuantum N) path.2.2.1.1
-  rw [stage]
+  rw [selected_groupQueryCount]
   simp [Circuit.zEvent, ResourcePool.count_nsmul, ResourcePool.count_singleton]
 
 end QuantumAlg.Factoring.EkeraHastadStyle.Canonical.OracleModel.Native.Declared

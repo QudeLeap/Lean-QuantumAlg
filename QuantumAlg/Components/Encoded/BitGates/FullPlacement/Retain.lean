@@ -130,7 +130,7 @@ lemma retainRight_mappedWire_source
     change wireAddress (BinaryLabelEncoding.prod source (BinaryLabelEncoding.prod saved extra))
       (BinaryLabelEncoding.prod target extra) (whole.retainedWires extra.width)
       (Fin.castAdd (saved.width + extra.width) index).val = _
-    exact dif_pos (Fin.isLt _)
+    exact dite_eq_left (Fin.isLt _)
   exact position.trans (whole.retainedWires_source extra.width index)
 
 end

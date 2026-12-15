@@ -116,7 +116,7 @@ lemma rsaMeasuredParent_members_admitted (input : Input N) [NeZero (modulusWord 
   let bad : Store (Recycling.ClassicalFrame.context base N count) → ℂ :=
     fun stored => if batchSourceAgreement base N count input batch stored then 0 else 1
   have empty : ∀ stored, batchSourceAgreement base N count input batch stored → bad stored = 0 :=
-    fun _ condition => if_pos condition
+    fun _ condition => ite_eq_left condition
   refine (rsaMeasuredParent_members_parent_referenceFiberSum base noQuantum N input count batch
     environment state seeded bad left right).trans ?_
   refine (ExecutionState.referenceFiberSum_congr_on_positive state

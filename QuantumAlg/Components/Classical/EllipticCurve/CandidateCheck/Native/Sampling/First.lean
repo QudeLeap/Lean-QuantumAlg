@@ -62,7 +62,7 @@ lemma persistentAttemptStore_preserves_first_of_accepted
   dsimp only at latches ⊢
   simpa only [persistentAttemptStore_eq, already, Bool.true_or, Bool.not_true, Bool.false_and,
     Bool.false_eq_true,
-    if_false] using latches
+    ite_false] using latches
 
 private def firstSelected (width scalarWidth : Nat)
     (wanted : (CShape.unsignedWord scalarWidth).Value)

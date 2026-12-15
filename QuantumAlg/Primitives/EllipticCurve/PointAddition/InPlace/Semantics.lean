@@ -507,7 +507,7 @@ lemma montgomeryInput_secondDenominator
   | false =>
       simpa only [Schedule.Input.xBeforeNegation,
         Schedule.Input.xAfterSelectedSquareSubtract, montgomeryInput_control,
-        Bool.false_eq_true, if_false, secondDenominator] using
+        Bool.false_eq_true, ite_false, secondDenominator] using
         (montgomeryInput_xAfterSubtract fieldTail p hpPos hp false
           x1 y1 x2 y2)
   | true =>
@@ -621,7 +621,7 @@ lemma montgomeryInput_outputs
   · cases control with
     | false =>
         rw [Schedule.Input.outputX, Schedule.Input.xAfterNegation]
-        simp only [montgomeryInput_control, Bool.false_eq_true, if_false,
+        simp only [montgomeryInput_control, Bool.false_eq_true, ite_false,
           selectedOutputX, montgomeryInput_x2]
         rw [hxC, modularSumFixedWord_montgomery]
     | true =>
@@ -636,7 +636,7 @@ lemma montgomeryInput_outputs
   · cases control with
     | false =>
         rw [Schedule.Input.outputY]
-        simp only [montgomeryInput_control, Bool.false_eq_true, if_false,
+        simp only [montgomeryInput_control, Bool.false_eq_true, ite_false,
           selectedOutputY]
         exact hyB
     | true =>

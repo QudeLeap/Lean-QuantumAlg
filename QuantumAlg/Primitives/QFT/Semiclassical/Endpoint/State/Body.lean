@@ -124,7 +124,7 @@ lemma body_result_matrix {environment : (ExecutionModel.quantum SemiclassicalFou
       (fun entry => (resultRead n).eval entry.1) |>.block (resultValue n outcome)).matrix = _
   rw [refinedCode_source_read_matrix]
   simp only [resultRead_outcomeStore, (resultValue_injective n).eq_iff,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [← Matrix.sum_mul, ← Matrix.mul_sum, sum_store_matrices]
 
 /-- Every source branch has zero rows outside its actual retained physical basis value. -/
@@ -136,7 +136,7 @@ lemma sourceOutcomeKraus_endpoint_zero_row (inverse : Bool) (n : Nat)
     sourceOutcomeKraus inverse Reference n (wires n) (qftSemiclassical_wires_qubits n)
       outcome (row, reference) column = 0 := by
   have outside := bankCoordinates_output_ne n outcome row different
-  simp only [sourceOutcomeKraus, referenceBankCoordinates_apply, outside, false_and, if_false]
+  simp only [sourceOutcomeKraus, referenceBankCoordinates_apply, outside, false_and, ite_false]
 
 /-- The actual conditional bank is pure even for entangled inputs and zero-probability outputs. -/
 lemma body_result_pure {environment : (ExecutionModel.quantum SemiclassicalFourierGate.model

@@ -6,10 +6,11 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Core.Execution.Random
 import all QuantumAlg.Core.Execution.Probability
 import Mathlib.Probability.Distributions.Uniform
-import Mathlib.Data.ENNReal.Inv
+import Mathlib.Basic.ENNReal.Inv
 
 /-!
 # Exact probability law of actual finite uniform sampling
@@ -36,13 +37,13 @@ lemma uniformChoice_block_mass {C : Type} [Fintype C] {R : Register}
 
 private lemma uniform_pair_apply {C : Type} [Finite C] (distribution : PMF C)
     (count : ℕ+) (entry : C) (outcome : Fin count) :
-    (distribution.bind (fun original => (PMF.uniformOfFintype (Fin count)).map
+    (distribution.bind (fun original => (finiteUniformPMF (Fin count)).map
       (fun sample => (original, sample)))) (entry, outcome) =
         distribution entry * (count : ENNReal)⁻¹ := by
   classical
   let : Fintype C := Fintype.ofFinite C
   rw [PMF.bind_apply]
-  simp only [PMF.map_apply, tsum_fintype, PMF.uniformOfFintype_apply, Fintype.card_fin]
+  simp only [PMF.map_apply, tsum_fintype, finiteUniformPMF_apply, Fintype.card_fin]
   rw [Finset.sum_eq_single entry]
   · simp
   · intro other _ different
@@ -62,7 +63,7 @@ lemma uniformChoice_toPMF {C : Type} [Fintype C] {R : Register}
     (state : ExecutionState C R) (normalized : state.IsNormalized) (count : ℕ+) :
     (uniformChoice state count).toPMF (uniformChoice_normalized state normalized count) =
       (state.toPMF normalized).bind (fun original =>
-        (PMF.uniformOfFintype (Fin count)).map (fun sample => (original, sample))) := by
+        (finiteUniformPMF (Fin count)).map (fun sample => (original, sample))) := by
   apply PMF.ext
   intro result
   obtain ⟨entry, outcome⟩ := result

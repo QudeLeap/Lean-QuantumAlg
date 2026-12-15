@@ -79,7 +79,7 @@ lemma dagger_apply_original_window (width : Nat) (positive : 1 ≤ width) (signe
             state.1, state.2) else state))) := by
   cases enabled : state.1.control with
   | false =>
-      simpa only [enabled, Bool.false_eq_true, if_false] using
+      simpa only [enabled, Bool.false_eq_true, ite_false] using
         dagger_apply_disabled width signed environment state clean zero enabled
   | true =>
       let selected := CoefficientCoordinates.window width (state.2.1.toNat + 1) (by omega)
@@ -90,7 +90,7 @@ lemma dagger_apply_original_window (width : Nat) (positive : 1 ≤ width) (signe
         (ArithmeticWindowPreservation.coefficient_control selected operation state.1).trans enabled
       have forward := program_apply_original_window width positive signed environment before
         clean zero within
-      rw [control, if_pos rfl] at forward
+      rw [control, ite_eq_left rfl] at forward
       have restore := original_add_sub width selected signed state.1
       change CoefficientWindowProgram.step selected
         (if signed then ArithmeticWindowProgram.Operation.addSigned else .addLow)
@@ -98,7 +98,7 @@ lemma dagger_apply_original_window (width : Nat) (positive : 1 ≤ width) (signe
       rw [restore] at forward
       have inverse := PredicateCompute.dagger_apply_encoded_ket_of_apply
         (program width signed) environment before state forward
-      simpa only [enabled, if_true] using inverse
+      simpa only [enabled, ite_true] using inverse
 
 end
 

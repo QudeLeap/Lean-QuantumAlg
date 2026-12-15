@@ -9,6 +9,7 @@ module
 public import QuantumAlg.Algorithms.Simon.FixedSample.Model
 public import QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Algorithms.Simon.FixedSample.Model
+import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Recovery.Size
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Resources
 import all QuantumAlg.Core.Algorithm.Problem
 
@@ -44,14 +45,15 @@ public def outputContext (n : Nat) (κ : SecurityParameter) : RuntimeCtx .quantu
   value := 1 - ((2 : ENNReal)⁻¹) ^ κ.value
   le_one := tsub_le_self
 
-/-- Independently fixed event coordinates and complete live-space allowances. -/
+/-- Independent native event, live-space and complete static syntax allowances. -/
 public def resourceBudget (n : Nat)
-    (κ : SecurityParameter) : ResourceBudget (executionModel n) where
+    (κ : SecurityParameter) (samplingLimit : Nat) : ResourceBudget (executionModel n) where
   events := Native.recoveryEnvelope n (sampleCount n κ)
   resident := Native.recoveryScratchSpace (sourceModel n) n (sampleCount n κ) +
     Native.samplingSpace n (sampleCount n κ)
   auxiliary := Native.recoveryScratchSpace (sourceModel n) n (sampleCount n κ) +
     Native.samplingSpace n (sampleCount n κ)
+  codeSize := Native.recoverySizeLimit n (sampleCount n κ) samplingLimit
 
 /-- Original member depth plus the paid reset, terminal and polynomial recovery stages. -/
 public def depthLimit (n : Nat)
@@ -80,6 +82,9 @@ public def depthLimit (n : Nat)
   Auxiliary storage is included in resident storage.
 - Unit native depth is `1 + (n + κ) * (n + 4) +
   (n + κ - 1) * 4n` plus the independent polynomial recovery depth limit.
+- The complete stored syntax is bounded using the supplied allowance
+  `samplingLimit` for one sampling circuit and the independent sizes of the
+  bank, measurements, resets, row packs and recovery.
 **Success.**
 - The hidden mask is returned with probability at least `1 - 2⁻κ`.
   No final zero-state promise or expected stopping rule is asserted.
@@ -87,7 +92,8 @@ public def depthLimit (n : Nat)
 - [dW19, qcnotes.tex:1407, 1409-1410].
 - The fixed finite repetition uses the original Simon equation union bound.
 -/
-@[expose] public def problem {n : Nat} (sampling : SamplingCircuit n) (κ : SecurityParameter) :
+@[expose] public def problem {n : Nat} (sampling : SamplingCircuit n) (κ : SecurityParameter)
+    (samplingLimit : Nat) :
     Problem (executionModel n) inputContext (outputContext n κ) (.option (.unsignedWord n)) where
   Witness := Word n
   valid := fun environment secret _ => SamplingPromise sampling environment.quantum secret
@@ -95,16 +101,16 @@ public def depthLimit (n : Nat)
   accepts := fun _ secret _ output => output = .optionSome (.unsignedWord secret)
   successLB := fun _ _ => successLowerBound κ
   states := fun _ _ => []
-  resources := resourceBudget n κ
+  resources := resourceBudget n κ samplingLimit
   quantumTimeLimit := depthLimit n κ
 
 /-- The original source promise admits the already fixed circuit in the same environment. -/
 public lemma simon_problem_source_valid {n : Nat} (sampling : SamplingCircuit n)
-    (κ : SecurityParameter) (environment : (executionModel n).Environment)
+    (κ : SecurityParameter) (samplingLimit : Nat) (environment : (executionModel n).Environment)
     {α : Type u} {f : Simon.Oracle n α} {secret : Simon.BitVec n}
     (source : Model sampling environment.quantum f secret) (promise : Simon.Promise f secret)
     (state : ExecutionState (Store inputContext) inputContext.register) :
-    (problem sampling κ).valid environment source.secret state :=
+    (problem sampling κ samplingLimit).valid environment source.secret state :=
   model_samplingPromise source promise
 
 end

@@ -128,7 +128,7 @@ private lemma packing_supported_first
     intro equality
     exact different equality.symm
   rw [ExecutionState.mapClassical_block_mass] at observedPositive
-  simp only [opposite, if_false, Finset.sum_const_zero, lt_self_iff_false] at observedPositive
+  simp only [opposite, ite_false, Finset.sum_const_zero, lt_self_iff_false] at observedPositive
 
 /-- Every positive block keeps the same accepted first word through all actual sampling rounds. -/
 lemma sampledAttempts_preserves_first

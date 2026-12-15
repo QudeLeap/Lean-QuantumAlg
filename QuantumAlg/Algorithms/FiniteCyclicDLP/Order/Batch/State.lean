@@ -103,7 +103,7 @@ public lemma independentState_apply (P : KnownOrderProblem G)
         exact Fin.elim0 index
       subst family
       change (NormalizedVector.ket (R := familyRegister P 0) empty) empty = 1
-      rw [NormalizedVector.ket_apply, if_pos rfl]
+      rw [NormalizedVector.ket_apply, ite_eq_left rfl]
   | succ count induction =>
       rw [independentState, NormalizedVector.reindex_apply,
         NormalizedVector.prodTensor_apply]

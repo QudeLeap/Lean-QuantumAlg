@@ -226,8 +226,9 @@ lemma select_frame {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape)
     (avoids : FrameAvoids refs swapCells other) :
-    (selectStep (model := model) refs store).1.read other = store.read other :=
-  selectArm_frame refs (store.read (writeInput refs.lovasz.passes)) store other avoids
+    (selectStep (model := model) refs store).1.read other = store.read other := by
+  rw [selectStep_store]
+  exact selectArm_frame refs (store.read (writeInput refs.lovasz.passes)) store other avoids
 
 /-- Complete first-pair execution preserves every read outside the union of its actual writes. -/
 lemma firstPairInto_callerFrame {model : ExecutionModel} [BitWord.Selected model]

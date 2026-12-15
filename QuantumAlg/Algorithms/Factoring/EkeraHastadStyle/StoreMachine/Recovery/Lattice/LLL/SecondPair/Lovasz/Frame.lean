@@ -95,8 +95,9 @@ lemma select_frame {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} (refs : Refs ctx width) (store : Store ctx)
     {shape : CShape} (other : CInputRef ctx shape)
     (avoids : FrameAvoids refs swapCells other) :
-    (selectStep (model := model) refs store).1.read other = store.read other :=
-  selectArm_frame refs (store.read (writeInput refs.lovasz.passes)) store other avoids
+    (selectStep (model := model) refs store).1.read other = store.read other := by
+  rw [selectStep_store]
+  exact selectArm_frame refs (store.read (writeInput refs.lovasz.passes)) store other avoids
 
 /-- Both actual selected arms retain the stored comparison bit exactly. -/
 lemma select_passes {model : ExecutionModel} [BitWord.Selected model]

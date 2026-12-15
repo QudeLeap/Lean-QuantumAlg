@@ -35,39 +35,40 @@ def negateEvents (model : ExecutionModel) [BitWord.Selected model]
       else .classicalOperation
       (BitWord.selectedCoordinate (execution := model) (.wordBinary .sub width))]
 
+/-- The true fixed arm is the actual zero-copy path. -/
+def negateBranchZero {left right : Type} : left ⊕ right → Bool
+  | .inl _ => true
+  | .inr _ => false
+
 /-- Actual test and selected arithmetic retain their chronological native coordinates. -/
 lemma negateBody_eventTrace (modulus right zero : CInputRef ctx (.unsignedWord width))
     (flag : CWriteRef ctx .bit) (output : CWriteRef ctx (.unsignedWord width))
     (path : (negateBody (model := model) modulus right zero flag output).Path) :
     (negateBody (model := model) modulus right zero flag output).eventTrace path =
-      negateEvents model width path.2.1.toBool := by
-  rcases path with ⟨testPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model)
-          (negateSubtractOp modulus right output)).Path at branchPath
-        change (BitWord.instruction (execution := model) (negateEqualOp right zero flag)).eventTrace
-          testPath ++
-          (BitWord.instruction (execution := model)
-            (negateSubtractOp modulus right output)).eventTrace branchPath = _
-        rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
-        rfl
-      · change (BitWord.instruction (execution := model)
-          (negateCopyOp zero output)).Path at branchPath
-        change (BitWord.instruction (execution := model) (negateEqualOp right zero flag)).eventTrace
-          testPath ++
-          (BitWord.instruction (execution := model)
-            (negateCopyOp zero output)).eventTrace branchPath = _
-        rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
-        rfl
+      negateEvents model width (negateBranchZero path.2) := by
+  rcases path with ⟨testPath, branchPath⟩
+  cases branchPath with
+  | inl branchPath =>
+    change (BitWord.instruction (execution := model) (negateEqualOp right zero flag)).eventTrace
+      testPath ++
+      (BitWord.instruction (execution := model)
+        (negateCopyOp zero output)).eventTrace branchPath = _
+    rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+    rfl
+  | inr branchPath =>
+    change (BitWord.instruction (execution := model) (negateEqualOp right zero flag)).eventTrace
+      testPath ++
+      (BitWord.instruction (execution := model)
+        (negateSubtractOp modulus right output)).eventTrace branchPath = _
+    rw [BitWord.bitWord_instruction_eventTrace, BitWord.bitWord_instruction_eventTrace]
+    rfl
 
 /-- The complete actual path emits precisely its two selected native instructions. -/
 lemma withNegate_eventTrace (modulus right : CInputRef ctx (.unsignedWord width))
     (output : CWriteRef ctx (.unsignedWord width))
     (path : (withNegate (model := model) modulus right output).Path) :
     (withNegate (model := model) modulus right output).eventTrace path =
-      negateEvents model width path.2.1.toBool := by
+      negateEvents model width (negateBranchZero path.2) := by
   exact negateBody_eventTrace (underNegate modulus width) (underNegate right width)
     (negateRead (negateZeroCell ctx width)) (negateFlagCell ctx width)
     (writeUnderNegate output width) path
@@ -77,7 +78,7 @@ lemma withNegate_resourcePool (modulus right : CInputRef ctx (.unsignedWord widt
     (output : CWriteRef ctx (.unsignedWord width))
     (path : (withNegate (model := model) modulus right output).Path) :
     (withNegate (model := model) modulus right output).resourcePool path =
-      ResourcePool.ofList (negateEvents model width path.2.1.toBool) :=
+      ResourcePool.ofList (negateEvents model width (negateBranchZero path.2)) :=
   congrArg ResourcePool.ofList (withNegate_eventTrace modulus right output path)
 
 /-- Every actual path contains one test and exactly one selected arithmetic instruction. -/
@@ -95,7 +96,7 @@ lemma withNegate_durationDepth (modulus right : CInputRef ctx (.unsignedWord wid
     (withNegate (model := model) modulus right output).depth duration path =
       duration (.classicalOperation
       (BitWord.selectedCoordinate (execution := model) (.wordBinary .equal width))) +
-        if path.2.1.toBool then duration (.classicalOperation
+        if negateBranchZero path.2 then duration (.classicalOperation
       (BitWord.selectedCoordinate (execution := model) (.wordUnary .copy width)))
           else duration (.classicalOperation
       (BitWord.selectedCoordinate (execution := model) (.wordBinary .sub width))) := by
@@ -103,32 +104,26 @@ lemma withNegate_durationDepth (modulus right : CInputRef ctx (.unsignedWord wid
     (underNegate modulus width) (underNegate right width)
     (negateRead (negateZeroCell ctx width)) (negateFlagCell ctx width)
     (writeUnderNegate output width)).depth duration path = _
-  rcases path with ⟨testPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model)
-          (negateSubtractOp (underNegate modulus width) (underNegate right width)
-            (writeUnderNegate output width))).Path at branchPath
-        change (BitWord.instruction (execution := model)
-          (negateEqualOp (underNegate right width) (negateRead (negateZeroCell ctx width))
-            (negateFlagCell ctx width))).depth duration testPath +
-          (BitWord.instruction (execution := model)
-            (negateSubtractOp (underNegate modulus width) (underNegate right width)
-              (writeUnderNegate output width))).depth duration branchPath = _
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
-        rfl
-      · change (BitWord.instruction (execution := model)
-          (negateCopyOp (negateRead (negateZeroCell ctx width))
-            (writeUnderNegate output width))).Path at branchPath
-        change (BitWord.instruction (execution := model)
-          (negateEqualOp (underNegate right width) (negateRead (negateZeroCell ctx width))
-            (negateFlagCell ctx width))).depth duration testPath +
-          (BitWord.instruction (execution := model)
-            (negateCopyOp (negateRead (negateZeroCell ctx width))
-              (writeUnderNegate output width))).depth duration branchPath = _
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
-        rfl
+  rcases path with ⟨testPath, branchPath⟩
+  cases branchPath with
+  | inl branchPath =>
+    change (BitWord.instruction (execution := model)
+      (negateEqualOp (underNegate right width) (negateRead (negateZeroCell ctx width))
+        (negateFlagCell ctx width))).depth duration testPath +
+      (BitWord.instruction (execution := model)
+        (negateCopyOp (negateRead (negateZeroCell ctx width))
+          (writeUnderNegate output width))).depth duration branchPath = _
+    rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
+    rfl
+  | inr branchPath =>
+    change (BitWord.instruction (execution := model)
+      (negateEqualOp (underNegate right width) (negateRead (negateZeroCell ctx width))
+        (negateFlagCell ctx width))).depth duration testPath +
+      (BitWord.instruction (execution := model)
+        (negateSubtractOp (underNegate modulus width) (underNegate right width)
+          (writeUnderNegate output width))).depth duration branchPath = _
+    rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth]
+    rfl
 
 /-- Unit-duration serial depth is exactly two on either actual branch. -/
 lemma withNegate_depth (modulus right : CInputRef ctx (.unsignedWord width))
@@ -145,9 +140,8 @@ lemma withNegate_visitedContexts (modulus right : CInputRef ctx (.unsignedWord w
     (withNegate (model := model) modulus right output).visitedContexts path =
       [ctx, negateZeroCtx ctx width, negateCtx ctx width, negateCtx ctx width,
         negateZeroCtx ctx width, ctx] := by
-  rcases path with ⟨testPath, value, branchPath⟩
-  cases value with
-  | bit bit => cases bit <;> rfl
+  rcases path with ⟨testPath, branchPath⟩
+  cases branchPath <;> rfl
 
 /-- Actual zero-word and equality-flag scratch storage. -/
 def negateScratchSpace {kind : ProblemKind} (width : Nat) : SpacePool kind :=

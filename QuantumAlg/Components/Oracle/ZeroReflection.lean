@@ -23,7 +23,7 @@ namespace QuantumAlg
 namespace ZeroReflection
 
 /-- The direct unitary `2|0^n><0^n| - I`. -/
-def zeroReflectionOperator (n : Nat) : UnitaryOperator (Qubits n) :=
+noncomputable def zeroReflectionOperator (n : Nat) : UnitaryOperator (Qubits n) :=
   OrthogonalProjector.rankOneReflectionOp
     (NormalizedVector.ket (R := Qubits n) (0 : Fin (2 ^ n)))
 

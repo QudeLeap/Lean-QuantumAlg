@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Execution
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Coherent
+import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Instrument
 
 /-!
@@ -69,7 +70,9 @@ private def lookupRecord (store : Store ctx) (_ : Unit) :
       (parameters.frame.cycleTarget parameters.lookup parameters.outsideAddress
         parameters.outsideStack)
       parameters.physical parameters.sameWires parameters.height).Path :=
-  (store, ⟨store.read parameters.source, ()⟩)
+  lookupCircuit_record (oracles := .empty) parameters.source parameters.lookup
+    (parameters.frame.cycleTarget parameters.lookup parameters.outsideAddress
+      parameters.outsideStack) parameters.physical parameters.sameWires parameters.height store
 
 /-- The original table snapshot and every measurement and paid feedback record are retained. -/
 def insertedRecord (body : UnitaryCircuit AlgorithmGate.model .empty ctx.quantumLayout)

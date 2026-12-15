@@ -121,10 +121,10 @@ def classifyValues (left right : CShape.Value (PointShape width)) : Case :=
     else .vertical
   else .generic
 
-/-- Branch on one actual stored bit through the existing shaped branch instruction. -/
+/-- Read one actual stored bit and execute its complete fixed child program. -/
 def classifierBranch (input : CInputRef ctx .bit)
     (whenTrue whenFalse : Circuit model ctx ctx) : Circuit model ctx ctx :=
-  .branch input fun value => if value.toBool then whenTrue else whenFalse
+  .ifBit input whenTrue whenFalse
 
 /-- The complete original branch order reads the live classifier, including all infinity cases. -/
 def dispatch (classifier : Classifier ctx width) (arms : Case → Circuit model ctx ctx) :

@@ -141,7 +141,7 @@ lemma complexBudget_coordinate_bounds (m n L : Nat) :
   | succ L =>
       obtain ⟨cnot, single⟩ :=
         complexPhase_coordinate_bounds (UnitarySource.model (m + n) true true false) m n
-      simp only [complexBudget, Nat.succ_ne_zero, if_false, expanded_native_count,
+      simp only [complexBudget, Nat.succ_ne_zero, ite_false, expanded_native_count,
         replacementCount, reduceCtorEq]
       unfold KnownZero.Total.Four.complexBudget KnownZero.Total.Four.unmatchedBudget
       simp only [Nat.succ_sub_one]

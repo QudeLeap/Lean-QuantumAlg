@@ -85,11 +85,11 @@ open QuantumAlg.ClassicalRoutines.EllipticCurve.WindowTables
 open QuantumAlg.ClassicalRoutines.Modular.NativePower
 
 variable {model : ExecutionModel} [BitWord.Selected model]
-  {environment : model.Environment} {ctx : RuntimeCtx model.kind} {width : Nat}
+  {environment : model.Environment} {ctx : RuntimeCtx model.kind} {width baseCount : Nat}
 
 /-- The paid negative-Y word feeds both unchanged point-base families. -/
 lemma pairedBases_after_paid_signed_y
-    (frame : WindowTables.Outer.Frame ctx width) (curve : CurveSpec width)
+    (frame : WindowTables.Outer.Frame ctx width (2 * (baseCount + 1))) (curve : CurveSpec width)
     (firstX firstY secondX targetY zeroInput : CInputRef ctx (.unsignedWord width))
     (signedY : CWriteRef ctx (.unsignedWord width))
     (before : Store ctx × model.HiddenState)
@@ -122,13 +122,13 @@ lemma pairedBases_after_paid_signed_y
       .unsignedWord (coordinateWord curve target.y)) :
     let after := (Field.Native.subIntoWordStep (model := model)
       (environment := environment) curve.field zeroInput targetY signedY before.1).1
-    let returned := (frame.pairedBasesRecord curve.field firstX firstY secondX
+    let returned := (frame.pairedFamiliesRecord curve.field firstX firstY secondX
       (.storage signedY.toCStorageRef) environment (after, before.2)).1.1
-    (∀ index : Fin 17, CoordinateValue curve
+    (∀ index : Fin (baseCount + 1), CoordinateValue curve
       (returned.read (rowRead frame.coordinates.x (firstBaseRows index)))
       (returned.read (rowRead frame.coordinates.y (firstBaseRows index)))
       ((2 ^ (16 * index.val)) • first.toMathlib)) ∧
-    (∀ index : Fin 17, CoordinateValue curve
+    (∀ index : Fin (baseCount + 1), CoordinateValue curve
       (returned.read (rowRead frame.coordinates.x (secondBaseRows index)))
       (returned.read (rowRead frame.coordinates.y (secondBaseRows index)))
       ((2 ^ (16 * index.val)) • (-target.toMathlib))) := by
@@ -165,7 +165,7 @@ lemma pairedBases_after_paid_signed_y
     simpa only [QuantumAlg.ClassicalRoutines.Modular.Reduce.Native.reductionRead] using
       subIntoWord_signedCoordinate_word (model := model) (environment := environment)
         curve zeroInput targetY signedY before.1 target.y zeroRead targetNat
-  have rowValues := frame.pairedBasesRecord_signed_values curve firstX firstY secondX
+  have rowValues := frame.pairedFamiliesRecord_signed_values curve firstX firstY secondX
     (.storage signedY.toCStorageRef) environment (after, before.2) first target
     order prime large firstOrder targetOrder (modulusRead.trans loaded)
     (by rw [curveRead]; exact curveValue) firstYFree secondXFree signedYFree

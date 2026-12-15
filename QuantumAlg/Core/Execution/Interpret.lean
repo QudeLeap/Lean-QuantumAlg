@@ -11,11 +11,13 @@ import all QuantumAlg.Core.Execution.Circuit
 public import QuantumAlg.Core.Execution.State
 public import QuantumAlg.Core.Execution.Classical.Step
 import all QuantumAlg.Core.Execution.State
+import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
+import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 import all QuantumAlg.Core.Execution.Control
 import all QuantumAlg.Core.Execution.Interpret.Preserving
 import all QuantumAlg.Core.Execution.Composition.Embedding
 import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
+import all QuantumAlg.Core.Execution.Context.Layout.View
 
 /-!
 # One interpretation of typed circuits
@@ -79,6 +81,10 @@ def interpret {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
   | .unitary program => fun state =>
       preserveService state ⟨state.unitary (program.matrix environment.quantum),
           state.unitary_mass (program.matrix environment.quantum)⟩
+  | .operandGate application => fun state =>
+      ⟨application.execute state, application.gateOperands_execute_mass state⟩
+  | .wordQuery query => fun state =>
+      ⟨query.execute environment state, query.wordQuery_execute_mass environment state⟩
   | .measureZ wire output => fun state =>
       preserveService state
         ⟨State.measureZ state wire output, State.measureZ_mass state wire output⟩
@@ -94,17 +100,12 @@ def interpret {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
       ⟨right.val.mapHistory (fun history =>
         (history.1, (history.2.1.1, (history.2.1.2, history.2.2)))),
         (right.val.mapHistory_mass _).trans (right.property.trans left.property)⟩
-  | .branch input body => fun state =>
-      let read := fun value => value.1.read input
-      let selected := fun value part =>
-        (interpret (body value) environment Reference part).val.mapHistory
-          (fun history => (history.1, (history.2.1, ⟨value, history.2.2⟩)))
-      have selectedMass : ∀ value part, (selected value part).mass = part.mass := by
-        intro value part
-        exact (State.mapHistory_mass _ _).trans
-          (interpret (body value) environment Reference part).property
-      ⟨runSelected state read selected selectedMass,
-        runSelected_mass state read selected selectedMass⟩
+  | .ifBit input whenTrue whenFalse =>
+      conditionalPreserving (fun store => (store.read input).toBool)
+        (interpret whenTrue environment Reference) (interpret whenFalse environment Reference)
+  | .ifOutcome input target whenEqual whenOther =>
+      conditionalPreserving (fun store => decide ((store.read input).toFin = target))
+        (interpret whenEqual environment Reference) (interpret whenOther environment Reference)
   | .iterate count body => repeatPreserving (interpret body environment Reference) count
   | .workspace _ctx key shape fresh body => fun state =>
       let extended := state.pushWorkspace key shape fresh
@@ -115,7 +116,7 @@ def interpret {model : ExecutionModel} {pre post : RuntimeCtx model.kind}
   | .embed placement body =>
       embedPreserving placement Reference
         (interpret body environment (Register.prod placement.frame.register Reference))
-  | .ownedLayoutView view body => fun state =>
+  | .quantumLayoutView view body => fun state =>
       let result := interpret body environment Reference (view.split state)
       ⟨view.join result.val,
         (view.join_mass result.val).trans (result.property.trans (view.split_mass state))⟩

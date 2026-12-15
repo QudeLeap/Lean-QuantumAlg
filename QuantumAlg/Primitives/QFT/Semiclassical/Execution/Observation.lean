@@ -48,8 +48,8 @@ private lemma sum_stored_fibers {S O V A : Type}
       apply Finset.sum_congr rfl
       intro stored _
       by_cases selected : read stored = value
-      · simp only [selected, if_true]
-      · simp only [selected, if_false, ite_self, Finset.sum_const_zero]
+      · simp only [selected, ite_true]
+      · simp only [selected, ite_false, ite_self, Finset.sum_const_zero]
     _ = ∑ original : S, ∑ outcome : O, ∑ stored : S,
         if write original outcome = stored then
           if read stored = value then branch original outcome else 0 else 0 := by
@@ -58,7 +58,7 @@ private lemma sum_stored_fibers {S O V A : Type}
       intro original _
       exact Finset.sum_comm
     _ = _ := by
-      simp only [Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 variable {ctx : RuntimeCtx .quantum}
 
@@ -123,7 +123,7 @@ lemma refinedCode_source_quantumMarginal_matrix {environment : (ExecutionModel.q
     (environment := environment) inverse n wires qubits outputs state
     (fun _ => ()) ()
   rw [ExecutionState.executionState_mapClassical_const_block] at grouped
-  simp only [if_true] at grouped
+  simp only [ite_true] at grouped
   rw [grouped, Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro outcome _

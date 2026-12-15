@@ -36,19 +36,19 @@ lemma cleanLowGates_mem : ∀ {length : Nat} (layout : CarryLayout encoding leng
   | succ length ih =>
       intro layout constant gate present
       by_cases positive : 0 < length
-      · rw [cleanLowGates, dif_pos positive] at present
-        rw [gates, dif_pos positive]
+      · rw [cleanLowGates, dite_eq_left positive] at present
+        rw [gates, dite_eq_left positive]
         simp only [List.mem_append] at present ⊢
         rcases present with ((descending | lower) | offset) | ascending
         · have original : gate ∈ layout.descendingTop constant positive := by
             by_cases upper : 1 < length
-            · simpa only [if_pos upper] using descending
-            · simp only [if_neg upper, List.not_mem_nil] at descending
+            · simpa only [ite_eq_left upper] using descending
+            · simp only [ite_eq_right upper, List.not_mem_nil] at descending
           exact Or.inl (Or.inl (Or.inl original))
         · exact Or.inl (Or.inl (Or.inr (ih _ _ _ lower)))
         · exact Or.inl (Or.inr offset)
         · exact Or.inr ascending
-      · simpa only [cleanLowGates, gates, dif_neg positive] using present
+      · simpa only [cleanLowGates, gates, dite_eq_right positive] using present
 
 /-- Every read and write of the clean-low native word lies in the original carry interface. -/
 lemma cleanLowGates_bitDisjoint {length : Nat} (layout : CarryLayout encoding length)

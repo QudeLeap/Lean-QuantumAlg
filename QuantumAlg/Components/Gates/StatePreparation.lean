@@ -37,7 +37,7 @@ lemma finiteCyclicRangePreparation_singleton_orthonormal
     apply Subtype.ext
     simpa using i.property.trans j.property.symm
   subst j
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   exact inner_self_eq_one_of_norm_eq_one target.norm_eq_one
 
 /-- Every normalized target extends from the zero index to an orthonormal

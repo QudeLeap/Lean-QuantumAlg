@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
 import all QuantumAlg.Core.Execution.Context.Embedding.Framing
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Domain
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Runtime
@@ -167,7 +168,7 @@ private def sourceWordPosition (width : Nat) (control : OffsetControl) (index : 
 private lemma prefix_positive (count index : Nat) (positive : 0 < index)
     (within : index < count) :
     prefixAddress count index = index - 1 := by
-  rw [prefixAddress, if_pos within, if_neg (Nat.ne_of_gt positive)]
+  rw [prefixAddress, ite_eq_left within, ite_eq_right (Nat.ne_of_gt positive)]
 
 /-- Every placed Gidney word bit has precisely the original selected X or Y wire address. -/
 private lemma arithmetic_word_address (width : Nat) (control : OffsetControl)
@@ -184,7 +185,7 @@ private lemma arithmetic_word_address (width : Nat) (control : OffsetControl)
       (by omega) (by rw [frame_count]; omega)]
     rw [prefix_positive (width + 1) (1 + 1 + index.val - 1) (by omega) (by omega)]
     have same : 1 + 1 + index.val - 1 - 1 = index.val := by omega
-    rw [same, wordAddress, if_pos bound]
+    rw [same, wordAddress, ite_eq_left bound]
   · change wordAddress width (coordinateStart width coordinate)
       (prefixAddress (width + 1) (prefixAddress (encoding width).width
         (prefixAddress (encoding width).width (2 + 1 + index.val)))) = _
@@ -194,7 +195,7 @@ private lemma arithmetic_word_address (width : Nat) (control : OffsetControl)
       (by omega) (by rw [total_width]; omega)]
     rw [prefix_positive (width + 1) (2 + 1 + index.val - 1 - 1) (by omega) (by omega)]
     have same : 2 + 1 + index.val - 1 - 1 - 1 = index.val := by omega
-    rw [same, wordAddress, if_pos bound]
+    rw [same, wordAddress, ite_eq_left bound]
 
 private def coordinateWord (width : Nat) : Coordinate → EncodedBit.Word (encoding width) width
   | .x => frameWord width (FramePorts.input width)
@@ -281,14 +282,14 @@ private lemma grouping_coordinate (width : Nat) (control : OffsetControl)
 
 private lemma prefix_zero (count : Nat) (positive : 0 < count) :
     prefixAddress count 0 = count - 1 := by
-  rw [prefixAddress, if_pos positive, if_pos rfl]
+  rw [prefixAddress, ite_eq_left positive, ite_eq_left rfl]
 
 private lemma prefix_outside (count index : Nat) (outside : count ≤ index) :
-    prefixAddress count index = index := if_neg (Nat.not_lt.mpr outside)
+    prefixAddress count index = index := ite_eq_right (Nat.not_lt.mpr outside)
 
 private lemma word_outside (width start index : Nat) (afterPrefix : width ≤ index)
     (afterWord : start + width ≤ index) : wordAddress width start index = index := by
-  rw [wordAddress, if_neg (Nat.not_lt.mpr afterPrefix), if_neg (by omega)]
+  rw [wordAddress, ite_eq_right (Nat.not_lt.mpr afterPrefix), ite_eq_right (by omega)]
 
 private lemma coordinate_end (width : Nat) (coordinate : Coordinate) :
     coordinateStart width coordinate + width ≤ InPlaceControlled.frameWidth width := by
@@ -452,7 +453,7 @@ private lemma offsetStep_inactive (modulus : Nat) (coordinate : Coordinate)
     rw [controlValue]
     change (0 : Fin 2) ≠ 1
     exact Fin.zero_ne_one
-  rw [if_neg absent]
+  rw [ite_eq_right absent]
 
 /-- The supplied quantum control is preserved by the whole actual controlled offset. -/
 private lemma offsetStep_control (modulus : Nat) (coordinate : Coordinate)
@@ -485,7 +486,7 @@ private lemma offsetStep_word (modulus : Nat) (coordinate : Coordinate)
       Nat.FixedWidth.modularWordOutput (InPlaceArithmetic.modulusWord modulus) constant
         ((offsetPlacement modulus.size .supplied coordinate).grouping state).2.1.2.1 at actual
     rw [grouping_coordinate] at actual
-    simpa only [active, if_true] using actual
+    simpa only [active, ite_true] using actual
   · have inactive : state.1.2 = false := Bool.eq_false_iff.mpr active
     rw [offsetStep_inactive modulus coordinate constant state inactive, inactive]
     rfl
@@ -831,7 +832,7 @@ private lemma offsetStep_word_active (modulus : Nat) (control : OffsetControl)
         (coordinateValue modulus.size coordinate state) := by
   have complete := offsetStep_grouping modulus control coordinate constant state
   dsimp only [] at complete
-  simp only [if_pos activated] at complete
+  simp only [ite_eq_left activated] at complete
   have actual := congrArg (fun grouped => grouped.2.1.2.1) complete
   change ((offsetPlacement modulus.size control coordinate).grouping
     (offsetStep modulus control coordinate constant state)).2.1.2.1 =
@@ -914,7 +915,7 @@ private lemma offsetStep_exceptional_inactive (modulus : Nat) (coordinate : Coor
   apply (offsetPlacement modulus.size .exceptional coordinate).grouping.injective
   rw [offsetStep_grouping]
   dsimp only []
-  rw [if_neg absent]
+  rw [ite_eq_right absent]
 
 private def reflectStep (modulus : Nat) (state : Raw modulus.size) : Raw modulus.size :=
   (offsetPlacement modulus.size .supplied .x).step (fun grouped =>
@@ -943,7 +944,7 @@ private lemma reflectStep_grouping_active (modulus : Nat) (state : Raw modulus.s
     ((offsetPlacement modulus.size .supplied .x).grouping.symm _) = _
   rw [Equiv.apply_symm_apply]
   dsimp only []
-  rw [if_pos control]
+  rw [ite_eq_left control]
   change (_, ((_, (Nat.FixedWidth.pivotWordOutput _
     ((offsetPlacement modulus.size .supplied .x).grouping state).2.1.2.1, _)), _)) = _
   rw [grouping_coordinate]
@@ -955,7 +956,7 @@ private lemma reflectStep_inactive (modulus : Nat) (state : Raw modulus.size)
     exact Fin.zero_ne_one
   change (offsetPlacement modulus.size .supplied .x).grouping.symm _ = state
   dsimp only []
-  rw [if_neg control]
+  rw [ite_eq_right control]
   exact (offsetPlacement modulus.size .supplied .x).grouping.symm_apply_apply state
 
 /-- The real pivot reflection restores every prepared work bit on its active X word. -/
@@ -1313,7 +1314,7 @@ private lemma squareStep_inactive (modulus : Nat) (state : Raw modulus.size)
     change (0 : Fin 2) ≠ 1
     exact Fin.zero_ne_one
   dsimp only []
-  rw [if_neg absent]
+  rw [ite_eq_right absent]
 
 private lemma subtractSquare_realizes (modulus : Nat) :
     UnitaryCircuit.Realizes (encoding modulus.size) (subtractSquare modulus) environment.quantum
@@ -1451,7 +1452,7 @@ private lemma squareStep_copied_prepared (modulus : Nat) (selector : Bool)
     ((squarePlacement modulus.size).grouping.symm _) = _
   rw [Equiv.apply_symm_apply]
   dsimp only []
-  rw [if_pos inputControl]
+  rw [ite_eq_left inputControl]
   apply Prod.ext
   · exact inputControl.trans outputControl.symm
   · apply Prod.ext
@@ -1559,7 +1560,7 @@ private lemma comparison_flag_wire (width : Nat) :
     change wordAddress width (width + 6) (prefixAddress (width + 1) 0) = width
     rw [prefix_zero _ (by omega)]
     have reduce : width + 1 - 1 = width := by omega
-    rw [reduce, wordAddress, if_neg (by omega), if_neg (by omega)]
+    rw [reduce, wordAddress, ite_eq_right (by omega), ite_eq_right (by omega)]
   change Equiv.swap _ _ (arithmeticWires width .supplied .x (comparisonFlagBit width).wire) = _
   rw [original, Equiv.swap_apply_left]
 
@@ -1665,7 +1666,7 @@ private lemma comparisonAction_active (width : Nat) (state : Raw width)
     rw [comparison_grouping_control, active]
     rfl
   unfold comparisonAction
-  rw [if_pos control]
+  rw [ite_eq_left control]
   have compared : decide (((comparisonPlacement width).grouping state).2.1.2.1.val < 1) =
       decide ((ProductReadout.input width state.1.1).val = 0) := by
     rw [comparison_grouping_word]
@@ -1677,9 +1678,9 @@ private lemma comparisonAction_active (width : Nat) (state : Raw width)
       ((comparisonPlacement width).grouping state).2.2)) = _
   rw [compared]
   by_cases zero : (ProductReadout.input width state.1.1).val = 0
-  · simp only [zero, if_true, decide_true, Bool.xor_true]
+  · simp only [zero, ite_true, decide_true, Bool.xor_true]
     rfl
-  · simp only [zero, if_false, decide_false, Bool.xor_false]
+  · simp only [zero, ite_false, decide_false, Bool.xor_false]
 
 private lemma comparisonAction_inactive (width : Nat) (state : Raw width)
     (inactive : state.1.2 = false) :
@@ -1689,7 +1690,7 @@ private lemma comparisonAction_inactive (width : Nat) (state : Raw width)
     rw [comparison_grouping_control, inactive]
     change (0 : Fin 2) ≠ 1
     exact Fin.zero_ne_one
-  rw [comparisonAction, if_neg absent]
+  rw [comparisonAction, ite_eq_right absent]
   rfl
 
 /-- The actual comparison toggles precisely N on C=true and X=0, retaining every other bit. -/
@@ -1709,14 +1710,14 @@ private lemma compareZero_realizes (width : Nat) :
   by_cases active : state.1.2 = true
   · rw [comparisonAction_active width state active]
     by_cases zero : (ProductReadout.input width state.1.1).val = 0
-    · rw [if_pos zero, comparison_flip]
-      simp only [compareZeroStep, active, zero, decide_true, Bool.and_self, if_true]
-    · rw [if_neg zero, Equiv.symm_apply_apply]
+    · rw [ite_eq_left zero, comparison_flip]
+      simp only [compareZeroStep, active, zero, decide_true, Bool.and_self, ite_true]
+    · rw [ite_eq_right zero, Equiv.symm_apply_apply]
       simp only [compareZeroStep, active, zero, decide_false, Bool.and_false, Bool.false_eq_true,
-        if_false]
+        ite_false]
   · have inactive : state.1.2 = false := Bool.eq_false_iff.mpr active
     rw [comparisonAction_inactive width state inactive, Equiv.symm_apply_apply]
-    simp only [compareZeroStep, inactive, Bool.false_and, Bool.false_eq_true, if_false]
+    simp only [compareZeroStep, inactive, Bool.false_and, Bool.false_eq_true, ite_false]
 
 private def selectNormalStep (width : Nat) (state : Raw width) : Raw width :=
   (state.1, state.2 ^^ (state.1.2 && decide ((ProductReadout.input width state.1.1).val ≠ 0)))
@@ -1856,19 +1857,9 @@ private lemma afterMultiplication_inactive {p : Nat}
     ((afterMultiplication E Q).binaryMatrix environment.quantum).apply
       (NormalizedVector.ket ((encoding p.size).encode state)) =
       NormalizedVector.ket ((encoding p.size).encode state) := by
-  have realized := nativeList_append_realizes (environment := environment) _ _ _ _
-    (nativeList_append_realizes _ _ _ _
-      (nativeList_append_realizes _ _ _ _
-        (nativeList_append_realizes _ _ _ _
-          (nativeList_append_realizes _ _ _ _
-            (exchangeControls_realizes p.size)
-            (offset_realizes p .exceptional .y (constantWord (-exceptionalSlope E Q))))
-          (selectNormal_dagger_realizes p.size))
-        (reflect_realizes p))
-      (offset_realizes p .supplied .x (constantWord (Q.x + 1))))
-    (offset_realizes p .supplied .y (constantWord (-Q.y)))
-  have actual := nativeRealizes_ket (environment := environment) _ _ realized state
-  simpa only [afterMultiplication, afterMultiplicationGates, Function.comp_apply,
+  have actual := nativeRealizes_ket (environment := environment) _ _
+    (afterMultiplication_realizes E Q) state
+  simpa only [afterMultiplicationStep, Function.comp_apply,
     exchangeControlsStep_both_false p.size state inactive clean,
     offsetStep_exceptional_inactive p .y _ state (Or.inl inactive),
     selectNormalStep_inactive p.size state inactive, reflectStep_inactive p state inactive,
@@ -1984,13 +1975,8 @@ private lemma nativeCode_density (width : Nat) (program : NativeCircuit width)
 
 private lemma reindex_marginal {Classical : Type} [Fintype Classical] {R S : Register}
     (state : ExecutionState Classical R) (coordinates : R.Index ≃ S.Index) :
-    (state.reindex coordinates).quantumMarginal = state.quantumMarginal.reindex coordinates := by
-  apply DensityOperator.ext
-  ext row column
-  change (∑ value, (state.block value).matrix.submatrix coordinates.symm coordinates.symm)
-    row column =
-    (∑ value, (state.block value).matrix) (coordinates.symm row) (coordinates.symm column)
-  simp only [Matrix.sum_apply, Matrix.submatrix_apply]
+    (state.reindex coordinates).quantumMarginal = state.quantumMarginal.reindex coordinates :=
+  InPlaceControlled.reindex_marginal state coordinates
 
 private lemma split_marginal (width : Nat) {Reference : Register} {History : Type}
     [Fintype History] (state : State (context width) Reference History) :
@@ -2019,6 +2005,21 @@ private def arithmeticTarget (operation : InPlaceTarget.Operation) (modulus : Na
       (selector_disjoint modulus.size) Reference).symm
     (InPlaceControlled.target operation modulus prime
       (Register.prod (selectorContext modulus.size).register Reference))
+
+/-- A joint density equation in split coordinates determines the original action. -/
+private lemma density_of_reindexed_action {R S : Register} (coordinates : R.Index ≃ S.Index)
+    (operator : UnitaryOperator S) (input output : DensityOperator R)
+    (action : output.reindex (S := S) coordinates =
+      DensityOperator.applyUnitary operator (input.reindex (S := S) coordinates)) :
+    output = DensityOperator.applyUnitary
+      (UnitaryOperator.reindex (S := R) coordinates.symm operator) input := by
+  have cancel (state : DensityOperator R) :
+      (state.reindex (S := S) coordinates).reindex (S := R) coordinates.symm = state := by
+    rw [DensityOperator.reindex_trans, Equiv.self_trans_symm, DensityOperator.reindex_refl]
+  calc
+    output = (output.reindex (S := S) coordinates).reindex (S := R) coordinates.symm :=
+      (cancel output).symm
+    _ = _ := by rw [action, DensityOperator.applyUnitary_reindex, cancel]
 
 /-- The actual framed measured call preserves all mixed control/selector/reference coherences. -/
 private lemma arithmetic_density (operation : InPlaceTarget.Operation) (modulus : Nat)
@@ -2058,15 +2059,8 @@ private lemma arithmetic_density (operation : InPlaceTarget.Operation) (modulus 
       ¬InPlaceControlled.admissible modulus original.1 →
         localState.quantumMarginal.matrix original original = 0 := by
     intro original absent
-    have entry : localState.quantumMarginal.matrix original original =
-        state.quantumMarginal.matrix (coordinates.symm original) (coordinates.symm original) :=
-      (congrArg (fun density : DensityOperator
-        (Register.prod (InPlaceControlled.context modulus.size).register
-          (Register.prod (selectorContext modulus.size).register Reference)) =>
-          density.matrix original original) localMarginal).trans
-        (DensityOperator.reindex_entry state.quantumMarginal coordinates original original)
-    apply entry.trans
-    apply support
+    rw [localMarginal]
+    refine support (coordinates.symm original) ?_
     have projection :
         (unionBasisEquiv (InPlaceControlled.context modulus.size) (selectorContext modulus.size)
           (selector_disjoint modulus.size) (coordinates.symm original).1).1 = original.1 := by
@@ -2092,53 +2086,14 @@ private lemma arithmetic_density (operation : InPlaceTarget.Operation) (modulus 
     ((InPlaceControlled.body operation modulus prime (allowAllocation := false)).execute environment
       (placement.frame.register.prod Reference) localState).quantumMarginal at averaged
   rw [splitMarginal, originalRun, localMarginal] at averaged
-  have restored := congrArg
-    (fun density : DensityOperator
-        (Register.prod (InPlaceControlled.context modulus.size).register
-          (Register.prod (selectorContext modulus.size).register Reference)) =>
-      density.reindex (S := Register.prod (context modulus.size).register Reference)
-        coordinates.symm) averaged
-  have cancel (density : DensityOperator
-      (Register.prod (context modulus.size).register Reference)) :
-      (density.reindex (S := Register.prod (InPlaceControlled.context modulus.size).register
-        (Register.prod (selectorContext modulus.size).register Reference)) coordinates).reindex
-          (S := Register.prod (context modulus.size).register Reference) coordinates.symm =
-            density := by
-    calc
-      _ = density.reindex (S := Register.prod (context modulus.size).register Reference)
-          (coordinates.trans coordinates.symm) :=
-        DensityOperator.reindex_trans density coordinates coordinates.symm
-      _ = density := by rw [Equiv.self_trans_symm, DensityOperator.reindex_refl]
-  have transported := DensityOperator.applyUnitary_reindex
-    (S := Register.prod (context modulus.size).register Reference)
+  have restored := density_of_reindexed_action coordinates
     (InPlaceControlled.target operation modulus prime
       (Register.prod (selectorContext modulus.size).register Reference))
-    (state.quantumMarginal.reindex
-      (S := Register.prod (InPlaceControlled.context modulus.size).register
-        (Register.prod (selectorContext modulus.size).register Reference)) coordinates)
-      coordinates.symm
-  have restoredCanonical :=
-    (cancel ((arithmetic operation modulus prime allowAllocation).execute environment Reference
-      state).quantumMarginal).symm.trans
-      (restored.trans (transported.trans
-        (congrArg (DensityOperator.applyUnitary
-          (UnitaryOperator.reindex
-            (S := Register.prod (context modulus.size).register Reference) coordinates.symm
-            (InPlaceControlled.target operation modulus prime
-              (Register.prod (selectorContext modulus.size).register Reference))))
-          (cancel state.quantumMarginal))))
-  have targetSame :
-      UnitaryOperator.reindex
-        (S := Register.prod (context modulus.size).register Reference) coordinates.symm
-        (InPlaceControlled.target operation modulus prime
-          (Register.prod (selectorContext modulus.size).register Reference)) =
-        arithmeticTarget operation modulus prime Reference := by
-    rw [coordinatesSame]
-    rfl
-  exact restoredCanonical.trans
-    (congrArg (fun operator : UnitaryOperator
-      (Register.prod (context modulus.size).register Reference) =>
-        DensityOperator.applyUnitary operator state.quantumMarginal) targetSame)
+    state.quantumMarginal
+    ((arithmetic operation modulus prime allowAllocation).execute environment Reference
+      state).quantumMarginal averaged
+  rw [coordinatesSame] at restored
+  exact restored
 
 private lemma operator_reindex_ket {R S : Register}
     (coordinates : R.Index ≃ S.Index) (operator : UnitaryOperator R)
@@ -2186,21 +2141,21 @@ private lemma operator_controlled_ket {R : Register} (Control : Register)
     (NormalizedVector.ket (control, input)).vec row = _
   rw [HilbertOperator.applyVec_ket, UnitaryOperator.controlled_apply]
   by_cases sameControl : row.1 = control
-  · rw [if_pos sameControl]
+  · rw [ite_eq_left sameControl]
     have pair (value : R.Index) : row = (control, value) ↔ row.2 = value := by
       constructor
       · exact congrArg Prod.snd
       · intro equal
         exact Prod.ext sameControl equal
     by_cases active : control = activation
-    · rw [if_pos (sameControl.trans active), if_pos active, column,
+    · rw [ite_eq_left (sameControl.trans active), ite_eq_left active, column,
         NormalizedVector.ket_apply, NormalizedVector.ket_apply]
       simp only [pair]
     · have inactive : row.1 ≠ activation := fun equal => active (sameControl.symm.trans equal)
-      rw [if_neg inactive, if_neg active, NormalizedVector.ket_apply]
+      rw [ite_eq_right inactive, ite_eq_right active, NormalizedVector.ket_apply]
       simp only [pair]
-  · rw [if_neg sameControl, NormalizedVector.ket_apply]
-    exact (if_neg (fun equal => sameControl (congrArg Prod.fst equal))).symm
+  · rw [ite_eq_right sameControl, NormalizedVector.ket_apply]
+    exact (ite_eq_right (fun equal => sameControl (congrArg Prod.fst equal))).symm
 
 private lemma controlledTarget_prepared_ket
     (operation : InPlaceTarget.Operation) (modulus : Nat) (prime : Nat.Prime modulus)
@@ -2246,8 +2201,8 @@ private lemma controlledTarget_prepared_ket
   change (InPlaceControlled.target operation modulus prime Reference).applyVec _ = _
     at transported
   by_cases selected : control = 1
-  · simpa only [if_pos selected, restored] using transported
-  · simpa only [if_neg selected, restored] using transported
+  · simpa only [ite_eq_left selected, restored] using transported
+  · simpa only [ite_eq_right selected, restored] using transported
 
 private lemma arithmeticTarget_prepared_ket
     (operation : InPlaceTarget.Operation) (modulus : Nat) (prime : Nat.Prime modulus)
@@ -2322,7 +2277,7 @@ private lemma applyUnitary_support_of_kets {R : Register}
     (NormalizedVector.ket input).vec row = _ at column
   rw [HilbertOperator.applyVec_ket] at column
   rw [column, NormalizedVector.ket_apply]
-  apply if_neg
+  apply ite_eq_right
   intro equal
   exact absent (equal.symm ▸ allowed)
 
@@ -2452,12 +2407,12 @@ private lemma secondProduct_fieldWords {p : Nat} (E : PrimeFieldShortWeierstrass
     change (fieldWord 0, (if (fieldWord (0 : ZMod p)).val = 0 then
       wordTranslation (-exceptionalSlope E Q) else _ ) (fieldWord y)) = _
     have same : (fieldWord (0 : ZMod p)).val = 0 := by simp [fieldWord]
-    rw [if_pos same, if_pos rfl, wordTranslation_fieldWord]
+    rw [ite_eq_left same, ite_eq_left rfl, wordTranslation_fieldWord]
     simp only [sub_eq_add_neg]
   · have nonzero : (fieldWord x).val ≠ 0 := Nat.ne_of_gt (ZMod.val_pos.mpr zero)
     change (fieldWord x, (if (fieldWord x).val = 0 then
       wordTranslation (-exceptionalSlope E Q) else _) (fieldWord y)) = _
-    rw [if_neg nonzero, if_neg zero]
+    rw [ite_eq_right nonzero, ite_eq_right zero]
     exact multiplication_fieldWords x y zero
 
 private lemma pivot_fieldWord {p : Nat} [Fact p.Prime] (value : ZMod p) :
@@ -2472,7 +2427,7 @@ private lemma pivot_fieldWord {p : Nat} [Fact p.Prime] (value : ZMod p) :
     ring
   apply Fin.ext
   change Nat.FixedWidth.pivotFlip p value.val = (-value - 1).val
-  rw [Nat.FixedWidth.pivotFlip, if_pos bounded, ← cast, ZMod.val_natCast_of_lt remainderBound]
+  rw [Nat.FixedWidth.pivotFlip, ite_eq_left bounded, ← cast, ZMod.val_natCast_of_lt remainderBound]
   omega
 
 private def controlLabel (control : Bool) : Fin 2 := BinaryLabelEncoding.bool.encode control
@@ -2606,7 +2561,7 @@ private lemma afterMultiplication_fieldWords {p : Nat} (E : PrimeFieldShortWeier
     rw [inactive]
     rw [reflectStep_prepared, pivotOutput_fieldWord,
       offsetStep_prepared_x, modularOutput_fieldWord,
-      offsetStep_prepared_y, modularOutput_fieldWord, if_pos zero]
+      offsetStep_prepared_y, modularOutput_fieldWord, ite_eq_left zero]
     have restored : -x - 1 + (Q.x + 1) = Q.x - x := by ring
     rw [restored]
     simp only [sub_eq_add_neg, Bool.true_and, Bool.xor_self]
@@ -2615,7 +2570,7 @@ private lemma afterMultiplication_fieldWords {p : Nat} (E : PrimeFieldShortWeier
       active]
     rw [reflectStep_prepared, pivotOutput_fieldWord,
       offsetStep_prepared_x, modularOutput_fieldWord,
-      offsetStep_prepared_y, modularOutput_fieldWord, if_neg zero]
+      offsetStep_prepared_y, modularOutput_fieldWord, ite_eq_right zero]
     have restored : -x - 1 + (Q.x + 1) = Q.x - x := by ring
     rw [restored]
     simp only [sub_eq_add_neg, Bool.true_and, Bool.xor_self]
@@ -2717,8 +2672,8 @@ private lemma targetPermutation_label {p : Nat} (E : PrimeFieldShortWeierstrass 
   change (((fresh, (if control = 1 then translationWords E Q else Equiv.refl _) words), control),
     selector) = _
   by_cases active : control = 1
-  · simp only [if_pos active]
-  · simp only [if_neg active]
+  · simp only [ite_eq_left active]
+  · simp only [ite_eq_right active]
     rfl
 
 /-- Independent full target retains all auxiliaries, C, N, and the complete arbitrary reference. -/
@@ -2801,7 +2756,7 @@ private lemma arithmeticTarget_division_fieldWords {p : Nat} [Fact p.Prime]
     fieldWord (y / x) at quotient
   have actual := arithmeticTarget_prepared_ket .division p Fact.out 1 selector
     (fieldWord x) (fieldWord y) reference
-  rw [if_pos rfl, quotient] at actual
+  rw [ite_eq_left rfl, quotient] at actual
   exact actual
 
 private lemma arithmeticTarget_multiplication_fieldWords {p : Nat} [Fact p.Prime]
@@ -2817,21 +2772,21 @@ private lemma arithmeticTarget_multiplication_fieldWords {p : Nat} [Fact p.Prime
       change (if decide (x ≠ 0) then (1 : Fin 2) else 0) = 0
       exact congrArg (fun flag : Bool => if flag then (1 : Fin 2) else 0)
         (decide_eq_false (not_not_intro zero))
-    rw [control, if_pos zero]
+    rw [control, ite_eq_left zero]
     have actual := arithmeticTarget_prepared_ket .multiplication p Fact.out 0 1
       (fieldWord x) (fieldWord y) reference
-    simpa only [if_neg Fin.zero_ne_one] using actual
+    simpa only [ite_eq_right Fin.zero_ne_one] using actual
   · have control : controlLabel (decide (x ≠ 0)) = (1 : Fin 2) := by
       change (if decide (x ≠ 0) then (1 : Fin 2) else 0) = 1
       exact congrArg (fun flag : Bool => if flag then (1 : Fin 2) else 0)
         (decide_eq_true zero)
-    rw [control, if_neg zero]
+    rw [control, ite_eq_right zero]
     have product := congrArg Prod.snd (multiplication_fieldWords x y zero)
     change InPlaceTarget.resultWord .multiplication p Fact.out (fieldWord x) (fieldWord y) =
       fieldWord (x * y) at product
     have actual := arithmeticTarget_prepared_ket .multiplication p Fact.out 1 1
       (fieldWord x) (fieldWord y) reference
-    rw [if_pos rfl, product] at actual
+    rw [ite_eq_left rfl, product] at actual
     exact actual
 
 /-- The actual operator restores prepared work and yields the independent affine formula. -/
@@ -2872,7 +2827,7 @@ private lemma executionOperator_fieldWords {p : Nat} (E : PrimeFieldShortWeierst
         (if difference = 0 then ordinate - exceptionalSlope E Q else ordinate) - Q.y) := by
     change (Q.x - difference,
       (if difference = 0 then quotient - exceptionalSlope E Q else difference * quotient) - Q.y) = _
-    by_cases zero : difference = 0 <;> simp only [ordinate, zero, if_true, if_false]
+    by_cases zero : difference = 0 <;> simp only [ordinate, zero, ite_true, ite_false]
   rw [output]
   exact actual
 
@@ -2895,7 +2850,7 @@ private lemma executionOperator_inactive {p : Nat} (E : PrimeFieldShortWeierstra
     reference (afterMultiplication_prepared_inactive E Q x y)
   have division := arithmeticTarget_prepared_ket .division p Fact.out 0 0 x y reference
   have multiplication := arithmeticTarget_prepared_ket .multiplication p Fact.out 0 0 x y reference
-  simp only [if_neg Fin.zero_ne_one] at division multiplication
+  simp only [ite_eq_right Fin.zero_ne_one] at division multiplication
   exact operator_five_kets first division middle multiplication last
 
 private lemma executionOperator_target_columns {p : Nat}
@@ -2916,7 +2871,7 @@ private lemma executionOperator_target_columns {p : Nat}
     fin_cases control
     · have actual := executionOperator_inactive (environment := environment) E Q x y reference
       have ideal := target_prepared_ket E Q 0 0 x y reference
-      rw [if_neg Fin.zero_ne_one] at ideal
+      rw [ite_eq_right Fin.zero_ne_one] at ideal
       exact actual.trans ideal.symm
     · obtain ⟨P, xValue, yValue, different, inverseDifferent⟩ := active rfl
       have xWord : x = fieldWord P.x := Fin.ext xValue
@@ -2927,7 +2882,7 @@ private lemma executionOperator_target_columns {p : Nat}
       have actual := executionOperator_fieldWords (environment := environment)
         E Q P.x P.y nonzero reference
       have ideal := target_prepared_ket E Q 1 0 (fieldWord P.x) (fieldWord P.y) reference
-      rw [if_pos rfl, translationWords_fieldWords E Q P.x P.y nonzero] at ideal
+      rw [ite_eq_left rfl, translationWords_fieldWords E Q P.x P.y nonzero] at ideal
       exact actual.trans ideal.symm
   have column := congrArg (fun vector :
     HilbertVector (Register.prod (context p.size).register Reference) => vector row) kernels
@@ -3018,7 +2973,7 @@ private lemma second_arithmetic_reachable {p : Nat}
         false false false false x y x y reference
         (beforeDivision_inactive Q (preparedRaw p false false x y) rfl)
       have divided := arithmeticTarget_prepared_ket .division p Fact.out 0 0 x y reference
-      rw [if_neg (show (0 : Fin 2) ≠ 1 from Fin.zero_ne_one)] at divided
+      rw [ite_eq_right (show (0 : Fin 2) ≠ 1 from Fin.zero_ne_one)] at divided
       have middle := nativeJoint_prepared_ket (environment := environment)
         (p := p) (beforeMultiplication Q)
         false false false false x y x y reference
@@ -3048,12 +3003,7 @@ private lemma second_arithmetic_reachable {p : Nat}
         (p := p) (beforeDivision Q)
         true false true false (fieldWord P.x) (fieldWord P.y)
         (fieldWord a) (fieldWord b) reference (beforeDivision_fieldWords Q P.x P.y)
-      have quotient : InPlaceTarget.resultWord .division p Fact.out
-          (fieldWord a) (fieldWord b) = fieldWord slopeValue :=
-        congrArg Prod.snd (division_fieldWords a b nonzero)
-      have divided := arithmeticTarget_prepared_ket .division p Fact.out 1 0
-        (fieldWord a) (fieldWord b) reference
-      rw [if_pos rfl, quotient] at divided
+      have divided := arithmeticTarget_division_fieldWords a b nonzero 0 reference
       have middle := nativeJoint_prepared_ket (environment := environment)
         (p := p) (beforeMultiplication Q)
         true false (decide (difference ≠ 0)) true
@@ -3108,6 +3058,15 @@ private lemma execute_five_marginal {allowAllocation : Bool} {ctx : RuntimeCtx .
         (third.execute environment Reference (second.execute environment Reference (first.execute
           environment Reference state)))
 
+
+/-- Append a measured arithmetic stage and a native stage to a proved joint action. -/
+private lemma density_after_pair {R : Register}
+    {input start middle output : DensityOperator R} {prior left right : UnitaryOperator R}
+    (initial : start = DensityOperator.applyUnitary prior input)
+    (first : middle = DensityOperator.applyUnitary left start)
+    (second : output = DensityOperator.applyUnitary right middle) :
+    output = DensityOperator.applyUnitary (right * left * prior) input := by
+  rw [second, first, initial, DensityOperator.applyUnitary_mul, DensityOperator.applyUnitary_mul]
 
 private lemma body_density_of_columns {p : Nat}
     (E : PrimeFieldShortWeierstrass p) [Fact p.Prime] (Q : AffinePoint E)
@@ -3184,14 +3143,8 @@ private lemma body_density_of_columns {p : Nat}
         (nativeJoint (environment := environment) p.size Reference (beforeMultiplication Q) *
           arithmeticTarget .division p Fact.out Reference *
           nativeJoint (environment := environment) p.size Reference (beforeDivision Q))
-            state.quantumMarginal := by
-    rw [DensityOperator.applyUnitary_mul, DensityOperator.applyUnitary_mul]
-    exact thirdDensity.trans
-      (congrArg (DensityOperator.applyUnitary
-        (nativeJoint (environment := environment) p.size Reference (beforeMultiplication Q)))
-          (secondDensity.trans
-            (congrArg (DensityOperator.applyUnitary
-              (arithmeticTarget .division p Fact.out Reference)) firstDensity)))
+            state.quantumMarginal :=
+    density_after_pair firstDensity secondDensity thirdDensity
   have secondSupport : ∀ input, ¬arithmeticAllowed input →
       thirdState.quantumMarginal.matrix input input = 0 := by
     rw [thirdCombined]
@@ -3221,15 +3174,7 @@ private lemma body_density_of_columns {p : Nat}
       execute_five_marginal (allowAllocation := allowAllocation) firstCode (arithmetic .division p
         Fact.out allowAllocation)
         middleCode (arithmetic .multiplication p Fact.out allowAllocation) lastCode state
-    have actual := sequence.trans (fifthDensity.trans
-      (congrArg (DensityOperator.applyUnitary
-        (nativeJoint (environment := environment) p.size Reference (afterMultiplication E Q)))
-        (fourthDensity.trans (congrArg (DensityOperator.applyUnitary
-          (arithmeticTarget .multiplication p Fact.out Reference))
-          (thirdDensity.trans (congrArg (DensityOperator.applyUnitary
-            (nativeJoint (environment := environment) p.size Reference (beforeMultiplication Q)))
-            (secondDensity.trans (congrArg (DensityOperator.applyUnitary
-              (arithmeticTarget .division p Fact.out Reference)) firstDensity))))))))
+    have actual := sequence.trans (density_after_pair thirdCombined fourthDensity fifthDensity)
     simpa only [DensityOperator.applyUnitary_mul] using actual
   rw [complete]
   apply DensityOperator.ext
@@ -3267,7 +3212,7 @@ lemma target_affine_prepared (P Q : AffinePoint E)
   have domain := genericAddDomain_of_ne_of_ne_negate E P Q different inverseDifferent
   have nonzero : firstDifference P.x Q.x ≠ 0 := sub_ne_zero.mpr domain
   have actual := target_prepared_ket E Q 1 0 (fieldWord P.x) (fieldWord P.y) reference
-  rw [if_pos rfl, translationWords_fieldWords E Q P.x P.y nonzero,
+  rw [ite_eq_left rfl, translationWords_fieldWords E Q P.x P.y nonzero,
     fieldOutput_true E P Q domain] at actual
   exact actual
 
@@ -3279,7 +3224,7 @@ lemma target_inactive_prepared (Q : AffinePoint E) (x y : Fin (2 ^ p.size))
       (NormalizedVector.ket (label p.size 0 0
         (InPlaceTarget.preparedBasis p x y), reference)).vec := by
   have actual := target_prepared_ket E Q 0 0 x y reference
-  simpa only [if_neg Fin.zero_ne_one, InPlaceTarget.preparedBasis] using actual
+  simpa only [ite_eq_right Fin.zero_ne_one, InPlaceTarget.preparedBasis] using actual
 
 end
 

@@ -41,7 +41,7 @@ lemma pureKet_fullSelection_of_localMarginal {count : Nat}
   change state.marginalLeft.matrix = state.marginalLeft.mass •
     (DensityOperator.ofPure (NormalizedVector.ket seed)).matrix at promised
   rw [promised, Matrix.smul_apply, DensityOperator.ofPure_matrix]
-  simp only [NormalizedVector.ket_apply, if_neg originalDifferent, zero_mul, smul_zero]
+  simp only [NormalizedVector.ket_apply, ite_eq_right originalDifferent, zero_mul, smul_zero]
 
 end
 

@@ -7,27 +7,22 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Correction
-import all QuantumAlg.Primitives.MeasuredUncompute.ClassicalCorrection
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
 import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 
 /-!
-# Actual stored-result selection of native product recomputation
+# Resource bounds and physical placement for native product recomputation
 
-The existing classical reference selects the literal product/Z/inverse
-program. Every event comes from this same branch, including both product
-passes. No storage is allocated or released. Earlier measurement writes
-and reset must be composed with this operation for complete measured
-arithmetic [LYL+26, sec_point_add/sec_point_add.tex:85-105].
+The literal product, its Z sequence, and its inverse act in the existing
+arithmetic frame. The bounds include both product passes and each possible Z
+gate [LYL+26, sec_point_add/sec_point_add.tex:85-105].
 -/
 
 namespace QuantumAlg.MeasuredUncompute.NativeProductCorrection
 
 noncomputable section
 
-variable {environment : (ExecutionModel.quantum AlgorithmGate.model .empty).Environment}
-
-open Execution MAU.Multiplication EncodedBit.Word
+open MAU.Multiplication EncodedBit.Word
 
 /-- The same three actual quantum words remain present throughout correction. -/
 lemma program_physical (width : Nat) (_modulus : Fin (2 ^ width + 1))
@@ -131,73 +126,6 @@ lemma framedProgram_depth (width extraWidth : Nat) (modulus : Fin (2 ^ width + 1
       (program width modulus mask).evaluatedEventDepth (fun _ => 1) := by
   exact UnitaryCircuit.unitaryCircuit_onBinaryPrefix_evaluatedEventDepth extraWidth
     (fun _ => 1) (program width modulus mask)
-
-variable {ctx : RuntimeCtx .quantum} {extraWidth : Nat}
-
-/-- Place the complete selected native program in its existing runtime quantum frame. -/
-def member (width : Nat) (modulus : Fin (2 ^ width + 1))
-    (sameWires : (QubitLayout.canonical
-      ((VariableGidney.encoding width).width + extraWidth)).toQuantum.wires =
-        ctx.quantumLayout.wires)
-    (value : CShape.Value (.bits width)) :
-    UnitaryCircuit AlgorithmGate.model .empty ctx.quantumLayout :=
-  unitaryOfEqualWires
-    (QubitLayout.canonical ((VariableGidney.encoding width).width + extraWidth)).toQuantum
-    ctx.quantumLayout sameWires
-      (framedProgram width extraWidth modulus (ClassicalCorrection.mask value))
-
-/-- Read the actual measured bit word and execute the selected concrete arithmetic gates. -/
-def code (width : Nat) (modulus : Fin (2 ^ width + 1))
-    (sameWires : (QubitLayout.canonical
-      ((VariableGidney.encoding width).width + extraWidth)).toQuantum.wires =
-        ctx.quantumLayout.wires)
-    (result : CInputRef ctx (.bits width)) :
-    Circuit (.quantum AlgorithmGate.model .empty) ctx ctx :=
-  .branch result (fun value => .unitary (member width modulus sameWires value))
-
-/-- The full actual store and external reference select precisely their stored correction. -/
-lemma code_reference (width : Nat) (modulus : Fin (2 ^ width + 1))
-    (sameWires : (QubitLayout.canonical
-      ((VariableGidney.encoding width).width + extraWidth)).toQuantum.wires =
-        ctx.quantumLayout.wires)
-    (result : CInputRef ctx (.bits width))
-    {Reference : Register} {History : Type} [Fintype History]
-    (state : State ctx Reference (ClassicalOracleModel.empty.HiddenState × History)) :
-    ((code width modulus sameWires result).execute environment Reference state).quantumMarginal =
-      (state.applyUnitary fun entry => UnitaryOperator.prodTensor
-        ((member width modulus sameWires (entry.1.read result)).matrix environment.quantum)
-        (1 : UnitaryOperator Reference)).quantumMarginal :=
-  Circuit.selectedUnitary_quantumMarginal result (member width modulus sameWires) environment state
-
-/-- Each selected execution meets the independent two-product and Z allowance. -/
-lemma code_budget (width : Nat) (modulus : Fin (2 ^ width + 1))
-    (sameWires : (QubitLayout.canonical
-      ((VariableGidney.encoding width).width + extraWidth)).toQuantum.wires =
-        ctx.quantumLayout.wires)
-    (result : CInputRef ctx (.bits width))
-    (path : (code width modulus sameWires result).Path) :
-    (code width modulus sameWires result).resourcePool path ≤ nativeBudget width := by
-  change ResourcePool.ofList (member width modulus sameWires path.1).eventTrace ≤ _
-  rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost, member,
-    unitaryOfEqualWires_cost, framedProgram_cost]
-  exact program_budget width modulus (ClassicalCorrection.mask path.1)
-
-/-- The actual stored selection retains both arithmetic passes in its serial depth bound. -/
-lemma code_depth (width : Nat) (modulus : Fin (2 ^ width + 1))
-    (sameWires : (QubitLayout.canonical
-      ((VariableGidney.encoding width).width + extraWidth)).toQuantum.wires =
-        ctx.quantumLayout.wires)
-    (result : CInputRef ctx (.bits width))
-    (path : (code width modulus sameWires result).Path) :
-    (code width modulus sameWires result).depth (fun _ => 1) path ≤
-      2 * VariableGidney.eventBound width + width := by
-  change UnitaryCircuit.evaluatedEventDepth (fun _ => 1)
-    (member width modulus sameWires path.1) ≤ _
-  rw [member, UnitaryCircuit.evaluatedEventDepth, unitaryOfEqualWires_depth]
-  change (framedProgram width extraWidth modulus
-    (ClassicalCorrection.mask path.1)).evaluatedEventDepth (fun _ => 1) ≤ _
-  rw [framedProgram_depth]
-  exact program_depth width modulus (ClassicalCorrection.mask path.1)
 
 end
 

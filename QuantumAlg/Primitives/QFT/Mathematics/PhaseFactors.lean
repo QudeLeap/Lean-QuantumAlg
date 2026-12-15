@@ -118,12 +118,12 @@ lemma qftPhaseFactorAt_eq_omega_pow (n : Nat) (offset : Fin n)
         Complex.exp (qftPhaseAngle offset.val * Complex.I)
       else 1) = _
   by_cases hhead : label.val.testBit n
-  · simp only [hhead, Bool.true_and, if_true]
+  · simp only [hhead, Bool.true_and, ite_true]
     by_cases htargetBit : label.val.testBit (n - (offset.val + 1))
-    · rw [if_pos htargetBit]
+    · rw [ite_eq_left htargetBit]
       rw [qftPhaseAngle_exp_eq_omega_pow]
       simp [htargetBit]
-    · rw [if_neg htargetBit]
+    · rw [ite_eq_right htargetBit]
       simp [htargetBit]
   · simp [hhead]
 
@@ -141,7 +141,7 @@ lemma qftPhaseLayerFactor_eq (n : Nat)
     Fin.ext rfl
   simp_rw [hcast]
   by_cases hhead : label.val.testBit n
-  · simp_rw [qftPhaseFactorAt_eq_omega_pow, if_pos hhead]
+  · simp_rw [qftPhaseFactorAt_eq_omega_pow, ite_eq_left hhead]
     rw [Finset.prod_pow_eq_pow_sum]
     congr 1
     rw [← Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin n))]

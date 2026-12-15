@@ -7,6 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Execution
+import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Record
 
 /-!
 # Complete actual batch instrument
@@ -33,15 +34,15 @@ variable {model : ExecutionModel} {environment : model.Environment} [BitWord.Sel
 local notation "initialize" => BitWord.instruction (execution := model)
   (ClassicalOp.wordResize width width ctx frame.one frame.work.product)
 local notation "forward" => frame.forwardPass (model := model) count fits
-local notation "invert" => Field.Native.coefficientIntoWord (model := model) spec
-  (wordRead frame.work.product) frame.work.inverse
+local notation "invert" => Field.Native.Shared.coefficientIntoWord (model := model)
+  (wordRead frame.work.product) frame.modulus frame.work.inverse
 local notation "backward" => frame.reversePass (model := model) count fits
 
 private def finalRecord : Store ctx × model.HiddenState →
     (Store ctx × model.HiddenState) × ((invert).seq backward).Path :=
   Circuit.sequenceRecord invert backward
-    (Field.Native.coefficientIntoWordStep (environment := environment) spec
-      (wordRead frame.work.product) frame.work.inverse)
+    (Field.Native.Shared.coefficientIntoWordStep (environment := environment) spec
+      (wordRead frame.work.product) frame.modulus frame.work.inverse)
     (Circuit.preserveHiddenRecord (frame.reversePassRecord count fits))
 
 private def preparedRecord : Store ctx × model.HiddenState →
@@ -77,8 +78,8 @@ private lemma nonempty_execute (Reference : Register) {History : Type} [Fintype 
         (ExecutionState.executionState_mapClassical_congr _ rfl)
     · intro reference history historyFinite initial
       apply Circuit.execute_sequenceRecord (environment := environment)
-      · exact Field.Native.coefficientIntoWord_execute spec
-          (wordRead frame.work.product) frame.work.inverse
+      · exact Field.Native.Shared.coefficientIntoWord_execute spec
+          (wordRead frame.work.product) frame.modulus frame.work.inverse
       · intro reference history historyFinite initial
         exact (frame.reversePass_execute count fits reference initial).trans
           (ExecutionState.executionState_mapClassical_congr _ rfl)
@@ -95,12 +96,12 @@ lemma circuit_actualRecord :
             (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
   unfold circuit
   by_cases empty : count = 0
-  · rw [if_pos empty]
+  · rw [ite_eq_left empty]
     refine ⟨fun before => (before, ()), ?_⟩
     intro reference history historyFinite initial
     exact (Circuit.execute_id_mapClassical (environment := environment) reference initial).trans
       (ExecutionState.executionState_mapClassical_congr _ rfl)
-  · rw [if_neg empty]
+  · rw [ite_eq_right empty]
     exact ⟨nonemptyRecord (environment := environment) frame spec count fits,
       nonempty_execute (environment := environment) frame spec count fits⟩
 

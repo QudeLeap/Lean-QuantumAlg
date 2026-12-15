@@ -17,7 +17,7 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
 /-!
 # Parameters for known-order range preparation
 
-This module defines the reviewed endpoint width, canonical gap arithmetic and
+This module defines the exponent-register width, canonical gap arithmetic and
 resource formulas shared by the finite-cyclic DLP construction.  The actual
 native word and its complete semantics live in `Order.Preparation.Native`.
 -/
@@ -32,11 +32,11 @@ universe u
 
 variable {G : Type u} [Group G]
 
-/-- The reviewed exponent-register width used by the finite-cyclic endpoint. -/
+/-- Exponent-register width `Nat.clog 2 (12 * P.order)` for the finite-cyclic experiment. -/
 @[expose, implicit_reducible] public def width (P : KnownOrderProblem G) : Nat :=
   FiniteCyclicDLP.orderWidth P
 
-/-- The known order fits in its reviewed exponent register. -/
+/-- The known order fits in the exponent register. -/
 public lemma order_le_capacity (P : KnownOrderProblem G) :
     P.order ≤ 2 ^ width P := by
   calc
@@ -69,7 +69,7 @@ private lemma power_le_order (P : KnownOrderProblem G)
         (fun _ _ => Nat.zero_le _) (Finset.mem_univ index)
     _ = P.order := expansion.sum_powers.symm
 
-/-- Every set-bit exponent fits strictly inside the reviewed register. -/
+/-- Every set-bit exponent lies strictly below the exponent-register width. -/
 public lemma ell_lt_width (P : KnownOrderProblem G)
     (expansion : OrderExpansion P.order) (index : Fin expansion.count) :
     expansion.ell index < width P := by

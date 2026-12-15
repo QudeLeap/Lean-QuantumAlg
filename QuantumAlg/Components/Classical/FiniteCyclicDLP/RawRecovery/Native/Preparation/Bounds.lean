@@ -63,10 +63,10 @@ lemma preparationBody_pool_le (spec : ModulusSpec width)
   have loaded := congrArg ResourcePool.ofList (ConstantWord.constantFold_eventTrace (model :=
     model) refs.modulusWide
     (List.ofFn (ConstantWord.constantBits (width + 1) spec.modulus)) path.1.2.1)
-  have selected : ResourcePool.ofList (negateEvents model width path.2.2.2.2.1.toBool) ≤
+  have selected : ResourcePool.ofList (negateEvents model width (negateBranchZero path.2.2.2.2)) ≤
       ResourcePool.max (ResourcePool.ofList (negateEvents model width true))
         (ResourcePool.ofList (negateEvents model width false)) := by
-    cases path.2.2.2.2.1.toBool
+    cases negateBranchZero path.2.2.2.2
     · exact ResourcePool.le_max_right _ _
     · exact ResourcePool.le_max_left _ _
   change ResourcePool.ofList ((preparationBody (model := model) spec input refs).eventTrace
@@ -149,35 +149,30 @@ private lemma final_duration_le (refs : PreparationRefs ctx width)
       (.wordUnary .copy width))))
             (duration (.classicalOperation (BitWord.selectedCoordinate (execution := model)
       (.wordBinary .sub width))))) := by
-  rcases path with ⟨resizePath, testPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit
-      · change (BitWord.instruction (execution := model)
+  rcases path with ⟨resizePath, testPath, branchPath⟩
+  cases branchPath with
+  | inl branchPath =>
+    change (BitWord.instruction (execution := model) refs.narrowOp).depth duration resizePath +
+      ((BitWord.instruction (execution := model)
+        (negateEqualOp (scaleRead refs.right) (scaleRead refs.zero) refs.negationFlag)).depth
+          duration testPath +
+        (BitWord.instruction (execution := model)
+          (negateCopyOp (scaleRead refs.zero) refs.negatedRight)).depth
+            duration branchPath) ≤ _
+    rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
+      BitWord.bitWord_instruction_depth]
+    exact Nat.add_le_add_left (Nat.add_le_add_left (Nat.le_max_left _ _) _) _
+  | inr branchPath =>
+    change (BitWord.instruction (execution := model) refs.narrowOp).depth duration resizePath +
+      ((BitWord.instruction (execution := model)
+        (negateEqualOp (scaleRead refs.right) (scaleRead refs.zero) refs.negationFlag)).depth
+          duration testPath +
+        (BitWord.instruction (execution := model)
           (negateSubtractOp (scaleRead refs.modulus) (scaleRead refs.right)
-            refs.negatedRight)).Path at branchPath
-        change (BitWord.instruction (execution := model) refs.narrowOp).depth duration resizePath +
-          ((BitWord.instruction (execution := model)
-            (negateEqualOp (scaleRead refs.right) (scaleRead refs.zero) refs.negationFlag)).depth
-              duration testPath +
-            (BitWord.instruction (execution := model)
-              (negateSubtractOp (scaleRead refs.modulus) (scaleRead refs.right)
-                refs.negatedRight)).depth duration branchPath) ≤ _
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
-          BitWord.bitWord_instruction_depth]
-        exact Nat.add_le_add_left (Nat.add_le_add_left (Nat.le_max_right _ _) _) _
-      · change (BitWord.instruction (execution := model)
-          (negateCopyOp (scaleRead refs.zero) refs.negatedRight)).Path at branchPath
-        change (BitWord.instruction (execution := model) refs.narrowOp).depth duration resizePath +
-          ((BitWord.instruction (execution := model)
-            (negateEqualOp (scaleRead refs.right) (scaleRead refs.zero) refs.negationFlag)).depth
-              duration testPath +
-            (BitWord.instruction (execution := model)
-              (negateCopyOp (scaleRead refs.zero) refs.negatedRight)).depth
-                duration branchPath) ≤ _
-        rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
-          BitWord.bitWord_instruction_depth]
-        exact Nat.add_le_add_left (Nat.add_le_add_left (Nat.le_max_left _ _) _) _
+            refs.negatedRight)).depth duration branchPath) ≤ _
+    rw [BitWord.bitWord_instruction_depth, BitWord.bitWord_instruction_depth,
+      BitWord.bitWord_instruction_depth]
+    exact Nat.add_le_add_left (Nat.add_le_add_left (Nat.le_max_right _ _) _) _
 
 /-- Arbitrary native durations charge the full actual serial preparation. -/
 lemma preparationBody_depth_le (spec : ModulusSpec width)
@@ -218,12 +213,10 @@ private lemma final_visited (refs : PreparationRefs ctx width)
     (path : (preparationFinalize (model := model) refs).Path) (visited : RuntimeCtx model.kind)
     (present : visited ∈ (preparationFinalize (model := model) refs).visitedContexts path) :
       visited = ctx := by
-  rcases path with ⟨resizePath, testPath, value, branchPath⟩
-  cases value with
-  | bit bit =>
-      cases bit <;>
-        change visited ∈ [ctx] ++ ([ctx] ++ [ctx]) at present <;>
-        simpa only [List.mem_append, List.mem_singleton, or_self] using present
+  rcases path with ⟨resizePath, testPath, branchPath⟩
+  cases branchPath <;>
+    change visited ∈ [ctx] ++ ([ctx] ++ [ctx]) at present <;>
+    simpa only [List.mem_append, List.mem_singleton, or_self] using present
 
 private lemma preparation_visited (spec : ModulusSpec width)
     (input : CInputRef ctx (.fixedVector (width + width) (.finite 2)))

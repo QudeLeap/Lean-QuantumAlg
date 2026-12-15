@@ -32,9 +32,9 @@ lemma recordEvent_effectWeight_mono {Record : Type} [Fintype Record] {R : Regist
   intro record _
   by_cases selected : event record = true
   · exact le_of_eq (by
-      rw [recordEventEffect, if_pos selected, recordEventEffect,
-        if_pos (inclusion record selected)])
-  · rw [recordEventEffect, if_neg selected, Effect.weight_zero]
+      rw [recordEventEffect, ite_eq_left selected, recordEventEffect,
+        ite_eq_left (inclusion record selected)])
+  · rw [recordEventEffect, ite_eq_right selected, Effect.weight_zero]
     exact Effect.weight_nonneg _ _
 
 end

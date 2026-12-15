@@ -118,8 +118,8 @@ lemma retained_referenceUnitary
     change (1 : HilbertOperator Local) row.1 column.1 * reference row.2 column.2 =
       (if row.1 = column.1 then (1 : Complex) else 0) * reference row.2 column.2
     by_cases same : row.1 = column.1
-    · simp only [Matrix.one_apply, if_pos same]
-    · simp only [Matrix.one_apply, if_neg same]
+    · simp only [Matrix.one_apply, ite_eq_left same]
+    · simp only [Matrix.one_apply, ite_eq_right same]
   apply ExecutionState.ext
   intro result
   apply DensityOperator.ext
@@ -132,10 +132,10 @@ lemma retained_referenceUnitary
   apply Finset.sum_congr rfl
   intro outcome _
   by_cases selected : record original outcome = result
-  · simp only [if_pos selected]
+  · simp only [ite_eq_left selected]
     exact reference_conjugation (operators original outcome)
       (reference : HilbertOperator Reference) (state.block original).matrix
-  · simp only [if_neg selected, Matrix.mul_zero, Matrix.zero_mul]
+  · simp only [ite_eq_right selected, Matrix.mul_zero, Matrix.zero_mul]
 
 end
 

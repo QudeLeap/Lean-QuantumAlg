@@ -26,7 +26,7 @@ lemma patternGates_native_counts (layout : OneDirtyLayout (encoding := encoding)
   have nonzero : controls ≠ 0 := by omega
   have notOne : controls ≠ 1 := by omega
   have trace := layout.patternGates_events .empty expected
-  rw [if_neg nonzero, if_neg notOne] at trace
+  rw [ite_eq_right nonzero, ite_eq_right notOne] at trace
   refine ⟨?_, ?_, ?_⟩
   · rw [← GateSpec.programList_toffoli_count_eq_sum
       (layout := QubitLayout.canonical _) (oracles := .empty),

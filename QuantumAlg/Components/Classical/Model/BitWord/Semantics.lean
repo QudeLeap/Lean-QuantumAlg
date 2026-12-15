@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+public import QuantumAlg.Util.PMF.Uniform
 public import QuantumAlg.Components.Classical.Model.BitWord.Token
 public import QuantumAlg.Core.Algorithm.ClassicalOp.Finite
 public import Mathlib.Probability.Distributions.Uniform
@@ -31,7 +32,7 @@ private instance bitStringsNonempty (width : Nat) : Nonempty (CShape.Value (.bit
 @[implicit_reducible]
 public def distribution {input output : CShape} :
     Token input output → input.Value → PMF output.Value
-  | .randomBits width, _ => PMF.uniformOfFintype (CShape.Value (.bits width))
+  | .randomBits width, _ => finiteUniformPMF (CShape.Value (.bits width))
   | .bit opcode, value => PMF.pure (opcode.eval value)
   | .wordUnary opcode width, value => PMF.pure (opcode.eval width value)
   | .wordBinary opcode width, value => PMF.pure (opcode.eval width value)
@@ -41,6 +42,7 @@ public def distribution {input output : CShape} :
   | .mulFull leftWidth rightWidth, value => PMF.pure (CShape.mulFull leftWidth rightWidth value)
   | .divRem numeratorWidth divisorWidth, value =>
       PMF.pure (CShape.divRem numeratorWidth divisorWidth value)
+  | .copyBinaryOutcome, value => PMF.pure value
   | .packFiniteBits count, value => PMF.pure (CShape.packFiniteBits count value)
   | .packProduct _ _, value => PMF.pure (CShape.packProduct value)
   | .packBoundedSignedWord width, value => PMF.pure (CShape.packBoundedSignedWord width value)

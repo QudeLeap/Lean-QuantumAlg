@@ -47,7 +47,7 @@ private lemma scoped_seeded {Reference : Register} {History : Type} [Fintype His
     (nativeSimon_context_qubits n (nativeSimon_context_wires base noQuantum n count))
     BitWord.model state stored (context base noQuantum n count).quantumLayout.zeroLabel
     (context base noQuantum n count).quantumLayout.zeroLabel leftRef rightRef
-  simp only [and_self, if_true] at seed
+  simp only [and_self, ite_true] at seed
   exact (ZReset.BankScope.zResetBankScope_complete_store_entry_operationModel
     (environment := ⟨environment.quantum, environment.classical⟩)
     (services := .empty) (oracles := oracles)
@@ -81,7 +81,7 @@ private lemma scoped_reference {Reference : Register} {History : Type} [Fintype 
     (nativeSimon_context_qubits n (nativeSimon_context_wires base noQuantum n count))
     BitWord.model state original (context base noQuantum n count).quantumLayout.zeroLabel
     (context base noQuantum n count).quantumLayout.zeroLabel left right
-  simp only [and_self, if_true] at actual
+  simp only [and_self, ite_true] at actual
   convert actual using 1
   congr 1
 

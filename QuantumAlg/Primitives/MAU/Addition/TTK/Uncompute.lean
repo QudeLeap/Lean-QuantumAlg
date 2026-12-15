@@ -63,7 +63,7 @@ private lemma uncomputeBlock_left (n : Nat) (k : Fin (n - 1))
         (rightBit n (uncomputeTarget k)) (ttkLeftRight_disjoint n _ _)).step s)) = _
   rw [ttkToffoliRLL_left n (uncomputeSource k) (uncomputeTarget k) i
     (uncomputeSource_ne_target k)]
-  simp only [ttkCnotLR_left, ttkCnotLR_right, if_neg (uncomputeSource_ne_target k)]
+  simp only [ttkCnotLR_left, ttkCnotLR_right, ite_eq_right (uncomputeSource_ne_target k)]
 
 private lemma uncomputeBlock_right (n : Nat) (k : Fin (n - 1))
     (i : Fin n) (s : Registers n) :
@@ -108,27 +108,27 @@ private lemma uncomputeInvariant_left_target (n : Nat) (original s : Registers n
   have hsource : (leftBit n (uncomputeSource k)).get s =
       (original.1.val.testBit k.val ^^
         natAddCarry original.1.val original.2.val k.val) := by
-    simpa only [uncomputeSource, hle, if_true] using hs.1 (uncomputeSource k)
+    simpa only [uncomputeSource, hle, ite_true] using hs.1 (uncomputeSource k)
   have htarget : (leftBit n (uncomputeTarget k)).get s =
       (original.1.val.testBit (k.val + 1) ^^
         natAddCarry original.1.val original.2.val (k.val + 1)) := by
-    simpa only [uncomputeTarget, Nat.le_refl, if_true] using hs.1 (uncomputeTarget k)
+    simpa only [uncomputeTarget, Nat.le_refl, ite_true] using hs.1 (uncomputeTarget k)
   have hright : (rightBit n (uncomputeSource k)).get s =
       if k.val = 0 then original.2.val.testBit k.val
       else (original.2.val.testBit k.val ^^ original.1.val.testBit k.val) := by
     have h := hs.2 (uncomputeSource k)
     have hsource_le : (uncomputeSource k).val ≤ k.val + 1 := hle
-    rw [if_pos hsource_le] at h
+    rw [ite_eq_left hsource_le] at h
     exact h
-  rw [uncomputeBlock_left, if_pos rfl]
+  rw [uncomputeBlock_left, ite_eq_left rfl]
   by_cases hk : k.val = 0
   · have hlow : ¬ 2 ≤ k.val + 1 := by omega
-    rw [if_neg hlow, htarget, hright, hsource]
+    rw [ite_eq_right hlow, htarget, hright, hsource]
     simp only [hk, natAddCarry, Bool.xor_false]
     cases original.1.val.testBit 0 <;> cases original.2.val.testBit 0 <;> simp [Bool.carry]
   · have hhigh : 2 ≤ k.val + 1 := by omega
-    rw [if_pos hhigh]
-    rw [if_neg hk] at hright
+    rw [ite_eq_left hhigh]
+    rw [ite_eq_right hk] at hright
     have h := ttkCarryGate_reverse_target
       (rightBit n (uncomputeSource k)) (leftBit n (uncomputeSource k))
       (leftBit n (uncomputeTarget k))
@@ -153,12 +153,12 @@ private lemma uncomputeInvariant_right_target (n : Nat) (original s : Registers 
   have hleft : (leftBit n (uncomputeTarget k)).get s =
       (original.1.val.testBit (k.val + 1) ^^
         natAddCarry original.1.val original.2.val (k.val + 1)) := by
-    simpa only [uncomputeTarget, Nat.le_refl, if_true] using hs.1 (uncomputeTarget k)
+    simpa only [uncomputeTarget, Nat.le_refl, ite_true] using hs.1 (uncomputeTarget k)
   have hright : (rightBit n (uncomputeTarget k)).get s =
       (original.2.val.testBit (k.val + 1) ^^ original.1.val.testBit (k.val + 1)) := by
-    simpa only [uncomputeTarget, Nat.le_refl, if_true, Nat.succ_ne_zero, if_false]
+    simpa only [uncomputeTarget, Nat.le_refl, ite_true, Nat.succ_ne_zero, ite_false]
       using hs.2 (uncomputeTarget k)
-  rw [uncomputeBlock_right, if_pos rfl]
+  rw [uncomputeBlock_right, ite_eq_left rfl]
   have h := ttkSumExtraction_target
     (leftBit n (uncomputeTarget k)) (rightBit n (uncomputeTarget k))
     (ttkLeftRight_disjoint n _ _) s
@@ -179,35 +179,35 @@ private lemma uncomputeInvariant_step (n : Nat) (original s : Registers n)
       have hnle : ¬ (uncomputeTarget k).val ≤ k.val := by
         change ¬ k.val + 1 ≤ k.val
         omega
-      rw [if_neg hnle]
+      rw [ite_eq_right hnle]
       simpa only [uncomputeTarget, Nat.add_sub_cancel]
         using uncomputeInvariant_left_target n original s k hs
-    · rw [uncomputeBlock_left, if_neg hi, hs.1 i]
+    · rw [uncomputeBlock_left, ite_eq_right hi, hs.1 i]
       have hival : i.val ≠ k.val + 1 := by
         intro h
         exact hi (Fin.ext h)
       by_cases hle : i.val ≤ k.val
       · have hle' : i.val ≤ k.val + 1 := by omega
-        rw [if_pos hle, if_pos hle']
+        rw [ite_eq_left hle, ite_eq_left hle']
       · have hle' : ¬ i.val ≤ k.val + 1 := by omega
-        rw [if_neg hle, if_neg hle']
+        rw [ite_eq_right hle, ite_eq_right hle']
   · intro i
     by_cases hi : i = uncomputeTarget k
     · subst i
       have hnle : ¬ (uncomputeTarget k).val ≤ k.val := by
         change ¬ k.val + 1 ≤ k.val
         omega
-      rw [if_neg hnle]
+      rw [ite_eq_right hnle]
       exact uncomputeInvariant_right_target n original s k hs
-    · rw [uncomputeBlock_right, if_neg hi, hs.2 i]
+    · rw [uncomputeBlock_right, ite_eq_right hi, hs.2 i]
       have hival : i.val ≠ k.val + 1 := by
         intro h
         exact hi (Fin.ext h)
       by_cases hle : i.val ≤ k.val
       · have hle' : i.val ≤ k.val + 1 := by omega
-        rw [if_pos hle, if_pos hle']
+        rw [ite_eq_left hle, ite_eq_left hle']
       · have hle' : ¬ i.val ≤ k.val + 1 := by omega
-        rw [if_neg hle, if_neg hle']
+        rw [ite_eq_right hle, ite_eq_right hle']
 
 /-- Stage four restores the adjacent addend XORs and extracts every sum-carry XOR. -/
 lemma ttkUncomputeSweep (n : Nat) (original s : Registers n)
@@ -228,10 +228,10 @@ lemma ttkUncomputeSweep (n : Nat) (original s : Registers n)
     constructor
     · intro i
       have hle : i.val ≤ n - 1 := by omega
-      simpa only [if_pos hle] using hleft i
+      simpa only [ite_eq_left hle] using hleft i
     · intro i
       have hle : i.val ≤ n - 1 := by omega
-      simpa only [if_pos hle] using hright i
+      simpa only [ite_eq_left hle] using hright i
   have h := ttkDescendingBlockInduction (uncomputeBlock (n := n))
     (uncomputeInvariant n original) s hstart
     (fun k state hs => uncomputeInvariant_step n original state k hs)
@@ -242,12 +242,12 @@ lemma ttkUncomputeSweep (n : Nat) (original s : Registers n)
     by_cases hi : i.val = 0
     · simpa [hi, natAddCarry] using h.1 i
     · have hile : ¬ i.val ≤ 0 := by omega
-      simpa only [if_neg hile] using h.1 i
+      simpa only [ite_eq_right hile] using h.1 i
   · intro i
     by_cases hi : i.val = 0
     · simpa [hi, natAddCarry] using h.2 i
     · have hile : ¬ i.val ≤ 0 := by omega
-      simpa only [if_neg hile] using h.2 i
+      simpa only [ite_eq_right hile] using h.2 i
 
 end
 

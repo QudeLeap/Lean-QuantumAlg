@@ -8,7 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Endpoint
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Endpoint
-import all QuantumAlg.Core.Algorithm.Solves.Budget
+import QuantumAlg.Core.Algorithm.Solves.Budget
 
 /-!
 # Scalar specialization of the complete native retry contract
@@ -33,7 +33,8 @@ variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) {N : 
     resources :=
       { events := eventEnvelope N count
         resident := base.residentSpace + space
-        auxiliary := base.auxiliarySpace + space }
+        auxiliary := base.auxiliarySpace + space
+        codeSize := (fixedRoundProblem base noQuantum N count).resources.codeSize }
     quantumTimeLimit := serialDepth }
 
 /-- Independent scalar comparisons suffice for the full same-execution specification. -/
@@ -43,7 +44,7 @@ lemma algorithm_solves_budgeted (specification : Input N) (count : Nat)
     (depthBound : NativeFiniteRetry.depthBound N count ≤ serialDepth) :
     Algorithm.Solves (algorithm base noQuantum specification count)
       (budgetedProblem base noQuantum N count space serialDepth) := by
-  apply Algorithm.Solves.enlargeBudgets
+  apply Algorithm.Solves.weaken_budget
     (algorithm_solves_fixedRound base noQuantum specification count)
     (budgetedProblem base noQuantum N count space serialDepth).resources
     (budgetedProblem base noQuantum N count space serialDepth).quantumTimeLimit
@@ -51,6 +52,7 @@ lemma algorithm_solves_budgeted (specification : Input N) (count : Nat)
   · exact fun axis => Nat.add_le_add_left (spaceBound axis) _
   · exact fun axis => Nat.add_le_add_left (spaceBound axis) _
   · exact depthBound
+  · exact Nat.le_refl ((fixedRoundProblem base noQuantum N count).resources.codeSize)
 
 end
 

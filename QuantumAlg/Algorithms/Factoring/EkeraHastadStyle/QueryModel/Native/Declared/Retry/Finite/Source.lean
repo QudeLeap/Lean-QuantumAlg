@@ -10,7 +10,7 @@ public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import QuantumAlg.Core.Base.Classical.Value
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery.Success
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery.Source.Support
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution
 
 /-!

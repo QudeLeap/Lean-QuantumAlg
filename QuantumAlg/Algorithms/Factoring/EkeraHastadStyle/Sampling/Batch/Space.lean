@@ -7,7 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Space.Budget
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Space
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.RetainedSpace
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 
 /-!
 # Every actually live first-batch frame fits the independent allowance
@@ -145,17 +146,13 @@ private lemma visited_bounds (path : (code base noQuantum N).Path)
           2 (measurementBits N) path.1.2)).trans (ready_bounds base noQuantum N).2⟩
   · exact ⟨((Circuit.residentSpace_le_peak_of_visited (rounds base noQuantum N)
         path.2 frame repeated).trans
-        (RuntimeRepetition.shortDLP_runtimeRepetition_resident_le
-          (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-          (parameterUnit (N := N)) (parameterTarget (N := N))
+        (NativeBatchReuse.ProductDispatch.Repetition.codeFrom_resident_le N
           (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
           (parameter base noQuantum N) (cells base noQuantum N) 16 path.2)).trans
             (nativeBatch_rounds_resident_budget base noQuantum N),
       ((Circuit.auxiliarySpace_le_peak_of_visited (rounds base noQuantum N)
         path.2 frame repeated).trans
-        (RuntimeRepetition.shortDLP_runtimeRepetition_auxiliary_le
-          (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-          (parameterUnit (N := N)) (parameterTarget (N := N))
+        (NativeBatchReuse.ProductDispatch.Repetition.codeFrom_auxiliary_le N
           (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
           (parameter base noQuantum N) (cells base noQuantum N) 16 path.2)).trans
             (nativeBatch_rounds_auxiliary_budget base noQuantum N)⟩

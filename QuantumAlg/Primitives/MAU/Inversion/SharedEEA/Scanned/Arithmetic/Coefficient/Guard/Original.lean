@@ -39,15 +39,15 @@ lemma original_region_of_admitted (width : Nat) (state : Registers width)
   unfold CoefficientAddress.admitted at accepted
   cases second : state.flags.second with
   | false =>
-      simp only [second, Bool.false_eq_true, if_false] at accepted
+      simp only [second, Bool.false_eq_true, ite_false] at accepted
       simp only [ArithmeticInstruction.coefficientRegion, CoefficientAddress.wordLength,
-        second, Bool.false_eq_true, if_false, dif_pos accepted]
+        second, Bool.false_eq_true, ite_false, dite_eq_left accepted]
       rfl
   | true =>
-      simp only [second, if_true] at accepted
+      simp only [second, ite_true] at accepted
       have fits : state.divisorLength.toNat + state.shift.toNat ≤ width + 3 := by omega
       simp only [ArithmeticInstruction.coefficientRegion, CoefficientAddress.wordLength,
-        second, if_true, dif_pos fits]
+        second, ite_true, dite_eq_left fits]
       rfl
 
 /-- A rejected full finite geometry is either absent or an actual identity zero-width region. -/
@@ -60,16 +60,16 @@ lemma original_region_of_rejected (width : Nat) (operation : ArithmeticWindowPro
   unfold CoefficientAddress.admitted at rejected
   cases second : state.flags.second with
   | false =>
-      simp only [second, Bool.false_eq_true, if_false] at rejected
+      simp only [second, Bool.false_eq_true, ite_false] at rejected
       simp only [ArithmeticInstruction.coefficientRegion, Bool.false_eq_true,
-        if_false, dif_neg rejected]
+        ite_false, dite_eq_right rejected]
   | true =>
-      simp only [second, if_true] at rejected
+      simp only [second, ite_true] at rejected
       by_cases fits : state.divisorLength.toNat + state.shift.toNat ≤ width + 3
       · have empty : width + 3 - state.divisorLength.toNat - state.shift.toNat = 0 := by omega
-        simp only [ArithmeticInstruction.coefficientRegion, if_true, dif_pos fits]
+        simp only [ArithmeticInstruction.coefficientRegion, ite_true, dite_eq_left fits]
         exact ArithmeticEmptyWindow.coefficientStep_empty _ empty operation state
-      · simp only [ArithmeticInstruction.coefficientRegion, if_true, dif_neg fits]
+      · simp only [ArithmeticInstruction.coefficientRegion, ite_true, dite_eq_right fits]
 
 /-- The original source condition reads exactly the same complete actual phase bits. -/
 lemma original_sourceEnabled (width : Nat) (signed : Bool) (state : Data width) :
@@ -106,21 +106,21 @@ lemma step_eq_original (width : Nat) (signed : Bool) (state : Data width) :
       rw [decide_eq_true positive, Bool.true_and]
     by_cases phase : ArithmeticGuard.condition width signed true state = true
     · have active := guardEq.trans phase
-      rw [step, dif_pos active]
+      rw [step, dite_eq_left active]
       unfold ArithmeticAddress.liftSource ArithmeticInstruction.sourceStep
-      rw [original_sourceEnabled width signed state, if_pos phase,
+      rw [original_sourceEnabled width signed state, ite_eq_left phase,
         original_sourceWindow, original_region_of_admitted width state.1 accepted]
       simp only [original_body]
     · have inactive : ArithmeticGuard.coefficientEnabled width signed state ≠ true := by
         rw [guardEq]
         exact phase
-      rw [step, dif_neg inactive]
+      rw [step, dite_eq_right inactive]
       unfold ArithmeticAddress.liftSource ArithmeticInstruction.sourceStep
-      rw [original_sourceEnabled width signed state, if_neg phase]
+      rw [original_sourceEnabled width signed state, ite_eq_right phase]
   · have inactive : ArithmeticGuard.coefficientEnabled width signed state ≠ true := by
       intro active
       exact accepted (enabled_admitted width signed state active)
-    rw [step, dif_neg inactive]
+    rw [step, dite_eq_right inactive]
     unfold ArithmeticAddress.liftSource ArithmeticInstruction.sourceStep
     rw [original_sourceEnabled width signed state]
     split

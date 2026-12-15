@@ -8,6 +8,7 @@ module
 
 public import QuantumAlg.Core.Algorithm.Unitary.Owned
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
+import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Core.Algorithm.Unitary.Owned
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
@@ -37,14 +38,14 @@ public def physicalTarget (operator : UnitaryOperator (Qubits width)) :
 
 /-- **Input.** The owned canonical qubit register in any normalized joint state.
 **Output.** The same register after the independently specified binary unitary.
-**Resource budget.** Supplied native event and depth limits, and the declared register width.
+**Resource budget.** Supplied native event, static size and depth limits, and the declared width.
 **Success.** Exact joint-state action, retaining correlations with any external reference.
 **Source.** The canonical binary view of physical qubit execution. -/
 public def problem (operator : oracles.Interpretation → UnitaryOperator (Qubits width))
-    (events : ResourcePool (.quantum gates oracles)) (limit : Nat) :
+    (events : ResourcePool (.quantum gates oracles)) (limit sizeLimit : Nat) :
     Problem (.quantum gates oracles) (Owned.context (layout width))
       (Owned.context (layout width)) .unit :=
-  Owned.problem (fun environment => physicalTarget (operator environment)) events limit
+  Owned.problem (fun environment => physicalTarget (operator environment)) events limit sizeLimit
 
 /-- The same actual circuit run on its complete owned physical interface. -/
 public def algorithm (word : UnitaryCircuit gates oracles (layout width)) :
@@ -53,14 +54,16 @@ public def algorithm (word : UnitaryCircuit gates oracles (layout width)) :
   Owned.algorithm word
 
 /-- A binary-matrix construction theorem certifies the complete owned execution. -/
+@[entrypoint_exempt "Certifies a supplied binary circuit from matrix equality and resource bounds."]
 public theorem main (operator : oracles.Interpretation → UnitaryOperator (Qubits width))
-    (events : ResourcePool (.quantum gates oracles)) (limit : Nat)
+    (events : ResourcePool (.quantum gates oracles)) (limit sizeLimit : Nat)
     (word : UnitaryCircuit gates oracles (layout width))
     (same : ∀ environment, word.binaryMatrix environment
       = operator environment) (cost : word.eventCost ≤ events)
-    (depth : word.evaluatedEventDepth (fun _ => 1) ≤ limit) :
-    Algorithm.Solves (algorithm word) (problem operator events limit) := by
-  apply Owned.main _ _ _ word _ cost depth
+    (depth : word.evaluatedEventDepth (fun _ => 1) ≤ limit)
+    (staticSize : 2 + word.size ≤ sizeLimit) :
+    Algorithm.Solves (algorithm word) (problem operator events limit sizeLimit) := by
+  apply Owned.main _ _ _ _ word _ cost depth staticSize
   intro environment
   rw [← same environment]
   exact (UnitaryOperator.unitaryOperator_reindex_cancel

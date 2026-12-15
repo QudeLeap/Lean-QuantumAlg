@@ -49,7 +49,7 @@ lemma weightedMatrixEntry_mapClassical {C D : Type} [Fintype C] [Fintype D]
     (∑ value : C, if update value = output then (state.block value).matrix else 0) left right) = _
   simp only [Matrix.sum_apply, Matrix.ite_apply, Matrix.zero_apply, Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- Z measurement preserves exactly the entries with equal measured values on both coordinates. -/
 lemma weightedMatrixEntry_measureZ {C Outcome : Type} [Fintype C] [Fintype Outcome]
@@ -63,15 +63,15 @@ lemma weightedMatrixEntry_measureZ {C Outcome : Type} [Fintype C] [Fintype Outco
   simp only [weightedMatrixEntry, Fintype.sum_prod_type, measureZ_block,
     ZMeasurement.branch_matrix, mul_ite, mul_zero]
   by_cases same : readout left = readout right
-  · rw [if_pos same]
+  · rw [ite_eq_left same]
     apply Finset.sum_congr rfl
     intro value _
     have condition (outcome : Outcome) :
         (readout left = outcome ∧ readout right = outcome) ↔ outcome = readout left := by
       rw [← same]
       simp only [and_self, eq_comm]
-    simp only [condition, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  · rw [if_neg same]
+    simp only [condition, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  · rw [ite_eq_right same]
     apply Finset.sum_eq_zero
     intro value _
     apply Finset.sum_eq_zero
@@ -79,7 +79,7 @@ lemma weightedMatrixEntry_measureZ {C Outcome : Type} [Fintype C] [Fintype Outco
     have different : ¬(readout left = outcome ∧ readout right = outcome) := by
       rintro ⟨first, second⟩
       exact same (first.trans second.symm)
-    rw [if_neg different]
+    rw [ite_eq_right different]
 
 end ExecutionState
 
@@ -138,7 +138,7 @@ lemma measurementSequence_weightedMatrixEntry {ctx : RuntimeCtx .quantum}
         ExecutionState.weightedMatrixEntry_mapClassical, measurementLabelsAgree,
         writeMeasurementPath,
         measurementBasisPath]
-      exact (if_pos trivial).symm
+      exact (ite_eq_left trivial).symm
   | cons head tail inductionHypothesis =>
       change ExecutionState.weightedMatrixEntry
         ((Circuit.seq (.measureZ head.wire head.output)
@@ -150,13 +150,13 @@ lemma measurementSequence_weightedMatrixEntry {ctx : RuntimeCtx .quantum}
       simp only [State.mapHistory, ExecutionState.weightedMatrixEntry_mapClassical]
       rw [inductionHypothesis]
       by_cases tailAgrees : measurementLabelsAgree tail left right
-      · rw [if_pos tailAgrees, execute_measureZ]
+      · rw [ite_eq_left tailAgrees, execute_measureZ]
         simp only [ExecutionState.weightedMatrixEntry_mapClassical]
         rw [ExecutionState.weightedMatrixEntry_measureZ]
         simp only [measurementLabelsAgree, tailAgrees, and_true,
           writeMeasurementPath,
           measurementBasisPath]
-      · simp only [measurementLabelsAgree, tailAgrees, and_false, if_false]
+      · simp only [measurementLabelsAgree, tailAgrees, and_false, ite_false]
 
 end Circuit
 

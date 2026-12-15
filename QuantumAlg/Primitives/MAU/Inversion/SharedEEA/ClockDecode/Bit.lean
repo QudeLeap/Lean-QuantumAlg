@@ -105,15 +105,15 @@ lemma gates_step (width : Nat) (clock : Fin (width.size + 2)) (state : Registers
   have forward : GateSpec.stepList (leftGates width clock) previous = state := by
     by_cases selected : (clockBit width clock).get state = true
     · dsimp only [previous]
-      rw [if_pos selected, left_conditional]
+      rw [ite_eq_left selected, left_conditional]
       have retained :
           (clockBit width clock).get (GateSpec.stepList (Work2Rotation.rightGates width) state) =
             (clockBit width clock).get state := by
         rw [Work2Rotation.right_step]
         exact control_setWord width clock _ state
-      rw [retained, if_pos selected, Work2Rotation.left_right]
+      rw [retained, ite_eq_left selected, Work2Rotation.left_right]
     · dsimp only [previous]
-      rw [if_neg selected, left_conditional, if_neg selected]
+      rw [ite_eq_right selected, left_conditional, ite_eq_right selected]
   calc
     _ = GateSpec.stepList (gates width clock)
         (GateSpec.stepList (leftGates width clock) previous) :=

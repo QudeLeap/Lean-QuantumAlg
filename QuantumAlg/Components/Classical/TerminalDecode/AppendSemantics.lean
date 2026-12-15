@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.TerminalDecode.Circuit
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
-import all QuantumAlg.Core.Execution.Classical.Composition
+import all QuantumAlg.Core.Execution.Classical.Composition.Control
 import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
@@ -61,6 +61,37 @@ private lemma incrementChoice_execute {model : ExecutionModel} [BitWord.Selected
         exact BitWord.bitWord_instruction_execute (environment := environment) (execution := model)
           (incrementOp width output) state
 
+/-- Embed the exact chosen child's path in its stored Boolean arm. -/
+private def incrementChoicePath {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} {width : Nat}
+    (output : CWriteRef ctx (OutputShape width)) (value : CShape.Value .bit) :
+    (if value.toBool then BitWord.instruction (execution := model) (incrementOp width output)
+      else Circuit.id (model := model) ctx).Path →
+      (BitWord.instruction (execution := model) (incrementOp width output)).Path ⊕
+        (Circuit.id (model := model) (allowAllocation := true) ctx).Path :=
+  match value with
+  | .bit false => Sum.inr
+  | .bit true => Sum.inl
+
+/-- Transport an independent bit value before instantiating the actual store read. -/
+private lemma incrementChoicePath_step {model : ExecutionModel} [BitWord.Selected model]
+    {ctx : RuntimeCtx model.kind} {width : Nat}
+    (output : CWriteRef ctx (OutputShape width)) (value : CShape.Value .bit)
+    (before : Store ctx × model.HiddenState) :
+    Circuit.conditionalClassicalStep
+        (BitWord.instruction (execution := model) (incrementOp width output))
+        (Circuit.id (model := model) (allowAllocation := true) ctx)
+        (fun entry =>
+          let result := incrementChoiceStep (model := model) output (.bit true) entry.1
+          ((result.1, entry.2), result.2))
+        (fun entry =>
+          let result := incrementChoiceStep (model := model) output (.bit false) entry.1
+          ((result.1, entry.2), result.2)) value.toBool before =
+      let result := incrementChoiceStep (model := model) output value before.1
+      ((result.1, before.2), incrementChoicePath (model := model) output value result.2) := by
+  cases value with
+  | bit bit => cases bit <;> rfl
+
 /-- The concrete store and path obtained by shifting and reading its actual selected bit. -/
 def appendStep {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} {width : Nat}
@@ -69,7 +100,7 @@ def appendStep {model : ExecutionModel} [BitWord.Selected model]
   let shifted := BitWord.instructionStep (execution := model) (shiftOp width output) store
   let choice := shifted.1.read input
   let selected := incrementChoiceStep (model := model) output choice shifted.1
-  (selected.1, (shifted.2, ⟨choice, selected.2⟩))
+  (selected.1, (shifted.2, incrementChoicePath (model := model) output choice selected.2))
 
 private lemma appendStep_store {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} {width : Nat}
@@ -98,29 +129,44 @@ lemma terminalDecode_append_execute {model : ExecutionModel} [BitWord.Selected m
         (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
   refine (Circuit.execute_seq_mapClassical (environment := environment)
     (BitWord.instruction (execution := model) (shiftOp width output))
-    (.branch input (fun value =>
-      if value.toBool then BitWord.instruction (execution := model) (incrementOp width output)
-        else .id ctx))
+    (.ifBit input
+      (BitWord.instruction (execution := model) (incrementOp width output)) (.id ctx))
     (fun before =>
       let result := BitWord.instructionStep (execution := model) (shiftOp width output) before.1
       ((result.1, before.2), result.2))
     (fun before =>
       let choice := before.1.read input
       let result := incrementChoiceStep (model := model) output choice before.1
-      ((result.1, before.2), ⟨choice, result.2⟩)) ?_ ?_ Reference state).trans ?_
+      ((result.1, before.2), incrementChoicePath (model := model) output choice result.2))
+    ?_ ?_ Reference state).trans ?_
   · intro reference history _ initial
     exact (BitWord.bitWord_instruction_execute
       (environment := environment) (execution := model) (shiftOp width output)
       initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
   · intro reference history _ initial
-    refine (Circuit.execute_branch_mapClassical (environment := environment) input _
-      (fun value before =>
-        let result := incrementChoiceStep (model := model) output value before.1
-        ((result.1, before.2), result.2)) ?_ reference initial).trans ?_
-    · intro value reference history _ initial
-      exact (incrementChoice_execute (model := model) output value reference initial).trans
-        (ExecutionState.executionState_mapClassical_congr _ rfl)
-    · exact ExecutionState.executionState_mapClassical_congr _ rfl
+    refine (Circuit.execute_ifBit_mapClassical (environment := environment) input
+      (BitWord.instruction (execution := model) (incrementOp width output)) (.id ctx)
+      (fun before =>
+        let result := incrementChoiceStep (model := model) output (.bit true) before.1
+        ((result.1, before.2), result.2))
+      (fun before =>
+        let result := incrementChoiceStep (model := model) output (.bit false) before.1
+        ((result.1, before.2), result.2)) ?_ ?_ reference initial).trans ?_
+    · intro reference history _ initial
+      exact (incrementChoice_execute (model := model) output (.bit true)
+        reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
+    · intro reference history _ initial
+      exact (incrementChoice_execute (model := model) output (.bit false)
+        reference initial).trans (ExecutionState.executionState_mapClassical_congr _ rfl)
+    · apply ExecutionState.executionState_mapClassical_congr
+      funext entry
+      exact congrArg
+        (fun result : (Store ctx × model.HiddenState) ×
+            ((BitWord.instruction (execution := model) (incrementOp width output)).Path ⊕
+              (Circuit.id (model := model) (allowAllocation := true) ctx).Path) =>
+          (result.1.1, (result.1.2, (entry.2.2, result.2))))
+        (incrementChoicePath_step (model := model) output
+          (entry.1.read input) (entry.1, entry.2.1))
   · exact ExecutionState.executionState_mapClassical_congr _ rfl
 
 /-- The exact overwritten word implements wrapping shift-and-append on its original source bit. -/
@@ -141,7 +187,7 @@ lemma terminalDecode_append_read_output {model : ExecutionModel} [BitWord.Select
   cases sampled : store.read input with
   | bit bit =>
       cases bit
-      · simpa only [appendBit, CShape.Value.toBool, Bool.false_eq_true, if_false,
+      · simpa only [appendBit, CShape.Value.toBool, Bool.false_eq_true, ite_false,
           Bool.toNat_false, Nat.add_zero,
           CShape.wordShiftLeft, CShape.wordOfNat_val] using
           congrArg CShape.Value.toNat shifted
@@ -153,7 +199,7 @@ lemma terminalDecode_append_read_output {model : ExecutionModel} [BitWord.Select
               (((store.applyOp (shiftOp width output)).read (writeInput output)).toNat + 1)
           at incremented
         rw [shifted] at incremented
-        simpa only [appendBit, CShape.Value.toBool, if_true, Bool.toNat_true,
+        simpa only [appendBit, CShape.Value.toBool, ite_true, Bool.toNat_true,
           CShape.wordShiftLeft, CShape.wordOfNat_val, Nat.add_mod, Nat.mod_mod] using
           congrArg CShape.Value.toNat incremented
 

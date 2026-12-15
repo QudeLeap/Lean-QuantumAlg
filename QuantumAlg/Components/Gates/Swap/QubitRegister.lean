@@ -118,13 +118,13 @@ public lemma swap_qubitCircuit_matrix (oracles : OracleModel) (environment :
     by_cases same : ![row right, row left] = ![column left, column right]
     · have original : permutation ![row left, row right] = ![column left, column right] :=
         (swap_permutation_pair (row left) (row right)).trans same
-      rw [if_pos same]
-      rw [if_pos original] at localEntry
+      rw [ite_eq_left same]
+      rw [ite_eq_left original] at localEntry
       exact localEntry
     · have original : permutation ![row left, row right] ≠ ![column left, column right] :=
         fun equal => same ((swap_permutation_pair (row left) (row right)).symm.trans equal)
-      rw [if_neg same]
-      rw [if_neg original] at localEntry
+      rw [ite_eq_right same]
+      rw [ite_eq_right original] at localEntry
       exact localEntry
   refine (congrArg (fun value : Complex => value *
     (if (qubitLayout width).restrictComplementBasis
@@ -136,11 +136,11 @@ public lemma swap_qubitCircuit_matrix (oracles : OracleModel) (environment :
   have matching := matching_coordinates left right distinct row column
   by_cases same : (fun index => row (Equiv.swap left right index)) = column
   · obtain ⟨selected, remaining⟩ := matching.mp same
-    rw [if_pos selected, if_pos remaining, if_pos same, one_mul]
+    rw [ite_eq_left selected, ite_eq_left remaining, ite_eq_left same, one_mul]
   · by_cases selected : ![row right, row left] = ![column left, column right]
     · have remaining := fun equal => same (matching.mpr ⟨selected, equal⟩)
-      rw [if_pos selected, if_neg remaining, if_neg same, mul_zero]
-    · rw [if_neg selected, if_neg same, zero_mul]
+      rw [ite_eq_left selected, ite_eq_right remaining, ite_eq_right same, mul_zero]
+    · rw [ite_eq_right selected, ite_eq_right same, zero_mul]
 
 /-- The register implementation records the three actual native CNOT occurrences. -/
 public lemma swap_qubitCircuit_events (oracles : OracleModel) :

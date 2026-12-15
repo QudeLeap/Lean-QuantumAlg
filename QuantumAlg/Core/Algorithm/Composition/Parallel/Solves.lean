@@ -11,6 +11,8 @@ public import QuantumAlg.Core.Algorithm.Composition.Parallel.States
 public import QuantumAlg.Core.Algorithm.Composition.Parallel.Borrowed
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Problem.Parallel
+import all QuantumAlg.Core.Algorithm.Composition.Parallel.Service
+import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-!
 # Complete original contracts under disjoint parallel execution
@@ -67,6 +69,10 @@ public lemma algorithm_parallelClassical_solves
     (algorithm_parallelClassical_resource_bounds join separate first second
       firstProblem secondProblem firstCorrect secondCorrect environment witness input
       ⟨valid, initialized⟩ path supported).2.2.2
+  codeSize := by
+    change 1 + first.run.code.size + second.run.code.size ≤
+      1 + firstProblem.resources.codeSize + secondProblem.resources.codeSize
+    exact Nat.add_le_add (Nat.add_le_add_left firstCorrect.codeSize 1) secondCorrect.codeSize
 
 /-- Disjoint actual quantum execution preserves both complete original child contracts. -/
 public lemma algorithm_parallelQuantum_solves
@@ -110,6 +116,10 @@ public lemma algorithm_parallelQuantum_solves
     (algorithm_parallelQuantum_resource_bounds join separate first second
       firstProblem secondProblem firstCorrect secondCorrect environment witness input
       ⟨valid, initialized⟩ path supported).2.2.2
+  codeSize := by
+    change 1 + first.run.code.size + second.run.code.size ≤
+      1 + firstProblem.resources.codeSize + secondProblem.resources.codeSize
+    exact Nat.add_le_add (Nat.add_le_add_left firstCorrect.codeSize 1) secondCorrect.codeSize
 
 end
 

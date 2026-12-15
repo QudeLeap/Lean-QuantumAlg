@@ -12,7 +12,7 @@ import all QuantumAlg.Util.Polynomial.Complement.Interval.Product
 /-!
 # Interval complement certificates
 
-Stage module for interval-complement degree, parity, and product certificates.
+Square factorizations and degree/parity certificates for interval complements.
 -/
 
 section

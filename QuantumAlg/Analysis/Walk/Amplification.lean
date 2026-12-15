@@ -102,7 +102,7 @@ lemma markedProjectorOp_applyVec_edgeBasis'
     (P : Matrix.SymmetricStochastic (Fin (2 ^ n))) (x : Fin (2 ^ n)) (hx : x ∉ M) :
     HilbertOperator.applyVec (markedProjectorOp M) ((edgeBasis P x : HilbertVector (Qubits (n +
       n)))) = 0 := by
-  rw [markedProjectorOp_applyVec_edgeBasis P M x, if_neg hx]
+  rw [markedProjectorOp_applyVec_edgeBasis P M x, ite_eq_right hx]
 
 private lemma applyVec_zero (A : HilbertOperator (Qubits (n + n))) :
     HilbertOperator.applyVec A 0 = 0 := by
@@ -143,7 +143,7 @@ lemma refBglobalOp_applyVec_goodState (_hM_nonempty : M.Nonempty) :
       HilbertVector (Qubits (n + n)))))
                = (∑ x ∈ M, (edgeBasis P x : HilbertVector (Qubits (n + n)))) := by
       refine Finset.sum_congr rfl (fun x hx => ?_)
-      rw [markedProjectorOp_applyVec_edgeBasis P M x, if_pos hx]
+      rw [markedProjectorOp_applyVec_edgeBasis P M x, ite_eq_left hx]
     rw [hinner]
   rw [hone]
   calc

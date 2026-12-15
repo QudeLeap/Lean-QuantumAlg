@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Round
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Success
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Space
 import all QuantumAlg.Core.Algorithm.Problem
@@ -28,7 +30,7 @@ open Execution
 noncomputable section
 
 /-- Observe the existing accepted bit and selected word without a new instruction. -/
-def resultRead (ctx : RuntimeCtx .quantum) (N : Nat) (cells : NativeFactorScan.Cells ctx N) :
+def resultRead (ctx : RuntimeCtx .quantum) (N : Nat) (cells : LegacyScan.Cells ctx N) :
     OutputRead (Iteration.context ctx N) (.product .bit (.unsignedWord (modulusBits N))) :=
   .read (.product (.storage (Completion.cells ctx N cells).accepted.toCStorageRef)
     (.storage (Completion.cells ctx N cells).selected.toCStorageRef))
@@ -40,17 +42,17 @@ def accepts {N : Nat} (model : NumberTheory.Factoring.SemiprimeFactorModel N)
 
 /-- Zero bank support and sound incoming latches are properties of local joint state alone. -/
 def inputDomain (ctx : RuntimeCtx .quantum) {N : Nat}
-    (model : NumberTheory.Factoring.SemiprimeFactorModel N) (cells : NativeFactorScan.Cells ctx N)
+    (model : NumberTheory.Factoring.SemiprimeFactorModel N) (cells : LegacyScan.Cells ctx N)
     (state : ExecutionState
       (Store ctx × (executionModel N).HiddenState)
       ctx.register) : Prop :=
   (∀ entry basis, basis ≠ ctx.quantumLayout.zeroLabel →
     (state.block entry).matrix basis basis = 0) ∧
   (∀ entry, 0 < (state.block entry).mass →
-    SoundLatch model (NativeFactorScan.latchValue cells entry.1))
+    SoundLatch model (LegacyScan.latchValue cells entry.1))
 
 /-- Every actual output fiber has the same predetermined full physical zero bank. -/
-def stateRequirement (ctx : RuntimeCtx .quantum) (N : Nat) (cells : NativeFactorScan.Cells ctx N) :
+def stateRequirement (ctx : RuntimeCtx .quantum) (N : Nat) (cells : LegacyScan.Cells ctx N) :
     StateRequirement ctx (Iteration.context ctx N) :=
   .marginal Finset.univ (resultRead ctx N cells)
     (fun _ _ => .pure (NormalizedVector.ket
@@ -80,7 +82,7 @@ def stateRequirement (ctx : RuntimeCtx .quantum) (N : Nat) (cells : NativeFactor
 - [dW19, qcnotes.tex:2203-2225] for the declared XOR query interpretation.
 -/
 def problem (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
-    (cells : NativeFactorScan.Cells ctx N) :
+    (cells : LegacyScan.Cells ctx N) :
     Problem (executionModel N) ctx
       (Iteration.context ctx N) (.product .bit (.unsignedWord (modulusBits N))) where
   Witness := NumberTheory.Factoring.SemiprimeFactorModel N
@@ -93,13 +95,14 @@ def problem (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
   resources :=
     { events := completionEnvelope N
       resident := ctx.residentSpace + completionAdditionalSpace N
-      auxiliary := ctx.auxiliarySpace + completionAdditionalSpace N }
+      auxiliary := ctx.auxiliarySpace + completionAdditionalSpace N
+      codeSize := declaredRoundSize N }
   quantumTimeLimit := ResourcePool.weightedCount Resource.Event.quantumDuration
     (completionEnvelope N)
 
 /-- The actual complete round depends only on the public modulus and its nontriviality proof. -/
 def algorithm (ctx : RuntimeCtx .quantum) (N : Nat) (input : Input N)
-    (sameWires : ctx.quantumWires = (layout N).wires) (cells : NativeFactorScan.Cells ctx N)
+    (sameWires : ctx.quantumWires = (layout N).wires) (cells : LegacyScan.Cells ctx N)
     (result : CWriteRef ctx (.option (.unsignedWord (modulusBits N)))) :
     Algorithm (executionModel N) ctx
       (Iteration.context ctx N) (.product .bit (.unsignedWord (modulusBits N))) where

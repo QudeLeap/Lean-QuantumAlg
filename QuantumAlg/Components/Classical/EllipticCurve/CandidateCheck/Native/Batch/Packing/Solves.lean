@@ -15,6 +15,7 @@ import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
+import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-!
 # The actual checked batch's deterministic final packing protocol
@@ -42,7 +43,7 @@ variable {model : ExecutionModel} {environment : model.Environment} [BitWord.Sel
 **Output.** The incoming accepted bit and selected word encoded as an option.
 **Resource budget.** One width-indexed option-pack operation, one additional
 optional word and the complete existing resident and auxiliary contexts;
-unit dependency depth one.
+unit dependency depth one and three stored circuit nodes.
 **Success.** The specified exact option is returned with probability one.
 **Source.** The deterministic option encoding of the existing checked batch's
 `packBatchResult` instruction and `CShape.packOption` value semantics.
@@ -64,7 +65,8 @@ def problem : Problem model (persistentCtx ctx width scalarWidth)
       resident := SpacePool.ofShape (.option (.unsignedWord scalarWidth)) +
         (persistentCtx ctx width scalarWidth).residentSpace
       auxiliary := SpacePool.ofShape (.option (.unsignedWord scalarWidth)) +
-        (persistentCtx ctx width scalarWidth).auxiliarySpace }
+        (persistentCtx ctx width scalarWidth).auxiliarySpace
+      codeSize := 3 }
   quantumTimeLimit := 1
 
 /-- The original final retained-cell allocation and option-pack instruction. -/
@@ -131,7 +133,7 @@ lemma restores (Reference : Register) {History : Type} [Fintype History]
       (execution := model) (batchResultOp ctx width scalarWidth))
         (retention.execute environment Reference state))
 
-/-- The same original run satisfies all seven independent protocol clauses. -/
+/-- The same original run satisfies all eight independent protocol clauses. -/
 lemma solves : Algorithm.Solves (algorithm (model := model) ctx width scalarWidth)
     (problem (model := model) ctx width scalarWidth) := by
   constructor
@@ -158,6 +160,8 @@ lemma solves : Algorithm.Solves (algorithm (model := model) ctx width scalarWidt
   · intro _environment _witness _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact le_of_eq (packBatchResult_depth ctx width scalarWidth (fun _ => 1) path)
+  · change 3 ≤ 3
+    exact Nat.le_refl 3
 
 end
 

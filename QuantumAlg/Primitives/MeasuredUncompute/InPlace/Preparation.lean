@@ -71,7 +71,7 @@ lemma preparation_large_bit (modulus : Nat)
     (index : Fin (InputPreparation.auxiliaryWidth modulus.size))
     (large : InputPreparation.auxiliaryPhysicalIndex modulus.size index < modulus.size) :
     finTwoEquiv ((preparation modulus).value index) = false := by
-  rw [preparation_bit, fixedBit, if_pos (by omega)]
+  rw [preparation_bit, fixedBit, ite_eq_left (by omega)]
   exact firstWord_large_bit modulus ⟨_, large⟩
 
 private def frame (modulus : Nat)
@@ -99,13 +99,13 @@ private lemma frame_auxiliary (modulus : Nat)
       apply Fin.ext
       change (if bit.wire.val < InputPreparation.prefixWidth modulus.size then bit.wire.val
         else modulus.size + bit.wire.val) = bit.wire.val
-      rw [if_pos beforeInput]
+      rw [ite_eq_left beforeInput]
     · refine ⟨⟨bit.wire.val - modulus.size, by omega⟩, ?_⟩
       apply Fin.ext
       change (if bit.wire.val - modulus.size < InputPreparation.prefixWidth modulus.size
         then bit.wire.val - modulus.size
         else modulus.size + (bit.wire.val - modulus.size)) = bit.wire.val
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       omega
   have actual := InputAssembly.basisEquiv_auxiliary modulus.size
     (preparation modulus).value old index
@@ -147,7 +147,7 @@ private lemma frame_after_word (modulus : Nat)
   · have outside : bit.wire.val < InputPreparation.prefixWidth modulus.size ∨
         InputPreparation.prefixWidth modulus.size + modulus.size ≤ bit.wire.val := by omega
     have actual := frame_auxiliary modulus old bit outside
-    rw [fixedBit, if_neg (by omega)] at actual
+    rw [fixedBit, ite_eq_right (by omega)] at actual
     exact actual.trans
       ((InputPreparedFrame.prepared_get_auxiliary modulus old bit outside).symm.trans original)
 
@@ -166,7 +166,7 @@ lemma frame_eq_inputFrame (modulus : Nat)
         change index < InputPreparation.prefixWidth modulus.size
         unfold InputPreparation.prefixWidth
         omega))
-    rw [firstWordBit_get, firstWordBit_wire, fixedBit, if_pos within] at actual
+    rw [firstWordBit_get, firstWordBit_wire, fixedBit, ite_eq_left within] at actual
     exact actual
   · apply BitVec.eq_of_getMsbD_eq
     intro index within

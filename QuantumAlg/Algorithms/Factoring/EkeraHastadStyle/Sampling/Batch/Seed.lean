@@ -9,7 +9,11 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Preparation.Semantics
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.MeasurementCellsSeed
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Seed
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Seed
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 
 /-!
@@ -91,10 +95,8 @@ lemma nativeBatch_complete_seedBlocks
       ((code base noQuantum N).execute environment Reference state) := by
   have initialized := nativeBatch_initializeBank_seedBlocks (environment := environment)
     base noQuantum N state
-  have repeated := RuntimeRepetition.shortDLP_runtimeRepetition_seedBlocks (environment :=
-    environment)
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N)) 16
+  have repeated := NativeBatchReuse.ProductDispatch.Repetition.codeFrom_seeded
+    N environment 16
     (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
     (parameter base noQuantum N) (cells base noQuantum N)
     ((initializeBank base noQuantum N).execute environment Reference state) initialized

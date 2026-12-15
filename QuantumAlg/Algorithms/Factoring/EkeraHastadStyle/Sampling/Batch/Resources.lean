@@ -8,7 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Repetition.Resources
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Core.Execution.Preparation.Resources
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
@@ -116,9 +117,7 @@ lemma nativeBatch_resourcePool_le (path : (code base noQuantum N).Path) :
     exact (add_le_add first allocated.le).trans_eq (add_zero _)
   exact (sequence_pool (initializeBank base noQuantum N) (rounds base noQuantum N) path).le.trans
     (add_le_add initialized
-      (RuntimeRepetition.shortDLP_runtimeRepetition_resourcePool_le
-        (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-        (parameterUnit (N := N)) (parameterTarget (N := N))
+      (NativeBatchReuse.ProductDispatch.Repetition.codeFrom_pool_le N
         (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
         (parameter base noQuantum N) (cells base noQuantum N) 16 path.2))
 
@@ -127,9 +126,7 @@ lemma nativeBatch_unitDepth_le (path : (code base noQuantum N).Path) :
     (code base noQuantum N).depth (fun _ => 1) path ≤ unitDepthBound N := by
   have sampled := ShorStyle.Canonical.Sampler.Retained.samplerRetained_unit_depth_le
     (model := RuntimeRound.model) base N path.1.1.1
-  have repeated := RuntimeRepetition.shortDLP_runtimeRepetition_unitDepth_le
-    (shortLogBits N) (tradeoffBits N) (arithmeticBits N) N
-    (parameterUnit (N := N)) (parameterTarget (N := N))
+  have repeated := NativeBatchReuse.ProductDispatch.Repetition.codeFrom_unitDepth_le N
     (readyContext base noQuantum N) (nativeBatch_ready_wires base noQuantum N)
     (parameter base noQuantum N) (cells base noQuantum N) 16 path.2
   have allocated := MeasurementCells.allocate_depth (model := RuntimeRound.model)

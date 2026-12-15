@@ -67,9 +67,9 @@ lemma outputDistribution_eq {N x t width : Nat}
   simp only [Function.comp_apply]
   by_cases matching :
       CShape.Value.bits ((OrderFinding.Native.measurement t width).readout basis) = output
-  · rw [if_pos matching, if_pos matching.symm]
+  · rw [ite_eq_left matching, ite_eq_left matching.symm]
     exact (QubitLayout.basisPMF_apply (OrderFinding.Native.evolvedState access) basis).symm
-  · rw [if_neg matching, if_neg (Ne.symm matching)]
+  · rw [ite_eq_right matching, ite_eq_right (Ne.symm matching)]
     exact ENNReal.ofReal_zero
 
 end

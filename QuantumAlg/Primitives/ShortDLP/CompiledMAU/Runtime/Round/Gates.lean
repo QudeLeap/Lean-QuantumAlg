@@ -6,7 +6,15 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
+import all QuantumAlg.Primitives.ShortDLP.Layout
+import all QuantumAlg.Primitives.ZReset.Bank
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Exponentiation.Resources
+import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Group.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Resources
 
 /-!
@@ -14,9 +22,8 @@ import all QuantumAlg.Components.Encoded.BitGates.Resources
 
 The two arithmetic folds retain their independent coordinate caps. Hadamards
 and the two inverse QFTs contribute their exact native coordinates. Measurement
-and classical packing add no gates; actual bank correction and identity reload
-add only single-qubit gates. The resulting width formulas bound every path of
-the existing round, without conflating total events with any one gate type.
+and classical packing add no gates. Actual bank correction and identity reload
+add only single-qubit gates. Each gate coordinate has a separate bound.
 -/
 
 namespace QuantumAlg.ShortDLP.CompiledMAU.RuntimeRound
@@ -97,24 +104,6 @@ lemma eventEnvelope_gate_le (m ell width N : Nat)
     ZReset.eventEnvelope]
   cases coordinate <;> simp [gateWidthBound] at ⊢
   all_goals omega
-
-variable {ctx : RuntimeCtx .quantum} (m ell width : Nat)
-  (sameWires : ctx.quantumWires = (runtimeLayout m ell width).wires)
-  {shape : CShape} (parameter : CInputRef ctx shape)
-  (N : Nat) (generator target : shape.Value → (ZMod N)ˣ)
-  (cells : Fin (resultBits m ell width) → CWriteRef ctx (.finite 2))
-  (result : CWriteRef ctx (.bits (resultBits m ell width)))
-
-/-- Every actual native round path satisfies each separate gate-coordinate ceiling. -/
-lemma shortDLP_runtimeRound_gate_le
-    (path : (code m ell width sameWires parameter N generator target cells result).Path)
-    (coordinate : AlgorithmGate.Coordinate) :
-    ResourcePool.count (model := model) (.gate coordinate)
-        ((code m ell width sameWires parameter N generator target cells result).resourcePool path) ≤
-      gateWidthBound m ell width coordinate :=
-  ((ResourcePool.le_iff_count.mp (shortDLP_runtimeRound_resourcePool_le
-    m ell width sameWires parameter N generator target cells result path))
-      (.gate coordinate)).trans (eventEnvelope_gate_le m ell width N coordinate)
 
 end
 

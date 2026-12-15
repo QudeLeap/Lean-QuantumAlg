@@ -28,7 +28,7 @@ lemma nativeFieldGates_cnot_count (width : Nat) (positive : 1 ≤ width)
   have source := Addition.TTK.ttkLowRipple_cnot_count (ScanMetadata.addressWidth width)
   rw [Addition.TTK.lowRippleProgram, GateSpec.programList_cnot_count_eq_sum] at source
   cases subtract <;>
-    simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true,
+    simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_reverse, List.sum_reverse] using placed.trans source
 
 /-- Native subtraction is actual gate reversal, with the same precise source Toffoli count. -/
@@ -41,7 +41,7 @@ lemma nativeFieldGates_toffoli_count (width : Nat) (positive : 1 ≤ width)
   have source := Addition.TTK.ttkLowRipple_toffoli_count (ScanMetadata.addressWidth width)
   rw [Addition.TTK.lowRippleProgram, GateSpec.programList_toffoli_count_eq_sum] at source
   cases subtract <;>
-    simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true,
+    simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_reverse, List.sum_reverse] using placed.trans source
 
 /-- Actual constant loading adds no CNOT to the source geometry word. -/
@@ -63,7 +63,7 @@ lemma nativeCoefficientGates_cnot_count (width : Nat) (positive : 1 ≤ width) (
         (ScanMetadata.addressWidth width + 2 * (ScanMetadata.addressWidth width - 1) +
         2 * (ScanMetadata.addressWidth width - 2)) := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, nativeConstantGates_cnot_count,
       nativeFieldGates_cnot_count] <;> omega
 
@@ -72,7 +72,7 @@ lemma nativeCoefficientGates_toffoli_count (width : Nat) (positive : 1 ≤ width
     ((nativeCoefficientGates width positive deshift).map GateSpec.toffoliMultiplicity).sum =
       (if deshift then 2 else 1) * (2 * (ScanMetadata.addressWidth width - 1)) := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, nativeConstantGates_toffoli_count,
       nativeFieldGates_toffoli_count] <;> omega
 
@@ -89,7 +89,7 @@ lemma nativeFieldGates_x_count (width : Nat) (positive : 1 ≤ width)
       (.gate .singleQubit)
   rw [Addition.TTK.lowRippleProgram, GateSpec.programList_x_count_eq_sum] at source
   cases subtract <;>
-    simpa only [nativeFieldGates, Bool.false_eq_true, if_false, if_true,
+    simpa only [nativeFieldGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_reverse, List.sum_reverse] using placed.trans source
 
 /-- Actual public constant loading contributes precisely its set bits to the X coordinate. -/
@@ -105,7 +105,7 @@ lemma nativeCoefficientGates_x_count (width : Nat) (positive : 1 ≤ width) (des
       if deshift then (Word.constantOneIndices (coefficientConstant width).toFin).length
       else 0 := by
   cases deshift <;>
-    simp only [nativeCoefficientGates, Bool.false_eq_true, if_false, if_true,
+    simp only [nativeCoefficientGates, Bool.false_eq_true, ite_false, ite_true,
       List.map_append, List.sum_append, nativeConstantGates_x_count, nativeFieldGates_x_count,
       Nat.add_zero]
 

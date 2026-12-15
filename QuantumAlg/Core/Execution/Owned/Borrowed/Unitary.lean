@@ -77,11 +77,11 @@ lemma wordOperator_complement (owned borrowed : Nat)
       operator (ownedBinaryEquiv owned borrowed row.2) (ownedBinaryEquiv owned borrowed column.2)
   by_cases same : row.1 = column.1
   · have sameEncoded := congrArg (borrowedBinaryEquiv owned borrowed) same
-    simp only [if_pos same, if_pos sameEncoded, mul_one, one_mul]
+    simp only [ite_eq_left same, ite_eq_left sameEncoded, mul_one, one_mul]
   · have different : borrowedBinaryEquiv owned borrowed row.1 ≠
         borrowedBinaryEquiv owned borrowed column.1 :=
       fun equal => same ((borrowedBinaryEquiv owned borrowed).injective equal)
-    simp only [if_neg same, if_neg different, mul_zero, zero_mul]
+    simp only [ite_eq_right same, ite_eq_right different, mul_zero, zero_mul]
 
 end
 

@@ -44,7 +44,7 @@ private lemma complete_steps (width : Nat) (state : ControlledFrame.Data width)
       (ControlledSelection.step width state).2) = step width state := by
   cases selected : state.2.1 with
   | false =>
-      simp only [ControlledSelection.step, selected, Bool.false_eq_true, if_false, step]
+      simp only [ControlledSelection.step, selected, Bool.false_eq_true, ite_false, step]
   | true =>
       simp only [ControlledSelection.step, selected, ↓reduceIte, step]
       rw [SelectionSpecification.sourceStep_eq_original width state.1.1 control,

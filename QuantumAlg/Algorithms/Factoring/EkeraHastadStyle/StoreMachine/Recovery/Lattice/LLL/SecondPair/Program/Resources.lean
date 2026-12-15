@@ -6,6 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.RoundedDiv
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.SecondPair.Lovasz
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.SecondPair.Program
 
 /-!
@@ -20,6 +22,7 @@ context, and restores the borrowed interface jointly with external references.
 namespace QuantumAlg.Factoring.EkeraHastadStyle.Canonical.LatticeSecondPairFullMachine
 
 open Execution
+open ClassicalRoutines.NumberTheory.SignedWord
 
 noncomputable section
 
@@ -46,9 +49,13 @@ lemma secondPairInto_events (refs : Refs ctx width)
     (path : (secondPairInto (model := model) refs).Path) :
     (secondPairInto (model := model) refs).eventTrace path =
       secondPairTrace (model := model) width
-      path.1.1.2.1.1.1.2.1.toBool path.1.1.2.1.2.1.2.1.1.toBool
-      path.1.1.2.1.2.2.2.2.1.toBool path.1.2.2.1.1.1.2.1.toBool
-      path.1.2.2.1.2.1.2.1.1.toBool path.1.2.2.1.2.2.2.2.1.toBool path.2.2.2.2.1.toBool := by
+      (RoundedDiv.bodyMagnitudeNegative refs.machine.division32 path.1.1.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.machine.division32 path.1.1.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.machine.division32 path.1.1.2.1)
+      (RoundedDiv.bodyMagnitudeNegative refs.post.machine.division31 path.1.2.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.post.machine.division31 path.1.2.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.post.machine.division31 path.1.2.2.1)
+      (LatticeSecondLovaszBranch.selectPassed refs.branch path.2.2.2.2) := by
   change (_ ++ _) ++ (_ ++ (_ ++ _)) = _
   rw [LatticeSecondPairMachine.secondPairPrefixInto_events,
     LatticeSecondPairPostReduction.postReductionInto_events, LatticeAreaRefresh.refreshInto_events,
@@ -60,9 +67,13 @@ lemma secondPairInto_resourcePool (refs : Refs ctx width)
     (path : (secondPairInto (model := model) refs).Path) :
     (secondPairInto (model := model) refs).resourcePool path =
       ResourcePool.ofList (secondPairTrace (model := model) width
-      path.1.1.2.1.1.1.2.1.toBool path.1.1.2.1.2.1.2.1.1.toBool
-      path.1.1.2.1.2.2.2.2.1.toBool path.1.2.2.1.1.1.2.1.toBool
-      path.1.2.2.1.2.1.2.1.1.toBool path.1.2.2.1.2.2.2.2.1.toBool path.2.2.2.2.1.toBool) := by
+      (RoundedDiv.bodyMagnitudeNegative refs.machine.division32 path.1.1.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.machine.division32 path.1.1.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.machine.division32 path.1.1.2.1)
+      (RoundedDiv.bodyMagnitudeNegative refs.post.machine.division31 path.1.2.2.1)
+      (RoundedDiv.bodyCorrectionNegative refs.post.machine.division31 path.1.2.2.1)
+      (RoundedDiv.bodyRestoreNegative refs.post.machine.division31 path.1.2.2.1)
+      (LatticeSecondLovaszBranch.selectPassed refs.branch path.2.2.2.2)) := by
   change ResourcePool.ofList ((secondPairInto (model := model) refs).eventTrace path) = _
   rw [secondPairInto_events]
 

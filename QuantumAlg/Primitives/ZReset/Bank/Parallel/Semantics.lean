@@ -42,7 +42,7 @@ lemma code_resetEquation
   by_cases empty : ctx.systemCount = 0
   · rw [code_zero qubits empty]
     exact identity_resetEquation_empty empty predicate
-  · rw [code, if_neg empty]
+  · rw [code, ite_eq_right empty]
     apply Workspace.scope_resetEquation
     intro Reference History historyFinite state left right leftRef rightRef
     apply body_observed_entry
@@ -88,7 +88,7 @@ private lemma filter_true {C : Type} [Fintype C] {R : Register}
     (@ExecutionState.filterClassical C _ R state (fun _ => True) decision) = state := by
   apply ExecutionState.ext
   intro value
-  simp only [ExecutionState.filterClassical_block, if_true]
+  simp only [ExecutionState.filterClassical_block, ite_true]
 
 /-- Summing original stores retains the entire incoming reference marginal at the zero bank. -/
 lemma code_complete_entry

@@ -144,8 +144,8 @@ lemma program_matrix {n : Nat} (U : UnitaryOperator (Qubits n))
       (1 : UnitaryOperator (Qubits (helperWidth n k))) := by
   by_cases zero : k = 0
   · subst k
-    rw [program, dif_pos rfl, preparation_matrix, pow_zero, one_mul]
-  · rw [program, dif_neg zero]
+    rw [program, dite_eq_left rfl, preparation_matrix, pow_zero, one_mul]
+  · rw [program, dite_eq_right zero]
     apply Subtype.ext
     rw [UnitaryCircuit.unitaryCircuit_binaryMatrix_seq, preparation_matrix]
     rw [UnitaryCircuit.unitaryCircuit_binaryMatrix_iterate,

@@ -34,7 +34,7 @@ lemma active_control (fuel : Nat) (state : IterationState) (modulus count : Nat)
   | succ fuel ih =>
       by_cases finished : state.divisor = 0
       · have zero : count = 0 := by
-          rw [QuotientTrajectory.weight, if_pos finished, Nat.mul_zero] at within
+          rw [QuotientTrajectory.weight, ite_eq_left finished, Nat.mul_zero] at within
           omega
         subst count
         rfl
@@ -44,7 +44,7 @@ lemma active_control (fuel : Nat) (state : IterationState) (modulus count : Nat)
         · have tailBound :
               count - 4 * state.quotient.size ≤
                 4 * QuotientTrajectory.weight fuel (IterationState.step state) := by
-            rw [QuotientTrajectory.weight, if_neg finished] at within
+            rw [QuotientTrajectory.weight, ite_eq_right finished] at within
             omega
           rw [show count = (count - 4 * state.quotient.size) + 4 * state.quotient.size by omega,
             Function.iterate_add_apply,

@@ -54,7 +54,7 @@ private lemma classicalTagBlocks_entry (state : ExecutionState (C × Tag.Index) 
       (state.block record).matrix left right = _
   rw [NormalizedVector.ket_apply, NormalizedVector.ket_apply]
   by_cases first : leftTag = record.2 <;> by_cases second : rightTag = record.2 <;>
-    simp only [first, second, and_self, and_false, false_and, if_true, if_false,
+    simp only [first, second, and_self, and_false, false_and, ite_true, ite_false,
       star_one, star_zero, one_mul, zero_mul, mul_zero]
 
 /-- Encode a finite classical label as an orthogonal external-reference basis block. -/

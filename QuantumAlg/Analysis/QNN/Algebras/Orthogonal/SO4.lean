@@ -98,9 +98,9 @@ lemma triB_ortho (i j : Fin 3) : hsInner (T.triB i) (T.triB j) = if i = j then 1
     rtNinv_conj, ← mul_assoc, rtNinv_mul_self, pauliMat_hsInner]
   by_cases h : i = j
   · subst h
-    rw [if_pos rfl, if_pos rfl, one_div,
+    rw [ite_eq_left rfl, ite_eq_left rfl, one_div,
       inv_mul_cancel₀ (pow_ne_zero m (by norm_num : (2 : ℂ) ≠ 0))]
-  · rw [if_neg h, if_neg (fun he => h (T.inj he)), mul_zero]
+  · rw [ite_eq_right h, ite_eq_right (fun he => h (T.inj he)), mul_zero]
 
 /-! #### `span{triB} = triangle DLA` -/
 
@@ -224,12 +224,12 @@ lemma adMatrix_triB_apply (k a i : Fin 3) :
 
 lemma adMatrix_triB_eq_zero {k a i : Fin 3} (h : T.t a ≠ pauliXor (T.t k) (T.t i)) :
     adMatrix T.basis k a i = 0 := by
-  rw [adMatrix_triB_apply, if_neg h, mul_zero]
+  rw [adMatrix_triB_apply, ite_eq_right h, mul_zero]
 
 lemma adMatrix_triB_ne_zero {k a i : Fin 3}
     (hsupp : T.t a = pauliXor (T.t k) (T.t i))
     (hanti : pauliOmega (T.t k) (T.t i) = 1) : adMatrix T.basis k a i ≠ 0 := by
-  rw [adMatrix_triB_apply, if_pos hsupp]
+  rw [adMatrix_triB_apply, ite_eq_left hsupp]
   refine mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_) ?_
   · exact rtNinv_ne_zero m
   · exact rtNinv_ne_zero m
@@ -355,7 +355,7 @@ label of `T'`, their normalized Hermitian bases are Hilbert–Schmidt orthogonal
 lemma basis_cross_ortho {T' : PauliTriangle m} (hdis : ∀ i j, T.t i ≠ T'.t j)
     (a b : Fin 3) : hsInner (T.basis.B a) (T'.basis.B b) = 0 := by
   rw [basis_B, basis_B, triB, triB, hsInner_smul_left, hsInner_smul_right, pauliMat_hsInner,
-    if_neg (hdis a b), mul_zero, mul_zero]
+    ite_eq_right (hdis a b), mul_zero, mul_zero]
 
 end PauliTriangle
 
@@ -462,13 +462,13 @@ public theorem so4_totalVariance_eq : so4Reductive.variance = 1 / 3 := by
       · -- j = 0 (ideal A): O = B_A i0, purity 1, dim 3
         change (so4A.basis).gPurity so4Obs * (so4A.basis).gPurity so4Obs
             / ((so4A.basis).dim : ℂ) = if (0 : Fin 2) = 0 then (1 : ℂ) / 3 else 0
-        rw [if_pos rfl, show so4Obs = so4A.basis.B so4Ai0 from rfl,
+        rw [ite_eq_left rfl, show so4Obs = so4A.basis.B so4Ai0 from rfl,
           DLAHermBasis.gPurity_basis_elem, PauliTriangle.basis_dim]
         norm_num
       · -- j = 1 (ideal B): O is A-basis element, orthogonal to B, purity 0
         change (so4B.basis).gPurity so4Obs * (so4B.basis).gPurity so4Obs
             / ((so4B.basis).dim : ℂ) = if (1 : Fin 2) = 0 then (1 : ℂ) / 3 else 0
-        rw [if_neg (by decide)]
+        rw [ite_eq_right (by decide)]
         have hpB : (so4B.basis).gPurity so4Obs = 0 := by
           rw [DLAHermBasis.gPurity]
           refine Finset.sum_eq_zero fun a _ => ?_
@@ -477,7 +477,8 @@ public theorem so4_totalVariance_eq : so4Reductive.variance = 1 / 3 := by
             exact so4B.basis_cross_ortho so4BA_disjoint a so4Ai0
           rw [hz]; simp
         rw [hpB, mul_zero, zero_div]
-    rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
+    rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_ite_eq',
+      ite_eq_left (Finset.mem_univ _)]
   have hcast : ((so4Reductive.variance : ℝ) : ℂ) = ((1 / 3 : ℝ) : ℂ) := by
     rw [key]; push_cast; ring
   exact_mod_cast hcast

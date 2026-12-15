@@ -65,7 +65,8 @@ def exposureBody {model : ExecutionModel} [BitWord.Selected model]
     (payload : CWriteRef ctx (FiniteCyclicDLP.OutputShape width))
     (inverseSuccess : CWriteRef ctx .bit) (candidate : CWriteRef ctx (.unsignedWord width))
     (reconstruction : CWriteRef ctx .bit) : Circuit model ctx ctx :=
-  .seq (.branch success (selectedRecoveryChoice (model := model) input modulus payload))
+  .seq (.ifBit success
+    (NormalizedRecovery.Native.withRecovery (model := model) input modulus payload) (.id ctx))
     (exposureCopyBody (model := model) success (.first (scaleRead payload)) (.second (scaleRead
       payload))
       inverseSuccess candidate reconstruction)

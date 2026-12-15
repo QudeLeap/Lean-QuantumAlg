@@ -123,19 +123,19 @@ lemma actualProjector_native_entry (count : Nat) (stored : Store (context count)
     simp only [actualProjector, sourceProjector, Matrix.diagonal_apply_eq]
     by_cases matched : matchesStored count stored ((contextBankBasis count).symm row)
     · have allMatched := (matchesStored_native_iff count stored row).mp matched
-      rw [if_pos matched]
+      rw [ite_eq_left matched]
       symm
       apply Finset.prod_eq_one
       intro block _
-      exact if_pos (allMatched block)
+      exact ite_eq_left (allMatched block)
     · have notAll : ¬(∀ block : Fin count, binaryAlice (row block) =
           outcomeValue (storedBits (stored.read (resultInput count)) block).1
             (storedBits (stored.read (resultInput count)) block).2) :=
         fun allMatched => matched ((matchesStored_native_iff count stored row).mpr allMatched)
-      rw [if_neg matched]
+      rw [ite_eq_right matched]
       symm
       obtain ⟨block, absent⟩ := not_forall.mp notAll
-      exact Finset.prod_eq_zero (Finset.mem_univ block) (if_neg absent)
+      exact Finset.prod_eq_zero (Finset.mem_univ block) (ite_eq_right absent)
   · have different : (contextBankBasis count).symm row ≠
         (contextBankBasis count).symm column := fun equality =>
       same ((contextBankBasis count).symm.injective equality)

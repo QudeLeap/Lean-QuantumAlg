@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Scan.Placement
 import all QuantumAlg.Core.Execution.Classical.Iteration
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Actual activity-gated finite recovery scan
@@ -47,31 +48,23 @@ def activityChoiceStep (spec : ModulusSpec modulusWidth)
   | .bit false => (store, ())
   | .bit true => activeVisitStep (model := model) spec base cells store
 
-private lemma activityChoice_execute (spec : ModulusSpec modulusWidth)
-    (base : CInputRef ctx (.canonicalResidue modulusWidth))
-    (cells : ScanCells ctx modulusWidth candidateWidth)
-    (value : CShape.Value .bit) {environment : model.Environment}
-    (Reference : Register)
-    {History : Type} [Fintype History] (state : State ctx Reference (model.HiddenState × History)) :
-    (activityChoice (model := model) spec base cells value).execute environment Reference state =
-      state.mapClassical (fun entry =>
-        ((activityChoiceStep (model := model) spec base cells value entry.1).1,
-          (entry.2.1, (entry.2.2,
-            (activityChoiceStep (model := model) spec base cells value entry.1).2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · refine (Circuit.execute_id_mapClassical
-          (environment := environment) Reference state).trans ?_
-        congr 1
-        exact Subsingleton.elim _ _
-      · exact nativeScan_activeVisit_execute spec base cells Reference state
-
 /-- Every actual finite slot first reads the current stored activity latch. -/
 def scanSlot (spec : ModulusSpec modulusWidth)
     (base : CInputRef ctx (.canonicalResidue modulusWidth))
     (cells : ScanCells ctx modulusWidth candidateWidth) : Circuit model ctx ctx :=
-  .branch (cellRead cells.cursor.active) (activityChoice (model := model) spec base cells)
+  .ifBit (cellRead cells.cursor.active) (activeVisit (model := model) spec base cells) (.id ctx)
+
+/-- Keep the actual chosen child's complete path in the fixed activity test. -/
+private def scanSlotPath (spec : ModulusSpec modulusWidth)
+    (base : CInputRef ctx (.canonicalResidue modulusWidth))
+    (cells : ScanCells ctx modulusWidth candidateWidth) (value : CShape.Value .bit)
+    (path : (activityChoice (model := model) spec base cells value).Path) :
+    (scanSlot (model := model) spec base cells).Path := by
+  cases value with
+  | bit value =>
+      cases value
+      · exact Sum.inr path
+      · exact Sum.inl path
 
 /-- Concrete slot record, including the activity value read from its real incoming store. -/
 def scanSlotStep (spec : ModulusSpec modulusWidth)
@@ -80,7 +73,7 @@ def scanSlotStep (spec : ModulusSpec modulusWidth)
     Store ctx × (scanSlot (model := model) spec base cells).Path :=
   let value := store.read (cellRead cells.cursor.active)
   let selected := activityChoiceStep (model := model) spec base cells value store
-  (selected.1, ⟨value, selected.2⟩)
+  (selected.1, scanSlotPath spec base cells value selected.2)
 
 /-- The actual slot executes precisely the branch selected by its real activity read. -/
 lemma nativeScan_slot_execute (spec : ModulusSpec modulusWidth)
@@ -91,14 +84,24 @@ lemma nativeScan_slot_execute (spec : ModulusSpec modulusWidth)
     (scanSlot (model := model) spec base cells).execute environment Reference state =
       state.mapClassical (fun entry =>
         ((scanSlotStep (model := model) spec base cells entry.1).1,
-          (entry.2.1, (entry.2.2, (scanSlotStep (model := model) spec base cells entry.1).2)))) :=
-  Circuit.execute_branch_mapClassical (environment := environment) (cellRead cells.cursor.active)
-    (activityChoice (model := model) spec base cells)
-    (fun value entry =>
-      let next := activityChoiceStep (model := model) spec base cells value entry.1
-      ((next.1, entry.2), next.2))
-    (fun value => activityChoice_execute spec base cells value
-      (environment := environment)) Reference state
+          (entry.2.1, (entry.2.2,
+            (scanSlotStep (model := model) spec base cells entry.1).2)))) := by
+  refine (Circuit.execute_ifBitStoreRecord (cellRead cells.cursor.active)
+    (activeVisit (model := model) spec base cells) (.id ctx) environment
+    (activeVisitStep (model := model) spec base cells) (fun current => (current, ()))
+    (fun reference {_} _ current => nativeScan_activeVisit_execute spec base cells
+      reference current)
+    (fun reference {_} _ current => by
+      have idle := Circuit.execute_id_mapClassical (environment := environment)
+        (allowAllocation := true) reference current
+      exact idle.trans (ExecutionState.executionState_mapClassical_congr _ rfl))
+    Reference state).trans ?_
+  apply ExecutionState.executionState_mapClassical_congr
+  funext entry
+  dsimp only [scanSlotStep, Circuit.ifBitStoreRecord]
+  generalize entry.1.read (cellRead cells.cursor.active) = value
+  cases value with
+  | bit value => cases value <;> rfl
 
 /-- The complete finite scan uses the existing circuit iteration constructor. -/
 def scan (spec : ModulusSpec modulusWidth)

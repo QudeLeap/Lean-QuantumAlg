@@ -729,7 +729,7 @@ private lemma fullPreparedTarget_apply (P : KnownOrderProblem G)
     simpa only [Prod.snd] using workspaceSemantic
   rw [pairRangeVec_apply, leftSemantic, rightSemantic]
   by_cases tailIdentity : tail = 1
-  · rw [if_pos tailIdentity]
+  · rw [ite_eq_left tailIdentity]
     have physicalIdentity :
         (QuantumLayout.appendBasisEquiv (OrderOracle.exponentLayout P)
           (OrderOracle.workspaceLayout P)
@@ -738,8 +738,8 @@ private lemma fullPreparedTarget_apply (P : KnownOrderProblem G)
             (OrderOracle.workspaceLayout P).zeroLabel := by
       apply (OrderOracle.workspaceBasisEquiv P).injective
       rw [OrderOracle.workspaceBasisEquiv_zero, tailSemantic, tailIdentity]
-    rw [if_pos physicalIdentity, mul_one]
-  · rw [if_neg tailIdentity]
+    rw [ite_eq_left physicalIdentity, mul_one]
+  · rw [ite_eq_right tailIdentity]
     have physicalNotIdentity :
         (QuantumLayout.appendBasisEquiv (OrderOracle.exponentLayout P)
           (OrderOracle.workspaceLayout P)
@@ -750,7 +750,7 @@ private lemma fullPreparedTarget_apply (P : KnownOrderProblem G)
       apply tailIdentity
       rw [← tailSemantic, physicalIdentity,
         OrderOracle.workspaceBasisEquiv_zero]
-    rw [if_neg physicalNotIdentity, mul_zero]
+    rw [ite_eq_right physicalNotIdentity, mul_zero]
 
 
 public lemma preparedVec_apply (P : KnownOrderProblem G)
@@ -845,7 +845,7 @@ public lemma circuit_amplitude (P : KnownOrderProblem G)
   apply Finset.sum_congr rfl
   intro sourceRight _
   rw [Finset.sum_eq_single tail]
-  · rw [inverseQFTs_matrix_fullBasis, if_pos rfl]
+  · rw [inverseQFTs_matrix_fullBasis, ite_eq_left rfl]
     change
       star (QFTOperator (OrderPreparation.width P) sourceLeft left) *
           star (QFTOperator (OrderPreparation.width P) sourceRight right) *
@@ -857,7 +857,7 @@ public lemma circuit_amplitude (P : KnownOrderProblem G)
           postOracleVec P expansion (fullBasis P sourceLeft sourceRight tail)
     rw [QFTOperator_entry, QFTOperator_entry]
   · intro sourceTail _ different
-    rw [inverseQFTs_matrix_fullBasis, if_neg (Ne.symm different)]
+    rw [inverseQFTs_matrix_fullBasis, ite_eq_right (Ne.symm different)]
     simp
   · simp
 

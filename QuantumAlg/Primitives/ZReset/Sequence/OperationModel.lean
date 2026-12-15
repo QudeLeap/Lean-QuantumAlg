@@ -6,6 +6,7 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Core.Base.Model
 import all QuantumAlg.Primitives.ZReset.Sequence
 import all QuantumAlg.Primitives.ZReset.Circuit.OperationModel
 import all QuantumAlg.Core.Execution.Circuit.History
@@ -26,12 +27,46 @@ open Execution
 
 noncomputable section
 
+attribute [local implicit_reducible] sequence
+
 variable {services : ClassicalOracleModel}
 
 variable {gates : GateModel} {oracles : OracleModel} {ctx : RuntimeCtx .quantum}
   {environment : (ExecutionModel.quantum gates oracles .empty services).Environment}
   (implementations : ∀ wire,
     QuditShift.Realizations gates oracles ctx.quantumLayout wire)
+
+/-- Erase only the two new child paths after the same actual sequential execution. -/
+private lemma erase_execute_seq {model : ExecutionModel} {allowAllocation : Bool}
+    {ctx : RuntimeCtx model.kind} (first second : Circuit model ctx ctx allowAllocation)
+    (environment : model.Environment) (Reference : Register)
+    {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History)) :
+    ((first.seq second).execute environment Reference state).mapHistory
+      (fun record => (record.1, record.2.1)) =
+    (second.execute environment Reference (first.execute environment Reference state)).mapHistory
+      (fun record => (record.1, record.2.1.1)) := by
+  simp only [Circuit.execute_seq, State.mapHistory_comp, Function.comp_def]
+
+/-- The interpreter ignores a preceding child's new path when the final result erases it. -/
+private lemma erase_execute_seq_comp {model : ExecutionModel} {allowAllocation : Bool}
+    {ctx : RuntimeCtx model.kind} (first second : Circuit model ctx ctx allowAllocation)
+    (environment : model.Environment) (Reference : Register)
+    {History : Type} [Fintype History]
+    (state : State ctx Reference (model.HiddenState × History)) :
+    ((first.seq second).execute environment Reference state).mapHistory
+      (fun record => (record.1, record.2.1)) =
+    (second.execute environment Reference
+      ((first.execute environment Reference state).mapHistory
+        (fun record => (record.1, record.2.1)))).mapHistory
+      (fun record => (record.1, record.2.1)) := by
+  have natural := Circuit.execute_mapHistory (model := model) second environment Reference
+    (first.execute environment Reference state) (fun history : History × first.Path => history.1)
+  have erased := congrArg
+    (fun result : State ctx Reference (model.HiddenState × (History × second.Path)) =>
+      result.mapHistory (fun record => (record.1, record.2.1))) natural
+  simp only [State.mapHistory_comp, Function.comp_def] at erased
+  exact (erase_execute_seq first second environment Reference state).trans erased.symm
 
 /-- Changing only the classical operation grant preserves the complete output
 state after dropping the reset path record. -/
@@ -52,23 +87,35 @@ lemma sequence_execute_operationModel {allowAllocation : Bool} (readouts : List 
   induction readouts generalizing History with
   | nil => rfl
   | cons head tail ih =>
-      simp only [sequence, Circuit.execute_seq]
-      rw [circuit_execute_operationModel (allowAllocation := allowAllocation) head.wire head.output
-        (implementations head.wire) operations state]
-      have tailEq := ih
-        ((circuit (allowAllocation := allowAllocation) (services := services) head.wire head.output
-            (implementations head.wire)).execute
-      ⟨environment.quantum, environment.classical⟩ Reference state)
-      have erased := congrArg
-        (fun output : State ctx Reference
-          ((ExecutionModel.quantum gates oracles .empty services).HiddenState ×
-            (History × (circuit (allowAllocation := allowAllocation) (services := services)
-                head.wire head.output
-              (implementations head.wire)).Path)) =>
-          output.mapHistory (fun record => (record.1, record.2.1))) tailEq
-      erw [State.mapHistory_comp, State.mapHistory_comp]
-      erw [State.mapHistory_comp, State.mapHistory_comp] at erased
-      exact erased
+      let first := circuit (allowAllocation := allowAllocation) (services := services)
+        head.wire head.output (implementations head.wire) operations
+      let original := circuit (allowAllocation := allowAllocation) (services := services)
+        head.wire head.output (implementations head.wire)
+      let rest := sequence (allowAllocation := allowAllocation) (services := services)
+        implementations tail operations
+      let originalRest := sequence (allowAllocation := allowAllocation) (services := services)
+        implementations tail
+      change ((first.seq rest).execute
+        ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, record.2.1)) =
+        ((original.seq originalRest).execute
+          ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, record.2.1))
+      have headEq := circuit_execute_operationModel_erased
+        (allowAllocation := allowAllocation) (environment := environment)
+        head.wire head.output (implementations head.wire) operations state
+      have middleEq := congrArg
+        (fun before : State ctx Reference (services.HiddenState × History) =>
+          (rest.execute ⟨environment.quantum, environment.classical⟩ Reference before).mapHistory
+            (fun record => (record.1, record.2.1))) headEq
+      have tailEq := ih ((original.execute
+        ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
+          (fun record => (record.1, record.2.1)))
+      exact (erase_execute_seq_comp first rest
+        ⟨environment.quantum, environment.classical⟩ Reference state).trans
+        (middleEq.trans (tailEq.trans
+          (erase_execute_seq_comp original originalRest
+            ⟨environment.quantum, environment.classical⟩ Reference state).symm))
 
 end
 

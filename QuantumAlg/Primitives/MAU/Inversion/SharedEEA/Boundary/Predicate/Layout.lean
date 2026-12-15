@@ -61,15 +61,18 @@ lemma sourceBit_wire (width : Nat) (withHigh : Bool)
         2 * (width + 3) + 2 * width.size + (index.val - 2 * width.size)
       else width + (index.val - 3 * width.size) := by
   by_cases quotient : index.val < width.size
-  · simp only [sourceBit, dif_pos quotient, if_pos quotient, quotientLengthBit_wire]
+  · simp only [sourceBit, dite_eq_left quotient, ite_eq_left quotient, quotientLengthBit_wire]
   · by_cases low : index.val < 2 * width.size
-    · simp only [sourceBit, dif_neg quotient, if_neg quotient, dif_pos low, if_pos low,
+    · simp only [sourceBit, dite_eq_right quotient, ite_eq_right quotient, dite_eq_left low,
+        ite_eq_left low,
         shiftBit_wire]
     · by_cases divisor : index.val < 3 * width.size
-      · simp only [sourceBit, dif_neg quotient, if_neg quotient, dif_neg low, if_neg low,
-          dif_pos divisor, if_pos divisor, divisorLengthBit_wire]
-      · simp only [sourceBit, dif_neg quotient, if_neg quotient, dif_neg low, if_neg low,
-          dif_neg divisor, if_neg divisor, paddingBit_wire]
+      · simp only [sourceBit, dite_eq_right quotient, ite_eq_right quotient, dite_eq_right low,
+          ite_eq_right low,
+          dite_eq_left divisor, ite_eq_left divisor, divisorLengthBit_wire]
+      · simp only [sourceBit, dite_eq_right quotient, ite_eq_right quotient, dite_eq_right low,
+          ite_eq_right low,
+          dite_eq_right divisor, ite_eq_right divisor, paddingBit_wire]
 
 /-- All actual source positions are distinct, even at zero-length field boundaries. -/
 lemma sourceBit_injective (width : Nat) (withHigh : Bool) :
@@ -131,15 +134,18 @@ lemma sourceBit_get (width : Nat) (withHigh : Bool)
       else (NumberTheory.SharedEEA.PaddingClock.high state.firstWord).getMsbD
         (index.val - 3 * width.size) := by
   by_cases quotient : index.val < width.size
-  · simp only [sourceBit, dif_pos quotient, if_pos quotient, quotientLengthBit_get]
+  · simp only [sourceBit, dite_eq_left quotient, ite_eq_left quotient, quotientLengthBit_get]
   · by_cases low : index.val < 2 * width.size
-    · simp only [sourceBit, dif_neg quotient, if_neg quotient, dif_pos low, if_pos low,
+    · simp only [sourceBit, dite_eq_right quotient, ite_eq_right quotient, dite_eq_left low,
+        ite_eq_left low,
         shiftBit_get]
     · by_cases divisor : index.val < 3 * width.size
-      · simp only [sourceBit, dif_neg quotient, if_neg quotient, dif_neg low, if_neg low,
-          dif_pos divisor, if_pos divisor, divisorLengthBit_get]
-      · simp only [sourceBit, dif_neg quotient, if_neg quotient, dif_neg low, if_neg low,
-          dif_neg divisor, if_neg divisor, paddingBit_get]
+      · simp only [sourceBit, dite_eq_right quotient, ite_eq_right quotient, dite_eq_right low,
+          ite_eq_right low,
+          dite_eq_left divisor, ite_eq_left divisor, divisorLengthBit_get]
+      · simp only [sourceBit, dite_eq_right quotient, ite_eq_right quotient, dite_eq_right low,
+          ite_eq_right low,
+          dite_eq_right divisor, ite_eq_right divisor, paddingBit_get]
 
 end
 

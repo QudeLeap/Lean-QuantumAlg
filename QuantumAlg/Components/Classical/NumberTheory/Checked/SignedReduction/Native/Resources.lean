@@ -43,7 +43,8 @@ lemma signedReductionBody_eventTrace {model : ExecutionModel} [BitWord.Selected 
       output).Path) :
     (signedReductionBody (model := model) raw modulus work negative remainder output).eventTrace
       path =
-      signedReductionEvents model width path.2.1.1.toBool path.2.2.2.1.toBool := by
+      signedReductionEvents model width (magnitudeBranchNegative path.2.1)
+        (correctionBranchNegative path.2.2.2) := by
   change (signClassification (model := model) raw work negative).eventTrace path.1 ++
     ((signedMagnitude (model := model) raw work (signedRead negative)).eventTrace path.2.1 ++
       ((reduceWord (model := model) (signedRead work) modulus remainder).eventTrace path.2.2.1 ++
@@ -61,7 +62,8 @@ lemma withSignedReduction_eventTrace {model : ExecutionModel} [BitWord.Selected 
     (output : CWriteRef ctx (.unsignedWord width))
     (path : (withSignedReduction (model := model) raw modulus output).Path) :
     (withSignedReduction (model := model) raw modulus output).eventTrace path =
-      signedReductionEvents model width path.2.1.1.toBool path.2.2.2.1.toBool :=
+      signedReductionEvents model width (magnitudeBranchNegative path.2.1)
+        (correctionBranchNegative path.2.2.2) :=
   signedReductionBody_eventTrace _ _ _ _ _ _ path
 
 /-- Complete native event multiplicities are derived from that same actual path. -/
@@ -72,7 +74,8 @@ lemma withSignedReduction_resourcePool {model : ExecutionModel} [BitWord.Selecte
     (path : (withSignedReduction (model := model) raw modulus output).Path) :
     (withSignedReduction (model := model) raw modulus output).resourcePool path =
       ResourcePool.ofList
-      (signedReductionEvents model width path.2.1.1.toBool path.2.2.2.1.toBool) :=
+      (signedReductionEvents model width (magnitudeBranchNegative path.2.1)
+        (correctionBranchNegative path.2.2.2)) :=
   congrArg ResourcePool.ofList (withSignedReduction_eventTrace raw modulus output path)
 
 /-- All selected operations retain their original sequential duration dependencies. -/
@@ -87,7 +90,8 @@ lemma signedReductionBody_durationDepth {model : ExecutionModel} [BitWord.Select
       output).Path) :
     (signedReductionBody (model := model) raw modulus work negative remainder output).depth
       duration path =
-      ((signedReductionEvents model width path.2.1.1.toBool path.2.2.2.1.toBool).map
+      ((signedReductionEvents model width (magnitudeBranchNegative path.2.1)
+        (correctionBranchNegative path.2.2.2)).map
         duration).sum := by
   change (signClassification (model := model) raw work negative).depth duration path.1 +
     ((signedMagnitude (model := model) raw work (signedRead negative)).depth duration path.2.1 +
@@ -108,7 +112,8 @@ lemma withSignedReduction_durationDepth {model : ExecutionModel} [BitWord.Select
     (output : CWriteRef ctx (.unsignedWord width)) (duration : Resource.Event model → Nat)
     (path : (withSignedReduction (model := model) raw modulus output).Path) :
     (withSignedReduction (model := model) raw modulus output).depth duration path =
-      ((signedReductionEvents model width path.2.1.1.toBool path.2.2.2.1.toBool).map
+      ((signedReductionEvents model width (magnitudeBranchNegative path.2.1)
+        (correctionBranchNegative path.2.2.2)).map
         duration).sum :=
   signedReductionBody_durationDepth _ _ _ _ _ _ duration path
 
@@ -153,7 +158,8 @@ lemma signedReductionBody_resident {model : ExecutionModel} [BitWord.Selected mo
       output).Path) :
     (signedReductionBody (model := model) raw modulus work negative remainder
       output).peakResidentSpace path =
-      signedReductionArithmeticSpace width path.2.2.2.1.toBool + ctx.residentSpace := by
+      signedReductionArithmeticSpace width (correctionBranchNegative path.2.2.2) +
+        ctx.residentSpace := by
   have first := Circuit.peakResidentSpace_seq (signClassification (model := model) raw work
     negative)
     (.seq (signedMagnitude (model := model) raw work (signedRead negative))
@@ -185,7 +191,8 @@ lemma signedReductionBody_auxiliary {model : ExecutionModel} [BitWord.Selected m
       output).Path) :
     (signedReductionBody (model := model) raw modulus work negative remainder
       output).peakAuxiliarySpace path =
-      signedReductionArithmeticSpace width path.2.2.2.1.toBool + ctx.auxiliarySpace := by
+      signedReductionArithmeticSpace width (correctionBranchNegative path.2.2.2) +
+        ctx.auxiliarySpace := by
   have first := Circuit.peakAuxiliarySpace_seq (signClassification (model := model) raw work
     negative)
     (.seq (signedMagnitude (model := model) raw work (signedRead negative))
@@ -213,7 +220,8 @@ lemma withSignedReduction_resident {model : ExecutionModel} [BitWord.Selected mo
     (output : CWriteRef ctx (.unsignedWord width))
     (path : (withSignedReduction (model := model) raw modulus output).Path) :
     (withSignedReduction (model := model) raw modulus output).peakResidentSpace path =
-      signedReductionScratchSpace width path.2.2.2.1.toBool + ctx.residentSpace := by
+      signedReductionScratchSpace width (correctionBranchNegative path.2.2.2) +
+        ctx.residentSpace := by
   dsimp only [withSignedReduction, withCells, signedReductionShapes, withCellsFrom] at path ⊢
   erw [Circuit.peakResidentSpace_workspace, Circuit.peakResidentSpace_workspace,
     Circuit.peakResidentSpace_workspace, signedReductionBody_resident]
@@ -229,7 +237,8 @@ lemma withSignedReduction_auxiliary {model : ExecutionModel} [BitWord.Selected m
     (output : CWriteRef ctx (.unsignedWord width))
     (path : (withSignedReduction (model := model) raw modulus output).Path) :
     (withSignedReduction (model := model) raw modulus output).peakAuxiliarySpace path =
-      signedReductionScratchSpace width path.2.2.2.1.toBool + ctx.auxiliarySpace := by
+      signedReductionScratchSpace width (correctionBranchNegative path.2.2.2) +
+        ctx.auxiliarySpace := by
   dsimp only [withSignedReduction, withCells, signedReductionShapes, withCellsFrom] at path ⊢
   erw [Circuit.peakAuxiliarySpace_workspace, Circuit.peakAuxiliarySpace_workspace,
     Circuit.peakAuxiliarySpace_workspace, signedReductionBody_auxiliary]

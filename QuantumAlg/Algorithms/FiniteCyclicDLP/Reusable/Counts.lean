@@ -93,7 +93,7 @@ private lemma pairs_square (width : Nat) : 2 * width.choose 2 + width = width ^ 
   | zero => rfl
   | succ width => simp only [Nat.add_sub_cancel]; ring
 
-/-- The complete sampler's CNOT ceiling in the reviewed polynomial form. -/
+/-- The complete sampler has the stated polynomial CNOT ceiling in the register width. -/
 public lemma eventBudget_cnot_le (P : KnownOrderProblem G) (count : Nat)
     (expansion : OrderExpansion P.order) :
     ResourcePool.count (model := model P) (.gate .cnot) (eventBudget P count expansion) ≤

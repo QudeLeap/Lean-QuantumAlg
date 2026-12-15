@@ -135,9 +135,9 @@ lemma reassembled_next (state : IterationState) (count : Nat) (valid : state.Adm
       if CoefficientPhase.lowBit (current state count).remaining
         then (current state count).scale * state.coefficient else 0
   cases digit : CoefficientPhase.lowBit (current state count).remaining with
-  | false => simpa only [Bool.false_eq_true, if_false, Nat.add_zero] using assembled
+  | false => simpa only [Bool.false_eq_true, ite_false, Nat.add_zero] using assembled
   | true =>
-    simp only [if_true]
+    simp only [ite_true]
     calc
       _ = (integerPart state count * (current state count).scale + fractionPart state count) +
           (current state count).scale * state.coefficient := by ring

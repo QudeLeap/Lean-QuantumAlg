@@ -82,7 +82,7 @@ lemma program_initial_active_direct (modulus : Nat) (nontrivial : 1 < modulus)
           ((SharedEEA.InPlaceForward.result modulus input.val positive bounded, pool),
             flags))) := by
   have first := ControlledInitialization.loadProgram_initial modulus input environment pool flags
-  simp only [selected, if_true] at first
+  simp only [selected, ite_true] at first
   have middle := pruned_initial_active modulus nontrivial environment input coprime positive bounded
     pool addressZero prefixZero borrowZero flags selected
   have completion := ControlledCompletion.program_terminal_active modulus input.val environment
@@ -100,7 +100,7 @@ lemma program_initial_active_direct (modulus : Nat) (nontrivial : 1 < modulus)
           else SharedEEA.CorrectedSchedule.result modulus input.val positive bounded, pool),
             flags)))
     at last
-  simp only [selected, if_true] at last
+  simp only [selected, ite_true] at last
   exact UnitaryCircuit.applyNormalized_seq_of_eq first
     (UnitaryCircuit.applyNormalized_seq_of_eq
       (UnitaryCircuit.applyNormalized_seq_of_eq middle completion) last)

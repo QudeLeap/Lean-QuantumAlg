@@ -34,9 +34,9 @@ variable {allowAllocation : Bool}
 @[expose] public def preserveHiddenRecord {Path : Type}
     (record : Store ctx → Store ctx × Path) :
     Store ctx × model.HiddenState → (Store ctx × model.HiddenState) × Path
-  | (store, hidden) =>
+  | (store, serviceState) =>
       let result := record store
-      ((result.1, hidden), result.2)
+      ((result.1, serviceState), result.2)
 
 /-- Record two actual component updates on their shared intermediate store and service state. -/
 @[expose] public def sequenceRecord (first second : Circuit model ctx ctx allowAllocation)
@@ -144,41 +144,6 @@ lemma execute_sequenceStoreRecord (first second : Circuit model ctx ctx allowAll
       (ExecutionState.executionState_mapClassical_congr _ rfl)
   · intro reference history _ input
     exact (secondEquation reference input).trans
-      (ExecutionState.executionState_mapClassical_congr _ rfl)
-  · exact ExecutionState.executionState_mapClassical_congr _ rfl
-
-/-- Record the branch selected by the actual caller-store value. -/
-@[expose] public def branchStoreRecord {shape : CShape} (input : CInputRef ctx shape)
-    (body : shape.Value → Circuit model ctx ctx allowAllocation)
-    (step : (value : shape.Value) → Store ctx → Store ctx × (body value).Path)
-    (store : Store ctx) : Store ctx × (Circuit.branch input body).Path :=
-  let selected := store.read input
-  let result := step selected store
-  (result.1, ⟨selected, result.2⟩)
-
-/-- Store-only branch equations retain the persistent service state. -/
-lemma execute_branchStoreRecord {shape : CShape} (input : CInputRef ctx shape)
-    (body : shape.Value → Circuit model ctx ctx allowAllocation)
-    (environment : model.Environment)
-    (step : (value : shape.Value) → Store ctx → Store ctx × (body value).Path)
-    (bodyEquation : ∀ (value : shape.Value) (Reference : Register)
-      {History : Type} [Fintype History]
-      (state : State ctx Reference (model.HiddenState × History)),
-      (body value).execute environment Reference state =
-      state.mapClassical (fun entry =>
-        let result := step value entry.1
-        (result.1, (entry.2.1, (entry.2.2, result.2)))))
-    (Reference : Register) {History : Type} [Fintype History]
-    (state : State ctx Reference (model.HiddenState × History)) :
-    (Circuit.branch input body).execute environment Reference state =
-      state.mapClassical (fun entry =>
-      let result := branchStoreRecord input body step entry.1
-      (result.1, (entry.2.1, (entry.2.2, result.2)))) := by
-  refine (execute_branch_mapClassical (environment := environment) input body
-    (fun value => preserveHiddenRecord (model := model) (step value)) ?_
-    Reference state).trans ?_
-  · intro value reference history _ current
-    exact (bodyEquation value reference current).trans
       (ExecutionState.executionState_mapClassical_congr _ rfl)
   · exact ExecutionState.executionState_mapClassical_congr _ rfl
 

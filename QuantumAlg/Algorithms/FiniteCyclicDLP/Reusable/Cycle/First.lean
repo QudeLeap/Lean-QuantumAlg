@@ -8,6 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Solves
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Distribution
+public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Protocol
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Resources
 import all QuantumAlg.Core.Execution.Restart.Sequence
@@ -18,6 +19,7 @@ import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.State.History
+import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 
 /-!
 # The first complete sample includes its actual physical preparation
@@ -77,7 +79,8 @@ preparation layer beyond the independent round depth.
   resources := {
     events := eventBudget P 1 expansion
     resident := (context P count).residentSpace
-    auxiliary := (context P count).auxiliarySpace }
+    auxiliary := (context P count).auxiliarySpace
+    codeSize := 1 + initialCodeSize P count + roundCodeSize P expansion }
   quantumTimeLimit := 1 + roundUnitDepth P expansion
 
 /-- The sole first-cycle implementation retains the actual first sample and all live entries. -/
@@ -212,6 +215,10 @@ public lemma reusableFirst_solves (P : KnownOrderProblem G) {count : Nat} (slot 
     intro _environment _witness _Reference _input _valid _initialized path _supported
     apply (Circuit.quantumTime_le_unitDepth _ _).trans
     exact reusableFirst_depth_le P slot expansion path
+  codeSize := by
+    change (code P slot expansion).size ≤ 1 + initialCodeSize P count + roundCodeSize P expansion
+    rw [code, Circuit.circuit_seq_size, initialCode_size]
+    exact Nat.add_le_add_left (round_size_le P slot expansion) _
 
 /-- The next cycle receives the same actual stored state, already reset by the first sample. -/
 public lemma reusableFirst_nextInput_initialized (P : KnownOrderProblem G) {count : Nat}

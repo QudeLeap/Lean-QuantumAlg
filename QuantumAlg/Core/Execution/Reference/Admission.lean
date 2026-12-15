@@ -33,7 +33,7 @@ lemma referenceFiberSum_bad_eq_zero {C : Type} [Fintype C]
     (fun record _ => if domain record then 0 else 1) (fun _ _ => 0)
     (by
       intro record positive basis
-      simp only [admitted record positive, if_true]) left right
+      simp only [admitted record positive, ite_true]) left right
   refine same.trans ?_
   simp only [referenceFiberSum, zero_mul, Finset.sum_const_zero]
 
@@ -49,7 +49,7 @@ lemma supported_of_reference_zero {C : Type} [Fintype C]
       (fun record (_ : R.Index) => if domain record then (0 : ℂ) else 1) := by
     funext entry basis
     by_cases good : domain entry <;> simp only [read, good, decide_true, decide_false,
-      Bool.true_eq_false, if_false, if_true]
+      Bool.true_eq_false, ite_false, ite_true]
   have empty : ((state.mapClassical read).block false).mass = 0 := by
     rw [mapClassical_block_mass_referenceFiberSum]
     simp only [weights, zero, Finset.sum_const_zero, Complex.zero_re]

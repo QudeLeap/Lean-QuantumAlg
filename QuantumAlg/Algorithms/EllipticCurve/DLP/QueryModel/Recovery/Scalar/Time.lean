@@ -16,6 +16,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Sch
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Protocol
+import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 
@@ -31,9 +32,19 @@ noncomputable section
 
 variable {p : Nat} {E : PrimeFieldShortWeierstrass p}
 
-private lemma unit_weight_card {model : ExecutionModel} (pool : ResourcePool model) :
-    ResourcePool.weightedCount (fun _ => 1) pool = pool.card := by
-  simp [ResourcePool.weightedCount, Multiset.map_const']
+/-- The complete chronological bound uses the actual count, including zero attempts. -/
+lemma code_wholeRunDepth_scalar (I : ECDLPInstance E)
+    (expansion : FiniteCyclicDLP.OrderExpansion I.subgroupOrder)
+    (nontrivial : 2 ≤ (problem I).order) (count : Nat)
+    (path : (code I expansion nontrivial count).Path) :
+    (code I expansion nontrivial count).depth (fun _ => 1) path ≤
+      Scalar.wholeRunEvents (fieldWidth E) (scalarWidth I) count := by
+  have depth := Circuit.depth_le_weightedCount_of_pool_le
+    (code I expansion nontrivial count) (fun _ => 1)
+    (eventBudget I expansion nontrivial count) path
+    (ecdlpRecovery_code_events_le I expansion nontrivial count path)
+  rw [ResourcePool.weightedCount_unit] at depth
+  exact depth.trans (whole_budget_events_scalar I expansion nontrivial count)
 
 /-- The separate chronological bound counts initialization, all actual rounds and final packing. -/
 public lemma calibrated_wholeRunDepth_scalar (I : ECDLPInstance E)
@@ -42,14 +53,8 @@ public lemma calibrated_wholeRunDepth_scalar (I : ECDLPInstance E)
     (path : (calibratedWholeAlgorithm I expansion nontrivial budget).run.code.Path) :
     (calibratedWholeAlgorithm I expansion nontrivial budget).run.code.depth
         (fun _ => 1) path ≤
-      Scalar.wholeRunEvents (fieldWidth E) (scalarWidth I) (retryCountForBudget I budget) := by
-  have depth := Circuit.depth_le_weightedCount_of_pool_le
-    (code I expansion nontrivial (retryCountForBudget I budget)) (fun _ => 1)
-    (eventBudget I expansion nontrivial (retryCountForBudget I budget)) path
-    (ecdlpRecovery_code_events_le I expansion nontrivial (retryCountForBudget I budget) path)
-  rw [unit_weight_card] at depth
-  exact depth.trans (whole_budget_events_scalar I expansion nontrivial
-    (retryCountForBudget I budget))
+      Scalar.wholeRunEvents (fieldWidth E) (scalarWidth I) (retryCountForBudget I budget) :=
+  code_wholeRunDepth_scalar I expansion nontrivial (retryCountForBudget I budget) path
 
 end
 

@@ -65,8 +65,8 @@ lemma rawSource_map (width length : Nat) (fits : length ≤ width + 3) (stage : 
       ArithmeticTemplate.source width stage index := by
   have full : index < width + 3 := lt_of_lt_of_le within fits
   cases stage <;>
-    simp only [rawSource, dif_pos within, ArithmeticTemplate.source,
-      ArithmeticTemplate.nativeWords, dif_pos full]
+    simp only [rawSource, dite_eq_left within, ArithmeticTemplate.source,
+      ArithmeticTemplate.nativeWords, dite_eq_left full]
   case preXor =>
     split_ifs <;> simp only [List.map_cons, List.map_nil, rawSum, map_sumGate]
   case descendingXor | ascendingXor =>

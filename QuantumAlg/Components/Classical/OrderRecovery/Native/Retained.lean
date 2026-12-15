@@ -12,6 +12,7 @@ import all QuantumAlg.Components.Classical.OrderRecovery.Native.Resources
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Space
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Trace.Bounds
+import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Retained native continued-fraction recovery
@@ -30,6 +31,16 @@ noncomputable section
 
 variable {model : ExecutionModel} [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
   {modulusWidth phaseBits : Nat}
+
+omit [BitWord.Selected model] in
+/-- A real retained allocation contributes no events before any following circuit. -/
+private lemma retainThen_resourcePool (key : StorageKey) (shape : CShape)
+    (fresh : key ∉ ctx.keys) {post : RuntimeCtx model.kind}
+    (body : Circuit model (ctx.addRetained key shape fresh) post)
+    (path : ((Circuit.retain ctx key shape fresh).seq body).Path) :
+    ((Circuit.retain ctx key shape fresh).seq body).resourcePool path =
+      body.resourcePool path.2 := by
+  simp only [Circuit.resourcePool, Circuit.eventTrace, List.nil_append]
 
 /-- Allocate the actual optional word and execute native recovery into that cell. -/
 def retainedCircuit (spec : ClassicalAlgorithms.OrderRecovery.Spec modulusWidth phaseBits)
@@ -50,7 +61,15 @@ lemma nativeRecovery_retained_pool_le
     (path : (retainedCircuit (model := model) spec input key fresh).Path) :
     (retainedCircuit (model := model) spec input key fresh).resourcePool path ≤
       eventEnvelope model modulusWidth phaseBits := by
-  exact nativeRecovery_into_pool_le spec _ _ _ path.2
+  exact (retainThen_resourcePool key (outputShape phaseBits) fresh
+    (into (model := model) spec
+      (.first (input.underRetained key (outputShape phaseBits) fresh))
+      (.second (input.underRetained key (outputShape phaseBits) fresh))
+      (CWriteRef.retainedHead ctx key (outputShape phaseBits) fresh)) path).trans_le
+    (nativeRecovery_into_pool_le spec
+      (.first (input.underRetained key (outputShape phaseBits) fresh))
+      (.second (input.underRetained key (outputShape phaseBits) fresh))
+      (CWriteRef.retainedHead ctx key (outputShape phaseBits) fresh) path.2)
 
 /-- The retained option and reused recovery workspace are counted in resident storage. -/
 lemma nativeRecovery_retained_resident_le
@@ -61,14 +80,20 @@ lemma nativeRecovery_retained_resident_le
     (retainedCircuit (model := model) spec input key fresh).peakResidentSpace path ≤
       (ctx.addRetained key (outputShape phaseBits) fresh).residentSpace +
         SpacePool.ofShape (.bits (extraClassicalBits modulusWidth phaseBits)) := by
-  apply Circuit.peakResidentSpace_le_of_visited
-  intro visited present
-  change visited ∈ [ctx, ctx.addRetained key (outputShape phaseBits) fresh] ++ _ at present
-  rcases List.mem_append.mp present with allocation | recovery
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at allocation
-    rcases allocation with rfl | rfl
-    all_goals intro axis; cases model <;> cases axis <;> simp [SpacePool.ofShape] <;> omega
-  · exact (nativeRecovery_into_visited_space_le spec _ _ _ path.2 visited recovery).1
+  apply (Circuit.peakResidentSpace_seq
+    (.retain ctx key (outputShape phaseBits) fresh)
+    (into (model := model) spec
+      (.first (input.underRetained key (outputShape phaseBits) fresh))
+      (.second (input.underRetained key (outputShape phaseBits) fresh))
+      (CWriteRef.retainedHead ctx key (outputShape phaseBits) fresh)) path).trans_le
+  refine SpacePool.max_le ?_ ?_
+  · rw [Circuit.peakResidentSpace_retain]
+    intro axis
+    exact Nat.le_add_right _ _
+  · exact nativeRecovery_into_resident_le spec
+      (.first (input.underRetained key (outputShape phaseBits) fresh))
+      (.second (input.underRetained key (outputShape phaseBits) fresh))
+      (CWriteRef.retainedHead ctx key (outputShape phaseBits) fresh) path.2
 
 /-- The actual result remains auxiliary storage after the temporary fields have been released. -/
 lemma nativeRecovery_retained_auxiliary_le
@@ -79,14 +104,20 @@ lemma nativeRecovery_retained_auxiliary_le
     (retainedCircuit (model := model) spec input key fresh).peakAuxiliarySpace path ≤
       (ctx.addRetained key (outputShape phaseBits) fresh).auxiliarySpace +
         SpacePool.ofShape (.bits (extraClassicalBits modulusWidth phaseBits)) := by
-  apply Circuit.peakAuxiliarySpace_le_of_visited
-  intro visited present
-  change visited ∈ [ctx, ctx.addRetained key (outputShape phaseBits) fresh] ++ _ at present
-  rcases List.mem_append.mp present with allocation | recovery
-  · simp only [List.mem_cons, List.not_mem_nil, or_false] at allocation
-    rcases allocation with rfl | rfl
-    all_goals intro axis; cases model <;> cases axis <;> simp [SpacePool.ofShape] <;> omega
-  · exact (nativeRecovery_into_visited_space_le spec _ _ _ path.2 visited recovery).2
+  apply (Circuit.peakAuxiliarySpace_seq
+    (.retain ctx key (outputShape phaseBits) fresh)
+    (into (model := model) spec
+      (.first (input.underRetained key (outputShape phaseBits) fresh))
+      (.second (input.underRetained key (outputShape phaseBits) fresh))
+      (CWriteRef.retainedHead ctx key (outputShape phaseBits) fresh)) path).trans_le
+  refine SpacePool.max_le ?_ ?_
+  · rw [Circuit.peakAuxiliarySpace_retain]
+    intro axis
+    exact Nat.le_add_right _ _
+  · exact nativeRecovery_into_auxiliary_le spec
+      (.first (input.underRetained key (outputShape phaseBits) fresh))
+      (.second (input.underRetained key (outputShape phaseBits) fresh))
+      (CWriteRef.retainedHead ctx key (outputShape phaseBits) fresh) path.2
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 

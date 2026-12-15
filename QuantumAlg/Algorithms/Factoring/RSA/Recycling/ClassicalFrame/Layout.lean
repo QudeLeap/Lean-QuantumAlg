@@ -8,8 +8,8 @@ module
 
 public import QuantumAlg.Algorithms.Factoring.RSA.Configuration
 
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
+import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Shape
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results.Laws
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs

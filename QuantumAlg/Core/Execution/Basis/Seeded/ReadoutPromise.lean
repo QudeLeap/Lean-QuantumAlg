@@ -69,7 +69,7 @@ lemma readout_pure_fullSelection (state : State ctx Reference History)
       intro reference _
       rw [BasisSeeded.readout_entry seed state seeded read outcome
         (selection.symm row) (selection.symm column) reference reference]
-      simp only [originalDifferent, false_and, if_false]
+      simp only [originalDifferent, false_and, ite_false]
 
 end
 

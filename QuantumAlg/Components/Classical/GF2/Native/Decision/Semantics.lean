@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Decision
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Core.Execution.Classical.Workspace.Record
 
 /-!
@@ -111,13 +111,15 @@ def decisionTestStep (reject : Bool) (left right : CWriteRef ctx (.unsignedWord 
     Store ctx × (decisionTest reject left right success flag).Path :=
   Circuit.sequenceStoreRecord
     (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success))
+    (.ifBit (.storage flag.toCStorageRef)
+      (decisionChoice (model := model) reject success (.bit true))
+      (decisionChoice (model := model) reject success (.bit false)))
     (BitWord.instructionStep (execution := model) (decisionEqualityOp left right flag))
-    (fun current =>
-      let value := current.read (.storage flag.toCStorageRef)
-      let actual := decisionChoiceStep reject success value current
-      (actual.1, ⟨value, actual.2⟩)) store
+    (Circuit.ifBitStoreRecord (.storage flag.toCStorageRef)
+      (decisionChoice (model := model) reject success (.bit true))
+      (decisionChoice (model := model) reject success (.bit false))
+      (decisionChoiceStep reject success (.bit true))
+      (decisionChoiceStep reject success (.bit false))) store
 
 /-- The actual written equality bit controls the complete state transformation. -/
 lemma gf2DecisionTest_execute (reject : Bool)
@@ -132,20 +134,43 @@ lemma gf2DecisionTest_execute (reject : Bool)
             (decisionTestStep reject left right success flag entry.1).2)))) :=
   Circuit.execute_sequenceStoreRecord (environment := environment) (model := model)
     (BitWord.instruction (execution := model) (decisionEqualityOp left right flag))
-    (.branch (.storage flag.toCStorageRef)
-      (decisionChoice (model := model) reject success))
+    (.ifBit (.storage flag.toCStorageRef)
+      (decisionChoice (model := model) reject success (.bit true))
+      (decisionChoice (model := model) reject success (.bit false)))
     (BitWord.instructionStep (execution := model) (decisionEqualityOp left right flag))
-    (fun current =>
-      let value := current.read (.storage flag.toCStorageRef)
-      let actual := decisionChoiceStep reject success value current
-      (actual.1, ⟨value, actual.2⟩))
+    (Circuit.ifBitStoreRecord (.storage flag.toCStorageRef)
+      (decisionChoice (model := model) reject success (.bit true))
+      (decisionChoice (model := model) reject success (.bit false))
+      (decisionChoiceStep reject success (.bit true))
+      (decisionChoiceStep reject success (.bit false)))
     (operation_execute (decisionEqualityOp left right flag))
-    (fun reference {_} _ current => Circuit.execute_branchStoreRecord
-      (environment := environment) (model := model)
-      (.storage flag.toCStorageRef) (decisionChoice (model := model) reject success)
-      (decisionChoiceStep reject success)
-      (decisionChoice_execute (model := model) reject success) reference current)
+    (fun reference {_} _ current => Circuit.execute_ifBitStoreRecord
+      (environment := environment) (model := model) (.storage flag.toCStorageRef)
+      (decisionChoice (model := model) reject success (.bit true))
+      (decisionChoice (model := model) reject success (.bit false))
+      (decisionChoiceStep reject success (.bit true))
+      (decisionChoiceStep reject success (.bit false))
+      (decisionChoice_execute (model := model) reject success (.bit true))
+      (decisionChoice_execute (model := model) reject success (.bit false)) reference current)
     Reference state
+
+/-- The two-arm record selects the same complete store using the newly written equality bit. -/
+lemma decisionTestStep_store (reject : Bool)
+    (left right : CWriteRef ctx (.unsignedWord width)) (success flag : CWriteRef ctx .bit)
+    (store : Store ctx) :
+    (decisionTestStep reject left right success flag store).1 =
+      (decisionChoiceStep reject success
+        ((store.applyOp (decisionEqualityOp left right flag)).read (.storage flag.toCStorageRef))
+        (store.applyOp (decisionEqualityOp left right flag))).1 := by
+  change (Circuit.ifBitStoreRecord _ _ _ _ _ _).1 = _
+  rw [Circuit.ifBitStoreRecord_store]
+  have selected (value : CShape.Value .bit) (current : Store ctx) :
+      (if value.toBool then (decisionChoiceStep reject success (.bit true) current).1
+        else (decisionChoiceStep reject success (.bit false) current).1) =
+        (decisionChoiceStep reject success value current).1 := by
+    cases value with
+    | bit value => cases value <;> rfl
+  exact selected _ _
 
 /-- The two original equalities consume the actual decrement and mask outputs in order. -/
 def uniqueFreeBodyStep (free zero work : CWriteRef ctx (.unsignedWord width))

@@ -44,7 +44,7 @@ private lemma toggleFlag_toffoli (layout : Layout encoding width) :
 lemma modularWord_zero_toffoli (layout : Layout encoding width) (wide : 2 ≤ width)
     (modulus : BitVec width) :
     wordToffoliCount (layout.modularWord wide modulus 0) = 0 := by
-  rw [modularWord, if_pos rfl]
+  rw [modularWord, ite_eq_left rfl]
   rfl
 
 /-- Exact source-native multiplicity of a nonzero canonical offset for an odd modulus. -/
@@ -58,7 +58,7 @@ lemma modularWord_toffoliCount (layout : Layout encoding width) (wide : 2 ≤ wi
     intro same
     have values := congrArg BitVec.toNat same
     omega
-  rw [modularWord, if_neg nonzero]
+  rw [modularWord, ite_eq_right nonzero]
   simp only [wordToffoliCount_append, nativeWord_toffoli]
   rw [comparisonGates_toffoli layout wide large _ thresholdNonzero,
     Measured.Layout.adderWord_toffoliCount layout.adderLayout wide large,

@@ -7,7 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Endpoint
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
+import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Bank
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
@@ -43,7 +44,8 @@ def sampledContext : RuntimeCtx .quantum :=
 include noQuantum in
 /-- The actual sampler preserves the empty quantum boundary used for the first allocation. -/
 lemma nativeBatch_sampled_noQuantum : (sampledContext base N).quantumWires = [] :=
-  (ShorStyle.Canonical.Sampler.Retained.samplerNative_quantumWires base N).trans noQuantum
+  (show (sampledContext base N).quantumWires = base.quantumWires from rfl).trans
+    noQuantum
 
 /-- The single actual owned bank is added after sampling, with the source widths unchanged. -/
 def bankContext : RuntimeCtx .quantum :=

@@ -6,34 +6,29 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
+public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Endpoint
 public import QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
-import all QuantumAlg.Core.Base.Accounting.Space
+import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Endpoint
 
-/-!
-# Independent native exact-dyadic space coordinates
-
-The source sampler retains each measured bit and its packed word. The real
-decoder adds one unsigned word of the same width. The original phase and
-target systems remain live and all storage is freshly allocated.
--/
+/-! # Independent resource coordinates of the original exact-grid operation -/
 
 namespace QuantumAlg.OrderFinding.Exact.NativeEndpoint
-
 noncomputable section
 
-/-- Complete resident classical storage has exactly three phase-width words. -/
-public lemma exactOrderFinding_problem_resident_classical (N x t width : Nat) :
-    (problem N x t width).resources.resident .classicalBits = 3 * t := by
-  simp [problem, spaceBudget, Sampling.Native.spaceBudget, SpacePool.ofShape]
-  omega
+/-- The literal allowances hold for the same exact-grid algorithm and measured output. -/
+public lemma algorithm_solves (N x t width : Nat) :
+    Algorithm.Solves (algorithm t width) (problem N x t width) :=
+  complete_correct N x t width
 
-/-- The empty input makes every retained classical bit auxiliary. -/
+/-- Resident space includes all three phase words and the two actual borrowed inputs. -/
+public lemma exactOrderFinding_problem_resident_classical (N x t width : Nat) :
+    (problem N x t width).resources.resident .classicalBits = 3 * t + 2 * width + 1 := by
+  simp [problem, SpacePool.ofCounts]
+
+/-- Only the three retained phase-width words contribute to auxiliary classical storage. -/
 public lemma exactOrderFinding_problem_auxiliary_classical (N x t width : Nat) :
     (problem N x t width).resources.auxiliary .classicalBits = 3 * t := by
-  simp [problem, spaceBudget, Sampling.Native.spaceBudget, SpacePool.ofShape]
-  omega
+  simp [problem, SpacePool.ofCounts]
 
 /-- Resident and auxiliary quantum counts agree on every physical dimension. -/
 public lemma exactOrderFinding_problem_quantum_systems (N x t width : Nat) (dimension : ℕ+) :
@@ -41,8 +36,7 @@ public lemma exactOrderFinding_problem_quantum_systems (N x t width : Nat) (dime
       (if (2 : ℕ+) = dimension then t + width else 0) ∧
     (problem N x t width).resources.auxiliary (.quantumSystems dimension) =
       (if (2 : ℕ+) = dimension then t + width else 0) := by
-  constructor <;>
-    simp [problem, spaceBudget, Sampling.Native.spaceBudget, SpacePool.ofShape]
+  simp [problem, SpacePool.ofCounts]
 
 end
 

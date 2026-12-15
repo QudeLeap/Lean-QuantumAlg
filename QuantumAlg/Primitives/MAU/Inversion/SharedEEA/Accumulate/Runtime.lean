@@ -61,7 +61,7 @@ lemma accumulateRuntime_trivial_ket (modulus : Nat) (trivial : ¬1 < modulus)
         ((QubitLayout.canonical
           (PayloadPreparation.frameEncoding modulus.size (modulus.size + 1)).width).basisEquiv.symm
           (PayloadAssembly.basisEquiv modulus.size (modulus.size + 1) basis)) := by
-    rw [nativeProgram, dif_neg trivial]
+    rw [nativeProgram, dite_eq_right trivial]
     change (1 : UnitaryOperator (PayloadRuntimeFrame.source modulus.size
       (modulus.size + 1)).register).apply _ = _
     exact UnitaryOperator.one_apply _
@@ -158,7 +158,7 @@ private lemma nativeProgram_prepared (modulus : Nat) (nontrivial : 1 < modulus)
                 outputOld modulus (by omega) old)))) := by
   have positive := AccumulateSpecification.accumulateSpecification_positive modulus nontrivial
     (inputBasisEquiv modulus.size old) allowed
-  rw [nativeProgram, dif_pos nontrivial, accumulatePayload_prepared_initial,
+  rw [nativeProgram, dite_eq_left nontrivial, accumulatePayload_prepared_initial,
     accumulatePayload_prepared_initial]
   simp only [outputOld, Equiv.apply_symm_apply]
   exact extendedProgram_initial modulus nontrivial (inputBasisEquiv modulus.size old).1

@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 public import QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Algebra.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Basic
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Algebra.Group
 
@@ -30,13 +30,13 @@ lemma realQuaternion_mul (p q : ExactQuaternion) :
     realQuaternion (p * q) = realQuaternion p * realQuaternion q := by
   apply QuaternionAlgebra.ext
   · rw [Quaternion.re_mul (a := realQuaternion p) (b := realQuaternion q)]
-    simp [realQuaternion, Quaternion.re_mul, map_sub, map_mul]
+    simp [realQuaternion, map_mul, sub_eq_add_neg]
   · rw [Quaternion.imI_mul (a := realQuaternion p) (b := realQuaternion q)]
-    simp [realQuaternion, Quaternion.imI_mul, map_add, map_sub, map_mul]
+    simp [realQuaternion, map_add, map_mul, sub_eq_add_neg]
   · rw [Quaternion.imJ_mul (a := realQuaternion p) (b := realQuaternion q)]
-    simp [realQuaternion, Quaternion.imJ_mul, map_add, map_sub, map_mul]
+    simp [realQuaternion, map_add, map_mul, sub_eq_add_neg]
   · rw [Quaternion.imK_mul (a := realQuaternion p) (b := realQuaternion q)]
-    simp [realQuaternion, Quaternion.imK_mul, map_add, map_sub, map_mul]
+    simp [realQuaternion, map_add, map_mul, sub_eq_add_neg]
 
 lemma realQuaternion_normSq (q : ExactQuaternion) :
     Quaternion.normSq (realQuaternion q) = sqrtTwoEval (Quaternion.normSq q) := by
@@ -54,8 +54,7 @@ lemma quaternionMatrix_mul (p q : Quaternion ℝ) :
     quaternionMatrix (p * q) = quaternionMatrix p * quaternionMatrix q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [quaternionMatrix, Quaternion.re_mul, Quaternion.imI_mul,
-      Quaternion.imJ_mul, Quaternion.imK_mul] <;> ring_nf <;>
+    simp [quaternionMatrix] <;> ring_nf <;>
       simp [Complex.I_sq] <;> ring
 
 lemma quaternionMatrix_det (q : Quaternion ℝ) :

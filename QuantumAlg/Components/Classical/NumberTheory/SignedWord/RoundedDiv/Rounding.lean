@@ -88,7 +88,7 @@ lemma rounding_callerFrame (refs : BodyRefs ctx width) (store : Store ctx)
   unfold roundingStep
   dsimp only [BitWord.instructionStep]
   rw [Store.read_applyOp_of_not_mem_storageKeys _ _ _ avoidsDenominator,
-    correction_frame _ _ _ _ avoidsNumerator,
+    selectCorrectionStep_store, correction_frame _ _ _ _ avoidsNumerator,
     Store.read_applyOp_of_not_mem_storageKeys _ _ _ avoidsNumerator]
 
 /-- Actual prepared operands become precisely the positive or negative nearest-division formula. -/
@@ -108,8 +108,10 @@ lemma rounding_values (refs : BodyRefs ctx width) (separation : Separation refs)
       (((roundingStep (model := model) refs store).1).read (writeInput refs.negative)).toBool =
         negative := by
   let added := store.applyOp (addDenominatorOp refs)
-  let corrected := (correctionStep (model := model) refs (added.read (writeInput refs.negative))
-    added).1
+  let corrected := (selectCorrectionStep (model := model) refs added).1
+  have correctedStore : corrected =
+      (correctionStep (model := model) refs (added.read (writeInput refs.negative)) added).1 :=
+    selectCorrectionStep_store refs added
   have sumValue : (added.read (writeInput refs.wideNumerator)).toNat =
       2 * magnitude + denominator := by
     rw [add_read refs store (by rw [numeratorValue, denominatorValue]; exact dividendFits)]
@@ -124,15 +126,16 @@ lemma rounding_values (refs : BodyRefs ctx width) (separation : Separation refs)
     exact signValue
   have correctedValue : (corrected.read (writeInput refs.wideNumerator)).toNat =
       (if negative then 2 * magnitude + denominator - 1 else 2 * magnitude + denominator) := by
-    rw [correction_value refs _ added (by rw [sumValue]; omega), signAdded, sumValue]
+    rw [correctedStore,
+      correction_value refs _ added (by rw [sumValue]; omega), signAdded, sumValue]
   have denominatorCorrected : (corrected.read (writeInput refs.wideDenominator)).toNat =
       denominator := by
-    rw [correction_frame refs _ added (writeInput refs.wideDenominator)
+    rw [correctedStore, correction_frame refs _ added (writeInput refs.wideDenominator)
       (by simpa only [writeInput, CInputRef.storageKeys, List.mem_singleton] using
         separation.wideNumeratorNeWideDenominator), denominatorAdded]
     exact denominatorValue
   have signCorrected : (corrected.read (writeInput refs.negative)).toBool = negative := by
-    rw [correction_frame refs _ added (writeInput refs.negative)
+    rw [correctedStore, correction_frame refs _ added (writeInput refs.negative)
       (by simpa only [writeInput, CInputRef.storageKeys, List.mem_singleton] using
         Ne.symm separation.negativeNeWideNumerator)]
     exact signAdded

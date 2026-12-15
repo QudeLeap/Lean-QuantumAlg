@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Layout
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
+import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Actual stored-bit first-success control flow
@@ -35,107 +36,78 @@ def acceptedOp (eligible : CInputRef ctx .bit) (refs : Refs ctx width) :
 variable {model : ExecutionModel} {environment : model.Environment}
   [BitWord.Selected model] {ctx : RuntimeCtx model.kind}
 
-/-- The actual candidate-eligibility arm either writes both persistent outputs or does nothing. -/
-def eligibleArm (eligible : CInputRef ctx .bit)
+/-- Copy the eligible candidate and latch in their original order. -/
+def copyBody (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width) :
-    CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .id ctx
-  | .bit true => .seq (BitWord.instruction (execution := model) (selectedOp candidate refs))
-      (BitWord.instruction (execution := model) (acceptedOp eligible refs))
+    Circuit model ctx ctx :=
+  .seq (BitWord.instruction (execution := model) (selectedOp candidate refs))
+    (BitWord.instruction (execution := model) (acceptedOp eligible refs))
 
-/-- The chosen eligibility arm's actual chronological store updates and instruction paths. -/
-def eligibleArmStep (eligible : CInputRef ctx .bit)
+/-- The two original instructions supply the complete chronological store and path. -/
+def copyStep (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (eligibleArm (model := model) eligible candidate refs value).Path :=
-  match value with
-  | .bit false => (store, ())
-  | .bit true =>
-      let first := BitWord.instructionStep (execution := model) (selectedOp candidate refs) store
-      let second := BitWord.instructionStep (execution := model) (acceptedOp eligible refs) first.1
-      (second.1, (first.2, second.2))
+    (store : Store ctx) : Store ctx × (copyBody (model := model) eligible candidate refs).Path :=
+  let first := BitWord.instructionStep (execution := model) (selectedOp candidate refs) store
+  let second := BitWord.instructionStep (execution := model) (acceptedOp eligible refs) first.1
+  (second.1, (first.2, second.2))
 
-/-- Only a still-unaccepted result permits reading and acting on the actual candidate predicate. -/
+/-- Only the real eligibility cell can select the two writes. -/
 def pendingArm (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width) :
-    CShape.Value .bit → Circuit model ctx ctx
-  | .bit false => .branch eligible (eligibleArm (model := model) eligible candidate refs)
-  | .bit true => .id ctx
+    Circuit model ctx ctx :=
+  .ifBit eligible (copyBody (model := model) eligible candidate refs) (.id ctx)
 
-/-- The pending arm follows the real eligibility cell; an accepted result keeps its entire store. -/
+/-- The pending arm records the whole selected child without changing other Store fields. -/
 def pendingArmStep (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (store : Store ctx) :
-    Store ctx × (pendingArm (model := model) eligible candidate refs value).Path :=
-  match value with
-  | .bit false =>
-      let chosen := eligibleArmStep (model := model) eligible candidate refs (store.read eligible)
-        store
-      (chosen.1, ⟨store.read eligible, chosen.2⟩)
-  | .bit true => (store, ())
+    (store : Store ctx) : Store ctx × (pendingArm (model := model) eligible candidate refs).Path :=
+  Circuit.ifBitStoreRecord eligible (copyBody (model := model) eligible candidate refs)
+    (.id ctx) (copyStep (model := model) eligible candidate refs) (fun before => (before, ())) store
 
 /-- Read the real accepted latch before deciding whether any candidate write is still allowed. -/
 def into (eligible : CInputRef ctx .bit) (candidate : CInputRef ctx (.unsignedWord width))
     (refs : Refs ctx width) : Circuit model ctx ctx :=
-  .branch (writeInput refs.accepted) (pendingArm (model := model) eligible candidate refs)
+  .ifBit (writeInput refs.accepted) (.id ctx) (pendingArm (model := model) eligible candidate refs)
 
-/-- The complete actual store result and both actually selected branch histories. -/
+/-- The complete actual store result and both actually selected child paths. -/
 def step (eligible : CInputRef ctx .bit) (candidate : CInputRef ctx (.unsignedWord width))
     (refs : Refs ctx width) (store : Store ctx) : Store ctx × (into (model := model) eligible
       candidate refs).Path :=
-  let chosen := pendingArmStep (model := model) eligible candidate refs (store.read (writeInput
-    refs.accepted)) store
-  (chosen.1, ⟨store.read (writeInput refs.accepted), chosen.2⟩)
+  Circuit.ifBitStoreRecord (writeInput refs.accepted) (.id ctx)
+    (pendingArm (model := model) eligible candidate refs)
+    (fun before => (before, ())) (pendingArmStep (model := model) eligible candidate refs) store
 
-/-- The actual eligibility arm preserves complete incoming quantum-reference blocks. -/
-lemma eligibleArm_execute (eligible : CInputRef ctx .bit)
+private lemma copyBody_execute (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (Reference : Register) {History : Type} [Fintype History]
+    (Reference : Register) {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
-    (eligibleArm (model := model) eligible candidate refs value).execute
-      environment Reference state =
+    (copyBody (model := model) eligible candidate refs).execute environment Reference state =
       state.mapClassical (fun entry =>
-        let actual := eligibleArmStep (model := model) eligible candidate refs value entry.1
+        let actual := copyStep (model := model) eligible candidate refs entry.1
         (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · exact (Circuit.execute_id_mapClassical
-        (environment := environment) Reference state).trans (by
-          exact ExecutionState.executionState_mapClassical_congr _ rfl)
-      · simp only [eligibleArm, eligibleArmStep, Circuit.execute_seq,
-          BitWord.bitWord_instruction_execute, State.mapHistory,
-          ExecutionState.executionState_mapClassical_comp, Function.comp_def]
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
+  simp only [copyBody, copyStep, Circuit.execute_seq,
+    BitWord.bitWord_instruction_execute, State.mapHistory,
+    ExecutionState.executionState_mapClassical_comp, Function.comp_def]
+  exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-/-- Actual pending selection reads the existing eligibility cell without computing a scratch
-flag. -/
-lemma pendingArm_execute (eligible : CInputRef ctx .bit)
+private lemma pendingArm_execute (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
-    (value : CShape.Value .bit) (Reference : Register) {History : Type} [Fintype History]
+    (Reference : Register) {History : Type} [Fintype History]
     (state : State ctx Reference (model.HiddenState × History)) :
-    (pendingArm (model := model) eligible candidate refs value).execute
-      environment Reference state =
+    (pendingArm (model := model) eligible candidate refs).execute environment Reference state =
       state.mapClassical (fun entry =>
-        let actual := pendingArmStep (model := model) eligible candidate refs value entry.1
-        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  cases value with
-  | bit value =>
-      cases value
-      · refine (Circuit.execute_branch_mapClassical (environment := environment) eligible
-          (eligibleArm (model := model) eligible candidate refs)
-          (fun value before =>
-            let actual := eligibleArmStep (model := model) eligible candidate refs value before.1
-            ((actual.1, before.2), actual.2))
-          (fun value reference history _ state =>
-            eligibleArm_execute eligible candidate refs value reference state)
-          Reference state).trans ?_
-        exact ExecutionState.executionState_mapClassical_congr _ rfl
-      · exact (Circuit.execute_id_mapClassical
-        (environment := environment) Reference state).trans (by
-          exact ExecutionState.executionState_mapClassical_congr _ rfl)
+        let actual := pendingArmStep (model := model) eligible candidate refs entry.1
+        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) :=
+  Circuit.execute_ifBitStoreRecord eligible (copyBody (model := model) eligible candidate refs)
+    (.id ctx) environment (copyStep (model := model) eligible candidate refs)
+    (fun before => (before, ()))
+    (fun reference {_} _ current => copyBody_execute eligible candidate refs reference current)
+    (fun reference {_} _ current => by
+      have idle := Circuit.execute_id_mapClassical (environment := environment)
+        (allowAllocation := true) reference current
+      exact idle.trans (ExecutionState.executionState_mapClassical_congr _ rfl)) Reference state
 
-/-- The full actual first-success interpreter uses precisely the two existing stored predicates. -/
+/-- Execution retains the full store, service state, reference and history of each real arm. -/
 lemma into_execute (eligible : CInputRef ctx .bit)
     (candidate : CInputRef ctx (.unsignedWord width)) (refs : Refs ctx width)
     (Reference : Register)
@@ -144,17 +116,16 @@ lemma into_execute (eligible : CInputRef ctx .bit)
       environment Reference state = state.mapClassical
       (fun entry =>
         let actual := step (model := model) eligible candidate refs entry.1
-        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) := by
-  refine (Circuit.execute_branch_mapClassical
-    (environment := environment) (writeInput refs.accepted)
-    (pendingArm (model := model) eligible candidate refs)
-    (fun value before =>
-      let actual := pendingArmStep (model := model) eligible candidate refs value before.1
-      ((actual.1, before.2), actual.2))
-    (fun value reference history _ state =>
-      pendingArm_execute eligible candidate refs value reference state)
-    Reference state).trans ?_
-  exact ExecutionState.executionState_mapClassical_congr _ rfl
+        (actual.1, (entry.2.1, (entry.2.2, actual.2)))) :=
+  Circuit.execute_ifBitStoreRecord (writeInput refs.accepted) (.id ctx)
+    (pendingArm (model := model) eligible candidate refs) environment (fun before => (before, ()))
+    (pendingArmStep (model := model) eligible candidate refs)
+    (fun reference {_} _ current => by
+      have idle := Circuit.execute_id_mapClassical (environment := environment)
+        (allowAllocation := true) reference current
+      exact idle.trans (ExecutionState.executionState_mapClassical_congr _ rfl))
+    (fun reference {_} _ current => pendingArm_execute eligible candidate refs reference current)
+    Reference state
 
 end
 
