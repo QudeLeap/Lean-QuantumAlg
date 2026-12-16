@@ -5,19 +5,62 @@ on:
     branches: ["main"]
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  LAKE_ARTIFACT_CACHE: "false"
+
 jobs:
-  build:
-    name: build
+  plan:
     # Selected release pushes are verified by Release CI after the draft is ready.
     if: ${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Release ') }}
     runs-on: ubuntu-latest
-    env:
-      LAKE_ARTIFACT_CACHE: "false"
+    outputs:
+      cold: ${{ steps.lookup.outputs.cache-matched-key == '' }}
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Set up Lean and Mathlib cache
+      - name: Set up the pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+
+      - &identify
+        name: Identify compatible owner cache
+        id: owner-cache-key
+        run: python3 .github/build-cache.py ci-key --root . >> "$GITHUB_OUTPUT"
+
+      - name: Check for a compatible build without downloading it
+        id: lookup
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/quantumalg-owner-cache
+          key: ${{ steps.owner-cache-key.outputs.key }}
+          restore-keys: ${{ steps.owner-cache-key.outputs.restore_prefix }}
+          lookup-only: true
+
+  parts:
+    needs: plan
+    if: needs.plan.outputs.cold == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [base, factoring, curve, query]
+    steps:
+      - *checkout
+      - &setup
+        name: Set up Lean and Mathlib cache
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
@@ -27,14 +70,72 @@ jobs:
           test: false
           lint: false
 
-      - name: Identify compatible owner cache
-        id: owner-cache-key
-        run: python3 .github/build-cache.py ci-key --root . >> "$GITHUB_OUTPUT"
+      - name: Build the selected modules and their imports
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import runpy
+
+          def part_of(name):
+              # Leave the aggregate roots and the last curve consumers to the full build.
+              if name in ("QuantumAlg", "QuantumAlg.Algorithms") or name.startswith(
+                  "QuantumAlg.Algorithms.EllipticCurve"
+              ):
+                  return None
+              if name.startswith("QuantumAlg.Primitives.EllipticCurve"):
+                  if ".Point.Window.Query." in name:
+                      return "query"
+                  if ".Point.Window.Sampling." in name:
+                      return None
+                  return "curve"
+              if name.startswith(("QuantumAlg.Algorithms.Factoring", "QuantumAlg.Primitives.MAU",
+                                  "QuantumAlg.Primitives.ShortDLP")):
+                  return "factoring"
+              return "base"
+
+          root = Path.cwd()
+          cache = runpy.run_path(".github/build-cache.py")
+          identity, sources = cache["source_identity"](root)
+          part = os.environ["PART"]
+          selected = [s for s, name in zip(sources, cache["modules_of"](sources))
+                      if part_of(name) == part]
+          if not selected:
+              raise SystemExit(f"Empty module group: {part}")
+          print(f"Building {len(selected)} modules for {part} at {identity['source_sha']}", flush=True)
+          cache["run"](["lake", "build", "--wfail", *cache["modules_of"](selected)], root)
+          # Imports may overlap. Only transfer this group's own traced outputs.
+          cache["stage_outputs"](root, selected, root / ".lake/parts" / part, include_hashes=True)
+          PY
+          du -sh .lake/build ".lake/parts/$PART"
+          df -h .
+
+      - name: Save temporary products for this run
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/parts/${{ matrix.part }}
+          key: quantumalg-part-${{ github.run_id }}-${{ matrix.part }}
+
+  build:
+    name: build
+    needs: [plan, parts]
+    if: >-
+      needs.plan.result == 'success' && !cancelled() &&
+      (needs.plan.outputs.cold == 'false' || needs.parts.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *setup
+      - *identify
 
       - name: Restore owner cache
         id: owner-cache
+        if: needs.plan.outputs.cold == 'false'
         uses: actions/cache/restore@v4
         with:
+          fail-on-cache-miss: true
           path: ${{ runner.temp }}/quantumalg-owner-cache
           key: ${{ steps.owner-cache-key.outputs.key }}
           restore-keys: ${{ steps.owner-cache-key.outputs.restore_prefix }}
@@ -44,6 +145,67 @@ jobs:
         run: >-
           python3 .github/build-cache.py ci-restore --root .
           --directory "$RUNNER_TEMP/quantumalg-owner-cache"
+
+      - name: Restore base products for this run
+        if: needs.parts.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/base
+          key: quantumalg-part-${{ github.run_id }}-base
+          fail-on-cache-miss: true
+
+      - name: Restore factoring products for this run
+        if: needs.parts.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/factoring
+          key: quantumalg-part-${{ github.run_id }}-factoring
+          fail-on-cache-miss: true
+
+      - name: Restore curve products for this run
+        if: needs.parts.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/curve
+          key: quantumalg-part-${{ github.run_id }}-curve
+          fail-on-cache-miss: true
+
+      - name: Restore query products for this run
+        if: needs.parts.result == 'success'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/query
+          key: quantumalg-part-${{ github.run_id }}-query
+          fail-on-cache-miss: true
+
+      - name: Assemble disjoint module products
+        if: needs.parts.result == 'success'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import runpy
+
+          root = Path.cwd()
+          cache = runpy.run_path(".github/build-cache.py")
+          _, sources = cache["source_identity"](root)
+          allowed = cache["allowed_members"](sources, include_hashes=True)
+          for part in (root / ".lake/parts").iterdir():
+              if part.is_symlink() or not part.is_dir():
+                  raise SystemExit(f"Unexpected module directory: {part}")
+              for source in part.rglob("*"):
+                  if source.is_symlink():
+                      raise SystemExit(f"Linked module product: {source}")
+                  if source.is_dir():
+                      continue
+                  name = source.relative_to(part).as_posix()
+                  target = root / ".lake/build" / name
+                  if name not in allowed or target.exists() or target.is_symlink():
+                      raise SystemExit(f"Unexpected or duplicate module product: {name}")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  source.rename(target)
+          PY
+          du -sh .lake/build
+          df -h .
 
       - name: Build all library modules with warnings as errors
         run: python3 .github/build-cache.py build --root .
