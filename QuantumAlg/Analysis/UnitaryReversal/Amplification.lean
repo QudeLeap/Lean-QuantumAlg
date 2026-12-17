@@ -33,15 +33,11 @@ variable {d : ℕ}
 
 local notation "k₀" => (NormalizedVector.ket (R := Qubits 1) 0)
 
-
 local notation "Z[" d "]" => (clockMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "X[" d "]" => (shiftMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "FT[" d "]" => (quditFT d : Matrix (Fin d) (Fin d) ℂ)
 
-
-
 /-- The QURA rotation angle `θ_d = arcsin(1/d)`. -/
-@[nolint unusedArguments]
 def quraAngle (_hd : 1 ≤ d) : ℝ := Real.arcsin (1 / (d : ℝ))
 
 /-- The main-construction round count `k = max(0, ⌊π/(2·θ_d)⌋ − 1)`. -/
@@ -248,8 +244,6 @@ lemma encoder_conjTranspose_lambda0_entry [NeZero d] (U : Matrix (Fin d) (Fin d)
             intro k hk
             ring]
 
--- Declaration-scoped exception: simp normalizes conjugation in h0 before exact h0.
-set_option linter.flexible false in
 /-- The conjugate of `dual_sum_entry`: `Σ_{j,k} ω^{rj+tk}·block† m s = d·block' m s`. -/
 lemma dual_sum_entry_star [NeZero d] (hd : d ≠ 0) (U : Matrix (Fin d) (Fin d) ℂ)
     (r t m s : Fin d) :
@@ -259,9 +253,8 @@ lemma dual_sum_entry_star [NeZero d] (hd : d ≠ 0) (U : Matrix (Fin d) (Fin d) 
           (Z[d])⁻¹ ^ j.val * X[d] ^ k.val).conjTranspose) m s) =
       (d : ℂ) * ((X[d])⁻¹ ^ r.val * (Z[d])⁻¹ ^ t.val * U *
         (X[d])⁻¹ ^ r.val * Z[d] ^ t.val) m s := by
-  have h0 := congrArg star (dual_sum_entry hd U r t s m)
-  simp [star_pow, star_inv₀, star_clockRoot hd, Matrix.conjTranspose_apply] at h0
-  exact h0
+  simpa [star_pow, star_inv₀, star_clockRoot hd, Matrix.conjTranspose_apply] using
+    congrArg star (dual_sum_entry hd U r t s m)
 
 /-- `D(U)·(|++⟩⊗I) = E(U)†·Λ₀` (paper `cor:O1`, second duality). -/
 lemma quraDecoder_mul_plus [NeZero d] (hd : d ≠ 0) (U : Matrix (Fin d) (Fin d) ℂ) :
@@ -535,7 +528,6 @@ lemma quraAmplifier_mul_ket0_psiPerp [NeZero d] (hd : 2 ≤ d)
 /-! ## Arc-length rotation (Eq. A.8) -/
 
 /-- The QURA rotation angle `θ_d = arcsin(1/d)`, as a complex number. -/
-@[nolint unusedArguments]
 def quraTheta (_hd : 1 ≤ d) : ℂ := (Real.arcsin (1 / (d : ℝ)) : ℂ)
 
 /-- `sin θ_d = 1/d` (Lemma S3 coefficient). -/

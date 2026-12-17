@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Resources.Restoration
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Resources
 
 /-!
 # Exact measurements and supplied-system reuse of actual unlookup

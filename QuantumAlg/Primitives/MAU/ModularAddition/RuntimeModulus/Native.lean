@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Comparison
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.ExternalWord
 import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-!
 # Padded quantum-register modulus addition

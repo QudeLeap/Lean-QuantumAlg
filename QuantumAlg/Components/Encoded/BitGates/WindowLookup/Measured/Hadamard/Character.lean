@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard.Projection
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Mask.Value
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Common physical H amplitude and its retained measured character

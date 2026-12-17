@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Distribution
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Recovery of the complete native batch distribution

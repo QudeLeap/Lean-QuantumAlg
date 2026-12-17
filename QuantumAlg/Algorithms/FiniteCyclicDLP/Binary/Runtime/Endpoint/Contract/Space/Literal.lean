@@ -7,17 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Space
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Space
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Space.Literal
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Samples
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Input
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Geometry
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Integer
-import all QuantumAlg.Components.Classical.Oracle.FiniteGroup
-import all QuantumAlg.Core.Execution.Classical.Retained.Cells
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-! # Two-axis literal allowances for the actual complete borrowed-input DLP run -/
 

@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.OrderFinding.Oracle
+public import QuantumAlg.Components.Oracle.ModExp
 public import QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-! # Independent exact-grid acceptance and the original source witness -/

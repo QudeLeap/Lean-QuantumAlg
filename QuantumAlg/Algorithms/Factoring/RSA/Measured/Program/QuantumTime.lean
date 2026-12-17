@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 
 /-!
 # Actual quantum-time upper bound from the independent native event allowance
@@ -21,7 +20,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution EkeraHastadStyle.Canonical
 

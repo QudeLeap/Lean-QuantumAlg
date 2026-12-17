@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.Algebra
 import all QuantumAlg.Analysis.QNN.Interface.RagoneInterface
-import all QuantumAlg.Analysis.QNN.Interface.SchurGeneric
 import all QuantumAlg.Analysis.QNN.Algebras.Orthogonal.Schur
 
 /-!
@@ -105,7 +104,7 @@ lemma triB_ortho (i j : Fin 3) : hsInner (T.triB i) (T.triB j) = if i = j then 1
 /-! #### `span{triB} = triangle DLA` -/
 
 /-- The three-element Pauli set of a triangle. -/
-def triSet : Set (Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) :=
+noncomputable def triSet : Set (Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) :=
   {pauliMat (T.t 0), pauliMat (T.t 1), pauliMat (T.t 2)}
 
 lemma pauliMat_mem_triSet (i : Fin 3) : pauliMat (T.t i) ∈ T.triSet := by
@@ -140,7 +139,7 @@ lemma tri_lie_mem_span ⦃x y : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ⦄
   | smul r a _ ha => rw [smul_lie]; exact Submodule.smul_mem _ _ ha
 
 /-- `span ℂ (triSet)` as a Lie subalgebra of `gl(2ᵐ)`. -/
-def triLie : LieSubalgebra ℂ (Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) where
+noncomputable def triLie : LieSubalgebra ℂ (Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) where
   toSubmodule := Submodule.span ℂ T.triSet
   lie_mem' := fun hx hy => T.tri_lie_mem_span hx hy
 

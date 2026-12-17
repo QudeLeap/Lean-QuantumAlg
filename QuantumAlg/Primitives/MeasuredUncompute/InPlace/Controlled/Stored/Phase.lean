@@ -13,7 +13,6 @@ import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.Frame.Controlled
 
 /-! # Read the original measured result through fixed controlled phase arms -/
 

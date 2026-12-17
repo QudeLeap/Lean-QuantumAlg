@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Support
-import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.MarginalLaws
 

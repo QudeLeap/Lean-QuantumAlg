@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Square.Size
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Accumulate.Size
 
 /-! # A width-dependent bound for the placed negative-square child -/
 

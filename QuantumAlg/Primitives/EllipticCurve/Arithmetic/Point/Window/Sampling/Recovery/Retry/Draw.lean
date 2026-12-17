@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Preparation.Distribution
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Probability
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word
-import all QuantumAlg.Util.PMF
 
 /-! # Exact fresh paid draw on each retained branch of a reused window bank -/
 

@@ -9,12 +9,9 @@ module
 import all QuantumAlg.Components.Gates.ClassicalMask.WordPair
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Fields
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Fields.Blank
 import all QuantumAlg.Core.Base.State.Density.BasisSupport
-import all QuantumAlg.Core.Execution.Reference.Unitary
 
 /-!
 # Complete correlated support after low-coordinate paid loading

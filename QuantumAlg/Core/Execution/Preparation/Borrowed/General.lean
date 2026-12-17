@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.Coordinates
-import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Fresh preparation preserves the complete borrowed CQ-reference state

@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Preparation.Seed
 

@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Oracle.UnitarySource.Model
 public import QuantumAlg.Components.Oracle.BlockEncoding
 import all QuantumAlg.Components.Oracle.UnitarySource.Model
 import all QuantumAlg.Components.Oracle.BlockEncoding
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Fixed LCU preparation and SELECT access

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Values
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Initialization
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
 import Mathlib.Data.Fin.Rev
 
 /-!

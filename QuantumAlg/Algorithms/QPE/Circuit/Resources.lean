@@ -6,14 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.QPE.Circuit
-import all QuantumAlg.Algorithms.QPE.Circuit
-import all QuantumAlg.Algorithms.QPE.Query.Ladder
-import all QuantumAlg.Algorithms.QPE.Readout
-import all QuantumAlg.Components.Gates.Hadamard.Layer
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
+public import QuantumAlg.Primitives.QPE.Circuit
+import all QuantumAlg.Primitives.QPE.Circuit
 
 /-!
 # Literal native event counts of the three-stage QPE word

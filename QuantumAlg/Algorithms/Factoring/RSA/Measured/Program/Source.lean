@@ -7,23 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Scope.Semantics
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Store
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Context
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Random.Observation
-import all QuantumAlg.Core.Execution.Measurement.Fibers
-import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record
 import all QuantumAlg.Core.Execution.Basis.Seeded.Admission
-import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 
 /-!
 # Actual uniform sources on the preallocated RSA frame
@@ -39,7 +25,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines
 open EkeraHastadStyle.Canonical

@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Recovery.Stage
 import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native.Distribution
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Execution
 import all QuantumAlg.Core.Execution.MappedTail
-import all QuantumAlg.Core.Execution.Probability
 
 /-!
 # Actual recovery as a deterministic tail of the source sample

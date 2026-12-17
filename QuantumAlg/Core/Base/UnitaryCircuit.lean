@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Construction
 public import QuantumAlg.Core.Base.State.Normalized
 import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Depth.Expr
 import all QuantumAlg.Core.Base.State.Normalized
 
 /-!

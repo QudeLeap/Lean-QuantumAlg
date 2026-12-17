@@ -9,11 +9,9 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Affine.At
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Affine.EgressAt
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Paid.PhaseRecord
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Phase.Stores
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Affine.Phase
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.Scheduled.Pair
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Affine.Phase.Geometry
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Finish.Column.Blocks
 
 /-! # Bind the actual paid measured mask to its affine phase data -/
 
@@ -75,8 +73,8 @@ private def selected_affine_phase_prefix
     {ctx : RuntimeCtx .quantum} {total active : Nat} {ports : Ports ctx total active}
     (selected : AffinePhaseSelection ports) :
     PLift (FourierPrefixExtension ports (pairedSourceWord total selected.1 ports.stream)
-      selected.2.1) :=
-  PLift.up selected.2.2
+      selected.2.val) :=
+  PLift.up selected.2.property
 
 private def apply_phase_prefix {Prefix : Prop} {Result : Type}
     (chosen : PLift Prefix) (record : Prefix → Result) : Result :=
@@ -102,7 +100,7 @@ private def paid_affine_mask_record {params : Arithmetic.Sparse.Parameters}
   let chosen := @selected_affine_phase_prefix (RetainedReadoutCtx ctx total) total
     (seedActiveWidth high low) ports selected
   let source := selected.1
-  let digit := selected.2.1
+  let digit := selected.2.val
   let measured := @sparse_window_actual_phase_record params capacity rows high low total
     start before later ctx bank fit S coordinates services environment spec Reference History
     historyFinite state clear

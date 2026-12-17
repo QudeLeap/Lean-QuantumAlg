@@ -125,7 +125,7 @@ def edgeLabel (e : Sym2 (Fin (2 * n))) : Fin n → Fin 4 :=
 lemma edgeLabel_ne_zero {e : Sym2 (Fin (2 * n))} (he : ¬ e.IsDiag) :
     F.edgeLabel e ≠ 0 := by
   induction e using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
       rw [Sym2.mk_isDiag_iff] at he
       intro hz
       have hω : pauliOmega (F.v a) (pauliXor (F.v a) (F.v b)) = 0 := by
@@ -138,7 +138,7 @@ lemma edgeLabel_ne_zero {e : Sym2 (Fin (2 * n))} (he : ¬ e.IsDiag) :
 
 /-- The edge-to-quadratic-label map is injective on complete-graph edges. -/
 lemma edgeLabel_injective_on_edges :
-    Function.Injective (fun e : MatchgateSOEdge n => F.edgeLabel e.1) := by
+    Function.Injective (fun e : MatchgateSOEdge n => F.edgeLabel e.val) := by
   intro e₁ e₂ h
   apply Subtype.ext
   cases e₁ with
@@ -146,9 +146,9 @@ lemma edgeLabel_injective_on_edges :
   cases e₂ with
   | mk z₂ hz₂ =>
   induction z₁ using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
   induction z₂ using Sym2.inductionOn with
-  | hf c d =>
+  | mk c d =>
       simp only [edgeLabel_mk] at h
       have hab : a ≠ b := by
         intro hdiag
@@ -205,9 +205,9 @@ lemma edgeLabel_injective_on_edges :
 
 /-- Membership in the Majorana-quadratic Pauli-label family. -/
 def matchgateSOMem (s : Fin n → Fin 4) : Prop :=
-  ∃ e : MatchgateSOEdge n, s = F.edgeLabel e.1
+  ∃ e : MatchgateSOEdge n, s = F.edgeLabel e.val
 
-lemma matchgateSOMem_edgeLabel (e : MatchgateSOEdge n) : F.matchgateSOMem (F.edgeLabel e.1) :=
+lemma matchgateSOMem_edgeLabel (e : MatchgateSOEdge n) : F.matchgateSOMem (F.edgeLabel e.val) :=
   ⟨e, rfl⟩
 
 /-- The basis-index equivalence with complete-graph Majorana edges. -/
@@ -218,7 +218,7 @@ noncomputable def matchgateSOEdgeEquiv :
 /-- The normalized Hermitian Majorana-quadratic basis element. -/
 noncomputable def matchgateSOB (i : Fin (Fintype.card (MatchgateSOEdge n))) :
     Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=
-  rtNinv n • pauliMat (F.edgeLabel ((matchgateSOEdgeEquiv (n := n)) i).1)
+  rtNinv n • pauliMat (F.edgeLabel ((matchgateSOEdgeEquiv (n := n)) i).val)
 
 lemma matchgateSOB_isHermitian (i : Fin (Fintype.card (MatchgateSOEdge n))) :
     (F.matchgateSOB i)ᴴ = F.matchgateSOB i := by
@@ -255,9 +255,9 @@ lemma matchgateSOMem_xor_of_anticomm {s t : Fin n → Fin 4}
   cases e₂ with
   | mk z₂ hz₂ =>
   induction z₁ using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
   induction z₂ using Sym2.inductionOn with
-  | hf c d =>
+  | mk c d =>
       have hab : a ≠ b := by
         intro hdiag
         subst hdiag
@@ -364,9 +364,9 @@ lemma matchgateSO_conn_const (T : (Fin n → Fin 4) → ℂ)
   cases e₂ with
   | mk z₂ hz₂ =>
   induction z₁ using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
   induction z₂ using Sym2.inductionOn with
-  | hf c d =>
+  | mk c d =>
       have hab : a ≠ b := by
         intro hdiag
         subst hdiag
@@ -441,9 +441,9 @@ lemma matchgateSO_sep_witness (hn : 3 ≤ n) {x y : Fin n → Fin 4}
   cases e₂ with
   | mk z₂ hz₂ =>
   induction z₁ using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
   induction z₂ using Sym2.inductionOn with
-  | hf c d =>
+  | mk c d =>
       have hab : a ≠ b := by
         intro hdiag
         subst hdiag
@@ -509,13 +509,13 @@ lemma matchgateSO_sep_witness (hn : 3 ≤ n) {x y : Fin n → Fin 4}
 noncomputable def matchgateSOStringEquiv :
     MatchgateSOEdge n ≃ {s : Fin n → Fin 4 // F.matchgateSOMem s} :=
   Equiv.ofBijective
-    (fun e => ⟨F.edgeLabel e.1, F.matchgateSOMem_edgeLabel e⟩)
+    (fun e => ⟨F.edgeLabel e.val, F.matchgateSOMem_edgeLabel e⟩)
     ⟨by
       intro e e' h
       exact F.edgeLabel_injective_on_edges (Subtype.ext_iff.mp h),
      by
       intro s
-      rcases s.2 with ⟨e, h⟩
+      rcases s.property with ⟨e, h⟩
       exact ⟨e, Subtype.ext h.symm⟩⟩
 
 /-- The skew-Hermitian generators of the matchgate `so(2n)` DLA. -/
@@ -529,7 +529,7 @@ public def matchgateSOPauliSet : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :=
 /-- Skew-Hermitian Majorana quadratics attached to the edges of `G`. -/
 def graphGens (G : SimpleGraph (Fin (2 * n))) :
     Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :=
-  {A | ∃ e : G.edgeSet, A = Complex.I • pauliMat (F.edgeLabel e.1)}
+  {A | ∃ e : G.edgeSet, A = Complex.I • pauliMat (F.edgeLabel e.val)}
 
 lemma pauliMat_mem_matchgateSOPauliSet {s : Fin n → Fin 4} (hs : F.matchgateSOMem s) :
     pauliMat s ∈ F.matchgateSOPauliSet :=
@@ -575,7 +575,7 @@ lemma graphGens_subset_matchgateSOLie (G : SimpleGraph (Fin (2 * n))) :
     F.graphGens G ⊆ (F.matchgateSOLie : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)) := by
   rintro A ⟨⟨z, hz⟩, rfl⟩
   induction z using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
       have hab : a ≠ b := (SimpleGraph.mem_edgeSet G).mp hz |>.ne
       exact Submodule.smul_mem _ _ (Submodule.subset_span
         (F.pauliMat_mem_matchgateSOPauliSet
@@ -643,7 +643,7 @@ lemma graph_dla_toSubmodule (G : SimpleGraph (Fin (2 * n))) (hG : G.Connected) :
     have hne : ¬ z.IsDiag :=
       SimpleGraph.not_isDiag_of_mem_edgeSet (⊤ : SimpleGraph (Fin (2 * n))) hz
     induction z using Sym2.inductionOn with
-    | hf a b =>
+    | mk a b =>
         rw [Sym2.mk_isDiag_iff] at hne
         obtain ⟨p, hp⟩ := hG.preconnected.exists_isPath a b
         exact F.pauliMat_edge_mem_graphDLA_of_isPath p hp hne
@@ -678,9 +678,9 @@ lemma matchgateSO_range_span :
     intro A hA
     rcases hA with ⟨s, ⟨e, rfl⟩, rfl⟩
     have hkey : F.matchgateSOB ((matchgateSOEdgeEquiv (n := n)).symm e)
-        = rtNinv n • pauliMat (F.edgeLabel e.1) := by
+        = rtNinv n • pauliMat (F.edgeLabel e.val) := by
       simp only [matchgateSOB, Equiv.apply_symm_apply]
-    have hpm : pauliMat (F.edgeLabel e.1)
+    have hpm : pauliMat (F.edgeLabel e.val)
         = (rtNinv n)⁻¹ • F.matchgateSOB ((matchgateSOEdgeEquiv (n := n)).symm e) := by
       rw [hkey, smul_smul, inv_mul_cancel₀ hrt, one_smul]
     rw [hpm]
@@ -723,9 +723,9 @@ noncomputable def matchgateSOSchurFamily (hn : 3 ≤ n) :
     rfl
   not_mem_zero := by
     rintro ⟨e, h⟩
-    have hnd : ¬ e.1.IsDiag :=
-      SimpleGraph.not_isDiag_of_mem_edgeSet (⊤ : SimpleGraph (Fin (2 * n))) e.2
-    exact (F.edgeLabel_ne_zero (e := e.1) hnd) h.symm
+    have hnd : ¬ e.val.IsDiag :=
+      SimpleGraph.not_isDiag_of_mem_edgeSet (⊤ : SimpleGraph (Fin (2 * n))) e.property
+    exact (F.edgeLabel_ne_zero (e := e.val) hnd) h.symm
   xor_closed := by
     intro a c ha hc hω
     exact F.matchgateSOMem_xor_of_anticomm ha hc hω

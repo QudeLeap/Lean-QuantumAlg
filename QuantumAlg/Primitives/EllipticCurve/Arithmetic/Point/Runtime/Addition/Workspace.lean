@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Addition.Canonical
-import all QuantumAlg.Components.Encoded.BitGates.StateEquality
 
 /-!
 # Complete workspace restoration after runtime modular addition

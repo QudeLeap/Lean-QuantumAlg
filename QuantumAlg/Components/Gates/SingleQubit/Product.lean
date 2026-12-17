@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.SingleQubit.Placement
-import Mathlib.Data.List.FinRange
 
 /-! # Full matrices of finite masked products on physical qubits -/
 

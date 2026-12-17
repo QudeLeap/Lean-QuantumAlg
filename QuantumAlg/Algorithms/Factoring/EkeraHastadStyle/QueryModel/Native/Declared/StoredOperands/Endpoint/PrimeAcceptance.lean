@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Population
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Sampled
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Decode
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Specification
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
 
 /-!
@@ -72,7 +71,7 @@ lemma borrowedRun_primeAcceptance_ge (good : GoodKeyModel N)
         {output | NativeRetrySelection.decodeFactor output ∈ NativeBatchSuccess.accepts good} := by
   rw [borrowedRun_primeAcceptance_eq_populated base noQuantum good count original admitted,
     borrowedRun_populatedProbability base noQuantum good.input count original admitted]
-  exact tsub_le_tsub_left (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le good) count) 1
+  exact tsub_le_tsub_left (pow_le_pow_left (NativeBatchSuccess.sampled_none_le good) count) 1
 
 /-- Calibration retains the original conditional half-target for the declared
 primes on this actual completed execution. -/

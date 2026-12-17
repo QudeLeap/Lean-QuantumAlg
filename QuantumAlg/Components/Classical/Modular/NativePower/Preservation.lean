@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.Modular.NativePower.Initialization
 import all QuantumAlg.Components.Classical.Modular.NativePower.Bit.Semantics
 import all QuantumAlg.Components.Classical.Modular.NativePower.ScopeExecution
 import all QuantumAlg.Components.Classical.ConstantWord.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Complete borrowed restoration of actual modular power

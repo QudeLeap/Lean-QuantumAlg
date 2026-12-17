@@ -7,14 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Reflection
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Layout
-import all QuantumAlg.Algorithms.AmplitudeEstimation.PhaseWorkspace
-import all QuantumAlg.Algorithms.QPE.Analysis
-import all QuantumAlg.Algorithms.QPE.Construction
+import all QuantumAlg.Primitives.QPE.Analysis
 import all QuantumAlg.Components.Oracle.ZeroReflection.Action
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Components.BinaryLabelEncoding
 
 /-!
 # Exact selected-branch operator of the elementary source reflection

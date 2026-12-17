@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Division.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Construction
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Frame
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Transport
 

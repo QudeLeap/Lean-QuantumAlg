@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Continuation
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Workspace
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.StoredInput
 
 /-!
 # The stored input of the second ordinary query

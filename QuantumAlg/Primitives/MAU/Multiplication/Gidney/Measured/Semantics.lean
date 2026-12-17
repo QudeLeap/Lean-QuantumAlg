@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Stages
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Stages.Readout
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Arithmetic
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Word.Negative
 
 /-!

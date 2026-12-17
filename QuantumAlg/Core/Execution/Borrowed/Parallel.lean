@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Borrowed.Embedding.Restoration
-import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.Composition.Laws
 
 /-!
 # Complete borrowed restoration under service-aware parallel execution

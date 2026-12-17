@@ -11,7 +11,6 @@ public import QuantumAlg.Components.Pauli.String
 import all QuantumAlg.Components.Pauli.String
 public import QuantumAlg.Core.Base.Hamiltonian
 import all QuantumAlg.Core.Base.Hamiltonian
-import all QuantumAlg.Core.Base.Gate.OperatorNorm
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.List.OfFn
 
@@ -81,7 +80,7 @@ lemma coe_toHamiltonian (H : PauliSum n) :
       (fun term => (termHamiltonian term : HilbertOperator (Qubits n))))
 
 lemma pauliSum_op_isHermitian (H : PauliSum n) : H.op.IsHermitian :=
-  H.toHamiltonian.2
+  H.toHamiltonian.property
 
 instance : Zero (PauliSum n) := ⟨⟨[]⟩⟩
 

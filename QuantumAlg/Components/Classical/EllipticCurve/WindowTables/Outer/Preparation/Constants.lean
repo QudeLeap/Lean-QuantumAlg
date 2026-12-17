@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Rows
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 
 /-! # The original paid constants and retained paired base rows -/
 

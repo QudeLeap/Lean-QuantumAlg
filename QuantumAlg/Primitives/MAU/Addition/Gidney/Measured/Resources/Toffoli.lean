@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Resources
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Resources
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Tail
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Circuit
 
 /-!
 # Exact actual native Toffoli count of the measured constant adder

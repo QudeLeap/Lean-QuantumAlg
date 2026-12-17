@@ -10,7 +10,6 @@ public import QuantumAlg.Primitives.QFT.Source.Primitive
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
 import all QuantumAlg.Primitives.QFT.Source.Primitive
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
 
 /-!
 # Actual disjoint subsystems of the Fourier wire reversal

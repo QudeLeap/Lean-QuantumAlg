@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.ReadSupport
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.Terminal.State
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 
 /-! # The existing terminal workspace release preserves every lifted caller read -/
 

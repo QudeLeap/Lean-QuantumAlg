@@ -7,8 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Mathematics
-import all QuantumAlg.Core.Algorithm.ClassicalOp
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Mathematics
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Parameters
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.SamplingInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
@@ -100,7 +99,6 @@ lemma outputOf_even_declared {N : Nat}
     two_eq_declaredFactor_of_even model even⟩
 
 /-- The true unit order fits the recovery candidate word used by the machine. -/
-@[nolint unusedArguments]
 noncomputable def trueOrderWord {N : Nat} (_input : Input N) (unit : (ZMod N)ˣ) :
     ClassicalAlgorithms.Word (phaseBits N + 1) :=
   ClassicalAlgorithms.OrderRecovery.candidateWord
@@ -352,7 +350,6 @@ lemma outputOfRecovered_goodAttemptOutcome_declared {N : Nat}
   exact ⟨unit, factor, unitMember, parameterEq, result, declared⟩
 
 /-! ## Source recovery input -/
-
 
 end
 

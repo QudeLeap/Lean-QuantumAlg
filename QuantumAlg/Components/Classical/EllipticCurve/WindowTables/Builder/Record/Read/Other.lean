@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Record
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Instruction.Framing
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Layer.Denominators
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Seed
-import all QuantumAlg.Core.Execution.Store.Ext
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Protection
 
 /-!
 # Structural input reads retained by the actual table builder

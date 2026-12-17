@@ -6,9 +6,6 @@ Authors: QudeLeap Team
 
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Digit
-
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
 
 /-! # Actual resident Seed columns on arbitrary full labels, including nonblank work -/
 

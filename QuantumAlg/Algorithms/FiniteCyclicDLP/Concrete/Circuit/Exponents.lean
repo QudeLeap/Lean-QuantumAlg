@@ -6,12 +6,12 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Native
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Native
 public import QuantumAlg.Primitives.QFT.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Native
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Native
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Circuit.Exponents.Readout
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Resources
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Depth

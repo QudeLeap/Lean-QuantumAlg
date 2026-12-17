@@ -9,22 +9,11 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Charges
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Frames
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Decision
-import all QuantumAlg.Core.Algorithm.AlgorithmRun.PositivePath
-import all QuantumAlg.Core.Execution.Circuit.Support.Path
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Core.Execution.Trace.Resident
-import all QuantumAlg.Core.Execution.Trace.Resident.Control
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Supported
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Output.Transfer.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Space
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Events
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Flag
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Empty
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Ports
 
 /-! # Syntactic and supported costs for the two branches of a positive retry count -/
 

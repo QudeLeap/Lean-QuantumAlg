@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Preservation
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Kernel
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Store
 
 /-!
 # The actual member kernel retains the entire original parent Store

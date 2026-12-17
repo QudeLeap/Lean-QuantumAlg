@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Projected
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Projected
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Decomposition
 
 /-!
 # Exact access counts of complete projected QSVT execution

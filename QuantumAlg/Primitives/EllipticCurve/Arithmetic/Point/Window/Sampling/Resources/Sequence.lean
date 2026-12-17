@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Sequence
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Time
 
 /-! # Resources of the literal chronological list of windows -/

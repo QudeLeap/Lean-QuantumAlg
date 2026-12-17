@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Stage
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Target.Correctness
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
 
 /-!
 # Lexical operands for the original-width paid short-DLP stage

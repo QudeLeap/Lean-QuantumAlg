@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
-import Mathlib.Tactic.Ring
 
 /-!
 # Shared target and two arbitrary bits for pivot-flip arithmetic

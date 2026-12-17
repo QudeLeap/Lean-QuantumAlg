@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import Mathlib.Data.Nat.Bitwise
-import Mathlib.Tactic
 
 /-!
 # Binary-prefix mathematics for modular multiply-accumulate

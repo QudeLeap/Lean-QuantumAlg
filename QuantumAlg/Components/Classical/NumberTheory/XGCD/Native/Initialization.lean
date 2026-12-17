@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.StateLayout
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Six actual instructions initialize the extended-Euclidean state

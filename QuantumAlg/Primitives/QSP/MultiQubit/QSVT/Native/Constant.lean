@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Constant
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
-import all QuantumAlg.Util.Polynomial.Basic
 
 /-!
 # Degree-zero projected singular-value transformation

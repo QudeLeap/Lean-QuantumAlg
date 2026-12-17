@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Seed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Prefix
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Index
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Source.Advance
 
 /-! # The chronological cut and the native bank have the same active width -/

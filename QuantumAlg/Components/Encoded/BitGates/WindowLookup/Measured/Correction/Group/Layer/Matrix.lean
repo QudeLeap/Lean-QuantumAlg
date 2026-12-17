@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Transport
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.SingleQubit.Embedding
 
 /-! # The actual group's native X operator after original wire placement -/
 

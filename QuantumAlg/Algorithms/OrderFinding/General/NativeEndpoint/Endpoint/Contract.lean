@@ -10,18 +10,6 @@ public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specific
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Execution.Capacity
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.LiteralSyntax
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.LiteralSyntax
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Depth
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Space
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Input
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Budget
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
 import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-! # The literal original capacity-indexed order finding contract -/
@@ -108,7 +96,7 @@ private lemma event_budget_eq {width : Nat}
     ClassicalRoutines.TerminalDecode.envelope, ClassicalRoutines.TerminalDecode.bitEnvelope,
     ClassicalRoutines.TerminalDecode.shiftEvent, ClassicalRoutines.TerminalDecode.incrementEvent,
     ResourcePool.scale]
-  all_goals rfl
+  rfl
 
 
 private lemma resident_budget_eq {width : Nat}
@@ -119,7 +107,7 @@ private lemma resident_budget_eq {width : Nat}
   ext axis
   cases axis <;> simp [SourceRuntimeEndpoint.spaceBudget, SourceRuntimeEndpoint.recoveryBits,
     Sampling.Native.spaceBudget, SpacePool.ofShape, SpacePool.spacePool_apply_ofCounts]
-  all_goals omega
+  omega
 
 private lemma auxiliary_budget_eq {width : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec width) (x t : Nat) :
@@ -130,7 +118,7 @@ private lemma auxiliary_budget_eq {width : Nat}
   ext axis
   cases axis <;> simp [SourceRuntimeEndpoint.spaceBudget, SourceRuntimeEndpoint.recoveryBits,
     Sampling.Native.spaceBudget, SpacePool.ofShape, SpacePool.spacePool_apply_ofCounts]
-  all_goals omega
+  omega
 
 private lemma matching_resource_ledgers {model : ExecutionModel}
     (first second : ResourceBudget model)

@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Native
-import Mathlib.Data.List.FinRange
 
 /-! # The fixed native X layer selected by one actual measurement cell -/
 

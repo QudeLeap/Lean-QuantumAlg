@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Resources
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Resources
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Actual elementary and source-query counts for amplitude estimation

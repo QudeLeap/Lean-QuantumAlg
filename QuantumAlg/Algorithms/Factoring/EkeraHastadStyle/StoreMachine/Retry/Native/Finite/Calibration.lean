@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.Factoring.Common
+public import QuantumAlg.Util.FailureBudget
 public import QuantumAlg.Util.RSA.GeneratorOrder
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -16,7 +16,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-import all QuantumAlg.Algorithms.Factoring.Common
+import all QuantumAlg.Util.FailureBudget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Specification
 
 /-!
@@ -245,7 +245,7 @@ public lemma realFailureCalibration_ennrealPower_le_half
   calc
     failure ^ retryCount η ≤
         ENNReal.ofReal ((147 : Real) / 256) ^ retryCount η :=
-      pow_le_pow_left' bounded _
+      pow_le_pow_left bounded _
     _ ≤ ENNReal.ofReal (η / 2) := by
       rw [← ENNReal.ofReal_pow (by norm_num : (0 : Real) ≤ 147 / 256)]
       exact ENNReal.ofReal_le_ofReal

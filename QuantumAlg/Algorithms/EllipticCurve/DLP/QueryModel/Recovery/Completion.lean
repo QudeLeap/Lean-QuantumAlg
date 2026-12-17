@@ -9,11 +9,6 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Schedule
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Schedule
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Packing.Solves
-import all QuantumAlg.Core.Execution.Classical.Predicate
-import all QuantumAlg.Core.Execution.Restart
-import all QuantumAlg.Core.Execution.Input.Successor
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Circuit.Reassociation
 
 /-!
 # One actual final option pack after the finite complete-round suffix

@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtim
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Complete.Specialization
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete.Correctness
 import all QuantumAlg.Util.Classical.EllipticCurve.ScalarMul
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Scalar multiples returned by the actual runtime program

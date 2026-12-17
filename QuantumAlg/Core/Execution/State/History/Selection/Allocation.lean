@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.State.History.Selection
-import all QuantumAlg.Core.Execution.Reference.Preparation
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Complete history fibers through actual allocation and workspace release

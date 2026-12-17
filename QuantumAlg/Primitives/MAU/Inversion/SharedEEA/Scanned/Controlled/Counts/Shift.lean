@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source.Control
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Shift
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Controlled.Shift.Gates
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ExtendedClock.Increment
 
 /-!
 # Complete native coordinates of the actual P-256 externally selected shifts

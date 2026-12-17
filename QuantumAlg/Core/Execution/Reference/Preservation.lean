@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.State.Readout
-import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Execution.Reference.Unitary
 import all QuantumAlg.Core.Execution.Measurement.Reference
 import all QuantumAlg.Core.Execution.Random.Kernel.Discard
-import all QuantumAlg.Core.Execution.Context.Embedding
 
 /-!
 # Complete external-reference observations under local operations

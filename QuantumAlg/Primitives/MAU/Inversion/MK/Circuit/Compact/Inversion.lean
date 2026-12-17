@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Compact.Correction
-import all QuantumAlg.Util.NumberTheory.Binary.GCD.Termination
 
 /-!
 # Complete compact Montgomery--Kaliski inversion
@@ -117,7 +116,6 @@ lemma correctionWidthFit (fieldTail counterTail : Nat)
     (counterTail + 1) + 1 <= fieldTail.succ := by
   omega
 
-set_option maxHeartbeats 800000 in
 -- This bridge packages the source endpoint as the exact state expected by
 -- the compact correction ledger.
 /-- Clearing terminal `u = 1` converts the full compact fold endpoint into
@@ -275,7 +273,6 @@ lemma compactInversionStep_eq_stages
     compactFoldReverseStep, compactFoldReverseGates,
     EncodedBit.GateSpec.stepList_append]
 
-set_option maxHeartbeats 1200000 in
 -- The proof rewrites the physical five-stage schedule at its two clean
 -- boundaries, then cancels both literal reverse gate lists.
 /-- On a clean coprime input, complete compact inversion updates only the
@@ -382,7 +379,6 @@ lemma compactInversionStep_cleanEndpoint
   exact compactFoldReverseStep_after_compactFoldStep fieldTail counterTail hfit
     (compactInitialRegisters fieldTail counterTail p input updated)
 
-set_option maxHeartbeats 800000 in
 -- The endpoint unfolds both the complete physical fold and fixed source trace.
 /-- For an odd full-width modulus, the runtime-count compact correction word
 is exactly the source trace's corrected Kaliski residue.  The full-width
@@ -448,7 +444,6 @@ lemma compactFold_correctedResidue_eq_trace
   rw [hcounter, Nat.min_eq_left hpadding, hreduced]
   rfl
 
-set_option maxHeartbeats 1200000 in
 -- The proof combines the physical clean endpoint with the fixed-trace
 -- Montgomery identity and therefore unfolds both layers once.
 /-- Clean unit-input endpoint of the literal compact ledger.  The circuit

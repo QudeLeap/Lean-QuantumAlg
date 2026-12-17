@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Oracle.Placement
 import all QuantumAlg.Core.Base.Oracle.Placement
-import all QuantumAlg.Core.Base.Oracle.Model
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 
 /-!
 # Declared-query entries at the original physical coordinates

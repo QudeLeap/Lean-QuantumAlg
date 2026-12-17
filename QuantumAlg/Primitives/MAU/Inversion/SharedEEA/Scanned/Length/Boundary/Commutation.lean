@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Boundary.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Boundary.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Positive
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement.Subtraction
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Commutation
 
 /-! # Full paid boundary preparation commutes with the independent original target metadata -/

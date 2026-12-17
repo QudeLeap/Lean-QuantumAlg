@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Prefix
 import all QuantumAlg.Primitives.EllipticCurve.FullRange.Group
 import all QuantumAlg.Util.EllipticCurve.DLP
-import all QuantumAlg.Util.ExceptionalOffsetAveraging.Chronology
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Point.Fiber.Exponent
 import all QuantumAlg.Util.EllipticCurve.Representation
 

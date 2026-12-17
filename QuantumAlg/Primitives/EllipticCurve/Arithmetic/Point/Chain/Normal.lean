@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Nonzero
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Unlookup
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Full-capacity genuine normal selection on the existing window bank

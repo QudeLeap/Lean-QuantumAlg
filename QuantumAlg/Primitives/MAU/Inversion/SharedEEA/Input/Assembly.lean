@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.Preparation
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Exact source coordinates after preparing the fixed shared-EEA auxiliary state

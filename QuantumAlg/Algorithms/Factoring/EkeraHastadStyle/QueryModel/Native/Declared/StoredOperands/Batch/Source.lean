@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Kernel
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Batch
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Semantics
 
 /-!
 # First retained source on the actual borrowed modulus

@@ -8,12 +8,7 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Selected
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Table.Path
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import Lean.Elab.Tactic.Omega
 
 /-! # The complete bare lookup's arbitrary path determines one native input table -/
 

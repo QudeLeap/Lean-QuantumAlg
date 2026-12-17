@@ -11,7 +11,6 @@ import all QuantumAlg.Util.NumberTheory.BitComplexity
 import Mathlib.Data.Nat.Sqrt
 import Lean.Elab.Tactic.Omega
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
 
 /-!
 # Sealed traces for exact elementary number theory
@@ -425,7 +424,7 @@ decreasing_by exact Nat.mod_lt right (Nat.succ_pos left)
 private lemma euclideanGCDRun_value (left right : Nat) :
     (euclideanGCDRun left right).value = Nat.gcd left right := by
   induction left using Nat.strong_induction_on generalizing right with
-  | h left ih =>
+  | ind left ih =>
       cases left with
       | zero => simp [euclideanGCDRun]
       | succ left =>
@@ -510,7 +509,7 @@ private lemma euclideanGCDRun_arithmetic_length_le
     (euclideanGCDRun left right).arithmetic.length ≤
       4 * Nat.size left + 1 := by
   induction left using Nat.strong_induction_on generalizing right with
-  | h left ih =>
+  | ind left ih =>
       by_cases hzero : left = 0
       · subst left
         simp [euclideanGCDRun]
@@ -547,7 +546,7 @@ private lemma euclideanGCDRun_maxOperandWidth_le
     arithmeticEventListMaxOperandWidth
         (euclideanGCDRun left right).arithmetic ≤ bound := by
   induction left using Nat.strong_induction_on generalizing right with
-  | h left ih =>
+  | ind left ih =>
       cases left with
       | zero =>
           simp [euclideanGCDRun, ArithmeticEvent.operandWidth,

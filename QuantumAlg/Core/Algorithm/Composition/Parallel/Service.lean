@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Composition.Parallel
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Exact service projections of an original child execution

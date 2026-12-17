@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Query
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Support
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
 
 /-!
 # Full actual stored-base unitary law for the capacity Shor observation

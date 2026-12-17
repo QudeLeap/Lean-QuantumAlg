@@ -9,14 +9,6 @@ module
 public import QuantumAlg.Core.Execution.State
 public import QuantumAlg.Algorithms.SuperdenseCoding.Matrix
 import all QuantumAlg.Algorithms.SuperdenseCoding.Matrix
-import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
-import all QuantumAlg.Algorithms.SuperdenseCoding.Word
-import all QuantumAlg.Core.Execution.QubitReadouts
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Reading the actual superdense-coding measurement results

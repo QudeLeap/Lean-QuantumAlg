@@ -7,10 +7,10 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Outcome
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Selected
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Selected
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.FourierLaw
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Outcome
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Selected
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Selected
 
 /-!
 # Original selected-family mass of the actual declared ECDLP sampler

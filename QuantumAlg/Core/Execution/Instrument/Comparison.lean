@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Instrument.Basic
-import all QuantumAlg.Core.Execution.Instrument.Remap
 
 /-! # Actual instruments with the same retained outcome records and operators -/
 

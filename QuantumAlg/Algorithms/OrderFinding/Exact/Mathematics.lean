@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Measure
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.SourceSupport
-import all QuantumAlg.Algorithms.QPE.Basic
-import all QuantumAlg.Util.Order.Finding
-import all QuantumAlg.Util.Classical.TerminalDecode
 
 /-!
 # Exact dyadic phase recovery and accepted order-finding samples

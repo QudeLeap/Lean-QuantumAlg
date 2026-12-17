@@ -13,9 +13,6 @@ public import QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.Control.Operator
 import all QuantumAlg.Core.Base.Tensor.Basic
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.State.Normalized
 import all QuantumAlg.Components.Kets
 
 /-!

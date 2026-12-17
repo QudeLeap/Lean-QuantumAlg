@@ -13,8 +13,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.In
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete.Table
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split.Reference
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-!

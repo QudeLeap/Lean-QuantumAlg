@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Primitives.QFT.Native
 public import QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Primitives.QFT.Native
-import all QuantumAlg.Primitives.QFT.Primitive
 
 /-!
 # Inverse QFT through the generic native circuit adjoint

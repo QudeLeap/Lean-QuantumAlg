@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.FactorRange.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.ModCheck.Correctness
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.ModCheck.Resources
-import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Execution.Classical.Composition.Control
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Util.NumberTheory.Factoring

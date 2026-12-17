@@ -13,10 +13,8 @@ import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Size
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Size
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size.Bounds
+import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Size
+import all QuantumAlg.Components.Classical.FirstAccepted.Size
 
 /-! # Independent static bounds for all stored recovery and group-dispatch arms -/
 
@@ -49,30 +47,6 @@ private lemma floorPreparation_size_le {model : ExecutionModel} [BitWord.Selecte
   change seedCode.size = 6 at seed
   change finish.size = 19 at finalize
   omega
-
-private lemma norm_exposure_size {model : ExecutionModel} [BitWord.Selected model]
-    {ctx : RuntimeCtx model.kind} {width : Nat}
-    (input : CInputRef ctx (FiniteCyclicDLP.InputShape width))
-    (order : CInputRef ctx (.unsignedWord (width + 1))) (success : CInputRef ctx .bit)
-    (status : CWriteRef ctx .bit) (output : CWriteRef ctx (.unsignedWord width))
-    (reconstruction : CWriteRef ctx .bit) :
-    (withSelectedExposure (model := model) input order success status output reconstruction).size =
-      31 := by
-  simp only [withSelectedExposure, exposureBody, exposureCopyBody,
-    ClassicalRoutines.FiniteCyclicDLP.NormalizedRecovery.Native.withRecovery,
-    ClassicalRoutines.FiniteCyclicDLP.NormalizedRecovery.Native.recoveryPlaced,
-    ClassicalRoutines.FiniteCyclicDLP.NormalizedRecovery.Native.recoveryBody,
-    ClassicalRoutines.Modular.NativePower.Runtime.scopedMultiply_size,
-    Circuit.circuit_workspace_size, Circuit.circuit_ifBit_size, Circuit.circuit_seq_size,
-    Circuit.circuit_id_size, BitWord.instruction, Circuit.circuit_classical_size]
-
-private lemma firstAccepted_size {model : ExecutionModel} [BitWord.Selected model]
-    {ctx : RuntimeCtx model.kind} {width : Nat}
-    (inputs : FirstAccepted.Inputs ctx width) (selection : FirstAccepted.Refs ctx width) :
-    (FirstAccepted.circuit (model := model) inputs selection).size = 9 := by
-  rw [FirstAccepted.circuit, Circuit.circuit_seq_size, FirstAccepted.conditionalCopy,
-    Circuit.circuit_ifBit_size]
-  rfl
 
 private lemma floorExposure_size_le {model : ExecutionModel} [BitWord.Selected model]
     {ctx : RuntimeCtx model.kind} {width : Nat} (refs : PreparationRefs ctx width)

@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Context
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born
+import all QuantumAlg.Primitives.OrderFinding.Native.Born
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
-import all QuantumAlg.Core.Base.State.Basis
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Zero preparation in the actual source basis

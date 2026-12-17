@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Core.Execution.Composition.ClassicalTag
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Record
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Random.Kernel.Map
-import all QuantumAlg.Core.Execution.Classical.MapLaws
 
 /-!
 # Complete external-tag slices of the fixed-context instructions

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Selector
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
 
 /-! # Exact native event allowances of the actual selector and result pack -/
 

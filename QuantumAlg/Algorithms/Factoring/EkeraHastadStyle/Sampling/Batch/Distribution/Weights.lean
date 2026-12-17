@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Distribution
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Moments.Sampled
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit
-import all QuantumAlg.Util.PMF.FiniteWeights
 import Mathlib.Basic.ENNReal.Inv
 
 /-!

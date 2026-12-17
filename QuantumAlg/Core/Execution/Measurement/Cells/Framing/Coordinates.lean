@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Measurement.Cells.Framing.State
-import all QuantumAlg.Core.Execution.Context.Union.Basis
 
 /-!
 # Framed cell allocation retains the original joint basis coordinates

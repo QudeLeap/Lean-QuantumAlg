@@ -11,10 +11,6 @@ public import QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete unitary execution against an independent specification

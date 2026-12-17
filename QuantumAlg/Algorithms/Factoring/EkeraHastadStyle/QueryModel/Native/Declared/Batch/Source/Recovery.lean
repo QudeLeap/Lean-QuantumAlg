@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Source.Law
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Pure complete recovery of the declared EH source distribution

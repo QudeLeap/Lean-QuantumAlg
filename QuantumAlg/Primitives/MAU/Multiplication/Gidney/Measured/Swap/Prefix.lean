@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Row
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Exact original readouts of every actual controlled-word exchange prefix

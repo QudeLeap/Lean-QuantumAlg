@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Packed.StoreCoefficient
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.MeasuredSuffix.Store
 
 /-! # The original packed fiber survives the measured suffix at the actual reloaded seed -/

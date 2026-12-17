@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Scan.Record
-import all QuantumAlg.Core.Execution.Store.Read
 import Init.Data.Nat.Bitwise.Lemmas
 
 /-! # A materialized bit of a shifted order word -/

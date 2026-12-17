@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Payload
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Addition.Update
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor.Action
 
 /-!
 # Complete target replacement through the actual ordinary query body

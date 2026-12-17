@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Shared stored size of the actual Shor sampler preparation -/
 

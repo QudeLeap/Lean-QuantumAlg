@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Prepared.Placement
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Semantics
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Resources
-import all QuantumAlg.Core.Execution.Circuit
 
 /-!
 # Prepare and execute the unit multiplier on its actual live context

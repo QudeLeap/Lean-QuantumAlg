@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Selector
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
 
 /-!
 # Whole-digit enable on the actual parameterized window bank

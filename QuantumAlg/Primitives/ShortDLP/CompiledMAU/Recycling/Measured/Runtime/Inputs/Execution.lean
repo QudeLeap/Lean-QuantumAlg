@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Record
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Execution
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-! # Complete actual CQ execution, original reads, Reference and chronological Paths -/
 

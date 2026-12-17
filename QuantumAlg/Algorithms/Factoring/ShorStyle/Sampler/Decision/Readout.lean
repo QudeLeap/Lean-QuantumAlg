@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Arms
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Initialization
 
 /-!
 # Complete fields written by the residue decision arms

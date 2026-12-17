@@ -8,10 +8,8 @@ module
 
 public import QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Induction
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Exact actual order-one recovery resources

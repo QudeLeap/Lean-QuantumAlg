@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Spa
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.Common.Native
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.History.Saved.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Naturality.Actual.Bank
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Preparation.Segments.Factor
 
 /-! # Saved preparation through the two-scope window -/
 

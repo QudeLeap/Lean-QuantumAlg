@@ -138,8 +138,17 @@ lemma retained_sampleRecord_frame (witness : EllipticCurve.Input.Witness width c
 /-- Fresh output allocation preserves every paid event of the actual preparation. -/
 lemma retained_pool_le (input : CInputRef ctx (EllipticCurve.Input.shape width capacity))
     (path : (retained (model := model) input).Path) :
-    (retained (model := model) input).resourcePool path ≤ envelope model width capacity :=
-  into_pool_le _ _ path.2
+    (retained (model := model) input).resourcePool path ≤ envelope model width capacity := by
+  let continuation := into (model := model)
+    (input.underRetained ctx.canonicalFreshKey (PointEquality.RawPointShape width)
+      ctx.canonicalFreshKey_fresh) (resultRef ctx width)
+  have trace := Circuit.eventTrace_retain_seq (model := model) (start := ctx)
+    ctx.canonicalFreshKey (PointEquality.RawPointShape width) ctx.canonicalFreshKey_fresh
+    continuation path
+  refine (congrArg ResourcePool.ofList trace).le.trans ?_
+  exact into_pool_le (model := model)
+    (input.underRetained ctx.canonicalFreshKey (PointEquality.RawPointShape width)
+      ctx.canonicalFreshKey_fresh) (resultRef ctx width) path.2
 
 /-- The fresh output has the same serial native-duration allowance as its actual body. -/
 lemma retained_depth_le (input : CInputRef ctx (EllipticCurve.Input.shape width capacity))

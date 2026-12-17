@@ -8,16 +8,6 @@ module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection.OneDirty.Coordinates
 import all QuantumAlg.Components.Oracle.ZeroReflection.Action
-import all QuantumAlg.Components.Oracle.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.MultiControl
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Util.FinPow
 import Mathlib.Tactic.FinCases
 
 /-!

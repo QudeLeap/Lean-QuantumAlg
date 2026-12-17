@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.FirstMatch
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Finish.Semantics
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
 
 /-!
 # Complete scan records and the actual optional scalar output

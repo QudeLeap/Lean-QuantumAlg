@@ -10,32 +10,7 @@ public import Lean.Elab.Term
 public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Simp
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Recovery
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Decode.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Negate.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Bounds
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Scale
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Selection.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Bounds
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Classification
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Correction.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Finalization
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Magnitude
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Coefficient.Step
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.ActiveStep
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.Initialization
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Components.Classical.Word.Split.Resources
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 import all QuantumAlg.Util.Classical.NumberTheory.Extended.ExactWidth
 
 /-! # Literal expansion of the original all-order recovery allowance -/

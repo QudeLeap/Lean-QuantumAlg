@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Distribution
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.SourceSupport
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Exact-grid success of the actual native decoder

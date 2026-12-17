@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.N
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
 import all QuantumAlg.Core.Execution.Retained.Run
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-! # The actual classical first-success tail and its complete native contract -/
 

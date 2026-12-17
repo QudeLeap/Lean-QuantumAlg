@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Resources
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-!

@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Size
-import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Range
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-! # Complete static size of the original affine addition arms -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Prefix.Selector
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 
 /-! # Complete actual Store record of the paid prefix selectors -/
 

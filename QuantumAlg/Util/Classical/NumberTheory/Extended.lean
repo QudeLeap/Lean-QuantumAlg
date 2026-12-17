@@ -20,6 +20,7 @@ import all QuantumAlg.Util.Classical.Modular.Additive
 import all QuantumAlg.Util.Classical.NumberTheory.Basic
 import all QuantumAlg.Util.Classical.NumberTheory.Checked
 import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
+import Mathlib.Tactic.Ring
 
 /-!
 # Fixed-width extended Euclidean semantics and execution paths
@@ -149,8 +150,6 @@ structure State where
   /-- Coefficient of the original right input in `second`. -/
   secondRightCoefficient : Int
 deriving Repr, DecidableEq
-
-attribute [nolint unusedArguments] instReprState instReprState.repr
 
 namespace State
 

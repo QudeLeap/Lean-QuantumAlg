@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Matrix.Bank
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Physical
-import all QuantumAlg.Core.Execution.Context.Embedding.Union
-import all QuantumAlg.Core.Execution.Context.Layout.View
 
 /-!
 # Original physical values through the real grouping and recursive block splits

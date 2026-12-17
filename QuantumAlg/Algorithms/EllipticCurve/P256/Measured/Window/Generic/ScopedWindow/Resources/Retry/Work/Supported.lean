@@ -11,8 +11,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Scop
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Resources.Retry.Work
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Supported
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources.Cardinality
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
 
 /-! # The supported classical bound on the common 2052-bit run -/
 

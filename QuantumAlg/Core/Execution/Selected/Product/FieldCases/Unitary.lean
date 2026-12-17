@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Execution.Classical.Branch
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Matrix
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
 import all QuantumAlg.Core.Execution.Unitary.StoreFilter
 
 /-! # Literal raw-input unitary dispatch on a complete actual Store -/

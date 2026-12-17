@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Execution.Context.Embedding.Borrowed
 public import QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
 import all QuantumAlg.Core.Execution.Context.Embedding.Borrowed
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
-import all QuantumAlg.Core.Execution.Borrowed
-import Mathlib.Logic.Equiv.Prod
 
 /-!
 # Borrowed basis coordinates through physical placement

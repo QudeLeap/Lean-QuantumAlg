@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
 import Lean.Elab.Tactic.Omega
 
 /-! # Every hybrid selector path reconstructs one literal word per row -/

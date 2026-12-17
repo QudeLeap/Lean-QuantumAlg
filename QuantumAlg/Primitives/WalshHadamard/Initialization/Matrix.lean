@@ -9,14 +9,7 @@ module
 public import QuantumAlg.Primitives.WalshHadamard.Initialization
 import all QuantumAlg.Primitives.WalshHadamard.Initialization
 import all QuantumAlg.Primitives.WalshHadamard.Construction.Matrix
-import all QuantumAlg.Primitives.WalshHadamard.Pipeline
 import all QuantumAlg.Components.Gates.SingleQubit.Last.Binary
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Util.FinPow
 
 /-!
 # From fixed zero input to the original Walsh query state

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.IntegerSqrt.Correctness
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Actual integer-square-root round resources and joint borrowed restoration

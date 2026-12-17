@@ -15,14 +15,7 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.R
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Size.Complete
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Empty
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Program
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Layout
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Program
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Program
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Tail
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
-import Lean.Elab.Tactic.Omega
 
 /-! # Independent static size of the original complete finite retry circuit -/
 

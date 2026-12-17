@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Recovery.Lattice.Bounds.Operand
-import all QuantumAlg.Util.NumberTheory.LatticeReduction.Complexity
 
 /-!
 # Fixed-width bounds for one three-dimensional LLL step

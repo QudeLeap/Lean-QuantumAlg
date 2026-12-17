@@ -6,9 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Pool
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Storage
 
 /-! # Query syntax and peak storage under sequential reuse of the two temporary banks -/

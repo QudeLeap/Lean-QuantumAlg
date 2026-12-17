@@ -359,7 +359,6 @@ structure CompactActiveCarrierEndpoint
       (historyBit fieldTail.succ (counterTail + 2) observedIndex).get after =
         (historyBit fieldTail.succ (counterTail + 2) observedIndex).get before
 
-set_option maxHeartbeats 800000 in
 -- The endpoint combines several bitwise preservation families for one round.
 /-- One nonterminated active round restores every reusable carrier component
 and preserves every stable field. -/
@@ -509,7 +508,6 @@ lemma compactRound_activeNonzero_carrierEndpoint
       historyIndex observedIndex hne x hactive hpathBit hcontrolBit hcompare
       hscratchA hscratchB hcarry hwork hfinal
 
-set_option maxHeartbeats 800000 in
 -- The source equality and carrier endpoint are normalized together here.
 /-- A nonterminated active compact round advances the clean-prefix invariant
 by exactly one source round. -/
@@ -632,7 +630,6 @@ lemma compactRound_activeNonzero_cleanPrefixInvariant
             observedIndex).get x := endpoint.history_preserved observedIndex hne
       _ = false := inv.history_fresh observedIndex (by omega)
 
-set_option maxHeartbeats 800000 in
 -- The exact inactive handoff record is normalized against the source round.
 /-- A terminating or already inactive compact round advances the clean-prefix
 invariant by one padding round. -/
@@ -825,7 +822,6 @@ lemma compactRound_cleanPrefixInvariant
             counterTail hfit hcounterWidth p input rounds hstrict x inv (by
               simp [hxactive, hxzero])
 
-set_option maxHeartbeats 800000 in
 -- Prefix induction repeatedly composes the exact compact one-round contract.
 /-- Every bounded prefix of the literal compact ledger satisfies the clean
 physical/source invariant. -/
@@ -877,7 +873,6 @@ lemma compactFold_cleanPrefixInvariant
   exact compactFoldPrefix_cleanInvariant fieldTail counterTail hfit
     hcounterWidth p input target hpOdd hinput (2 * fieldTail.succ) (by omega)
 
-set_option maxHeartbeats 800000 in
 -- The full trace endpoint is unfolded once after the prefix induction.
 /-- The direct compact fold reaches the exact fixed-round source state while
 restoring its one shared workspace and preserving the caller's public target. -/

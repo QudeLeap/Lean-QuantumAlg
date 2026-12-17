@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.Depth.Expr
 
 /-!
 # Dependency depth of generated adjoints

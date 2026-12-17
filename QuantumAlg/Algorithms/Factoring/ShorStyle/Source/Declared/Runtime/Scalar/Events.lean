@@ -11,19 +11,7 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Sca
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Cardinality
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.ClassicalCoordinates
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Layout
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ZReset.Resources
 import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
-import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 
 /-!
 # Width-only scalar counts of the complete declared Shor execution

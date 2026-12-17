@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 import Mathlib.Analysis.Fourier.ZMod
 import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Tactic
 
 /-!
 # Finite cyclic character transforms and fiber amplitudes

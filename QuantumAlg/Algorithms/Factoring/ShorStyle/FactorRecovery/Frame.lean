@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Execution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Frame
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope.Frame
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Frame
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Structural reads through the complete actual factor tail

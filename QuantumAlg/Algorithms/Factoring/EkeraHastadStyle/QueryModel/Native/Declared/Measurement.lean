@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
 import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Measurement.Matrix
-import all QuantumAlg.Core.Execution.Classical.Native
 
 /-!
 # Physical exponent measurement and paid bit packing

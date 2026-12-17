@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Address
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Reused.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Readout
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 
 /-!
 # Original native seed conditions for inactive EEA execution

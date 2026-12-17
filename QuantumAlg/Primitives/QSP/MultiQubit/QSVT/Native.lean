@@ -14,8 +14,6 @@ import all QuantumAlg.Components.Oracle.ProjectedSignal.Circuit
 import all QuantumAlg.Components.Oracle.ProjectedSignal.Source
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.ProjectorPhase
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!
 # Actual alternating projected-signal execution

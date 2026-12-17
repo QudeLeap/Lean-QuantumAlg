@@ -12,15 +12,9 @@ public import QuantumAlg.Core.Base.Accounting.Context
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Allocation
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Seed
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Empty
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
 # Chronological RSA batches on the actual measured constant-workspace bank
@@ -37,7 +31,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines
 open EkeraHastadStyle.Canonical
@@ -112,7 +106,7 @@ def members (input : Input N) (count : Nat) (batch : Fin count) :
 /-- All configured paid packed observations are the actual classical recovery inputs. -/
 def terminals (count : Nat) (batch : Fin count) :
     LatticePairRecoveryBatch.Terminals (readyContext base noQuantum N count) N
-      configuration.additionalMembers :=
+      Configuration.additionalMembers :=
   fun index => FirstAccepted.cellRead (bankWrite base noQuantum N count
     (Recycling.ClassicalFrame.packedRef base N count batch index))
 

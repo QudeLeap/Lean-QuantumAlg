@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Scan.Frame
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Borrowed.Agreement
 
 /-!
 # Complete-store agreement of the actual runtime recovery scan

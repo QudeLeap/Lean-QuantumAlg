@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Frame
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Gates
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 
 /-!
 # Literal product instructions on the complete measured frame

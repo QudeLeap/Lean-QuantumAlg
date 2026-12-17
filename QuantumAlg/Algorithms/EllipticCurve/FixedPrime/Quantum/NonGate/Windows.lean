@@ -8,15 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Boundary
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Resources
-import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Code
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.NonGate
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.QueryShape
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Ports
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Scoped
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Sequence
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Resources
 
 /-! # Table, query, feedback and readout events on both chronological schedules -/
 

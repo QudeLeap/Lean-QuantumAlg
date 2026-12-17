@@ -8,11 +8,6 @@ module
 
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.OddTime
-import all
-  QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Arithmetic
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Capacity.Resources
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Resources
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
 
 /-! # Actual quantum event ledger on the supported two-stream member -/
 

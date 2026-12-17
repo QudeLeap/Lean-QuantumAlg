@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag.Encoding
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Marginal
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Unconditional admission for an encoded classical spectator

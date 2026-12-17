@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Size
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-! # Static sizes of the actual runtime batch setup and output selection -/
 
@@ -26,7 +24,7 @@ variable {base : RuntimeCtx .quantum} (noQuantum : base.quantumWires = [])
   {N count : Nat} (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
 
 /-- The four native input writes precede the complete width-only modular power. -/
-lemma setupBatch_size [Configuration] (batch : Fin count) :
+lemma setupBatch_size {batchExtra : Nat} [Configuration batchExtra] (batch : Fin count) :
     (setupBatch base noQuantum N modulus count batch).size = 18 * (arithmeticBits N + 1) + 20 := by
   simp only [setupBatch, Trial.setup, Modular.NativePower.Target.code, Circuit.circuit_seq_size,
     BitWord.instruction, Circuit.circuit_classical_size, Modular.NativePower.Runtime.into_size,
@@ -38,7 +36,7 @@ def memberSizeLimit (N : Nat) : Nat :=
   ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.roundSizeLimit
     (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
 
-private lemma member_size_le [Configuration] (batch : Fin count)
+private lemma member_size_le {batchExtra : Nat} [Configuration batchExtra] (batch : Fin count)
     (index : Fin membersPerBatch) :
     (member base noQuantum N modulus count batch index).size ≤ memberSizeLimit N :=
   ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.round_size_le
@@ -49,7 +47,7 @@ private lemma member_size_le [Configuration] (batch : Fin count)
     (frameModulus N count modulus) (packedRef base N count batch index)
 
 /-- The chronological batch counts each stored member, with one additional sequence node. -/
-lemma members_size_le [Configuration] (batch : Fin count) :
+lemma members_size_le {batchExtra : Nat} [Configuration batchExtra] (batch : Fin count) :
     (members base noQuantum N modulus count batch).size ≤
       1 + membersPerBatch * (memberSizeLimit N + 1) :=
   Circuit.forRange_size_le membersPerBatch (memberSizeLimit N)
@@ -105,7 +103,7 @@ private lemma optionalAllocated_size {model : ExecutionModel} [BitWord.Selected 
     omega)
 
 /-- All stored candidate arms and the three actual optional-selector workspaces are counted. -/
-lemma select_size [Configuration] :
+lemma select_size {batchExtra : Nat} [Configuration batchExtra] :
     (select base noQuantum N count).size = 10 * count + 6 :=
   optionalAllocated_size (model := Model) _ _
 

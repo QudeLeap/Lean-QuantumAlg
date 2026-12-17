@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Context.Embedding
 public import QuantumAlg.Core.Base.Layout.Quantum.Selection
 import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Context.Permutation.Layout
-import all QuantumAlg.Core.Execution.Context.Relabeling.Layout
-import all QuantumAlg.Core.Execution.Context.Union.Basis
 import Mathlib.Data.Finset.Image
 
 /-!

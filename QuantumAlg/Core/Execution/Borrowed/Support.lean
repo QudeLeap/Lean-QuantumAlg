@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Probability
 import all QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Core.Execution.State

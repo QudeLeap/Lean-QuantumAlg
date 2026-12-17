@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Actual runtime-table lookup quantum and classical coordinates

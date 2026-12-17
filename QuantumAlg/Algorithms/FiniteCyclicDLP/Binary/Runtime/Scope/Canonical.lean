@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Observation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Input
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source.Terminal
 
 /-! # The public run reads the output cell written inside its actual terminal frame -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 
 /-!

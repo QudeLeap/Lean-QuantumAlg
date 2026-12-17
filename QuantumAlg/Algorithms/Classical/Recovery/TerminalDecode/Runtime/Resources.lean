@@ -8,11 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Program
 import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Program
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-! # All-path resources of the actual decoder and both stored folds -/
 

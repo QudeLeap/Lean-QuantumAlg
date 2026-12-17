@@ -18,11 +18,6 @@ import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Execution.Input
 import all QuantumAlg.Core.Execution.State.Requirement
 import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Util.FinPow.BitReverse
 
 /-!
 # Independent measured Fourier specification

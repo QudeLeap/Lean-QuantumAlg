@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Generic.Pipeline
-import all QuantumAlg.Components.Encoded.BitGates.Word.ZeroTest
 
 /-!
 # Exceptional-cleanup physical layout
@@ -32,7 +31,7 @@ open Nat.FixedWidth
 
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 /-- The cleanup suffix consists of an `f`-bit zero-test chain, its predicate
 bit, one clean controlled-branch work bit, and two clean source padding bits. -/

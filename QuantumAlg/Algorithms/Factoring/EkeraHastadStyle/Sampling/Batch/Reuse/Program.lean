@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Seed
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed.Blocks
 
 /-!
 # Actual fresh sampling and sixteen more rounds on the same bank

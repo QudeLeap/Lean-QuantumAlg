@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Record
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow.OriginalReadout
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.OriginalAction
-import Lean.Elab.Tactic.Omega
 
 /-! # Both actual restoration halves realize the original selector action -/
 

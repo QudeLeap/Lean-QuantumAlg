@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.Classical.MapLaws
 import all QuantumAlg.Core.Execution.Classical.Step.History
 import all QuantumAlg.Core.Execution.Random.Map
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.General
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Mathematical history maps commute with actual state instructions

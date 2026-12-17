@@ -7,13 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.Frame
-import all QuantumAlg.Core.Algorithm.Composition.Parallel.Projection
-import all QuantumAlg.Core.Algorithm.Composition.Parallel.Service
-import all QuantumAlg.Core.Execution.Composition.Parallel
 import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
 import all QuantumAlg.Core.Execution.Input.Oracle.Service
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Unconditional inputs for the two borrowed restoration guarantees

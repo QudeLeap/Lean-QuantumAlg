@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 
 /-! # Literal native counts in the actual controlled source reflection -/
 

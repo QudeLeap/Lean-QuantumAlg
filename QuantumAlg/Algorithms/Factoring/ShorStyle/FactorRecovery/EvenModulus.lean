@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Construction
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Encoding
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # The original even-modulus exception executes and writes factor two

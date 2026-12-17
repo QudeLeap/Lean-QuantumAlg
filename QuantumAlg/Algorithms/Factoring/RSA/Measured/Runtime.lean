@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.Factoring.RSA.Configuration
 public import QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Empty
 
 /-! # One actual initializer and the original complete chronological RSA retry program -/
@@ -20,7 +19,7 @@ noncomputable section
 
 open Execution EkeraHastadStyle.Canonical
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))

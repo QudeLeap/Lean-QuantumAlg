@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag
 import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Diagonal reference tags under classical coordinates and finite sums

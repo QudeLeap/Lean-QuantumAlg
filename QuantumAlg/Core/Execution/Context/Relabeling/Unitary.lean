@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Relabeling.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Native unitary instructions on injectively mapped systems

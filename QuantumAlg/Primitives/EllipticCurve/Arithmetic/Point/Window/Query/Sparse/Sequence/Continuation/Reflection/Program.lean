@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Normal
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Reflection.Sparse.Program
-import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Code
 
 /-!
 # The actual right-associated native reflection group

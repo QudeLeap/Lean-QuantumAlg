@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Coherent
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Records.Coherent
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Frame
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
 
 /-!
 # Actual common-alpha coherent modular reduction with reused physical record cells

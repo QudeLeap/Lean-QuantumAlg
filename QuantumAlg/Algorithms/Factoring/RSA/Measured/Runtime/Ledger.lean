@@ -43,7 +43,7 @@ private lemma eventLedger_decompose (events : List (Resource.Event Model)) :
         ResourcePool.ofList_append, eventLedger_singleton event, earlier]
       ac_rfl
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The zero program has no events; positive batches pay each independent native coordinate. -/
 def runEventBudget (N : Nat) : Nat → ResourcePool Model

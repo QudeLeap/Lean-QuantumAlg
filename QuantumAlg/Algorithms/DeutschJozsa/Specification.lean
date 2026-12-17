@@ -11,7 +11,6 @@ public import QuantumAlg.Algorithms.DeutschJozsa.Construction
 public import QuantumAlg.Primitives.WalshHadamard.Readout.Context
 public import QuantumAlg.Primitives.WalshHadamard.Readout.Storage
 import all QuantumAlg.Algorithms.DeutschJozsa.Construction
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!

@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.ActionResour
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.SelectorResources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.RotationResources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Exact
-import all QuantumAlg.Core.Execution.Quantum.Gate.Instruction
-import all QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 
 /-! # Resource readback on the real paid slot's full chronological path -/
 

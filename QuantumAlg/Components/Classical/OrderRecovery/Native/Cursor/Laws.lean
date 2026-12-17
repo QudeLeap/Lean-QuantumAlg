@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Cursor
-import Mathlib.Data.List.Nodup
 
 /-!
 # Exact stored-word semantics of Euclidean cursor advancement

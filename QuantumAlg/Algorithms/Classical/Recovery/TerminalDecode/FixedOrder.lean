@@ -14,15 +14,11 @@ public import QuantumAlg.Util.Classical.TerminalDecode
 public import Mathlib.Data.Multiset.Replicate
 import all QuantumAlg.Algorithms.Classical.Endpoint
 import all QuantumAlg.Util.Classical.TerminalDecode
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.RelationalLaws
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Components.Classical.TerminalDecode.Retained.Semantics
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
-import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-!
 # Typed fixed-order terminal decoder compatibility

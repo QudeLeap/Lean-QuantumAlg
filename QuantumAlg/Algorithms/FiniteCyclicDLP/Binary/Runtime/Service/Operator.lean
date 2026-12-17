@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Service
 import all QuantumAlg.Core.Execution.Context.Embedding.Unitary.Placement
-import all QuantumAlg.Core.Execution.Context.Embedding.Union
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Composition
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Placement
-import all QuantumAlg.Components.Gates.SingleQubit.Placement
 
 /-! # Passing the original group service through an idle branch preserves the exact operator -/
 

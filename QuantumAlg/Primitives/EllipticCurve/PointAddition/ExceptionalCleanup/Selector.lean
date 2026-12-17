@@ -33,7 +33,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 /-- The source position of a mutable-X bit in the widened zero-test word. -/
 private def mutableSourceIndex (bit : Fin params.width) :

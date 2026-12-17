@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.Construction
 public import QuantumAlg.Components.Gates.Rotation.Operator
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Two selected Z rotations from an actual native word

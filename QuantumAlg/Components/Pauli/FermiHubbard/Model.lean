@@ -10,10 +10,7 @@ import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.FermiHubbard.Onsite
 import all QuantumAlg.Components.Pauli.FermiHubbard.Onsite
 import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
-import all QuantumAlg.Components.Pauli.Sum
-import all QuantumAlg.Components.Pauli.Sum.Family
 import all QuantumAlg.Components.Pauli.JordanWigner.Hopping
-import all QuantumAlg.Core.Base.Hamiltonian
 
 /-!
 # Periodic Fermi–Hubbard Hamiltonian

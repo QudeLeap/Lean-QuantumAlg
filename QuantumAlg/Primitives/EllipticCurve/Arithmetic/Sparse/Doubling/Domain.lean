@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
 import all QuantumAlg.Util.Nat.FixedWidth.Modular.NearPower.Double
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Derived sparse-domain cases for complete odd-modulus doubling

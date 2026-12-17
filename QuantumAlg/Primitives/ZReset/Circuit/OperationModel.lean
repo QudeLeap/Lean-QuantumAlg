@@ -11,8 +11,6 @@ import all QuantumAlg.Primitives.ZReset.Circuit
 import all QuantumAlg.Components.QuditShift.Reset.Circuit
 import all QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # Classical-language independence of one physical reset

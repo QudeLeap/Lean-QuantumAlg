@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Step
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Workspace.Resources
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-!
 # Native step resources in the common measured scalar context

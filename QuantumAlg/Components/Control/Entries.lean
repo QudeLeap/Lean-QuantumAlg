@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Util.FinPow
 public import QuantumAlg.Components.Control
 import all QuantumAlg.Components.Control
-import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Exact entries of a qubit-controlled mathematical operator

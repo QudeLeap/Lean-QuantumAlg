@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Mask.Value
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-! # Original finite row inputs and mask constants -/
 

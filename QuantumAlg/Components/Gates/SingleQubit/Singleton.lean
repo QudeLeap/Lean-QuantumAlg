@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # A native operation on the sole physical qubit

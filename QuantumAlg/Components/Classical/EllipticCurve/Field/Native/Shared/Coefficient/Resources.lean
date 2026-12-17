@@ -10,10 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coe
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Cardinality
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Cardinality
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Bounds
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-!
 # Paid stored-modulus coefficient resources

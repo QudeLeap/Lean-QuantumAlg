@@ -12,7 +12,6 @@ public import QuantumAlg.Algorithms.EllipticCurve.Resources.Guarantees
 public import QuantumAlg.Algorithms.EllipticCurve.Resources.Work
 public import QuantumAlg.Algorithms.EllipticCurve.Resources.Space
 import all QuantumAlg.Algorithms.EllipticCurve.Resources
-import all QuantumAlg.Algorithms.EllipticCurve.Resources.Execution
 
 /-! # The named fixed-prime solver and ordinary clients of its specification -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Partition
-import all QuantumAlg.Core.Base.Accounting.Context.LayoutView
 import Mathlib.Data.List.OfFn
 
 /-!

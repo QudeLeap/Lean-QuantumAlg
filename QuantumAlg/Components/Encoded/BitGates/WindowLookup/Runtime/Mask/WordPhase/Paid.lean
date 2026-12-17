@@ -6,11 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Initialization
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Scope
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Selector
-import all QuantumAlg.Core.Execution.Composition.Identity
 
 /-! # Actual mask preparation and the recorded selector share one lexical scope -/
 

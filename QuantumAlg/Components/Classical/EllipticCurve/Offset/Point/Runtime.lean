@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input
-import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Model
 
 /-!
 # Paid offset-point preparation from the original runtime input

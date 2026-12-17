@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Candidate.Prefix
-import all QuantumAlg.Util.Classical.OrderRecovery
 
 /-!
 # Exact arithmetic of the actual Euclidean candidate prefix

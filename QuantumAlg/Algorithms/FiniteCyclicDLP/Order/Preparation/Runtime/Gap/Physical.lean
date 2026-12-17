@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Exact
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Physical
-import all QuantumAlg.Components.Gates.SingleQubit.Placement
 
 /-! # Each paid active gap retains the original native physical ports -/
 

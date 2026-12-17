@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Final.Values
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Coordinates
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Identity
 
 /-!
 # Actual complete five-table construction has the original canonical group values

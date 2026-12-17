@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 
 /-!
 # Exact literal seed-loader count on the actual complete physical frame

@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.S
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Operator
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Slices
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Frame
-import all QuantumAlg.Core.Execution.Context.Embedding.Selection
 
 /-! # Construct the actual open-rotation placement by slicing the original owned bank -/
 

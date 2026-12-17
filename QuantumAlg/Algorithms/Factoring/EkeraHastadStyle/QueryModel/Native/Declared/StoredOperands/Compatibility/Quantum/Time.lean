@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Scope
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Exact original quantum time after actual paid classical normalization -/
 

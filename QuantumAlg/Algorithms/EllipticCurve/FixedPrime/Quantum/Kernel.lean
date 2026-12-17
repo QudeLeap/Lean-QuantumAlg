@@ -6,9 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Clean.Resources
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-! # Scalar charges of the two word operations repeated in a point update -/
 

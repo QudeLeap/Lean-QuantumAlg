@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 public import QuantumAlg.Core.Base.Gate.Unitary.Permutation
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
 
 /-!

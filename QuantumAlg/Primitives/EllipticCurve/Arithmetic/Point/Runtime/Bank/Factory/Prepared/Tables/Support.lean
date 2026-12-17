@@ -11,11 +11,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Fac
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Seed.Execution
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Runtime.Correctness
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Order
-import all QuantumAlg.Util.Nat.SuccessParameters
-import all QuantumAlg.Core.Execution.State.Support
-import all QuantumAlg.Core.Execution.Random.Kernel
-
 
 /-!
 # Canonical five-array values from the same actual preparation and seed

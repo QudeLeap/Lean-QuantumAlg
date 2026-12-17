@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling
 
 /-!

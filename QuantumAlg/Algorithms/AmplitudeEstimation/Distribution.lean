@@ -7,13 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Probability
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Construction
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Execution
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Storage
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Specification
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Actual amplitude-estimation probabilities and the original success bound

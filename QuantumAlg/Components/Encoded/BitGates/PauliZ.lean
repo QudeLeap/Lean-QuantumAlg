@@ -7,13 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Hadamard.Coordinates
-import all QuantumAlg.Components.Encoded.BitGates.Basic
 import all QuantumAlg.Components.Gates.SingleQubit.Diagonal
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Native Pauli Z and exact global phase

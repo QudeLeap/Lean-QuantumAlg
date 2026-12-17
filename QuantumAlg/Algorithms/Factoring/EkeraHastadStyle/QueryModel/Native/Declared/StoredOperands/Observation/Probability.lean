@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Observation.Law
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Outcome
-import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
 import all QuantumAlg.Core.Execution.Basis.Seeded.Observation
 import all QuantumAlg.Core.Execution.Reference.Observation
 import all QuantumAlg.Core.Measure.RealWeights

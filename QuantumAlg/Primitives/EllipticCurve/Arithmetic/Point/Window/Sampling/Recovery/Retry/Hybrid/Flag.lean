@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.BorrowedInput.Prepared
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Soundness.Verifier
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Support
-import all QuantumAlg.Core.Execution.State.Support
-import all QuantumAlg.Core.Execution.Random.Kernel
 
 /-! # What the paid order decision returns on every live store -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Selected
 import all QuantumAlg.Core.Execution.Measurement.Matrix
-import all QuantumAlg.Core.Execution.Classical.Native
 
 /-!
 # Physical phase measurement and paid bit packing

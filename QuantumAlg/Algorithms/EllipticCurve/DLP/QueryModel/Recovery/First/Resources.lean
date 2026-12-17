@@ -9,11 +9,6 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Protocol
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Allocation
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Both complete first-cycle live-storage peaks

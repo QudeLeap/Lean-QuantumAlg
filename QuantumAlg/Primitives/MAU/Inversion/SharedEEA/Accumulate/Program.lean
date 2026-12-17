@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Layout
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.CorrectedSchedule
-import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 
 /-!
 # Actual compute, modular addition, and full shared-EEA uncomputation

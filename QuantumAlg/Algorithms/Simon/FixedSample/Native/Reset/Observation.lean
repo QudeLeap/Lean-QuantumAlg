@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Support
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Store
-import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Equivalence
 import all QuantumAlg.Core.Execution.Reference.Weighted
 
 /-!

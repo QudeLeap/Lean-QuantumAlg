@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Prefix.Layout
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Program
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sqrt.Program
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Actual quadratic center and discriminant computation

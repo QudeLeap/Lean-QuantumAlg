@@ -7,12 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Execution.Preparation.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!
 # The physical control and its actual classical outcome

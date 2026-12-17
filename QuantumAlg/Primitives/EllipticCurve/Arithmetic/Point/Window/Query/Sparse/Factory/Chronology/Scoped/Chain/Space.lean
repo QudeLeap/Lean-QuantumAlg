@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program.Composition
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Chain
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Selection.Storage
-import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-! # One scratch bank shared by all six measured queries -/
 

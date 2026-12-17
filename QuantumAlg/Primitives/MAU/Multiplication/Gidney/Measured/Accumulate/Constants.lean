@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate
 
 /-!
 # Exact static positive and negative modular weights of the actual MAC words

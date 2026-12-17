@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Execution
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Normalization
-import all
-  QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic.Instrument.Mixed
 
 /-!
 # Actual two-stream mixed records with arithmetic-independent source matrices

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Stage
 
 /-! # Stored syntax of the actual three-word variable multiplier -/
 

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Layout.Separation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Moments
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # The actual sixteen-round batch has the original conditional vector distribution

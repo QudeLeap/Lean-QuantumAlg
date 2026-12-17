@@ -10,11 +10,6 @@ public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 public import QuantumAlg.Components.Oracle.SignalProcessing
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 import all QuantumAlg.Components.Oracle.SignalProcessing
-import all QuantumAlg.Components.Oracle.BlockEncoding
-import all QuantumAlg.Components.Control
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Intrinsic branch averages and scalar block encodings

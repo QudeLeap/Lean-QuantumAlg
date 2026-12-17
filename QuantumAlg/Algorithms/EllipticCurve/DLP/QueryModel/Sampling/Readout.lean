@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
 import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Basis.Seeded
 
 /-!
 # Actual retained ECDLP readout with complete store and reference entries

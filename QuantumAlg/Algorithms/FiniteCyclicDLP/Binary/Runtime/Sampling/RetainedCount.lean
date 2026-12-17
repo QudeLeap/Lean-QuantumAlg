@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Support
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Selection.Support
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Observation
 
 /-! # The real selection comparison and idle arm preserve the paid count -/

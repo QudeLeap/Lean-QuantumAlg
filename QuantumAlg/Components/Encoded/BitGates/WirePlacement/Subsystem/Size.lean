@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Size
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Count both stored placement nodes of an isolated physical subsystem -/
 

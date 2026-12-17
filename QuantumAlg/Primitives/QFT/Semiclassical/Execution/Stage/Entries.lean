@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage.Source
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Head
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Tail
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Entries of the literal Fourier head-stage operator

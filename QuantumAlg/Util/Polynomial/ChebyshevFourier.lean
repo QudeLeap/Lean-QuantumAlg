@@ -106,6 +106,10 @@ def FourierCircleNormalization (L : ℕ) (A B : ℂ[X]) : Prop :=
     lEval L A θ * starRingEnd ℂ (lEval L A θ)
       + lEval L B θ * starRingEnd ℂ (lEval L B θ) = 1
 
+-- The translation uses the coefficient and evaluation projections only.
+-- Neither constructor injectivity nor a size equation is needed for these witnesses.
+set_option genSizeOfSpec false in
+set_option genInjectivity false in
 /-- Data carried by a Chebyshev-Fourier translation candidate. -/
 structure ChebyshevFourierTranslationData (d : ℕ)
     (P Q A B : ℂ[X]) where
@@ -128,13 +132,6 @@ structure ChebyshevFourierTranslationData (d : ℕ)
   evalQ :
     ∀ θ : ℝ, lEval (2 * d) B θ =
       (Real.sin θ : ℂ) * Q.eval (Real.cos θ : ℂ)
-
-attribute [-simp] ChebyshevFourierTranslationData.mk.injEq
-attribute [-simp] ChebyshevFourierTranslationData.mk.sizeOf_spec
--- Generated structure lemmas are intentionally not simp-normal forms; keep the
--- exception declaration-scoped instead of suppressing `simpNF` for the file.
-attribute [nolint simpNF] ChebyshevFourierTranslationData.mk.injEq
-attribute [nolint simpNF] ChebyshevFourierTranslationData.mk.sizeOf_spec
 
 /-- The explicit Chebyshev-Fourier pointwise normalization equivalence. -/
 lemma chebyshev_fourier_pointwise_normalization_iff {d : ℕ}

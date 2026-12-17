@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Seed
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Input
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Operands
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Program.Order
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Density
-import all QuantumAlg.Core.Execution.Basis.Seeded.Local
 
 /-! # Actual lexical entry and the order guard retain the original prepared zero bank -/
 

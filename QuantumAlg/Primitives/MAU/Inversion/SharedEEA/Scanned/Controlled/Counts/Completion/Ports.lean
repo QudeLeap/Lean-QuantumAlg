@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.PortProgram
-import all QuantumAlg.Components.Encoded.BitGates.Word.Reverse
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 
 /-!
 # Native coordinates of the actual full output-port orientation

@@ -11,8 +11,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Native execution on the original canonical prefix

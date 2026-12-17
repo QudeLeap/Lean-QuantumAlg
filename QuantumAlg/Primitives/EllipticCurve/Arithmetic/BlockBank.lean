@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 import all QuantumAlg.Components.Encoded.BitGates.Word.CopyValue
 /-!
 # Homogeneous arithmetic-block banks

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.Record
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Complete actual row blocks and caller storage restoration

@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Spa
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.FullInitialPair
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.GoodFiber
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.Fourier
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.ReservedStore
 
 /-! # The whole paid schedule is ready on each normalized pair-span test of its own record -/
 

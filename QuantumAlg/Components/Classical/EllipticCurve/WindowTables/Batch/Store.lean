@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Execution
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete actual scalar-write form of the scoped native multiply

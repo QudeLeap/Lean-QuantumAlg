@@ -7,15 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power
 import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Components.Classical.NumberTheory.FactorRange
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static size of the original half-order power and gcd selection -/
 

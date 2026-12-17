@@ -12,7 +12,7 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Counts
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Space
 public import QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Core.Execution.State.Requirement
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 

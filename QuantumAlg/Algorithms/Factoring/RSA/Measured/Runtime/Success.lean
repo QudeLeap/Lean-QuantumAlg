@@ -23,7 +23,7 @@ open Execution ClassicalRoutines.FirstAccepted.Direct EkeraHastadStyle.Canonical
 
 attribute [local instance] Classical.decEq
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) {N : Nat}
   (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
@@ -82,8 +82,8 @@ lemma run_successProbability_ge (key : GoodKeyModel N) :
     (Subsingleton.elim specification key.input)
   rw [sameFailure]
   exact tsub_le_tsub_left
-    (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le_of_count_ge key
-      (by have original := configuration.originalMembers
+    (pow_le_pow_left (NativeBatchSuccess.sampled_none_le_of_count_ge key
+      (by have original : 14 ≤ Configuration.additionalMembers := configuration.originalMembers
           unfold membersPerBatch
           omega)) count) 1
 

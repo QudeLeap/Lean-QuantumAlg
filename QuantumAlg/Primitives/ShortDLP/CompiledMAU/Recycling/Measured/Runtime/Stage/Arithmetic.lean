@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Execution
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Arithmetic
-import all QuantumAlg.Util.Nat.FixedWidth.Unit.Word.Multiplication
 
 /-! # Canonical runtime-unit arithmetic in the actual stage
 

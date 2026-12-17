@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow.Record
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.OriginalOperator
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Phase.Word
 
 /-! # Compare the paid row with the original physical Store and mask phase -/
 

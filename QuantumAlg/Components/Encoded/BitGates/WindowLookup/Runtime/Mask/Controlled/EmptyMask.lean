@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Transport
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Phase.Word
 import all QuantumAlg.Util.Nat.FixedWidth
 
 /-! # An empty actual stored mask executes the complete identity on both passes -/

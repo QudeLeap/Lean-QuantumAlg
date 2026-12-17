@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.QueryShape
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Widths
-import Lean.Elab.Tactic.Omega
 
 /-! # Exact source cuts in the actual paired chronological window schedule -/
 

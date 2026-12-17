@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Core.Execution.Supplied.Qubits
 public import QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Supplied.Qubits
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Word
-import all QuantumAlg.Util.FinPow
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
 
 /-!
@@ -34,8 +32,8 @@ def workKey : StorageKey := ⟨1⟩
 
 /-- Only the two missing work words are allocated after the supplied exponent and target. -/
 def workQubitLayout (exponentWidth width : Nat) : QubitLayout (width + width) where
-  physical_idx wire := exponentWidth + width + wire.val
-  physical_idx_injective := by
+  physicalIdx wire := exponentWidth + width + wire.val
+  physicalIdxInjective := by
     intro left right same
     change exponentWidth + width + left.val = exponentWidth + width + right.val at same
     apply Fin.ext

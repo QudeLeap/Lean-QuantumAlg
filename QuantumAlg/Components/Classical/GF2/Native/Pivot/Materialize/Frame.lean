@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Semantics
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Actual caller reads preserved by original pivot-mask scopes

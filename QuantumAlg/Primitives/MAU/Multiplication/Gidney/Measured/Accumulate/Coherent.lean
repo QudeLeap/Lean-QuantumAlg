@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Frame
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Coherent
 
 /-!

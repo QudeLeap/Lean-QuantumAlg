@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Selected.Product.Tag
 import all QuantumAlg.Core.Execution.Selected.WordTree
-import all QuantumAlg.Core.Execution.Trace
-import Lean.Elab.Tactic.Omega
 
 /-! # Stored first-word arms with the original complete raw product record -/
 

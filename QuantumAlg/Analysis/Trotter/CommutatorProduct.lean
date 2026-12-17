@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Base.Gate.OperatorNorm
-import Mathlib.Tactic
 
 /-!
 # Local commutator bounds for operator products

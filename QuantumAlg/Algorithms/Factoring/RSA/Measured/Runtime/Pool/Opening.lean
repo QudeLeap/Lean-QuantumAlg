@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.QuantumTime
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source.Pool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime.Events
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Events
 
@@ -26,7 +25,7 @@ def preparationQuantumBudget (width : Nat) : ResourcePool Model :=
   ResourcePool.ofCounts
     [(.preparation (2 : ℕ+), 2 * width + 4), (.gate .singleQubit, 1)]
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))

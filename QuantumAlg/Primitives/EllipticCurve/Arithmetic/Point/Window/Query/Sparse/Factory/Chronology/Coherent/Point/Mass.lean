@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Point.Outcome
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.First.Point
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Path
 
 /-! # The exact six query paths and two reset paths normalize the original word amplitude -/
 

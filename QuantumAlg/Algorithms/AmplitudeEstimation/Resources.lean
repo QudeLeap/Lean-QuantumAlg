@@ -12,18 +12,8 @@ import all QuantumAlg.Algorithms.AmplitudeEstimation.Context
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Storage
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Execution
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Specification
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
-import all QuantumAlg.Primitives.WalshHadamard
-import Mathlib.Data.List.OfFn
 
 /-!
 # Complete native amplitude-estimation events and depth

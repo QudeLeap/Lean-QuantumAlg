@@ -9,13 +9,7 @@ module
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native
 public import QuantumAlg.Components.Oracle.SignalProcessing
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.ProjectorPhase
-import all QuantumAlg.Components.Oracle.ProjectedSignal.Circuit
 import all QuantumAlg.Components.Oracle.SignalProcessing
-import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Components.Control
 
 /-!
 # Exact source semantics of the native alternating word
@@ -112,7 +106,6 @@ lemma phase_branch_matrix {width : Nat} (U : UnitaryOperator (Qubits width))
   simp only [HilbertOperator.tensor_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   ring
 
-set_option maxHeartbeats 800000 in
 -- Each slot transports two full source operators through the canonical physical layout.
 /-- The full native circuit realizes both original source phase products exactly. -/
 lemma circuit_source_matrix {width : Nat} (U : UnitaryOperator (Qubits width))

@@ -8,14 +8,7 @@ module
 
 import all QuantumAlg.Primitives.SwapTest.Execution
 import all QuantumAlg.Primitives.SwapTest.Specification
-import all QuantumAlg.Primitives.SwapTest.Basic
-import all QuantumAlg.Primitives.HadamardTest.Execution
 import all QuantumAlg.Primitives.HadamardTest.Probability
-import all QuantumAlg.Primitives.HadamardTest.Preparation
-import all QuantumAlg.Primitives.HadamardTest.Basic
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # Exact probability of the actual stored SWAP-test outcome

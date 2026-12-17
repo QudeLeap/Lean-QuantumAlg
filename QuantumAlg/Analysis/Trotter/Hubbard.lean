@@ -14,12 +14,6 @@ public import QuantumAlg.Components.Pauli.FermiHubbard.Grouping
 public import QuantumAlg.Components.Pauli.FermiHubbard.ChemicalShift
 import all QuantumAlg.Components.Pauli.FermiHubbard.Grouping
 import all QuantumAlg.Components.Pauli.FermiHubbard.ChemicalShift
-import all QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
-import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.Sum.Family
-import all QuantumAlg.Components.Pauli.Sum
-import all QuantumAlg.Util.Lattice.SquareTorus.Coordinates
-import all QuantumAlg.Core.Base.Hamiltonian
 
 /-!
 # Extensive Hubbard PLAQ commutator bounds

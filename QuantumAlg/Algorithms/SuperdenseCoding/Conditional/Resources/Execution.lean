@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Program
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Path
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Time
 
 /-! # The actual Pauli selections and decoder keep four quantum layers -/
 

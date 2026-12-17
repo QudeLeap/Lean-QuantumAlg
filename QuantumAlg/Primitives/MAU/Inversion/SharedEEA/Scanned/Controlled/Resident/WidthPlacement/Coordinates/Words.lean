@@ -43,7 +43,7 @@ lemma firstWord_wire {small large : Nat} (within : small ≤ large) (index : Fin
             (Fin.castAdd (small + 3) index))))) = _
   unfold frameWires
   repeat' erw [append_left]
-  all_goals rfl
+  rfl
 
 /-- The entire second word, including its three tail positions, uses its carrier word offset. -/
 lemma secondWord_wire {small large : Nat} (within : small ≤ large) (index : Fin (small + 3)) :
@@ -63,7 +63,7 @@ lemma secondWord_wire {small large : Nat} (within : small ≤ large) (index : Fi
   repeat' first
     | erw [append_left]
     | erw [append_right]
-  all_goals rfl
+  rfl
 
 lemma firstWord_lens {small large : Nat} (within : small ≤ large) (index : Fin (small + 3)) :
     carrierBit within
@@ -106,7 +106,7 @@ lemma suffix_lens {small large : Nat} (within : small ≤ large)
   unfold frameWires
   erw [append_right]
   simp only [append_identity]
-  all_goals rfl
+  rfl
 
 /-- Each intrinsic numerical Y bit reads that same numerical bit of the full physical numerator. -/
 lemma numerator_littleEndian_lens {small large : Nat} (within : small ≤ large)

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Native.Word
 import all QuantumAlg.Components.Encoded.BitGates.Word.Swap.Parallel
-import all QuantumAlg.Components.Encoded.BitGates.Parallel
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
 
@@ -32,13 +31,13 @@ private lemma cnot_nativeInstruction {Data : Type} {encoding : BinaryLabelEncodi
     (UnitaryLeaf.gate (oracles := oracles)
       (GateSpec.nativeApplication physical (.cnot control target different))).nativeInstruction =
         .inl (AlgorithmGate.Token.cnot,
-          [physical.physical_idx control.wire, physical.physical_idx target.wire]) := rfl
+          [physical.physicalIdx control.wire, physical.physicalIdx target.wire]) := rfl
 
 private lemma layer_nativeWord {Data : Type} {encoding : BinaryLabelEncoding Data}
     (layer : CnotLayer encoding) (physical : QubitLayout encoding.width) (oracles : OracleModel) :
     (layer.program physical oracles).nativeWord = layer.edges.map fun edge =>
       .inl (AlgorithmGate.Token.cnot,
-        [physical.physical_idx edge.control.wire, physical.physical_idx edge.target.wire]) := by
+        [physical.physicalIdx edge.control.wire, physical.physicalIdx edge.target.wire]) := by
   rw [CnotLayer.program, GateSpec.parallelProgramList, UnitaryCircuit.nativeLayer_nativeWord]
   simp only [CnotLayer.gates, List.map_map, Function.comp_def]
   apply List.map_congr_left
@@ -96,7 +95,7 @@ def footprint (physical : QubitLayout encoding.width) (oracles : OracleModel)
     (left right : EncodedBit.Word encoding width) :
     List (NativeInstruction AlgorithmGate.model oracles) :=
   List.ofFn fun index => .inl (AlgorithmGate.Token.cnot,
-    [physical.physical_idx (left.bit index).wire, physical.physical_idx (right.bit index).wire])
+    [physical.physicalIdx (left.bit index).wire, physical.physicalIdx (right.bit index).wire])
 
 lemma program_nativeWord (frame : Frame encoding width)
     (physical : QubitLayout encoding.width) (oracles : OracleModel) :
@@ -116,10 +115,10 @@ lemma program_nativeWord_eq_of_physical
     (first : Frame encoding width) (second : Frame other width)
     (physical : QubitLayout encoding.width) (otherPhysical : QubitLayout other.width)
     (oracles : OracleModel)
-    (left : ∀ index, physical.physical_idx (first.left.bit index).wire =
-      otherPhysical.physical_idx (second.left.bit index).wire)
-    (right : ∀ index, physical.physical_idx (first.right.bit index).wire =
-      otherPhysical.physical_idx (second.right.bit index).wire) :
+    (left : ∀ index, physical.physicalIdx (first.left.bit index).wire =
+      otherPhysical.physicalIdx (second.left.bit index).wire)
+    (right : ∀ index, physical.physicalIdx (first.right.bit index).wire =
+      otherPhysical.physicalIdx (second.right.bit index).wire) :
     (first.program physical oracles).nativeWord =
       (second.program otherPhysical oracles).nativeWord := by
   rw [program_nativeWord, program_nativeWord]

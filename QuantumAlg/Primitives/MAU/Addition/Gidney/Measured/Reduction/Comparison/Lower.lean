@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Comparison.Layout
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Layout
 
 /-!
 # Exact lower comparison workspace on the same original physical systems

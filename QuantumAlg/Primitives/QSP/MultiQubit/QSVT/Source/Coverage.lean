@@ -11,14 +11,6 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Phases
 
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Projected
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Invariant
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Operator
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Pair
-import all QuantumAlg.Primitives.QSP.SingleQubit.PhaseSynthesis
-import all QuantumAlg.Components.Oracle.SignalProcessing
-import all QuantumAlg.Components.Oracle.Reflection
 
 /-!
 # Assembly of projected QSVT source correctness
@@ -940,6 +932,52 @@ lemma vec_ofDecompositionVector {N : Nat} {U : UnitaryOperator (Qubits N)}
       (SourceSingularInvariantVector.vec tag : HilbertVector (Qubits N)) := by
   cases tag <;> rfl
 
+/-- The input projection and the singular-value polynomial both vanish on
+the right complement, independently of the phase sequence. -/
+private lemma action_eq_on_complement {N d : Nat}
+    {U V : UnitaryOperator (Qubits N)} {left right output : OrthogonalProjector N}
+    {P : Polynomial ℂ} (v : HilbertVector (Qubits N))
+    (hv : HilbertOperator.applyVec (OrthogonalProjector.complement right) v = v) :
+    HilbertOperator.applyVec (sourceProjectedBlock output right V) v =
+      HilbertOperator.applyVec
+        (singularValuePolynomial right d P (projectedUnitaryBlock left right U)) v :=
+  (sourceProjectedBlock_applyVec_eq_zero_of_input_complement_support output right V v hv).trans
+    (singularValuePolynomial_applyVec_eq_zero_of_right_complement
+      (left := left) (right := right) (U := U) (L := d) P hv).symm
+
+/-- Agreement on the three types of right singular vectors and on the right
+complement extends by linearity to every local tag. -/
+private lemma action_eq_of_sectors {N : Nat} {U : UnitaryOperator (Qubits N)}
+    {left right : OrthogonalProjector N} {A B : HilbertOperator (Qubits N)}
+    (hkernel : ∀ block : SourceRightKernelSingularBlock U left right,
+      HilbertOperator.applyVec A block.rightVec = HilbertOperator.applyVec B block.rightVec)
+    (hunit : ∀ block : SourceUnitSingularBlock U left right,
+      HilbertOperator.applyVec A block.rightVec = HilbertOperator.applyVec B block.rightVec)
+    (htwo : ∀ block : SourceTwoDimensionalSingularBlock U left right,
+      HilbertOperator.applyVec A block.rightVec = HilbertOperator.applyVec B block.rightVec)
+    (hperp : ∀ v : HilbertVector (Qubits N),
+      HilbertOperator.applyVec (OrthogonalProjector.complement right) v = v →
+      HilbertOperator.applyVec A v = HilbertOperator.applyVec B v) :
+    ∀ tag : SourceSingularInvariantLocalVector U left right,
+      HilbertOperator.applyVec A (vec tag) = HilbertOperator.applyVec B (vec tag) := by
+  have scaled (c : ℂ) {v : HilbertVector (Qubits N)}
+      (h : HilbertOperator.applyVec A v = HilbertOperator.applyVec B v) :
+      HilbertOperator.applyVec A (c • v) = HilbertOperator.applyVec B (c • v) := by
+    rw [HilbertOperator.applyVec_smul, HilbertOperator.applyVec_smul, h]
+  intro tag
+  cases tag with
+  | unit block => exact hunit block
+  | twoRight block => exact htwo block
+  | twoRightPerp block => exact hperp block.rightPerp block.right_perp_support
+  | rightKernel block => exact hkernel block
+  | scaledRightKernel c block => exact scaled c (hkernel block)
+  | leftKernel block => exact hperp block.rightPerp block.right_perp_support
+  | scaledLeftKernel c block => exact scaled c (hperp block.rightPerp block.right_perp_support)
+  | complement block => exact hperp block.rightPerp block.right_perp_support
+  | scaledComplement c block => exact scaled c (hperp block.rightPerp block.right_perp_support)
+  | inputComplement v hv => exact hperp v hv
+  | zero => simp [vec, HilbertOperator.applyVec]
+
 /-- Local source-sector action equality for every invariant vector in
 `lemma:singInvDec`, after the W-to-R phase conversion has produced the projected
 phase list [GSLW19, BlockHam.tex:655-736,768-849]. -/
@@ -957,213 +995,23 @@ lemma action_eq {N d : Nat} {P Q : Polynomial ℂ}
         HilbertOperator.applyVec
           (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
           (vec tag) := by
-  intro tag
-  cases tag with
-  | unit block =>
-      dsimp [vec]
-      by_cases hd : d % 2 = 0
-      · rw [
-          SourceUnitSingularBlock.sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-            block certificate init last hφs hd,
-          SourceUnitSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-            block P hd hP]
-      · have hdodd : d % 2 = 1 := by omega
-        rw [
-          SourceUnitSingularBlock.sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd
-            block certificate init last hφs hdodd,
-          SourceUnitSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-            block P hdodd hP]
-  | twoRight block =>
-      dsimp [vec]
-      by_cases hd : d % 2 = 0
-      · open SourceTwoDimensionalSingularBlock in
-        rw [
-          sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-            block certificate init last hφs hd,
-          SourceTwoDimensionalSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-            block P hd hP]
-      · have hdodd : d % 2 = 1 := by omega
-        open SourceTwoDimensionalSingularBlock in
-        rw [
-          sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd
-            block certificate init last hφs hdodd,
-          SourceTwoDimensionalSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-            block P hdodd hP]
-  | twoRightPerp block =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-            block.rightPerp = 0 :=
-          sourceProjectedBlock_applyVec_eq_zero_of_input_complement_support
-            (projectedOutputProjector left right d) right
-            (Native.sourceWord U left right
-              (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-            block.rightPerp block.right_perp_support
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) P block.right_perp_support]
-  | rightKernel block =>
-      dsimp [vec]
-      by_cases hd : d % 2 = 0
-      · open SourceRightKernelSingularBlock in
-        rw [
-          sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-            block certificate init last hφs hd,
-          SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-            block P hd hP]
-      · have hdodd : d % 2 = 1 := by omega
-        open SourceRightKernelSingularBlock in
-        rw [
-          sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd block certificate hdodd,
-          SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-            block P hdodd hP]
-  | scaledRightKernel coefficient block =>
-      dsimp [vec]
-      have hblock :
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightVec =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              block.rightVec := by
-        by_cases hd : d % 2 = 0
-        · open SourceRightKernelSingularBlock in
-          rw [
-            sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-              block certificate init last hφs hd,
-            SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-              block P hd hP]
-        · have hdodd : d % 2 = 1 := by omega
-          open SourceRightKernelSingularBlock in
-          rw [
-            sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd block certificate hdodd,
-            SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-              block P hdodd hP]
-      simpa only [HilbertOperator.applyVec_smul] using
-        congrArg (fun v : HilbertVector (Qubits N) => coefficient • v) hblock
-  | leftKernel block =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-            block.rightPerp = 0 :=
-          SourceLeftKernelSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-            block
-            (Native.sourceWord U left right
-              (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) P block.right_perp_support]
-  | scaledLeftKernel coefficient block =>
-      dsimp [vec]
-      have hblock :
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp = 0 :=
-            SourceLeftKernelSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-              block
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) P block.right_perp_support]
-      simpa only [HilbertOperator.applyVec_smul] using
-        congrArg (fun v : HilbertVector (Qubits N) => coefficient • v) hblock
-  | complement block =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-            block.rightPerp = 0 :=
-          SourceComplementSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-            block
-            (Native.sourceWord U left right
-              (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) P block.right_perp_support]
-  | scaledComplement coefficient block =>
-      dsimp [vec]
-      have hblock :
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp = 0 :=
-            SourceComplementSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-              block
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) P block.right_perp_support]
-      simpa only [HilbertOperator.applyVec_smul] using
-        congrArg (fun v : HilbertVector (Qubits N) => coefficient • v) hblock
-  | inputComplement rightPerp hright_perp =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-            rightPerp = 0 :=
-          sourceProjectedBlock_applyVec_eq_zero_of_input_complement_support
-            (projectedOutputProjector left right d) right
-            (Native.sourceWord U left right
-              (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-            rightPerp hright_perp
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-              rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) P hright_perp]
-  | zero =>
-      simp [vec, HilbertOperator.applyVec]
+  rcases Nat.mod_two_eq_zero_or_one d with hd | hd
+  · refine action_eq_of_sectors ?_ ?_ ?_ action_eq_on_complement
+    all_goals
+      intro block
+      exact (block.sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
+        certificate init last hφs hd).trans
+        (block.singularValuePolynomial_applyVec_rightVec_of_even P hd hP).symm
+  · refine action_eq_of_sectors ?_ ?_ ?_ action_eq_on_complement
+    · intro block
+      exact (block.sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd
+        certificate hd).trans
+        (block.singularValuePolynomial_applyVec_rightVec_of_odd P hd hP).symm
+    all_goals
+      intro block
+      exact (block.sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd
+        certificate init last hφs hd).trans
+        (block.singularValuePolynomial_applyVec_rightVec_of_odd P hd hP).symm
 
 /-- Local source-sector action equality for the negated projected phase list.
 This is the source-level half of the `U_{-Φ}` branch used in
@@ -1183,236 +1031,23 @@ lemma action_eq_negProjectedPhases {N d : Nat} {P Q : Polynomial ℂ}
         HilbertOperator.applyVec
           (singularValuePolynomial right d (conjP P) (projectedUnitaryBlock left right U))
           (vec tag) := by
-  intro tag
-  cases tag with
-  | unit block =>
-      dsimp [vec]
-      by_cases hd : d % 2 = 0
-      · rw [
-          SourceUnitSingularBlock.sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_even
-            block certificate init last hφs hd,
-          SourceUnitSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-            block (conjP P) hd hP.conjP]
-      · have hdodd : d % 2 = 1 := by omega
-        rw [
-          SourceUnitSingularBlock.sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_odd
-            block certificate init last hφs hdodd,
-          SourceUnitSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-            block (conjP P) hdodd hP.conjP]
-  | twoRight block =>
-      dsimp [vec]
-      by_cases hd : d % 2 = 0
-      · open SourceTwoDimensionalSingularBlock in
-        rw [
-          sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_even
-            block certificate init last hφs hd,
-          SourceTwoDimensionalSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-            block (conjP P) hd hP.conjP]
-      · have hdodd : d % 2 = 1 := by omega
-        open SourceTwoDimensionalSingularBlock in
-        rw [
-          sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_odd
-            block certificate init last hφs hdodd,
-          SourceTwoDimensionalSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-            block (conjP P) hdodd hP.conjP]
-  | twoRightPerp block =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (negPhases
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-            block.rightPerp = 0 :=
-          sourceProjectedBlock_applyVec_eq_zero_of_input_complement_support
-            (projectedOutputProjector left right d) right
-            (Native.sourceWord U left right
-              (negPhases
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-            block.rightPerp block.right_perp_support
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P) (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) (conjP P) block.right_perp_support]
-  | scaledComplement coefficient block =>
-      dsimp [vec]
-      have hblock :
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (negPhases
-                    (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-              block.rightPerp =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P)
-                (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (negPhases
-                    (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-              block.rightPerp = 0 :=
-            SourceComplementSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-              block
-              (Native.sourceWord U left right
-                (negPhases
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d (conjP P)
-                  (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) (conjP P)
-              block.right_perp_support]
-      simpa only [HilbertOperator.applyVec_smul] using
-        congrArg (fun v : HilbertVector (Qubits N) => coefficient • v) hblock
-  | rightKernel block =>
-      dsimp [vec]
-      by_cases hd : d % 2 = 0
-      · open SourceRightKernelSingularBlock in
-        rw [
-          sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_even
-            block certificate init last hφs hd,
-          SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-            block (conjP P) hd hP.conjP]
-      · have hdodd : d % 2 = 1 := by omega
-        open SourceRightKernelSingularBlock in
-        rw [
-          sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_odd block certificate hdodd,
-          SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-            block (conjP P) hdodd hP.conjP]
-  | scaledRightKernel coefficient block =>
-      dsimp [vec]
-      have hblock :
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (negPhases
-                    (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-              block.rightVec =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P)
-                (projectedUnitaryBlock left right U))
-              block.rightVec := by
-        by_cases hd : d % 2 = 0
-        · open SourceRightKernelSingularBlock in
-          rw [
-            sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_even
-              block certificate init last hφs hd,
-            SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-              block (conjP P) hd hP.conjP]
-        · have hdodd : d % 2 = 1 := by omega
-          open SourceRightKernelSingularBlock in
-          rw [
-            sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_odd
-              block certificate hdodd,
-            SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-              block (conjP P) hdodd hP.conjP]
-      simpa only [HilbertOperator.applyVec_smul] using
-        congrArg (fun v : HilbertVector (Qubits N) => coefficient • v) hblock
-  | leftKernel block =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (negPhases
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-            block.rightPerp = 0 :=
-          SourceLeftKernelSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-            block
-            (Native.sourceWord U left right
-              (negPhases
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P) (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) (conjP P) block.right_perp_support]
-  | scaledLeftKernel coefficient block =>
-      dsimp [vec]
-      have hblock :
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (negPhases
-                    (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-              block.rightPerp =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P)
-                (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (negPhases
-                    (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-              block.rightPerp = 0 :=
-            SourceLeftKernelSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-              block
-              (Native.sourceWord U left right
-                (negPhases
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d (conjP P)
-                  (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) (conjP P)
-              block.right_perp_support]
-      simpa only [HilbertOperator.applyVec_smul] using
-        congrArg (fun v : HilbertVector (Qubits N) => coefficient • v) hblock
-  | complement block =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (negPhases
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-            block.rightPerp = 0 :=
-          SourceComplementSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-            block
-            (Native.sourceWord U left right
-              (negPhases
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P) (projectedUnitaryBlock left right U))
-              block.rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) (conjP P) block.right_perp_support]
-  | inputComplement rightPerp hright_perp =>
-      dsimp [vec]
-      calc
-        HilbertOperator.applyVec
-            (sourceProjectedBlock (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (negPhases
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))))
-            rightPerp = 0 :=
-          sourceProjectedBlock_applyVec_eq_zero_of_input_complement_support
-            (projectedOutputProjector left right d) right
-            (Native.sourceWord U left right
-              (negPhases
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-            rightPerp hright_perp
-        _ =
-            HilbertOperator.applyVec
-              (singularValuePolynomial right d (conjP P) (projectedUnitaryBlock left right U))
-              rightPerp := by
-          rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-            (left := left) (right := right) (U := U) (conjP P) hright_perp]
-  | zero =>
-      simp [vec, HilbertOperator.applyVec]
+  rcases Nat.mod_two_eq_zero_or_one d with hd | hd
+  · refine action_eq_of_sectors ?_ ?_ ?_ action_eq_on_complement
+    all_goals
+      intro block
+      exact (block.sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_even
+        certificate init last hφs hd).trans
+        (block.singularValuePolynomial_applyVec_rightVec_of_even (conjP P) hd hP.conjP).symm
+  · refine action_eq_of_sectors ?_ ?_ ?_ action_eq_on_complement
+    · intro block
+      exact (block.sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_odd
+        certificate hd).trans
+        (block.singularValuePolynomial_applyVec_rightVec_of_odd (conjP P) hd hP.conjP).symm
+    all_goals
+      intro block
+      exact (block.sourceProjectedBlock_negProjectedPhases_applyVec_rightVec_odd
+        certificate init last hφs hd).trans
+        (block.singularValuePolynomial_applyVec_rightVec_of_odd (conjP P) hd hP.conjP).symm
 
 end SourceSingularInvariantLocalVector
 
@@ -2235,113 +1870,10 @@ noncomputable def sourceProjectedQSVTSpanningFamilyOfCoverage {N d : Nat}
   · intro A B h
     exact coverage.ext h
   · intro tag
-    cases tag with
-    | unit i =>
-        let block := coverage.decomposition.unitBlock i
-        dsimp [SourceSingularInvariantVector.vec]
-        by_cases hd : d % 2 = 0
-        · rw [
-            SourceUnitSingularBlock.sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-              block certificate init last hφs hd,
-            SourceUnitSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-              block P hd hP]
-        · have hdodd : d % 2 = 1 := by omega
-          rw [
-            SourceUnitSingularBlock.sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd
-              block certificate init last hφs hdodd,
-            SourceUnitSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-              block P hdodd hP]
-    | twoRight i =>
-        let block := coverage.decomposition.twoDimensionalBlock i
-        dsimp [SourceSingularInvariantVector.vec]
-        by_cases hd : d % 2 = 0
-        · open SourceTwoDimensionalSingularBlock in
-          rw [
-            sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-              block certificate init last hφs hd,
-            SourceTwoDimensionalSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-              block P hd hP]
-        · have hdodd : d % 2 = 1 := by omega
-          open SourceTwoDimensionalSingularBlock in
-          rw [
-            sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd
-              block certificate init last hφs hdodd,
-            SourceTwoDimensionalSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-              block P hdodd hP]
-    | twoRightPerp i =>
-        let block := coverage.decomposition.twoDimensionalBlock i
-        dsimp [SourceSingularInvariantVector.vec]
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp = 0 :=
-            sourceProjectedBlock_applyVec_eq_zero_of_input_complement_support
-              (projectedOutputProjector left right d) right
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-              block.rightPerp block.right_perp_support
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) P block.right_perp_support]
-    | rightKernel i =>
-        let block := coverage.decomposition.rightKernelBlock i
-        dsimp [SourceSingularInvariantVector.vec]
-        by_cases hd : d % 2 = 0
-        · open SourceRightKernelSingularBlock in
-          rw [
-            sourceProjectedBlock_projectedPhases_applyVec_rightVec_even
-              block certificate init last hφs hd,
-            SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_even
-              block P hd hP]
-        · have hdodd : d % 2 = 1 := by omega
-          open SourceRightKernelSingularBlock in
-          rw [
-            sourceProjectedBlock_projectedPhases_applyVec_rightVec_odd block certificate hdodd,
-            SourceRightKernelSingularBlock.singularValuePolynomial_applyVec_rightVec_of_odd
-              block P hdodd hP]
-    | leftKernel i =>
-        let block := coverage.decomposition.leftKernelBlock i
-        dsimp [SourceSingularInvariantVector.vec]
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp = 0 :=
-            SourceLeftKernelSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-              block
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) P block.right_perp_support]
-    | complement i =>
-        let block := coverage.decomposition.complementBlock i
-        dsimp [SourceSingularInvariantVector.vec]
-        calc
-          HilbertOperator.applyVec
-              (sourceProjectedBlock (projectedOutputProjector left right d) right
-                (Native.sourceWord U left right
-                  (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs)))
-              block.rightPerp = 0 :=
-            SourceComplementSingularBlock.sourceProjectedBlock_applyVec_rightPerp_eq_zero
-              block
-              (Native.sourceWord U left right
-                (projectedPhasesFromQSPCertificate certificate.φ₀ certificate.φs))
-          _ =
-              HilbertOperator.applyVec
-                (singularValuePolynomial right d P (projectedUnitaryBlock left right U))
-                block.rightPerp := by
-            rw [singularValuePolynomial_applyVec_eq_zero_of_right_complement
-              (left := left) (right := right) (U := U) P block.right_perp_support]
+    rw [← SourceSingularInvariantLocalVector.vec_ofDecompositionVector tag]
+    exact SourceSingularInvariantLocalVector.action_eq
+      U left right certificate hP init last hφs
+      (SourceSingularInvariantLocalVector.ofDecompositionVector tag)
 
 /-- Coverage plus the source sector-local action lemmas prove the global
 source-level projected-QSVT block equality.  The remaining source obligation is

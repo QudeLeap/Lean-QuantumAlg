@@ -12,7 +12,6 @@ import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.ZMod.Basic
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic
 
 /-!
 # Finite cyclic discrete-logarithm scope

@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Mac
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Space
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Independent full live-space allowances for actual complete Shor rounds

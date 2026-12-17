@@ -10,10 +10,6 @@ import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Program
 import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Reads
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Preparation
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame.Retained
 
 /-! # The original table operands have keys distinct from the sampled offset. -/
 

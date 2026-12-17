@@ -11,11 +11,7 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
-import all QuantumAlg.Primitives.ShortDLP.Layout
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Components.Classical.Model.BitWord.Selection
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-!
 # Scalar observations of one reusable-bank round's native allowance

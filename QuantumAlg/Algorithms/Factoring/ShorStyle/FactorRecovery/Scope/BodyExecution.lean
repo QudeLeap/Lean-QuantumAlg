@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Records
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Complete CQ execution of the actual factor-scope body

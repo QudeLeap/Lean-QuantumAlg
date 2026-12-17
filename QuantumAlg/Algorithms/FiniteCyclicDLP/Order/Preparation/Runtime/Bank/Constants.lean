@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-! # The literal paid constants run on the actual bank and retain their full records -/
 

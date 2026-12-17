@@ -11,11 +11,7 @@ public import QuantumAlg.Core.Base.State.Density
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
 import all QuantumAlg.Primitives.BellPair.Construction
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.State.Density.PureMarginal
-import all QuantumAlg.Core.Execution.Reindex
-import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # A local shared Bell promise preserves arbitrary external reference correlations

@@ -11,7 +11,6 @@ QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retr
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Slots.State
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # Initialized EH first-success selector in the actual input state

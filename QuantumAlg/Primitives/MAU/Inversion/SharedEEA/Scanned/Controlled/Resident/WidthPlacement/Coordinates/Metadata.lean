@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement.Coordinates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement.Carrier
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 
 /-!
 # Actual retained metadata lenses under resident-width placement
@@ -40,7 +39,7 @@ lemma carrier_coefficientLengthBit (index : Fin small.size) :
             (Fin.castAdd (small.size + small.size) (Fin.castAdd small.size index))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- Placement selects the same actual quotientLengthBit value at equal numerical significance. -/
 lemma carrier_quotientLengthBit (index : Fin small.size) :
@@ -53,7 +52,7 @@ lemma carrier_quotientLengthBit (index : Fin small.size) :
             (Fin.castAdd (small.size + small.size) (Fin.natAdd small.size index))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- Placement selects the same actual divisorLengthBit value at equal numerical significance. -/
 lemma carrier_divisorLengthBit (index : Fin small.size) :
@@ -66,7 +65,7 @@ lemma carrier_divisorLengthBit (index : Fin small.size) :
             (Fin.natAdd (small.size + small.size) (Fin.castAdd small.size index))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- Placement selects the same actual shiftBit value at equal numerical significance. -/
 lemma carrier_shiftBit (index : Fin small.size) :
@@ -79,7 +78,7 @@ lemma carrier_shiftBit (index : Fin small.size) :
             (Fin.natAdd (small.size + small.size) (Fin.natAdd small.size index))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The original internal phase1Bit is retained without a value premise. -/
 lemma carrier_phase1Bit :
@@ -92,7 +91,7 @@ lemma carrier_phase1Bit :
             (Fin.castAdd 1 (Fin.castAdd 2 (Fin.castAdd 1 (⟨0, by decide⟩ : Fin 1))))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The original internal phase2Bit is retained without a value premise. -/
 lemma carrier_phase2Bit :
@@ -105,7 +104,7 @@ lemma carrier_phase2Bit :
             (Fin.castAdd 1 (Fin.castAdd 2 (Fin.natAdd 1 (⟨0, by decide⟩ : Fin 1))))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The original internal signBit is retained without a value premise. -/
 lemma carrier_signBit :
@@ -118,7 +117,7 @@ lemma carrier_signBit :
             (Fin.castAdd 1 (Fin.natAdd 2 (Fin.castAdd 1 (⟨0, by decide⟩ : Fin 1))))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The original internal iterationBit is retained without a value premise. -/
 lemma carrier_iterationBit :
@@ -131,7 +130,7 @@ lemma carrier_iterationBit :
             (Fin.castAdd 1 (Fin.natAdd 2 (Fin.natAdd 1 (⟨0, by decide⟩ : Fin 1))))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The original internal controlBit is retained without a value premise. -/
 lemma carrier_controlBit :
@@ -144,7 +143,7 @@ lemma carrier_controlBit :
             (Fin.natAdd 4 (⟨0, by decide⟩ : Fin 1))))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The address word's actual lens inside the unchanged scan pool. -/
 def addressPoolBit (width : Nat) (index : Fin (width.size + 1)) :
@@ -175,7 +174,7 @@ lemma carrier_addressPoolBit (index : Fin (small.size + 1)) :
         (Fin.natAdd (SharedEEA.encoding small).width (Fin.castAdd (small.size + 1 + 1) index)))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- The actual prefix pool retains numerical significance. -/
 lemma carrier_prefixPoolBit (index : Fin (small.size + 1)) :
@@ -188,7 +187,7 @@ lemma carrier_prefixPoolBit (index : Fin (small.size + 1)) :
           (Fin.natAdd (small.size + 1) (Fin.castAdd 1 index))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 /-- Placement retains the actual conjunction lens for every complete carrier state. -/
 lemma carrier_conjunctionPoolBit :
@@ -202,7 +201,7 @@ lemma carrier_conjunctionPoolBit :
           (⟨0, by decide⟩ : Fin 1)))))) = _
   unfold frameWires
   repeat' first | erw [append_left] | erw [append_right]
-  all_goals rfl
+  rfl
 
 end
 

@@ -11,12 +11,8 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Amplification
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Subgroup.Input
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Amplification
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Born
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.Probability
-import all QuantumAlg.Components.Encoded.StateEmbedding
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Subgroup.Input
-import all QuantumAlg.Util.PMF
 
 /-!
 # Actual binary Born distribution and its source correspondence

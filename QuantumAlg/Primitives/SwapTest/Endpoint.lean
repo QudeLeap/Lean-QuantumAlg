@@ -13,15 +13,8 @@ public import QuantumAlg.Primitives.SwapTest.Specification
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Primitives.SwapTest.Specification
-import all QuantumAlg.Primitives.SwapTest.Execution
-import all QuantumAlg.Primitives.SwapTest.Probability
-import all QuantumAlg.Primitives.SwapTest.Resources
 import all QuantumAlg.Primitives.SwapTest.Endpoint.Size
-import all QuantumAlg.Primitives.SwapTest.Restoration
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Complete elementary SWAP test with its exact scientific probability

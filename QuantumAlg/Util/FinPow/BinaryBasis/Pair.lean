@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Util.FinPow.BinaryBasis
 import all QuantumAlg.Util.FinPow.BitReverse
-import all QuantumAlg.Util.FinPow
 import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
 
 /-!

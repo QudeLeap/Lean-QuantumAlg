@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Placement
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Carrier.Action
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Coherent
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Actual measured arithmetic records on the complete unit/reference carrier

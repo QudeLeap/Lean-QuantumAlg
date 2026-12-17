@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Doubling.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Doubling.Allocation
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization.Restricted
 
 /-!
 # Actual caller result of stored-p/a classical doubling

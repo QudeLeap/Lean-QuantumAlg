@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 public import QuantumAlg.Core.Base.Accounting.Event.Composition
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Base.Accounting.Event.Composition
-import all QuantumAlg.Core.Base.Model
 
 /-!
 # Independent contracts for disjoint parallel execution

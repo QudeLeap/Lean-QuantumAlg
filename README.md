@@ -1,7 +1,7 @@
 # Lean-QuantumAlg
 
 <p align="center">
-  <a href="https://github.com/leanprover/lean4/releases/tag/v4.35.0"><img src="https://img.shields.io/badge/Lean-v4.35.0-6C5CE7" alt="Lean v4.35.0"></a>
+  <a href="https://github.com/leanprover/lean4/releases/tag/v4.37.0"><img src="https://img.shields.io/badge/Lean-v4.37.0-6C5CE7" alt="Lean v4.37.0"></a>
   <a href="https://arxiv.org/abs/2610.30216"><img src="https://img.shields.io/badge/arXiv-2610.30216-b31b1b.svg" alt="QuantumAlg on arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache License 2.0"></a>
 </p>
@@ -46,12 +46,14 @@ To add Lean-QuantumAlg as a dependency to a Lake project, add the following to y
 [[require]]
 name = "QuantumAlg"
 git = "https://github.com/QudeLeap/Lean-QuantumAlg.git"
-rev = "3.5.1"
+rev = "3.5.2"
 ```
 
 > Starting with 3.4.0, Linux x86_64 releases include a precompiled library cache.
 
-Use Lean `v4.35.0`. Then import either the aggregate module or a focused module:
+Use Lean `v4.37.0` and Mathlib `v4.37.0`. When upgrading an existing project,
+update `lean-toolchain` and the dependency revision above, then run `lake update`.
+Import either the aggregate module or a focused module.
 
 ```lean
 import QuantumAlg
@@ -61,6 +63,59 @@ import QuantumAlg.Primitives.QFT
 ```
 
 To build a checkout from source, including on other platforms, run `lake build`.
+
+<details>
+<summary>Upgrading code written for 3.5.1</summary>
+
+The imports above still work. If a direct import no longer resolves, use the
+following map. Each path starts with `QuantumAlg.`. Keep the suffix of a moved
+module. Leave imports that still resolve unchanged.
+
+| Previous module or subtree | Replacement |
+|---|---|
+| `Algorithms.Factoring.Common` | `Util.FailureBudget` |
+| `Algorithms.QPE` helpers under `Basic`, `Analysis`, `Circuit`, `Construction`, `ControlledAction`, `Query`, `Readout`, `WindowProbability` | Same suffix under `Primitives.QPE` |
+| `Algorithms.OrderFinding.Oracle` | `Components.Oracle.ModExp` |
+| `Algorithms.OrderFinding.General.NativeEndpoint.SourceMass` | `Primitives.OrderFinding.Native.Born.SourceMass` |
+| `Algorithms.OrderFinding.General.Recovery` helpers | Same suffix under `Primitives.OrderFinding.Recovery` |
+| `Algorithms.OrderFinding` helpers `Native`, `Native.Born` and its submodules, `Native.Matrix`, `Probability` | Same suffix under `Primitives.OrderFinding` |
+| `Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Size.Raw` | `Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Size` |
+| `Algorithms.FiniteCyclicDLP.PrimeOrderTailBound.P256` | `Algorithms.EllipticCurve.P256.PrimeOrderTailBound` |
+| `Algorithms.FiniteCyclicDLP` helpers `Order.Expansion`, `Order.Preparation.Arithmetic`, `PrimeOrderTailBound` | Same suffix under `Util.FiniteCyclicDLP` |
+| `Algorithms.FiniteCyclicDLP.Order` helpers `Circuit`, `Execution`, `Oracle`, `Preparation`, `Preparation.Blocks`, `Preparation.Intrinsic`, `Preparation.Native`, `Preparation.Scalar`, `Preparation.Semantics.*`, `Preparation.Size`, `State` | Same suffix under `Primitives.FiniteCyclicDLP.Order` |
+| `Algorithms.FiniteCyclicDLP` helpers `Amplification.Model`, `Concrete.Amplification.Model`, `Preparation`, `Probability` and its submodules, `Readout.Outcome`, `Resources.Modulus` | Same suffix under `Primitives.FiniteCyclicDLP` |
+
+For example, change `import QuantumAlg.Algorithms.QPE.Query` to
+`import QuantumAlg.Primitives.QPE.Query`. The declaration names stay the same.
+
+| Record | Previous fields | Current fields |
+|---|---|---|
+| `QubitLayout` | `physical_idx`, `physical_idx_injective` | `physicalIdx`, `physicalIdxInjective` |
+| `QubitSelection`, `TerminalZMeasure` | `logical_idx`, `logical_idx_injective` | `logicalIdx`, `logicalIdxInjective` |
+| `PureState` | `system_idx` | `systemIdx` |
+
+- **Vectors.** To prove `(NormalizedVector.ofVector vec h).vec = vec`, use
+  `NormalizedVector.vec_ofVector vec h` in place of `rfl`. For the coercion to
+  `HilbertVector`, use `NormalizedVector.coe_ofVector vec h`. An ordinary import
+  also lets you apply a normalized vector to an index as a function.
+- **Controlled point addition.** `Arithmetic.VariableModularMul.Parameters`
+  is now an ordinary structure. Change `[params : Parameters]` to
+  `(params : Parameters)` in your binders and pass the same record explicitly to
+  `ControlledPointAddition.problem params E Q` and
+  `ControlledPointAddition.main params large fits E Q`.
+  For width-indexed helpers, `letI := params.atWidth` supplies the corresponding
+  `Arithmetic.VariableModularMul.FittedModulus params.width` locally.
+- **Batch configuration.** In `QuantumAlg.Factoring.RSA`, replace
+  `letI : Configuration := ⟨n, h⟩` with `letI : Configuration n := ⟨h⟩`.
+  The count is now a type index. Read it with
+  `Configuration.additionalMembers (extra := n)`. Explicit calls such as
+  `@membersPerBatch n cfg` take the count before the proof.
+- **Unitary reversal.** In explicit `@` calls to the `UnitaryReversal` helpers
+  `quraG4`, `quraFαImage`, `quraGDoublePrime`, `quraGDoublePrimeTensor`,
+  `quraV1Fα`, `quraG4Tensor`, `quraG4_collapse_t` and
+  `quraGDoublePrimeTensor_eq`, omit the former `[NeZero d]` argument after `d`.
+
+</details>
 
 For theorem discovery, browse the [public theorem catalog](https://qudeleap.github.io/Lean-QuantumAlg/). Bibliographic sources are indexed in [REFERENCES.json](REFERENCES.json), where each key is a source reference used in the Lean docstrings.
 

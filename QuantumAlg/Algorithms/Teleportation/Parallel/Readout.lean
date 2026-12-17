@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Core.Execution.QubitReadouts
-import all QuantumAlg.Core.Execution.Measurement.Readout
 
 /-!
 # Feedback selectors are exactly the actual measured bits

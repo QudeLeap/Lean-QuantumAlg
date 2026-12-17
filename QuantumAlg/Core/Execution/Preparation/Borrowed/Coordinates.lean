@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.Positions
 import all QuantumAlg.Core.Execution.Preparation.Laws
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 
 /-!
 # Borrowed observation coordinates after preparation

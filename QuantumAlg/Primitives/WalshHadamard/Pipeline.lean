@@ -9,15 +9,7 @@ module
 public import QuantumAlg.Primitives.WalshHadamard.Mathematics
 public import QuantumAlg.Components.Oracle.Xor.Operator
 import all QuantumAlg.Primitives.WalshHadamard.Mathematics
-import all QuantumAlg.Primitives.WalshHadamard.Uniform
 import all QuantumAlg.Components.Oracle.Xor.Operator
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.State.Normalized
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact Walsh phase-query states

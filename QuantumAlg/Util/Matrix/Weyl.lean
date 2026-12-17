@@ -28,7 +28,6 @@ namespace QuantumAlg.MatrixWeyl
 
 noncomputable section
 
-
 variable {d : ℕ}
 
 /-! ## Clock & shift (generalized Pauli) operators -/
@@ -58,42 +57,20 @@ lemma clockRoot_mul_star : clockRoot d * (starRingEnd ℂ) (clockRoot d) = 1 := 
       ring
   rw [hz0, Complex.exp_zero]
 
--- Declaration-scoped exception: entrywise simp leaves the diagonal case for by_cases.
-set_option linter.flexible false in
 private lemma clockMatrix_mem_unitaryGroup :
     clockMatrixFormula d ∈ Matrix.unitaryGroup (Fin d) ℂ := by
-  rw [Matrix.mem_unitaryGroup_iff]
-  ext i j
-  simp [clockMatrixFormula, Matrix.mul_apply, Matrix.diagonal,
-    Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply, Matrix.one_apply]
-  by_cases hij : i = j
-  · subst hij
-    have h : clockRoot d ^ (i.val : ℕ) * ((starRingEnd ℂ) (clockRoot d)) ^ (i.val : ℕ) = 1 := by
-      calc
-        clockRoot d ^ (i.val : ℕ) * ((starRingEnd ℂ) (clockRoot d)) ^ (i.val : ℕ)
-        = (clockRoot d * (starRingEnd ℂ) (clockRoot d)) ^ (i.val : ℕ) := by ring
-        _ = 1 ^ (i.val : ℕ) := by rw [clockRoot_mul_star]
-        _ = 1 := by simp
-    simpa using h
-  · simp [hij, Ne.symm hij]
+  rw [Matrix.mem_unitaryGroup_iff, clockMatrixFormula, Matrix.star_eq_conjTranspose,
+    Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_eq_one]
+  funext i
+  change clockRoot d ^ i.val * star (clockRoot d ^ i.val) = 1
+  rw [star_pow, ← mul_pow, Complex.star_def, clockRoot_mul_star, one_pow]
 
--- Declaration-scoped exception: simp exposes the finite-index equality discharged by h.
-set_option linter.flexible false in
 /-- `(finCycle 1)⁻¹ i = j` iff `j` is the successor of `i` modulo `d`. -/
 lemma finCycle_one_symm_apply_eq_iff {d : ℕ} [NeZero d] {i j : Fin d} :
     (finCycle (1 : Fin d))⁻¹ i = j ↔ i.val = (j.val + 1) % d := by
-  constructor
-  · intro h
-    change (finCycle (1 : Fin d)).symm i = j at h
-    rw [Equiv.symm_apply_eq] at h
-    rw [h]
-    simp [finCycle, Fin.val_add]
-  · intro h
-    change (finCycle (1 : Fin d)).symm i = j
-    rw [Equiv.symm_apply_eq]
-    apply Fin.ext
-    simp [finCycle, Fin.val_add]
-    exact h
+  change (finCycle (1 : Fin d)).symm i = j ↔ _
+  rw [Equiv.symm_apply_eq, finCycle_apply, Fin.ext_iff]
+  simp [Fin.val_add]
 
 private lemma shiftMatrix_mem_unitaryGroup :
     shiftMatrixFormula d ∈ Matrix.unitaryGroup (Fin d) ℂ := by
@@ -139,15 +116,13 @@ lemma shiftMatrix_coe (d : ℕ) :
     (shiftMatrix d : Matrix (Fin d) (Fin d) ℂ) =
       Matrix.of (fun i j => if (j.val + 1) % d = i.val then 1 else 0) := rfl
 
-
-
 local notation "Z[" d "]" => (clockMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "X[" d "]" => (shiftMatrix d : Matrix (Fin d) (Fin d) ℂ)
 
 /-- `ω_d ^ d = 1`, the root-of-unity equation. -/
 lemma clockRoot_pow_d (hd : d ≠ 0) : clockRoot d ^ d = 1 := by
   unfold clockRoot
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have hc : (d : ℂ) ≠ 0 := by exact_mod_cast hd
   have harg : (d : ℂ) * (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ)) =
       2 * (Real.pi : ℂ) * Complex.I := by
@@ -166,7 +141,7 @@ lemma clockRoot_ne_one_of_pos_lt (hd : d ≠ 0) {r : ℕ} (h0 : 0 < r) (hr : r <
     clockRoot d ^ r ≠ 1 := by
   intro h
   unfold clockRoot at h
-  rw [← Complex.exp_nat_mul] at h
+  rw [← Complex.exp_natCast_mul] at h
   have hc : (d : ℂ) ≠ 0 := by exact_mod_cast hd
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h
   have hz_mul : (r : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) =
@@ -234,23 +209,16 @@ lemma sum_clockRoot_pow (hd : d ≠ 0) (e : ℕ) :
       exact (mul_eq_zero.mp hsum).resolve_right hfac
     simpa [← pow_mul, mul_comm] using hsum'
 
--- Declaration-scoped exception: simp precedes the modular-successor case split.
-set_option linter.flexible false in
 lemma clock_shift_mul_eq_omega_smul :
     Z[d] * X[d] =
     (clockRoot d : ℂ) • (X[d] * Z[d]) := by
-  by_cases hd0 : d = 0
-  · subst hd0
-    ext i j
-    rcases i with ⟨v, hv⟩
-    omega
-  · ext i j
-    simp [clockMatrix_coe, shiftMatrix_coe]
-    by_cases hδ : (j.val + 1) % d = i.val
-    · rw [ite_eq_left hδ, ite_eq_left hδ]
-      rw [← hδ, ← pow_succ']
-      exact clockRoot_pow_mod_add hd0 (j.val + 1)
-    · rw [ite_eq_right hδ, ite_eq_right hδ]
+  ext i j
+  rw [clockMatrix_coe, Matrix.diagonal_mul, Matrix.smul_apply, Matrix.mul_diagonal,
+    smul_eq_mul, shiftMatrix_coe, Matrix.of_apply]
+  by_cases hδ : (j.val + 1) % d = i.val
+  · rw [ite_eq_left hδ, mul_one, one_mul, ← hδ, ← pow_succ']
+    exact clockRoot_pow_mod_add (NeZero.of_pos i.pos).out (j.val + 1)
+  · rw [ite_eq_right hδ, mul_zero, zero_mul, mul_zero]
 
 /-- `X[d]` is the permutation matrix of `(finCycle 1)⁻¹`. -/
 lemma shiftMatrix_eq_permMatrix [NeZero d] :
@@ -314,28 +282,16 @@ lemma perm_pow_eq_iterate (σ : Equiv.Perm (Fin d)) (n : ℕ) (x : Fin d) :
       rw [pow_succ, Equiv.Perm.mul_apply, Function.iterate_succ]
       exact ih (σ x)
 
--- Declaration-scoped exception: simp normalizes ih before the permutation rewrites.
-set_option linter.flexible false in
 /-- `finCycle 1` powered `k.val` times adds `k`. -/
 lemma finCycle_one_pow [NeZero d] (k : Fin d) :
     (finCycle (1 : Fin d)) ^ k.val = finCycle k := by
-  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne d)
-  induction k using Fin.induction with
-  | zero =>
-      apply Equiv.ext
-      intro x
-      simp [finCycle_apply]
-  | succ k ih =>
-      rw [Fin.val_succ, pow_succ]
-      simp at ih
-      rw [ih]
-      apply Equiv.ext
-      intro x
-      rw [Equiv.Perm.mul_apply, finCycle_apply, finCycle_apply, finCycle_apply]
-      apply Fin.ext
-      simp [Fin.val_add]
-      congr 1
-      omega
+  have hone : finCycle (1 : Fin d) = finRotate d := by
+    ext x
+    rw [finCycle_apply, finRotate_apply]
+  rw [hone]
+  apply Equiv.ext
+  intro x
+  rw [perm_pow_eq_iterate, ← finCycle_eq_finRotate_iterate]
 
 /-- `(finCycle 1)^k` adds `k`: `(finCycle 1)^k b = b + k`. -/
 lemma finCycle_add_apply [NeZero d] (k : Fin d) (b : Fin d) :
@@ -452,30 +408,9 @@ lemma clockRoot_phase_eq (hd : d ≠ 0) (j m n k : ℕ)
 
 /-- `(a - b) + b = a` for `Fin`. -/
 lemma fin_sub_add_cancel (a b : Fin d) : (a - b) + b = a := by
-  apply Fin.ext
-  rw [Fin.val_add, Fin.val_sub]
-  by_cases hlt : a.val < b.val
-  · have hb : d - b.val + a.val < d := by omega
-    have hsub1 : (d - b.val + a.val) % d = d - b.val + a.val := Nat.mod_eq_of_lt hb
-    rw [hsub1]
-    have h1 : d - b.val + a.val + b.val = d + a.val := by omega
-    rw [h1]
-    rw [Nat.add_comm, Nat.add_mod, Nat.mod_self, add_zero, Nat.mod_mod,
-      Nat.mod_eq_of_lt a.isLt]
-  · have hge : b.val ≤ a.val := Nat.le_of_not_gt hlt
-    have hsub1 : (d - b.val + a.val) % d = (a.val - b.val) % d := by
-      have hx : d - b.val + a.val = (a.val - b.val) + d := by omega
-      rw [hx]
-      rw [Nat.add_comm, Nat.add_mod, Nat.mod_self, zero_add, Nat.mod_mod]
-    rw [hsub1]
-    have hsub2 : a.val - b.val < d := by omega
-    rw [Nat.mod_eq_of_lt hsub2]
-    have h1 : a.val - b.val + b.val = a.val := Nat.sub_add_cancel hge
-    rw [h1]
-    rw [Nat.mod_eq_of_lt a.isLt]
+  have : NeZero d := NeZero.of_pos a.pos
+  exact sub_add_cancel a b
 
--- Declaration-scoped exception: simp expands products before indexed sum collapse.
-set_option linter.flexible false in
 /-- Entrywise collapse of the Lemma S2 summand. -/
 lemma zx_uzx_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) (m n : Fin d) :
     ∀ j k : Fin d,
@@ -484,44 +419,11 @@ lemma zx_uzx_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) (m n : Fin d) :
       clockRoot d ^ (j.val * m.val) * U (m - k) (n + k) *
         (clockRoot d ^ (j.val * ((n.val + k.val) % d)))⁻¹ := by
   intro j k
-  simp [Matrix.mul_apply, clockMatrix_pow_apply, clockMatrix_inv_pow_apply,
-    shiftMatrix_pow_apply_add, Fin.val_add]
-  rw [Finset.sum_eq_single (m - k)]
-  · have hk : m = (m - k) + k := (fin_sub_add_cancel m k).symm
-    rw [ite_eq_left hk]
-    have h1 : clockRoot d ^ (m.val * j.val) = clockRoot d ^ (j.val * m.val) := by
-      congr 1
-      rw [mul_comm]
-    have h2 : (clockRoot d ^ (((n.val + k.val) % d) * j.val))⁻¹ =
-        (clockRoot d ^ (j.val * ((n.val + k.val) % d)))⁻¹ := by
-      congr 1
-      congr 1
-      rw [mul_comm]
-    rw [h1, h2]
-  · intro x hx hxk
-    rw [ite_eq_right]
-    intro hm
-    apply hxk
-    apply Fin.ext
-    have hmv : m.val = (x.val + k.val) % d := by
-      rw [hm]
-      simp [Fin.val_add]
-    rw [Fin.val_sub, hmv]
-    by_cases hlt : x.val + k.val < d
-    · rw [Nat.mod_eq_of_lt hlt]
-      have h1 : d - k.val + (x.val + k.val) = x.val + d := by omega
-      rw [h1]
-      rw [Nat.add_comm, Nat.add_mod, Nat.mod_self, zero_add, Nat.mod_mod,
-        Nat.mod_eq_of_lt x.isLt]
-    · have hge : d ≤ x.val + k.val := Nat.le_of_not_gt hlt
-      rw [Nat.mod_eq_sub_mod hge]
-      have hsub : x.val + k.val - d < d := by omega
-      rw [Nat.mod_eq_of_lt hsub]
-      have h2 : d - k.val + (x.val + k.val - d) = x.val := by omega
-      rw [h2]
-      rw [Nat.mod_eq_of_lt x.isLt]
-  · intro h
-    exact False.elim (h (Finset.mem_univ (m - k)))
+  have hm (x : Fin d) : m = x + k ↔ m - k = x := sub_eq_iff_eq_add.symm
+  simp only [Matrix.mul_apply, clockMatrix_pow_apply, clockMatrix_inv_pow_apply,
+    shiftMatrix_pow_apply_add, hm, ite_mul, mul_ite, zero_mul, mul_zero, mul_one,
+    Fintype.sum_ite_eq, Fintype.sum_ite_eq', Fin.val_add]
+  rw [Nat.mul_comm m.val, Nat.mul_comm _ j.val]
 
 /-- The representative of `m - n` modulo `d`. -/
 lemma s2_k0_mod {m n : ℕ} (hm : m < d) (hn : n < d) :
@@ -772,15 +674,8 @@ lemma clockMatrix_conjTranspose [NeZero d] :
 /-- `X† = X⁻¹` for the shift matrix. -/
 lemma shiftMatrix_conjTranspose :
     (X[d]).conjTranspose = (X[d])⁻¹ := by
-  have hmem : X[d] ∈ Matrix.unitaryGroup (Fin d) ℂ := (shiftMatrix d).property
-  have hmul : X[d] * (X[d]).conjTranspose = 1 :=
-    Matrix.mem_unitaryGroup_iff.mp hmem
-  have hmul' : (X[d]).conjTranspose * X[d] = 1 :=
-    Matrix.mem_unitaryGroup_iff'.mp hmem
-  let u : (Matrix (Fin d) (Fin d) ℂ)ˣ :=
-    ⟨X[d], (X[d]).conjTranspose, hmul, hmul'⟩
-  rw [← Matrix.coe_units_inv u]
-  rfl
+  exact (Matrix.inv_eq_right_inv
+    (Matrix.mem_unitaryGroup_iff.mp (shiftMatrix d).property)).symm
 
 /-- `(Z^k)† = Z^{-k}`. -/
 lemma clockMatrix_pow_conjTranspose [NeZero d] (k : Fin d) :
@@ -815,48 +710,15 @@ lemma shiftMatrix_inv_pow_conjTranspose (k : Fin d) :
 /-- `Z^k · Z^{-k} = 1` and `Z^{-k} · Z^k = 1`. -/
 lemma clockMatrix_pow_mul_inv_pow (k : Fin d) :
     Z[d] ^ k.val * (Z[d])⁻¹ ^ k.val = 1 := by
-  -- (Z⁻¹)^k = (Z^k)⁻¹
-  have h1 : (Z[d])⁻¹ ^ k.val = (Z[d] ^ k.val)⁻¹ := by
-    rw [Matrix.nonsing_inv_eq_ringInverse]
-    rw [Ring.inverse_pow]
-    rw [← Matrix.nonsing_inv_eq_ringInverse]
-  rw [h1]
-  -- (Z^k)⁻¹ = (Z^k)† and Z^k · (Z^k)† = 1
-  have hmem : Z[d] ^ k.val ∈ Matrix.unitaryGroup (Fin d) ℂ := by
-    exact pow_mem (clockMatrix d).property k.val
-  have hmul : (Z[d] ^ k.val) * (Z[d] ^ k.val).conjTranspose = 1 :=
-    Matrix.mem_unitaryGroup_iff.mp hmem
-  have hmul' : (Z[d] ^ k.val).conjTranspose * (Z[d] ^ k.val) = 1 :=
-    Matrix.mem_unitaryGroup_iff'.mp hmem
-  let u : (Matrix (Fin d) (Fin d) ℂ)ˣ :=
-    ⟨Z[d] ^ k.val, (Z[d] ^ k.val).conjTranspose, hmul, hmul'⟩
-  have hinv : (Z[d] ^ k.val)⁻¹ = (Z[d] ^ k.val).conjTranspose := by
-    rw [← Matrix.coe_units_inv u]
-    rfl
-  rw [hinv]
-  exact hmul
+  have : NeZero d := NeZero.of_pos k.pos
+  rw [← clockMatrix_pow_conjTranspose]
+  exact Matrix.mem_unitaryGroup_iff.mp (pow_mem (clockMatrix d).property k.val)
 
 /-- `X^k · X^{-k} = 1`. -/
 lemma shiftMatrix_pow_mul_inv_pow (k : Fin d) :
     X[d] ^ k.val * (X[d])⁻¹ ^ k.val = 1 := by
-  have h1 : (X[d])⁻¹ ^ k.val = (X[d] ^ k.val)⁻¹ := by
-    rw [Matrix.nonsing_inv_eq_ringInverse]
-    rw [Ring.inverse_pow]
-    rw [← Matrix.nonsing_inv_eq_ringInverse]
-  rw [h1]
-  have hmem : X[d] ^ k.val ∈ Matrix.unitaryGroup (Fin d) ℂ := by
-    exact pow_mem (shiftMatrix d).property k.val
-  have hmul : (X[d] ^ k.val) * (X[d] ^ k.val).conjTranspose = 1 :=
-    Matrix.mem_unitaryGroup_iff.mp hmem
-  have hmul' : (X[d] ^ k.val).conjTranspose * (X[d] ^ k.val) = 1 :=
-    Matrix.mem_unitaryGroup_iff'.mp hmem
-  let u : (Matrix (Fin d) (Fin d) ℂ)ˣ :=
-    ⟨X[d] ^ k.val, (X[d] ^ k.val).conjTranspose, hmul, hmul'⟩
-  have hinv : (X[d] ^ k.val)⁻¹ = (X[d] ^ k.val).conjTranspose := by
-    rw [← Matrix.coe_units_inv u]
-    rfl
-  rw [hinv]
-  exact hmul
+  rw [← shiftMatrix_pow_conjTranspose]
+  exact Matrix.mem_unitaryGroup_iff.mp (pow_mem (shiftMatrix d).property k.val)
 
 /-- `Z^{-k} · Z^k = 1`. -/
 lemma clockMatrix_inv_pow_mul_pow [NeZero d] (k : Fin d) :
@@ -872,60 +734,18 @@ lemma shiftMatrix_inv_pow_mul_pow (k : Fin d) :
     exact (shiftMatrix_pow_conjTranspose k).symm]
   exact Matrix.mem_unitaryGroup_iff'.mp (pow_mem (shiftMatrix d).property k.val)
 
-/-- Each decoder block `M_{jk} = X^{-j} Z^{-k} U X^{-j} Z^k` is unitary. -/
-
+/-- Inverse powers of the shift matrix remain unitary. -/
 lemma shiftMatrix_inv_pow_mem_unitaryGroup (j : Fin d) :
     (X[d])⁻¹ ^ j.val ∈ Matrix.unitaryGroup (Fin d) ℂ := by
-  have hmem : X[d] ^ j.val ∈ Matrix.unitaryGroup (Fin d) ℂ :=
-    pow_mem (shiftMatrix d).property j.val
-  let u : Matrix.unitaryGroup (Fin d) ℂ := ⟨X[d] ^ j.val, hmem⟩
-  have h1 : (X[d])⁻¹ ^ j.val = ↑u⁻¹ := by
-    have hpow : (X[d])⁻¹ ^ j.val = (X[d] ^ j.val)⁻¹ := by
-      rw [Matrix.nonsing_inv_eq_ringInverse]
-      rw [Ring.inverse_pow]
-      rw [← Matrix.nonsing_inv_eq_ringInverse]
-    rw [hpow]
-    have hmul : (X[d] ^ j.val) * (X[d] ^ j.val).conjTranspose = 1 :=
-      Matrix.mem_unitaryGroup_iff.mp hmem
-    have hmul' : (X[d] ^ j.val).conjTranspose * (X[d] ^ j.val) = 1 :=
-      Matrix.mem_unitaryGroup_iff'.mp hmem
-    let w : (Matrix (Fin d) (Fin d) ℂ)ˣ :=
-      ⟨X[d] ^ j.val, (X[d] ^ j.val).conjTranspose, hmul, hmul'⟩
-    have hinv : (X[d] ^ j.val)⁻¹ = (X[d] ^ j.val).conjTranspose := by
-      rw [← Matrix.coe_units_inv w]
-      rfl
-    rw [hinv]
-    rw [← Matrix.star_eq_conjTranspose]
-    rw [Matrix.UnitaryGroup.inv_val u]
-  rw [h1]
-  exact u⁻¹.2
+  rw [← shiftMatrix_pow_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  exact Unitary.star_mem_iff.mpr (pow_mem (shiftMatrix d).property j.val)
 
 /-- `Z^{-k} ∈ unitaryGroup`. -/
 lemma clockMatrix_inv_pow_mem_unitaryGroup (k : Fin d) :
     (Z[d])⁻¹ ^ k.val ∈ Matrix.unitaryGroup (Fin d) ℂ := by
-  have hmem : Z[d] ^ k.val ∈ Matrix.unitaryGroup (Fin d) ℂ :=
-    pow_mem (clockMatrix d).property k.val
-  let u : Matrix.unitaryGroup (Fin d) ℂ := ⟨Z[d] ^ k.val, hmem⟩
-  have h1 : (Z[d])⁻¹ ^ k.val = ↑u⁻¹ := by
-    have hpow : (Z[d])⁻¹ ^ k.val = (Z[d] ^ k.val)⁻¹ := by
-      rw [Matrix.nonsing_inv_eq_ringInverse]
-      rw [Ring.inverse_pow]
-      rw [← Matrix.nonsing_inv_eq_ringInverse]
-    rw [hpow]
-    have hmul : (Z[d] ^ k.val) * (Z[d] ^ k.val).conjTranspose = 1 :=
-      Matrix.mem_unitaryGroup_iff.mp hmem
-    have hmul' : (Z[d] ^ k.val).conjTranspose * (Z[d] ^ k.val) = 1 :=
-      Matrix.mem_unitaryGroup_iff'.mp hmem
-    let w : (Matrix (Fin d) (Fin d) ℂ)ˣ :=
-      ⟨Z[d] ^ k.val, (Z[d] ^ k.val).conjTranspose, hmul, hmul'⟩
-    have hinv : (Z[d] ^ k.val)⁻¹ = (Z[d] ^ k.val).conjTranspose := by
-      rw [← Matrix.coe_units_inv w]
-      rfl
-    rw [hinv]
-    rw [← Matrix.star_eq_conjTranspose]
-    rw [Matrix.UnitaryGroup.inv_val u]
-  rw [h1]
-  exact u⁻¹.2
+  have : NeZero d := NeZero.of_pos k.pos
+  rw [← clockMatrix_pow_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  exact Unitary.star_mem_iff.mpr (pow_mem (clockMatrix d).property k.val)
 
 /-- `U.map star` is unitary when `U` is. -/
 lemma map_star_mem_unitaryGroup (U : Matrix (Fin d) (Fin d) ℂ)

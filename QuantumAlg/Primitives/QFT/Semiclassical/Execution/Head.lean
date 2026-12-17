@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Geometry
 import all QuantumAlg.Components.Gates.SingleQubit.Support
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual native Fourier head in selected-bank coordinates

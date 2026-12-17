@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Gates.ClassicalMask.Bank.Word
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
 
 /-!
 # The complete physical inclusion of one actual owned entry

@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Reset.Reso
 import all QuantumAlg.Primitives.ZReset.Sequence.OperationModel
 import all QuantumAlg.Primitives.ZReset.Sequence.Semantics
 import all QuantumAlg.Primitives.ZReset.Sequence.Frame
-import all QuantumAlg.Primitives.ZReset.Frame
 import all QuantumAlg.Core.Execution.State.Pure
 
 /-! # The same physical reset restores the full zero register for every retained history -/

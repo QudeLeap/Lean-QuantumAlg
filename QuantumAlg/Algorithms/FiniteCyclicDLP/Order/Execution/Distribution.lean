@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Laws
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Probability
-import all QuantumAlg.Core.Execution.Measurement.Distribution
 import all QuantumAlg.Core.Execution.Probability
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 

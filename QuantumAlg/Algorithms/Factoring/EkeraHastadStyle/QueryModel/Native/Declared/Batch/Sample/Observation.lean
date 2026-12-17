@@ -9,7 +9,6 @@ module
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Observation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Outcome
-import all QuantumAlg.Core.Execution.Measurement.Cells.Frame
 
 /-!
 # Actual EH batch slot agrees with the declared measured exponent outcome

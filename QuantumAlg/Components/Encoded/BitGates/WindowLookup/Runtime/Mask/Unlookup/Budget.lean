@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow.Budget
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Resources.PlacementTime
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Restoration
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Events
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Ring
 
 /-! # The original high selectors and unary pair retain their native resource bounds -/
 

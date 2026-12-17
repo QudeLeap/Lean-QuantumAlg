@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Sp
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Observation.Space
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Batch.Sampling.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Space.Context
-import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 
 /-! # Exact preserved bank and a maximum of actual sequential scratch scopes -/
 

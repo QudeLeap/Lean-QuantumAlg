@@ -219,8 +219,6 @@ private lemma equation0 (halfPower : CInputRef ctx (.unsignedWord (modulusBits N
     (update1 (model := model) halfPower output)
     (equation1 (model := model) halfPower output) reference initial
 
-set_option maxHeartbeats 1000000 in
--- Normalizing the actual nested workspace path dictionaries exceeds the default elaboration limit.
 /-- The actual complete lexical factor program executes its real store and physical path. -/
 lemma code_execute (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))

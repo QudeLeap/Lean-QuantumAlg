@@ -46,8 +46,8 @@ lemma atMostOneOfSixteenFailure_monotoneOn :
         (((hasDerivAt_const q (16 : Real)).mul
           ((hasDerivAt_const q (1 : Real)).sub (hasDerivAt_id q))).mul
             ((hasDerivAt_id q).pow 15)) using 1
-    all_goals simp only [id_eq, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
-    all_goals ring
+    simp only [id_eq, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
+    ring
   apply monotoneOn_of_deriv_nonneg (convex_Icc (0 : Real) 1)
   · unfold atMostOneOfSixteenFailure
     fun_prop

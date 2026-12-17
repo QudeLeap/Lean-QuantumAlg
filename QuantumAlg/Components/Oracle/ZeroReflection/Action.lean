@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection
-import all QuantumAlg.Components.Oracle.Reflection
-import all QuantumAlg.Core.Base.State.Normalized
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Exact computational-basis action of the source zero reflection

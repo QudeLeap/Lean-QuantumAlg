@@ -14,7 +14,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Leaf
 import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 import all QuantumAlg.Core.Base.Depth.Expr
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Model-relative unitary constructions on physical layouts

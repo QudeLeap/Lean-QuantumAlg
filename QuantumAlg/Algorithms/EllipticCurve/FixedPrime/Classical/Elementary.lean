@@ -7,17 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Charges
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Hybrid
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Measured
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Windows
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder.Events
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Resources.Cardinality
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources.Cardinality
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word
 
 /-! # Elementary operation bounds for the two order branches -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Selection.Support
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Support
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-! # Observations of the actual selected slot retain its paid comparison and true child -/
 

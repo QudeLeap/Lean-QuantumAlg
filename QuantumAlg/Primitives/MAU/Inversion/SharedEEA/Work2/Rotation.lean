@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 import all QuantumAlg.Components.Encoded.BitGates.Word.CyclicShift
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Word.Rotation
 
 /-!
 # Actual native circular rotations of the complete second shared word

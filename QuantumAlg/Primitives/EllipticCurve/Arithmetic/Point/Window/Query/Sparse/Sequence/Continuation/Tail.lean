@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Reflection.CQ
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Finish.CQ
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Blocks
-import all QuantumAlg.Util.Logic.Ite
 
 /-!
 # The actual last three Sparse query occurrences and original native instructions

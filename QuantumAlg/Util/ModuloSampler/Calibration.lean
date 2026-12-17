@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Util.ModuloSampler.Counting
 public import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
 
 /-! # Real domination factors for finite remainder sampling -/
 

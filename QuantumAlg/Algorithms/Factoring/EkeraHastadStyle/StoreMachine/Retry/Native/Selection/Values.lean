@@ -14,7 +14,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.N
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Specification
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
-import all QuantumAlg.Util.PMF
 
 /-!
 # Optional encoding and support of the original recovered factors

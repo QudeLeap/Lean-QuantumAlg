@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage.Generic
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage.Inputs
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.FixedFour
 
 /-! # Actual twenty-member RSA-2048 key average with arbitrary correlated caller inputs -/
 
@@ -39,7 +36,7 @@ private lemma borrowed_four_success {N : Nat} {External : Register}
     1 - NativeRSA2048.Calibration.twentyBatchFailure ^ 4 ≤
       ((borrowedRun base noQuantum N 4).outputDistribution environment initial).toOuterMeasure
         {value | value ≠ CShape.Value.optionNone} := by
-  rw [borrowedRun_matches base noQuantum N key.1.input 4]
+  rw [borrowedRun_matches base noQuantum N key.val.input 4]
   have source := fixedFour_success (borrowedContext base N)
     (borrowedContext_empty base noQuantum N) N (borrowedModulus base N) environment
     initial legal key

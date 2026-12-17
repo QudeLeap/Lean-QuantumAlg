@@ -7,13 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Coordinates
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Agreement of complete and separated physical word coordinates

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Allocation.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Cascade
-import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 
 /-!
 # Measured scalar cascade on the actual allocated workspace

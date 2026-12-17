@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad
 import all QuantumAlg.Core.Execution.Preparation.Loaded
 import all QuantumAlg.Core.Execution.Reference.Unitary
@@ -57,8 +56,8 @@ def auxiliaryWidth (width : Nat) : Nat := prefixWidth width + suffixWidth width
 
 /-- Keep each supplied input bit at its literal final source physical identity. -/
 def inputQubitLayout (width : Nat) : QubitLayout width where
-  physical_idx index := prefixWidth width + index.val
-  physical_idx_injective := by
+  physicalIdx index := prefixWidth width + index.val
+  physicalIdxInjective := by
     intro left right same
     apply Fin.ext
     change prefixWidth width + left.val = prefixWidth width + right.val at same
@@ -81,8 +80,8 @@ private lemma auxiliaryPhysicalIndex_injective (width : Nat) :
 
 /-- The preparation uses only the existing source identities outside the original input. -/
 def auxiliaryQubitLayout (width : Nat) : QubitLayout (auxiliaryWidth width) where
-  physical_idx := auxiliaryPhysicalIndex width
-  physical_idx_injective := auxiliaryPhysicalIndex_injective width
+  physicalIdx := auxiliaryPhysicalIndex width
+  physicalIdxInjective := auxiliaryPhysicalIndex_injective width
 
 /-- Every added source system remains explicitly dimension two. -/
 def auxiliaryLayout (width : Nat) : QuantumLayout (auxiliaryWidth width) :=

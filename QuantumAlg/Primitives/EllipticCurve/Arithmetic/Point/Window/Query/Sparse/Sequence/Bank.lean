@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Base.Accounting.Context.Bank
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Window
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Inputs
 
 /-! # The original physical bank parameters -/

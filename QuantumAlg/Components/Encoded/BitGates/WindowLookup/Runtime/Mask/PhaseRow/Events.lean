@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow.Budget
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.NativeEvents
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
 
 /-! # The fixed mask preserves the complete native row event envelope -/
 

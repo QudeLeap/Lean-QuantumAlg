@@ -11,7 +11,6 @@ public import QuantumAlg.Components.GateModel.Algorithm
 public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Context
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Context
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Circuit
 
 /-!
 # One complete paid P-256 window algorithm

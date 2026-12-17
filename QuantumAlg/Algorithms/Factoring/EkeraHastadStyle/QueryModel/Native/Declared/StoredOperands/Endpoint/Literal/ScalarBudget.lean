@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Size
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Space.Literal
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-! # The explicit scalar accounting fields of the actual EH entry -/
 

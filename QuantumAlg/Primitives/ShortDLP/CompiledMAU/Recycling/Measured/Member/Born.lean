@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Fourier
 import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
-import all QuantumAlg.Primitives.WalshHadamard.Native
 
 /-!
 # The complete same-partner source weight is the original terminal Born probability

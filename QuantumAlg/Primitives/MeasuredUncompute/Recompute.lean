@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Character
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
 
 /-!
 # Actual recomputation, selected Z correction, and inverse recomputation

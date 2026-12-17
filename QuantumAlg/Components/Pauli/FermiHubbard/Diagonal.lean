@@ -10,10 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.FermiHubbard.Onsite
 import all QuantumAlg.Components.Pauli.FermiHubbard.Onsite
 import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
-import all QuantumAlg.Components.Pauli.Sum.Family
-import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.String
-import all QuantumAlg.Components.Pauli.Letter
 import Mathlib.Data.List.Pairwise
 
 /-!

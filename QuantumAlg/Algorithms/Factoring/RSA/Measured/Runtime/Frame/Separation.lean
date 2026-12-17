@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Trial.Operands
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import Mathlib.Data.List.Nodup
 
 /-! # Physical key separation for the actual common operands and measured destinations -/
 
@@ -33,7 +28,7 @@ private lemma result_input_keys (m ell width : Nat) {shape : CShape} (count : Na
       unfold RuntimeResults.liftInput
       exact (induction _).trans (CInputRef.storageKeys_underRetained _ _ _ _)
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private lemma batches_input_keys (N : Nat) {shape : CShape} (count : Nat) :
     ∀ {ctx : RuntimeCtx .quantum} (input : CInputRef ctx shape),
@@ -105,7 +100,7 @@ private def operandIndex : Trial.OperandCell → Fin 4
   | .encoding => 2
   | .target => 3
 
-omit [Configuration] in
+omit [Configuration batchExtra] in
 private lemma operand_index_injective : Function.Injective operandIndex := by
   intro first second same
   cases first <;> cases second <;> simp [operandIndex] at same ⊢
@@ -114,11 +109,11 @@ private abbrev operandKeys :=
   let cells := operands base N
   [cells.generator.key, cells.exponent.key, cells.encodedGenerator.key, cells.target.key]
 
-omit [Configuration] in
+omit [Configuration batchExtra] in
 private lemma operand_keys_readback :
     operandKeys base N = (RetainedCells.references base (operandShapes N)).keys := rfl
 
-omit [Configuration] in
+omit [Configuration batchExtra] in
 private lemma operand_key_at (which : Trial.OperandCell) :
     Trial.operandKey (operands base N) which = (operandKeys base N).get (operandIndex which) := by
   cases which <;> rfl

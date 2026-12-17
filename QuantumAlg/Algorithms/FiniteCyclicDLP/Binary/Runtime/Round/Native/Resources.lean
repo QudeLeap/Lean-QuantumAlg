@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.NativeAccounting
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Circuit.Exponents
-import all QuantumAlg.Primitives.QFT.Native.Inverse.Depth
-import all QuantumAlg.Primitives.QFT.Native.Inverse.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
-import all QuantumAlg.Core.Base.Depth.Transform
 
 /-! # The actual query and inverse Fourier pair retain the original resources -/
 

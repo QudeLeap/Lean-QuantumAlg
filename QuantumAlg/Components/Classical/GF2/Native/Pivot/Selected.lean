@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Semantics
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Values
 import all QuantumAlg.Components.Classical.GF2.Native.Eliminate.Values
 import all QuantumAlg.Components.Classical.GF2.Native.State
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Selected-pivot writes in the seven-cell layout

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.QuantumIO
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Resources
 
 /-! # Actual lexical mask-copy scopes have no added measurement or preparation -/
 

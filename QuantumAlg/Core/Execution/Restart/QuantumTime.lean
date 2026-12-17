@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Time of the original conditional retry and mandatory terminal suffix -/
 

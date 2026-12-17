@@ -6,10 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Readout
 import all QuantumAlg.Core.Execution.Composition.PathProjection
-import all QuantumAlg.Core.Execution.State.History
 
 /-! # Reuse every original observation that forgets the internal execution path -/
 

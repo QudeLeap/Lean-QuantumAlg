@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Context.Union.Preparation.Basis
 import all QuantumAlg.Core.Execution.Context.Union.Unitary.State
 import all QuantumAlg.Core.Execution.Context.Union.State.Laws
-import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Core.Execution.Prepared.BasisSupport
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Validation.Scope
 import all QuantumAlg.Components.Classical.GF2.Native.State
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
 
 /-!
 # Actual success-controlled sample traversal and original equation satisfaction

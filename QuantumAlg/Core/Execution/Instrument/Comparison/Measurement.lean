@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Comparison
 import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Compare the complete Store and identical readouts of two actual instruments -/
 

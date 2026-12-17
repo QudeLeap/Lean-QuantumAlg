@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Core.Execution.Borrowed.Embedding.State
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag.Encoding
-import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Core.Execution.Composition.Laws
-import all QuantumAlg.Core.Execution.State.History
 
 /-!
 # Transfer of complete borrowed restoration through physical embedding

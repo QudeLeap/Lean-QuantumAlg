@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Util.Combinatorics
 import all QuantumAlg.Util.FinPow
 import all QuantumAlg.Util.RSA.FixedWidthSampling
-import all QuantumAlg.Util.RSA.ResidueSampling
-import all QuantumAlg.Util.RSA.ShortLog.Reduction
 
 /-!
 # Canonical Ekerå–Håstad batch-recovery values

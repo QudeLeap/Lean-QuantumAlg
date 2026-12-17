@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.HadamardTest.Probability
-import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Primitives.HadamardTest.Specification
-import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # The exact Hadamard-test probability in the complete run

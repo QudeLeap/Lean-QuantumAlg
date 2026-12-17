@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.VBECircuit
 import QuantumAlg.Init
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
-import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Primitives.MAU.Inversion.MK.StructuredWitness
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Correction
 

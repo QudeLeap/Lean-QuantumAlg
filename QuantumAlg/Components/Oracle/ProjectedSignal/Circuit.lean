@@ -10,11 +10,8 @@ public import QuantumAlg.Components.Oracle.ProjectedSignal
 public import QuantumAlg.Core.Base.Oracle.Placement.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Components.Oracle.ProjectedSignal
-import all QuantumAlg.Components.Oracle.Reflection
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction
-import all QuantumAlg.Core.Base.Oracle.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Actual declared projector queries

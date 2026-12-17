@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Base.Gate.SupportHybrid
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Contraction
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.TaggedKernel
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Units
-import Mathlib.Tactic.Ring
 
 /-!
 # Original Fourier source on the actual residue coordinates

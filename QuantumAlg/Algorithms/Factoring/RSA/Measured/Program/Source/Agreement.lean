@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Source
 import all QuantumAlg.Core.Execution.Reference.Admission
-import all QuantumAlg.Components.Classical.Model.BitWord.Random.Indexed
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Source agreement is established by the actual native source execution

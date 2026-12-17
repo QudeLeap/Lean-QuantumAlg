@@ -11,8 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.In
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Path.Decode
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Path
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Selected
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-! # Actual written parity bits select one original complete native phase word -/
 

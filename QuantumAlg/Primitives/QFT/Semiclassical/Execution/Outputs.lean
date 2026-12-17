@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
 import all QuantumAlg.Primitives.QFT.Semiclassical.SourceBridge
 import all QuantumAlg.Primitives.QFT.Semiclassical.Coordinates
 import all QuantumAlg.Core.Execution.Store.WritePrefix
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 
 /-!
 # All actual Fourier outcome cells

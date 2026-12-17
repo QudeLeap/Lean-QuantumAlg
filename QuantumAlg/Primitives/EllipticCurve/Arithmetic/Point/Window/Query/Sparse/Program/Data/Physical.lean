@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Inputs
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Storage
 
 /-! # Original physical data for the sparse window program -/
 

@@ -8,25 +8,11 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Setup
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame.Separation
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Trial.Operands
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Trial
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Observation
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 import all QuantumAlg.Core.Execution.Circuit.Support.Sequence
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 import all QuantumAlg.Core.Execution.Classical.Retained.Execution
 import all QuantumAlg.Core.Execution.Classical.Retained.Read
-import all QuantumAlg.Core.Execution.Reference.Admission
-import all QuantumAlg.Core.Execution.State.Support
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Observation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Execution
 
 /-!
 # The original first RSA draw feeds the actual reusable bank
@@ -64,7 +50,7 @@ private lemma read_pushPacked (m ell width : Nat) (base : RuntimeCtx .quantum) (
       exact (previous _ lifted pushed).trans
         (Store.read_pushRetained_underRetained store key packed base.canonicalFreshKey_fresh input)
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private lemma read_pushBatch (base : RuntimeCtx .quantum) (N : Nat)
     {shape : CShape} (input : CInputRef base shape) (store : Store base) :

@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Decode.Resources
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
-import all QuantumAlg.Core.Execution.Time
 
 /-! # The borrowed-order floor recovery has zero quantum time on every actual path -/
 

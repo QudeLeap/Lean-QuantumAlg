@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Even.Attempt
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop.Peak
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Observation.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Round.Space
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-! # The checked even child fits the same real retained frame and classical scratch -/
 

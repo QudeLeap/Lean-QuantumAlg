@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Observation
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Program
-import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix.Embedding
 import all QuantumAlg.Core.Execution.Instrument.WorkspacePrefix
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-! # Paid loading of the actual runtime canonical identity seed -/
 

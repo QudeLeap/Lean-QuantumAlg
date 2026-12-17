@@ -7,10 +7,9 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.FourierLaw
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.State
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.State
 
 /-!
 # Original hidden-line amplitude floor for intrinsic declared ECDLP

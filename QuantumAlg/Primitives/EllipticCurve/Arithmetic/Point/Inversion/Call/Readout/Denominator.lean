@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Set
 
 /-!

@@ -7,13 +7,11 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Frame
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Invariant
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Constants
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Arithmetic
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Semantics
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
 
 /-!
 # Actual chronological multiplier labels and physically restored row promises

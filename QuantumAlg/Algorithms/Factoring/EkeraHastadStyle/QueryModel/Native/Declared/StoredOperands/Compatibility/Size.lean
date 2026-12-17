@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Scope
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size
 
 /-! # Static independent size of the original normalized query and its actual workspaces -/
 

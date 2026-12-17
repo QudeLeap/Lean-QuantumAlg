@@ -11,15 +11,8 @@ import all QuantumAlg.Core.Base.Accounting.Context.LayoutView.Atomization
 public import QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
 public import QuantumAlg.Components.Gates.ClassicalMask.Operator.Transport
 import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Leaf
 import all QuantumAlg.Components.Gates.ClassicalMask.Selected
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Transport
-import all QuantumAlg.Core.Execution.Context.Permutation.References
-import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Context.Embedding.Selection
-import all QuantumAlg.Core.Execution.Context.Relabeling.References
-import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 
 /-!
 # Actual partition trees as ordered native physical X masks

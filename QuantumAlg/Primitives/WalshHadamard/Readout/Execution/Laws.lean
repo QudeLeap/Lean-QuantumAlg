@@ -12,18 +12,10 @@ import all QuantumAlg.Primitives.WalshHadamard.Readout.Context
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Program
-import all QuantumAlg.Primitives.WalshHadamard.Initialization.Matrix
-import all QuantumAlg.Primitives.WalshHadamard
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State.Preservation
 import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Core.Execution.Local.Marginals
 import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # The actual Walsh-Hadamard query readout state before measurement

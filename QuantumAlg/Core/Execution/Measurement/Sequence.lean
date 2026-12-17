@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Finite sequences of actual single-wire Z measurements

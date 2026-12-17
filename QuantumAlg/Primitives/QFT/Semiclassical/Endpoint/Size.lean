@@ -10,9 +10,7 @@ public import QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Construction
 public import QuantumAlg.Core.Execution.Circuit.Size
 import QuantumAlg.Core.Execution.Measurement.Size
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Construction
-import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Construction
 import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
-import all QuantumAlg.Core.Execution.Circuit.Switch
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 

@@ -201,7 +201,7 @@ noncomputable def couplingGen {n : ℕ} (j : Fin (n - 1)) : Matrix (Fin (2 ^ n))
   Complex.I • pauliMat (xxLabel j)
 
 /-- The physical `{iZ_j, iX_jX_{j+1}}` generator family. -/
-def physicalGens (n : ℕ) : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :=
+noncomputable def physicalGens (n : ℕ) : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :=
   Set.range fieldGen ∪ Set.range couplingGen
 
 lemma fieldGen_mem_gens {n : ℕ} (j : Fin n) : fieldGen j ∈ gens n := by
@@ -273,7 +273,7 @@ lemma gens_subset_physicalGens (n : ℕ) : gens n ⊆ physicalGens n := by
       rfl
   rintro A ⟨⟨z, hz⟩, rfl⟩
   induction z using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
       have hab := (SimpleGraph.mem_edgeSet (majoranaPath n)).mp hz
       rw [majoranaPath, SimpleGraph.pathGraph_adj] at hab
       rcases hab with hab | hba

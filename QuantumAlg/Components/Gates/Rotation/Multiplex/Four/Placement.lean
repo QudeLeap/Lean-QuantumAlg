@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.Rotation.Multiplex.Four.Semantics
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Diagonal
 
 /-!
 # Four selected rotations ahead of an untouched source suffix

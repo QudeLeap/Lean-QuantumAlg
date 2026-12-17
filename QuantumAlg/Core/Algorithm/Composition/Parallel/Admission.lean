@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Algorithm.Problem.Parallel.Admission
 import all QuantumAlg.Core.Algorithm.Problem.Parallel.Admission
-import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
 
 /-!

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native
-import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!
 # Actual total field-coefficient program

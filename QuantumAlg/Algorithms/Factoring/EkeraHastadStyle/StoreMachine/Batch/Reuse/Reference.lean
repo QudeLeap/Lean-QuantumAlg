@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Reuse.Correctness
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Recovery.Probability
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # Recovery preserves earlier reads and their joint reference state

@@ -12,7 +12,6 @@ import all QuantumAlg.Core.Execution.Preparation.Seed
 import all QuantumAlg.Core.Execution.Preparation.Coordinates
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 import all QuantumAlg.Core.Execution.Basis.Seeded.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Actual complete-frame preparation supplies the measured member seed

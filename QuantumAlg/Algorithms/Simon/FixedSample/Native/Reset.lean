@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Layout
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Target
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-!
 # Actual two-batch reset with reused Simon measurement cells

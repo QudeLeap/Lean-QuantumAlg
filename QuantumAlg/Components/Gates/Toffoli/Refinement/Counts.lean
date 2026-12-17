@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.Toffoli.Refinement.Resources
-import all QuantumAlg.Components.Gates.Toffoli.Refinement
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Coordinate counts of the actual Toffoli expansion

@@ -9,10 +9,8 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Stored.Resources
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Store
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Values
 import all QuantumAlg.Primitives.MeasuredUncompute.ReusedProduct
 
 /-! # Fixed numerator recomputation, retained phase reads, and exact inverse -/

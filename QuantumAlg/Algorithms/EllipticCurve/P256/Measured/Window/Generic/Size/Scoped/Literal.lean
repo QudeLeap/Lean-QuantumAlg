@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Size.Scoped.WindowLiteral
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Size.Run
 
 /-! # The literal static bound of the actual three-attempt P-256 program -/
 

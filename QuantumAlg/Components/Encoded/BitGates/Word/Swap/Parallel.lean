@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Resources
 import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Three physical layers for a complete word swap

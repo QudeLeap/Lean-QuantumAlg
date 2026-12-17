@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite.Resources
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Exact resources of the genuine zero-round Shor execution

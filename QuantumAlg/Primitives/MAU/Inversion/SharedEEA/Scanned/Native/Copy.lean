@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Copy
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
-import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Actual arbitrary-target output XOR beside the entire scanned pool

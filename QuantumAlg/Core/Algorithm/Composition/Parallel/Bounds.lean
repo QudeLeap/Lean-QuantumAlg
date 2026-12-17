@@ -13,8 +13,6 @@ import all QuantumAlg.Core.Algorithm.Composition
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.Admission
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.State
 import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Execution.Circuit.Allocation
-import all QuantumAlg.Core.Execution.Time
 
 /-!
 # Resource bounds on the same supported parallel path

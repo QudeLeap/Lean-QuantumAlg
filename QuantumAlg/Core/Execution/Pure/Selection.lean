@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Pure.Point
-import all QuantumAlg.Core.Execution.SelectionAll
 
 /-!
 # A fixed local basis state on the selection of every physical wire

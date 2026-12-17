@@ -11,16 +11,9 @@ public import QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Specification
 public import QuantumAlg.Primitives.QFT.Semiclassical.Refined.Resources
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Construction
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Specification
-import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Context
 import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Resources
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Accounting.Shape
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import Mathlib.Tactic.NormNum
 
 /-!

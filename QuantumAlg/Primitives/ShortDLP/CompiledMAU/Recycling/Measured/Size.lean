@@ -12,11 +12,7 @@ import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Context
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Stage.Tail
-import Lean.Elab.Tactic.Omega
-import Mathlib.Data.Finset.Lattice.Fold
 
 /-! # Static size of both original measured exponent streams -/
 

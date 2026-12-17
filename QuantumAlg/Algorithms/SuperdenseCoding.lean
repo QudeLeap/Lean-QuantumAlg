@@ -10,15 +10,8 @@ public import QuantumAlg.Algorithms.SuperdenseCoding.Results
 public import QuantumAlg.Algorithms.SuperdenseCoding.Resources
 public import QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Algorithms.SuperdenseCoding.Results
-import all QuantumAlg.Algorithms.SuperdenseCoding.Specification
-import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
 import all QuantumAlg.Algorithms.SuperdenseCoding.Resources
-import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Ledger
-import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Events
-import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Space
-import all QuantumAlg.Algorithms.SuperdenseCoding.ContextResources
 import all QuantumAlg.Algorithms.SuperdenseCoding.Contract.Space
-import all QuantumAlg.Core.Base.Accounting.Space
 import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-!

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Iteration
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
 
 /-!
 # Original-input modular invariant and the retained iteration parity

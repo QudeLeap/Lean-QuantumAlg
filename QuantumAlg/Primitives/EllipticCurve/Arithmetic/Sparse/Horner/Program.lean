@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.HornerScan
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Multiplier
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Stage
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Doubling
-import Mathlib.Data.List.Forall2
-import Mathlib.Data.List.OfFn
 
 /-! # Actual public-width Horner tree with w selected additions and w-1 unconditional doublings -/
 

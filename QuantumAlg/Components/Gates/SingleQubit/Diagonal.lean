@@ -9,13 +9,8 @@ module
 public import QuantumAlg.Components.Gates.SingleQubit.Entries
 public import QuantumAlg.Core.Base.Layout.Qubit
 import all QuantumAlg.Components.Gates.SingleQubit.Entries
-import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Exact phase of a diagonal native gate at an original qubit position

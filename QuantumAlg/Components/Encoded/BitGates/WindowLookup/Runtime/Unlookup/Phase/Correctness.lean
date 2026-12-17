@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Phase.Half
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Comparison
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Phase.Address
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
 
 /-!
 # Selected original runtime-table character of the actual high traversal

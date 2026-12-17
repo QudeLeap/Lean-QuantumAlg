@@ -11,7 +11,6 @@ public import QuantumAlg.Algorithms.Simon.FixedSample.Native.Recovery.Size
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Algorithms.Simon.FixedSample.Solves
-import all QuantumAlg.Algorithms.Simon.FixedSample.Model
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Recovery.Size
 
 /-! # Independent static allowance for the fixed-sample Simon entrypoint -/

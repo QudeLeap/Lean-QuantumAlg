@@ -12,8 +12,6 @@ import all QuantumAlg.Primitives.ZReset.Bank
 import all QuantumAlg.Primitives.ZReset.Bank.Semantics
 import all QuantumAlg.Primitives.ZReset.Sequence.OperationModel
 import all QuantumAlg.Core.Execution.Pure.Point
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Base.State.Density
 
 /-!
 # Actual bank reset at arbitrary input mass

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Sound
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Weights.Probability
 import all QuantumAlg.Core.Execution.Reference.Probability.Kernel
 
 /-!

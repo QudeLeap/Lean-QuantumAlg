@@ -6,11 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.OrderFinding.Native
-import all QuantumAlg.Algorithms.OrderFinding.Native
+public import QuantumAlg.Primitives.OrderFinding.Native
+import all QuantumAlg.Primitives.OrderFinding.Native
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Source-family observations on the actual native order-finding layers

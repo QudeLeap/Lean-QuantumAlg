@@ -13,9 +13,6 @@ import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Constructi
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
 import all QuantumAlg.Core.Execution.Supplied.Qubits
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Actual supplied and auxiliary physical registers for ECADD
@@ -79,7 +76,7 @@ public lemma context_auxiliary (f : Nat) :
       exact (OwnedQubitPrefix.inputLayout (1 + 2 * f) (auxiliaryQubitCount
         f)).toQuantumLayout_dimensionCount dimension
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 abbrev rawLayout := (QubitLayout.canonical
   GenericPointAddition.ExceptionalCleanup.Layout.rawEncoding.width).toQuantum

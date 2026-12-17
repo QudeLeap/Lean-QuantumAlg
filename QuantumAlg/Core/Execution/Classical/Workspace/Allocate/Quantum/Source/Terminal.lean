@@ -1,6 +1,5 @@
 module
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Blocks
 
 /-! # The actual allocator and its unique terminal child retain exactly the same full path.
 

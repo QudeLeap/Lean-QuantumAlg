@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Frame
-import all QuantumAlg.Components.Encoded.BitGates.Dirty.Predicate
 
 /-! # Full source-state identities for an actual externally selected predicate flip -/
 

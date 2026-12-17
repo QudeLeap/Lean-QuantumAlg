@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Algorithm.ExecutionState
 import Mathlib.Analysis.Matrix.Order
 
 /-!

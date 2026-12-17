@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Resources.Classical
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Runtime.Resources
-import Mathlib.Tactic.FinCases
 
 /-! # Native event support of the actual small-order preparation prefix -/
 

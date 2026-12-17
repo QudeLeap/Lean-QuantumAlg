@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Primitives.HadamardTest.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.HadamardTest.Endpoint.Execution
-import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Primitives.HadamardTest.Construction
-import all QuantumAlg.Primitives.HadamardTest.Specification
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size

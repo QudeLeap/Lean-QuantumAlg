@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Capacity.Execution
 import all QuantumAlg.Components.Classical.Modular.NativePower.ScopedLaws
 import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Core.Execution.Instrument.Sequence
 
 /-!
 # Complete actual preparation and measured row records

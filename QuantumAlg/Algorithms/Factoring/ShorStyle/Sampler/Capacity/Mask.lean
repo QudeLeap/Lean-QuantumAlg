@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.BitWidth.Clog.Semantics
 import all QuantumAlg.Components.Classical.BitWidth.Clog.Correctness
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
 import all QuantumAlg.Core.Execution.Classical.Iteration
 
 /-!

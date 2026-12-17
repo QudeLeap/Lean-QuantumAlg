@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.Algebra
-import all QuantumAlg.Analysis.QNN.Interface.SchurGeneric
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.SchurFamily
 public import QuantumAlg.Analysis.QNN.Algebras.Symplectic.DLA
 import all QuantumAlg.Analysis.QNN.Algebras.Symplectic.DLA

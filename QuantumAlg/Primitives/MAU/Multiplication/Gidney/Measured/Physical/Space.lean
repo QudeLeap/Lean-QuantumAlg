@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Resources.Space
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Quantum
-import all QuantumAlg.Core.Base.Layout.Qubit
 
 /-!
 # Actual closed qubit peak on the explicit complete physical multiplier frame

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag.Control
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # A common complete basis state for both arms of a stored bit test -/
 

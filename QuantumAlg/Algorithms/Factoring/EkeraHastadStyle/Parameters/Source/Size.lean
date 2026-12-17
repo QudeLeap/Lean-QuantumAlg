@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Runtime
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Size.Proposals
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.PreparationSize
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static size of the actual borrowed-modulus source -/
 

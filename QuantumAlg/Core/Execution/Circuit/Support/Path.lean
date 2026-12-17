@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Circuit.History.Selection
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Path
 
 /-! # Actual positive preceding and suffix paths in a joint execution block -/

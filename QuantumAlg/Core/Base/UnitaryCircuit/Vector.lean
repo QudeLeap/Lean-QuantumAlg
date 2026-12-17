@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Product
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Product
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Linear vector action of the actual model-indexed circuit

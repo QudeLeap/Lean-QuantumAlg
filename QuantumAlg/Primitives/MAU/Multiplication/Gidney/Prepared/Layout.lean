@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Owned.Qubits
 public import QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Owned.Qubits
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Util.Nat.FixedWidth
 
@@ -32,8 +31,8 @@ open Execution.OwnedQubits
 def auxiliaryKey : StorageKey := ⟨1⟩
 
 def auxiliaryQubitLayout (width : Nat) : QubitLayout width where
-  physical_idx wire := width + wire.val
-  physical_idx_injective := by
+  physicalIdx wire := width + wire.val
+  physicalIdxInjective := by
     intro left right same
     change width + left.val = width + right.val at same
     apply Fin.ext

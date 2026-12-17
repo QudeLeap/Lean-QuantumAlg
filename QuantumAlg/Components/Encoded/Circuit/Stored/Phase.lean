@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Paid stored-mask phase correction with fixed one-bit native arms

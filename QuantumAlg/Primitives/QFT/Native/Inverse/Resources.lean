@@ -10,7 +10,6 @@ public import QuantumAlg.Primitives.QFT.Native.Inverse
 import all QuantumAlg.Primitives.QFT.Native.Inverse
 import all QuantumAlg.Primitives.QFT.Native.Resources
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Native event counts of the generated inverse QFT

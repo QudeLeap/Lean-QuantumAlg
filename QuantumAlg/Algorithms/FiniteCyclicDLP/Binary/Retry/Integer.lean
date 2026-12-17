@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic
 
 /-!
 # Integer calibration for the two-thirds recovery target
@@ -125,7 +124,7 @@ lemma retryCapacity_passes (width numerator denominator : Nat)
       pow_le_pow_left₀ (sub_nonneg.mpr pLeOne)
         (by simpa [sub_eq_add_neg, add_comm] using Real.add_one_le_exp (-p)) _
     _ = Real.exp (-((retryCapacity width : ℝ) * p)) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       ring_nf
     _ ≤ Real.exp (-2) := Real.exp_le_exp.mpr (neg_le_neg product)
     _ ≤ 1 / 3 := expAtTwo

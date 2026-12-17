@@ -78,14 +78,14 @@ noncomputable section
 -/
 public def problem (N additionalMembers : Nat) (members : 14 ≤ additionalMembers)
     (η : Real) (_positive : 0 < η) (_small : η < 1) :
-    letI : Configuration := ⟨additionalMembers, members⟩
+    letI : Configuration additionalMembers := ⟨members⟩
     let empty : RuntimeCtx .quantum := .empty
     let caller := empty.addBorrowedInput empty.canonicalFreshKey
       (.unsignedWord (Nat.clog 2 (N + 1) + 1)) (by decide)
     Problem (.quantum AlgorithmGate.model .empty BitWord.model .empty) caller
       (outputContext caller (by rfl) N (NativeFiniteRetry.Calibration.retryCount η))
       (LatticeBatchRecoveryOutput.OutputShape N) := by
-  letI : Configuration := ⟨additionalMembers, members⟩
+  letI : Configuration additionalMembers := ⟨members⟩
   let caller := borrowedContext (.empty : RuntimeCtx .quantum) N
   let empty := borrowedContext_empty (.empty : RuntimeCtx .quantum) rfl N
   let count := Nat.ceil (Real.log (η / 2) / Real.log ((147 : Real) / 256))
@@ -112,10 +112,10 @@ private lemma calibratedCount_eq_literal (η : Real) :
 
 private lemma solves_literal (N additionalMembers : Nat) (members : 14 ≤ additionalMembers)
     (η : Real) (positive : 0 < η) (small : η < 1) :
-    letI : Configuration := ⟨additionalMembers, members⟩
+    letI : Configuration additionalMembers := ⟨members⟩
     Algorithm.Solves (storedAlgorithm .empty rfl N (NativeFiniteRetry.Calibration.retryCount η))
       (problem N additionalMembers members η positive small) := by
-  let : Configuration := ⟨additionalMembers, members⟩
+  let : Configuration additionalMembers := ⟨members⟩
   let count := NativeFiniteRetry.Calibration.retryCount η
   have prior := storedRealAlgorithm_solves .empty rfl N η positive small
   have calibrated := calibratedCount_eq_literal η
@@ -156,7 +156,7 @@ public theorem main (N additionalMembers : Nat) (members : 14 ≤ additionalMemb
     (η : Real) (positive : 0 < η) (small : η < 1) :
     ∃ candidate, Algorithm.Solves (allowAllocation := true) candidate
       (problem N additionalMembers members η positive small) := by
-  let : Configuration := ⟨additionalMembers, members⟩
+  let : Configuration additionalMembers := ⟨members⟩
   exact ⟨storedAlgorithm .empty rfl N (NativeFiniteRetry.Calibration.retryCount η),
     solves_literal N additionalMembers members η positive small⟩
 

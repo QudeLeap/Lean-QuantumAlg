@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Assembly
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Leaves
-import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Partition
 
 /-! # Every original result cell and marker is present in the fixed group tree -/
 

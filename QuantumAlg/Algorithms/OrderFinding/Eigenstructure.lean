@@ -279,7 +279,7 @@ def cyclePhaseRoot (r : ℕ) (j : Fin r) : ℂ :=
 lemma cyclePhaseRoot_pow_card (r : ℕ) (hr : 0 < r) (j : Fin r) :
     cyclePhaseRoot r j ^ r = 1 := by
   have hrC : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [cyclePhaseRoot, ← Complex.exp_nat_mul]
+  rw [cyclePhaseRoot, ← Complex.exp_natCast_mul]
   have hangle :
       (r : ℂ) * (2 * (Real.pi : ℂ) * Complex.I * (j.val : ℂ) / (r : ℂ)) =
         (j.val : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by
@@ -321,7 +321,7 @@ lemma cyclePhaseRoot_inv_pow_eq_coefficient_phase
     (r : ℕ) (_hr : 0 < r) (j k : Fin r) :
     (cyclePhaseRoot r j)⁻¹ ^ k.val =
       Complex.exp (-(2 * Real.pi * ((k.val : ℝ) * j.val / r)) * Complex.I) := by
-  rw [cyclePhaseRoot, ← Complex.exp_neg, ← Complex.exp_nat_mul]
+  rw [cyclePhaseRoot, ← Complex.exp_neg, ← Complex.exp_natCast_mul]
   have hangle :
       (k.val : ℂ) * (-(2 * (Real.pi : ℂ) * Complex.I * (j.val : ℂ) / (r : ℂ))) =
         -(2 * (Real.pi : ℂ) * ((k.val : ℂ) * (j.val : ℂ) / (r : ℂ)) * Complex.I) := by

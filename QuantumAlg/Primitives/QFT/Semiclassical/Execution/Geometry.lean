@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.SourceBridge
 import all QuantumAlg.Primitives.QFT.Semiclassical.Coordinates
 import all QuantumAlg.Primitives.QFT.Semiclassical.PhaseMatrix.Source
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Fourier bank coordinates from actual physical wire positions

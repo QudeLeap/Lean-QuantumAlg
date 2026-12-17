@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Restart
 public import QuantumAlg.Core.Execution.State.Requirement
 import all QuantumAlg.Core.Execution.State.Requirement
 import all QuantumAlg.Core.Execution.Restart.Deterministic
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # The same fixed physical seed on every actual output fiber

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Integer
 import all QuantumAlg.Components.Classical.ConstantWord.Circuit
-import all QuantumAlg.Core.Execution.Trace
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.Size
 

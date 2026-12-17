@@ -11,11 +11,7 @@ public import QuantumAlg.Core.Base.Oracle.Placement.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Components.Oracle.Xor.Operator
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction
-import all QuantumAlg.Core.Base.Oracle.Placement
-import all QuantumAlg.Core.Base.Oracle.Model
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Explicit Boolean XOR oracle access

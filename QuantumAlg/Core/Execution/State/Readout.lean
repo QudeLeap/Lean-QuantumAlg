@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Basis.Reference
 import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Classical.Support
-import all QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Util.PMF.FiniteWeights
 

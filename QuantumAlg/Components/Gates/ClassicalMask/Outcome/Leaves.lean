@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Leaf
 public import QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Slices
 import all QuantumAlg.Components.Gates.ClassicalMask.Leaf
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Slices
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Actual binary outcome cells paired with their original target wires

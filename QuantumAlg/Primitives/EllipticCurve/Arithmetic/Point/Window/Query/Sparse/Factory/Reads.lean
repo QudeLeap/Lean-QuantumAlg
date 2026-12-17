@@ -5,8 +5,6 @@ import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Source.Index
 import all
   QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Transport
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Values
 
 /-! # Actual scalar, operand and five-table reads with their full transport laws -/
 

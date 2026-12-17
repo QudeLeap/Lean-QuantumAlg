@@ -7,20 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Hadamard.Coordinates
-import all QuantumAlg.Components.Encoded.BitGates.Basic
 import all QuantumAlg.Components.Gates.SingleQubit.Entries
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Layout.Qubit
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Util.Complex
 
 /-!
 # A literal Hadamard on an encoded physical bit

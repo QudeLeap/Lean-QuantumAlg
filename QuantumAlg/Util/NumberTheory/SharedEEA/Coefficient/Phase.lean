@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Quotient.Bits
 import Mathlib.Data.Nat.Size
-import Mathlib.Tactic.Ring
 
 /-!
 # Exact coefficient-phase microsteps of the shared EEA

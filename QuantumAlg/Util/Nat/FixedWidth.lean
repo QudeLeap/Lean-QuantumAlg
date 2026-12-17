@@ -8,7 +8,9 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Util.Nat.Binary.Arithmetic
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # Fixed-width binary words

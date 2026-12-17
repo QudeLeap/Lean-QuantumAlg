@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset
-import all QuantumAlg.Core.Execution.QubitReadouts
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Time
 
 /-!
 # Native costs of the actual measured numerator reset

@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Three original prefix Hadamards with an untouched suffix

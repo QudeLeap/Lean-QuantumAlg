@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Circuit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Trace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-!
 # Actual result-word measurement/reset resources

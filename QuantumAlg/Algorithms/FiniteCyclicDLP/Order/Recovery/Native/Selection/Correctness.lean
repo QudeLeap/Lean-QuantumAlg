@@ -10,7 +10,6 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Select
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection.Values
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection.Semantics
-import all QuantumAlg.Components.Classical.FirstAccepted.Option
 import all QuantumAlg.Components.Classical.FirstAccepted.Preservation
 
 /-!

@@ -13,11 +13,6 @@ import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget
 import all QuantumAlg.Components.Gates.ClassicalMask.Input.Copy.Allocated
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Physical
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Unitary
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Control.Operator
-import Mathlib.Data.List.FinRange
 
 /-!
 # Complete native-mask semantics of allocated copies and correction

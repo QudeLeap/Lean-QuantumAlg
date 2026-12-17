@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.GateModel.Algorithm.Resources.Hybrid
 import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Composing literal event bounds independent of the native gate budget -/
 

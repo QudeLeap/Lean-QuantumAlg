@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Frame
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Protection
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Stored-array wiring supplies runtime table preservation

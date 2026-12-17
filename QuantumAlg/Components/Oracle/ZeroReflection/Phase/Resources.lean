@@ -9,12 +9,9 @@ module
 public import QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.Reflection.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Program
 import all QuantumAlg.Components.Oracle.ZeroReflection.Small.PhaseProgram
-import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Coordinates
 import all QuantumAlg.Core.Base.Accounting.Weighted
-import Mathlib.Tactic.IntervalCases
 
 /-!
 # Independent elementary budgets of controlled positive source reflection

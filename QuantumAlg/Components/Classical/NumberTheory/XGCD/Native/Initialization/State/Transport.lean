@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.Initialization.State
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Package
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
 
 /-!
 # Reading the same XGCD state across actual lexical transports

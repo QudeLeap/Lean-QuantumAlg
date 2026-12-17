@@ -11,7 +11,6 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Results
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.LegacyExecution
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Contract
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Recovery.Syntax
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Time
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Seed
 
 /-! # Finite-cyclic discrete logarithms -/

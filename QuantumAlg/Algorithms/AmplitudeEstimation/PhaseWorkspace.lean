@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Basic
-import all QuantumAlg.Algorithms.QPE.Construction
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!

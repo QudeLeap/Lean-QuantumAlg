@@ -7,18 +7,14 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
-public import QuantumAlg.Algorithms.QPE.Basic
+public import QuantumAlg.Primitives.QPE.Basic
 public import QuantumAlg.Components.Classical.Model.BitWord
-public import QuantumAlg.Algorithms.QPE.Circuit
+public import QuantumAlg.Primitives.QPE.Circuit
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Preparation.Laws
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Algorithms.QPE.Construction
+import all QuantumAlg.Primitives.QPE.Construction
 
 /-!
 # The actual borrowed-eigenstate and owned-phase QPE frame

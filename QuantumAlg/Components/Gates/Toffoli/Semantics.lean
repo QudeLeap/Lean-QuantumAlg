@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.Toffoli.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
 
 /-!

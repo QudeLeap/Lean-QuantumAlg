@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Context
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
-import all QuantumAlg.Primitives.WalshHadamard.Mathematics
 import all QuantumAlg.Core.Execution.Circuit.Restoration
 
 /-!

@@ -13,11 +13,8 @@ import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.State
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.BorrowedGuarantees
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.CapacitySpace
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.ScalarLedger
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Uniform.Size
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Execution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Resources
 
 /-! # Stored-modulus Shor with the original positive rational retry calibration -/
 
@@ -235,7 +232,7 @@ private lemma literal_events (width : Nat) (η : Real) (positive : 0 < width)
     CapacityRecovery.selectionBudget, CapacityRecovery.adjacentBudget,
     ClassicalRoutines.NumberTheory.GCD.nativeEnvelope,
     ClassicalAlgorithms.NumberTheory.Euclid.gcdFuel]
-  all_goals rfl
+  rfl
 
 /-- The independent problem and every obligation refer to the same complete run. -/
 private lemma algorithm_solves (width : Nat) (η : Real) (positive : 0 < width)

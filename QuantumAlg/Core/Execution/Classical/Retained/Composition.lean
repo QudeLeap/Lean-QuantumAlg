@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Retained.Execution
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Complete classical records after actual retained allocation -/
 

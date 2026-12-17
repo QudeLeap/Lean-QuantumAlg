@@ -1,7 +1,6 @@
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Hadamard.Source
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.History.Division
-import all QuantumAlg.Core.Execution.Circuit.OperationalEquiv
 
 /-! # The actual Seed/H child and suffix retain their complete associated histories -/
 

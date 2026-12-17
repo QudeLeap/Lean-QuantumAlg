@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage.Entries
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Instrument
-import all QuantumAlg.Primitives.QFT.Semiclassical.SourceBridge
-import all QuantumAlg.Primitives.QFT.Semiclassical.PhaseMatrix
 import Mathlib.Tactic.SplitIfs
 
 /-!

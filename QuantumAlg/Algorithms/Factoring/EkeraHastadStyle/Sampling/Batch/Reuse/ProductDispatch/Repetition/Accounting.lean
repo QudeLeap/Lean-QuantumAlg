@@ -9,12 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Depth
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Depth
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Resources

@@ -24,7 +24,7 @@ namespace QuantumAlg.Factoring.RSA.Recycling.ClassicalFrame
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ShortDLP.CompiledMAU
 open EkeraHastadStyle.Canonical

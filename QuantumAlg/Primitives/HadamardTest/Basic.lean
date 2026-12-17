@@ -14,8 +14,6 @@ public import QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Kets
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.State.Pure
 
 /-!
 # The Hadamard test

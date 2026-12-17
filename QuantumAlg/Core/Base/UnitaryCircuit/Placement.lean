@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Layout.Quantum.Relabeling
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 import Mathlib.Logic.Equiv.Fintype
 
 /-!

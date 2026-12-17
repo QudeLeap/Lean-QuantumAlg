@@ -22,12 +22,28 @@ attribute [local irreducible] Native.Batch.Slots.samples LatticeCandidateScan.of
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
 
-private irreducible_def sealedPositive (laterCount : Nat) :
+-- Keep kernel conversion from expanding the complete run when checking state equalities.
+private opaque sealedPositiveCertificate (laterCount : Nat) :
+    { run : AlgorithmRun (model N) (borrowedContext base N)
+      (Retry.context (borrowedContext base N) (borrowedContext_empty base noQuantum N) N)
+      (LatticeBatchRecoveryOutput.OutputShape N) //
+      run = completedPositiveRun (borrowedContext base N)
+        (borrowedContext_empty base noQuantum N) N (borrowedModulus base N) laterCount } :=
+  ⟨_, rfl⟩
+
+@[no_expose] private def sealedPositive (laterCount : Nat) :
     AlgorithmRun (model N) (borrowedContext base N)
       (Retry.context (borrowedContext base N) (borrowedContext_empty base noQuantum N) N)
       (LatticeBatchRecoveryOutput.OutputShape N) :=
-  completedPositiveRun (borrowedContext base N) (borrowedContext_empty base noQuantum N)
-    N (borrowedModulus base N) laterCount
+  (sealedPositiveCertificate base noQuantum N laterCount).val
+
+private lemma sealedPositive_def (laterCount : Nat) :
+    sealedPositive base noQuantum N laterCount =
+      completedPositiveRun (borrowedContext base N) (borrowedContext_empty base noQuantum N)
+        N (borrowedModulus base N) laterCount :=
+  (sealedPositiveCertificate base noQuantum N laterCount).property
+
+attribute [irreducible] sealedPositive
 
 private lemma sealedPositive_code (laterCount : Nat) :
     (sealedPositive base noQuantum N laterCount).code =

@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix.Embedding
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Embedding.Blocks
-import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Instrument.Basic
 
 /-!

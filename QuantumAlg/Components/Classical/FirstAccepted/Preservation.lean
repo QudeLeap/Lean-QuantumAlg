@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FirstAccepted.Semantics
 import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Structural reads and complete borrowed restoration of selection

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.TerminalDecode.FoldSemantics
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
 import all QuantumAlg.Core.Execution.Classical.Workspace
 

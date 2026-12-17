@@ -7,17 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Physical
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Native
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource.Insertion
-import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource
 import all QuantumAlg.Algorithms.Teleportation.Channel
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Original Bell-resource insertion in native block coordinates

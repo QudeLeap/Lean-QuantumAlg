@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Rows
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Gates
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Gates
 
 /-!
 # Exact literal native Toffoli multiplicity of the chronological measured stream

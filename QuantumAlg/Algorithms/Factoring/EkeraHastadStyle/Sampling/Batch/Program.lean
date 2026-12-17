@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Bank
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 
 /-!

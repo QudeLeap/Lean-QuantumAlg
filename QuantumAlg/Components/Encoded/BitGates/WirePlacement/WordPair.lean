@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 import Mathlib.Data.Sum.Basic
 
 /-!

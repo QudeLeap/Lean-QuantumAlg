@@ -9,12 +9,9 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation.Support
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation.Density
 import all QuantumAlg.Core.Execution.Context.Permutation.State
-import all QuantumAlg.Core.Execution.Context.Permutation.Layout
 import all QuantumAlg.Core.Execution.Context.Embedding.Permutation
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Runtime
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Correctness
 
 /-!

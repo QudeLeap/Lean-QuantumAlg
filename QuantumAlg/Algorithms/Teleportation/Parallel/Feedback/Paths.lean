@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Cells
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Words
-import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # A bijection of the complete original and fixed-bank correction paths

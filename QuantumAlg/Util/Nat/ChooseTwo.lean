@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 public import Mathlib.Data.Nat.Choose.Basic
 import all Mathlib.Data.Nat.Choose.Basic
-import all Mathlib.Tactic.Ring
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!

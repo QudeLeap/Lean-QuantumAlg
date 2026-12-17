@@ -9,11 +9,8 @@ module
 public import QuantumAlg.Components.Gates.SingleQubit.First
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Components.Gates.SingleQubit.First
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Exact tensor matrix of a leading native one-qubit operation

@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Space
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Space
-import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-! # Separate auxiliary reserve of the complete borrowed-input DLP run -/
 

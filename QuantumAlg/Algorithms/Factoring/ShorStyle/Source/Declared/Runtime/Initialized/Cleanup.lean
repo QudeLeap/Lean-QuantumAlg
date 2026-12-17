@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Ini
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Cleanup
 import all QuantumAlg.Core.Execution.Restart.Sequence
-import all QuantumAlg.Core.Execution.Input.Successor.Sequence
 
 /-!
 # Complete first-cycle restart and genuine successor admission

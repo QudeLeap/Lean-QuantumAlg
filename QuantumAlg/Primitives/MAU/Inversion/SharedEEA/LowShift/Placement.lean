@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.LowShift.Registers
-import all QuantumAlg.Components.Encoded.BitGates.Realization
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 
 /-!
 # Place an actual low-counter program on the original shared registers

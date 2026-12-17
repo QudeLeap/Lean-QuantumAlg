@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.ClassicalPool
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.ClassicalPool
 
 /-! # Closed-form opcode pool of the original reversed exponent sequence -/
 

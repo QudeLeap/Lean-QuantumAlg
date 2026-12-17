@@ -11,10 +11,6 @@ public import QuantumAlg.Util.CliffordT.Matrix
 public import QuantumAlg.Analysis.FTQC.CliffordT.Word
 import all QuantumAlg.Analysis.FTQC.CliffordT.Word
 import all QuantumAlg.Components.Gates
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Exact arithmetic for Clifford+T words

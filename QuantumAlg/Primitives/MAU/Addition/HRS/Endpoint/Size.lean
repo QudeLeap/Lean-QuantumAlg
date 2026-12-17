@@ -12,18 +12,7 @@ import all QuantumAlg.Primitives.MAU.Addition.HRS.Endpoint.Execution
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Resources
-import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base
-import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Program
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Step
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Recursive.Placement
-import all QuantumAlg.Primitives.MAU.Addition.HRS.JoinPlacement
-import all QuantumAlg.Primitives.MAU.Addition.HRS.IncrementPlacement
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Placement
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.Complement
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Split
 
 /-! # Stored syntax count of the actual recursive HRS constant adder -/
 
@@ -79,7 +68,7 @@ lemma hrsOneDirty_size (width : Nat) (constant : Fin (2 ^ width)) :
     (oneDirtyProgram width constant).size =
       2 * (oneDirtyProgram width constant).eventCost.card + (1 + 16 * (width - 1)) := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
     by_cases base : width ≤ 1
     · rw [oneDirtyProgram, dite_eq_left base]
       have small : width - 1 = 0 := by omega

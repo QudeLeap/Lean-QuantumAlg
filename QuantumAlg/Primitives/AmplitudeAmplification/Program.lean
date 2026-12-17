@@ -9,10 +9,6 @@ module
 public import QuantumAlg.Components.Oracle.AmplitudeAmplification.Circuit
 import all QuantumAlg.Components.Oracle.AmplitudeAmplification.Circuit
 import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # The actual source-query amplitude-amplification program

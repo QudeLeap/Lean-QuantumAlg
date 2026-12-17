@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Space
 import all QuantumAlg.Components.Classical.Model.BitWord.Random.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Simultaneous space of the actual borrowed-modulus RSA source -/
 

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Rows
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Retention
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Offset
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 
 /-!
 # Complete original outside-wire retention by the actual streaming word

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Trace.Bounds
 import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-! # A native circuit retains every live physical wire in its final context -/
 

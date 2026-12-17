@@ -10,8 +10,6 @@ public import QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Components.Gates.Swap.Label
 import all QuantumAlg.Util.FinPow.BitReverse
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Util.FinPow
 public import Mathlib.Data.Nat.Bitwise
 import Mathlib.Algebra.BigOperators.Fin
 

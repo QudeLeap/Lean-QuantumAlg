@@ -21,7 +21,6 @@ public import Mathlib.Data.Fintype.Defs
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Checked
 import all
   QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Placement.Semantics
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Complete actual three-cell raw recovery

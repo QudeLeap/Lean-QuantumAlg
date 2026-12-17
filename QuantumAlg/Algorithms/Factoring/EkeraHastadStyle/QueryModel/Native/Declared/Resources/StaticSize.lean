@@ -7,14 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Size
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Resources
 import all QuantumAlg.Core.Execution.Measurement.Size
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored syntax of the complete original one-shot compatibility execution -/
 

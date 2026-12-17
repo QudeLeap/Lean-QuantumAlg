@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Recovery
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
-import all QuantumAlg.Core.Execution.Store.Ext
 import all QuantumAlg.Core.Execution.Reference.Support
 
 /-!

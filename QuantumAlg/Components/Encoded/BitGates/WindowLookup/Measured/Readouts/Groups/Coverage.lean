@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Disjoint
-import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Frame
 import Mathlib.Data.Finset.Dedup
-import Mathlib.Data.List.Nodup
 
 /-! # Exact partition of the correction groups and the original spectator frame -/
 

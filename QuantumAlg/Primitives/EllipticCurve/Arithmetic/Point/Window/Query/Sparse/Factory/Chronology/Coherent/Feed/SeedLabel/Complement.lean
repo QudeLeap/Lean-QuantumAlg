@@ -46,22 +46,22 @@ private lemma placed_word_complement_to_original {Data : Type}
         ((basisOfEqualWires layout.toQuantum ctx.quantumLayout same).symm right) := by
   funext index
   let wire := positionsOfEqualWires layout.toQuantum ctx.quantumLayout same
-  have outside : wire index.1 ∉ (physicalBankEmbedding ports.wires).selection := by
+  have outside : wire index.val ∉ (physicalBankEmbedding ports.wires).selection := by
     intro member
     obtain ⟨bit, chosen⟩ := (physicalBankEmbedding_member ports.wires _).mp member
-    have selectedWire : (target.bit bit).wire = index.1 :=
+    have selectedWire : (target.bit bit).wire = index.val :=
       wire.injective ((positions bit).symm.trans chosen)
-    have placed : wordPosition target distinct bit = index.1 := selectedWire
-    exact (Finset.mem_compl.mp index.2) (Finset.mem_map.mpr
+    have placed : wordPosition target distinct bit = index.val := selectedWire
+    exact (Finset.mem_compl.mp index.property) (Finset.mem_map.mpr
       ⟨bit, Finset.mem_univ _, placed⟩)
   have equal := (bankCoordinates_complement_eq_iff ports.wires ports.qubits left right).mp
-    complement (wire index.1) outside
+    complement (wire index.val) outside
   apply Fin.ext
-  change ((basisOfEqualWires layout.toQuantum ctx.quantumLayout same).symm left index.1).val =
-    ((basisOfEqualWires layout.toQuantum ctx.quantumLayout same).symm right index.1).val
-  exact (placed_inverse_coordinate layout.toQuantum ctx.quantumLayout same left index.1).trans
+  change ((basisOfEqualWires layout.toQuantum ctx.quantumLayout same).symm left index.val).val =
+    ((basisOfEqualWires layout.toQuantum ctx.quantumLayout same).symm right index.val).val
+  exact (placed_inverse_coordinate layout.toQuantum ctx.quantumLayout same left index.val).trans
     ((congrArg Fin.val equal).trans
-      (placed_inverse_coordinate layout.toQuantum ctx.quantumLayout same right index.1).symm)
+      (placed_inverse_coordinate layout.toQuantum ctx.quantumLayout same right index.val).symm)
 
 end
 

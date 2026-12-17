@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Composition.Resources
 public import QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Reference.Spectator
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Circuit.Reference.Frame

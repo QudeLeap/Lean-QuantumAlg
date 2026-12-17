@@ -7,16 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Owned.Borrowed.CoordinateAgreement
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Coordinates
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
 import all QuantumAlg.Core.Execution.Pure.MarginalCoordinates
 import all QuantumAlg.Core.Execution.Measurement.Selection
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.State.Normalized
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Borrowed joint observations forced by an actual local pure tensor

@@ -10,7 +10,6 @@ import all
   QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.CheckedSelection.Semantics
 import all
   QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Placement.Semantics
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete actual single raw recovery

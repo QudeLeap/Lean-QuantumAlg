@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Circuit
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Semantics
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Composition
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Paid phase cancellation around the actual native dirty carry word

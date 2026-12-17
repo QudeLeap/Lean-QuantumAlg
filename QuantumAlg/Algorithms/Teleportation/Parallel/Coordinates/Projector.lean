@@ -7,12 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Physical
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument
 import all QuantumAlg.Algorithms.Teleportation.Channel
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # Stored measurement outcomes in the native tensor coordinates

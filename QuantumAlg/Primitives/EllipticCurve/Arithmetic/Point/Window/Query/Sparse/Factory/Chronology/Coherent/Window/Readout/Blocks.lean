@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Window.Readout
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Record.Lift
 
 /-! # The native inverse uses the actual Point return and retains the ordered whole-window path -/
 

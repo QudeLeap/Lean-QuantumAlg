@@ -10,11 +10,8 @@ public import QuantumAlg.Primitives.HadamardTest.Native
 public import QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Primitives.HadamardTest.Native
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Primitives.HadamardTest.Basic
 import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
 import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix.Coordinates
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 
 /-!
 # The actual Hadamard-test source circuit and physical runtime frame

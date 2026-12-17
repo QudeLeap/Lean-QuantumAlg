@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Semantics
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete caller records of the stored-modulus coefficient

@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Input.Oracle
 public import QuantumAlg.Core.Execution.State.Marginal
 import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.Input
 
 /-!
 # Reference projection preserves joint input admission

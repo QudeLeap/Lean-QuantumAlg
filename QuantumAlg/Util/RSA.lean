@@ -10,8 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Util.RSA.KeyGeneration
 import all QuantumAlg.Util.RSA.GeneratorOrder
 import all QuantumAlg.Util.RSA.FixedWidthSampling
-import all QuantumAlg.Util.RSA.ResidueSampling
-import all QuantumAlg.Util.RSA.ShortLog.Reduction
 
 /-!
 # Quantum-free RSA mathematics

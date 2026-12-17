@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Service
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Record
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Unitary
 
 /-! # The placed bank record runs under the original group service and original wire order -/
 

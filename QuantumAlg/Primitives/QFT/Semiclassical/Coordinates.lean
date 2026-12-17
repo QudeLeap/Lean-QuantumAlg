@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.SourceBridge
 import all QuantumAlg.Primitives.QFT.Semiclassical.SourceBridge
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow.BitReverse
-import Mathlib.Tactic.FinCases
 import Lean.Elab.Tactic.Omega
 
 /-!

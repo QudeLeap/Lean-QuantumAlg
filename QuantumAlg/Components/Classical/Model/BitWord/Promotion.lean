@@ -11,14 +11,7 @@ import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Execution.Circuit.Local
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
-import all QuantumAlg.Core.Execution.Composition.History
-import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.Composition.Embedding
-import all QuantumAlg.Core.Execution.Interpret.Preserving
-import all QuantumAlg.Core.Execution.Control
 import all QuantumAlg.Core.Execution.Circuit.ModelSelection
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
@@ -108,38 +101,6 @@ private lemma unitaryEventTrace_lift {gates : GateModel} {oracles : OracleModel}
           (funext fun index => stepIH index)))
   | macroCall name body bodyIH => exact bodyIH
 
-private lemma unitaryEventCount_independent {gates : GateModel} {oracles : OracleModel}
-    {count : Nat} {layout : QuantumLayout count}
-    (program : UnitarySequence gates oracles layout)
-    (firstOps secondOps : ClassicalOpModel)
-    (firstQueries secondQueries : ClassicalOracleModel) :
-    (program.eventTrace firstOps firstQueries).length =
-      (program.eventTrace secondOps secondQueries).length := by
-  induction program with
-  | id | leaf => rfl
-  | seq left right leftIH rightIH =>
-      simp only [UnitarySequence.eventTrace, List.length_append]
-      exact congrArg₂ Nat.add leftIH rightIH
-  | embed placement body bodyIH =>
-      exact bodyIH
-  | parallel left right leftPlacement rightPlacement disjoint leftIH rightIH =>
-      simp only [UnitarySequence.eventTrace, List.length_append]
-      exact congrArg₂ Nat.add leftIH rightIH
-  | iterate repetitions body bodyIH =>
-      induction repetitions with
-      | zero => rfl
-      | succ repetitions inductionHypothesis =>
-          simp only [UnitarySequence.eventTrace, List.replicate_succ,
-            List.flatten_cons, List.length_append]
-          exact congrArg₂ Nat.add bodyIH inductionHypothesis
-  | indexedProduct label steps start step startIH stepIH =>
-      simp only [UnitarySequence.eventTrace, List.length_append]
-      congr 1
-      simp only [List.length_flatten, List.map_ofFn]
-      exact congrArg List.sum (congrArg List.ofFn (funext fun index => stepIH index))
-  | macroCall name body bodyIH =>
-      exact bodyIH
-
 private lemma liftEvent_serviceLeft {gates : GateModel} {oracles : OracleModel}
     {left right parent : ClassicalOracleModel}
     (join : ClassicalOracleModel.ServiceJoin left right parent)
@@ -164,8 +125,6 @@ private structure SelectedCircuit {source : ExecutionModel} {allowAllocation : B
     (selectedCtx selected pre) (selectedCtx selected post) allowAllocation
   paths : original.Path ≃ code.Path
   preservesLocal : original.IsLocal → code.IsLocal
-  eventCount : ∀ path : original.Path,
-    (code.eventTrace (paths path)).length = (original.eventTrace path).length
   events : ∀ path : original.Path,
     code.eventTrace (paths path) =
       (original.eventTrace path).map (selectedEvent selected)
@@ -175,14 +134,14 @@ private structure SelectedCircuit {source : ExecutionModel} {allowAllocation : B
 private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Bool}
     {pre post : RuntimeCtx source.kind} (code : Circuit source pre post allowAllocation) :
     ∀ {gates : GateModel} {oracles : OracleModel} {services : ClassicalOracleModel}
-      (selected : source = .quantum gates oracles .empty services), SelectedCircuit code selected :=
-        by
+      (selected : source = .quantum gates oracles .empty services),
+      SelectedCircuit code selected := by
   induction code with
   | id ctx =>
       intro gates oracles services selected
       cases selected
       exact ⟨Circuit.id (model := .quantum gates oracles model services) ctx,
-        Equiv.refl _, fun _ => trivial, fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
+        Equiv.refl _, fun _ => trivial, fun _ => rfl, fun _ => HEq.rfl⟩
   | classical application =>
       intro gates oracles services selected
       cases selected
@@ -192,14 +151,12 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       cases selected
       exact ⟨Circuit.classicalQuery (model := .quantum gates oracles model services) application,
         Equiv.refl _, fun unsupported => False.elim unsupported,
-        fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
+        fun _ => rfl, fun _ => HEq.rfl⟩
   | @unitary gateModel oracleModel ctx operations originalServices allocation program =>
       intro gates oracles services selected
       cases selected
       exact ⟨Circuit.unitary (operations := model) (classicalOracles := originalServices) program,
         Equiv.refl _, fun _ => trivial,
-        fun _ => unitaryEventCount_independent program.sequence model .empty
-          originalServices originalServices,
         fun _ => unitaryEventTrace_lift program.sequence,
         fun _ => HEq.rfl⟩
   | @operandGate gateModel oracleModel ctx operations originalServices allocation
@@ -208,26 +165,25 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       cases selected
       exact ⟨Circuit.operandGate (operations := model)
         (classicalOracles := originalServices) application, Equiv.refl _, fun _ => trivial,
-        fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
+        fun _ => rfl, fun _ => HEq.rfl⟩
   | @wordQuery gateModel oracleModel ctx operations originalServices allocation tokenWidth arity
       application =>
       intro gates oracles services selected
       cases selected
       exact ⟨Circuit.wordQuery (operations := model)
         (classicalOracles := originalServices) application, Equiv.refl _, fun _ => trivial,
-        fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
+        fun _ => rfl, fun _ => HEq.rfl⟩
   | @measureZ gateModel oracleModel ctx operations originalServices allocation wire output =>
       intro gates oracles services selected
       cases selected
       exact ⟨Circuit.measureZ (operations := model)
         (classicalOracles := originalServices) wire output,
-        Equiv.refl _, fun _ => trivial, fun _ => rfl, fun _ => rfl, fun _ => HEq.rfl⟩
+        Equiv.refl _, fun _ => trivial, fun _ => rfl, fun _ => HEq.rfl⟩
   | retain ctx key shape fresh =>
       intro gates oracles services selected
       cases selected
       exact ⟨Circuit.retain (model := .quantum gates oracles model services) ctx key shape fresh,
         Equiv.refl _, fun unsupported => False.elim unsupported, fun _ => rfl,
-        fun _ => rfl,
         fun _ => HEq.rfl⟩
   | @prepareZero gateModel oracleModel operations originalServices ctx key systemCount layout
       fresh disjoint =>
@@ -236,7 +192,6 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       exact ⟨Circuit.prepareZero (operations := model)
         (classicalOracles := originalServices) ctx key layout fresh disjoint,
         Equiv.refl _, fun unsupported => False.elim unsupported,
-        fun _ => by simp [Circuit.eventTrace, ZeroPreparation.eventTrace],
         fun _ => by
           simp only [Circuit.eventTrace, ZeroPreparation.eventTrace, List.map_ofFn]
           congr 1,
@@ -250,9 +205,6 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
         Equiv.prodCongr left.paths right.paths,
         fun supported => ⟨left.preservesLocal supported.1,
           right.preservesLocal supported.2⟩,
-        fun path => by
-          simpa [Circuit.eventTrace, Equiv.prodCongr] using
-            congrArg₂ Nat.add (left.eventCount path.1) (right.eventCount path.2),
         fun path => by
           simpa [Circuit.eventTrace, Equiv.prodCongr, List.map_append,
             selectedEvent] using
@@ -270,18 +222,8 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
         Equiv.sumCongr left.paths right.paths,
         fun supported => ⟨left.preservesLocal supported.1,
           right.preservesLocal supported.2⟩,
-        fun path => by
-          cases path with
-          | inl path => exact left.eventCount path
-          | inr path => exact right.eventCount path,
-        fun path => by
-          cases path with
-          | inl path => exact left.events path
-          | inr path => exact right.events path,
-        fun path => by
-          cases path with
-          | inl path => exact left.visited path
-          | inr path => exact right.visited path⟩
+        Sum.rec left.events right.events,
+        Sum.rec left.visited right.visited⟩
   | ifOutcome input target first second firstIH secondIH =>
       intro gates oracles services selected
       cases selected
@@ -291,18 +233,8 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
         Equiv.sumCongr left.paths right.paths,
         fun supported => ⟨left.preservesLocal supported.1,
           right.preservesLocal supported.2⟩,
-        fun path => by
-          cases path with
-          | inl path => exact left.eventCount path
-          | inr path => exact right.eventCount path,
-        fun path => by
-          cases path with
-          | inl path => exact left.events path
-          | inr path => exact right.events path,
-        fun path => by
-          cases path with
-          | inl path => exact left.visited path
-          | inr path => exact right.visited path⟩
+        Sum.rec left.events right.events,
+        Sum.rec left.visited right.visited⟩
   | iterate count body bodyIH =>
       intro gates oracles services selected
       cases selected
@@ -310,10 +242,6 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       exact ⟨.iterate count selectedBody.code,
         Equiv.piCongrRight (fun _ => selectedBody.paths),
         selectedBody.preservesLocal,
-        fun path => by
-          simp only [Circuit.eventTrace, List.length_flatten, List.map_ofFn]
-          exact congrArg List.sum (congrArg List.ofFn
-            (funext fun index => selectedBody.eventCount (path index))),
         fun path => by
           simp only [Circuit.eventTrace, List.map_flatten, List.map_ofFn]
           exact congrArg List.flatten (congrArg List.ofFn
@@ -332,7 +260,6 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       exact ⟨Circuit.workspace (model := .quantum gates oracles model services) ctx key shape fresh
         selectedBody.code, selectedBody.paths,
         fun unsupported => False.elim unsupported,
-        fun path => selectedBody.eventCount path,
         fun path => selectedBody.events path,
         fun path => by
           simp only [Circuit.visitedContexts]
@@ -344,14 +271,14 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       let inner := bodyIH rfl
       exact ⟨Circuit.embed placement inner.code, inner.paths,
         fun unsupported => False.elim unsupported,
-        inner.eventCount, inner.events, fun _ => HEq.rfl⟩
+        inner.events, fun _ => HEq.rfl⟩
   | quantumLayoutView view body bodyIH =>
       intro gates oracles services selected
       cases selected
       let inner := bodyIH rfl
       exact ⟨Circuit.quantumLayoutView view inner.code, inner.paths,
         fun unsupported => False.elim unsupported,
-        inner.eventCount, inner.events, fun _ => HEq.rfl⟩
+        inner.events, fun _ => HEq.rfl⟩
   | parallelClassical join separate first second firstIH secondIH =>
       intro gates oracles services selected
       cases selected
@@ -363,11 +290,6 @@ private def selectForCircuitAux {source : ExecutionModel} {allowAllocation : Boo
       exact ⟨Circuit.parallelQuantum join separate left.code right.code,
         Equiv.prodCongr left.paths right.paths,
         fun unsupported => False.elim unsupported,
-        fun path => by
-          rcases path with ⟨leftPath, rightPath⟩
-          simp only [Circuit.eventTrace, List.length_append, List.length_map,
-            Equiv.prodCongr, Equiv.coe_fn_mk, Prod.map_apply]
-          rw [left.eventCount leftPath, right.eventCount rightPath],
         fun path => by
           rcases path with ⟨leftPath, rightPath⟩
           simp only [Circuit.eventTrace, Equiv.prodCongr, Equiv.coe_fn_mk, Prod.map_apply]
@@ -624,6 +546,46 @@ private def selectedState {source : ExecutionModel} {gates : GateModel}
   cases selected
   exact state
 
+private abbrev ExecutionTransport {allowAllocation : Bool}
+    {gates : GateModel} {oracles : OracleModel} {services : ClassicalOracleModel}
+    {pre post : RuntimeCtx .quantum}
+    (original : Circuit (.quantum gates oracles .empty services) pre post allowAllocation)
+    (selected : Circuit (.quantum gates oracles model services) pre post allowAllocation)
+    (paths : original.Path ≃ selected.Path)
+    (environment : (.quantum gates oracles .empty services : ExecutionModel).Environment)
+    (Reference : Register) :=
+  ∀ {H : Type} [Fintype H]
+    (state : Execution.State pre Reference
+      ((.quantum gates oracles .empty services : ExecutionModel).HiddenState × H)),
+    selected.execute ⟨environment.quantum, environment.classical⟩ Reference state =
+      (original.execute environment Reference state).mapHistory
+        (fun record => (record.1, (record.2.1, paths record.2.2)))
+
+/-- Relabel each half of a sequential history, keeping the intermediate state intact. -/
+private lemma seq_execution_transport {allowAllocation : Bool}
+    {gates : GateModel} {oracles : OracleModel} {services : ClassicalOracleModel}
+    {pre middle post : RuntimeCtx .quantum}
+    (first : Circuit (.quantum gates oracles .empty services) pre middle allowAllocation)
+    (second : Circuit (.quantum gates oracles .empty services) middle post allowAllocation)
+    (left : Circuit (.quantum gates oracles model services) pre middle allowAllocation)
+    (right : Circuit (.quantum gates oracles model services) middle post allowAllocation)
+    (leftPaths : first.Path ≃ left.Path) (rightPaths : second.Path ≃ right.Path)
+    (environment : (.quantum gates oracles .empty services : ExecutionModel).Environment)
+    (Reference : Register)
+    (leftStep : ExecutionTransport first left leftPaths environment Reference)
+    (rightStep : ExecutionTransport second right rightPaths environment Reference) :
+    ExecutionTransport (first.seq second) (left.seq right)
+      (Equiv.prodCongr leftPaths rightPaths) environment Reference := by
+  intro H _ state
+  rw [Circuit.execute_seq, Circuit.execute_seq, leftStep state]
+  have natural := Circuit.execute_mapHistory right
+    ⟨environment.quantum, environment.classical⟩ Reference
+    (first.execute environment Reference state)
+    (fun history => (history.1, leftPaths history.2))
+  erw [natural, rightStep]
+  simp only [Execution.State.mapHistory_comp, Function.comp_def]
+  rfl
+
 private lemma iterate_execution_transport {allowAllocation : Bool} {gates : GateModel} {oracles :
   OracleModel} {services : ClassicalOracleModel}
     {ctx : RuntimeCtx .quantum}
@@ -631,13 +593,7 @@ private lemma iterate_execution_transport {allowAllocation : Bool} {gates : Gate
     (selected : Circuit (.quantum gates oracles model services) ctx ctx allowAllocation)
     (paths : original.Path ≃ selected.Path)
     (environment : (.quantum gates oracles .empty services : ExecutionModel).Environment)
-    (step : ∀ (Reference : Register) {H : Type} [Fintype H]
-      (state : Execution.State ctx Reference
-        ((.quantum gates oracles .empty services : ExecutionModel).HiddenState × H)),
-      selected.execute ⟨environment.quantum, environment.classical⟩ Reference state =
-        (original.execute ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-          (fun record =>
-          (record.1, (record.2.1, paths record.2.2))))
+    (step : ∀ Reference, ExecutionTransport original selected paths environment Reference)
     (count : Nat) (Reference : Register) {H : Type} [Fintype H]
     (state : Execution.State ctx Reference
       ((.quantum gates oracles .empty services : ExecutionModel).HiddenState × H)) :
@@ -700,214 +656,53 @@ private lemma selectForCircuitAux_execute {source : ExecutionModel} {allowAlloca
       selectedState selected ((code.execute environment Reference state).mapHistory (fun record =>
         (record.1, (record.2.1, (selectForCircuitAux code selected).paths record.2.2)))) := by
   induction code with
-  | @id source allocation ctx =>
+  | id | classicalQuery | unitary | operandGate | wordQuery | measureZ | retain | prepareZero =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
-      change (Circuit.id (allowAllocation := allocation) (model := .quantum gates oracles model
-        services) ctx).execute ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.id (allowAllocation := allocation) (model := .quantum gates oracles .empty
-          services) ctx).execute ⟨environment.quantum, environment.classical⟩ Reference
-            state).mapHistory
-          (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
+      exact (mapHistory_eta _).symm
   | classical application =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
       exact False.elim (nomatch application.token)
-  | @classicalQuery source ctx allocation application =>
+  | seq first second firstIH secondIH =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
-      change (Circuit.classicalQuery (allowAllocation := allocation) (model := .quantum gates
-        oracles model services)
-          application).execute ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.classicalQuery (allowAllocation := allocation) (model := .quantum gates oracles
-          .empty services)
-          application).execute ⟨environment.quantum, environment.classical⟩ Reference
-            state).mapHistory
-            (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | @unitary gateModel oracleModel ctx operations originalServices allocation program =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      change (Circuit.unitary (allowAllocation := allocation) (operations := model)
-        (classicalOracles := originalServices) program).execute ⟨environment.quantum,
-          environment.classical⟩ Reference state =
-        ((Circuit.unitary (allowAllocation := allocation) (operations := .empty) (classicalOracles
-          := originalServices) program).execute ⟨environment.quantum, environment.classical⟩
-            Reference state).mapHistory
-          (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | @operandGate gateModel oracleModel ctx operations originalServices allocation
-      leftToken numeratorWidth denominatorWidth application =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      change (Circuit.operandGate (allowAllocation := allocation) (operations := model)
-        (oracles := oracleModel) (classicalOracles := originalServices) application).execute
-          ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.operandGate (allowAllocation := allocation) (operations := .empty)
-          (oracles := oracleModel) (classicalOracles := originalServices) application).execute
-            ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-          (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | @wordQuery gateModel oracleModel ctx operations originalServices allocation tokenWidth arity
-      application =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      change (Circuit.wordQuery (allowAllocation := allocation) (gates := gateModel)
-        (operations := model) (oracles := oracleModel)
-        (classicalOracles := originalServices) application).execute
-          ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.wordQuery (allowAllocation := allocation) (gates := gateModel)
-          (operations := .empty) (oracles := oracleModel)
-          (classicalOracles := originalServices) application).execute
-            ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-          (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | @measureZ gateModel oracleModel actualCtx operations originalServices allocation wire output =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      change (Circuit.measureZ (allowAllocation := allocation) (gates := gateModel)
-        (oracles := oracleModel) (operations := model)
-        (classicalOracles := originalServices) wire output).execute ⟨environment.quantum,
-          environment.classical⟩ Reference state =
-        ((Circuit.measureZ (allowAllocation := allocation) (gates := gateModel)
-          (oracles := oracleModel) (operations := .empty)
-          (classicalOracles := originalServices) wire output).execute ⟨environment.quantum,
-            environment.classical⟩ Reference state).mapHistory
-          (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | retain ctx key shape fresh =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      change (Circuit.retain (model := .quantum gates oracles model services) ctx key shape
-        fresh).execute ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.retain (model := .quantum gates oracles .empty services) ctx key shape
-          fresh).execute ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-            (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | @prepareZero gateModel oracleModel operations originalServices ctx key systemCount layout
-      fresh disjoint =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      change (Circuit.prepareZero (gates := gateModel) (oracles := oracleModel)
-          (operations := model) (classicalOracles := originalServices) ctx key layout fresh
-            disjoint).execute ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.prepareZero (gates := gateModel) (oracles := oracleModel)
-          (operations := .empty) (classicalOracles := originalServices) ctx key layout fresh
-            disjoint).execute ⟨environment.quantum, environment.classical⟩ Reference
-              state).mapHistory (fun record => (record.1, (record.2.1, record.2.2)))
-      rw [mapHistory_eta]
-      rfl
-  | @seq sourceModel sourcePre middle sourcePost allocation first second firstIH secondIH =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      let leftCode : Circuit (.quantum gates oracles model services) sourcePre middle allocation :=
-        (selectForCircuitAux first rfl).code
-      let rightCode : Circuit (.quantum gates oracles model services) middle sourcePost allocation
-        :=
-        (selectForCircuitAux second rfl).code
-      let leftPaths : first.Path ≃ leftCode.Path := (selectForCircuitAux first rfl).paths
-      let rightPaths : second.Path ≃ rightCode.Path := (selectForCircuitAux second rfl).paths
-      change (leftCode.seq rightCode).execute ⟨environment.quantum, environment.classical⟩ Reference
-        state =
-        ((first.seq second).execute ⟨environment.quantum, environment.classical⟩ Reference
-          state).mapHistory (fun record =>
-          (record.1, (record.2.1,
-            (Equiv.prodCongr leftPaths rightPaths) record.2.2)))
-      have leftEq : leftCode.execute ⟨environment.quantum, environment.classical⟩ Reference state =
-          (first.execute ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-            (fun record =>
-            (record.1, (record.2.1, leftPaths record.2.2))) := by
-        exact firstIH rfl environment Reference state
-      have rightEq : rightCode.execute ⟨environment.quantum, environment.classical⟩ Reference
-        (first.execute ⟨environment.quantum, environment.classical⟩ Reference state) =
-          (second.execute ⟨environment.quantum, environment.classical⟩ Reference (first.execute
-            ⟨environment.quantum, environment.classical⟩ Reference state)).mapHistory
-            (fun record => (record.1, (record.2.1, rightPaths record.2.2))) := by
-        exact secondIH rfl environment Reference (first.execute ⟨environment.quantum,
-          environment.classical⟩ Reference state)
-      simp only [Circuit.execute_seq]
-      rw [leftEq]
-      have natural : rightCode.execute ⟨environment.quantum, environment.classical⟩ Reference
-          ((first.execute ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-            (fun record =>
-            (record.1, (record.2.1, leftPaths record.2.2)))) =
-          (rightCode.execute ⟨environment.quantum, environment.classical⟩ Reference (first.execute
-            ⟨environment.quantum, environment.classical⟩ Reference state)).mapHistory
-            (fun record =>
-              (record.1, ((record.2.1.1, leftPaths record.2.1.2), record.2.2))) := by
-        exact Circuit.execute_mapHistory rightCode
-          ⟨environment.quantum, environment.classical⟩ Reference (first.execute
-            ⟨environment.quantum, environment.classical⟩ Reference state)
-          (fun history => (history.1, leftPaths history.2))
-      rw [natural]
-      rw [rightEq]
-      simp only [Execution.State.mapHistory_comp, Function.comp_def]
-      rfl
-  | @ifBit sourceModel sourcePre sourcePost allocation input first second firstIH secondIH =>
-      intro gates oracles services selected environment Reference H _ state
-      cases selected
-      let leftCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
-          allocation := (selectForCircuitAux first rfl).code
-      let rightCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
-          allocation := (selectForCircuitAux second rfl).code
-      let leftPaths : first.Path ≃ leftCode.Path := (selectForCircuitAux first rfl).paths
-      let rightPaths : second.Path ≃ rightCode.Path := (selectForCircuitAux second rfl).paths
-      change (Circuit.ifBit (model := .quantum gates oracles model services)
-        input leftCode rightCode).execute
-        ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.ifBit (model := .quantum gates oracles .empty services)
-          input first second).execute
-          ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-          (fun record => (record.1, (record.2.1,
-            (Equiv.sumCongr leftPaths rightPaths) record.2.2)))
-      exact conditional_pathTransport (fun store => (store.read input).toBool)
-        (fun original => Execution.interpret first
-          ⟨environment.quantum, environment.classical⟩ Reference original)
-        (fun original => Execution.interpret second
-          ⟨environment.quantum, environment.classical⟩ Reference original)
-        (fun original => Execution.interpret leftCode
-          ⟨environment.quantum, environment.classical⟩ Reference original)
-        (fun original => Execution.interpret rightCode
-          ⟨environment.quantum, environment.classical⟩ Reference original)
-        leftPaths rightPaths
+      let left := selectForCircuitAux first rfl
+      let right := selectForCircuitAux second rfl
+      exact seq_execution_transport first second left.code right.code left.paths right.paths
+        environment Reference
         (fun {_} _ original => firstIH rfl environment Reference original)
         (fun {_} _ original => secondIH rfl environment Reference original) state
-  | @ifOutcome sourceModel sourcePre sourcePost allocation dimension input target first second
-      firstIH secondIH =>
+  | ifBit input first second firstIH secondIH =>
       intro gates oracles services selected environment Reference H _ state
       cases selected
-      let leftCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
-          allocation := (selectForCircuitAux first rfl).code
-      let rightCode : Circuit (.quantum gates oracles model services) sourcePre sourcePost
-          allocation := (selectForCircuitAux second rfl).code
-      let leftPaths : first.Path ≃ leftCode.Path := (selectForCircuitAux first rfl).paths
-      let rightPaths : second.Path ≃ rightCode.Path := (selectForCircuitAux second rfl).paths
-      change (Circuit.ifOutcome (model := .quantum gates oracles model services)
-        input target leftCode rightCode).execute
-        ⟨environment.quantum, environment.classical⟩ Reference state =
-        ((Circuit.ifOutcome (model := .quantum gates oracles .empty services)
-          input target first second).execute
-          ⟨environment.quantum, environment.classical⟩ Reference state).mapHistory
-          (fun record => (record.1, (record.2.1,
-            (Equiv.sumCongr leftPaths rightPaths) record.2.2)))
-      exact conditional_pathTransport (fun store => decide ((store.read input).toFin = target))
-        (fun original => Execution.interpret first
+      let left := selectForCircuitAux first rfl
+      let right := selectForCircuitAux second rfl
+      exact conditional_pathTransport
+        (fun store => (store.read input).toBool)
+        (fun original => Execution.interpret first environment Reference original)
+        (fun original => Execution.interpret second environment Reference original)
+        (fun original => Execution.interpret left.code
           ⟨environment.quantum, environment.classical⟩ Reference original)
-        (fun original => Execution.interpret second
+        (fun original => Execution.interpret right.code
           ⟨environment.quantum, environment.classical⟩ Reference original)
-        (fun original => Execution.interpret leftCode
+        left.paths right.paths
+        (fun {_} _ original => firstIH rfl environment Reference original)
+        (fun {_} _ original => secondIH rfl environment Reference original) state
+  | ifOutcome input target first second firstIH secondIH =>
+      intro gates oracles services selected environment Reference H _ state
+      cases selected
+      let left := selectForCircuitAux first rfl
+      let right := selectForCircuitAux second rfl
+      exact conditional_pathTransport
+        (fun store => decide ((store.read input).toFin = target))
+        (fun original => Execution.interpret first environment Reference original)
+        (fun original => Execution.interpret second environment Reference original)
+        (fun original => Execution.interpret left.code
           ⟨environment.quantum, environment.classical⟩ Reference original)
-        (fun original => Execution.interpret rightCode
+        (fun original => Execution.interpret right.code
           ⟨environment.quantum, environment.classical⟩ Reference original)
-        leftPaths rightPaths
+        left.paths right.paths
         (fun {_} _ original => firstIH rfl environment Reference original)
         (fun {_} _ original => secondIH rfl environment Reference original) state
   | @iterate sourceModel ctx allocation count body bodyIH =>
@@ -1050,14 +845,6 @@ def selectForCircuitPathEquiv {gates : GateModel} {oracles : OracleModel}
     code.Path ≃ (selectForCircuit code).Path :=
   (selectForCircuitSelection code).paths
 
-/-- The same actual path has the same number of events after native-language selection. -/
-lemma selectForCircuit_eventCount {gates : GateModel} {oracles : OracleModel}
-    {allowAllocation : Bool} {pre post : RuntimeCtx .quantum}
-    (code : Circuit (.quantum gates oracles) pre post allowAllocation) (path : code.Path) :
-    ((selectForCircuit code).eventTrace (selectForCircuitPathEquiv code path)).length =
-      (code.eventTrace path).length :=
-  (selectForCircuitAux code rfl).eventCount path
-
 /-- The selected circuit contains precisely the original quantum events in order. -/
 lemma selectForCircuit_eventTrace {gates : GateModel} {oracles : OracleModel}
     {allowAllocation : Bool} {pre post : RuntimeCtx .quantum}
@@ -1065,6 +852,14 @@ lemma selectForCircuit_eventTrace {gates : GateModel} {oracles : OracleModel}
     (selectForCircuit code).eventTrace (selectForCircuitPathEquiv code path) =
       (code.eventTrace path).map liftQuantumEvent := by
   exact (selectForCircuitAux code rfl).events path
+
+/-- The same actual path has the same number of events after native-language selection. -/
+lemma selectForCircuit_eventCount {gates : GateModel} {oracles : OracleModel}
+    {allowAllocation : Bool} {pre post : RuntimeCtx .quantum}
+    (code : Circuit (.quantum gates oracles) pre post allowAllocation) (path : code.Path) :
+    ((selectForCircuit code).eventTrace (selectForCircuitPathEquiv code path)).length =
+      (code.eventTrace path).length := by
+  rw [selectForCircuit_eventTrace, List.length_map]
 
 /-- The exact native multiplicities are preserved under structural model selection. -/
 lemma selectForCircuit_resourcePool {gates : GateModel} {oracles : OracleModel}

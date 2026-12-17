@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Resources
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!

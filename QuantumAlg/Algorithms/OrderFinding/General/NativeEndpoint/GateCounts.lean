@@ -11,8 +11,6 @@ public import QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Util.Nat.ChooseTwo
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Coordinates
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Resources
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Native peripheral gate counts of actual general order finding -/
 

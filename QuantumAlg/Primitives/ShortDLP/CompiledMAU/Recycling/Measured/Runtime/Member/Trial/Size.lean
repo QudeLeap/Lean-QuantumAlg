@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.StageResources
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.BankReset
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Size
 
 /-! # Static bound for the actual paid member and same-bank restart -/

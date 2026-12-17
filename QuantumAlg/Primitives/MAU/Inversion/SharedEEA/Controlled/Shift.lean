@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Control.Placement
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ExtendedClock.Increment
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Work2.PhaseRotation
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 
 /-!
 # Actual Ctrl-controlled Work2 and complete existing-wire clock operations

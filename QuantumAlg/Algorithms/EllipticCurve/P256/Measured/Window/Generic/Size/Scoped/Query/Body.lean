@@ -11,8 +11,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Scop
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.Query
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Children
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Query
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Size
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record.Inputs
 
 /-! # The selected native body counts both enables and each physical placement -/
 

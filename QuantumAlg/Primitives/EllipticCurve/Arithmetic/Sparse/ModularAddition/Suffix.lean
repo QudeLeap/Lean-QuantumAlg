@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Layout
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!
 # Controlled suffix increments on existing borrowed wires

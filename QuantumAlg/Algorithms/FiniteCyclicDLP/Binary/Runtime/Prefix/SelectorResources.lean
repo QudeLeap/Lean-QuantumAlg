@@ -60,8 +60,8 @@ lemma prefixSelector_quantumTime (path : (selector).Path) : (selector).quantumTi
     | exact constantFold_quantumTime permission _ _
     | exact bitWord_quantumTime permission _
     | apply seq_quantumTime_zero
-  all_goals intro _
-  all_goals rfl
+  intro _
+  rfl
 
 end
 

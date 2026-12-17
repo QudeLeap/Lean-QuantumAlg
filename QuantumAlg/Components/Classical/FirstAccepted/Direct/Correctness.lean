@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Exact first-success meaning of actual stored-bit selection

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Copy
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Selection.Semantics
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Actual selected three-cell exposure

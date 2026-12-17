@@ -11,8 +11,6 @@ public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Execution.Circuit.Switch
 import all QuantumAlg.Core.Execution.Circuit.Size
 import Lean.Elab.Tactic.Omega
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Static size of finite selection

@@ -10,11 +10,9 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Resources
 import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Exact resources of the direct outcome correction

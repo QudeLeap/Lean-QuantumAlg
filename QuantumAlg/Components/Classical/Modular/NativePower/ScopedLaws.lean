@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Placement
 import all QuantumAlg.Components.Classical.Modular.NativePower.Arithmetic
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Exact multiplication through its real two-cell scope

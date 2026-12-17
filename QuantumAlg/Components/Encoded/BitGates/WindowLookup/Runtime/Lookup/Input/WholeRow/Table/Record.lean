@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Table.Path
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Semantics
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Full
-import Lean.Elab.Tactic.Omega
 
 /-! # The actual returned full selector path reconstructs the unchanged input table -/
 

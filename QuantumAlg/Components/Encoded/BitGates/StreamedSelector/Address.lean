@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.StreamedSelector.Fold
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
 
 /-!
 # Streaming with the same retained physical address

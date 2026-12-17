@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.OriginalOperator
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Exact
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Package
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index.Keys
 
 /-! # Reading the original controlled phase through the extended lexical context -/
 

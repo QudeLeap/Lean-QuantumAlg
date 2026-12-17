@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distrib
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Repeated
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery.Success
-import all QuantumAlg.Core.Execution.Reference.Probability
 
 /-!
 # Source-law support of the retained selector after completed EH batches

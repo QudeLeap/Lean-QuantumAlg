@@ -10,12 +10,6 @@ public import QuantumAlg.Primitives.WalshHadamard.Native
 public import QuantumAlg.Components.Oracle.Xor.Model
 import all QuantumAlg.Primitives.WalshHadamard.Native
 import all QuantumAlg.Components.Oracle.Xor.Model
-import all QuantumAlg.Components.Gates.Hadamard.Layer
-import all QuantumAlg.Components.Gates.Hadamard.Layer.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Actual Hadamard-XOR-Hadamard execution

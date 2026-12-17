@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Context.Embedding.Borrowed
 import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Context.Permutation.Store
-import all QuantumAlg.Core.Execution.Context.Relabeling.Store
-import all QuantumAlg.Core.Execution.Context.Union.Store
 import all QuantumAlg.Core.Execution.Borrowed.Classical
 import Mathlib.Logic.Function.Basic
 

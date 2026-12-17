@@ -11,8 +11,6 @@ public import QuantumAlg.Algorithms.Teleportation.Native.Words
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Algorithms.Teleportation.Native.Words
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Output
 
 /-!
 # Original native words on the complete supplied teleportation bank

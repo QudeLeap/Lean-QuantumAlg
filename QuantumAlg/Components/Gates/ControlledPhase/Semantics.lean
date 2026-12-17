@@ -8,14 +8,8 @@ module
 
 public import QuantumAlg.Components.Gates.ControlledPhase.Placement
 import all QuantumAlg.Components.Gates.ControlledPhase.Placement
-import all QuantumAlg.Components.Gates.ControlledPhase.Construction
-import all QuantumAlg.Components.Gates.ControlledPhase.Operator
 import all QuantumAlg.Components.GateModel.Algorithm.Permutation
-import all QuantumAlg.Core.Base.Gate.Placement.Canonical
-import all QuantumAlg.Core.Base.UnitaryCircuit
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Util.Complex
 
 /-!
 # Exact controlled phase from three phases and two CNOTs

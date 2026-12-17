@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Execution
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Resources
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Size
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Paid instructions, zero quantum duration and actual sequential scratch lifetimes -/
 

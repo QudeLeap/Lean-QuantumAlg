@@ -77,6 +77,9 @@ lemma generatorTangent_projected_eq (ψ : n → ℂ) (A : Matrix n n ℂ) :
   simp [sub_eq_add_neg, mul_assoc]
   ring
 
+-- The metric equality identifies all witnesses with the same QFIM.
+-- No constructor injectivity theorem is used by the metric projections.
+set_option genInjectivity false in
 /-- A named, explicit bridge assumption identifying an analytic
 Fubini--Study/fidelity second-order metric with the covariance-form QFIM.
 
@@ -90,13 +93,6 @@ structure QFIMFubiniStudyBridge (ψ : n → ℂ) (h : Fin M → Matrix n n ℂ) 
   /-- The supplied proof/assumption that the analytic metric agrees with the
   generator-covariance QFIM used in this library. -/
   fsMetric_eq_qfim : fsMetric = qfim ψ h
-
--- The metric equality makes the constructor injectivity rule redundant:
--- simplification already identifies both metrics with the same QFIM.
-attribute [-simp] QFIMFubiniStudyBridge.mk.injEq
--- This generated structure rule has a tautological normal form; keep the
--- simpNF exception declaration-scoped, as for other proof-carrying structures.
-attribute [nolint simpNF] QFIMFubiniStudyBridge.mk.injEq
 
 lemma QFIMFubiniStudyBridge.metric_eq_qfim {ψ : n → ℂ}
     {h : Fin M → Matrix n n ℂ} (bridge : QFIMFubiniStudyBridge ψ h) :

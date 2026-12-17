@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 import all QuantumAlg.Components.Encoded.BitGates.Word.Reverse
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Work1Constant
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Terminal.Padding
 
 /-!
 # Actual output-port reversal and constant unloading on the original shared words

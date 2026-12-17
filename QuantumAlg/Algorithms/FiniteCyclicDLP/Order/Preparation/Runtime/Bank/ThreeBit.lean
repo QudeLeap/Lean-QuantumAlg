@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Readback
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Record
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-! # Both three-bit orders use the same two seven-wire native banks -/
 

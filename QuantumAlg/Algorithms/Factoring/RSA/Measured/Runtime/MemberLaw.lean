@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Born
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Initialization
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Setup
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Core.Execution.Reference.Admission
 import all QuantumAlg.Core.Execution.Reference.Kernel
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.Probability
@@ -92,7 +88,7 @@ lemma runtime_terminalDistribution_source {N : Nat} (input : Input N)
   rw [← ENNReal.ofReal_toReal (distribution.apply_ne_top value),
     ← ENNReal.ofReal_toReal ((selectedOutcomePMF parameter).apply_ne_top value), same]
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (N : Nat) (input : Input N)
   (count : Nat) (batch : Fin count)
 

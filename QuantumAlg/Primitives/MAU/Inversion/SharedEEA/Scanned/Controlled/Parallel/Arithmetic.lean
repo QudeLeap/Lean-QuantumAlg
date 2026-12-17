@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Arit
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Arithmetic.Toggle
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Guard.Body
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.Sandwich
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 
 /-! # Actual selected paired arithmetic in original source order -/
 

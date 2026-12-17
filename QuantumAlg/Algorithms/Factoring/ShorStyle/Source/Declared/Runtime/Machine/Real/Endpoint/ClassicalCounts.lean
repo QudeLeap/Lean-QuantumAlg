@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Coordinates
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Scalar
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 
 /-! # Scalar classical work of the actual capacity Shor paths -/
 

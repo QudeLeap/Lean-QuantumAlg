@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Output.Code
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 
 /-!
 # Complete CQ records for the actual full Work2 output correction

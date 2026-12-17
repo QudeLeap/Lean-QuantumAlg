@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.ConstantWord.Circuit
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
 # A fixed-capacity runtime ceiling-logarithm circuit

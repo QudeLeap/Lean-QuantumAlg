@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Components.Classical.Model.BitWord.Iteration
 import all QuantumAlg.Components.Classical.Model.BitWord.Iteration
 import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-! # Paid suffix words for binary range preparation
 

@@ -10,7 +10,6 @@ import all QuantumAlg.Util.Nat.FixedWidth
 import all QuantumAlg.Components.Encoded.BitGates.Basic
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
-import all QuantumAlg.Components.Encoded.Circuit
 
 /-!
 # Clean encoded-word zero test
@@ -62,7 +61,6 @@ def chainSourceIndex (j : Fin tail) : Fin (tail + 2) :=
 
 /-- The preceding conjunction-work index at a non-initial chain stage.  The
 proof argument enforces the call-site restriction but does not affect the index. -/
-@[nolint unusedArguments]
 def previousWorkIndex (j : Fin tail) (_h : j.val ≠ 0) : Fin tail :=
   ⟨j.val - 1, by
     have hj := j.isLt

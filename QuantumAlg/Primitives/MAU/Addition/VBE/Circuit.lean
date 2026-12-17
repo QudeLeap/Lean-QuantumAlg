@@ -9,14 +9,12 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Components.Encoded.BasisMap
-import Mathlib.Tactic
 import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
 import all QuantumAlg.Primitives.Arithmetic.BitSlice
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 import all QuantumAlg.Primitives.MAU.Addition
 import all QuantumAlg.Primitives.MAU.Addition.VBE.Arithmetic
 

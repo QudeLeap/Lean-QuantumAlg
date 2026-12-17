@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts
-import all QuantumAlg.Core.Execution.Store.Ext
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-! # Shared physical result cells in a paid mask -/

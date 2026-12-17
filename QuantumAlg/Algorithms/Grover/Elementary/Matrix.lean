@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Grover.Elementary.Construction
 import all QuantumAlg.Primitives.WalshHadamard.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Powers
-import all QuantumAlg.Core.Base.Gate.Unitary.Adjoint
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Full operator of Grover's native word

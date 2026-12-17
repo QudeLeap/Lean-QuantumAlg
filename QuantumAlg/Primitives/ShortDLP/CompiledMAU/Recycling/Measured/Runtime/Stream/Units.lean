@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Arithmetic
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Mathematics
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Carrier
 
 /-!
 # Full modulus unit coordinates and the original native Fourier half-sum

@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Code
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control.Resources.Support
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Mask.Resources.Support
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Resources.Support
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-! # Exact other event coordinates of both complete Call chronologies -/
 

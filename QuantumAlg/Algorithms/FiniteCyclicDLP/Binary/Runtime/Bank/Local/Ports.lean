@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.Local
-import all QuantumAlg.Core.Execution.Context.Layout
 
 /-! # Actual paid bank wires retain their physical identities and little-endian addresses -/
 

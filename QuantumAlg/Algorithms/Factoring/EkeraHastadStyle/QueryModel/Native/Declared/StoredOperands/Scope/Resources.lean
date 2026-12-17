@@ -7,13 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Stage
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Stage.Placement
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induction
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Time
 
 /-!
 # Independent accounting of lexical operand preparation

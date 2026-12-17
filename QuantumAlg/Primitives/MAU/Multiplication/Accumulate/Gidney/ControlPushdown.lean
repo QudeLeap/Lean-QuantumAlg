@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Carrier
 import all QuantumAlg.Components.Encoded.BitGates.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.BiFlip
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Arithmetic
 
 /-!
 # Control on comparisons in the actual canonical BCBC offset

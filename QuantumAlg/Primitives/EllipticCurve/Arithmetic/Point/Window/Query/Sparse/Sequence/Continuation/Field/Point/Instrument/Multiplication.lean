@@ -5,7 +5,6 @@ Authors: QudeLeap Team
 -/
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Chain
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Third
 
 /-! # Actual complete multiplication-suffix CQ composition
 

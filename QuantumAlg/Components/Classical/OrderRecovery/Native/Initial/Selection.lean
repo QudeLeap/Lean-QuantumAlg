@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.FiniteSelection
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Cursor.Representation
 
 /-!
 # Source selection from genuine initialized recovery storage

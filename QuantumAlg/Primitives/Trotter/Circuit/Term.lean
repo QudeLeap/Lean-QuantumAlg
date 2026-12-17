@@ -13,10 +13,6 @@ public import QuantumAlg.Components.Gates.GlobalPhase
 import all QuantumAlg.Components.Gates.GlobalPhase
 public import QuantumAlg.Components.Pauli.Groups
 import all QuantumAlg.Components.Pauli.Sum
-import all QuantumAlg.Components.Oracle.TimeEvolution
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Leaf
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Exact weighted Pauli terms

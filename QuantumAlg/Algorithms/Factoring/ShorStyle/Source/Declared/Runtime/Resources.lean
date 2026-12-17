@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Com
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Paths
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Resources
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-!
 # Independent complete event bounds for actual declared Shor rounds

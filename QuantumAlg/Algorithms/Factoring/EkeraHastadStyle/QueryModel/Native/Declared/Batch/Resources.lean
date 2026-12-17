@@ -11,7 +11,6 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample
 
 /-!
 # Resources of each actual declared sixteen-sample batch

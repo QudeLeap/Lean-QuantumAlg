@@ -8,13 +8,8 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
-import Mathlib.Tactic
-import all QuantumAlg.Components.Encoded.BasisMap
 import all QuantumAlg.Util.ModularMultiplicationDomain
 import all QuantumAlg.Util.ZModUnits
-import all QuantumAlg.Components.Encoded.Circuit
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate
 import all QuantumAlg.Primitives.MAU.Multiplication
 import all QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate
@@ -180,12 +175,6 @@ lemma swap_realizes (n : Nat) :
     (QubitLayout.canonical _) .empty
     (multiplicandWord n) (accumulatorWord n)
     (multiplicand_accumulator_diagonal_ne n)
-
-
-
-
-
-
 
 lemma swapStep_get_multiplicand (n : Nat) (bit : Fin n)
     (x : Registers n) :
@@ -645,18 +634,6 @@ lemma multiplicationProgram_toffoli_count_eq
     EncodedBit.GateSpec.programList_toffoli_count_eq_sum]
   exact multiplicationGates_toffoliMultiplicity_sum n N u
 
-
-
-
-
-
-
-
-
-
-
-
-
 /-- The strict event schedule of the actual MAC/swap/inverse-MAC program is
 independent of the compiled unit. -/
 lemma multiplicationGates_events_eq (n N : Nat)
@@ -670,10 +647,6 @@ lemma multiplicationGates_events_eq (n N : Nat)
       n N (unitWord n left) (unitWord n right),
     MAU.Multiplication.Accumulate.VBECircuit.macGates_events_eq
       n N (unitWord n (left⁻¹)) (unitWord n (right⁻¹))]
-
-
-
-
 
 /-- The actual VBE multiplication circuit has a strict event pool independent
 of the compiled unit, directly from its equal strict event schedule. -/
@@ -845,20 +818,9 @@ lemma multiplicationCircuit_resourcesFromEventDepth_eq_eventCost
       (multiplicationCircuit n N u).eventCost :=
   UnitaryCircuit.resourcesFromEventDepth_eq_eventCost (multiplicationCircuit n N u)
 
-
-
-
-
-
-
-
-
-
-
 /-- Number of qubits in the shared fixed-layout realization.
 The selected unit remains explicit to match the sibling resource projections,
 while the fixed encoding makes the result depend only on `n`. -/
-@[nolint unusedArguments]
 def multiplicationQubitCount (n _N : Nat) (_u : (ZMod _N)ˣ) : Nat :=
   (encoding n).width
 
@@ -866,8 +828,6 @@ def multiplicationQubitCount (n _N : Nat) (_u : (ZMod _N)ˣ) : Nat :=
     multiplicationQubitCount n N u = 5 * n + 4 := by
   unfold multiplicationQubitCount
   exact encoding_width n
-
-
 
 /-- Normalized clean-basis endpoint for the same concrete circuit whose strict
 event projections are defined above. -/

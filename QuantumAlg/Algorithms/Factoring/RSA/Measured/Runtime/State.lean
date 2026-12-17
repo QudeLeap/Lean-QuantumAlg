@@ -7,12 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.OutputLaw
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.PositiveLaw
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Empty.State
-import all QuantumAlg.Core.Execution.State.Readout
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.SelectionAll.Reference
 
 /-!
 # Complete output-conditioned physical seed and external Reference state
@@ -28,7 +24,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 variable {environment : Model.Environment}
 
 open Execution EkeraHastadStyle.Canonical
@@ -170,6 +166,8 @@ private lemma after_preparation_seeded
     (first_batch_ready base noQuantum N modulus specification laterCount env
       prepared canonical admitted)
 
+set_option maxHeartbeats 250000 in
+-- Conversion checks the prepared state against the entire sequential execution.
 /-- The actual positive program reloads the bank after the last original member and keeps it. -/
 private lemma positive_code_seeded
     (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
@@ -177,9 +175,8 @@ private lemma positive_code_seeded
     {Reference : Register} {History : Type} [Fintype History]
     (incoming : State base Reference (Model.HiddenState × History))
     (admitted : ∀ entry, 0 < (incoming.block entry).mass → (entry.1.read modulus).toNat = N) :
-    BasisSeeded.Holds (memberSeed base noQuantum N (laterCount + 1))
-      ((positiveRun base noQuantum N modulus specification laterCount).code.execute
-        env Reference incoming) := by
+    ReachesSeed (positiveRun base noQuantum N modulus specification laterCount).code env
+      incoming (memberSeed base noQuantum N (laterCount + 1)) := by
   let bank := Bank base noQuantum N (laterCount + 1)
   let initialCode : Circuit Model base bank := firstMemberPrefix base noQuantum N modulus laterCount
   let continuation : Circuit Model bank bank :=
@@ -188,10 +185,12 @@ private lemma positive_code_seeded
   let seed := memberSeed base noQuantum N (laterCount + 1)
   have setup := firstMemberPrefix_ready base noQuantum N modulus specification laterCount
     env incoming admitted
-  have downstream : BasisSeeded.Holds seed (continuation.execute env Reference prepared) :=
+  have downstream : ReachesSeed continuation env prepared seed :=
     after_preparation_seeded base noQuantum N modulus specification laterCount env
       prepared setup.1 setup.2
-  change BasisSeeded.Holds seed ((initialCode.seq continuation).execute env Reference incoming)
+  have code : (positiveRun base noQuantum N modulus specification laterCount).code =
+      initialCode.seq continuation := rfl
+  rw [code]
   exact BasisSeeded.seq initialCode continuation env seed incoming downstream
 
 /-- Actual stored output blocks retain the whole original Reference beside the physical seed. -/

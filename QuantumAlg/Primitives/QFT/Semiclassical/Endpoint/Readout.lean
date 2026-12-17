@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Context
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Util.FinPow.BitReverse
 
 /-!
 # Exact mathematical labels of the stored Fourier result

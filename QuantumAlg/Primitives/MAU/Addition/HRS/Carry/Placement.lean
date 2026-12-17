@@ -12,7 +12,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Place the HRS carry inside the inactive high word

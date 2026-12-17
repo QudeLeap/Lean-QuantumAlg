@@ -10,9 +10,7 @@ import all QuantumAlg.Components.Gates.ClassicalMask.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Leaves
 import all QuantumAlg.Components.Gates.ClassicalMask.Native.Resources
-import all QuantumAlg.Core.Execution.Circuit.LayoutView
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-! # Fixed parallel controls on the supplied Bell wires -/
 

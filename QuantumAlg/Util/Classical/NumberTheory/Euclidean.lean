@@ -55,8 +55,6 @@ structure State where
   second : Nat
 deriving Repr, DecidableEq
 
-attribute [nolint unusedArguments] instReprState instReprState.repr
-
 namespace State
 
 /-- Whether this state admits one genuine Euclidean remainder step. -/
@@ -296,7 +294,6 @@ deriving DecidableEq
 abbrev Output (width : Nat) := Word width
 
 /-- Every pair of intrinsically bounded words is a valid total GCD input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} (_input : Input width) : Prop :=
   True
 

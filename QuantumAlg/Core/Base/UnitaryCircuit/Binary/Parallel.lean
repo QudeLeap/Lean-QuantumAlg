@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-!
 # Parallel native words on consecutive binary registers

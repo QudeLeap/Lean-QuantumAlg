@@ -11,12 +11,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Circuit
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Access.Specification
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel.Matrix
 public import QuantumAlg.Primitives.QFT.Native.Inverse.FourierMatrix
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Oracle.Placement.Construction
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact intrinsic semantics of the declared ECDLP sampling word

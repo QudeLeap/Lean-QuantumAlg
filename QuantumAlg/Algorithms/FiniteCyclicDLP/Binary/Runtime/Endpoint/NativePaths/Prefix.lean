@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.BodyPaths
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint
 
 /-! # Physical bank opening and retained output allocation precede the paid body -/
 

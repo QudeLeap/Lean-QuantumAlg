@@ -79,7 +79,7 @@ lemma Geometry.ofProblem_bank_fits {G : Type u} [Group G] (source : KnownOrderPr
   apply Nat.succ_le_of_lt
   apply (Nat.lt_clog_iff_pow_lt (by decide : 1 < 2)).mpr
   by_cases nontrivial : 1 < source.order
-  · have below := Nat.pow_pred_clog_lt_self (b := 2) (by decide : 1 < 2) nontrivial
+  · have below := Nat.pow_pred_clog_lt_self 2 nontrivial
     have positive := Nat.clog_pos (by decide : 1 < 2) nontrivial
     rw [← Nat.succ_pred_eq_of_pos positive, pow_succ]
     omega

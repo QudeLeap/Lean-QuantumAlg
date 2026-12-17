@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Gates.Swap.Controlled
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 import all QuantumAlg.Components.Gates.Swap.Controlled
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Actual controlled exchange on three selected ambient qubits

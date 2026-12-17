@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Util.Nat.FixedWidth.Modular.NearPower.Carry
 import all QuantumAlg.Util.Nat.FixedWidth.Modular.SignedPowers
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Explicit sparse-complement arithmetic parameters

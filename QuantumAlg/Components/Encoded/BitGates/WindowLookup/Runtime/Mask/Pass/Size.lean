@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Local.Size
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Allocated
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-! # Size of the stored propagation syntax from the original interval lengths -/
 

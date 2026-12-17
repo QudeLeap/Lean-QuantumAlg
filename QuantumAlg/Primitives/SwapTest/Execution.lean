@@ -10,15 +10,6 @@ public import QuantumAlg.Primitives.HadamardTest.Execution
 import all QuantumAlg.Primitives.SwapTest.Construction
 import all QuantumAlg.Primitives.HadamardTest.Construction
 import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix.Coordinates
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # Complete elementary SWAP-test execution

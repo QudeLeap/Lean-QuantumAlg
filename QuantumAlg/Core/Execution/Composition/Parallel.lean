@@ -11,9 +11,6 @@ public import QuantumAlg.Core.Execution.State
 public import QuantumAlg.Core.Base.Classical.Oracle.Composition
 public import QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Composition.Embedding
-import all QuantumAlg.Core.Execution.Interpret.Preserving
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Interpreter composition with independent persistent services

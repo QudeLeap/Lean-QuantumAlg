@@ -10,7 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Core.Base.Layout.Qubit
 import all QuantumAlg.Core.Base.Layout.Qubit
-public import Mathlib.Tactic.Linter.Style
 import all QuantumAlg.Core.Base.Depth.Expr
 import all QuantumAlg.Core.Base.State.Pure
 
@@ -39,7 +38,7 @@ structure State {qubitCount : Nat} (layout : QubitLayout qubitCount) where
   /-- Normalized state vector with physical placement metadata. -/
   state : PureState (Qubits qubitCount)
   /-- The state metadata realizes the layout used by circuits and measurements. -/
-  system_idx_eq : state.system_idx = layout.systemIdx
+  systemIdxEq : state.systemIdx = layout.systemIdx
 namespace State
 
 /-- Metadata-free normalized value used by mathematical state consumers. -/
@@ -62,21 +61,19 @@ typed full-register layout. -/
 public structure TerminalZMeasure {totalQubits : Nat}
     (layout : QubitLayout totalQubits) (measuredQubits : Nat) where
   /-- Logical qubits, in canonical output-bit order. -/
-  logical_idx : Fin measuredQubits → Fin totalQubits
+  logicalIdx : Fin measuredQubits → Fin totalQubits
   /-- A logical qubit cannot be selected twice. -/
-  logical_idx_injective : Function.Injective logical_idx
-
-attribute [nolint defsWithUnderscore] TerminalZMeasure.logical_idx
+  logicalIdxInjective : Function.Injective logicalIdx
 
 /-- Select an injectively indexed subset of logical qubits for terminal Z
 measurement. -/
 def zMeasureAt {totalQubits measuredQubits : Nat}
     (layout : QubitLayout totalQubits)
-    (logical_idx : Fin measuredQubits → Fin totalQubits)
-    (logical_idx_injective : Function.Injective logical_idx) :
+    (logicalIdx : Fin measuredQubits → Fin totalQubits)
+    (logicalIdxInjective : Function.Injective logicalIdx) :
     TerminalZMeasure layout measuredQubits where
-  logical_idx := logical_idx
-  logical_idx_injective := logical_idx_injective
+  logicalIdx := logicalIdx
+  logicalIdxInjective := logicalIdxInjective
 
 /-- Measure every logical qubit in logical-index order. -/
 def zMeasure {qubitCount : Nat} (layout : QubitLayout qubitCount) :
@@ -96,19 +93,19 @@ public def selection {totalQubits measuredQubits : Nat}
     {layout : QubitLayout totalQubits}
     (measurement : TerminalZMeasure layout measuredQubits) :
     QubitSelection totalQubits measuredQubits :=
-  QubitSelection.ofLogicalIdx measurement.logical_idx
-    measurement.logical_idx_injective
+  QubitSelection.ofLogicalIdx measurement.logicalIdx
+    measurement.logicalIdxInjective
 
-@[simp] lemma selection_logical_idx {totalQubits measuredQubits : Nat}
+@[simp] lemma selection_logicalIdx {totalQubits measuredQubits : Nat}
     {layout : QubitLayout totalQubits}
     (measurement : TerminalZMeasure layout measuredQubits) :
-    measurement.selection.logical_idx = measurement.logical_idx := rfl
+    measurement.selection.logicalIdx = measurement.logicalIdx := rfl
 
 /-- Physical systems measured, in the same order as the output bits. -/
 def systemIdx {totalQubits measuredQubits : Nat}
     {layout : QubitLayout totalQubits}
     (measurement : TerminalZMeasure layout measuredQubits) : List Nat :=
-  List.ofFn fun index => layout.physical_idx (measurement.logical_idx index)
+  List.ofFn fun index => layout.physicalIdx (measurement.logicalIdx index)
 
 @[simp] lemma systemIdx_length {totalQubits measuredQubits : Nat}
     {layout : QubitLayout totalQubits}
@@ -121,7 +118,7 @@ lemma systemIdx_nodup {totalQubits measuredQubits : Nat}
     (measurement : TerminalZMeasure layout measuredQubits) :
     measurement.systemIdx.Nodup := by
   apply List.nodup_ofFn.mpr
-  exact layout.physical_idx_injective.comp measurement.logical_idx_injective
+  exact layout.physicalIdxInjective.comp measurement.logicalIdxInjective
 
 /-- A typed `k`-qubit result has exactly `2^k` possible bit vectors. -/
 lemma outcome_card (measuredQubits : Nat) :

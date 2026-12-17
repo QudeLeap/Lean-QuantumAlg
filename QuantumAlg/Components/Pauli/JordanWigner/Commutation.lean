@@ -9,8 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.JordanWigner.Strings
 import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.String
-import Mathlib.Tactic
 
 /-!
 # Commutation of complete Jordan–Wigner strings
@@ -34,7 +32,6 @@ lemma hoppingString_xy_commute {n : ℕ} (p q : Fin n) (hpq : p ≠ q) :
     Finset.sum_add_distrib]
   simp
 
-set_option maxHeartbeats 1600000 in
 -- The finite endpoint-order split has four endpoint positions and two flavors.
 /-- Every pair of strings belonging to disjoint bonds commutes, even when the
 parity intervals overlap. -/

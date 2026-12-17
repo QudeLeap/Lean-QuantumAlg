@@ -9,7 +9,7 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Probability
 public import QuantumAlg.Core.Execution.Measurement.Cells.Laws
 public import QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.State
 import all QuantumAlg.Core.Execution.Measurement.Readout
 import all QuantumAlg.Core.Execution.Preparation.Empty

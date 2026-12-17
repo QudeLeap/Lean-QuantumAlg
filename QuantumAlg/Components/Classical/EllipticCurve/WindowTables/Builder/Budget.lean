@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Resources
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Independent native-operation ceilings for five-array construction

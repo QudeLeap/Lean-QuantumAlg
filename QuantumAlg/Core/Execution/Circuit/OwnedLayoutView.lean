@@ -15,7 +15,6 @@ import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Laws
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
-import all QuantumAlg.Core.Execution.Context.Layout.View
 
 /-!
 # Scoped owned slices execute the original allocation-free child

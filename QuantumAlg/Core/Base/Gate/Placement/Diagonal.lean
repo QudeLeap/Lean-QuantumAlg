@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Gate.Placement.Permutation
 import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Gate.Placement
 
 /-!
 # Exact diagonal action on selected physical systems

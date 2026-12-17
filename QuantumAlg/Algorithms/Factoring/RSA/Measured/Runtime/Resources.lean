@@ -15,7 +15,6 @@ import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resourc
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Path
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Time
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Resources
 
 /-! # Same-path accounting for every original RSA member and batch -/
 
@@ -27,7 +26,7 @@ open scoped BigOperators
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
@@ -49,7 +48,7 @@ lemma setupBatch_pool_le (count : Nat) (batch : Fin count)
 lemma recover_unitDepth_le (input : Input N) (count : Nat) (batch : Fin count)
     (path : (recover base noQuantum N modulus input count batch).Path) :
     (recover base noQuantum N modulus input count batch).depth (fun _ => 1) path ≤
-      LatticeFixedBatchRecoveryMachine.runtimeDepthBound N configuration.additionalMembers :=
+      LatticeFixedBatchRecoveryMachine.runtimeDepthBound N Configuration.additionalMembers :=
   LatticeFixedBatchRecoveryMachine.runtimeInto_unitDepth_le input _ _ _ _ path
 
 /-- Each of the original member rows contributes its actual execution depth. -/
@@ -147,7 +146,7 @@ lemma prepareBank_quantumTime_le (count : Nat)
 private def batchDepthBound (N memberBudget : Nat) : Nat :=
   Source.drawDepthBound N + (8 + 6 * (arithmeticBits N + 1)) +
     membersPerBatch * memberBudget +
-    LatticeFixedBatchRecoveryMachine.runtimeDepthBound N configuration.additionalMembers
+    LatticeFixedBatchRecoveryMachine.runtimeDepthBound N Configuration.additionalMembers
 
 /-- The complete positive depth charges the bank preparation once and every selected actual row. -/
 def positiveDepthBound (N laterCount preparationBudget memberBudget : Nat) : Nat :=
@@ -221,7 +220,7 @@ lemma positive_unitDepth_le (input : Input N) (laterCount preparationBudget memb
 bounds for the surrounding classical work. -/
 def batchQuantumTimeBound (N : Nat) : Nat :=
   Source.drawDepthBound N + (8 + 6 * (arithmeticBits N + 1)) + membersQuantumTimeBound N +
-    LatticeFixedBatchRecoveryMachine.runtimeDepthBound N configuration.additionalMembers
+    LatticeFixedBatchRecoveryMachine.runtimeDepthBound N Configuration.additionalMembers
 
 private lemma nextBatch_quantumTime_le (input : Input N) (count : Nat) (batch : Fin count)
     (path : (nextBatch base noQuantum N modulus input count batch).Path) :

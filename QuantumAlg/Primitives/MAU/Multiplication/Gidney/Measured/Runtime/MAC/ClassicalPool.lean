@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.MAC.Resources
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.ClassicalPool
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.ClassicalPool
 
 /-! # Paid classical coordinates in the actual stored MAC -/
 

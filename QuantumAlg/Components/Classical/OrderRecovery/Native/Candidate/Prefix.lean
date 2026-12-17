@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.ScopedContinuant
-import all QuantumAlg.Core.Execution.Classical.Composition
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Actual Euclidean division and continuant candidate prefix

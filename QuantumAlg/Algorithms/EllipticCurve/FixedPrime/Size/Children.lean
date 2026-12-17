@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Call
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Normal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored sizes of the actual selected chain enable and normal children -/
 

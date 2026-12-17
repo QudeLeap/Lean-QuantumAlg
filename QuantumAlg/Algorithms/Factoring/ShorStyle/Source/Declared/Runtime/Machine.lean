@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Geometry
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 
 /-!
 # Concrete arbitrary-count declared Shor execution from its original caller

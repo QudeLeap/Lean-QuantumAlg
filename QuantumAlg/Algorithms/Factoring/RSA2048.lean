@@ -88,7 +88,7 @@ public def problem (N : Nat) :
       valid := fun _ _ _ => True
       initialization := fun _ _ state => (4 : Nat) ≠ 0 → admitsBorrowedModulus .empty N state
       accepts := fun _ key _ output => NativeRetrySelection.decodeFactor output ∈
-        NativeBatchSuccess.accepts key.1
+        NativeBatchSuccess.accepts key.val
       successLB := fun _ _ => ⟨ENNReal.ofReal ((99 : Real) / 100), by norm_num⟩
       states := fun _ _ => [stateRequirement caller empty N 4]
       resources :=
@@ -125,7 +125,7 @@ private lemma solves_literal (N : Nat) :
   · intro environment key reference input valid initialized
     exact prior.borrowed environment key reference input valid initialized
   · intro environment key reference input valid initialized path supported
-    have keyWidth : 5 ≤ arithmeticBits N := key_wide N key.1
+    have keyWidth : 5 ≤ arithmeticBits N := key_wide N key.val
     have wide : 0 < arithmeticBits N := by omega
     have current := prior.events environment key reference input valid initialized path supported
     exact current.trans_eq ((congrArg (fun bound => bound + quantumLedger)

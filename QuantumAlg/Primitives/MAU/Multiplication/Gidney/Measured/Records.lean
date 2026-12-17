@@ -7,11 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Records
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Coherent
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Append
 
 /-!
 # Actual multiplier outcome cardinality and common scalar from both chronological MACs

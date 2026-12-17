@@ -10,10 +10,6 @@ public import QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Resources
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Depth
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Event
-import all QuantumAlg.Core.Base.Oracle.Model
 import Mathlib.Data.Multiset.MapFold
 
 /-!

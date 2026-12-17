@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Owned
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard
-import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-! # Complete original-word reset preserves parallel H and correction layers -/

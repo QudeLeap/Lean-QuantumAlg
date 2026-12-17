@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Resources.Pool
-import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Primitives.ZReset.Resources
 
 /-!

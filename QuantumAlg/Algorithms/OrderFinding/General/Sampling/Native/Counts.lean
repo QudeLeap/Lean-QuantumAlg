@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native
 import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Elementary coordinates of the borrowed-base source sample

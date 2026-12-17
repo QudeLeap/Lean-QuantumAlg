@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Program
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-! # The actual word instructions implement the adjacent-block reduction -/
 

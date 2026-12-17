@@ -6,12 +6,12 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.FirstAccepted.Size
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Size.Raw
+import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Size
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Size
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size.Bounds
 import QuantumAlg.Core.Execution.Circuit.Size.Range
 
 /-! # Size of the independent known-order recovery protocol -/

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Runtime
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Budget
-import all QuantumAlg.Core.Execution.Owned.Qubits
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Preparation.Resources
 
 /-!

@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages.First
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages.Offsets
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Arithmetic
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
 
 /-!
 # Actual modular target and physically cleared flag after the second measured addition

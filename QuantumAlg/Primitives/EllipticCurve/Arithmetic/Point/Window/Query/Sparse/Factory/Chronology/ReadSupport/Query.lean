@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Instrument.Basic
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.ReadSupport.Sequence
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Store.Preservation
 
 /-! # The same six sparse query records preserve the lifted caller inputs -/

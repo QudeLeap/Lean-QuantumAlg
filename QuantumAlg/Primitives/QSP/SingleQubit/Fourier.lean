@@ -9,15 +9,10 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Components.Kets
 public import QuantumAlg.Core.Base.Gate.Unitary
 public import QuantumAlg.Components.Gates.SingleQubit.Singleton
 import all QuantumAlg.Components.Gates.SingleQubit.Singleton
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Gate.Basic
 import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Util.Complex
 public import QuantumAlg.Util.Polynomial.Basic
 import all QuantumAlg.Util.Polynomial.Basic
 import all QuantumAlg.Util.Polynomial.Laurent
@@ -512,13 +507,11 @@ private lemma IsYZPair.step {L : ℕ} {A B : ℂ[X]} (h : IsYZPair L A B) (v w :
   · have h1 : A.coeff m = 0 := h.coeff_A_eq_zero (by omega)
     have h2 : B.coeff (m - 1) = 0 := h.coeff_B_eq_zero (by omega)
     have hm0 : ¬ m = 0 := by omega
-    simp [Polynomial.coeff_sub, Polynomial.coeff_C_mul, coeff_X_mul', h1, h2,
-      hm0]
+    simp [Polynomial.coeff_C_mul, coeff_X_mul', h1, h2, hm0]
   · have h1 : A.coeff m = 0 := h.coeff_A_eq_zero (by omega)
     have h2 : B.coeff (m - 1) = 0 := h.coeff_B_eq_zero (by omega)
     have hm0 : ¬ m = 0 := by omega
-    simp [Polynomial.coeff_add, Polynomial.coeff_C_mul, coeff_X_mul', h1, h2,
-      hm0]
+    simp [Polynomial.coeff_C_mul, coeff_X_mul', h1, h2, hm0]
   · rw [yz_norm_step h.natDegA h.natDegB v w, h.norm, hC]
     ring
 
@@ -995,7 +988,7 @@ private lemma isYZPair_unstep {L : ℕ} {A B : ℂ[X]} (h : IsYZPair (L + 1) A B
   have hA'c : ∀ m, L < m → A'.coeff m = 0 := by
     intro m hm
     rcases Nat.lt_or_ge (L + 1) m with hgt | hle
-    · simp [hA'def, Polynomial.coeff_add, Polynomial.coeff_C_mul,
+    · simp [hA'def, Polynomial.coeff_C_mul,
         h.coeff_A_eq_zero hgt, h.coeff_B_eq_zero hgt]
     · have hme : m = L + 1 := by omega
       subst hme
@@ -1004,7 +997,7 @@ private lemma isYZPair_unstep {L : ℕ} {A B : ℂ[X]} (h : IsYZPair (L + 1) A B
   have hB'c : ∀ m, L < m → B''.divX.coeff m = 0 := by
     intro m hm
     rw [Polynomial.coeff_divX]
-    simp [hB''def, Polynomial.coeff_sub, Polynomial.coeff_C_mul,
+    simp [hB''def, Polynomial.coeff_C_mul,
       h.coeff_A_eq_zero (show L + 1 < m + 1 by omega),
       h.coeff_B_eq_zero (show L + 1 < m + 1 by omega)]
   have hA'nd : A'.natDegree ≤ L :=

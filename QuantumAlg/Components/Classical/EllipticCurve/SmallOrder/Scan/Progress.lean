@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Advance
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
 
 /-!
 # Actual comparison and point progress in an allocated scan round

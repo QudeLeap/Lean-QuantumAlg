@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.ZReset.Bank
 import all QuantumAlg.Primitives.ZReset.Sequence.Frame
 import all QuantumAlg.Primitives.ZReset.Sequence.OperationModel
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.State.History
 
 /-!
 # Actual preserved-read probabilities across complete bank reset

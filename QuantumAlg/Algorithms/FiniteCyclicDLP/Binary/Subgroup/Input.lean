@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Subgroup
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
 
 /-!
 # The unchanged proof-side logarithm after subgroup restriction

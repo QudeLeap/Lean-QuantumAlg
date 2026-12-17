@@ -11,13 +11,7 @@ import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Execution.Borrowed.Classical
 import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.State
 import all QuantumAlg.Core.Algorithm.Unitary.Laws
-import all QuantumAlg.Core.Execution.Reference.Unitary
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!
 # Borrowed observations of complete unitary runs

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Prepared.Unitary
 import all QuantumAlg.Core.Base.State.Density.BasisSupport
-import all QuantumAlg.Core.Execution.Reference.Unitary
 
 /-!
 # Basis support of independently prepared joint density operators

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.Boundary.Hadamard.Preparation.Column
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.Boundary.Seed
-import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-! # Native and placed Hadamards on the actual Seed output -/
 

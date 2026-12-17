@@ -139,7 +139,7 @@ lemma wrongCandidateBatchMass_le {n count : Nat}
         (fun outcome =>
           ClassicalAlgorithms.GF2.dot
             (decodeWord outcome) candidate = 0) count
-    _ ≤ ((2 : ENNReal)⁻¹) ^ count := pow_le_pow_left' eventMass count
+    _ ≤ ((2 : ENNReal)⁻¹) ^ count := pow_le_pow_left eventMass count
 
 /-- The represented fixed-width secret is nonzero whenever the source Simon
 promise holds. -/

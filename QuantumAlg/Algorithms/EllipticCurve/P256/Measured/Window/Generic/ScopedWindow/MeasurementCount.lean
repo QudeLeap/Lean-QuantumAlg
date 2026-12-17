@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Program
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Schedule
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow
 
 /-! # Measurements on the same actual scoped P-256 window paths -/

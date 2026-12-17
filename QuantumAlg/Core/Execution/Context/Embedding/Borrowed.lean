@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection
 import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Base.Accounting.Context.Relabeling
 import Mathlib.Logic.Equiv.Sum
 
 /-!

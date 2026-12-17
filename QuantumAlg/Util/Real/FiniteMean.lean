@@ -6,7 +6,6 @@ Authors: QudeLeap Team
 module
 
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
 
 /-!
 # Finite uniform means and the square-root average inequality

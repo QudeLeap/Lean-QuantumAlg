@@ -10,9 +10,6 @@ import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument.Input
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument.Weight
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument.Physical
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Target.Sandwich
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument
-import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource.Insertion
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 
 /-!
 # The actual recorded full-store branch has the independent joint target

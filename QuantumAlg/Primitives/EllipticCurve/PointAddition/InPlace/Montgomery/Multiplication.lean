@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.InPlace.ArithmeticLift
-import all QuantumAlg.Primitives.Arithmetic.Comparator
 
 /-!
 # Width-neutral Montgomery multiplication on the in-place point carrier
@@ -501,8 +500,6 @@ structure Residues (fieldWidth : Nat) where
   coefficient : Word (fieldWidth + 1)
   target : Word fieldWidth
 deriving DecidableEq, Repr
-
-attribute [nolint unusedArguments] instReprResidues.repr
 
 /-- Pure residue transition for one multiplier bit. -/
 def residueRound (fieldTail p : Nat) (hpPos : 0 < p)

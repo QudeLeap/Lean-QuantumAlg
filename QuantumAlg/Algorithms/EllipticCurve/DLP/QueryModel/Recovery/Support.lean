@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Core.Execution.Measurement.Cells.Borrowed
-import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
 import all QuantumAlg.Core.Execution.Borrowed.Support
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Components.Classical.EllipticCurve.Representation.Model
 
 /-!
 # Original public points on every actual recovery prefix

@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Pro
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Frame
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialization
 import all QuantumAlg.Core.Execution.Measurement.Cells.Observation
-import all QuantumAlg.Core.Execution.Basis.Seeded.Observation
 
 /-!
 # Complete original-input weights of one declared Shor observation

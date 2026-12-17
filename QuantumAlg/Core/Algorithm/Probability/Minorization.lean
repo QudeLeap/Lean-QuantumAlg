@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Util.PMF
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-!
 # Finite probability-mass minorization
@@ -49,7 +48,7 @@ def fractionalMarking (distribution : PMF Sample) (core : Finset Sample)
     have hsum :
         (∑' sample : Sample × Bool,
           fractionalMarkingWeight distribution core floor sample) = 1 := by
-      rw [ENNReal.tsum_prod']
+      rw [tsum_prod']
       simp only [tsum_fintype, Fintype.sum_bool]
       calc
         (∑' sample : Sample,
@@ -64,7 +63,7 @@ def fractionalMarking (distribution : PMF Sample) (core : Finset Sample)
           · simp [fractionalMarkingWeight, hcore]
         _ = 1 := distribution.tsum_coe
     rw [← hsum]
-    exact ENNReal.summable.hasSum⟩
+    exact CompleteLattice.summable.hasSum⟩
 
 @[simp] lemma fractionalMarking_apply_true
     (distribution : PMF Sample) (core : Finset Sample) (floor : ENNReal)
@@ -90,7 +89,7 @@ lemma fractionalMarking_map_fst (distribution : PMF Sample)
       distribution := by
   apply PMF.ext
   intro sample
-  rw [PMF.map_apply, ENNReal.tsum_prod']
+  rw [PMF.map_apply, tsum_prod']
   simp only [tsum_fintype, Fintype.sum_bool]
   rw [tsum_eq_single sample]
   · by_cases hcore : sample ∈ core
@@ -108,7 +107,7 @@ lemma fractionalMarking_markedMass (distribution : PMF Sample)
     (fractionalMarking distribution core floor hfloor).toOuterMeasure
         {sample | sample.2} =
       core.card * floor := by
-  rw [PMF.toOuterMeasure_apply, ENNReal.tsum_prod']
+  rw [PMF.toOuterMeasure_apply, tsum_prod']
   simp only [Set.indicator_apply, Set.mem_ofPred_eq]
   simp only [tsum_fintype, Fintype.sum_bool, fractionalMarking_apply_true,
     fractionalMarking_apply_false]
@@ -126,7 +125,7 @@ lemma fractionalMarking_markedCoreMass (distribution : PMF Sample)
     (fractionalMarking distribution core floor hfloor).toOuterMeasure
         {sample | sample.2 ∧ sample.1 ∈ core} =
       core.card * floor := by
-  rw [PMF.toOuterMeasure_apply, ENNReal.tsum_prod']
+  rw [PMF.toOuterMeasure_apply, tsum_prod']
   simp only [Set.indicator_apply, Set.mem_ofPred_eq, tsum_fintype,
     Fintype.sum_bool, fractionalMarking_apply_true,
     fractionalMarking_apply_false]

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Coefficient.Phase
-import Mathlib.Tactic.Ring
 
 /-!
 # Exact quotient-extraction microsteps of the shared EEA

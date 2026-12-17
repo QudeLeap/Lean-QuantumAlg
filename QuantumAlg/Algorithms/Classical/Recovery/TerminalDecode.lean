@@ -12,10 +12,8 @@ import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Progr
 import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Specification
 import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Resources
 import all QuantumAlg.Core.Algorithm.Borrowed
-import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Runtime terminal decoding with a borrowed source-order flag -/
 

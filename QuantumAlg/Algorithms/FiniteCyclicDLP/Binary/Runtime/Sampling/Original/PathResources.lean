@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Queries
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.PathResources
 
 /-! # The same paid prefix uses exactly its selected paths and their native charges -/
 

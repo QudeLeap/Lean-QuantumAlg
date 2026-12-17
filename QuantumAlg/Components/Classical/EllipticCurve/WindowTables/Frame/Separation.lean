@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.ReadWrite
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Structural separation of scalar words and reused arrays

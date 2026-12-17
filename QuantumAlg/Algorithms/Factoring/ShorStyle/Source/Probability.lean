@@ -9,11 +9,9 @@ module
 public import QuantumAlg.Util.PMF.Uniform.Event
 import QuantumAlg.Init
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Distribution
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Analysis
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.SourceMass
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Analysis
+import all QuantumAlg.Primitives.OrderFinding.Native.Born.SourceMass
 import all QuantumAlg.Util.NumberTheory.EulerTotientBounds
-import all QuantumAlg.Util.PMF
-import all QuantumAlg.Util.NumberTheory.Factoring
 
 /-!
 # Source probability for the canonical Shor sample and Born law
@@ -410,8 +408,7 @@ lemma modulus_le_four_totient_of_not_even {N : Nat}
 /-- The proposal-cardinality power of two is below twice the modulus. -/
 lemma registerCard_lt_twice_modulus {N : Nat} (input : Input N) :
     2 ^ modulusBits N < 2 * N := by
-  have predBound := Nat.pow_pred_clog_lt_self
-    (b := 2) (by norm_num : 1 < 2) input.modulus_gt_one
+  have predBound := Nat.pow_pred_clog_lt_self 2 input.modulus_gt_one
   have widthPositive : 0 < Nat.clog 2 N := by
     simpa [modulusBits] using input.modulusBits_pos
   change 2 ^ Nat.clog 2 N < 2 * N

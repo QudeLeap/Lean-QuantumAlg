@@ -8,16 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Phase
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Suffix
-import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Stored.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
-import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Division.Resources
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Resources
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.Frame.Controlled
 
 /-!
 # Resources of the actual controlled measured arithmetic body

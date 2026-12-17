@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Support
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Execution.State.Promise
 
 /-!
 # Comparing complete weighted readout states

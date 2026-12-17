@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Primitives.PhaseKickback.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.PhaseKickback.Endpoint.Execution
-import all QuantumAlg.Primitives.PhaseKickback.Construction
-import all QuantumAlg.Components.Oracle.Xor.Model
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-! # Stored size of the complete phase kickback execution -/

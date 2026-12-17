@@ -8,20 +8,9 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Suffix
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Store
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Composition.Laws
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Native
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.BodyState
-import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Swap.Readout
-import all QuantumAlg.Primitives.MeasuredUncompute.Product.Placement
 import all QuantumAlg.Core.Execution.Context.Embedding.Framing
-import all QuantumAlg.Core.Execution.Context.Union.State.Laws
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Composition.Coordinates
 import all QuantumAlg.Core.Execution.Store.History
 
 /-!

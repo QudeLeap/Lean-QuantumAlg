@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Program
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources
 
 /-!
 # Literal native resources of the recursive HRS bridge

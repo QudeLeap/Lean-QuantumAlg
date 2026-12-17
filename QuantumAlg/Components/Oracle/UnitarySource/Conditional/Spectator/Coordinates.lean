@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.UnitarySource.Conditional.Spectator
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Original selector and source coordinates around the spectator

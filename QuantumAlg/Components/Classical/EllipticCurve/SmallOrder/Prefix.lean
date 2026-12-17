@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Input.Context
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # Paid small-order search before a possible quantum continuation

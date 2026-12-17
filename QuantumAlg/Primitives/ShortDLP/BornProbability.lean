@@ -10,10 +10,6 @@ public import QuantumAlg.Util.PMF.Uniform
 import QuantumAlg.Init
 import all QuantumAlg.Util.PMF
 import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
-import all QuantumAlg.Util.Complex
-import all QuantumAlg.Util.NumberTheory.CenteredResidue
-import all QuantumAlg.Util.Real.ReciprocalSquareTail
-import Mathlib.Algebra.Order.Chebyshev
 
 /-!
 # Born probabilities for the declared short-discrete-logarithm circuit

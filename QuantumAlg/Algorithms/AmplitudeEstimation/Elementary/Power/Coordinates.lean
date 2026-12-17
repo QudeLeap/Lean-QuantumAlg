@@ -7,8 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Layout
-import all QuantumAlg.Algorithms.QPE.Query.Exponents
-import all QuantumAlg.Util.FinPow
+import all QuantumAlg.Primitives.QPE.Query.Exponents
 
 /-!
 # The original binary exponent inside the complete physical phase prefix

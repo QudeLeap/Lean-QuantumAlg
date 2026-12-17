@@ -8,11 +8,8 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Scoped.Targets
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Instrument
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Targeted
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Targeted.Equivalence
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Total
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 
 /-! # The actual runtime-modulus query uses scoped table copies and the unchanged arithmetic word -/
 

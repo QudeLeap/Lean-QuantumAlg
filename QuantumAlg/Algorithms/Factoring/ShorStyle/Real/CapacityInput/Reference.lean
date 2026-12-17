@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Reference
-import all QuantumAlg.Core.Execution.State.Readout
-import all QuantumAlg.Core.Execution.Reference.Support
 
 /-! # Every full native Shor output fiber retains the caller's original Reference -/
 

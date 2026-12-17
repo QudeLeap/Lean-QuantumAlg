@@ -185,7 +185,7 @@ private lemma controlledXorConstantGates_bitDisjoint_observed
   rcases List.mem_map.mp hgate with ⟨bit, _hbit, rfl⟩
   exact ⟨hcontrolObserved, htargetObserved bit⟩
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 /-- Primitive gate specification on the complete exceptional-cleanup carrier. -/
 abbrev Gate := EncodedBit.GateSpec Layout.rawEncoding
@@ -701,7 +701,7 @@ lemma reverseAdditionGates_selectedBoundary_clean
     EncodedBit.GateSpec.stepList reverseAdditionGates
         (Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
           (Pipeline.pointWords (AffinePoint.negate Q))
-          (Pipeline.pointWords P.1) false) =
+          (Pipeline.pointWords P.val) false) =
       Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
         (Pipeline.pointWords (AffinePoint.negate Q))
         (PointAddition.PortFrame.zeroPoint params.width) false := by
@@ -715,7 +715,7 @@ lemma reverseAdditionGates_selectedBoundary_clean
   let reverseInput : GenericPointAddition.Input E (AffinePoint.negate Q) :=
     ⟨Pipeline.resultPoint P, hreverse⟩
   have hrecovered : Pipeline.resultWords reverseInput =
-      Pipeline.pointWords P.1 := by
+      Pipeline.pointWords P.val := by
     unfold Pipeline.resultWords
     rw [Pipeline.reverseResultPoint_eq P hreverse]
   unfold reverseAdditionGates
@@ -738,7 +738,7 @@ lemma cleanupStep_normal_selectedBoundary
     cleanupStep (E := E) (Q := Q)
         (Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
           (Pipeline.pointWords (AffinePoint.negate Q))
-          (Pipeline.pointWords P.1) false) =
+          (Pipeline.pointWords P.val) false) =
       Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
         (Pipeline.pointWords (AffinePoint.negate Q))
         (PointAddition.PortFrame.zeroPoint params.width) false := by
@@ -760,7 +760,7 @@ lemma cleanupStep_exceptional_selectedBoundary
     cleanupStep (E := E) (Q := Q)
         (Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
           (Pipeline.pointWords (AffinePoint.negate Q))
-          (Pipeline.pointWords P.1) true) =
+          (Pipeline.pointWords P.val) true) =
       Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
         (Pipeline.pointWords (AffinePoint.negate Q))
         (PointAddition.PortFrame.zeroPoint params.width) true := by
@@ -771,7 +771,7 @@ lemma cleanupStep_exceptional_selectedBoundary
   have hcoordinates :=
     Pipeline.ExceptionalCleanupMath.doubleNegate_coordinates_eq_input_of_resultPoint_x_eq
       P hx
-  have hwords : Pipeline.pointWords P.1 =
+  have hwords : Pipeline.pointWords P.val =
       (exceptionalXConstant (E := E) (Q := Q),
         exceptionalYConstant (E := E) (Q := Q)) := by
     apply Prod.ext

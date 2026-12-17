@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Workspace
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Placement
-import Mathlib.Data.List.Perm.Basic
 
 /-!
 # The same actual workspace entries in every indexed point call

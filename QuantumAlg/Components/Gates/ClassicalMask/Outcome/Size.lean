@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
 public import QuantumAlg.Components.Gates.ClassicalMask.Partition.Size
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Leaves
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Size
 
 /-!

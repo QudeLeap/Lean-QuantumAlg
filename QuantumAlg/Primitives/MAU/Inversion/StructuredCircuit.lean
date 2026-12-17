@@ -11,9 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit
 import QuantumAlg.Init
-import all QuantumAlg.Components.Encoded.Circuit
-import all QuantumAlg.Primitives.MAU.Inversion.Layout
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Readout.Trace
 
 /-!
 # Encoded base-gate modular-inversion witnesses

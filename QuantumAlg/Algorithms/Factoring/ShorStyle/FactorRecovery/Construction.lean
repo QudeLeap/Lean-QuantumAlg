@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Construction
 
 /-!

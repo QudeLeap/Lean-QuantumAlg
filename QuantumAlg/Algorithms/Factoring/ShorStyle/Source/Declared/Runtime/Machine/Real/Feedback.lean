@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Completion
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 
 /-!
 # Paid first-success feedback on an actual completed capacity round

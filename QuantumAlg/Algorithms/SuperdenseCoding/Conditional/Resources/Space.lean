@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Program
 import all QuantumAlg.Algorithms.SuperdenseCoding.ContextResources
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 
 /-! # Original live roles of the result-cell based fixed program -/
 

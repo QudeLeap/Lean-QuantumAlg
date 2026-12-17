@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Accumulate.Square.Program
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual negative square beside the complete point complement and Reference

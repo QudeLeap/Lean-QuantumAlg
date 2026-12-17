@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic
 
 /-!
 # Probabilistic exponential concentration

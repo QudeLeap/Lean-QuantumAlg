@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Geometry
 public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Space
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 
 /-! # Independent live-space allowance of the actual retained and scoped native endpoint -/

@@ -48,19 +48,19 @@ local instance subgroupFintype (H : Subgroup G) : Fintype H := Fintype.ofFinite 
 def sigmaSum (H : Subgroup G) (σ : G → Matrix V V ℂ) : Matrix V V ℂ := by
   classical
   let : Fintype H := Fintype.ofFinite H
-  exact ∑ h : H, σ h.1
+  exact ∑ h : H, σ h.val
 
 /-- Definition: character sum Σ_{h ∈ H} χ(h). -/
 def charSum (H : Subgroup G) (χ : G → ℂ) : ℂ := by
   classical
   let : Fintype H := Fintype.ofFinite H
-  exact ∑ h : H, χ h.1
+  exact ∑ h : H, χ h.val
 
 /-- Definition: conjugated character sum Σ_{h ∈ H} χ(h)*. -/
 def charSumStar (H : Subgroup G) (χ : G → ℂ) : ℂ := by
   classical
   let : Fintype H := Fintype.ofFinite H
-  exact ∑ h : H, star (χ h.1)
+  exact ∑ h : H, star (χ h.val)
 
 /-- Definition: averaging projector P_{H,σ} = (1/|H|) σ(H). -/
 def subgroupProjector (H : Subgroup G) (σ : G → Matrix V V ℂ) : Matrix V V ℂ :=
@@ -73,7 +73,7 @@ def rhoHat (H : Subgroup G) (σ : G → Matrix V V ℂ) (χ : G → ℂ) :
 
 /-- Definition: H-invariance of a vector. -/
 def IsHInvariant (H : Subgroup G) (σ : G → Matrix V V ℂ) (v : V → ℂ) : Prop :=
-  ∀ h : H, (σ h.1).mulVec v = v
+  ∀ h : H, (σ h.val).mulVec v = v
 
 /-- Definition: orthogonal projector onto a set of vectors. -/
 def IsOrthogonalProjectorOnto
@@ -93,20 +93,20 @@ omit [Finite G] in
 /-- Reindexing `h ↦ h⁻¹` leaves a sum over `H` unchanged. -/
 lemma sum_inv {β : Type*} [AddCommMonoid β] (H : Subgroup G) [Fintype H]
     (f : G → β) :
-    (∑ h : H, f (h.1⁻¹)) = ∑ h : H, f h.1 := by
+    (∑ h : H, f (h.val⁻¹)) = ∑ h : H, f h.val := by
   classical
-  rw [← Equiv.sum_comp (Equiv.inv H) (fun h : H => f h.1)]
+  rw [← Equiv.sum_comp (Equiv.inv H) (fun h : H => f h.val)]
   simp
 
 omit [Finite G] in
 /-- Reindexing `k ↦ h·k` leaves a sum over `H` unchanged. -/
 lemma sum_mul_right {β : Type*} [AddCommMonoid β] (H : Subgroup G) [Fintype H]
     (h : H) (f : G → β) :
-    (∑ k : H, f (h.1 * k.1)) = ∑ k : H, f k.1 := by
+    (∑ k : H, f (h.val * k.val)) = ∑ k : H, f k.val := by
   classical
   let e : H ≃ H :=
-    { toFun := fun k => ⟨h.1 * k.1, H.mul_mem h.2 k.2⟩
-      invFun := fun g => ⟨h.1⁻¹ * g.1, H.mul_mem (H.inv_mem h.2) g.2⟩
+    { toFun := fun k => ⟨h.val * k.val, H.mul_mem h.property k.property⟩
+      invFun := fun g => ⟨h.val⁻¹ * g.val, H.mul_mem (H.inv_mem h.property) g.property⟩
       left_inv := by
         intro k
         ext
@@ -115,7 +115,7 @@ lemma sum_mul_right {β : Type*} [AddCommMonoid β] (H : Subgroup G) [Fintype H]
         intro k
         ext
         simp }
-  rw [← Equiv.sum_comp e (fun g : H => f g.1)]
+  rw [← Equiv.sum_comp e (fun g : H => f g.val)]
   rfl
 
 omit [Finite G] in
@@ -165,12 +165,12 @@ lemma charSumStar_eq_charSum (σ : G → Matrix V V ℂ) (χ : G → ℂ)
   classical
   let : Fintype H := Fintype.ofFinite H
   calc
-    charSumStar H χ = ∑ h : H, star (χ h.1) := rfl
-    _ = ∑ h : H, χ (h.1⁻¹) := by
+    charSumStar H χ = ∑ h : H, star (χ h.val) := rfl
+    _ = ∑ h : H, χ (h.val⁻¹) := by
       apply Finset.sum_congr rfl
       intro h hh
-      rw [trace_char_inv σ χ h_char h_unitary h_rep_one h_rep_mul h.1]
-    _ = ∑ h : H, χ h.1 := sum_inv H (fun g => χ g)
+      rw [trace_char_inv σ χ h_char h_unitary h_rep_one h_rep_mul h.val]
+    _ = ∑ h : H, χ h.val := sum_inv H (fun g => χ g)
     _ = charSum H χ := by simp [charSum]
 
 /-- σ(H) is self-adjoint. -/
@@ -183,14 +183,14 @@ lemma sigmaSum_conjTranspose (σ : G → Matrix V V ℂ)
   classical
   let : Fintype H := Fintype.ofFinite H
   calc
-    (sigmaSum H σ).conjTranspose = (∑ h : H, σ h.1).conjTranspose := rfl
-    _ = ∑ h : H, (σ h.1).conjTranspose := by
-      rw [Matrix.conjTranspose_sum Finset.univ (fun h : H => σ h.1)]
-    _ = ∑ h : H, σ (h.1⁻¹) := by
+    (sigmaSum H σ).conjTranspose = (∑ h : H, σ h.val).conjTranspose := rfl
+    _ = ∑ h : H, (σ h.val).conjTranspose := by
+      rw [Matrix.conjTranspose_sum Finset.univ (fun h : H => σ h.val)]
+    _ = ∑ h : H, σ (h.val⁻¹) := by
       apply Finset.sum_congr rfl
       intro h hh
-      rw [sigma_inv σ h_unitary h_rep_one h_rep_mul h.1]
-    _ = ∑ h : H, σ h.1 := sum_inv H (fun g => σ g)
+      rw [sigma_inv σ h_unitary h_rep_one h_rep_mul h.val]
+    _ = ∑ h : H, σ h.val := sum_inv H (fun g => σ g)
     _ = sigmaSum H σ := by simp [sigmaSum]
 
 /-- The averaging operator P is self-adjoint. -/
@@ -220,20 +220,20 @@ lemma sigmaSum_mul_sigmaSum (σ : G → Matrix V V ℂ)
   let : Fintype H := Fintype.ofFinite H
   calc
     sigmaSum H σ * sigmaSum H σ
-        = (∑ h : H, σ h.1) * (∑ k : H, σ k.1) := rfl
-    _ = ∑ h : H, σ h.1 * (∑ k : H, σ k.1) := by
-      rw [Matrix.sum_mul Finset.univ (fun h : H => σ h.1) (∑ k : H, σ k.1)]
-    _ = ∑ h : H, ∑ k : H, σ h.1 * σ k.1 := by
+        = (∑ h : H, σ h.val) * (∑ k : H, σ k.val) := rfl
+    _ = ∑ h : H, σ h.val * (∑ k : H, σ k.val) := by
+      rw [Matrix.sum_mul Finset.univ (fun h : H => σ h.val) (∑ k : H, σ k.val)]
+    _ = ∑ h : H, ∑ k : H, σ h.val * σ k.val := by
       apply Finset.sum_congr rfl
       intro h hh
-      rw [Matrix.mul_sum Finset.univ (fun k : H => σ k.1) (σ h.1)]
-    _ = ∑ h : H, ∑ k : H, σ (h.1 * k.1) := by
+      rw [Matrix.mul_sum Finset.univ (fun k : H => σ k.val) (σ h.val)]
+    _ = ∑ h : H, ∑ k : H, σ (h.val * k.val) := by
       apply Finset.sum_congr rfl
       intro h hh
       apply Finset.sum_congr rfl
       intro k kk
-      rw [h_rep_mul h.1 k.1]
-    _ = ∑ h : H, ∑ g : H, σ g.1 := by
+      rw [h_rep_mul h.val k.val]
+    _ = ∑ h : H, ∑ g : H, σ g.val := by
       apply Finset.sum_congr rfl
       intro h hh
       rw [sum_mul_right H h (fun g => σ g)]
@@ -269,23 +269,23 @@ omit [DecidableEq V] in
 /-- Each σ(h) fixes the projector: σ(h) · P = P. -/
 lemma sigma_mul_P (σ : G → Matrix V V ℂ)
     (h_rep_mul : ∀ g h : G, σ (g * h) = σ g * σ h)
-    (h : H) : σ h.1 * subgroupProjector H σ = subgroupProjector H σ := by
+    (h : H) : σ h.val * subgroupProjector H σ = subgroupProjector H σ := by
   classical
   let : Fintype H := Fintype.ofFinite H
   calc
-    σ h.1 * subgroupProjector H σ
-        = σ h.1 * ((1 / (Nat.card H : ℂ)) • sigmaSum H σ) := rfl
-    _ = (1 / (Nat.card H : ℂ)) • (σ h.1 * sigmaSum H σ) := by
+    σ h.val * subgroupProjector H σ
+        = σ h.val * ((1 / (Nat.card H : ℂ)) • sigmaSum H σ) := rfl
+    _ = (1 / (Nat.card H : ℂ)) • (σ h.val * sigmaSum H σ) := by
       rw [Matrix.mul_smul]
-    _ = (1 / (Nat.card H : ℂ)) • (σ h.1 * (∑ k : H, σ k.1)) := rfl
-    _ = (1 / (Nat.card H : ℂ)) • (∑ k : H, σ h.1 * σ k.1) := by
+    _ = (1 / (Nat.card H : ℂ)) • (σ h.val * (∑ k : H, σ k.val)) := rfl
+    _ = (1 / (Nat.card H : ℂ)) • (∑ k : H, σ h.val * σ k.val) := by
       congr 1
-      rw [Matrix.mul_sum Finset.univ (fun k : H => σ k.1) (σ h.1)]
-    _ = (1 / (Nat.card H : ℂ)) • (∑ k : H, σ (h.1 * k.1)) := by
+      rw [Matrix.mul_sum Finset.univ (fun k : H => σ k.val) (σ h.val)]
+    _ = (1 / (Nat.card H : ℂ)) • (∑ k : H, σ (h.val * k.val)) := by
       congr 1
       apply Finset.sum_congr rfl
       intro k kk
-      rw [h_rep_mul h.1 k.1]
+      rw [h_rep_mul h.val k.val]
     _ = (1 / (Nat.card H : ℂ)) • sigmaSum H σ := by
       congr 1
       rw [sum_mul_right H h (fun g => σ g), sigmaSum]
@@ -306,9 +306,9 @@ lemma P_mulVec_iff (σ : G → Matrix V V ℂ)
           = ((1 / (Nat.card H : ℂ)) • sigmaSum H σ).mulVec v := rfl
       _ = (1 / (Nat.card H : ℂ)) • (sigmaSum H σ).mulVec v := by
             rw [Matrix.smul_mulVec]
-      _ = (1 / (Nat.card H : ℂ)) • ((∑ h : H, σ h.1).mulVec v) := rfl
-      _ = (1 / (Nat.card H : ℂ)) • (∑ h : H, (σ h.1).mulVec v) := by
-            rw [Matrix.sum_mulVec Finset.univ (fun h : H => σ h.1) v]
+      _ = (1 / (Nat.card H : ℂ)) • ((∑ h : H, σ h.val).mulVec v) := rfl
+      _ = (1 / (Nat.card H : ℂ)) • (∑ h : H, (σ h.val).mulVec v) := by
+            rw [Matrix.sum_mulVec Finset.univ (fun h : H => σ h.val) v]
       _ = (1 / (Nat.card H : ℂ)) • (∑ h : H, v) := by
             congr 1
             apply Finset.sum_congr rfl
@@ -326,9 +326,9 @@ lemma P_mulVec_iff (σ : G → Matrix V V ℂ)
             rw [hcoef, one_smul]
   · intro hp h
     calc
-      (σ h.1).mulVec v = (σ h.1).mulVec ((subgroupProjector H σ).mulVec v) := by
+      (σ h.val).mulVec v = (σ h.val).mulVec ((subgroupProjector H σ).mulVec v) := by
             rw [hp]
-      _ = (σ h.1 * subgroupProjector H σ).mulVec v := by
+      _ = (σ h.val * subgroupProjector H σ).mulVec v := by
             rw [← Matrix.mulVec_mulVec]
       _ = (subgroupProjector H σ).mulVec v := by
             rw [sigma_mul_P H σ h_rep_mul h]
@@ -347,15 +347,15 @@ lemma P_trace (σ : G → Matrix V V ℂ) (χ : G → ℂ)
     _ = (1 / (Nat.card H : ℂ)) * Matrix.trace (sigmaSum H σ) := by
       rw [Matrix.trace_smul]
       simp
-    _ = (1 / (Nat.card H : ℂ)) * (∑ h : H, Matrix.trace (σ h.1)) := by
+    _ = (1 / (Nat.card H : ℂ)) * (∑ h : H, Matrix.trace (σ h.val)) := by
       congr 1
       rw [sigmaSum]
-      rw [Matrix.trace_sum Finset.univ (fun h : H => σ h.1)]
-    _ = (1 / (Nat.card H : ℂ)) * (∑ h : H, χ h.1) := by
+      rw [Matrix.trace_sum Finset.univ (fun h : H => σ h.val)]
+    _ = (1 / (Nat.card H : ℂ)) * (∑ h : H, χ h.val) := by
       congr 1
       apply Finset.sum_congr rfl
       intro h hh
-      rw [h_char h.1]
+      rw [h_char h.val]
     _ = (1 / (Nat.card H : ℂ)) * charSum H χ := rfl
 
 omit [Fintype V] [DecidableEq V] in

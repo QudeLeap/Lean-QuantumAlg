@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SourceLayout
-import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Word
 
 /-!
 # Exact two-word arithmetic layout shared by the short-DLP exponents

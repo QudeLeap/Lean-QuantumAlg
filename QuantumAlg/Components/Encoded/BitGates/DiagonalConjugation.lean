@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.Encoded.Circuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
 
 /-!

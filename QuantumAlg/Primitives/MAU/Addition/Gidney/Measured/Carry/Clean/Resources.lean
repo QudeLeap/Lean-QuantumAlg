@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Clean
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Gates
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Gates
 
 /-!
 # Exact native Toffoli multiplicity of the clean-low carry generator

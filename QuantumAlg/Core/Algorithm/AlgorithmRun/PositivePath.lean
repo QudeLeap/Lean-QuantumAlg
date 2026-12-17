@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Execution.Circuit.Support.Path
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # Extract a supported prefix without expanding the joint history at each sequence -/
 

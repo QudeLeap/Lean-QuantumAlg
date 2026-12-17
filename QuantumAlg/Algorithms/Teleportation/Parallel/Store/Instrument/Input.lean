@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # The original local Bell promise for the actual recorded input

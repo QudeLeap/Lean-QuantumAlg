@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Retain each actual caller record through the complete selected mask operation -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
 import all QuantumAlg.Core.Execution.State.Coordinate.Unitary
 
 /-! # Transport a complete Store-dependent native record through the actual owned layout view -/

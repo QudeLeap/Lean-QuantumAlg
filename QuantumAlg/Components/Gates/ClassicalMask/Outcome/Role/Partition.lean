@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
-import all QuantumAlg.Core.Base.Accounting.Context.LayoutView.Atomization
 import all QuantumAlg.Components.Gates.ClassicalMask.Resources
 import all QuantumAlg.Core.Execution.Circuit.LayoutView
 

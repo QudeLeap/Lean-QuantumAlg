@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Product
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Original.Born
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Original.Readout.Scope
-import all QuantumAlg.Core.Execution.Measurement.Readout
 
 /-! # Each paid slot contributes its actual selected factor on the original Fourier sample -/
 

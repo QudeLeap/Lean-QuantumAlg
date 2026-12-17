@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Components.Gates.SingleQubit.Entries
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Components.Gates.SingleQubit.Entries
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
-import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import Mathlib.Data.Fin.Tuple.Basic
 

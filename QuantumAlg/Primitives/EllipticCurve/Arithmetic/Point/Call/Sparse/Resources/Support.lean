@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Resources.Support
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Native.Resources.Support
 
 /-! # Exact complete fixed Sparse Call measurements and other event coordinates -/
 

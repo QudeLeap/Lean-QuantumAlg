@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Readout
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # Both actual input words inside the same borrowed observation

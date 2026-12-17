@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Coherent
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Records
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Isometry.Norm
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Records.Norm
-import all QuantumAlg.Components.Kets
 
 /-!
 # Actual multiplier record norms from common alpha and independent clean-input isometry

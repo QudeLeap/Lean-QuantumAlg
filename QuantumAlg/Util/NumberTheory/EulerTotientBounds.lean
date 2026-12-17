@@ -11,7 +11,7 @@ import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Nat.Size
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
 /-!
 # Elementary lower bounds for Euler's totient

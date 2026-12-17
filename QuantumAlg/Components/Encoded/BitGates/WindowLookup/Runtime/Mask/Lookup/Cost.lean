@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Cost
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Scope
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Pruning
-import Lean.Elab.Tactic.Omega
 
 /-! # Charge all actual packed row copies without mixing classical and quantum resources -/
 

@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Reset.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-! # The full actual round retains the original query, Fourier, readout, and reset time -/
 

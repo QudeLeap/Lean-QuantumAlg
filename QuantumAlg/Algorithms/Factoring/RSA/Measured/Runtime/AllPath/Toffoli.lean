@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath.Toffoli.
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Resources
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Scoped.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Program
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Scoped
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Program
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Program
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial
@@ -19,13 +17,7 @@ import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.Resources
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Resources
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.EventCount
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool.Opening
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Program
 
 /-! # Native gate counts on arbitrary stored paths of the two measured streams -/
 
@@ -173,7 +165,7 @@ open EkeraHastadStyle.Canonical ClassicalRoutines
 
 variable (gate : AlgorithmGate.Coordinate)
 
-private lemma memberBatch [Configuration] (base : RuntimeCtx .quantum)
+private lemma memberBatch {batchExtra : Nat} [Configuration batchExtra] (base : RuntimeCtx .quantum)
     (quiet : base.quantumWires = []) (N : Nat)
     (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
     (wide : 2 ≤ arithmeticBits N) (count : Nat) (batch : Fin count) :
@@ -195,7 +187,7 @@ private lemma openingCount (w : Nat) :
   cases gate <;> simp [preparationQuantumBudget, ResourcePool.ofCounts, axis]
 
 /-- The same per-member allowance covers any positive number of complete batches. -/
-lemma positive [Configuration] (base : RuntimeCtx .quantum)
+lemma positive {batchExtra : Nat} [Configuration batchExtra] (base : RuntimeCtx .quantum)
     (quiet : base.quantumWires = []) (N : Nat)
     (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
     (specification : Input N) (wide : 2 ≤ arithmeticBits N) (later : Nat) :

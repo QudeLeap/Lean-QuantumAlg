@@ -8,14 +8,8 @@ module
 
 public import QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Depth.Expr
 import all QuantumAlg.Core.Base.Depth.Transform
 import all QuantumAlg.Core.Base.Accounting.Event.Composition
-import all QuantumAlg.Core.Base.Accounting.Event
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Execution.Preparation
 
 /-!
 # Quantum computation time of an actual execution path

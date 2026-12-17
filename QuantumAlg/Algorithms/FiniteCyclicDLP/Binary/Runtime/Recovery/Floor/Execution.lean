@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor.Preparation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor.Checked
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization.Restricted
 
 /-! # The actual borrowed-order floor circuit returns the original decoder result -/
 

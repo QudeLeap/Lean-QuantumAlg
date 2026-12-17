@@ -10,12 +10,8 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
 public import QuantumAlg.Components.Gates.ClassicalMask.Selected
 public import QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Selected
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete selected-operator semantics through the actual allocated scope

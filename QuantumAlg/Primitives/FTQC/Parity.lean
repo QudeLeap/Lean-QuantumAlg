@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Base
 import all QuantumAlg.Util.Matrix.WeightedPermutation
-import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
 import all QuantumAlg.Components.Gates.Toffoli.Semantics
 
 /-!

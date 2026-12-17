@@ -197,9 +197,9 @@ lemma lllStateEnvelope3_le_five_mul_squaredHeight_pow_six
       input.determinant_natAbs_sq_le_squaredHeight_pow_three
   have hheightSix : height ≤ height ^ 6 := by
     simpa only [pow_one] using
-      (pow_le_pow_right' hheight (show 1 ≤ 6 by norm_num))
+      (pow_le_pow_right hheight (show 1 ≤ 6 by norm_num))
   have hpotentialSix : potential ≤ height ^ 6 :=
-    hpotential.trans (pow_le_pow_right' hheight (by norm_num))
+    hpotential.trans (pow_le_pow_right hheight (by norm_num))
   have hpotentialSquare : potential ^ 2 ≤ height ^ 6 := by
     calc
       potential ^ 2 ≤ (height ^ 3) ^ 2 :=

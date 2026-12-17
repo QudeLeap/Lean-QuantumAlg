@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Layout
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Target.Basis
 
 /-!
 # Independent prepared domain for measured affine addition

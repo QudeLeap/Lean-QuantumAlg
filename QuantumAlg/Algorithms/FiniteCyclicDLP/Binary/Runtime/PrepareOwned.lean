@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Placement
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Pair
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Partition
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Transport
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Package
 
 /-! # The existing hold-and-release workspace runs both paid preparations on the real bank -/
 

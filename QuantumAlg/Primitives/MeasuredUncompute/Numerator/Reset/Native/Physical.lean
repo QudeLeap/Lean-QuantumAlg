@@ -10,9 +10,6 @@ import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.RolePhysical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Separated.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Composition
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.QubitReadouts
 
 /-! # The independent parallel reset has the former member's complete placed operator -/
 

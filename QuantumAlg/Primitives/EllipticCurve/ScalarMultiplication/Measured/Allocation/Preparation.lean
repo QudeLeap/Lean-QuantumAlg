@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Workspace
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation.Framed
 import all QuantumAlg.Core.Execution.Measurement.Cells.Framing.Execution
-import all QuantumAlg.Core.Execution.Context.Permutation.References
-import all QuantumAlg.Core.Execution.Output
 
 /-!
 # Actual work allocation beside all supplied exponent systems

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Context.Permutation.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # The same actual unitary instruction in permuted entry coordinates

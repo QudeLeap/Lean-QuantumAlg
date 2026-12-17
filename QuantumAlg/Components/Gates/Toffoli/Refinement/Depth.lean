@@ -7,11 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.Toffoli.Refinement
-import all QuantumAlg.Components.Gates.Toffoli.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement.Depth
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Core.Base.Depth.Expr
 
 /-!
 # Actual dependency depth after Toffoli expansion

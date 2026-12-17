@@ -160,17 +160,17 @@ lemma opNorm_mul_unitaryGroup {U : HilbertOperator R} (A : HilbertOperator R)
 /-- A unitary operator has operator norm one. -/
 lemma opNorm_unitary [Nonempty R.Index] (U : UnitaryOperator R) :
     opNorm (U : HilbertOperator R) = 1 :=
-  opNorm_of_mem_unitaryGroup U.2
+  opNorm_of_mem_unitaryGroup U.property
 
 /-- Left multiplication by a unitary operator preserves the operator norm. -/
 lemma opNorm_unitary_mul_left (U : UnitaryOperator R) (A : HilbertOperator R) :
     opNorm ((U : HilbertOperator R) * A) = opNorm A :=
-  opNorm_unitaryGroup_mul A U.2
+  opNorm_unitaryGroup_mul A U.property
 
 /-- Right multiplication by a unitary operator preserves the operator norm. -/
 lemma opNorm_unitary_mul_right (A : HilbertOperator R) (U : UnitaryOperator R) :
     opNorm (A * (U : HilbertOperator R)) = opNorm A :=
-  opNorm_mul_unitaryGroup A U.2
+  opNorm_mul_unitaryGroup A U.property
 
 /-- The distance between two unitaries is at most two. -/
 lemma opNorm_unitary_sub_unitary_le [Nonempty R.Index] (U V : UnitaryOperator R) :
@@ -202,7 +202,7 @@ lemma opNorm_unitary_mul_sub_mul_le (U₁ U₂ V₁ V₂ : UnitaryOperator R) :
       opNorm ((U₁ : HilbertOperator R) - (V₁ : HilbertOperator R)) +
         opNorm ((U₂ : HilbertOperator R) - (V₂ : HilbertOperator R)) :=
   opNorm_mul_sub_mul_le (A₁ := (U₁ : HilbertOperator R)) (A₂ := (U₂ : HilbertOperator R))
-    (B₁ := (V₁ : HilbertOperator R)) (B₂ := (V₂ : HilbertOperator R)) U₂.2 V₁.2
+    (B₁ := (V₁ : HilbertOperator R)) (B₂ := (V₂ : HilbertOperator R)) U₂.property V₁.property
 
 /-- Repeated telescoping: `‖U^n - V^n‖ ≤ n * ‖U - V‖` for unitaries. -/
 lemma opNorm_pow_sub_pow_le {U V : HilbertOperator R}

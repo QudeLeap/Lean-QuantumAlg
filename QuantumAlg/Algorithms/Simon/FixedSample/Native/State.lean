@@ -13,7 +13,6 @@ import all QuantumAlg.Core.Execution.Prepared.LayoutAgreement
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 import all QuantumAlg.Core.Execution.Basis.Seeded.Observation
 import all QuantumAlg.Core.Execution.Measurement.Cells.Observation
-import all QuantumAlg.Core.Execution.State.History
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Observation
 
@@ -68,6 +67,7 @@ lemma nativeSimon_member_matrix_entry {ctx : RuntimeCtx .quantum} (n : Nat)
       ((SimonsProblem.layout n).basisEquiv.symm ((SimonsProblem.layout n).basisEquiv _))
       ((SimonsProblem.layout n).basisEquiv.symm ((SimonsProblem.layout n).basisEquiv _))
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
+  rfl
 
 /-- The actual seed produces exactly the original normalized Born vector. -/
 lemma nativeSimon_member_zero_amplitude {ctx : RuntimeCtx .quantum} (n : Nat)

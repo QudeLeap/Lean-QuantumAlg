@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Matrix.Values
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Paths.Actual
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
 
 /-!
 # Complete bank coordinates on the actual original physical wires

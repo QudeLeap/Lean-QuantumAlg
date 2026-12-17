@@ -7,11 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Frame
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout.Readout
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages.Second
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages.First
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Arithmetic
 
 /-!
 # Actual canonical target, clean flag and helper promises at every MAC row

@@ -9,16 +9,12 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Paid
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Components.Gates.ClassicalMask.Paid
-import all QuantumAlg.Components.Gates.ClassicalMask.Input
-import all QuantumAlg.Components.Gates.ClassicalMask.Input.Copy
 import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Path
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Space
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induction
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Classical time and live storage of copied-bit corrections

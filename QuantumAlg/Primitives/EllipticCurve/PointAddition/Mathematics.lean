@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: QudeLeap Team
 -/
 
-
 module
 
 public import QuantumAlg.Util.EllipticCurve
 import all QuantumAlg.Util.EllipticCurve
-import Mathlib.Algebra.Field.ZMod
 
 /-!
 # Independent affine point-addition mathematics

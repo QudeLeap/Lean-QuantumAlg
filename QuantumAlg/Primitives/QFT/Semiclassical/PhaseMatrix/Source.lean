@@ -10,13 +10,9 @@ public import QuantumAlg.Primitives.QFT.Semiclassical.PhaseMatrix
 public import QuantumAlg.Primitives.QFT.Mathematics
 public import QuantumAlg.Util.FinPow.BinaryBasis
 import all QuantumAlg.Primitives.QFT.Semiclassical.PhaseMatrix
-import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
 import all QuantumAlg.Primitives.QFT.Mathematics.PhaseFactors
-import all QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Util.FinPow.BitReverse
 import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.Complex
-import Mathlib.Tactic.FinCases
 
 /-!
 # Native feedback phases in the source Fourier coordinates

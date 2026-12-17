@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Classical.Retained.Cells
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Execution.Classical.Retained.Cells
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-! # Static size of a heterogeneous retained bank -/
 

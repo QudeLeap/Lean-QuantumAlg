@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.State
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Subgroup
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
 
 /-!
 # The represented subgroup retains the original ambient oracle meaning

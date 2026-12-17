@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement.Subtraction
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Parallel
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 
 /-!

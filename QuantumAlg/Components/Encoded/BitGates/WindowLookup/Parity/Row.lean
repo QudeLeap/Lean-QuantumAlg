@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Semantics
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.ParityVector
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Phase.Word
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Paid row parity followed by its actual stored-mask phase

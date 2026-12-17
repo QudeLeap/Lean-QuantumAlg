@@ -12,8 +12,6 @@ public import QuantumAlg.Core.Base.Gate.Placement.Construction
 import all QuantumAlg.Core.Base.Gate.Placement.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.Event
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Default native gates at physical positions

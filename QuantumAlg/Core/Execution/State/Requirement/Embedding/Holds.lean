@@ -12,8 +12,6 @@ import all QuantumAlg.Core.Execution.State.Promise.Reindex
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Marginal
 import all QuantumAlg.Core.Execution.Input.Oracle.Embedding.Caller
 import all QuantumAlg.Core.Execution.Input.Oracle.Projection
-import all QuantumAlg.Core.Execution.State.Marginal.Reference
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete transport of independently specified state promises

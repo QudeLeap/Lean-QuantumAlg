@@ -9,10 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.JordanWigner.Hopping
 import all QuantumAlg.Components.Pauli.JordanWigner.Hopping
-import all QuantumAlg.Components.Pauli.JordanWigner.Ladders
-import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Core.Base.Hamiltonian
-import Mathlib.Tactic
 
 /-!
 # Number-conserving bilinear algebra

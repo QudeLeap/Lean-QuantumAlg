@@ -8,19 +8,9 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Driver
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Driver.Small
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Empty
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Size.Verification
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Size.Terminal
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.VerificationFrame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Index
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Sequence
 import all QuantumAlg.Core.Execution.Restart.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Execution.Classical.Retained.Size
-import all QuantumAlg.Core.Execution.Measurement.Size
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder.Size
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Output.Transfer.Resources
 
 /-! # Common syntax accounting for both checked layouts -/

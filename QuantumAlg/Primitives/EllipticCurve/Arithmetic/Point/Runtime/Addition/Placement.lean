@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Controlled
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
-import all QuantumAlg.Primitives.MAU.ModularAddition.RuntimeModulus.Controlled
 
 /-!
 # Actual padded modular-addition coordinates on the complete runtime bank

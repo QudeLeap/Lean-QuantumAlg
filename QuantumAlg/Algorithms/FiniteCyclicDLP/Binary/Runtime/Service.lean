@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Parallel
-import all QuantumAlg.Core.Execution.Classical.Composition
-import all QuantumAlg.Core.Execution.Context.Embedding.Unitary
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Time
 
 /-! # Keep the ambient group service live during a service-free quantum stage -/

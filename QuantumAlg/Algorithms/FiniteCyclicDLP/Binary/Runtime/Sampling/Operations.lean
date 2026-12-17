@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Accounting.Operations
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling
-import all QuantumAlg.Core.Base.Depth.WeightedCost
 import all QuantumAlg.Components.Classical.ConstantWord.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
 

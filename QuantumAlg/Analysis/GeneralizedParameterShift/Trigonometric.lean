@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Util.DirichletKernel
 import all QuantumAlg.Util.DirichletKernel
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic
 
 /-!
 # The generalized parameter-shift rule

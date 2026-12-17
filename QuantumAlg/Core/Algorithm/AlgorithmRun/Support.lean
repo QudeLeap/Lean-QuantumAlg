@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Effect
 import all QuantumAlg.Core.Execution.Circuit.Support
-import all QuantumAlg.Core.Base.Gate.Effect.Support
 
 /-!
 # Actual algorithm event comparison on a coherent good input

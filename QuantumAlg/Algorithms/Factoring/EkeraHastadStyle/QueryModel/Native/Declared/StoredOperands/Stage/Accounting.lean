@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Paid
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
 
 /-!
 # Independent classical allowance for the paid original query operands

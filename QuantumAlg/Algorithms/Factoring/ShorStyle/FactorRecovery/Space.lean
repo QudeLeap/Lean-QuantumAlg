@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Construction
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Budget
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # All live scratch of the actual stored-sample factor tail

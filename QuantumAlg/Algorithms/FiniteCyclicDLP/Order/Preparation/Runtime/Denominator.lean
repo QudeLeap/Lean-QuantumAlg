@@ -6,9 +6,8 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation
 import Mathlib.Data.Nat.Bitwise
 
 /-! # Integer operands of the existing range preparation

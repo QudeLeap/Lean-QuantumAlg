@@ -8,10 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Readout
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Readout
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Store.Blocks
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Matrix.Original
 import all QuantumAlg.Core.Execution.Measured.StoreUnitary
 

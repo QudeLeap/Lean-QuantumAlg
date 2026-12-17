@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.Context.Embedding.Cells
 import all QuantumAlg.Core.Execution.Context.Embedding.Framing
 import all QuantumAlg.Core.Execution.Context.Embedding.Permutation
 import all QuantumAlg.Core.Execution.Measurement.Cells.State
-import all QuantumAlg.Core.Execution.Circuit.History
 
 /-!
 # Full native state execution with arbitrary resident cell values
@@ -108,8 +107,10 @@ lemma embedMeasurementCells_execute {model : ExecutionModel}
         (fun record : measurementCellsHistory ctx dimension count ×
           (Store (measurementCellFrame ctx dimension count) × H) =>
           ((record.1, record.2.1), record.2.2))]
-      repeat' erw [State.mapHistory_comp]
-      rfl
+      refine (State.mapHistory_comp _ _ _).trans ?_
+      refine (State.mapHistory_comp _ _ _).trans ?_
+      symm
+      exact State.mapHistory_comp _ _ _
 
 end
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Finish.Column.Blocks
-import all QuantumAlg.Core.Execution.State.Blocks
 
 /-! # Deterministic record changes and exact source equality for the existing kernel shape -/
 

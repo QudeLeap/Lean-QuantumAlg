@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Add
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Exact actual raw field-addition semantics

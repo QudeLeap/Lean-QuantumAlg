@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Circuit
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 import all QuantumAlg.Core.Execution.Quantum.Query.Word
 import all QuantumAlg.Core.Execution.Quantum.Query.Word.Instruction
 import all QuantumAlg.Core.Execution.Quantum.Query.Word.Placement

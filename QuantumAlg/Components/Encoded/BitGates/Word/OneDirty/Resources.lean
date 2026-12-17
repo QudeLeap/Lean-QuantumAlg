@@ -7,14 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.MultiControl
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Conjunction
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.SubLayouts
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Word.Dirty.ZeroTest
-import all QuantumAlg.Components.Encoded.BitGates.Word.Dirty.Conjunction.Program
-import all QuantumAlg.Components.Encoded.BitGates.Word.ZeroTest
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import Mathlib.Data.List.Basic
 
 /-!
 # Exact elementary resources of the one-dirty conjunction

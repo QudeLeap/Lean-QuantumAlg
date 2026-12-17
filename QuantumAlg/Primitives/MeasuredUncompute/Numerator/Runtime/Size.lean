@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Runtime.Frame
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-! # Stored syntax of the measured numerator runtime placement -/
 

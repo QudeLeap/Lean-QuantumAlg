@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Channel
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Channel
-import all QuantumAlg.Algorithms.Teleportation.Channel
-import all QuantumAlg.Algorithms.Teleportation.Mathematics
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!

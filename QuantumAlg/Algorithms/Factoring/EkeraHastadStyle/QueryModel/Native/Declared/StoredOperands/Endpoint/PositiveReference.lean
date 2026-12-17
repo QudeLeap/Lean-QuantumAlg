@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.PositiveReference.Tail
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.First.Moment
-import all QuantumAlg.Core.Execution.Borrowed.First
 
 /-! # Joint reference observation of the actual positive completed schedule -/
 

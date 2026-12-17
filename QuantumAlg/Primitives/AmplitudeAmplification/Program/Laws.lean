@@ -9,15 +9,7 @@ module
 import all QuantumAlg.Primitives.AmplitudeAmplification.Program
 import all QuantumAlg.Primitives.AmplitudeAmplification.Model
 import all QuantumAlg.Primitives.AmplitudeAmplification.Construction
-import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Powers
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification.Circuit
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact action of the actual elementary amplification program

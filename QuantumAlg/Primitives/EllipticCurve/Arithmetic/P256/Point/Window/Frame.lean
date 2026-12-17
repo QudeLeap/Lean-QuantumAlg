@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Point.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Point.Native.Basis
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!
 # Original point bank with its fifteen retained window address systems

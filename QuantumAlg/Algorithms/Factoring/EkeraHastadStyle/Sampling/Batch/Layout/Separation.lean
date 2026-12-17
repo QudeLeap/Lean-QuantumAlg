@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Layout
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # The actual first-batch measurement cells are separate from sampled data

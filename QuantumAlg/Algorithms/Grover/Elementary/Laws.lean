@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Grover.Elementary.Matrix
 import all QuantumAlg.Algorithms.Grover.Construction
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact original Grover state from native execution

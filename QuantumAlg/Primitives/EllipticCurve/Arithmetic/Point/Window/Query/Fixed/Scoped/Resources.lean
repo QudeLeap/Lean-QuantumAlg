@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fix
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Gates
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Classical
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Insertion.ClassicalWeight
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Space
 
 /-! # Account for the literal query scopes and the original arithmetic placement -/
 

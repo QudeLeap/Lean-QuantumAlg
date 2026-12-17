@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.PreparedFrame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Copy
-import all QuantumAlg.Core.Execution.State.Preservation
-import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Reference.Unitary
 import all QuantumAlg.Core.Execution.Prepared.BasisSupport
 
 /-!
@@ -59,8 +56,8 @@ private lemma physicalIndex_injective (width : Nat) :
 
 /-- Exactly the original input and actual XOR target, with no caller-supplied EEA workspace. -/
 def inputQubitLayout (width : Nat) : QubitLayout (width + width) where
-  physical_idx index := physicalIndex width index.val
-  physical_idx_injective := physicalIndex_injective width
+  physicalIdx index := physicalIndex width index.val
+  physicalIdxInjective := physicalIndex_injective width
 
 /-- Each supplied input and target system is explicitly dimension two. -/
 def inputLayout (width : Nat) : QuantumLayout (width + width) :=

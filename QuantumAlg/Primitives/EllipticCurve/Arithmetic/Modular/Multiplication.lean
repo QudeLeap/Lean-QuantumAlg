@@ -27,7 +27,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : VariableModularMul.FittedModulus wordWidth]
 
 local instance modulusNeZero : NeZero params.modulus.val :=
   ⟨Nat.ne_of_gt params.modulusPos⟩

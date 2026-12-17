@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.NativePaths.Prefix
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.PreparationEvents
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.OperationSupport
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Query
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Native.WireEvents
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.WireEvents
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Product.Placement
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Product
 
 /-!
 # Native control on the complete measured arithmetic frame

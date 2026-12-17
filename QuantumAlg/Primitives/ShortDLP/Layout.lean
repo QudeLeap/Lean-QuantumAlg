@@ -8,7 +8,6 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Util.ResidueEncoding
 
 /-!
 # Short-DLP source register layout

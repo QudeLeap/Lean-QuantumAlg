@@ -8,10 +8,7 @@ module
 
 public import QuantumAlg.Core.Base.Gate.Placement
 import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Gate.Model
 public import QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
 
 /-!
 # Permutation semantics of a placed native gate

@@ -10,11 +10,8 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.MeasuredSuffix
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Selected
-import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Born.Weights
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Packed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Packed.Frame
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
 
 /-! # Original state-weighted outcome law of the actual literal chronological round -/
 

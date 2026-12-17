@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Random.Kernel
 public import QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Stochastic kernels through classical history maps

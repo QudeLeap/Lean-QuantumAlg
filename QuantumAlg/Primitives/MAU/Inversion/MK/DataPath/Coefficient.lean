@@ -241,7 +241,7 @@ lemma coefficientAddRIntoS_carryStage_get_workCarry_natAddCarry
           x.1.1.rCoeff.val x.1.1.sCoeff.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -841,7 +841,7 @@ lemma coefficientAddSIntoR_carryStage_get_workCarry_natAddCarry
           x.1.1.sCoeff.val x.1.1.rCoeff.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -2602,7 +2602,7 @@ lemma coeffWorkAddVIntoU_carryStage_get_workCarry_natAddCarry
           x.1.1.v.val x.1.1.u.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -3950,7 +3950,7 @@ lemma coeffWorkAddUIntoV_carryStage_get_workCarry_natAddCarry
           x.1.1.u.val x.1.1.v.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -7921,7 +7921,7 @@ private lemma coefficientAdd_carryStage_get_workCarry_natAddCarry
         Nat.BinaryArithmetic.natAddCarry left.val right.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -9110,7 +9110,7 @@ private lemma sourceAdd_carryStage_get_workCarry_natAddCarry
           left.val right.val (workBit.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro workBit hworkBit
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence

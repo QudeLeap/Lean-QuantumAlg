@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Scan
 import all QuantumAlg.Components.Classical.ConstantWord.Circuit
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import Init.Data.Nat.Bitwise.Lemmas
 import Mathlib.Data.Nat.BitIndices
 import Mathlib.Order.Monotone.Basic

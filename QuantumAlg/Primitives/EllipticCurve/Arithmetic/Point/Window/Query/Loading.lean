@@ -7,25 +7,12 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Parameters
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Unlookup
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Selector
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Ports
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame.Field
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Seeded
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Pool
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Graph
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Address
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.SelectedAction
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # The actual field-width lookup on the complete seeded window

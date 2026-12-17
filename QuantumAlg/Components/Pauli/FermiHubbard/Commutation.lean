@@ -9,14 +9,8 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
 import all QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
-import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
 import all QuantumAlg.Components.Pauli.JordanWigner.Bilinears
 import all QuantumAlg.Components.Pauli.JordanWigner.Commutation
-import all QuantumAlg.Components.Pauli.JordanWigner.Hopping
-import all QuantumAlg.Util.Lattice.SquareTorus.Coordinates
-import all QuantumAlg.Core.Base.Hamiltonian
-import Mathlib.Tactic
 
 /-!
 # Exact commutation within the plaquette decomposition

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow
 import Mathlib.Data.Fin.Rev
 
 /-!

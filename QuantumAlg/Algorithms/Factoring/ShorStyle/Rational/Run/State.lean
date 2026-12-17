@@ -9,11 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.Reference
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.Seed
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.State
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.Reference
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
-import all QuantumAlg.Core.Execution.State.Readout
-import all QuantumAlg.Core.Execution.Reference.Support
-import all QuantumAlg.Core.Execution.SelectionAll.Reference
 
 /-! # The actual Shor rational result retains the original zero bank and reference -/
 

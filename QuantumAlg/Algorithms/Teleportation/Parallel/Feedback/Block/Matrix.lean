@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Cells
 import all QuantumAlg.Algorithms.Teleportation.Mathematics
 import all QuantumAlg.Components.Gates.SingleQubit.Support
 import all QuantumAlg.Components.Gates.SingleQubit.Last.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Complete complex correction matrices on each original supplied triple

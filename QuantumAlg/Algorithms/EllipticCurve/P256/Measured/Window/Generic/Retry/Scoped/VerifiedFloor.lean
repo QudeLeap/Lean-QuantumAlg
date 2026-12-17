@@ -11,8 +11,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Prob
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Probability.Offset
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 
-import Mathlib.Tactic.NormNum
-
 /-! # The general sparse success law at the P-256 order and width -/
 
 namespace QuantumAlg.EllipticCurve.P256.Measured.Window

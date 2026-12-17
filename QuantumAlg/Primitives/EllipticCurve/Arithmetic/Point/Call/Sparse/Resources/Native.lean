@@ -9,7 +9,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Resources.Q
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Resources.Precise
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Clean.Resources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Sparse.Selected.Resources
 
 /-! # Actual fixed Sparse Call native coordinates and scheduled time on the complete bank -/
 

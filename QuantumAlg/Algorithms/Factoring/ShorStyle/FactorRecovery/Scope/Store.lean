@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Actual complete factor-tail workspace entry and release

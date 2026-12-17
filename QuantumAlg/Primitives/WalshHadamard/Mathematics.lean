@@ -10,11 +10,6 @@ public import QuantumAlg.Primitives.WalshHadamard.Uniform
 public import QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Primitives.WalshHadamard.Uniform
 import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.State.Normalized
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates.Operator
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Fintype.Fin

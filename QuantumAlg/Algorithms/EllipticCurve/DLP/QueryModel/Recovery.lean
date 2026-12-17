@@ -7,17 +7,13 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Resources.Modulus
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Resources.Modulus
 public import QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling
 public import QuantumAlg.Util.Classical.EllipticCurve.Spec
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Runtime.Context.Input
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Runtime.Context.Points
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout.Curve
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
 import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs
-import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Core.Algorithm.Borrowed
 
 /-!

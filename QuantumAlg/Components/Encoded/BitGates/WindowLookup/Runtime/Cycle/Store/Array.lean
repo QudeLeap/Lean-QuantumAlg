@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Store
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete arrays through a measured query record

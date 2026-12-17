@@ -8,12 +8,6 @@ module
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.PortProgram
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.Preparation
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Word.Unloading
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 
 /-! # Arithmetic seed load count on the actual allocated complement -/
 

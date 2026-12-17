@@ -8,7 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
 public import QuantumAlg.Components.Encoded.StateEmbedding
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
 import all QuantumAlg.Components.Encoded.StateEmbedding
 

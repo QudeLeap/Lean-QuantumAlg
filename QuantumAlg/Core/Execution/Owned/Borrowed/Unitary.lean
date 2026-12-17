@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Coordinates
 import all QuantumAlg.Core.Execution.Borrowed.Unitary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Owned-word action with exact borrowed identity

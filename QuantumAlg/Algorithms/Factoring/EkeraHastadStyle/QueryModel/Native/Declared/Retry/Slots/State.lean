@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Retry.Slots
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual declared EH selector allocation

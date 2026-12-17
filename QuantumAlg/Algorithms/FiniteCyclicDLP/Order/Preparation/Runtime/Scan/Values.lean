@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Scan.Record
-import all QuantumAlg.Core.Execution.Store.Read
-import Mathlib.Data.Nat.Bitwise
 
 /-! # Exact paid suffix values on the original order word
 A later destination cannot overwrite a different suffix. Every full stored

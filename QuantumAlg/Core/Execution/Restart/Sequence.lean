@@ -11,9 +11,7 @@ public import QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Observe.Grouping
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Cleanup after an actual preceding section

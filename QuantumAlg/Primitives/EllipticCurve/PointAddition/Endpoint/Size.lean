@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Execution
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Construction
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.ExceptionalCleanup
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Static size of the native controlled point-addition endpoint -/
@@ -21,7 +18,7 @@ namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAdd
 
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 open GenericPointAddition.ExceptionalCleanup
 

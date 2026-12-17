@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Output.NativeWord
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Output.Values
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.NativeWord
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Semantics
 
 /-!
 # Exact matrices of the real output correction and its fresh reverse

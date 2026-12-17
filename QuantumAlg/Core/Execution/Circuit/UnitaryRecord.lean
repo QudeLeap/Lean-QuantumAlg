@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Complete execution with a fixed actual record and unitary

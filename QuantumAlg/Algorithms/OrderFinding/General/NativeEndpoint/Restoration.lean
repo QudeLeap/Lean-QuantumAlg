@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
-import all QuantumAlg.Core.Execution.Circuit.Restoration
 
 /-!
 # Full borrowed-base restoration across source sampling and recovery

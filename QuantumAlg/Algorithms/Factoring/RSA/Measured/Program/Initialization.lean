@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Members.Admission
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Observation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Seed
-import all QuantumAlg.Core.Execution.Reference.Admission
 
 /-!
 # Actual first source and preparation establish the complete first-batch conditions
@@ -24,7 +22,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured

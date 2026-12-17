@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native
 import all QuantumAlg.Core.Execution.FiniteReadout
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
-import all QuantumAlg.Core.Execution.Measurement.Readout
 
 /-!
 # Actual complete first-register writes of the fixed Simon sampler

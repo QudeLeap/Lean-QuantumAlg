@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Tail.Records
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Records
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Availability
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Availability.Words
 
 /-!
 # Exact actual physical record family of the two measured modular additions

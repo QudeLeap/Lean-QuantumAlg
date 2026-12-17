@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Gate.BasisAction
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Coherent
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Path
 
 /-!
 # Common coherent coefficient for every actual query measurement record

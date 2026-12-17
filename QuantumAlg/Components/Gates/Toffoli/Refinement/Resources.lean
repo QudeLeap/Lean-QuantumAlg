@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Gates.Toffoli.Refinement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Components.Gates.Toffoli.Resources
 import Mathlib.Data.Multiset.Bind
 
 /-!

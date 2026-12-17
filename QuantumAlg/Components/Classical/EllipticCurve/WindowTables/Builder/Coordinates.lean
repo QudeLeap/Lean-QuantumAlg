@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Layer.Correctness
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 
 /-!
 # Actual canonical group coordinates of every positive table address

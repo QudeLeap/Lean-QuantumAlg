@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages.Offsets
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Arithmetic
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Frame
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Comparison.Readout
 
 /-!
 # Actual first comparison, measured addition and paid middle flag values

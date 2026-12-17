@@ -11,12 +11,8 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Execution
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Space
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Space.Literal
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Events.Counts
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.EventSyntax
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.StaticSize
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Solves
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Space
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Geometry
 
 /-! # Finite-cyclic discrete logarithms with borrowed operands and one reusable binary bank -/
 

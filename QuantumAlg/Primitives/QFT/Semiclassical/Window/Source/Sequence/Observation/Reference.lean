@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Sequence.Observ
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Sequence.Prepared.Observation
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Sequence.Uniform.Step
 import all QuantumAlg.Core.Execution.State.Marginal.Reference
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # The same classical event while observing away a mathematical reference

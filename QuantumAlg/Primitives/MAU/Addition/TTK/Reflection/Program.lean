@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Correctness
 import all QuantumAlg.Components.Encoded.BitGates.Word.Complement
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Actual fixed-constant reflection using the existing two operand words

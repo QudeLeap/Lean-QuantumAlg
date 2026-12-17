@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Exposure.Coordinates
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Preparation.Coordinates
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Semantics
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Preparation
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Induction
 
 /-! # The actual stored-order finite-cyclic decoder's native coordinates -/
 

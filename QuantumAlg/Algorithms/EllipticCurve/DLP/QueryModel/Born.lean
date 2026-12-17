@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Initialization
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Semantics
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
 
 /-!

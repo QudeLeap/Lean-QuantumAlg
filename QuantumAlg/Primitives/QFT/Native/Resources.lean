@@ -10,7 +10,6 @@ public import QuantumAlg.Primitives.QFT.Native
 import all QuantumAlg.Primitives.QFT.Native
 import all QuantumAlg.Primitives.QFT.Lowering.Resources
 import all QuantumAlg.Primitives.QFT.Source.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-! # Exact standard-model counts of the lowered canonical QFT -/
 

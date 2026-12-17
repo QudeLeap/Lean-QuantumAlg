@@ -10,21 +10,8 @@ import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Storage
 import all QuantumAlg.Algorithms.QPE.Execution
 import all QuantumAlg.Algorithms.QPE.Execution.Laws
-import all QuantumAlg.Algorithms.QPE.Preparation
-import all QuantumAlg.Algorithms.QPE.Specification
-import all QuantumAlg.Algorithms.QPE.Construction
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Pure
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
-import all QuantumAlg.Core.Execution.Measurement.Selection
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.General
-import all QuantumAlg.Core.Execution.Reference.Unitary
-import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Components.Classical.Model.BitWord.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!
 # Exact restoration of the supplied QPE eigenstate and its reference

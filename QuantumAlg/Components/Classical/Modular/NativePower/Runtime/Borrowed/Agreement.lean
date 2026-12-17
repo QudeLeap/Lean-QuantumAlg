@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Borrowed.Execution
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Agreement
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # Exact store agreement with the established modular-power implementation -/
 

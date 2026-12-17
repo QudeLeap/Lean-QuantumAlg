@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.SingleQubit.Entries
 import all QuantumAlg.Components.Gates.SingleQubit.Entries
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 
 /-!
 # Native one-qubit support at arbitrary physical positions

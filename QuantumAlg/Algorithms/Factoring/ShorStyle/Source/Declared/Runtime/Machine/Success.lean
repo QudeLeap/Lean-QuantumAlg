@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Distribution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Recovery
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
 
 /-!
 # The original finite retry floor for the genuine declared Shor machine

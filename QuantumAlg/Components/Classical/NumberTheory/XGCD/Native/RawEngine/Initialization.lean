@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.Loop.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!+# Actual initialization followed by the original extended-Euclidean loop
 

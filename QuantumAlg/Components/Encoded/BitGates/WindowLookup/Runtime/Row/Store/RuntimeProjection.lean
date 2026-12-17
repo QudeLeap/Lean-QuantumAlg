@@ -11,8 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Values
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Semantics
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Execution
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Store
 
 /-! # Store projection of the actual runtime row record -/
 

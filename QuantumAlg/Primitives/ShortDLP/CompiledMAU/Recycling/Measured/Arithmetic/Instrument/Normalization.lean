@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic.Coherent
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Records
-import all QuantumAlg.Components.Kets
 
 /-!
 # Sum of the common weights over the actual chronological arithmetic records

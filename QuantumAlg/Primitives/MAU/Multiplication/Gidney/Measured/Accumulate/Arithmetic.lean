@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Invariant
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Constants
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate
-import Mathlib.Data.ZMod.Basic
 
 /-!
 # Binary-weight arithmetic of the actual forward and explicit inverse MAC

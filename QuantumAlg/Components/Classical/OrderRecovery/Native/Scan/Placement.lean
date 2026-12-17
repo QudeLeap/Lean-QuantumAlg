@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Scan
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # One actual lexical division pair per active recovery visit

@@ -10,14 +10,7 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Ini
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Cleanup
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite.Packing
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Cleanup
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Geometry
 import all QuantumAlg.Core.Algorithm.Identity
-import all QuantumAlg.Core.Execution.Classical.Predicate
-import all QuantumAlg.Core.Execution.Restart
-import all QuantumAlg.Core.Execution.Input.Successor
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Circuit.Reassociation
 
 /-!
 # Every positive actual Shor run has complete first and reused quantum cycles

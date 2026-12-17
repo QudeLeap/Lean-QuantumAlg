@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime.Action
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Branch.Action
 import all QuantumAlg.Primitives.MeasuredUncompute.Product.Placement
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!
 # Complete frame labels in the actual numerator runtime basis

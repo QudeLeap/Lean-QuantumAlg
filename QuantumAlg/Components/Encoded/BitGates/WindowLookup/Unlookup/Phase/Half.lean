@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Circuit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Operator
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Observation
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Phase.Address
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
 
 /-!
 # Actual paid high-address half traversal

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Source
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 
 /-!
 # Exact records and operators for the existing whole-program source and pure core stages

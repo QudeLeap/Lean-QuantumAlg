@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Guard.Signed
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Guard.Low
-import all QuantumAlg.Components.Encoded.BitGates.Dirty.Predicate
 
 /-!
 # The four actual original-field arithmetic phase predicates

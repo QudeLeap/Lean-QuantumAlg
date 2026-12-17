@@ -10,12 +10,7 @@ public import QuantumAlg.Core.Algorithm.Unitary.Owned.Size
 public import QuantumAlg.Primitives.Trotter.Hubbard.Simulation
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Primitives.Trotter.Hubbard.Simulation
-import all QuantumAlg.Primitives.Trotter.Hubbard.Blocks
 import all QuantumAlg.Primitives.Trotter.Circuit.Size
-import all QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
-import all QuantumAlg.Components.Pauli.FermiHubbard.Onsite
-import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.Sum.Family
 
 /-!
 # Static size of the original Hubbard block construction

@@ -10,11 +10,8 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Soundness.Verifier
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Soundness.Pack
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
-import all QuantumAlg.Util.PMF
 import all QuantumAlg.Util.Real.Geometric
 import all QuantumAlg.Util.Real.CapacityCalibration
-
-import Mathlib.Tactic.NormNum
 
 /-! # A single scalar-solving event and calibrated retry count -/
 

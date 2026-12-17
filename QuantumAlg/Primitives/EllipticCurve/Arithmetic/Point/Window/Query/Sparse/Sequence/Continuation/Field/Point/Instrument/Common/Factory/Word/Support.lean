@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Word
-import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-!
 # Whole density evolution from the actual supported Hadamard columns

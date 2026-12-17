@@ -14,9 +14,6 @@ import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.SingleQubit.Singleton
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Native reflection-convention QSP words

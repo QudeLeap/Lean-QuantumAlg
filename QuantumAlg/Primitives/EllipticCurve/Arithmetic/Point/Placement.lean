@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
 import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 import Mathlib.Data.Sum.Basic
 

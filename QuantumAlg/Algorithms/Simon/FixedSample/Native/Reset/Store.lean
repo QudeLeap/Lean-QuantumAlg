@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Matrix
 import all QuantumAlg.Core.Execution.Measurement.Cells.Borrowed
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Reused raw cells and the complete untouched Simon store

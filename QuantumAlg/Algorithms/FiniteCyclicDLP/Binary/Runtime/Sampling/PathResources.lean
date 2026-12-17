@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.RetainedCount
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Resources
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Native resources bound each actual supported child path of paid sampling -/
 

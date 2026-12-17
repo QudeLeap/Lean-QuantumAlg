@@ -7,7 +7,6 @@ module
 
 import all QuantumAlg.Util.EllipticCurve.DLP
 import all QuantumAlg.Primitives.EllipticCurve.FullRange.Average.Calibration
-import all QuantumAlg.Util.EllipticCurve.FullRange.SampledOffset
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Source

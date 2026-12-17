@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Samples
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Operator
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
 

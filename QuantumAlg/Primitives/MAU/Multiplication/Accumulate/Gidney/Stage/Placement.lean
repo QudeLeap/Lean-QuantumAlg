@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SourceLayout
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Physical placement of the borrowed-bit accumulation stage

@@ -8,13 +8,7 @@ module
 
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Distribution
 import all QuantumAlg.Algorithms.DeutschJozsa.Construction
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
 import all QuantumAlg.Algorithms.DeutschJozsa.Specification
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Primitives.WalshHadamard
 
 /-!
 # Exact decision probability of the native execution

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Util.EllipticCurve.FullRange.Branch
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Primitives.QFT.Mathematics
-import all QuantumAlg.Util.FinPow
 
 /-! # Paired inverse Fourier coefficients on complete exponent registers -/
 

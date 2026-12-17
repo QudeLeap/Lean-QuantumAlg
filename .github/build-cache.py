@@ -30,6 +30,7 @@ CONFIG_FILES = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
 LIB_SUFFIXES = ("olean", "ilean", "olean.server", "olean.private", "ir.sig", "ir", "trace")
 IR_SUFFIXES = ("c", "bc")
 CI_FORMAT = "quantumalg.owner-cache/v2"
+CI_PARTS = ("base", "factoring", "curve", "query")
 
 
 class CacheError(ValueError):
@@ -158,7 +159,7 @@ def check_regular_file(path: Path, allowed_roots: list[Path]) -> None:
 
 def require_outputs(build_dir: Path, sources: list[str], *, allowed_roots=None,
                     include_hashes=False) -> set[str]:
-    """Lake 4.33 module outputs include split olean/IR and generated C files."""
+    """Read each Lake trace and require its split module and code generation outputs."""
     allowed_roots = allowed_roots or [build_dir.resolve()]
     members = set()
     for name in sources:
@@ -284,10 +285,12 @@ def pack(root: Path, output: Path, repository: str, run_id: str, *, runner=subpr
         raise CacheError("cache output already exists; refusing to overwrite it")
     with tempfile.TemporaryDirectory(prefix="quantumalg-cache-pack-") as directory:
         temporary = Path(directory)
-        stage = temporary / "build"
-        members = stage_outputs(root, sources, stage)
         archive = temporary / ARCHIVE_NAME
-        write_archive(stage, members, archive)
+        # Release the unpacked staging copy before materializing the fresh restore.
+        with tempfile.TemporaryDirectory(dir=temporary) as staging:
+            stage = Path(staging)
+            members = stage_outputs(root, sources, stage)
+            write_archive(stage, members, archive)
         restore_check(root, archive, sources, runner=runner)
         if source_identity(root, runner=runner) != (identity, sources):
             raise CacheError("source identity changed while preparing the cache")
@@ -321,6 +324,110 @@ def ci_key(root: Path, *, runner=subprocess.run) -> dict:
     return {name: metadata[name] for name in ("key", "restore_prefix")}
 
 
+def part_of(name: str) -> str | None:
+    """Reserve aggregate roots and the final curve consumers for the full build."""
+    path = name + "."
+    if name in ("QuantumAlg", "QuantumAlg.Algorithms") or path.startswith(
+            "QuantumAlg.Algorithms.EllipticCurve."):
+        return None
+    if path.startswith("QuantumAlg.Primitives.EllipticCurve."):
+        if ".Point.Window.Query." in path:
+            return "query"
+        if ".Point.Window.Sampling." in path:
+            return None
+        return "curve"
+    if path.startswith(("QuantumAlg.Algorithms.Factoring.", "QuantumAlg.Primitives.MAU.",
+                        "QuantumAlg.Primitives.ShortDLP.")):
+        return "factoring"
+    return "base"
+
+
+def part_plan(root: Path, repository: str, run_id: str, attempt: str, *, runner) -> tuple:
+    validate_names(repository, run_id)
+    if not re.fullmatch(r"[1-9][0-9]*", attempt):
+        raise CacheError("attempt must be a positive GitHub Actions run attempt")
+    if (root / ".lake").is_symlink() or (root / ".lake/parts").is_symlink():
+        raise CacheError("linked staging directory")
+    current, sources = ci_identity(root, runner=runner)
+    groups = {name: [] for name in CI_PARTS}
+    for source, module in zip(sources, modules_of(sources)):
+        if (part := part_of(module)) is not None:
+            groups[part].append(source)
+    if not all(groups.values()):
+        raise CacheError("empty module group in cold build")
+    return {"format": "quantumalg.part/v1", "repository": repository,
+            "run_id": run_id, "attempt": attempt, "identity": current["identity"],
+            "compatible": current["compatible"]}, groups
+
+
+def part_manifest(identity: dict, part: str, sources: list[str], directory: Path,
+                  members: set[str] | list[str]) -> bytes:
+    hashes = {name: file_digest(directory / name) for name in members}
+    return canonical_json({**identity, "part": part, "sources": sources, "members": hashes}) + b"\n"
+
+
+def ci_part(root: Path, repository: str, run_id: str, attempt: str, part: str,
+            *, runner=subprocess.run) -> None:
+    """Compile the import closure, then stage only this group's traced outputs."""
+    identity, groups = part_plan(root, repository, run_id, attempt, runner=runner)
+    if part not in groups:
+        raise CacheError("unknown module group")
+    selected = groups[part]
+    print(f"Building {len(selected)} modules for {part} at {identity['identity']['source_sha']}.",
+          flush=True)
+    run(["lake", "build", "--wfail", *modules_of(selected)], root, runner=runner)
+    directory = root / ".lake/parts" / part
+    directory.mkdir(parents=True)
+    members = stage_outputs(root, selected, directory, include_hashes=True)
+    if part_plan(root, repository, run_id, attempt, runner=runner) != (identity, groups):
+        raise CacheError("source identity changed during the cold build")
+    (directory / "part.json").write_bytes(part_manifest(identity, part, selected, directory, members))
+
+
+def ci_assemble(root: Path, repository: str, run_id: str, attempt: str, *, runner=subprocess.run) -> None:
+    """Check all four inventories and their bytes before moving any product."""
+    identity, groups = part_plan(root, repository, run_id, attempt, runner=runner)
+    parts = root / ".lake/parts"
+    build_dir = root / ".lake/build"
+    if not parts.is_dir() or {p.name for p in parts.iterdir()} != set(groups):
+        raise CacheError("missing or unexpected module group")
+    destinations = {}
+    checked_dirs = set()
+    for part, sources in groups.items():
+        directory = parts / part
+        if directory.is_symlink() or not directory.is_dir():
+            raise CacheError(f"invalid module group directory: {part}")
+        files = set()
+        for path in directory.rglob("*"):
+            if path.is_symlink() or not (path.is_dir() or path.is_file()):
+                raise CacheError(f"linked or invalid module product: {path}")
+            if path.is_file():
+                files.add(path.relative_to(directory).as_posix())
+        required = require_outputs(directory, sources, include_hashes=True)
+        if files != required | {"part.json"}:
+            raise CacheError(f"unexpected or missing products in group: {part}")
+        # Recompute the canonical bytes. No path, owner, digest or JSON key from
+        # a restored manifest is trusted when deciding what to install.
+        expected = part_manifest(identity, part, sources, directory, required)
+        if (directory / "part.json").read_bytes() != expected:
+            raise CacheError(f"wrong attempt, identity or changed products in group: {part}")
+        for name in required:
+            target = build_dir / name
+            parent = target.parent
+            while parent != root and parent not in checked_dirs:
+                if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
+                    raise CacheError(f"invalid product destination: {parent}")
+                checked_dirs.add(parent)
+                parent = parent.parent
+            if target in destinations or target.is_symlink() or target.exists():
+                raise CacheError(f"duplicate module product: {name}")
+            destinations[target] = directory / name
+    for target, source in destinations.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(target)
+    print(f"Assembled {len(destinations)} products from {len(groups)} verified groups.", flush=True)
+
+
 def ci_stage(root: Path, directory: Path, *, runner=subprocess.run) -> dict:
     """Materialize complete current owner products after the workflow's build/lint."""
     metadata, sources = ci_identity(root, runner=runner)
@@ -344,22 +451,51 @@ def ci_stage(root: Path, directory: Path, *, runner=subprocess.run) -> dict:
     return metadata
 
 
+def compatible_inventory(current: dict, cached: dict) -> bool:
+    """Only commit and library inventory may differ in a compatible fallback."""
+    identity = cached.get("identity")
+    sources = cached.get("sources")
+    if not isinstance(identity, dict) or not isinstance(sources, list):
+        return False
+    sha, inventory = identity.get("source_sha"), identity.get("source_inventory_sha256")
+    if (not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha)
+            or not isinstance(inventory, str) or not re.fullmatch(r"[0-9a-f]{64}", inventory)):
+        return False
+    if (cached.get("key") != current["restore_prefix"] + inventory
+            or (cached["key"] == current["key"] and sources != current["sources"])
+            or identity != {**current["identity"], "source_sha": sha,
+                            "source_inventory_sha256": inventory, "module_count": len(sources)}):
+        return False
+    for name in sources:
+        if not isinstance(name, str) or not (name == "QuantumAlg.lean"
+                                             or name.startswith("QuantumAlg/") and name.endswith(".lean")):
+            return False
+        path = PurePosixPath(name)
+        if path.as_posix() != name or ".." in path.parts:
+            return False
+    return "QuantumAlg.lean" in sources and sorted(set(sources)) == sources
+
+
 def inspect_ci_cache(root: Path, directory: Path, *, runner=subprocess.run) -> tuple:
     """Check every staged owner product before applying or verifying the cache."""
     current, sources = ci_identity(root, runner=runner)
+    manifest = directory / "cache.json"
+    if directory.is_symlink() or manifest.is_symlink() or (directory / "build").is_symlink():
+        raise CacheError("linked CI cache manifest or directory")
     try:
-        cached = json.loads((directory / "cache.json").read_text())
+        raw = manifest.read_bytes()
+        cached = json.loads(raw)
         old_sources = cached["sources"]
         members = cached["members"]
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise CacheError("missing or malformed CI cache manifest") from error
-    if (cached.get("format") != CI_FORMAT or cached.get("compatible") != current["compatible"]
-            or not isinstance(old_sources, list) or not old_sources
-            or not all(isinstance(name, str) and (name == "QuantumAlg.lean"
-                       or (name.startswith("QuantumAlg/") and name.endswith(".lean")))
-                       and not PurePosixPath(name).is_absolute() and ".." not in PurePosixPath(name).parts
-                       for name in old_sources)
-            or len(set(old_sources)) != len(old_sources)
+    # The v2 writer emits canonical bytes. Reject ambiguous duplicate keys and
+    # require the advertised cache key to match the producing source inventory.
+    # A compatible fallback may legitimately come from another source commit.
+    if (raw != canonical_json(cached) + b"\n" or cached.get("format") != CI_FORMAT
+            or cached.get("compatible") != current["compatible"]
+            or cached.get("restore_prefix") != current["restore_prefix"]
+            or not compatible_inventory(current, cached)
             or not isinstance(members, dict)):
         raise CacheError("CI cache format, configuration or source inventory is incompatible")
     required = require_outputs(directory / "build", old_sources, include_hashes=True)
@@ -454,12 +590,17 @@ def ci_verify(root: Path, directory: Path, *, runner=subprocess.run) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "pack", "ci-key", "ci-stage", "ci-restore", "ci-verify"):
+    for name in ("build", "pack", "ci-key", "ci-part", "ci-assemble", "ci-stage", "ci-restore", "ci-verify"):
         command = commands.add_parser(name)
         command.add_argument("--root", type=Path, default=Path.cwd())
-        if name == "pack":
+        if name in ("pack", "ci-part", "ci-assemble"):
             command.add_argument("--repository", required=True)
             command.add_argument("--run-id", required=True)
+        if name in ("ci-part", "ci-assemble"):
+            command.add_argument("--attempt", required=True)
+        if name == "ci-part":
+            command.add_argument("--part", choices=CI_PARTS, required=True)
+        if name == "pack":
             command.add_argument("--output-dir", type=Path, required=True)
         if name in ("ci-stage", "ci-restore", "ci-verify"):
             command.add_argument("--directory", type=Path, required=True)
@@ -473,6 +614,10 @@ def main(argv=None) -> int:
         elif args.command == "ci-key":
             for name, value in ci_key(root).items():
                 print(f"{name}={value}")
+        elif args.command == "ci-part":
+            ci_part(root, args.repository, args.run_id, args.attempt, args.part)
+        elif args.command == "ci-assemble":
+            ci_assemble(root, args.repository, args.run_id, args.attempt)
         elif args.command == "ci-stage":
             metadata = ci_stage(root, args.directory.resolve())
             print(f"Staged {len(metadata['sources'])} complete owner products for {metadata['key']}")

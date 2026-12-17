@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Fixed
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.Product
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-!
 # Exact operator correspondence for the fixed Simon correction

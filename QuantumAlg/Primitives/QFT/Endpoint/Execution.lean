@@ -14,36 +14,8 @@ public import QuantumAlg.Components.GateModel.Fourier
 import all QuantumAlg.Primitives.QFT.Source.FourierMatrix
 import all QuantumAlg.Primitives.QFT.Source.Resources
 import all QuantumAlg.Primitives.QFT.Source.Depth
-import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Primitives.QFT.Mathematics
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
-import all QuantumAlg.Core.Algorithm.Unitary.Laws
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Native Fourier execution and complete supporting proofs

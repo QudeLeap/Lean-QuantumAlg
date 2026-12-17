@@ -15,7 +15,6 @@ import all QuantumAlg.Algorithms.Classical.Arithmetic.AddCarry
 import all QuantumAlg.Algorithms.Classical.Arithmetic.DivRem
 import all QuantumAlg.Algorithms.Classical.Arithmetic.MulFull
 import all QuantumAlg.Algorithms.Classical.Arithmetic.SubBorrow
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-! # Static size of the literal classical arithmetic endpoints -/

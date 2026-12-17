@@ -6,15 +6,12 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.Hybrid
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.NonGate.Hybrid
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Space
-import all QuantumAlg.Components.GateModel.Algorithm.Resources.Hybrid
 import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 
 /-! # An independent resource budget for the generated fixed-prime algorithm -/
 

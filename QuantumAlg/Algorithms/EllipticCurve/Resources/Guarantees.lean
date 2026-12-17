@@ -15,8 +15,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Budget
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Calibration
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Measured.Window.Sampling.Recovery.Retry.Window.Success
 
-import Mathlib.Tactic.NormNum
-
 /-! # The verified distribution, joint restoration and stronger three-attempt guarantee -/
 
 namespace QuantumAlg.EllipticCurve.LogicalResources

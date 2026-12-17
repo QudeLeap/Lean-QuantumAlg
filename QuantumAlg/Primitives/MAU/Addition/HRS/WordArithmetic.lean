@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Bridge
-import all QuantumAlg.Util.Classical.Arithmetic
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!

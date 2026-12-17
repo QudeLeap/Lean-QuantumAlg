@@ -9,13 +9,9 @@ module
 public import QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 import all QuantumAlg.Components.Oracle.ZeroReflection.Small.Program
 import all QuantumAlg.Components.Oracle.ZeroReflection.OneDirty.Program
-import all QuantumAlg.Components.Oracle.ZeroReflection.OneDirty.Coordinates
 import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import Mathlib.Tactic.IntervalCases
 
 /-!
 # Independent elementary source-reflection budgets

@@ -13,10 +13,6 @@ import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Prepared.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Prepared.Placement
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Resources
 
 /-! # Stored syntax of the actual prepared two-word unit multiplier -/
 

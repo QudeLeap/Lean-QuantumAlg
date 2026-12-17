@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag.Primitive
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Core.Execution.Control
 
 /-!
 # Complete reference-tag slices through actual control flow

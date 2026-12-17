@@ -12,12 +12,10 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Probability
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Support
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.SuccessFloor
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Failure.Loop
 import all
   QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Failure.Boundary
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Effect
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Prefix
 
 /-!
 # Actual finite declared-query ECDLP failure probability

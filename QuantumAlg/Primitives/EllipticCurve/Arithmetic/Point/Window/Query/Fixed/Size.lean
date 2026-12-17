@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Look
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Size
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # The common fixed insertion charges both stored arms and every actual traversal -/
 

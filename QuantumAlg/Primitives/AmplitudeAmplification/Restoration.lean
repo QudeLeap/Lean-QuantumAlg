@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
 import all QuantumAlg.Core.Execution.Preparation.Borrowed
-import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
 # Restoration of the full reference by actual amplification

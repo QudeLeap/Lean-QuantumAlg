@@ -10,8 +10,6 @@ public import QuantumAlg.Components.Gates.Swap
 import all QuantumAlg.Components.Gates.Swap
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # The complete native SWAP on selected ambient qubits

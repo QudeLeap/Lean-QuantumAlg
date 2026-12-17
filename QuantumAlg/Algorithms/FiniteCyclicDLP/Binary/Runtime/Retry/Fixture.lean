@@ -6,8 +6,6 @@ Authors: QudeLeap Team
 
 module
 
-import all Mathlib.Data.ZMod.Basic
-import all Mathlib.Algebra.Group.TypeTags.Finite
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Input
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Retry
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Workspace

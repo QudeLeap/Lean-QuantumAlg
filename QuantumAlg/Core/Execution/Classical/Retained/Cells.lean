@@ -12,7 +12,6 @@ public import QuantumAlg.Core.Execution.Trace
 public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-!
 # Heterogeneous retained classical cells

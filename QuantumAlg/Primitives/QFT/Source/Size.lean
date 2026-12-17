@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Primitives.QFT.Source
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Source.Reverse
-import all QuantumAlg.Primitives.QFT.Source.Primitive
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-!

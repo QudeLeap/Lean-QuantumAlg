@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.RuntimeModulus.Bank
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Swap
 
 /-!
 # Explicit retained runtime workspace around the original point core

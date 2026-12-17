@@ -12,7 +12,6 @@ import all QuantumAlg.Components.Classical.BitWidth.Size.Resources
 import all QuantumAlg.Components.Classical.BitWidth.Size.Space
 import all QuantumAlg.Core.Execution.Classical.Workspace
 import all QuantumAlg.Core.Execution.Classical.Workspace.Record
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Two actual lexical bit cells around a paid binary-size extractor

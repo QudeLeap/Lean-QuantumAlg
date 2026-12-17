@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.MAU.Addition.TTK.Reflection.Resources
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Size
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-! # Exact native resources of the fixed-modulus two-word reflection -/
 

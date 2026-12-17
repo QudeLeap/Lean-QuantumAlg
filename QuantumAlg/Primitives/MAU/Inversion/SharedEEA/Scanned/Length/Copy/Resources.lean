@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Bit
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Positive
 
 /-! # Exact paid native resources of the complete original length XOR -/
 

@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.ClassicalPool
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Execution.Circuit.Support.Pool
 
 /-! # Native operation counts of the actual complete borrowed RSA run -/
 
@@ -33,14 +30,15 @@ private lemma paidCount_eq (events : List (Resource.Event Model)) :
   exact (Circuit.filter_card_eq_weightedCount keepClassical (ResourcePool.ofList events)).symm
 
 /-- The cardinality of the complete independent native event pool has five paid children. -/
-lemma runClassicalBudget_card_succ [configuration : Configuration] (N later : Nat) :
+lemma runClassicalBudget_card_succ
+    {batchExtra : Nat} [configuration : Configuration batchExtra] (N later : Nat) :
     (runClassicalBudget N (later + 1)).card =
       (Preparation.seedClassicalTrace (arithmeticBits N)).length +
         ((later + 1) * ((Source.drawEnvelope N).card + ((Trial.setupEnvelope N).card +
           (membersPerBatch * (Member.Trial.roundClassicalBudget
             (shortLogBits N) (tradeoffBits N) (arithmeticBits N)).card +
             (LatticeFixedBatchRecoveryMachine.runtimeEventEnvelope (model := Model) N
-              (arithmeticBits N + 1) configuration.additionalMembers).card))) +
+              (arithmeticBits N + 1) Configuration.additionalMembers).card))) +
           (3 * (later + 1) + 1)) := by
   have selection : (selectionClassicalBudget N (later + 1)).card =
       3 * (later + 1) + 1 :=
@@ -50,7 +48,7 @@ lemma runClassicalBudget_card_succ [configuration : Configuration] (N later : Na
     selection, Multiset.card_add, Multiset.card_nsmul, ResourcePool.ofList,
     Multiset.coe_card]
 
-variable [Configuration]
+variable {batchExtra : Nat} [Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N : Nat)
   (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
   (environment : Model.Environment)

@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Partition
 import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
-import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Reusing the existing measurement cells for the two disjoint encoding layers -/
 

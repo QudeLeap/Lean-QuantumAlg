@@ -11,13 +11,8 @@ public import QuantumAlg.Core.Execution.Prepare
 import all QuantumAlg.Core.Execution.Owned.Qubits
 import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Fresh owned qubits before a supplied owned input
@@ -35,12 +30,12 @@ noncomputable section
 
 /-- Physical qubits reserved for the fresh prefix. -/
 def prefixLayout (freshWidth : Nat) : QubitLayout freshWidth :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 /-- The supplied input begins immediately after the reserved prefix. -/
 def inputLayout (freshWidth width : Nat) : QubitLayout width :=
-  { physical_idx := fun index => freshWidth + index.val
-    physical_idx_injective := fun _left _right equal =>
+  { physicalIdx := fun index => freshWidth + index.val
+    physicalIdxInjective := fun _left _right equal =>
       Fin.ext (Nat.add_left_cancel equal) }
 
 /-- Only the supplied input is live initially; its ownership permits an actual state change. -/

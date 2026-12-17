@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 
 /-! # The original whole-digit Hadamard -/
 

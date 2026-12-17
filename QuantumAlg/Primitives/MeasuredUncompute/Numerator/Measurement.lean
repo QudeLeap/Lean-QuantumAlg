@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Assembly
-import all QuantumAlg.Core.Execution.Preparation.Borrowed.Positions
 import all QuantumAlg.Core.Execution.QubitReadouts
 
 /-!

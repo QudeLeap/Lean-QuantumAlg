@@ -6,13 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Blocks
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Multiplication.Execution
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Square.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Execution.Native
-import all QuantumAlg.Util.Logic.Ite
 
 /-!
 # The actual selected square precedes the full measured multiplication suffix

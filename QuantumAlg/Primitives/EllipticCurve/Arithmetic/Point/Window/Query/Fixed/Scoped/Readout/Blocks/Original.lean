@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Readout.Original.Tail
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Readout.Blocks
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Load.Operator
-import all QuantumAlg.Core.Execution.Instrument.Basic
-import all QuantumAlg.Core.Base.Tensor.Reference
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Instrument
 
 /-! # Complete scoped query blocks with the original physical Store and Kraus factors -/
 

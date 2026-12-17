@@ -97,7 +97,7 @@ lemma selectedDistribution_none_le
     (failure : ENNReal) (bounded : distribution .optionNone ≤ failure) :
     selectedDistribution distribution count .optionNone ≤ failure ^ count := by
   rw [selectedDistribution_none]
-  exact pow_le_pow_left' bounded count
+  exact pow_le_pow_left bounded count
 
 /-- A selected populated word belongs to the one-candidate support. -/
 lemma selectedDistribution_some_support

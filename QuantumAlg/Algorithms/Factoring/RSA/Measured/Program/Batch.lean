@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Members.Admission
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Recovery.Transport
-import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 
 /-!
 # Complete actual fresh-source batches on the measured bank
@@ -25,7 +23,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured
@@ -38,7 +36,7 @@ variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N co
 /-- Original packed destinations are the exact structural operands of the real recovery. -/
 def parentTerminals (batch : Fin count) :
     LatticePairRecoveryBatch.Terminals (Recycling.ClassicalFrame.context base N count) N
-      configuration.additionalMembers :=
+      Configuration.additionalMembers :=
   fun index => FirstAccepted.cellRead (Recycling.ClassicalFrame.packedRef base N count batch index)
 
 /-- The original complete all-pairs value is written into its own parent factor destination. -/

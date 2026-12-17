@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.Teleportation.Channel.Retained
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Projector
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Tensor
-import all QuantumAlg.Algorithms.Teleportation.Channel
-import all QuantumAlg.Core.Measure.Kraus
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Exact source branches with Alice's measured systems retained

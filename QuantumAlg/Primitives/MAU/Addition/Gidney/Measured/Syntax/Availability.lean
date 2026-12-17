@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Readiness
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Literal record indices and source-order availability of paid phase inputs

@@ -16,7 +16,6 @@ public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Components.Gates.ClassicalMask.Parallel
 import all QuantumAlg.Components.Gates.ClassicalMask.Selector.Resources
 import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace.Boundary
 
 /-!
 # Actual event and parallel-time accounting of fixed mask trees

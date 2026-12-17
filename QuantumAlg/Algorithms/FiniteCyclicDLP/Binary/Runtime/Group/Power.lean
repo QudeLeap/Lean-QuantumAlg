@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Group.Record
 import all QuantumAlg.Core.Execution.Classical.Composition.Control
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 
 /-! # Full execution of the borrowed-input square and multiply service -/
 

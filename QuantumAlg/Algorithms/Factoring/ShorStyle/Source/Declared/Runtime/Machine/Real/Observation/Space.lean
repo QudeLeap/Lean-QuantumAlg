@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Observation
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Space
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Full live storage of the real sampled Shor observation -/
 

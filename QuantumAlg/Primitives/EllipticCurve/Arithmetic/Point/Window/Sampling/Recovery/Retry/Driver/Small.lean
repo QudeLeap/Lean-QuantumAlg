@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Driver
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Empty
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.VerificationFrame
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Output.Transfer
 
 /-! # Carry a solved small-order scalar through either physical allocation -/

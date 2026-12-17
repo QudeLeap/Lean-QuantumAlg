@@ -32,8 +32,6 @@ local notation "Z[" d "]" => (clockMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "X[" d "]" => (shiftMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "FT[" d "]" => (quditFT d : Matrix (Fin d) (Fin d) ℂ)
 
-
-
 /-- The initial matrix `Λ₀ = |00⟩ ⊗ 1`. -/
 def quraLambda0 (d : ℕ) : Matrix (Fin d × (Fin d × Fin d)) (Fin d) ℂ :=
   Matrix.of fun a s => (if a.1.val = 0 ∧ a.2.1.val = 0 then (1 : ℂ) else 0) *
@@ -332,8 +330,6 @@ lemma shiftMatrix_inv_pow_apply_add [NeZero d] (k : Fin d) (a b : Fin d) :
   rw [hinv]
   simp [Matrix.conjTranspose_apply, shiftMatrix_pow_apply_add]
 
--- Declaration-scoped exception: simp expands Weyl entries before selecting the shifted index.
-set_option linter.flexible false in
 /-- Entrywise form of `V = X^{-r} Z^{-t} U X^{-r} Z^t` at `(m, s)`. -/
 lemma x_inv_z_inv_uxz_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ)
     (r t m s : Fin d) :
@@ -341,32 +337,12 @@ lemma x_inv_z_inv_uxz_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ)
       (X[d])⁻¹ ^ r.val * Z[d] ^ t.val) m s =
       (clockRoot d ^ (t.val * s.val)) * U (m + r) (s - r) *
         (clockRoot d ^ (t.val * ((m.val + r.val) % d)))⁻¹ := by
-  simp [Matrix.mul_apply, clockMatrix_inv_pow_apply, shiftMatrix_inv_pow_apply_add,
-    clockMatrix_pow_apply, Fin.val_add]
-  rw [Finset.sum_eq_single (s - r)]
-  · rw [ite_eq_left (fin_sub_add_cancel s r).symm]
-    -- phases: (ω^{t((m+r)%d)})⁻¹ · U (m+r) (s−r) · ω^{s·t} with s·t vs t·s
-    have hphase1 : (clockRoot d ^ (((m.val + r.val) % d) * t.val))⁻¹ =
-        (clockRoot d ^ (t.val * ((m.val + r.val) % d)))⁻¹ := by
-      congr 1
-      congr 1
-      rw [Nat.mul_comm]
-    have hphase2 : clockRoot d ^ (s.val * t.val) = clockRoot d ^ (t.val * s.val) := by
-      congr 1
-      rw [Nat.mul_comm]
-    rw [hphase1, hphase2]
-    ring
-  · intro x hx hne
-    rw [ite_eq_right]
-    intro hxr
-    apply hne
-    apply Fin.ext
-    have hxr' : x = s - r := by
-      rw [hxr]
-      exact (fin_add_sub_cancel x r).symm
-    exact congrArg Fin.val hxr'
-  · intro h
-    exact False.elim (h (Finset.mem_univ (s - r)))
+  have hs (x : Fin d) : s = x + r ↔ s - r = x := sub_eq_iff_eq_add.symm
+  simp only [Matrix.mul_apply, clockMatrix_inv_pow_apply, shiftMatrix_inv_pow_apply_add,
+    clockMatrix_pow_apply, hs, ite_mul, mul_ite, zero_mul, mul_zero, one_mul, mul_one,
+    Fintype.sum_ite_eq, Fintype.sum_ite_eq', Fin.val_add]
+  rw [Nat.mul_comm s.val, Nat.mul_comm _ t.val]
+  ring
 
 /-- Entrywise form of `V†` at `(m, s)`, `V = X^{-r} Z^{-t} U X^{-r} Z^t`. -/
 lemma xz_uxz_conjTranspose_entry [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ)
@@ -917,8 +893,6 @@ lemma decoder_block_unitary' (U : Matrix (Fin d) (Fin d) ℂ)
   rw [Matrix.star_eq_conjTranspose] at h'
   exact h'
 
--- Declaration-scoped exception: simp exposes decoder blocks before finite-sum extraction.
-set_option linter.flexible false in
 /-- The decoder matrix `D(U)` is unitary when `U` is. -/
 private lemma quraDecoder_mem_unitaryGroup (U : Matrix (Fin d) (Fin d) ℂ)
     (hU : U ∈ Matrix.unitaryGroup (Fin d) ℂ) :
@@ -931,30 +905,12 @@ private lemma quraDecoder_mem_unitaryGroup (U : Matrix (Fin d) (Fin d) ℂ)
     have hsum : (∑ c : Fin d × (Fin d × Fin d),
         quraDecoder U a c * star (quraDecoder U) c b) =
         (if a.2.2 = b.2.2 then 1 else 0) := by
-      simp [quraDecoder]
-      rw [Fintype.sum_prod_type]
-      rw [Finset.sum_eq_single a.1]
-      · rw [Fintype.sum_prod_type]
-        rw [Finset.sum_eq_single a.2.1]
-        · -- remaining sum over x: Σ x, M_{a.2.2,x}·star(M_{b.2.2,x}) = δ
-          simp [hr, ht]
-          have hmm : (∑ x : Fin d,
-              ((X[d])⁻¹ ^ b.1.val * (Z[d])⁻¹ ^ b.2.1.val * U *
-                (X[d])⁻¹ ^ b.1.val * Z[d] ^ b.2.1.val) a.2.2 x *
-                starRingEnd ℂ (((X[d])⁻¹ ^ b.1.val * (Z[d])⁻¹ ^ b.2.1.val * U *
-                  (X[d])⁻¹ ^ b.1.val * Z[d] ^ b.2.1.val) b.2.2 x)) =
-              ((X[d])⁻¹ ^ b.1.val * (Z[d])⁻¹ ^ b.2.1.val * U *
-                (X[d])⁻¹ ^ b.1.val * Z[d] ^ b.2.1.val *
-                ((X[d])⁻¹ ^ b.1.val * (Z[d])⁻¹ ^ b.2.1.val * U *
-                  (X[d])⁻¹ ^ b.1.val * Z[d] ^ b.2.1.val).conjTranspose) a.2.2
-                  b.2.2 := by
-            rw [Matrix.mul_apply]
-            simp only [Matrix.conjTranspose_apply]
-            rfl
-          rw [hmm]
-          have hblock := decoder_block_unitary' U hU b.1 b.2.1
-          rw [hblock]
-          simp [Matrix.one_apply]
+      simp only [quraDecoder, Matrix.of_apply, Matrix.star_apply]
+      rw [Fintype.sum_prod_type, Finset.sum_eq_single a.1]
+      · rw [Fintype.sum_prod_type, Finset.sum_eq_single a.2.1]
+        · have entry := congrFun (congrFun (decoder_block_unitary' U hU b.1 b.2.1) a.2.2) b.2.2
+          rw [Matrix.mul_apply] at entry
+          simpa [hr, ht, Matrix.conjTranspose_apply, Matrix.one_apply] using entry
         · intro p hp hne
           -- p ≠ a.2.1 → the condition fails → 0
           apply Finset.sum_eq_zero

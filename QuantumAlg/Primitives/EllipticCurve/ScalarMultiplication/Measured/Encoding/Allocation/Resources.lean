@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Enc
 import all
   QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Encoding.Cascade.Resources
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Allocation.Space
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-!
 # Complete original-input resources with charged coordinate conversion

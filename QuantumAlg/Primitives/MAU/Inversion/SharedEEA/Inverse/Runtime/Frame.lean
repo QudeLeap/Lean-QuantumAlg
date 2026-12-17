@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Assembly
 import all QuantumAlg.Core.Base.Layout.Quantum.IdentityPosition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Actual runtime placement on the complete two-word shared frame

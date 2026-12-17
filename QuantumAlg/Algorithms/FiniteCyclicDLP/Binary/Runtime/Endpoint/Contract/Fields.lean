@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.NativePaths
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Success.Canonical
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # The original acceptance and resource observations of the actual runtime program -/
 

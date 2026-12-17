@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Program
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Unpack.Record
 
 /-!

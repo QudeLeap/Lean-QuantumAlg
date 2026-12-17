@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Records.Coherent
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Isometry.Norm
-import all QuantumAlg.Components.Kets
 
 /-!
 # Actual retained adder norm on the complete clean-helper reference subspace

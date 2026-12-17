@@ -8,11 +8,9 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Layout
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 
 /-!
 # Place the HRS controlled increment inside the existing low word

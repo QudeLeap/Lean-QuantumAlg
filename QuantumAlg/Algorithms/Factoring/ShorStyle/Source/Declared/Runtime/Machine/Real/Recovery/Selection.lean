@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Adjacent
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Verification
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Power
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Mathematics
 
 /-!

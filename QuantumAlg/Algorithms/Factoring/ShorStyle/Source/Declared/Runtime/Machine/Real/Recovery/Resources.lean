@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
 
 /-! # Paid arithmetic prefixes of the capacity-Shor factor recovery -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Tail.Semantics
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Wires
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Layout
 
 /-!
 # Full original outside-wire retention of the complete actual measured adder

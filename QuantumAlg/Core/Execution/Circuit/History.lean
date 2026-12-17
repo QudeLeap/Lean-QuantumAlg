@@ -10,15 +10,8 @@ import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
 import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Control
 import all QuantumAlg.Core.Execution.Classical.Iteration
 import all QuantumAlg.Core.Execution.Classical.Pushforward.Unitary
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Composition.History
-import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.Composition.Embedding
-import all QuantumAlg.Core.Execution.Interpret.Preserving
 
 /-!
 # History naturality of the single circuit interpreter

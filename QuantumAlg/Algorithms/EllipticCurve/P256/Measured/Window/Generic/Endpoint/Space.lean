@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Circuit
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Resources.Retry.Space.Attempts
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.QuantumSpace
-import all QuantumAlg.Components.Classical.EllipticCurve.Input.Context
-import all QuantumAlg.Core.Execution.Trace.ClassicalRoles
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Preparation
-import all QuantumAlg.Core.Execution.Trace.AuxiliaryResident
 
 /-! # Resident and auxiliary bounds for the borrowed-input three-attempt circuit -/
 

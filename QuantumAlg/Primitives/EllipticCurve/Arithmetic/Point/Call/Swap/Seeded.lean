@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.R
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Save.Recovered
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.WordUpdate
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control.Word
-import all QuantumAlg.Components.Encoded.BitGates.StateEquality
 
 /-!
 # Complete payload restoration and the saved/reset swap

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.State.History.Selection.Native
-import all QuantumAlg.Core.Execution.Composition.Parallel
 
 /-!
 # Complete history fibers through physical and service composition

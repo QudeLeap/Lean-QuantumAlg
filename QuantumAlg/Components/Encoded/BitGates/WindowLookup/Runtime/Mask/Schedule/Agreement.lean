@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.StoredFlags
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pass.Word
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Propagation.Edge.Schedule
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Phase
-import Lean.Elab.Tactic.Omega
 
 /-! # Connect the original stored flags and physical wire pairs to the selected mask forest -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Stored
 import all QuantumAlg.Core.Execution.Circuit.Switch.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # Complete static size of fixed stored phase arms -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Layout
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
 import all QuantumAlg.Core.Base.Accounting.Context.Relabeling.Fixed
 
 /-!

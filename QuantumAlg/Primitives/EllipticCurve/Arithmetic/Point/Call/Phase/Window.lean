@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Sparse
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute
-import all QuantumAlg.Components.Encoded.BitGates.Realization
-import all QuantumAlg.Core.Base.UnitaryCircuit.NativeWord
 
 /-!
 # Native sparse point phase on the complete actual Window bank

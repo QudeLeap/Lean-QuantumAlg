@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.Siz
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.NativeSize
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.CandidateCheckSize
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round
 
 /-! # Stored syntax of the complete original declared-query ECDLP execution -/

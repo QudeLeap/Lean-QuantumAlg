@@ -8,11 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.State
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Readout
-import all QuantumAlg.Core.Execution.FiniteReadout
-import all QuantumAlg.Core.Execution.Measurement.Cells.Frame
 import all QuantumAlg.Core.Execution.Unitary.StoreFilter
 import all QuantumAlg.Core.Measure.RealWeights
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
 # Conditional Simon Born observations on the actual retained bank
@@ -80,7 +77,7 @@ private lemma measured_bit (basis : (context base noQuantum n count).register.In
     decide ((basis (readout base noQuantum n count index).wire).val = 1) =
       (SimonsProblem.measurement n).readout
         (basisEquiv n (nativeSimon_context_wires base noQuantum n count) basis) index := by
-  let source := (SimonsProblem.measurement n).logical_idx index
+  let source := (SimonsProblem.measurement n).logicalIdx index
   let binary := basisEquiv n (nativeSimon_context_wires base noQuantum n count) basis
   have finiteValue := wire_value base noQuantum n count basis source
   have bit := BinaryBasis.bigEndianEquiv_bit (2 * n)

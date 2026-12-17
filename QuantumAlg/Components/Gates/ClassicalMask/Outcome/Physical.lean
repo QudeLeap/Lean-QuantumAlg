@@ -9,14 +9,8 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Outcome.Scope
 public import QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Operator
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Scope
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Leaves
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Physical
-import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Scope
-import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Operator
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
-import Mathlib.Data.List.FinRange
 
 /-!
 # The complete real outcome mask on the original owned physical bank

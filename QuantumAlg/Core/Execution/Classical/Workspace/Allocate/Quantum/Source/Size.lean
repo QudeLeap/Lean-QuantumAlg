@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source.Terminal
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Blocks
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static accounting of an allocation and its actual terminal circuit -/

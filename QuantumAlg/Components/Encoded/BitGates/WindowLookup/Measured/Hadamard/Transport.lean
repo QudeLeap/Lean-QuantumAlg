@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Outcome
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard.Projection
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!

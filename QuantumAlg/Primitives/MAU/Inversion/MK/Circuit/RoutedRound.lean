@@ -10,9 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Compact.Fold
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.RouteWorkspace
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.ControlledRoute
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Semantics
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Termination
-import all QuantumAlg.Util.NumberTheory.Binary.GCD.Termination
 
 /-!
 # Fixed-round spill and structured boundary semantics

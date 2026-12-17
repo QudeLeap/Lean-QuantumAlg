@@ -21,14 +21,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Borrowed
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Size
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Endpoint.Algorithm
 
 /-!

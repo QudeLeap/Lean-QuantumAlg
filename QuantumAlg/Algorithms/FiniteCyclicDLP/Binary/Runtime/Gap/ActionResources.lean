@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.NativeAccounting
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Record
-import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-! # Actual gap-arm records preserve the original quantum charge -/

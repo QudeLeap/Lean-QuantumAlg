@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Actual resource traces of masked one-dirty conjunctions

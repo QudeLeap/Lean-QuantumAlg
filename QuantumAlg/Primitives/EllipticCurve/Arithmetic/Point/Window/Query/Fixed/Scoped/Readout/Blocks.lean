@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Load.Operator
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Instrument
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed
-import all QuantumAlg.Core.Execution.Instrument.Remap
 
 /-! # Complete output blocks of the fixed query at its actual retained measurement -/
 

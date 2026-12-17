@@ -15,17 +15,11 @@ public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Projecti
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.GateCounts
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.ClassicalCounts
 public import QuantumAlg.Util.Nat.ChooseTwo
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.LiteralSyntax
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.LiteralSyntax
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
 import all QuantumAlg.Util.Order.Finding.Widths
 import QuantumAlg.Util.Entrypoint.Bootstrap
-import all QuantumAlg.Algorithms.OrderFinding.Probability
-import all QuantumAlg.Util.Order.Finding
-import all QuantumAlg.Util.Classical.OrderRecovery
 
 /-!
 # General order finding on signed inputs and canonical register widths

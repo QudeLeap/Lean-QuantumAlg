@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Algebras.SimpleDLA
-import all QuantumAlg.Analysis.Haar
 
 /-!
 # The `n`-qubit Pauli-string basis of `su(2ⁿ)` and the McClean barren plateau
@@ -214,7 +213,7 @@ noncomputable def nzEquiv (n : ℕ) : Fin (2 ^ n * 2 ^ n - 1) ≃ {s : Fin n →
 strings. -/
 noncomputable def suB (n : ℕ) (i : Fin (2 ^ n * 2 ^ n - 1)) :
     Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=
-  rtNinv n • pauliMat (nzEquiv n i).1
+  rtNinv n • pauliMat (nzEquiv n i).val
 
 lemma suB_isHermitian (n : ℕ) (i : Fin (2 ^ n * 2 ^ n - 1)) : (suB n i)ᴴ = suB n i := by
   rw [suB, conjTranspose_smul, rtNinv_conj, pauliMat_isHermitian]
@@ -283,7 +282,7 @@ public noncomputable def suHermBasis (n : ℕ) : DLAHermBasis (suGens n) where
       rw [Submodule.span_le]
       rintro _ ⟨i, rfl⟩
       rw [SetLike.mem_coe, LinearMap.mem_ker, Matrix.traceLinearMap_apply, suB, Matrix.trace_smul,
-        pauliMat_trace_eq_zero (nzEquiv n i).2, smul_zero]
+        pauliMat_trace_eq_zero (nzEquiv n i).property, smul_zero]
     have hspan_eq_ker : Submodule.span ℂ (Set.range (suB n))
         = LinearMap.ker (Matrix.traceLinearMap (Fin (2 ^ n)) ℂ ℂ) :=
       Submodule.eq_of_le_of_finrank_le ha
@@ -294,10 +293,10 @@ public noncomputable def suHermBasis (n : ℕ) : DLAHermBasis (suGens n) where
       rintro _ ⟨i, rfl⟩
       rw [SetLike.mem_coe, suB]
       refine Submodule.smul_mem _ _ ?_
-      have hgen : Complex.I • pauliMat (nzEquiv n i).1 ∈ dynamicalLieAlgebra (suGens n) :=
-        LieSubalgebra.subset_lieSpan ⟨(nzEquiv n i).1, (nzEquiv n i).2, rfl⟩
-      have hpm : pauliMat (nzEquiv n i).1
-          = (-Complex.I) • (Complex.I • pauliMat (nzEquiv n i).1) := by
+      have hgen : Complex.I • pauliMat (nzEquiv n i).val ∈ dynamicalLieAlgebra (suGens n) :=
+        LieSubalgebra.subset_lieSpan ⟨(nzEquiv n i).val, (nzEquiv n i).property, rfl⟩
+      have hpm : pauliMat (nzEquiv n i).val
+          = (-Complex.I) • (Complex.I • pauliMat (nzEquiv n i).val) := by
         rw [smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
       rw [hpm]
       exact Submodule.smul_mem _ _ hgen

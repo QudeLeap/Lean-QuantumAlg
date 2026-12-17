@@ -8,10 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Readout
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Readout
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Core.Execution.Measurement.Cells.Store.Ext
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Complete measured stores forget only overwritten result values

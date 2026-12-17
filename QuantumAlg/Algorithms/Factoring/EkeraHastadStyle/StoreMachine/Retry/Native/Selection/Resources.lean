@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.N
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Space
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
 
 /-!
 # Independent native budgets for the chain and actual final selection

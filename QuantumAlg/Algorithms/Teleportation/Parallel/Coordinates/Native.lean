@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Original physical coordinates of the native teleportation bank

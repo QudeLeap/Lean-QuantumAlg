@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Record
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Complete native records with the real packed row materialized in separate cells -/
 

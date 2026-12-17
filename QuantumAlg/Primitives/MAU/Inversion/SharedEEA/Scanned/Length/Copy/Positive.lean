@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Bit
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Layout
 import all QuantumAlg.Components.Encoded.BitGates.ConditionalListLaws
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 
 /-! # Complete actual selected word XOR with original arbitrary dirty Iter -/
 

@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Complement
 import all QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Complement
-import all QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Basis
-import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
 # Reconstructing the complete borrowed quantum-reference observation

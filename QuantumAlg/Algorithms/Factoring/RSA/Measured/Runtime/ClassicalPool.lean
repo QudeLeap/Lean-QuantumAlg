@@ -58,15 +58,16 @@ private lemma SupportedLedger.ofBound {pre post : RuntimeCtx .quantum}
   intro Reference History _ incoming result _
   exact classicalLedger_le_pool _ _ (bounded result.2.2.2)
 
-private def batchMembersClassicalBudget [Configuration] (N : Nat) : ResourcePool Model :=
+private def batchMembersClassicalBudget
+    {batchExtra : Nat} [Configuration batchExtra] (N : Nat) : ResourcePool Model :=
   membersPerBatch • Member.Trial.roundClassicalBudget
     (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private def batchRecoveryClassicalBudget (N : Nat) : ResourcePool Model :=
   LatticeFixedBatchRecoveryMachine.runtimeEventEnvelope (model := Model) N
-    (arithmeticBits N + 1) configuration.additionalMembers
+    (arithmeticBits N + 1) Configuration.additionalMembers
 
 private def selectionClassicalBudget (N count : Nat) : ResourcePool Model :=
   FirstAccepted.Direct.Optional.Allocation.eventEnvelope Model (modulusBits N) count

@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Tactic
 
 /-!
 # Real trigonometric form of a finite Fourier sum

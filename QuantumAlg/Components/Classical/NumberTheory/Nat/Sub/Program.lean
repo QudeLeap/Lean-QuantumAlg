@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Layout
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!

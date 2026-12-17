@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.State.Coordinate.Transport
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Exact coordinate changes for the existing Z measurement update

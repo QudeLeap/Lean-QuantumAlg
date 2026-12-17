@@ -13,7 +13,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Fourier
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.State
 import all QuantumAlg.Components.Encoded.StateEmbedding
-import all QuantumAlg.Core.Base.Gate.Effect.Extension
 
 /-!
 # Born bridge from the binary circuit to the original subgroup experiment

@@ -20,7 +20,6 @@ public import Mathlib.Data.Fintype.Sigma
 public import Mathlib.Data.Fintype.Sum
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.NumberTheory.Real.Irrational
 
 /-!

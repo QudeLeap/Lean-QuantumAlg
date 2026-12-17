@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Execution
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Actual chronological outcome and Store composition at instruction-word append

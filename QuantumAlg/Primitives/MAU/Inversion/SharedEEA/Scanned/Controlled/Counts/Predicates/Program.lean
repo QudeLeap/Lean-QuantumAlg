@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Predicates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source.Control
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Phase
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Phase.Gates
 
 /-!
 # Actual complete phase-update resources on the retained P-256 frame

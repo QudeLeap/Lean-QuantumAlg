@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.State.Coordinates
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Specification
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.SourceRows
-import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Measure.Kraus
-import all QuantumAlg.Core.Measure.Instrument
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Derived Fourier rows and the independent dephasing target

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.GateCounts
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
 
 /-! # The fixed phase row retains the original paid parity and physical gate counts -/
 

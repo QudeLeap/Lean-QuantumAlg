@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Values
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
 
 /-!
 # The same table references inside actual nested workspace scopes

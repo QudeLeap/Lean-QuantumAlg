@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Context.Embedding
 public import QuantumAlg.Core.Execution.Output
 import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Context.Permutation.Store
-import all QuantumAlg.Core.Execution.Context.Relabeling.Store
 import all QuantumAlg.Core.Execution.Context.Union.Store.Laws
 
 /-!

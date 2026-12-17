@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Space
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-! # Physical quantum and classical space coordinates of the fixed RSA-2048 run -/
 

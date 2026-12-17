@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Encoder.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Alignment.Commutation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Layout
 import all QuantumAlg.Components.Encoded.BitGates.Word.FirstOne.Encoder.Commutation
 
 /-! # Actual EEA first-one encoding commutes with the independent original length output -/

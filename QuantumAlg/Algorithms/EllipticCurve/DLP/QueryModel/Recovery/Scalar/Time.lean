@@ -9,16 +9,7 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Events
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Calibrated
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Events
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Spec
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Calibrated
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Solves
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Schedule
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Protocol
-import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 
 /-!
 # Independent whole-run depth of the declared ECDLP computation

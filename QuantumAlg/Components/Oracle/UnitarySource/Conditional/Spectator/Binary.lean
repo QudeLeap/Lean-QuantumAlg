@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.UnitarySource.Conditional.Spectator.Coordinates
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Binary branches of source control around a resident phase wire

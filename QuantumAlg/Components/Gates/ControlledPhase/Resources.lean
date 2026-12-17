@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.ControlledPhase.Construction
 import all QuantumAlg.Components.Gates.ControlledPhase.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Native counts of the complete controlled-phase word

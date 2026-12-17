@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Query
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Stage
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Support
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # Actual preparation and readout for every canonical generator -/
 

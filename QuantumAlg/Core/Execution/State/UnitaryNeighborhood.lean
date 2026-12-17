@@ -15,7 +15,6 @@ import all QuantumAlg.Core.Execution.Reindex
 import all QuantumAlg.Core.Base.Gate.OperatorNorm
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.State.Density
-import all Mathlib.Basic.Complex.Basic
 
 /-!
 # State targets in an operator-norm neighborhood

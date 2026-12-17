@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Coordinates
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 
 /-!
 # The complete capacity-parametric three-word point frame

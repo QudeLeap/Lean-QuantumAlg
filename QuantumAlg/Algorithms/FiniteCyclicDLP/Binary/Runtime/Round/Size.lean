@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Primitives.ZReset.Size
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Static syntax of the actual Fourier, measurement and reset stages -/
 

@@ -11,10 +11,6 @@ import all QuantumAlg.Core.Execution.Context.Embedding.Selection
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
 import all QuantumAlg.Core.Execution.Context.Embedding.References
 import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
-import all QuantumAlg.Core.Execution.Context.Permutation.Store
-import all QuantumAlg.Core.Execution.Context.Relabeling.Store
-import all QuantumAlg.Core.Execution.Context.Union.Store.Laws
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # The two physical views of one disjoint context union

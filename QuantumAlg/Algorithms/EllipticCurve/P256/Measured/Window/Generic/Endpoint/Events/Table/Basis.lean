@@ -10,9 +10,6 @@ import all QuantumAlg.Components.GateModel.Algorithm.Resources.Hybrid
 import all QuantumAlg.Core.Base.Accounting.ResourcePool.Filter
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Resources.Events
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.FiniteEnvelope
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.EventLedger
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.EventLedger
-import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 
 /-! # Closed event coordinates for shared arithmetic and table layers -/

@@ -7,14 +7,14 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.QPE.Specification
-public import QuantumAlg.Algorithms.QPE.Construction
+public import QuantumAlg.Primitives.QPE.Construction
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Measure.Distribution
 public import Mathlib.Analysis.Normed.Group.AddCircle
-import all QuantumAlg.Algorithms.QPE.Basic
-import all QuantumAlg.Algorithms.QPE.Analysis
-import all QuantumAlg.Algorithms.QPE.Construction
-import all QuantumAlg.Algorithms.QPE.WindowProbability
+import all QuantumAlg.Primitives.QPE.Basic
+import all QuantumAlg.Primitives.QPE.Analysis
+import all QuantumAlg.Primitives.QPE.Construction
+import all QuantumAlg.Primitives.QPE.WindowProbability
 import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Storage
 import all QuantumAlg.Algorithms.QPE.Execution
@@ -23,10 +23,7 @@ import all QuantumAlg.Algorithms.QPE.Restoration
 import all QuantumAlg.Algorithms.QPE.Resources
 import all QuantumAlg.Algorithms.QPE.Space
 import all QuantumAlg.Algorithms.QPE.Specification
-import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Deshift.Advance
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Macro.Boundary
-import Mathlib.Logic.Function.Iterate
 
 /-!
 # Actual full fourth-phase trajectory through the real macro exchange

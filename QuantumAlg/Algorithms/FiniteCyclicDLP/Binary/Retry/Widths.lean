@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Calibration
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.TotientCalibration
 import Mathlib.Data.Nat.Size
 
 /-!

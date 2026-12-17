@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Phase.Selection
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Phase
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Semantics
-import all QuantumAlg.Core.Execution.Circuit
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # Selected scalar of the actual hybrid selector operator

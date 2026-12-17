@@ -76,7 +76,7 @@ lemma oneDirtyCount_eq (width : Nat) (constant : Fin (2 ^ width))
     ResourcePool.count focus (oneDirtyProgram width constant).eventCost =
       oneDirtyCount width constant focus := by
   induction width using Nat.strong_induction_on with
-  | h width inductionHypothesis =>
+  | ind width inductionHypothesis =>
       by_cases base : width ≤ 1
       · rw [hrsOneDirty_native_count, ite_eq_left base]
         conv_rhs => rw [oneDirtyCount]

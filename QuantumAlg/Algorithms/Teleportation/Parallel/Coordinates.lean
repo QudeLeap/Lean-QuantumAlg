@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Channel
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Base.Layout.Signature
 import Mathlib.Data.Fin.VecNotation
 
 /-!

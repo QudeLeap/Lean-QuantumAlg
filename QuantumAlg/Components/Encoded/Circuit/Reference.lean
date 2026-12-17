@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.Circuit.Placement
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Placed native basis actions beside arbitrary original references

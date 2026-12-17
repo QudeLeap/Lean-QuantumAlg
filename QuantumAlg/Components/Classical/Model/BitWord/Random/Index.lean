@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 public import QuantumAlg.Components.Classical.Model.BitWord.Random
 import all QuantumAlg.Components.Classical.Model.BitWord.Random
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import Mathlib.Data.Fintype.Card
 
 /-!
 # Exact finite indexing of actual native random bit strings

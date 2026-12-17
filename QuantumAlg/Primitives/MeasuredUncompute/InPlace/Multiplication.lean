@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.MeasuredUncompute.Native.ReusedEEA
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Correction
 import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Swap
-import all QuantumAlg.Core.Execution.Output
 
 /-!
 # The single actual circuit for in-place measured multiplication

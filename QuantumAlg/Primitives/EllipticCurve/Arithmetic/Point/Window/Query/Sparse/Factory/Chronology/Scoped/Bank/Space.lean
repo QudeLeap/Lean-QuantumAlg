@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Chain.Space
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.NativeResources
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space.Builder
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Space
 
 /-! # Reuse of the builder scratch budget after table construction -/
 

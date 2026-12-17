@@ -8,7 +8,6 @@ module
 
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.First
-import all QuantumAlg.Util.PMF.FiniteWeights
 
 /-!
 # First complete physical EH attempt

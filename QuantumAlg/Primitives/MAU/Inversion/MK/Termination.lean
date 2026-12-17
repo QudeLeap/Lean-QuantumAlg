@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.MK.DataPath.Counter
-import all QuantumAlg.Components.Encoded.BitGates.Word.ZeroTest
 
 /-!
 # Compact active-`v=0` termination detector

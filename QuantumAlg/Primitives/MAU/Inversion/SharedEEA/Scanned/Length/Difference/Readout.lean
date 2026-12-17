@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Difference.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Difference.Frame
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Flag.Action
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Subtraction
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement.Subtraction
 
 /-! # Exact original pool readouts of the actual direct length difference and borrow -/

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact native phase action through runtime placement and an external reference

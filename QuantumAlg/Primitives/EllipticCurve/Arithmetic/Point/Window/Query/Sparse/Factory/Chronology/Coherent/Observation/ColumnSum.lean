@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.Matrix
-import all QuantumAlg.Core.Execution.Instrument.Observation
 import all QuantumAlg.Util.Logic.Ite
 
 /-! # Retained event entries from two exact columns on the same full record -/

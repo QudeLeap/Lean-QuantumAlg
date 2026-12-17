@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Components.Gates.ClassicalMask.Selector
 import all QuantumAlg.Core.Execution.Selected.Bit
 import all QuantumAlg.Core.Execution.Selected.Conditional
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete execution of a stored correction selector

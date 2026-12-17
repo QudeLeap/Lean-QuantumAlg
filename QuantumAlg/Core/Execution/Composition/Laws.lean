@@ -10,9 +10,7 @@ public import QuantumAlg.Core.Execution.Interpret
 public import QuantumAlg.Core.Execution.Composition.Parallel
 public import QuantumAlg.Core.Execution.Context.Embedding
 import all QuantumAlg.Core.Execution.Interpret
-import all QuantumAlg.Core.Execution.Composition.Embedding
 import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Exact execution of original embedded and parallel children

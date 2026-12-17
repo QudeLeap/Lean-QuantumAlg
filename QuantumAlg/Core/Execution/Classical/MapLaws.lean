@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Finite classical maps through actual quantum block operations

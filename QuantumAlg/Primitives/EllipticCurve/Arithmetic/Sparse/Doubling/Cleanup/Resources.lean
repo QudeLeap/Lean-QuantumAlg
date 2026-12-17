@@ -6,7 +6,6 @@ Authors: QudeLeap Team
 
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Doubling.Cleanup.Program
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources
 
 /-! # Actual dirty-work controlled sparse doubling cleanup counts -/
 

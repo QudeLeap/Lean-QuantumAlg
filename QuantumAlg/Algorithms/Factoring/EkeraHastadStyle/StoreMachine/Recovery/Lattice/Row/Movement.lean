@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Coordinate
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
 # Actual three-coordinate row copy

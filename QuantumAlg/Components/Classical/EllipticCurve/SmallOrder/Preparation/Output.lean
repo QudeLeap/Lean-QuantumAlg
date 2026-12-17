@@ -6,7 +6,6 @@ Authors: QudeLeap Team
 
 module
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Observation
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word
 
 /-! # Correct fitted solutions in the actual small-order output distribution. -/
 

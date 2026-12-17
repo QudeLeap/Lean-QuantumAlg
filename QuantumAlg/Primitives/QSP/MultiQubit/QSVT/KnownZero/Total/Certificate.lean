@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Counts
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
 
 /-!
 # Source certificates for expanded zero-projector execution

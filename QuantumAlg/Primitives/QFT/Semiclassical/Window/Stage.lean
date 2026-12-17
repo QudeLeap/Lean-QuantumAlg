@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Program
 import all QuantumAlg.Core.Execution.Measured.FiniteStage
-import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
 # Complete stored blocks of the real measured and corrected window head

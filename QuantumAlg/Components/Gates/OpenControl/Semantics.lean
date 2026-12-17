@@ -15,7 +15,6 @@ import all QuantumAlg.Components.Control
 import all QuantumAlg.Components.Gates.Hadamard.Action
 import all QuantumAlg.Components.Gates.Pauli
 import all QuantumAlg.Components.Gates.Swap.Register
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates.SingleQubit.Entries
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Components.Gates.SingleQubit.Last.Binary
@@ -23,7 +22,6 @@ import all QuantumAlg.Components.GateModel.Algorithm.Permutation
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layout.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor.Matrix
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact semantics of the native open-control words

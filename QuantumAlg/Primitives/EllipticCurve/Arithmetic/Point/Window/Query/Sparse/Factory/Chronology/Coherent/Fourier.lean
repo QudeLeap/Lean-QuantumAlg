@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Phases
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Scalars
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Feedback.Append
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Feedback.Prefix
 
 /-! # Appending the exact negative Fourier row at each real measured suffix -/
 

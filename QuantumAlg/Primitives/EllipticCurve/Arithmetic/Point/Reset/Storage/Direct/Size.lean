@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Sele
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Size
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Size
 import all QuantumAlg.Core.Execution.Measurement.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # The original measured reset charges every stored fixed correction arm -/
 

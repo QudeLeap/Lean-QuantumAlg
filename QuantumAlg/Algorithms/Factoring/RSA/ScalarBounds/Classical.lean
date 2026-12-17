@@ -10,14 +10,9 @@ public import QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
 public import QuantumAlg.Util.RSA.KeyGeneration
 import all QuantumAlg.Util.RSA.FixedWidthSampling
 import all QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.ClassicalPool.Counts
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.ClassicalPool.MemberCounts
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Space
 import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.ClassicalCount
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Space.Scratch
-import all
-  QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Workspace.Arithmetic
 
 /-! # Same-bit RSA keys, recovery width and complete native classical allowances -/
 
@@ -60,17 +55,17 @@ private lemma pairSpace {b : Nat} (pair : QuantumAlg.RSA.RSAKeyPairBits b)
   change _ = 140 * LatticeWideLllMachine.Width pair.modulus + _ + _ + _
   omega
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The declared-input recovery polynomial, including the original per-slot modulus load. -/
 public def recoveryEventEnvelope (N : Nat) : Nat :=
   eventCountBound (modulusBits N) (shortLogBits N) (tradeoffBits N)
-    (coordinateEnvelope N) configuration.additionalMembers
+    (coordinateEnvelope N) Configuration.additionalMembers
 
 /-- The recovery polynomial when all slots share the stored modulus. -/
 public def nativeRecoveryEventEnvelope (N : Nat) : Nat :=
   runtimeClassicalCountLimit (modulusBits N) (shortLogBits N) (tradeoffBits N)
-    (coordinateEnvelope N) configuration.additionalMembers
+    (coordinateEnvelope N) Configuration.additionalMembers
 
 /-- The per-batch savings from the stored input apply to setup and each scanned slot. -/
 @[expose] public def recoverySaving (N : Nat) : Nat :=
@@ -92,7 +87,7 @@ private lemma difference (q m ell u extra : Nat) (pos : 0 < q) :
 public lemma recoveryEventEnvelope_eq (N : Nat) (large : 1 < N) :
     nativeRecoveryEventEnvelope N + recoverySaving N = recoveryEventEnvelope N :=
   difference (modulusBits N) (shortLogBits N) (tradeoffBits N) (coordinateEnvelope N)
-    configuration.additionalMembers (Nat.clog_pos Nat.one_lt_two large)
+    Configuration.additionalMembers (Nat.clog_pos Nat.one_lt_two large)
 
 /-- One paid member includes both sampled streams, setup, packing and reloading. -/
 @[expose] public def memberOperationEnvelope (N : Nat) : Nat :=
@@ -135,7 +130,7 @@ public lemma sameBit_classicalOperationEnvelope_le {bitWidth : Nat}
   have member := positiveMember (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
     (Measured.measuredRSA_orderedKey_arithmeticWidth pair)
   have recover := runtimeEventEnvelope_card_le (model := Model) pair.modulus
-    (arithmeticBits N + 1) configuration.additionalMembers
+    (arithmeticBits N + 1) Configuration.additionalMembers
   rw [pairWidth pair positive] at recover
   have inner := Nat.add_le_add (Nat.mul_le_mul_left membersPerBatch member) recover
   rw [classicalOperationBoundAtCount, runClassicalBudget_card_succ,

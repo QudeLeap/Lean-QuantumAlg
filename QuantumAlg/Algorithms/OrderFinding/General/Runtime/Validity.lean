@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Input
-import all QuantumAlg.Core.Execution.Input
 import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!

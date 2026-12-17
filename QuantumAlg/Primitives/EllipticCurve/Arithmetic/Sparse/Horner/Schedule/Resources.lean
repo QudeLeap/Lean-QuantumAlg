@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.HornerScan
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.OfFn
 
 /-! # Symbolic resource fold laws extracted from the actual Horner schedule -/
 

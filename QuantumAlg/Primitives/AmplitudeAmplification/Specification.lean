@@ -16,12 +16,8 @@ import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
 import all QuantumAlg.Primitives.AmplitudeAmplification.Model
 import all QuantumAlg.Primitives.AmplitudeAmplification.Context
 import all QuantumAlg.Primitives.AmplitudeAmplification.Program.Resources
-import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
 import all QuantumAlg.Core.Execution.SelectionAll
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Independent complete amplitude-amplification specification

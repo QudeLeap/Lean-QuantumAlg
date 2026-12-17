@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Util.FinPow
 import Mathlib.Tactic.FinCases
 
 /-!

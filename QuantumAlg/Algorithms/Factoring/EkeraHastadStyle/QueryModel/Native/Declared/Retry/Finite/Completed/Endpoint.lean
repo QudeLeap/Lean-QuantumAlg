@@ -116,7 +116,7 @@ lemma completedAlgorithm_successProbability_ge (good : GoodKeyModel N) (count : 
         (sourceEnvironment good.input) original).toOuterMeasure {output | output ≠
         CShape.Value.optionNone} := by
   rw [completedAlgorithm_populatedProbability]
-  exact tsub_le_tsub_left (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le good) count) 1
+  exact tsub_le_tsub_left (pow_le_pow_left (NativeBatchSuccess.sampled_none_le good) count) 1
 
 /-- At every count, zero included, the actual completed candidate meets its
 all-input source success, joint state, restoration and resource requirements. -/

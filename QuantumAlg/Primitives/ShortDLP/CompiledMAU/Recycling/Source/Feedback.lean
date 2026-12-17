@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Control
 import all QuantumAlg.Core.Base.Classical.Value
 import all QuantumAlg.Primitives.QFT.Source
-import all Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! # Pure previous-bit phase selection and phase-block algebra -/
 

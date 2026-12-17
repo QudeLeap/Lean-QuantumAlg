@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Tail.Records
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Assignment
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Readiness
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Records
 
 /-!

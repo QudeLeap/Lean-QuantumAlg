@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
 
 /-!
 # Native events and depth of the complete six-cell factor scope

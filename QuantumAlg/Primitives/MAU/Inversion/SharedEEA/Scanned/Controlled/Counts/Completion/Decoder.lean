@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ClockDecode.Gates
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ClockDecode.Bit
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ClockDecode.Resources
 
 /-!
 # Native coordinates of the actual complete binary-weighted clock decoder

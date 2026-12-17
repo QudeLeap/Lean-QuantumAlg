@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Record
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Widths
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual native store record of the capped prime scan

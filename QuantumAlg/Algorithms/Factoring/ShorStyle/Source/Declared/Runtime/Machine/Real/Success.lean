@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Distribution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Calibration
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Recovery
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
 
 /-!
 # Actual factoring success for every natural number of attempts
@@ -63,7 +62,7 @@ lemma output_success_ge_power (base : RuntimeCtx .quantum)
           intro samples
           have nonempty : samples.toList ≠ [] := by
             intro empty
-            have length := samples.2
+            have length := samples.property
             change samples.toList.length = further + 1 at length
             rw [empty] at length
             simp at length

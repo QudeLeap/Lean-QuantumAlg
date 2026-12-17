@@ -46,7 +46,7 @@ public lemma binaryMatrix_applyVec_encoded_ket_smul {width : Nat}
     simp [UnitaryCircuit.binaryMatrix, UnitaryOperator.coe_reindex,
       Matrix.reindex_apply, Matrix.submatrix_apply, NormalizedVector.ket_apply,
       QubitLayout.basisEquiv, PiLp.smul_apply]
-  all_goals rfl
+  rfl
 
 public lemma applyVec_encoded_ket_smul_of_binaryMatrix {width : Nat}
     (body : UnitaryCircuit gates oracles (QubitLayout.canonical width).toQuantum)
@@ -69,7 +69,7 @@ public lemma applyVec_encoded_ket_smul_of_binaryMatrix {width : Nat}
     simp [UnitaryCircuit.binaryMatrix, UnitaryOperator.coe_reindex,
       Matrix.reindex_apply, Matrix.submatrix_apply, NormalizedVector.ket_apply,
       QubitLayout.basisEquiv, Equiv.eq_symm_apply, PiLp.smul_apply]
-  all_goals rfl
+  rfl
 
 /-- The real prefix placement retains both the full suffix and the exact source coefficient. -/
 public lemma onBinaryPrefix_applyVec_encoded_ket_of_smul {Left Right : Type}

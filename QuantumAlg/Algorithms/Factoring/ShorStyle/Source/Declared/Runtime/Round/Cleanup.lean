@@ -10,11 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Leg
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Admission
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record.Cleanup
-import all QuantumAlg.Core.Execution.Classical.Predicate
-import all QuantumAlg.Core.Execution.Restart
-import all QuantumAlg.Core.Execution.Input.Successor
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Circuit.Reassociation
 
 /-!
 # Actual complete Shor round boundaries

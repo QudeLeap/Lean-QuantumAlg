@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Time
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.MeasurementState
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Reset.Support
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Selection.Support
-import all QuantumAlg.Primitives.ZReset.Frame
 
 /-! # Every untouched typed read survives the full original query and readout round -/
 

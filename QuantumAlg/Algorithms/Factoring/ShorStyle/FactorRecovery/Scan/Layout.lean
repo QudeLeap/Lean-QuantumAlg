@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan
-import all QuantumAlg.Core.Execution.Classical.Workspace
 import all QuantumAlg.Components.Classical.FirstAccepted.StoreSemantics
-import Mathlib.Data.List.Nodup
 
 /-!
 # The four actual first-success scan workspace cells

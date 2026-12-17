@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.StateEmbedding
-import all Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! # Reference extension of arbitrary rectangular Kraus intertwiners -/
 

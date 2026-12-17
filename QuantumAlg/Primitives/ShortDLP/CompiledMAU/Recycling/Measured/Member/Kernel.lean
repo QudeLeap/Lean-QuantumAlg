@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Contraction
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 
 /-!
 # Actual seeded member reference kernel for retained caller observations

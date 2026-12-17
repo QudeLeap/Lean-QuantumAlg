@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Reuse.Program
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Deterministic recovery of the actual native batch stores

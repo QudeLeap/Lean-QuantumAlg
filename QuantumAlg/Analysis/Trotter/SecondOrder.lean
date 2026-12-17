@@ -164,9 +164,9 @@ private lemma strangDefect_bound {R : Register} (A B : Hamiltonian R)
       (s ^ 2 / 8) * opNorm (⁅(A : HilbertOperator R),
         ⁅(A : HilbertOperator R), (B : HilbertOperator R)⁆⁆) := by
   rw [strangDefect_remainders]
-  have hA := conjugationRemainder_bound (-(A : HilbertOperator R)) B A.2.neg
+  have hA := conjugationRemainder_bound (-(A : HilbertOperator R)) B A.property.neg
     (s / 2) (by positivity)
-  have hB := conjugationRemainder_bound (B : HilbertOperator R) A B.2 s hs
+  have hB := conjugationRemainder_bound (B : HilbertOperator R) A B.property s hs
   have hneg : ⁅-(A : HilbertOperator R), ⁅-(A : HilbertOperator R),
       (B : HilbertOperator R)⁆⁆ = ⁅(A : HilbertOperator R),
         ⁅(A : HilbertOperator R), (B : HilbertOperator R)⁆⁆ := by
@@ -267,10 +267,11 @@ private lemma strangDerivative_bound {R : Register} (A B : Hamiltonian R)
       (s ^ 2 / 8) * opNorm (⁅(A : HilbertOperator R),
         ⁅(A : HilbertOperator R), (B : HilbertOperator R)⁆⁆) := by
   rw [strangDerivative, opNorm_smul, Complex.norm_I, one_mul]
-  rw [opNorm_mul_unitaryGroup _ (timeEvolutionOp_mem_unitaryGroup A.2 (s / 2)),
-    opNorm_mul_unitaryGroup _ (timeEvolutionOp_mem_unitaryGroup B.2 s), mul_assoc,
-    opNorm_unitaryGroup_mul _ (timeEvolutionOp_mem_unitaryGroup (A.2.add B.2) (t - s)),
-    opNorm_unitaryGroup_mul _ (timeEvolutionOp_mem_unitaryGroup A.2 (s / 2))]
+  rw [opNorm_mul_unitaryGroup _ (timeEvolutionOp_mem_unitaryGroup A.property (s / 2)),
+    opNorm_mul_unitaryGroup _ (timeEvolutionOp_mem_unitaryGroup B.property s), mul_assoc,
+    opNorm_unitaryGroup_mul _
+      (timeEvolutionOp_mem_unitaryGroup (A.property.add B.property) (t - s)),
+    opNorm_unitaryGroup_mul _ (timeEvolutionOp_mem_unitaryGroup A.property (s / 2))]
   exact strangDefect_bound A B s hs
 
 /-- The two-term bound is obtained by integrating the quadratic defect after

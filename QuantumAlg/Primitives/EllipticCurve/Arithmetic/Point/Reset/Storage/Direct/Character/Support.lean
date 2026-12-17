@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Character
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Outcome
 import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-!

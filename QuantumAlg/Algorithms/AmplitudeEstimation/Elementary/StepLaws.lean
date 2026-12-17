@@ -9,12 +9,7 @@ module
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Construction
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Queries.Matrix
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Reflection.Laws
-import all QuantumAlg.Algorithms.QPE.ControlledAction
-import all QuantumAlg.Algorithms.QPE.Analysis
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Powers
-import all QuantumAlg.Primitives.AmplitudeAmplification.Construction
+import all QuantumAlg.Primitives.QPE.ControlledAction
 
 /-!
 # Full source-step operator of the actual elementary sequence

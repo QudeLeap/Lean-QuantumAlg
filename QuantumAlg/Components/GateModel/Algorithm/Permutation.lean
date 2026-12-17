@@ -8,11 +8,7 @@ module
 
 public import QuantumAlg.Components.GateModel.Algorithm
 import all QuantumAlg.Components.GateModel.Algorithm
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.QubitPrimitive.Operator
 public import QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Native reversible gates on their declared argument values

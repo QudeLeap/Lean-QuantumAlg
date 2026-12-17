@@ -13,7 +13,6 @@ public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 public import Mathlib.Data.Fin.Tuple.Basic
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Product state of the fresh native-dimensional sample banks

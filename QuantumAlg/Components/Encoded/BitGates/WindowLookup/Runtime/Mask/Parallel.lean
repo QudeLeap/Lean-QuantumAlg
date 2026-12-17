@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pair
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Parallel
-import all QuantumAlg.Core.Execution.Circuit
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Actual parallel CNOTs from separate stored intervals -/
 

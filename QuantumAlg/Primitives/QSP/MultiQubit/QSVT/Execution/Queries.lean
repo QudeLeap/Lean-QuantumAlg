@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Complex
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Queries
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution.Counts
-import all QuantumAlg.Components.Gates.Toffoli.Refinement.Queries
 
 /-!
 # Source access of the uniform QSVT execution budgets

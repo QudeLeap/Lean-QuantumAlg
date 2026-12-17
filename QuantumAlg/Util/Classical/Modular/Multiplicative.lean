@@ -38,7 +38,6 @@ structure Input {width : Nat} (spec : ModulusSpec width) where
 deriving DecidableEq
 
 /-- Every pair of intrinsic residues is a valid modular-multiplication input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} {spec : ModulusSpec width} (_input : Input spec) : Prop :=
   True
 
@@ -144,7 +143,6 @@ namespace Square
 abbrev Input {width : Nat} (spec : ModulusSpec width) := Residue spec
 
 /-- Every intrinsic residue is a valid modular-squaring input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} {spec : ModulusSpec width} (_input : Input spec) : Prop :=
   True
 

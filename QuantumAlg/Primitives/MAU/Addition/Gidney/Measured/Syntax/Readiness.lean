@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Transport
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Storage.Word
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Paid phase reads are supplied by preceding actual measurements

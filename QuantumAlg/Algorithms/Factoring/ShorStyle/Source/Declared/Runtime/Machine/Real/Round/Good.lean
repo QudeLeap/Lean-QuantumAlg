@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Round.Separation
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Round.Frame
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 
 /-!
 # The actual scoped recovery writes a factor on counted good observations

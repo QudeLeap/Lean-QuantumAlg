@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Output.Reference
-import all QuantumAlg.Core.Execution.Basis.Seeded
 
 /-!
 # Complete output and reusable-bank state of the actual native batch

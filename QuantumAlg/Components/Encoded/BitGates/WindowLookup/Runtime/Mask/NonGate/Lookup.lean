@@ -7,11 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.NonGate.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.NonGate.Local
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Scope
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Pruning
-import Lean.Elab.Tactic.Omega
 
 /-! # Independent non-gate labels of the one physical row loader -/
 

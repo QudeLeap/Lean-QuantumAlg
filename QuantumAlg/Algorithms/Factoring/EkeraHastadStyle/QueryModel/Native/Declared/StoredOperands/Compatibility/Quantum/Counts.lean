@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Scope
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Stage.Accounting
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Paid
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induction
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Exact original quantum coordinates of the actual normalized stage -/
 

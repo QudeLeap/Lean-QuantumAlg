@@ -11,7 +11,6 @@ public import QuantumAlg.Primitives.QFT.Native.FourierMatrix
 public import QuantumAlg.Primitives.QFT.Native.Matrix
 public import QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Matrix
-import all QuantumAlg.Core.Base.Gate.Unitary.Adjoint
 
 /-!
 # Original inverse Fourier target of the explicit native word

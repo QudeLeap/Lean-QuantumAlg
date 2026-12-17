@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.Swap.Parallel
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Complete numerical A/Y exchange in the original three physical CNOT layers

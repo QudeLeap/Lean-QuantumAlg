@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Layout
 import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Exact original-store preservation by every reset scratch write

@@ -14,7 +14,6 @@ public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Core.Base.Model
 public import QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage.Generic
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
 
 /-! # Original ordered-key averaging over the actual borrowed-input program -/
 
@@ -24,7 +23,7 @@ open EkeraHastadStyle.Canonical
 
 noncomputable section
 
-variable [Configuration]
+variable {batchExtra : Nat} [Configuration batchExtra]
 
 variable {environment :
   (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment}

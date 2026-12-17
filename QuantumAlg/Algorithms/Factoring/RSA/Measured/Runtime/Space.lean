@@ -78,7 +78,7 @@ private lemma reloadScratch_le (N : Nat) :
     Member.Trial.reloadScratch (arithmeticBits N) ≤ runtimeScratchSpace N :=
   (SpacePool.le_max_right _ _).trans ((SpacePool.le_max_right _ _).trans (roundScratch_le N))
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The retained operand frame, measured words and sole bank stay live together. -/
 def runtimeLiveSpace (N count : Nat) : SpacePool .quantum :=
@@ -142,8 +142,8 @@ private lemma ready_resident (count : Nat) :
   change (ShortDLP.CompiledMAU.Recycling.Measured.context (callerContext base N count)
     (caller_noQuantum base noQuantum N count) (shortLogBits N) (tradeoffBits N)
     (arithmeticBits N)).residentSpace = _
-  rw [ShortDLP.CompiledMAU.Recycling.Measured.context_resident, callerContext_resident,
-    runtimeLiveSpace]
+  rw [ShortDLP.CompiledMAU.Recycling.Measured.context_resident, callerContext_resident]
+  dsimp only [runtimeLiveSpace]
   ac_rfl
 
 private lemma ready_auxiliary (count : Nat) :
@@ -157,7 +157,8 @@ private lemma ready_auxiliary (count : Nat) :
     (SpacePool.ofQuantumLayout
       (MAU.Multiplication.Gidney.Measured.Physical.qubits (arithmeticBits N)).toQuantum +
       (callerContext base N count).auxiliarySpace) = _
-  rw [callerContext_auxiliary, runtimeLiveSpace]
+  rw [callerContext_auxiliary]
+  dsimp only [runtimeLiveSpace]
   ac_rfl
 
 private lemma frame_le_live (count : Nat) : runtimeFrameSpace N count ≤ runtimeLiveSpace N count :=

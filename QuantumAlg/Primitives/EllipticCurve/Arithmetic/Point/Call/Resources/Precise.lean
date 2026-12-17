@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control.Res
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Swap.Resources.Counts
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Resources.Counts
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Mask.Resources.Counts
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-! # Coordinate-specific actual Call bounds retain full resets and stored-mask feedback -/
 

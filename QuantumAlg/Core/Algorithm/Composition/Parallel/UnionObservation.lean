@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.Projection
 import all QuantumAlg.Core.Execution.Context.Embedding.Union
-import all QuantumAlg.Core.Execution.State.Coordinate.Transport
 
 /-!
 # The opposite local subsystem is the unchanged physical frame

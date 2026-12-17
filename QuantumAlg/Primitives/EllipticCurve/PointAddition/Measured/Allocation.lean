@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Runtime
-import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 
 /-!
 # Measured point addition on the actual allocated workspace

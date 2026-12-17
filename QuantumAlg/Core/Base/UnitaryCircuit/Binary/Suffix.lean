@@ -10,9 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 public import QuantumAlg.Core.Base.Layout.Qubit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Layout.Quantum.Relabeling
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Qubit
 
 /-!

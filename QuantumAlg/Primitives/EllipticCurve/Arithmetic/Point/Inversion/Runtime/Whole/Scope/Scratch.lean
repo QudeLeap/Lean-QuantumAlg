@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Scope.Separation
-import all QuantumAlg.Components.Classical.CounterDispatch.Readout
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # One actual fresh scratch lifetime around all fixed runtime EEA arms

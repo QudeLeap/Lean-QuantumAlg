@@ -263,7 +263,7 @@ lemma cost_update_eq_sandwich {M : ℕ} {ψ : m → ℂ} {O : Matrix m m ℂ} {H
           ((ansatzL H θ k)ᴴ * O * ansatzL H θ k) (H k) t := by
   -- The gate list of the updated parameters, with the `k`-th entry singled out.
   have hk : (k : ℕ) < (List.ofFn (fun j : Fin M => rotGen (H j) (θ j))).length := by
-    rw [List.length_ofFn]; exact k.2
+    rw [List.length_ofFn]; exact k.isLt
   -- Split the ordered product `U = Lmat * R_{H_k}(t) * Rmat`.
   have hsplit : ansatz H (Function.update θ k t)
       = ansatzL H θ k * (rotGen (H k) t * ansatzR H θ k) := by

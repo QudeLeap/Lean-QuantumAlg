@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-public import QuantumAlg.Algorithms.OrderFinding.General.Recovery.Specification
+public import QuantumAlg.Primitives.OrderFinding.Recovery.Specification
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
 

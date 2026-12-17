@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Reflection.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Columns.Native
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 import all QuantumAlg.Core.Base.Gate.Columns
 
 /-!

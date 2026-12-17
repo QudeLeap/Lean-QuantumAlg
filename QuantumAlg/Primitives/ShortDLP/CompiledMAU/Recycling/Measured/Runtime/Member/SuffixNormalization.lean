@@ -9,7 +9,6 @@ module
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.MeasurementFiber
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Arithmetic
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Arithmetic
 
 /-!
 # Fixed-readout arithmetic normalization for the actual suffixes

@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Execution.Input.Oracle.Service
 public import QuantumAlg.Core.Execution.Input.Oracle.Projection
 import all QuantumAlg.Core.Execution.Input.Oracle.Service
 import all QuantumAlg.Core.Execution.Input.Oracle.Projection
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Unconditional child admission with independent persistent services

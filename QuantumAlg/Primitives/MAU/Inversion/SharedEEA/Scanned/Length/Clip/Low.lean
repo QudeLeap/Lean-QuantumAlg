@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Clip.Latch
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Difference.Readout
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Difference.Frame
 
 /-! # Exact original low operands and borrow retained by the actual activation word -/
 

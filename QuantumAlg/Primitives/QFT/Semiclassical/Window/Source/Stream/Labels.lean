@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Partition.Layout
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Ports
-import all QuantumAlg.Util.FinPow
 
 /-!
 # The same paired mathematical source labels supply every real window

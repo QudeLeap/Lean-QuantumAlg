@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit
 public import QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 
 /-!
 # Native execution on the same ordered physical wires

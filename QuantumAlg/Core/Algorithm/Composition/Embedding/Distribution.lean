@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Algorithm.Composition.Embedding.Execution
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
 import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Probability
 
 /-!
 # Relational distributions of the original embedded child

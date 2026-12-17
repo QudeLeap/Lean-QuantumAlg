@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Input
 public import QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Components.Gates.ClassicalMask.Input
-import all QuantumAlg.Components.Classical.Model.BitWord.Placement
-import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 

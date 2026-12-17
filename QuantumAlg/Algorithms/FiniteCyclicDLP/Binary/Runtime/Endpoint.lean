@@ -36,7 +36,7 @@ public lemma Geometry.ofProblem_fits (source : KnownOrderProblem G) :
     decide
   · have nontrivial : 1 < source.order := by have := source.order_pos; omega
     have prior : 2 ^ (Nat.clog 2 source.order - 1) < source.order :=
-      Nat.pow_pred_clog_lt_self Nat.one_lt_two nontrivial
+      Nat.pow_pred_clog_lt_self 2 nontrivial
     have positive := Nat.clog_pos Nat.one_lt_two nontrivial
     calc
       2 ^ Nat.clog 2 source.order = 2 ^ (Nat.clog 2 source.order - 1 + 1) := by

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Division.SharedEEA.Program
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Budget
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 
 /-!
 # Independent resources of actual shared-EEA division accumulation

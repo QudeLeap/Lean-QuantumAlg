@@ -27,9 +27,10 @@ def literalQuantumTime (N additionalMembers count : Nat) : Nat :=
   if count = 0 then 0 else 1 + count * ((additionalMembers + 2) * member)
 
 /-- The exact same supported-path bound can be emitted by its scalar arithmetic. -/
-lemma operativeTime_eq_literal [configuration : Configuration] (N count : Nat) :
+lemma operativeTime_eq_literal
+    {batchExtra : Nat} [configuration : Configuration batchExtra] (N count : Nat) :
     (if count = 0 then 0 else runOddQuantumTimeBound N count) =
-      literalQuantumTime N configuration.additionalMembers count := rfl
+      literalQuantumTime N Configuration.additionalMembers count := rfl
 
 end
 

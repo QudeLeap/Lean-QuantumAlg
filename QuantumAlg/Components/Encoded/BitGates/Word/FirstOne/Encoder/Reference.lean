@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.FirstOne.Encoder.Correctness
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual first-one XOR on arbitrary coherent states and external references

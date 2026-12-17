@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Retry
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Positive
-import all QuantumAlg.Core.Execution.Reference.Probability
-import all QuantumAlg.Util.PMF.FiniteWeights
 
 /-!
 # The original finite-retry distribution of the actual measured RSA output
@@ -25,7 +23,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program.Probability
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open scoped BigOperators

@@ -7,14 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection.Action
-import all QuantumAlg.Components.Oracle.ZeroReflection
 import all QuantumAlg.Components.Encoded.BitGates.Small.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.PauliZ
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import all QuantumAlg.Components.Encoded.BitGates.ZeroReadout
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Core.Base.Gate.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 

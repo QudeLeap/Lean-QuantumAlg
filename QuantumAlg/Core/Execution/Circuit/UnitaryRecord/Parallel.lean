@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
 import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 import all QuantumAlg.Core.Execution.Composition.Laws
-import all QuantumAlg.Core.Execution.Composition.Parallel
 import all QuantumAlg.Core.Execution.Context.Embedding.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Exact paired records of unitary children in the actual parallel circuit -/
 

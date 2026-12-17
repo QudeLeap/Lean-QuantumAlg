@@ -30,7 +30,7 @@ open ParameterizedPointAddition.Workspace
 
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 local instance modulusNeZero : NeZero params.modulus.val :=
   ⟨Nat.ne_of_gt params.modulusPos⟩

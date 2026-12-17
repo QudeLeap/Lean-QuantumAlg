@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.WordArithmetic
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
-import all QuantumAlg.Util.Nat.FixedWidth
-import all QuantumAlg.Util.Nat.Binary.Arithmetic
 
 /-!
 # Zero-bit and one-bit bases of the HRS recursion

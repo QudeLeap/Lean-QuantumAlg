@@ -10,20 +10,11 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Reference
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Seed
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
-import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Measurement.Fibers
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import all QuantumAlg.Core.Execution.State
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame.Observation
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Parent.Kernel
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing.Parent
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Parent.Kernel
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Selection.InputFiber
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-! # The original conditional Fourier kernel of the literal RSA member -/
 
@@ -39,7 +30,7 @@ noncomputable section
 local instance {A : Type} : DecidableEq A := Classical.decEq A
 local instance (p : Prop) : Decidable p := Classical.propDecidable p
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N count : Nat)
 
 private def parentParameter (batch : Fin count) :

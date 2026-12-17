@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Prefix.Program
-import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Program
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Actual construction of the two original natural factor candidates

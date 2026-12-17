@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Scope.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Scope.Children.Frame
-import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Record.Frame
 
 /-!
 # Complete input preservation through preparation and paid EEA dispatch

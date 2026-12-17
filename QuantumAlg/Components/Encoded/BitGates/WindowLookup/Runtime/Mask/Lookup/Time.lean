@@ -10,9 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Look
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Time
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Full
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Pruning
-import all QuantumAlg.Core.Execution.Time
-import Lean.Elab.Tactic.Omega
 
 /-! # The actual fixed packed lookup retains its native quantum-time bound -/
 

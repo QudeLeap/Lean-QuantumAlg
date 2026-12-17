@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Encoding
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Parameters
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Correctness
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Frame
 

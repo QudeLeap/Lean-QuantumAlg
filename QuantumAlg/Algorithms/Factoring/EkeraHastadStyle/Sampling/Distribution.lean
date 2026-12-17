@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Recovery.Batch.Values
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
 import all QuantumAlg.Primitives.ShortDLP.BornProbability
-import all QuantumAlg.Util.PMF
-import Mathlib.Probability.Distributions.Uniform
 
 /-!
 # Original Ekerå--Håstad same-source batch distributions

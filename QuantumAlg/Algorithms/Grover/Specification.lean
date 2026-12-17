@@ -15,10 +15,8 @@ public import QuantumAlg.Algorithms.Grover.Storage
 public import QuantumAlg.Core.Measure.Distribution
 import all QuantumAlg.Algorithms.Grover.Construction
 import all QuantumAlg.Algorithms.Grover.Elementary.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
 
 /-!
 # The independent complete Grover search problem

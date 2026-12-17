@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Distribution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
 
 /-!
 # Original one-attempt success after real complete feedback

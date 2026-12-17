@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.ZReset.Circuit
 import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Classical block preservation under actual reset

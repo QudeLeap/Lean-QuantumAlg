@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Isometry
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
 import all QuantumAlg.Core.Base.Gate.SupportHybrid
 
 /-!

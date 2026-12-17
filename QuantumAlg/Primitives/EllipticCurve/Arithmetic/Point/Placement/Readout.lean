@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement
-import all QuantumAlg.Util.Nat.FixedWidth
 import Mathlib.Tactic.FinCases
 
 /-!

@@ -8,15 +8,10 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Coordinates
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Space
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Resources
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Parameters
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Space
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!
 # Simultaneous space of the actual measured RSA-2048 run

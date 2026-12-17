@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.NonGate.Local
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pass
 
 /-! # Nongate accounting of the actual mask tree, controlled action and paid row -/
 

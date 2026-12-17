@@ -13,9 +13,7 @@ import all QuantumAlg.Primitives.Arithmetic.Comparator
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule.ZeroTestValue
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
-import all QuantumAlg.Util.Nat.FixedWidth
 import all QuantumAlg.Util.NumberTheory.Binary.GCD.FixedRound
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Layout
 import all QuantumAlg.Primitives.MAU.Inversion.MK.DataPath.Counter

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Reference.Spectator
 import all QuantumAlg.Core.Execution.Circuit.Reference.Preservation
-import all QuantumAlg.Core.Execution.Circuit.History
 
 /-!
 # No signalling to a joint classical spectator and quantum reference

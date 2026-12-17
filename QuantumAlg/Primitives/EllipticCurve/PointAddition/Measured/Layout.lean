@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Field
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
-import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Ports
 
 /-!
 # Actual measured affine point-addition boundary
@@ -38,8 +37,8 @@ def encoding (width : Nat) : BinaryLabelEncoding (Raw width) :=
 def selectorWire (width : Nat) : Nat := InPlaceControlled.frameWidth width + 1
 
 def selectorQubitLayout (width : Nat) : QubitLayout 1 where
-  physical_idx _ := selectorWire width
-  physical_idx_injective := fun _ _ _ => Subsingleton.elim _ _
+  physicalIdx _ := selectorWire width
+  physicalIdxInjective := fun _ _ _ => Subsingleton.elim _ _
 
 def selectorLayout (width : Nat) : QuantumLayout 1 :=
   (selectorQubitLayout width).toQuantumLayout

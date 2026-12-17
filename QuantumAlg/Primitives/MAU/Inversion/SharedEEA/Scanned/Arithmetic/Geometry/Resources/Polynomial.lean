@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Geometry.Resources
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Geometry.Coefficient.Runtime.Resources
 import all QuantumAlg.Components.GateModel.Algorithm.Resources
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-! # Polynomial bounds for the actual complete full-carry geometry words -/
 

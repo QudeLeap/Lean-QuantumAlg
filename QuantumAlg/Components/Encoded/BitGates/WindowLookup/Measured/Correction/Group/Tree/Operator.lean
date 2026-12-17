@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Assembly
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Native
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Tree.Members
-import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Partition
 
 /-! # The selected operator of the actual shared-cell correction tree -/
 

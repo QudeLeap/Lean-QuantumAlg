@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Multiplication.Columns
-import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-!
 # Independent multiplication matrices preserving every cross-sector and Reference coherence

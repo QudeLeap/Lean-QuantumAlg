@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Util.CyclicFourier
 import all QuantumAlg.Primitives.EllipticCurve.FullRange.Support
-import all QuantumAlg.Algorithms.QPE.Analysis
+import all QuantumAlg.Primitives.QPE.Basic
 
 /-!
 # Exact full-range cyclic-character Fourier mixture

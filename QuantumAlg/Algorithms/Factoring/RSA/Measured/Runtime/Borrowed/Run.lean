@@ -32,7 +32,7 @@ include quiet in
 lemma borrowedContext_empty : (borrowedContext base N).quantumWires = [] :=
   (base.quantumWires_addBorrowedInput _ _ _).trans quiet
 
-variable [Configuration]
+variable {batchExtra : Nat} [Configuration batchExtra]
 
 /-- Build the fixed measured program without inspecting a proof-side modulus witness. -/
 def borrowedRun (count : Nat) :

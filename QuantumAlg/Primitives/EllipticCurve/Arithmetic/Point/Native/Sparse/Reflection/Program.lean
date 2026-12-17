@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Reflection.Arithmetic
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.PivotFlip
-import all QuantumAlg.Components.Encoded.BitGates.Dirty.Control
 
 /-!
 # Actual coherently controlled pivot reflection with arbitrary retained work

@@ -22,8 +22,8 @@ noncomputable section
 
 /-- Canonical physical layout for the complete circuit. -/
 def layout (params : RegisterParameters) : QubitLayout (totalQubits params) where
-  physical_idx := fun index => index.val
-  physical_idx_injective := fun _ _ h => Fin.ext h
+  physicalIdx := fun index => index.val
+  physicalIdxInjective := fun _ _ h => Fin.ext h
 
 @[simp]
 lemma layout_systemIdx (params : RegisterParameters) :
@@ -35,7 +35,7 @@ def inputState (params : RegisterParameters) : QubitLayout.State (layout params)
   state := PureState.ofNormalized
     (NormalizedVector.ket (R := Qubits (totalQubits params)) 0)
     (layout params).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Terminal measurement of both exponent registers. -/
 def measurement (params : RegisterParameters) :

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete.Resources
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
 
 /-!
 # Original native event and duration bounds for scalar multiplication

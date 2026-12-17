@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Swap.Layout
 import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 
 /-!
 # The actual parallel three-CNOT word exchange

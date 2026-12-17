@@ -11,11 +11,6 @@ public import QuantumAlg.Primitives.QFT.Source.Size
 public import QuantumAlg.Components.GateModel.Algorithm.Adjoint.Size
 import all QuantumAlg.Primitives.QFT.Native
 import all QuantumAlg.Primitives.QFT.Native.Inverse
-import all QuantumAlg.Primitives.QFT.Lowering
-import all QuantumAlg.Components.Gates.ControlledPhase.Construction
-import all QuantumAlg.Components.Gates.ControlledPhase.Semantics
-import all QuantumAlg.Components.Gates.Swap
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Refinement
 
 /-!

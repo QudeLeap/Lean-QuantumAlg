@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Execution.Unitary
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual full retained blocks of each native adder instruction

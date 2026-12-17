@@ -11,20 +11,10 @@ public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Algorithm.Problem.Embedding
 import all QuantumAlg.Core.Algorithm.Composition
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Borrowed
-import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Problem.Embedding.Admission
 import all QuantumAlg.Core.Execution.Borrowed.Embedding.Restoration
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag.Admission
-import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.State.Coordinates
 
 /-!
 # Borrowed restoration for an algorithm at its physical placement

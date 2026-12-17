@@ -9,17 +9,6 @@ module
 public import QuantumAlg.Algorithms.Classical.Recovery.OrderRecovery.Execution
 import all QuantumAlg.Algorithms.Classical.Recovery.OrderRecovery.Execution
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Size
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Budget
-import all QuantumAlg.Components.Classical.Modular.NativePower.Full.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.Borrowed
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Space
 import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-! # Literal resources of the original continued-fraction recovery -/
@@ -130,7 +119,7 @@ private lemma literal_events {width phases : Nat}
     ClassicalRoutines.ConstantWord.shiftEvent, ClassicalRoutines.ConstantWord.incrementEvent,
     ClassicalRoutines.TerminalDecode.envelope, ClassicalRoutines.TerminalDecode.bitEnvelope,
     ClassicalRoutines.TerminalDecode.shiftEvent, ClassicalRoutines.TerminalDecode.incrementEvent]
-  all_goals rfl
+  rfl
 
 private lemma actual_resident {modulusWidth phaseBits : Nat}
     (spec : ClassicalAlgorithms.Modular.ModulusSpec modulusWidth)

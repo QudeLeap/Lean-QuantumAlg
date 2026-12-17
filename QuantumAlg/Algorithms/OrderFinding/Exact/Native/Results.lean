@@ -8,16 +8,13 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Canonical
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Canonical
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Execution.Minimum
 
 public import QuantumAlg.Algorithms.OrderFinding.Oracle.Canonical
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Endpoint
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Projections
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Counts
 public import QuantumAlg.Util.Nat.ChooseTwo
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Endpoint
-import all QuantumAlg.Util.Order.Finding.Widths
 
 /-! # Exact dyadic sampling at the minimum target width -/
 

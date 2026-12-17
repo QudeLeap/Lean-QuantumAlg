@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Ordering
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Tree.Native
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.RoleMatrix
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Indices
-import all QuantumAlg.Components.Gates.SingleQubit.Product
 
 /-! # The fixed shared-cell correction realizes the original packed-mask operator -/
 

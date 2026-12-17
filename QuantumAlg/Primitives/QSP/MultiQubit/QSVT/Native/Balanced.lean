@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
-import all QuantumAlg.Components.Oracle.ProjectedSignal.Circuit
-import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Components.Gates.Rotation.Operator
 
 /-!
 # Boundary-balanced projected QSVT words

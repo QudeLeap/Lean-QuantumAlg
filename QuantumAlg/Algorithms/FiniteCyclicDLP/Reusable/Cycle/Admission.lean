@@ -8,13 +8,11 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Protocol
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Protocol
-import all QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Actual next-input admission for the binary reusable bank

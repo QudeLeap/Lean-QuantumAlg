@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pass
-import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
 import all QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Form the fixed mask levels from the actual allocated bits and original owned targets -/
 

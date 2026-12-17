@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Program
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!

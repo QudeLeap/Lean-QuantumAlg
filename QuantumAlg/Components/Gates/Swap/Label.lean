@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.Swap.Operator
 import all QuantumAlg.Components.Gates.Swap.Operator
-import all QuantumAlg.Components.QubitPrimitive.Operator
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Original addressed SWAP label action

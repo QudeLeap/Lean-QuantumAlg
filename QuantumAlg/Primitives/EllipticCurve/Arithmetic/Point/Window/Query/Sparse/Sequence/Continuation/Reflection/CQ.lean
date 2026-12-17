@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Reflection.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Blocks
-import all QuantumAlg.Core.Execution.Instrument.Execution
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Util.Logic.Ite
 
 /-!
 # The actual exceptional query and right-associated reflection group

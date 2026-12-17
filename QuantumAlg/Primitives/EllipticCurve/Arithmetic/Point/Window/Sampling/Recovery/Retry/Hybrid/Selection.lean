@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Probability
-import all QuantumAlg.Core.Execution.Circuit.Effect
-import all QuantumAlg.Core.Base.Gate.Effect.Bounds
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
-import all QuantumAlg.Core.Execution.Input.Successor.Sequence
 
 /-! # Selecting the paid continuation on positive preparation records -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Matrix.Original
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete original correction records from fixed parallel feedback

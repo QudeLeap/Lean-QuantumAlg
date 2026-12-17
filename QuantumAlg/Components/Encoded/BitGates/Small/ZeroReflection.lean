@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Small.Phase
 import all QuantumAlg.Components.Encoded.BitGates.DiagonalConjugation
 import all QuantumAlg.Components.Encoded.BitGates.PauliZ
-import all QuantumAlg.Components.Encoded.BitGates.Basic
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
 
 /-!
 # Positive zero reflections at small widths without work wires

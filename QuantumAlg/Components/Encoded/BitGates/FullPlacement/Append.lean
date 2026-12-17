@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Inverse
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Append an exactly retained existing word to a complete physical frame

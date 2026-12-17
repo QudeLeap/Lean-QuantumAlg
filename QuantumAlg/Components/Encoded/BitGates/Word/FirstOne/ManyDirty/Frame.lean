@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.FirstOne.Frame
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
 import Mathlib.Data.Fintype.Card
 
 /-!

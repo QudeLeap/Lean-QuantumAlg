@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Positions
 import all QuantumAlg.Components.Gates.ClassicalMask.Leaf
-import all QuantumAlg.Core.Execution.Context.Permutation.References
 import Lean.Elab.Tactic.Omega
 
 /-! # Keep the actual bit and physical wire entries of each interval together -/

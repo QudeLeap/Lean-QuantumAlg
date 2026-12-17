@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.Recovery
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Semantics
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Exposure.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Paid nearest recovery through actual candidate verification and first-success selection

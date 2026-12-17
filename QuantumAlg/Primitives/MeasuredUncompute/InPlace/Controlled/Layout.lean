@@ -7,14 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.OperatorAgreement
-import all QuantumAlg.Core.Execution.Context.Union.Store.Laws
-import all QuantumAlg.Core.Execution.Owned.Qubits
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Frame.Controlled
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Runtime.Frame
-import all QuantumAlg.Core.Base.Layout.Quantum.IdentityPosition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # One actual owned control beside the measured arithmetic frame
@@ -65,8 +58,8 @@ private lemma original_bounded (width : Nat) (wire : Nat)
 
 /-- The supplied control is one actual dimension-two system. -/
 def controlQubitLayout (width : Nat) : QubitLayout 1 where
-  physical_idx _ := controlWire width
-  physical_idx_injective := fun _ _ _ => Subsingleton.elim _ _
+  physicalIdx _ := controlWire width
+  physicalIdxInjective := fun _ _ _ => Subsingleton.elim _ _
 
 def controlLayout (width : Nat) : QuantumLayout 1 :=
   (controlQubitLayout width).toQuantumLayout

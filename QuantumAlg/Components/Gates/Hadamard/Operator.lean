@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Hadamard targets with untouched trailing qubits

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
 
 /-!
 # A fresh source batch on an existing quantum bank and measurement cells

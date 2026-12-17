@@ -55,14 +55,14 @@ private lemma selection_literal (width : Nat) :
     checkedSelectionEnvelope model width =
       sharedCheckedDecision model width + signedReductionLedger model width := by
   rw [checkedSelectionEnvelope, signed_reduction_event_ledger, pool_max_zero]
-  all_goals rfl
+  rfl
 
 /-- The real checked inverse charges the copied modulus, widened engine and eventual decision. -/
 private lemma shared_checked_inverse_event_ledger (width : Nat) :
     checkedInverseEnvelope model width = sharedCheckedInverseLedger model width := by
   unfold checkedInverseEnvelope sharedCheckedInverseLedger sharedCheckedRaw
   rw [widened_raw_event_ledger, selection_literal]
-  all_goals rfl
+  rfl
 
 end
 

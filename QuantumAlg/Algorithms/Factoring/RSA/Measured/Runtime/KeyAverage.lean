@@ -106,7 +106,7 @@ private def fixedKeyOfPair (pair : Pair) (good : ¬ exceptional pair) :
 
 private lemma rawKeyBranch_fixed (pair : Pair) (good : ¬ exceptional pair) :
     rawKeyBranch base noQuantum modulus environment inputs pair =
-      (run base noQuantum pair.modulus (modulus pair) (fixedKeyOfPair pair good).1.input
+      (run base noQuantum pair.modulus (modulus pair) (fixedKeyOfPair pair good).val.input
         4).outputDistribution environment (inputs pair) := rfl
 
 private lemma raw_key_success (pair : Pair) (good : ¬ exceptional pair)

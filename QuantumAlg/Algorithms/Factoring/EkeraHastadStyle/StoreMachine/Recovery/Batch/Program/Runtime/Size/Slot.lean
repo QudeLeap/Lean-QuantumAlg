@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime.Depth
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Size
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
 

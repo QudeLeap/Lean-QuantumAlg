@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Components.GateModel.Algorithm.Adjoint
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-!

@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.N
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Coordinates
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Resources.Classical
 import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native.Resources
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-! # Native event coordinates of the actual stored-order checker -/
 

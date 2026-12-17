@@ -9,15 +9,9 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Placement.Resources
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.LowShift.Increment
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.SignQuotient
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.Preparation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.Addition
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.PrefixAddition
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Address.Phase
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Selection.Scan.Resources
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Selection
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Full
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources.Empty
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-! # Event counts for address preparation and selection at arbitrary widths -/
 

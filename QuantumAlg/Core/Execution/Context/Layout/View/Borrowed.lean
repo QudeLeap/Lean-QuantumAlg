@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Layout.View
 import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Role-preserving views retain complete borrowed interfaces

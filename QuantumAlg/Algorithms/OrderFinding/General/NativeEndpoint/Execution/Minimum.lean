@@ -15,9 +15,6 @@ public import QuantumAlg.Util.Nat.ChooseTwo
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.Probability
-import all QuantumAlg.Util.Order.Finding
-import all QuantumAlg.Util.Classical.OrderRecovery
 
 /-!
 # General order finding on signed inputs and canonical register widths

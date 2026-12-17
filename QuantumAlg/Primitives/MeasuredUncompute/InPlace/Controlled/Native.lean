@@ -10,9 +10,6 @@ import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Controlled
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.EEAFrame.Controlled
 import all QuantumAlg.Primitives.MeasuredUncompute.ReusedProduct.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
-import all QuantumAlg.Core.Execution.QubitReadouts
 
 /-!
 # Actual native active arithmetic and inactive preservation

@@ -10,13 +10,7 @@ public import QuantumAlg.Algorithms.SuperdenseCoding.Specification
 public import QuantumAlg.Algorithms.SuperdenseCoding.Channel
 import all QuantumAlg.Algorithms.SuperdenseCoding.Specification
 import all QuantumAlg.Algorithms.SuperdenseCoding.Channel
-import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
 import all QuantumAlg.Core.Execution.Borrowed.Support
-import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State.Preservation
 
 /-!
 # Local admission applies to every complete reference extension

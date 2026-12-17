@@ -11,8 +11,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Core.Algorithm.Unitary.Owned
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Owned qubit execution with an independent binary operator

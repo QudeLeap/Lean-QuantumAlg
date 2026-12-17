@@ -9,13 +9,7 @@ module
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
 public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Certificate
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.ProjectorPhase
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Invariant
-import all QuantumAlg.Components.Oracle.ProjectedSignal
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Actual projected QSVT realizations
@@ -68,7 +62,6 @@ public structure RealProjectedQSVTRealization {N : Nat} (U : UnitaryOperator (Qu
 namespace RealProjectedQSVTRealization
 
 /-- Resident systems are the full physical interface of the constructed circuit. -/
-@[nolint unusedArguments]
 public def liveSpace {N : Nat} {U : UnitaryOperator (Qubits N)}
     {left right : OrthogonalProjector N} {L : Nat} {target : HilbertOperator (Qubits N)}
     (_realization : RealProjectedQSVTRealization U left right L target) : SpacePool .quantum :=

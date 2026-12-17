@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-!
 # Independent static bounds through heterogeneous allocation

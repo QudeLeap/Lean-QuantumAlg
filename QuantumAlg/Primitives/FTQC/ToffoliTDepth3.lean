@@ -12,28 +12,10 @@ public import QuantumAlg.Primitives.FTQC.Toffoli7T.Realization
 import all QuantumAlg.Primitives.FTQC.ToffoliTDepth3.Base
 import all QuantumAlg.Primitives.FTQC.ToffoliTDepth3.Entries.Low
 import all QuantumAlg.Primitives.FTQC.ToffoliTDepth3.Entries.High
-import all QuantumAlg.Primitives.FTQC.CliffordLayers
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Realization
-import all QuantumAlg.Analysis.FTQC.CliffordT.Word
 import all QuantumAlg.Analysis.FTQC.CliffordT.Identities
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Kets
-import all QuantumAlg.Components.Gates
-import all QuantumAlg.Components.QubitPrimitive
-import all QuantumAlg.Components.QubitPrimitive.Operator
-import all QuantumAlg.Core.Base.WireAddress
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Core.Base
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Util.FinPow
-import all QuantumAlg.Util.Matrix.Diagonal
-import all QuantumAlg.Util.Sum
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import Mathlib.Tactic
 
 /-!
 # A seven-T, three-stage Toffoli on three data qubits

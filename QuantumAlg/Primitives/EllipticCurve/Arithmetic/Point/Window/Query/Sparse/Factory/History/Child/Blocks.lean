@@ -1,6 +1,5 @@
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.History.Child
-import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map.Blocks
 
 /-! # Complete child density blocks under the actual history association -/

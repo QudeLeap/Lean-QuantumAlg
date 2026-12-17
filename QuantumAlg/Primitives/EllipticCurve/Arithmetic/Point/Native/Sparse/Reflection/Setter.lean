@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Reflection.PlacedProgram
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Source.Word
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.WireBit
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
 
 /-! # Exact complete-frame setter law of the native pivot program, with arbitrary original flags -/
 

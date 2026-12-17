@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Prep
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Values
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Unpack.Coordinates
-import all QuantumAlg.Components.Classical.EllipticCurve.Representation.Canonical
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
 
 /-!
 # Actual returned-Store row values of paid signed preparation

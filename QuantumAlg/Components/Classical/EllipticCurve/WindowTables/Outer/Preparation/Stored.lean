@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Paid loading of stored curve parameters into the outer table frame

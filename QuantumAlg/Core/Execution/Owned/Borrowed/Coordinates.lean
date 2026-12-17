@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Separate binary coordinates for the actual owned and borrowed words

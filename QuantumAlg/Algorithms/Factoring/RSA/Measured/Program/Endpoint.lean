@@ -29,7 +29,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 variable {environment : MeasuredRSAModel.Environment}
 
 open Execution EkeraHastadStyle.Canonical

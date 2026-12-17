@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Algorithm.Composition
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.Observation
 import all QuantumAlg.Core.Execution.Borrowed.Support
-import all QuantumAlg.Core.Execution.State.Marginal.Reference
 
 /-!
 # Actual parallel final-state and path marginals

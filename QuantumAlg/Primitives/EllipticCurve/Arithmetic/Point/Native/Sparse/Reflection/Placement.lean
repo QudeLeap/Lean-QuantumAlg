@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Reflection.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
 
 /-!
 # The real point word and original two pivot bits, with every other system retained

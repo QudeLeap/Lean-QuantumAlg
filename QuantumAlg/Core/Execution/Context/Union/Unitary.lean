@@ -13,7 +13,6 @@ import all QuantumAlg.Core.Execution.Context.Union.Basis
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Actual unitary instructions in a disjoint runtime frame

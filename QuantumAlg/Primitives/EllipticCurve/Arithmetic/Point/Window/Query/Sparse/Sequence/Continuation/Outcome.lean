@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Path
 
 /-!
 # Complete original third-query paths in their physical result-word coordinates

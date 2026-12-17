@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Complete original-label fibers of actual quantum updates

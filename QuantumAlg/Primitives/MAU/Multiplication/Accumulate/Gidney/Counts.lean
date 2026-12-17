@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Gates
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.ControlPushdown
 
 /-!
 # Native single-qubit count of selected modular accumulation

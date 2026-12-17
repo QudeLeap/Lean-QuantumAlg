@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Original
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State.History
 
 /-!
 # Original measured teleportation with fixed parallel feedback

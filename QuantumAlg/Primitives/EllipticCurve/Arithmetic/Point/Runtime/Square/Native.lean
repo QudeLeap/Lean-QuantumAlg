@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Square.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-! # Native square code on an already placed bank -/
 

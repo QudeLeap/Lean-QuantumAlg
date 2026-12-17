@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Blocks
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Read
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Work
 
 /-!

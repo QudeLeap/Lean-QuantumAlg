@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Semantics
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Comparison
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Preservation
 
 /-!
 # Borrowed values through the real residue decision

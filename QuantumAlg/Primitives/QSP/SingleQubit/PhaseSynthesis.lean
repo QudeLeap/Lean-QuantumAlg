@@ -148,7 +148,7 @@ lemma hasRealParity_smul (c : ℝ) {P : ℝ[X]} {d : ℕ}
   intro n hn
   apply hP n
   intro hcoeff
-  rw [Polynomial.coeff_smul, hcoeff] at hn
+  rw [AddMonoidAlgebra.coeff_smul_apply, hcoeff] at hn
   simp at hn
 
 /-- If `|P(x)| <= 1/2` on the unit interval, then `2 * even(P)` is bounded by

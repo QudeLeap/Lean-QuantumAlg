@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Se
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Count
 import all QuantumAlg.Components.GateModel.Algorithm.Resources.Events
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-! # The paid chronological parity row on the supplied table and mask cells -/

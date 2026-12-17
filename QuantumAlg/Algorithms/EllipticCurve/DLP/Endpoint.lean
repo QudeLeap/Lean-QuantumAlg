@@ -13,12 +13,8 @@ public import QuantumAlg.Algorithms.EllipticCurve.DLP.CalibratedProgram
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Allocation
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Failure
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Calibrated
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Literal.Scalar
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Literal.Event.Syntax
-import all QuantumAlg.Algorithms.Factoring.Common
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Probability.Model
 
 /-!
 # Original-input declared ECDLP with complete execution and scalar resources

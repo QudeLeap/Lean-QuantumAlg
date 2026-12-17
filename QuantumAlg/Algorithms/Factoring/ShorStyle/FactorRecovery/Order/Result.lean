@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Order.Input
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Order.Execution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Dispatch.Result
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
 
 /-!
 # The actual non-exceptional factor tail returns the original recovered-order selector

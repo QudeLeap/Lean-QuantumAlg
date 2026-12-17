@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.FirstOne.ManyDirty.Frame
 import all QuantumAlg.Components.Encoded.BitGates.Word.FirstOne.Policy
-import all QuantumAlg.Components.Encoded.BitGates.Word.Dirty.ZeroTest
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern
 
 /-!
 # Actual complete source zero test with an existing restored arbitrary bank

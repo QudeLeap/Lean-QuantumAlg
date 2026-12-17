@@ -9,11 +9,7 @@ module
 public import QuantumAlg.Primitives.QFT.Source.Matrix
 public import QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Primitives.QFT.Source.Matrix
-import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Primitive
 import all QuantumAlg.Primitives.QFT.Mathematics.PhaseFactors
-import all QuantumAlg.Components.Gates.ControlledPhase.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # The actual native QFT phase layer

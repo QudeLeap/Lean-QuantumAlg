@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint.Contract
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint.Contract
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
 
 /-! # Public compatibility facts for the original borrowed inputs -/
 

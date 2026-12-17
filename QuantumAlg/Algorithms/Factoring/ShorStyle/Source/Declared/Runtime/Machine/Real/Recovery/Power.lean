@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Execution
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # The actual half-order power reads all three real stored operands

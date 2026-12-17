@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Batch.Seed
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Selection
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Initialization
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Observation
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # Chronological complete-parent kernels of the actual measured RSA suffix
@@ -25,7 +24,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured

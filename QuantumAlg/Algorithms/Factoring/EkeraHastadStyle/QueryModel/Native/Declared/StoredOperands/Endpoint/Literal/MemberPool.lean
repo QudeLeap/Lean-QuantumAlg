@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample.Budget
 import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 
 /-! # Literal native coordinates for one actual declared Fourier member -/
 

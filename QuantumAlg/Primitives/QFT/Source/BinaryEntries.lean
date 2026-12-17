@@ -10,11 +10,7 @@ public import QuantumAlg.Primitives.QFT.Source.Matrix
 import all QuantumAlg.Primitives.QFT.Source.Matrix
 import all QuantumAlg.Primitives.QFT.Source.LeadingEntries
 import all QuantumAlg.Primitives.QFT.Source.TailEntries
-import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Util.FinPow.BinaryBasis.Pair
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow.BitReverse
 
 /-!
 # Recursive native entries in the original paired binary labels

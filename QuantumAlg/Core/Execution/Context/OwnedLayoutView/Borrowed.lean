@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView
 import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Borrowed interfaces retain their physical and classical coordinates

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Seed.Record
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 
 /-! # Values established by the actual four seed-cell writes -/
 

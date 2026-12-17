@@ -7,9 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Operator
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born
+import all QuantumAlg.Primitives.OrderFinding.Native.Born
 import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Base.State.Density
 
 /-!
 # Coherent state of the actual selected source word

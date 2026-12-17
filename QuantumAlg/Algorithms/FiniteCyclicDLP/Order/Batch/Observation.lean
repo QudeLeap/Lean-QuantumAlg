@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Probability
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Readout
 
 /-!
 # Actual terminal observations of the fresh-bank sampler

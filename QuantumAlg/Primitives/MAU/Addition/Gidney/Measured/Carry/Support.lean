@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Gates
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Gates
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Full physical read/write support of the literal native carry word

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Frame.Prefix
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Layout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Parameters
 
 /-!
 # The original field-width query on the complete runtime arithmetic bank

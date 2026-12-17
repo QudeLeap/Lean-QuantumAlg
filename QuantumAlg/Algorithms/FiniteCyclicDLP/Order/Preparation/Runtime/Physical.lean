@@ -6,12 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Native
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Native
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Separated.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Wire
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Composition
 
 /-! # Preserve the actual source addresses when padding to the public exponent width -/
 

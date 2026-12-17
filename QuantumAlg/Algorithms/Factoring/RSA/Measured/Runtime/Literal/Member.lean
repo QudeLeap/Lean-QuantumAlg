@@ -54,7 +54,7 @@ private lemma prepared_eq_literal (width : Nat) :
       (Negative.negativePrefixBudget (width + 1) +
         (width + 1) • Row.rowClassicalBudget (width + 1))) = _
   rw [checkedInverse_eq_literal]
-  all_goals rfl
+  rfl
 
 private def literalSuffix (width bits : Nat) : ResourcePool Model :=
   ResourcePool.scale bits

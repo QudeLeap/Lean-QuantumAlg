@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Pair
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Space
 
 /-! # Actual two-bank allocation accounts for both live preparation frames -/

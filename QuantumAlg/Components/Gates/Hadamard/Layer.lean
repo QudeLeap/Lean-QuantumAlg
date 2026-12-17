@@ -16,8 +16,6 @@ import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Actual parallel native Hadamard layers

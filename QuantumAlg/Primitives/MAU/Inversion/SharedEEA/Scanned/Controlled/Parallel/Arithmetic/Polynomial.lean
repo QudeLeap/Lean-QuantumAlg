@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Para
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Arithmetic.Toggle.Polynomial
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Remainder.Parallel.Polynomial
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Prepared.Resources.Polynomial
-import all QuantumAlg.Components.GateModel.Algorithm.Resources
 
 /-! # Independent polynomial resources of actual paired selected arithmetic -/
 

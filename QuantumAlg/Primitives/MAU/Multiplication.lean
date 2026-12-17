@@ -8,13 +8,8 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
-import Mathlib.Tactic
-import all QuantumAlg.Components.Encoded.BasisMap
 import all QuantumAlg.Util.ModularMultiplicationDomain
 import all QuantumAlg.Util.ZModUnits
-import all QuantumAlg.Components.Encoded.Circuit
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate
 
 /-!

@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.QPE.Basic
+public import QuantumAlg.Primitives.QPE.Basic
 public import QuantumAlg.Algorithms.QPE.Endpoint
 public import QuantumAlg.Algorithms.QPE.Endpoint.Results
 

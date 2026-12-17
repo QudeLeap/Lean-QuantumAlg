@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Input
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Rows
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
 
 /-! # Store predicates established by paid signed-row preparation -/
 

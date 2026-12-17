@@ -8,17 +8,10 @@ module
 
 import all QuantumAlg.Primitives.HadamardTest.Execution
 import all QuantumAlg.Primitives.HadamardTest.Specification
-import all QuantumAlg.Primitives.HadamardTest.Construction
-import all QuantumAlg.Primitives.HadamardTest.Basic
-import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Core.Execution.State.Preservation
 import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # The actual prepared and evolved Hadamard-test state

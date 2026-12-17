@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Isometry
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Clean-helper injectivity of the complete actual measured reduction label

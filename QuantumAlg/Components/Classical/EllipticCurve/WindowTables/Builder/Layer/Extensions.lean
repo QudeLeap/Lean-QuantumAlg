@@ -12,8 +12,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.La
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Inputs.Rows
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Extend.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Extend.Preservation
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Columns
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 
 /-!
 # Original group values through the actual secant-extension pass

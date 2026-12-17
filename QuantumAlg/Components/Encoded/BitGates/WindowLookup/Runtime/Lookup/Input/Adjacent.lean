@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.Pivot
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Classical.Cost
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.SelectedOperators
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 
 /-! # The original lookup's span-one propagation after the native pivot -/
 

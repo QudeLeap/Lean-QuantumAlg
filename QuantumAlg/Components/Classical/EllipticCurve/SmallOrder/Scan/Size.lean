@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Finish.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Size
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-!
 # Complete static size of the three-cell point scan

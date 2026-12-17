@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.Gate.Model
 public import QuantumAlg.Components.Gates.Operator
 public import QuantumAlg.Components.Gates.PhaseOperator
 import all QuantumAlg.Core.Base.Gate.Model
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.PhaseOperator
 

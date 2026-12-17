@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.PositivePath
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Support
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Selection.Support
 
 /-! # An actual positive history supplies both chronological paths and the chosen guard arm -/
 

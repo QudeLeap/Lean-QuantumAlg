@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization.Restricted
 
 /-!
 # Complete actual checked-inverse execution

@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Source.Primitive
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros
 
 /-! # Native Fourier source instructions do not rely on descriptive macro annotations -/
 

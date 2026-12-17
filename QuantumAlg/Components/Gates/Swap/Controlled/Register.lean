@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.Swap.Controlled.Qubits
 import all QuantumAlg.Components.Gates.Swap.Controlled.Qubits
-import all QuantumAlg.Components.Gates.Swap.Controlled.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Actual native controlled exchange of two equal-width registers

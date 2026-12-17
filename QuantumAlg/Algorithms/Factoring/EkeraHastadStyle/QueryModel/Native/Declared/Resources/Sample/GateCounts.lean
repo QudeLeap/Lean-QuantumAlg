@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage.Macros
 
 /-! # Original native gate counts for one declared member and one physical bank reset -/

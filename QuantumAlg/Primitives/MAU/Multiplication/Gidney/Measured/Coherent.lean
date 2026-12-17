@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Coherent
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Frame
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Semantics
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
 
 /-!
 # Actual multiplier common scalar on every complete original record and reference family

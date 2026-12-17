@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Context.Layout
 
 /-!
 # Preparation agrees with the same complete physical layout

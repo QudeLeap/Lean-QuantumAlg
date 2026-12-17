@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Bounds
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Quantum
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Frame
 
 /-!
 # Literal existing placements of actual runtime window circuits

@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Util.Nat.FixedWidth.PrimeWordProduct
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Measurement
-import all QuantumAlg.Core.Execution.Prepared.Unitary
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 
 /-!
 # Independent complete-state targets for in-place modular arithmetic

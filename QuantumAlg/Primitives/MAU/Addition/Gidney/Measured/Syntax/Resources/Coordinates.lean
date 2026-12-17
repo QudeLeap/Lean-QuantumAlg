@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Resources.Native
-import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement.Resources
 
 /-!
 # Actual CNOT, physical measurement and single-qubit coordinates of measured instructions

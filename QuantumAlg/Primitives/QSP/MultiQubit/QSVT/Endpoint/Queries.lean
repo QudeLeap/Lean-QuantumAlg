@@ -11,8 +11,6 @@ public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Complex
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Complex
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Queries
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Real
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Complex
 
 /-!
 # Explicit source-query counts of the complete Hermitian endpoints

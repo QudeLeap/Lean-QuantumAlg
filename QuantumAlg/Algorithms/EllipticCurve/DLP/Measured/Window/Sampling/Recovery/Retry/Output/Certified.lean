@@ -7,13 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.Equation
-import all QuantumAlg.Util.EllipticCurve.DLP
-import all QuantumAlg.Util.FiniteCyclicDLP.SecretInput
 import all QuantumAlg.Components.Classical.EllipticCurve.Input.Validity
 import all QuantumAlg.Util.PMF.TwoOutput
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Values
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Soundness.Pack
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Soundness.Verifier
 
 /-! # The certified stored candidate identifies the unique original scalar in the actual output -/
 

@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Components.Gates.ControlledPhase.Operator
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Util.FinPow
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -89,7 +87,7 @@ power of the common `(n+1)`-qubit Fourier root. -/
 lemma qftPhaseAngle_exp_eq_omega_pow (n : Nat) (offset : Fin n) :
     Complex.exp (qftPhaseAngle offset.val * Complex.I) =
       ω (n + 1) ^ (2 ^ (Fin.rev offset).val) := by
-  rw [ω, ← Complex.exp_nat_mul]
+  rw [ω, ← Complex.exp_natCast_mul]
   congr 1
   simp only [qftPhaseAngle]
   push_cast

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Layout
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!
 # Native sparse-complement carry on the two-word frame

@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.SuperdenseCoding.Resources
 import all QuantumAlg.Algorithms.SuperdenseCoding.Resources
-import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Events
-import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Ledger
 
 /-! # One Superdense Coding block and its two paid stored-message copies -/
 

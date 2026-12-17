@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope
 import all QuantumAlg.Core.Execution.Classical.Workspace
-import Mathlib.Data.List.Nodup
 
 /-!
 # Actual half-factor scope key geometry

@@ -9,24 +9,10 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Primitives.FTQC.CliffordLayers
 import all QuantumAlg.Primitives.FTQC.CliffordLayers
-import all QuantumAlg.Analysis.FTQC.CliffordT.Word
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.QubitPrimitive
-import all QuantumAlg.Components.QubitPrimitive.Operator
-import all QuantumAlg.Core.Base.WireAddress
-import all QuantumAlg.Components.BinaryLabelEncoding
 import all QuantumAlg.Core.Base
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Util.FinPow
 import all QuantumAlg.Util.Matrix.Diagonal
 import all QuantumAlg.Util.Sum
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import Mathlib.Tactic
 
 /-!
 # Seven-T Toffoli with four T stages

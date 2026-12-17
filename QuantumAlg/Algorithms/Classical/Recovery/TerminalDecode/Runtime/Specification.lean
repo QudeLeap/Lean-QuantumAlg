@@ -9,13 +9,8 @@ module
 public import QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Record
 import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Program
 import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Record
-import all QuantumAlg.Algorithms.Classical.Endpoint
-import all QuantumAlg.Components.Classical.TerminalDecode.Encoding
-import all QuantumAlg.Components.Classical.TerminalDecode.Circuit
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.RelationalLaws
-import all QuantumAlg.Core.Execution.Probability
 
 /-! # Acceptance of the actual retained decoder under arbitrary caller correlations -/
 

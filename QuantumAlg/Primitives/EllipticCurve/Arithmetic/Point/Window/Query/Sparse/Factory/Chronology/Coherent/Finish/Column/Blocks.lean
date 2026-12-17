@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Finish.Column.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Point.Literal
-import all QuantumAlg.Core.Execution.Instrument.Remap
 
 /-! # Every actual arithmetic Kraus branch carries its full path into the common bank return -/
 

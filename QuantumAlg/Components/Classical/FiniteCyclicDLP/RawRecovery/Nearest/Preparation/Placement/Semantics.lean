@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Preparation.Correctness
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Placement
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Record
 
 /-!
 # Actual fourteen-cell nearest preparation and its normalized continuation

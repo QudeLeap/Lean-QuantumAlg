@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Program
-import all QuantumAlg.Util.Nat.FixedWidth.Unit.Exponentiation
-import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Word
 
 /-!
 # Full selected-power execution from any canonical unit seed

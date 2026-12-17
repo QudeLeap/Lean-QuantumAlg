@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Correctness
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Structural word and packed-mask reads survive writes to single bits

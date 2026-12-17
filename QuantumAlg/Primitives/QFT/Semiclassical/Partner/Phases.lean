@@ -8,13 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.Coordinates
 import all QuantumAlg.Primitives.QFT.Semiclassical.Coordinates
-import all QuantumAlg.Primitives.QFT.Semiclassical.SourceBridge
-import all QuantumAlg.Primitives.QFT.Mathematics.PhaseFactors
-import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Util.Complex
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
 
 /-!
 # Per-wire feedback factors for an arbitrary coherent partner

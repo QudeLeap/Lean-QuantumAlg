@@ -10,10 +10,8 @@ import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix
 import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix.Embedding
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Chronological
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Program
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Record
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Scoped.Word
-import all QuantumAlg.Util.ZModUnits
 
 /-! # Original operands and separate retained output families of the runtime member -/
 

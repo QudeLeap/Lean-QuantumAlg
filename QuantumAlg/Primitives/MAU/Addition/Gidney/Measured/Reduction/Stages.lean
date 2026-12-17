@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Frame
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Composition
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
 
 /-!
 # Exact successive original labels of the literal modular-reduction word

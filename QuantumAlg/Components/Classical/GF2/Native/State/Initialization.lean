@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.State.Traversal
 import all QuantumAlg.Components.Classical.GF2.Native.Load.Values
 import all QuantumAlg.Components.Classical.GF2.Native.Echelon.Semantics
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
 
 /-!
 # Original actual initialization of the seven GF(2) fields

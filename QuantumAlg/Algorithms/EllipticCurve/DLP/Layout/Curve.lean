@@ -30,7 +30,6 @@ end FixedEC
 
 /-- Canonical bit width of one prime-field coordinate.  The curve argument
 keeps the width API aligned with the curve-specific coordinate carriers. -/
-@[nolint unusedArguments]
 def fieldWidth (_E : PrimeFieldShortWeierstrass p) : Nat :=
   Nat.clog 2 p
 

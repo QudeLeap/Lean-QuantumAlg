@@ -8,13 +8,12 @@ module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Distribution
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Probability
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Readout.Outcome
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Readout.Outcome
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Density
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Distribution
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Readout.Outcome
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Readout.Outcome
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!

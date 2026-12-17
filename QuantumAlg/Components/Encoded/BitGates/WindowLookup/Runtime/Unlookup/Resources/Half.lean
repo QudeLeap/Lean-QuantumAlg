@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Circuit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Count
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Count
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
 
 /-!
 # Actual high-half feedback ledger

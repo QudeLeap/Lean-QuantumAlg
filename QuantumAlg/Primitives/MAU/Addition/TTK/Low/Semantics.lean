@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Correctness
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Realization
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Certified
 import Mathlib.Algebra.Group.Equiv.Basic

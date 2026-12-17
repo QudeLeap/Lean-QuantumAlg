@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.Resources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.SlotResources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Prefix.Hadamard.Resources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Prefix.InitialX.Bounds
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Schedule
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
 
 /-! # Coherent preparation uses no quantum queries or Toffoli gates -/
 

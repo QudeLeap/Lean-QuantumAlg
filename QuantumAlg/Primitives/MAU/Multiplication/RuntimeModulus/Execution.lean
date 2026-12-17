@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.RuntimeModulus.Program
 import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Trace.Boundary
 
 /-!
 # Actual product execution on complete correlated caller blocks

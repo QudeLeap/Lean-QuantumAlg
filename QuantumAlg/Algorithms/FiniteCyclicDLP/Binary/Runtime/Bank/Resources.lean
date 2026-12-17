@@ -7,15 +7,12 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.ScheduleResources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Schedule.Order
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Prefix.Hadamard.Exact
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Prefix.InitialX.Bounds
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Prefix.InitialX.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Record
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Inputs
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.InitialX.Values
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Gap.SelectorResources
 
 /-! # Exact gate counts and parallel time on the actual bank record -/
 

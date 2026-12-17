@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Matrix
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Ordering
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Placement
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Wires
 
 /-! # Each selected group applies X at exactly its original result positions -/
 

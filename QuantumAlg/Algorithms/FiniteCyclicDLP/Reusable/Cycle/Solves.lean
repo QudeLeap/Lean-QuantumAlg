@@ -10,12 +10,8 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Admission
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Reference
 public import QuantumAlg.Core.Algorithm.AlgorithmRun.FixedOutput
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Protocol
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Size
 
 /-!
 # One actual binary round reusableCycle_solves its independently specified sample protocol

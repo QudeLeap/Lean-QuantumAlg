@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Stage
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage.Entries
 import all QuantumAlg.Components.QuditShift.Reset.Circuit.Semantics
 import all QuantumAlg.Core.Base.Tensor.Reference
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Measure.Reset
 
 /-!
 # The actual corrected Fourier head is physically zero

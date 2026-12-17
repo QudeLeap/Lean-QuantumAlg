@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation.Record
 import all QuantumAlg.Components.Gates.OpenControl.Semantics
 import all QuantumAlg.Components.Gates.SingleQubit.Placement
-import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
 
 /-! # The paid operator equals the original open-control word at its native ports -/

@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Seed
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Semantics
 import all QuantumAlg.Primitives.ZReset.Frame
 import all QuantumAlg.Core.Execution.Unitary.StoreFilter
-import all QuantumAlg.Core.Execution.Reference.Unitary
 
 /-!
 # Exact reusable seed after actual scoped reset and literal reload

@@ -10,7 +10,6 @@ public import QuantumAlg.Components.QubitPrimitive.Word
 public import QuantumAlg.Core.Base.UnitaryCircuit
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Components.QubitPrimitive.Word
-import all QuantumAlg.Components.QubitPrimitive.Operator
 import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
@@ -49,7 +48,7 @@ public lemma leaf_operator {n : Nat} (primitive : QubitPrimitive n) (layout : Qu
 public lemma leaf_systemIdx {n : Nat} (primitive : QubitPrimitive n) (layout : QubitLayout n)
     (oracles : OracleModel) :
     (leaf primitive layout oracles).systemIdx =
-      (nativePositions primitive).map layout.physical_idx :=
+      (nativePositions primitive).map layout.physicalIdx :=
   nativeApplication_physicalFootprint layout primitive
 
 /-- The event is fixed by the same applied native instance. -/

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Window.Source
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Gates
 import all QuantumAlg.Util.List.Threshold.Finite
 
 /-!

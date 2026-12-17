@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Events
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.ClassicalCoordinates
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import QuantumAlg.Util.Nat.ChooseTwo
 

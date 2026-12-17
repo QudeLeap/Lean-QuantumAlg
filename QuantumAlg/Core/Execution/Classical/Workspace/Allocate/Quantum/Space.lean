@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Actual live-space bounds with the complete original quantum wire record

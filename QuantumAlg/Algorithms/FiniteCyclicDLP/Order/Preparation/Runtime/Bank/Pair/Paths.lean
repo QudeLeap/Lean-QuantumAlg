@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Record
-import all QuantumAlg.Core.Execution.Context.Embedding.Framing
-import all QuantumAlg.Core.Execution.Context.Embedding.Union
 
 /-! # Each native bank path is retained by the real caller's parallel preparation history -/
 

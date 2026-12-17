@@ -21,7 +21,6 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Coordinates
 
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Complex
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Complex
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Selected.Complex
 
 /-!
 # Complete complex QSVT construction facts

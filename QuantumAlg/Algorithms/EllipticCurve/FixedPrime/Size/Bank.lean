@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size.B
 import QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Frame
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Table
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Column.Physical
 
 /-! # Static size of two actual lexical scopes and their literal sequence -/
 

@@ -10,15 +10,8 @@ public import QuantumAlg.Core.Algorithm.Unitary.Owned.Size
 public import QuantumAlg.Primitives.Trotter.PauliRotation.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size.Binary
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Construction
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Basis
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Parity
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Rotation
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Tensor
-import all QuantumAlg.Primitives.Trotter.Native
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Binary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 
 /-!
 # Structural size of native Pauli rotations

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Affine.Values
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine.Values
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Stored modulus through the actual affine chronology

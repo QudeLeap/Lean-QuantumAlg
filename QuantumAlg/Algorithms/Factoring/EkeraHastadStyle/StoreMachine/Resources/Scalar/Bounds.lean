@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Resources.SameBit.Definitions
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Resources
 
 /-!
 # Polynomial bounds for width-dependent resource formulas
@@ -100,7 +97,7 @@ private lemma stageBound_le_square {b : Nat} (wide : 512 ≤ b) :
   have offset := offsetEventBound_le_square wide (show 2 * b ≤ 2 * b + 1 by omega)
   have extended := offsetEventBound_le_square wide (show 1 + 2 * b ≤ 2 * b + 1 by omega)
   have positive : 1 ≤ b := by omega
-  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le' positive 2
+  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le positive 2
   have linearLeSquare : b ≤ b ^ 2 := le_self_pow positive (by decide)
   unfold MAU.Multiplication.Accumulate.Gidney.stageEventBound
   rw [ite_eq_right (by omega)]
@@ -168,7 +165,7 @@ private lemma memberEventBound_le_quartic_of_effective {b : Nat}
   have wide : 512 ≤ b := by
     simpa only [RSA.GeneratorOrder.effectiveCutoffBits] using effective
   have positive : 1 ≤ b := by omega
-  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le' positive 2
+  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le positive 2
   have linearLeSquare : b ≤ b ^ 2 := le_self_pow positive (by decide)
   have squareLeQuartic : b ^ 2 ≤ b ^ 4 := by
     calc
@@ -257,7 +254,7 @@ private lemma candidateScanEventBound_le_of_effective {b : Nat}
         Nat.mul_le_mul coordinateLe factorLe
       _ = 9 * 2 ^ 24 * b ^ 2 := by ring
   have positive : 1 ≤ b := by omega
-  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le' positive 2
+  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le positive 2
   have innerLe :
       178 +
           Canonical.PublicResourceBounds.coordinateWidth b * (8 * b + 11) ≤
@@ -292,7 +289,7 @@ private lemma recoveryEventBound_le_of_effective {b : Nat}
   have positive : 1 ≤ b := by
     unfold RSA.GeneratorOrder.effectiveCutoffBits at effective
     omega
-  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le' positive 2
+  have oneLeSquare : 1 ≤ b ^ 2 := one_le_pow_of_one_le positive 2
   have linearLeSquare : b ≤ b ^ 2 := le_self_pow positive (by decide)
   have bodyLe :
       13 +
@@ -326,7 +323,7 @@ private lemma complete_batch_scalar_bound {b member recovery ell : Nat} (wide : 
     (ellLe : ell ≤ b) :
     88 * b + 180 + 16 * (member + b + 2 + 2 * ell) + recovery ≤ 2 ^ 54 * b ^ 4 := by
   have positive : 1 ≤ b := by omega
-  have oneLeQuartic : 1 ≤ b ^ 4 := one_le_pow_of_one_le' positive 4
+  have oneLeQuartic : 1 ≤ b ^ 4 := one_le_pow_of_one_le positive 4
   have linearLeQuartic : b ≤ b ^ 4 := le_self_pow positive (by decide)
   have recoveryQuartic := quadratic_bound_to_quartic wide recoveryLe
   have headLe : 88 * b + 180 ≤ 2 ^ 10 * b ^ 4 := by norm_num only; omega

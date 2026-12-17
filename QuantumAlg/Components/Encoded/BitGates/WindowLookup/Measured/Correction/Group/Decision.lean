@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
 import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # The original shared cell controls the fixed native correction in any placed context -/
 

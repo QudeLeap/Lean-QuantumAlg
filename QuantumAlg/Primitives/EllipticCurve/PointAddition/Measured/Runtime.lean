@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Native
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
 
 /-!
 # Actual measured affine point-addition execution

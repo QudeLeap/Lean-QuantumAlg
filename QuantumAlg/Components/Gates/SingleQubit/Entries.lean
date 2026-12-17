@@ -8,12 +8,8 @@ module
 
 public import QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.GateModel.Algorithm
 public import QuantumAlg.Core.Base.Gate.Placement.Permutation
 import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Exact entries of a native one-qubit operation

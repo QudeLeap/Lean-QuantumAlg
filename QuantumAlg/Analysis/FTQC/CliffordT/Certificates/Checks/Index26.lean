@@ -1319,7 +1319,7 @@ private lemma word26Step58 :
     word26Chunk58.foldl (fun acc a => a.applyPacked acc)
       word26State58 = word26State59 := by decide +kernel
 
-set_option maxRecDepth 10000 in
+set_option maxRecDepth 1024 in
 public lemma word26_check : check word26 26 (1 / 2 ^ 50) = true := by
   have he : evalRingPacked word26 = word26State59.toMatrix := by
     unfold evalRingPacked

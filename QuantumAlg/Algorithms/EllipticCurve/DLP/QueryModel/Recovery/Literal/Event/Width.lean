@@ -9,11 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.QuantumSpace
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.Coordinates
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.FiniteWidthAllowance
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub.FiniteEnvelope
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.TailResources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.EventLedger
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.EventLedger
 
 /-! # Width-based native event allowance for the original declared ECDLP circuit -/
 

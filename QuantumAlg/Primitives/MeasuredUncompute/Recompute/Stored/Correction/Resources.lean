@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Correction
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Controlled.Resources
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits.Resources
 
 /-!
 # Actual complete-mask copies and clears in the fixed stored correction

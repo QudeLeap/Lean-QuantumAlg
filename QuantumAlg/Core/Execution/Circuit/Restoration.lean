@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Control
 import all QuantumAlg.Core.Execution.Owned.CircuitRestoration
 import all QuantumAlg.Core.Execution.Borrowed.Parallel
 import all QuantumAlg.Core.Execution.Borrowed.LayoutView
-import all QuantumAlg.Core.Execution.Context.Layout.View.Borrowed
 
 /-!
 # Complete borrowed restoration for actual circuits on owned quantum systems

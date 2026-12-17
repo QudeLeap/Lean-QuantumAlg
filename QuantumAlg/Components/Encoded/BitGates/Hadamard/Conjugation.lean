@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Hadamard
-import all QuantumAlg.Components.Encoded.BitGates.Basic
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
 import Mathlib.Tactic.Ring
 

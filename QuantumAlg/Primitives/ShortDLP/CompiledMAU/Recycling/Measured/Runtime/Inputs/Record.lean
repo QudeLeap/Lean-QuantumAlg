@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Record
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.One.Record
-import all QuantumAlg.Core.Execution.Classical.Workspace.Record
 
 /-! # True canonical-reduction and inverse records inside three real lexical scopes -/
 

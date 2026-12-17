@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Assembly
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution.Matrix
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Unmatched.Assembly
 
 /-!
 # Assembling four independently synthesized phase lists

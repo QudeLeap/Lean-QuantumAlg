@@ -26,7 +26,7 @@ noncomputable section
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
   (input : Input N)

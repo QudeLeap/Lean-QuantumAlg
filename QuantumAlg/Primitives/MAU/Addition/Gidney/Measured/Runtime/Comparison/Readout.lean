@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Comparison.Preparation
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual prepared comparison readouts

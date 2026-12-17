@@ -8,11 +8,7 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source.Reverse.Layout
 import all QuantumAlg.Primitives.QFT.Source.Reverse.Layout
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
-import all QuantumAlg.Primitives.QFT.Source.Primitive
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # One actual parallel layer of symmetric Fourier swaps

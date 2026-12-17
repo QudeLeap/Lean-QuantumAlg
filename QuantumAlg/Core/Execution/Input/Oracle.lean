@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Execution.Input
 public import QuantumAlg.Core.Base.Classical.Oracle
 public import QuantumAlg.Core.Execution.Random.Kernel
 import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.State.Density
 
 /-!
 # Complete initial states of a caller and a classical oracle

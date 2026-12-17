@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Events.Filter
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Selection.Labels
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Resources.Envelope
 
 /-! # The fixed word query carries one paid decoder and two parity phases -/
 

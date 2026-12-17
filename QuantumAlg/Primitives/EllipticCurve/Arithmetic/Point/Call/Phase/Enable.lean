@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Sparse
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Ports
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # The actual whole-digit enable control inside the complete point frame

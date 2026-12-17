@@ -17,21 +17,8 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.De
 import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.EventSyntax
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.EndpointPool
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.ScalarBudget
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Recovery
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Scan.Tail
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Scan.Pool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Lll.Prefix
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Lll.Tail
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.DrawPool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.QuadraticPool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Size
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Time
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Space.Literal
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Space.Coordinates
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.QuantumTime
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
 
 /-!
@@ -123,14 +110,14 @@ private lemma borrowedResident_eq_literal (N count : Nat) :
     (borrowedProblem .empty rfl N count).resources.resident = literalEhSpace N count true := by
   change _ + _ = _
   rw [residentSpace_eq_counts, qubitBound_eq_arithmetic, classicalBitBound_eq_arithmetic]
-  all_goals rfl
+  rfl
 
 open Native.Declared.StoredOperands in
 private lemma borrowedAuxiliary_eq_literal (N count : Nat) :
     (borrowedProblem .empty rfl N count).resources.auxiliary = literalEhSpace N count false := by
   change _ + _ = _
   rw [auxiliarySpace_eq_counts, qubitBound_eq_arithmetic, classicalBitBound_eq_arithmetic]
-  all_goals rfl
+  rfl
 
 open Native.Declared.StoredOperands in
 private lemma solves_literal (N : Nat) (η : Real) (positive : 0 < η) (small : η < 1) :

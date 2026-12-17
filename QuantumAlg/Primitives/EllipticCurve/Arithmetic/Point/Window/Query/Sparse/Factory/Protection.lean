@@ -6,11 +6,7 @@ import all
 import all
   QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Tables
 import all
-  QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Protection
-import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Program
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Retained
 
 /-! # Actual Factory offset protection through fresh table outputs and persistent work -/
 

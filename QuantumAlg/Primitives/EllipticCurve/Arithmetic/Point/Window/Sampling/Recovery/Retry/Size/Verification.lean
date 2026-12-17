@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.VerificationFrame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Round
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Classical.Retained.Size
 
 /-! # Verification cells are allocated once and reused by every subsequent window cycle -/

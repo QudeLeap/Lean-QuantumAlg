@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native
 
 /-! # Paid count, actual Fourier sampling, and original checked recovery share one live scope -/

@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Normal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Layout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Native
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.Encoded.Circuit.Reference
 
 /-!

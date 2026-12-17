@@ -10,10 +10,6 @@ import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Resources
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Size
 import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-!
 # Actual resources of Simon's two reusable reset batches

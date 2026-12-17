@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.ConstantWord.Circuit
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
 # Paid first-one extraction of the binary size of a stored unsigned word

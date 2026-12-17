@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ExtendedClock.Increment
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 
 /-!
 # Literal HRS instructions on the original extended-clock wires

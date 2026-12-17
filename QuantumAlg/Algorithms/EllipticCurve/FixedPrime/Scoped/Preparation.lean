@@ -13,7 +13,6 @@ import all QuantumAlg.Core.Execution.Trace.Preparation.Count
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Empty
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Ports
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Core.Execution.Trace.AuxiliaryResident
 import all QuantumAlg.Core.Execution.Trace.WireRetention
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output

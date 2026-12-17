@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Flag
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # Identical full actions when an existing output flag is retained

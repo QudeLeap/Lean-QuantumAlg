@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.Boundary.Selector
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reference.Generic.G4.Boundary.Hadamard.Operator
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Word.Support
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Digit
 
 /-! # Native sparse-window Hadamard on the physical zero-bank columns -/
 
@@ -31,7 +30,7 @@ def NativePreparationOnZero {ctx : RuntimeCtx .quantum} {totalBits active : Nat}
   ∀ row column : (ctx.register.prod Reference).Index,
     (referenceBankCoordinates ports.wires ports.qubits Reference column).1 =
         Partner.zeroBits active →
-      operator.1 row column = preparationOperator ports environment Reference row column
+      operator.val row column = preparationOperator ports environment Reference row column
 
 private lemma digitH_preparation_on_zero
     {capacity width totalBits : Nat} {ctx : RuntimeCtx .quantum}

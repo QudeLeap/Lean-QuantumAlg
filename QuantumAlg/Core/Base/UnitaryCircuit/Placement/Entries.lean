@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 
 /-!
 # Actual basis entries of a placed native word

@@ -160,9 +160,8 @@ lemma prime_power_divisor_bound_of_first_twelve
             pow_succ]
           ac_rfl
 
-set_option maxHeartbeats 8000000 in
 -- Kernel reduction checks all 54 small primes and twelve exponents at once.
-set_option maxRecDepth 100000 in
+set_option maxRecDepth 1024 in
 /-- Kernel-checked finite part of the small-prime correction certificate. -/
 lemma small_prime_power_divisor_table :
     ∀ p ∈ Nat.primesBelow 256, ∀ a ∈ Finset.range 12,
@@ -193,9 +192,8 @@ lemma prime_power_divisor_bound
       (Nat.mem_primesBelow.mpr ⟨hpLt, hp⟩) exponent
       (Finset.mem_range.mpr hexponent)
 
-set_option maxHeartbeats 8000000 in
 -- Kernel reduction enumerates `Nat.primesBelow 256` and sums the table.
-set_option maxRecDepth 100000 in
+set_option maxRecDepth 1024 in
 /-- The complete small-prime table consumes 153 correction bits. -/
 lemma sum_small_prime_divisor_corrections :
     ∑ p ∈ Nat.primesBelow 256, primeDivisorCorrectionBits p = 153 := by

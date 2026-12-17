@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.Encoded.Circuit
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!

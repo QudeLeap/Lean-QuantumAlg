@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch.Observation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch.Observation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Probability
-import all QuantumAlg.Core.Base.Classical.Value
 
 /-!
 # Value-level inverse of the native-dimensional retained sample readout

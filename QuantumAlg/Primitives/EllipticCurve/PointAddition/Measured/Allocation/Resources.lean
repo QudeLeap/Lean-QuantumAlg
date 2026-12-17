@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Resources
 import all QuantumAlg.Core.Execution.Measurement.Cells.Framing.Resources
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-!
 # Charged initialization and actual placed point-addition resources

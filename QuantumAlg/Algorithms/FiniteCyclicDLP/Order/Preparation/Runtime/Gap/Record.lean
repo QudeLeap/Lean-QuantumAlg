@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Bit
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 
 /-! # Complete selected execution of one physical gap -/
 

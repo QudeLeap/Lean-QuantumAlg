@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Fixed zero in big-endian binary coordinates

@@ -9,9 +9,8 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Distribution
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.Group
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Recovery
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Recovery
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Correctness
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Values
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Model.Bounds
 
 /-!

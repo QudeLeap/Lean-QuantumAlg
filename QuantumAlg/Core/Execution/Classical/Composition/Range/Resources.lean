@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Individual resource allowances for actual indexed sequences

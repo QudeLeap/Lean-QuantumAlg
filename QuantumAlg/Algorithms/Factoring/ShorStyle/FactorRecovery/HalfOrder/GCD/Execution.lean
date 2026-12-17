@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GC
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Execution
 import all QuantumAlg.Components.Classical.ConstantWord.Semantics
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.LexicalSemantics
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Complete actual records of the two scoped half-power GCD calls

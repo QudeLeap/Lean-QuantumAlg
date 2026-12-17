@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # Physical wire groups for repeated measurement outputs -/
 

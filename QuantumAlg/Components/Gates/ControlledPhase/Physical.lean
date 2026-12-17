@@ -8,11 +8,8 @@ module
 
 public import QuantumAlg.Components.Gates.ControlledPhase.Semantics
 import all QuantumAlg.Components.Gates.ControlledPhase.Semantics
-import all QuantumAlg.Components.Gates.ControlledPhase.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # The complete native controlled phase on selected ambient qubits

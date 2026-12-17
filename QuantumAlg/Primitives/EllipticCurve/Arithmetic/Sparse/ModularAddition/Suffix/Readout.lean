@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Suffix
-import all QuantumAlg.Util.Nat.FixedWidth
 import all QuantumAlg.Util.Nat.FixedWidth.Modular.Suffix
 
 /-!

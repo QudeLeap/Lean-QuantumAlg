@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Semantics
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 
 /-!
 # Full physical Kraus matrices of the direct outcome reset

@@ -12,10 +12,7 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Tabl
 import all QuantumAlg.Core.Base.Accounting.Context.Bank
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Bank
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Inputs
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Storage
 
 /-! # The original lexical table and feedback data -/
 

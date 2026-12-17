@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Candidate
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!

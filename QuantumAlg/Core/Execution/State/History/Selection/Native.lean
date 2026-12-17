@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Core.Execution.State.History.Selection
 import all QuantumAlg.Core.Execution.State.History
 import all QuantumAlg.Core.Execution.Circuit.Reference
-import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Classical.Step
 
 /-!
 # Complete history selection through stochastic steps and physical coordinates

@@ -7,16 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
 import all QuantumAlg.Core.Execution.Selected.WordTree.Execution
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Core.Execution.Circuit.History.Selection
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.State.History.Selection
-import all QuantumAlg.Core.Execution.Classical.MapLaws
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Classical.Branch
 
 /-! # Exact raw-product execution on arbitrary correlated input blocks -/
 

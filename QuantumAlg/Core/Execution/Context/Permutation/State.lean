@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Context.Permutation.Store
-import all QuantumAlg.Core.Execution.Context.Permutation.Layout
 import all QuantumAlg.Core.Execution.State.Coordinate.Transport
 import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Classical.Branch
 
 /-!+# Complete state coordinates under entry permutation
 

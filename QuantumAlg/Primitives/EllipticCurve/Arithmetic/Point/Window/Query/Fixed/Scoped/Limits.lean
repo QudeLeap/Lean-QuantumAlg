@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.QuantumIO
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Cycle.StaticCnotLimit
-import Mathlib.Tactic.Ring
 
 /-! # The fixed physical children retain the original closed gate allowances -/
 

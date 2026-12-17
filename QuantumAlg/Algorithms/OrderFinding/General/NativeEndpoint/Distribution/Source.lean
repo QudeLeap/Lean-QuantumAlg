@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Distribution.Readout
-import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native.Distribution
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born.Distribution
 
 /-!
 # Native source Born law followed by actual finite recovery

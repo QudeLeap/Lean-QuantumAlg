@@ -136,7 +136,7 @@ lemma singleSiteGate_pauli (j : Fin n) (a : Fin 4) :
 /-- Split product-function data into the distinguished site and all remaining sites. -/
 noncomputable def piAtEquiv (j : Fin n) (α : Type*) :
     (Fin n → α) ≃ α × ({k : Fin n // k ≠ j} → α) where
-  toFun f := (f j, fun k => f k.1)
+  toFun f := (f j, fun k => f k.val)
   invFun p k := if h : k = j then p.1 else p.2 ⟨k, h⟩
   left_inv f := by
     funext k
@@ -144,7 +144,7 @@ noncomputable def piAtEquiv (j : Fin n) (α : Type*) :
   right_inv p := by
     ext k
     · simp
-    · simp [k.2]
+    · simp [k.property]
 
 lemma sum_pi_eval_eq_card_smul {α M : Type*} [Fintype α] [AddCommMonoid M]
     [Module ℂ M] (j : Fin n) (F : α → M) :

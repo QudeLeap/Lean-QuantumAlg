@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Resources
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-!
 # Physical placement of the actual measured point-addition body

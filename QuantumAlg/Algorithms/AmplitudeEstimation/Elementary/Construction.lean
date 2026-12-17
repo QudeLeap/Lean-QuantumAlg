@@ -9,10 +9,8 @@ module
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Layout
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Queries
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Reflection
-import all QuantumAlg.Algorithms.QPE.Readout
 import all QuantumAlg.Components.Gates.Hadamard.Layer
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 
 /-!
 # The actual native amplitude-estimation ladder

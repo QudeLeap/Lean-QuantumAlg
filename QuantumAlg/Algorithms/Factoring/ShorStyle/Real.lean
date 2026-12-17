@@ -13,9 +13,7 @@ public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Model
 public import QuantumAlg.Core.Algorithm.Solves
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import QuantumAlg.Util.Entrypoint.Bootstrap
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.Execution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.Reference
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Scalar
 
@@ -226,7 +224,7 @@ private lemma literal_events (width : Nat) (η : Real) (positive : 0 < width)
     CapacityRecovery.selectionBudget, CapacityRecovery.adjacentBudget,
     ClassicalRoutines.NumberTheory.GCD.nativeEnvelope,
     ClassicalAlgorithms.NumberTheory.Euclid.gcdFuel]
-  all_goals rfl
+  rfl
 
 /-- All public fields constrain the same actual capacity run. -/
 private lemma complete_correct (width : Nat) (η : Real) (positive : 0 < width)

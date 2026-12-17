@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Scope
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Space
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Space
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-! # Additional classical peak of the actual original-width compatibility stage -/
 

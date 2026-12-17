@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Alignment.Trajectory
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Division.PackedStep
 
 /-!
 # Actual prepared-input preprocessing reaches the canonical macro frame

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Carrier
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Placement
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-!
 # Exact physical-wire placement of the measured recycling carrier

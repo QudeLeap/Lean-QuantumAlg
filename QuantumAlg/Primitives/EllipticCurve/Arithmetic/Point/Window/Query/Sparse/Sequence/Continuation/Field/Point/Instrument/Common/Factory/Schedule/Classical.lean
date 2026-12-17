@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Reset
 import all QuantumAlg.Core.Execution.Classical.Pushforward.Source
-import all QuantumAlg.Core.Execution.Classical.Workspace
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Runtime.Record
 

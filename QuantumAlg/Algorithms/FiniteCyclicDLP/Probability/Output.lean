@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
 
 /-!
 # The original discrete-logarithm residue fits its output word

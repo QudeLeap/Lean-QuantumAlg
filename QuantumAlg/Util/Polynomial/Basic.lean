@@ -111,25 +111,23 @@ lemma realPolynomialToComplex_coeff_eq_zero_of_natDegree_lt {P : ℝ[X]} {m : �
 
 /-- Real part of a complex-coefficient polynomial, taken coefficientwise. -/
 noncomputable def complexPolynomialRealPart (P : ℂ[X]) : ℝ[X] :=
-  Polynomial.ofFinsupp (.ofCoeff <|
-    P.toFinsupp.coeff.mapRange Complex.re (by simp))
+  AddMonoidAlgebra.ofCoeff (P.coeff.mapRange Complex.re (by simp))
 
 /-- Imaginary part of a complex-coefficient polynomial, taken coefficientwise. -/
 noncomputable def complexPolynomialImagPart (P : ℂ[X]) : ℝ[X] :=
-  Polynomial.ofFinsupp (.ofCoeff <|
-    P.toFinsupp.coeff.mapRange Complex.im (by simp))
+  AddMonoidAlgebra.ofCoeff (P.coeff.mapRange Complex.im (by simp))
 
 @[simp]
 lemma complexPolynomialRealPart_coeff (P : ℂ[X]) (n : ℕ) :
     (complexPolynomialRealPart P).coeff n = (P.coeff n).re := by
-  rw [complexPolynomialRealPart, Polynomial.coeff_ofFinsupp]
-  simp [Polynomial.toFinsupp_apply]
+  rw [complexPolynomialRealPart, AddMonoidAlgebra.coeff_ofCoeff]
+  simp
 
 @[simp]
 lemma complexPolynomialImagPart_coeff (P : ℂ[X]) (n : ℕ) :
     (complexPolynomialImagPart P).coeff n = (P.coeff n).im := by
-  rw [complexPolynomialImagPart, Polynomial.coeff_ofFinsupp]
-  simp [Polynomial.toFinsupp_apply]
+  rw [complexPolynomialImagPart, AddMonoidAlgebra.coeff_ofCoeff]
+  simp
 
 /-- A complex polynomial is reconstructed from its coefficientwise real and
 imaginary parts. -/
@@ -181,25 +179,23 @@ lemma complexPolynomialImagPart_eval_ofReal (P : ℂ[X]) (x : ℝ) :
 
 /-- Even coefficient part of a real polynomial. -/
 noncomputable def realPolynomialEvenPart (P : ℝ[X]) : ℝ[X] :=
-  Polynomial.ofFinsupp (.ofCoeff <|
-    P.toFinsupp.coeff.filter fun n => n % 2 = 0)
+  AddMonoidAlgebra.ofCoeff (P.coeff.filter fun n => n % 2 = 0)
 
 /-- Odd coefficient part of a real polynomial. -/
 noncomputable def realPolynomialOddPart (P : ℝ[X]) : ℝ[X] :=
-  Polynomial.ofFinsupp (.ofCoeff <|
-    P.toFinsupp.coeff.filter fun n => n % 2 = 1)
+  AddMonoidAlgebra.ofCoeff (P.coeff.filter fun n => n % 2 = 1)
 
 @[simp]
 lemma realPolynomialEvenPart_coeff (P : ℝ[X]) (n : ℕ) :
     (realPolynomialEvenPart P).coeff n = if n % 2 = 0 then P.coeff n else 0 := by
-  rw [realPolynomialEvenPart, Polynomial.coeff_ofFinsupp]
-  by_cases h : n % 2 = 0 <;> simp [h, Polynomial.toFinsupp_apply]
+  rw [realPolynomialEvenPart, AddMonoidAlgebra.coeff_ofCoeff]
+  by_cases h : n % 2 = 0 <;> simp [h]
 
 @[simp]
 lemma realPolynomialOddPart_coeff (P : ℝ[X]) (n : ℕ) :
     (realPolynomialOddPart P).coeff n = if n % 2 = 1 then P.coeff n else 0 := by
-  rw [realPolynomialOddPart, Polynomial.coeff_ofFinsupp]
-  by_cases h : n % 2 = 1 <;> simp [h, Polynomial.toFinsupp_apply]
+  rw [realPolynomialOddPart, AddMonoidAlgebra.coeff_ofCoeff]
+  by_cases h : n % 2 = 1 <;> simp [h]
 
 /-- Even coefficient part of a complex polynomial.  It is written through the
 coefficientwise real/imaginary parts so the API follows the complex-polynomial

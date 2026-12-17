@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
 import Mathlib.Data.Nat.Prime.Basic
-import Lean.Elab.Tactic.Omega
 
 /-! # One deterministic arithmetic instance per public field and capacity -/
 

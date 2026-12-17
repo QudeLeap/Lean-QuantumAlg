@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Word
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Word
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Word
 
 /-!
 # Four phase branches sharing each ordinary source occurrence

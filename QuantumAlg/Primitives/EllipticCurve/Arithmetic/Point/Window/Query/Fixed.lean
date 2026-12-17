@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlo
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.ExistingBits
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Circuit
 import all QuantumAlg.Components.Gates.ClassicalMask.Bank.Word
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Frame
 
 /-! # One fixed query on the common retained physical bank -/
 

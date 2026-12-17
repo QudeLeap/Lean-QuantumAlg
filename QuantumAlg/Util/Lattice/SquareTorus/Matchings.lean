@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Util.Lattice.SquareTorus.Coordinates
 import all QuantumAlg.Util.Lattice.SquareTorus.Coordinates
-import Mathlib.Tactic
 
 /-!
 # The two periodic perfect matchings in each coordinate

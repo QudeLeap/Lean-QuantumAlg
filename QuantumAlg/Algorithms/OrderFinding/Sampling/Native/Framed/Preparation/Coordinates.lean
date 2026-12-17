@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Preparation
-import all QuantumAlg.Core.Execution.Preparation.Empty
 import all QuantumAlg.Core.Execution.Prepared.LayoutAgreement
 
 /-!

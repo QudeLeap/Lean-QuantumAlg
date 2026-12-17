@@ -9,8 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.JordanWigner.Strings
 import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.String
-import Mathlib.Tactic
 
 /-!
 # The Majorana Clifford relations

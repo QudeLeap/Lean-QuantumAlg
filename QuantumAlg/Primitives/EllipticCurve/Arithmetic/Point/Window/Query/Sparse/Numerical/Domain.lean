@@ -7,12 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Density
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Restoration
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Flags
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Pool
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Mathematics
 import all QuantumAlg.Util.Classical.EllipticCurve
-import all QuantumAlg.Util.ExceptionalOffsetAveraging
 
 /-! # Actual sparse numerical domain -/
 

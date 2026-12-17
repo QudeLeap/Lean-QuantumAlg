@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Time
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-! # Native gate and query multiplicities of the actual physical round -/
 

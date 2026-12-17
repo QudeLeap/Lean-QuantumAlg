@@ -7,18 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Scan.Pool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Offset.Pool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.Offset.Totals
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Scan.Runtime.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Slot.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Exponent.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Selection.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.PoolMax
 
 /-! # Exact coordinates of both normalization arms and the complete actual scan -/
 
@@ -153,7 +141,7 @@ private lemma fixedSlot_eq (width modulus : Nat) :
   rw [actualPrefix_eq_literal, actualScale_eq_literal, exponent_eq, exponent_eq, exponentMax_eq,
     power_eq,
     selection_eq]
-  all_goals rfl
+  rfl
 
 /-- Every actual offset is present in the complete scan without forcing a giant list reduction. -/
 lemma runtimeOffsetsEnvelope_eq_literal (width modulus : Nat) :

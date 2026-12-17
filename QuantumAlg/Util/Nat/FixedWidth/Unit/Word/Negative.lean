@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
 
 /-!
 # Canonical cancellation by explicitly added negative inverse-unit residues

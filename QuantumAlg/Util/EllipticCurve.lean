@@ -244,7 +244,7 @@ noncomputable instance instFintypeAffinePoint
         {xy : ZMod p × ZMod p //
           E.toWeierstrassCurve.toAffine.Nonsingular xy.1 xy.2} := {
     toFun := fun P => ⟨(P.x, P.y), P.nonsingular⟩
-    invFun := fun P => { x := P.1.1, y := P.1.2, nonsingular := P.2 }
+    invFun := fun P => { x := P.val.1, y := P.val.2, nonsingular := P.property }
     left_inv := by
       intro P
       cases P

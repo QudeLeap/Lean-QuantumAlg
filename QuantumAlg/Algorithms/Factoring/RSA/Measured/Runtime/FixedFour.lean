@@ -49,28 +49,28 @@ include admitted in
 lemma fixedFour_success (model : NativeRSA2048.FixedKeyModel N) :
     1 - NativeRSA2048.Calibration.twentyBatchFailure ^ 4 ≤
       PMF.toOuterMeasure
-        ((run base noQuantum N modulus model.1.input 4).outputDistribution environment initial)
+        ((run base noQuantum N modulus model.val.input 4).outputDistribution environment initial)
         {value | value ≠ CShape.Value.optionNone} := by
-  rw [run_outputDistribution base noQuantum N modulus model.1.input 4 environment initial admitted,
-    PMF.eventProbability_eq_one_sub_complement]
+  rw [run_outputDistribution base noQuantum N modulus model.val.input 4 environment initial
+    admitted, PMF.eventProbability_eq_one_sub_complement]
   have complement : {value : (LatticeBatchRecoveryOutput.OutputShape N).Value |
       ¬ value ≠ CShape.Value.optionNone} = {CShape.Value.optionNone} := by
     ext value
     simp only [not_not, Set.mem_ofPred_eq, Set.mem_singleton_iff]
   rw [complement, PMF.toOuterMeasure_apply_singleton, Program.Probability.outputDistribution,
     ClassicalRoutines.FirstAccepted.Direct.Optional.Distribution.selectedDistribution_none]
-  change _ ≤ 1 - ((sampledBatchOutputPMFAtCount model.1.input membersPerBatch).map
+  change _ ≤ 1 - ((sampledBatchOutputPMFAtCount model.val.input membersPerBatch).map
     LatticeBatchRecoveryOutput.outputValue CShape.Value.optionNone) ^ 4
   rw [NativeRetrySelection.batch_outputValue_none_atCount]
   exact tsub_le_tsub_left
-    (pow_le_pow_left' (RSA2048.Measured.rsaMeasured2048_batchFailure_twenty_le model) 4) 1
+    (pow_le_pow_left (RSA2048.Measured.rsaMeasured2048_batchFailure_twenty_le model) 4) 1
 
 include admitted in
 /-- The same four-batch physical output has the original conditional .99 floor. -/
 lemma fixedFour_success_ge_99 (model : NativeRSA2048.FixedKeyModel N) :
     ENNReal.ofReal ((99 : Real) / 100) ≤
       PMF.toOuterMeasure
-        ((run base noQuantum N modulus model.1.input 4).outputDistribution environment initial)
+        ((run base noQuantum N modulus model.val.input 4).outputDistribution environment initial)
         {value | value ≠ CShape.Value.optionNone} := by
   apply ninetyNine_of_fixedLower
   exact fixedFour_success base noQuantum N modulus environment initial admitted model

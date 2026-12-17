@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Primitives.HadamardTest.Construction
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.General
 import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Measurement.Reference
 
 /-!

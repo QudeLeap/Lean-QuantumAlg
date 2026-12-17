@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Target.Coordinates
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument.Physical
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Channel.Retained
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Projector
-import all QuantumAlg.Core.Execution.Reference.Preparation
 
 /-!
 # Retained physical insertion realizes the independently specified full target

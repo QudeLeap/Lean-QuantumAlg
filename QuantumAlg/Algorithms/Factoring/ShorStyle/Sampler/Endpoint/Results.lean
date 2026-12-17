@@ -10,8 +10,6 @@ public import QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Endpoint.Contrac
 public import QuantumAlg.Core.Base.Accounting.Context
 public import Mathlib.Data.Nat.Log
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Endpoint.Contract
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Algorithm.Problem
 
 /-! # The literal retained sampler space bound -/
 

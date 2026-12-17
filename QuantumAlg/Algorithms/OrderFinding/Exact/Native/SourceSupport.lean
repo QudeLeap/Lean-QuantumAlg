@@ -6,9 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born.Marginal
-import all QuantumAlg.Algorithms.OrderFinding.Probability
-import all QuantumAlg.Util.Classical.TerminalDecode
+import all QuantumAlg.Primitives.OrderFinding.Native.Born.Marginal
 
 /-!
 # Exact dyadic support of the actual native Born source
@@ -59,7 +57,7 @@ lemma shorSourceJointAmplitude_eq_zero_of_not_dvd_period
             (2 : Real) ^ t) : Real)) * Complex.I) =
         (ω t ^ (r * c.val)) ^ b := by
     intro b
-    rw [← pow_mul, ω, ← Complex.exp_nat_mul]
+    rw [← pow_mul, ω, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

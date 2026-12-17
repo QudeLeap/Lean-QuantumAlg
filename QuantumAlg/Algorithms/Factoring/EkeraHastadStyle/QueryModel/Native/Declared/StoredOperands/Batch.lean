@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Ru
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Observation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Cells
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Caller
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 
 /-!

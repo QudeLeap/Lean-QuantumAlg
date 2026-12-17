@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 

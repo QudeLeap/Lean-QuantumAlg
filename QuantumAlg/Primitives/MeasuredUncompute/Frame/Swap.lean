@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Ports
 import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Swap.Parallel
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 
 /-!
 # The actual final A/Y swap in measured arithmetic

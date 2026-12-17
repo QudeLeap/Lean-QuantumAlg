@@ -10,8 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Core.Base
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
 public import QuantumAlg.Util.Polynomial.Trigonometric
 import all QuantumAlg.Util.Polynomial.Trigonometric
 

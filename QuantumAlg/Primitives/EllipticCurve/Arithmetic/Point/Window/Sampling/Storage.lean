@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Actual feedback storage with shared or separate packed masks

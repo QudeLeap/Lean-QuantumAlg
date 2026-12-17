@@ -13,12 +13,8 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Projected
 import all QuantumAlg.Components.Gates.Toffoli.Refinement.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Binary
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Block
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Phase
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.ControlWork
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Scalar
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Stored-size bounds for the actual known-projector Hermitian word

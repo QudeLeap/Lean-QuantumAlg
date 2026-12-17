@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Components.Classical.FirstAccepted.StoreSemantics
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-! # Persistent cells and nominal clear and pack shared by Shor factor scans -/
 

@@ -7,17 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Kind
 import all QuantumAlg.Core.Base.Register
 import all QuantumAlg.Core.Base.State.Basic
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Numerical.Labels
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
-import all QuantumAlg.Util.Classical.EllipticCurve
-import all QuantumAlg.Util.Classical.EllipticCurve.Spec
-import all QuantumAlg.Util.Classical.Modular.Basic
-import all QuantumAlg.Util.EllipticCurve
 
 /-! # Actual DATA of the sparse complete returned-matrix family. -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Original.Stream
-import all QuantumAlg.Core.Execution.Reference.Probability
 import all QuantumAlg.Util.PMF.VectorMass
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Success.Amplification
 

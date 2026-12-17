@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
-import all QuantumAlg.Util.PMF
-import Mathlib.Probability.Distributions.Uniform
 
 /-!
 # Original same-source distribution of the complete native batch result

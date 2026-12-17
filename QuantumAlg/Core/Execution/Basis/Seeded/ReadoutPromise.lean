@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Pure.Point
-import all QuantumAlg.Core.Execution.SelectionAll
 import all QuantumAlg.Core.Execution.Classical.Support
 
 /-!

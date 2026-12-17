@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
-import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Layout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Controlled.Program

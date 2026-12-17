@@ -11,8 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.State
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.BorrowedGuarantees
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.CapacitySpace
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.ScalarLedger
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Uniform.Size
 
 /-! # Execution support for the positive-count stored-modulus Shor run -/

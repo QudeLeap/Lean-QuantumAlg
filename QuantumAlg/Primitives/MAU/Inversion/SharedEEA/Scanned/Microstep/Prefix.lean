@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Guarded.Shift
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Control
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ZeroShiftControl
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-! # Actual original shift and phase blocks retaining the complete scanned pool -/
 

@@ -8,11 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
-import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Gate.Model
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Placing exact local token implementations at their original occurrences

@@ -14,17 +14,8 @@ import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Measurement.Size
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Size
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.BankReset
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Context
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Size
-import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Size
-import Lean.Elab.Tactic.Omega
-import Mathlib.Data.Finset.Lattice.Fold
 
 /-! # Static size of the actual original RSA member selector and restarted member -/
 
@@ -104,7 +95,8 @@ private def selectedLimit (N : Nat) : Nat :=
 def codeSizeLimit (N : Nat) : Nat :=
   selectedLimit N + 11 * (2 * arithmeticBits N + 4) + 12
 
-variable [Configuration] (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
+variable {batchExtra : Nat} [Configuration batchExtra]
+  (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N count : Nat)
 
 private lemma arm_size_le (input : Input N) (word : Fin (2 ^ modulusBits N)) :

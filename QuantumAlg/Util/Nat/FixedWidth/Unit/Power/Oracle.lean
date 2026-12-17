@@ -10,7 +10,6 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Logic.Equiv.Defs
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Equiv
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Word
-import Mathlib.Data.Nat.Bitwise
 
 /-!
 # Independent reversible modular-power XOR arithmetic

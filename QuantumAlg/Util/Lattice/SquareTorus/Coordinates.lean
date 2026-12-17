@@ -54,19 +54,12 @@ def prev {L : ℕ} (j : Fin L) : Fin L :=
 @[simp] lemma prev_next {L : ℕ} (j : Fin L) : prev (next j) = j := by
   apply Fin.ext
   simp only [prev_val, next_val]
-  have := j.isLt
-  have := j.pos
-  by_cases h : j.val + 1 < L
-  · simp [h]
-  · have hj : j.val = L - 1 := by omega
-    simpa only [ite_eq_right h, ↓reduceIte] using hj.symm
+  lia
 
 @[simp] lemma next_prev {L : ℕ} (j : Fin L) : next (prev j) = j := by
   apply Fin.ext
   simp only [prev_val, next_val]
-  have := j.isLt
-  have := j.pos
-  split_ifs <;> omega
+  lia
 
 /-- Periodic translation is a permutation, including the empty coordinate type. -/
 def nextEquiv (L : ℕ) : Equiv.Perm (Fin L) where
@@ -76,11 +69,8 @@ def nextEquiv (L : ℕ) : Equiv.Perm (Fin L) where
   right_inv := next_prev
 
 lemma next_ne {L : ℕ} (hL : 2 ≤ L) (j : Fin L) : next j ≠ j := by
-  intro h
-  have hval := congrArg Fin.val h
-  simp only [next_val] at hval
-  have := j.isLt
-  split_ifs at hval <;> omega
+  simp only [Ne, Fin.ext_iff, next_val]
+  lia
 
 /-- A cell in the unshifted partition into pairs. -/
 def pairCoord {L : ℕ} (a : Fin (L / 2)) (b : Fin 2) : Fin L :=

@@ -13,8 +13,6 @@ public import QuantumAlg.Core.Algorithm.AlgorithmRun
 public import QuantumAlg.Util.NumberTheory.Factoring
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Success
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Borrowed.NoQuantum
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Store
 
 /-! # The original modulus is a borrowed stored input for the actual capacity Shor run -/
 

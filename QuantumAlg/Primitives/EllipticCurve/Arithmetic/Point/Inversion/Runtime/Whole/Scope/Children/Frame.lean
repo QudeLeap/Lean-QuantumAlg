@@ -8,16 +8,7 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Scope.Children
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Record.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Record
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Placement
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Constants
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Layout
 import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Record.Frame
-import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Store
-import all QuantumAlg.Components.Classical.CounterDispatch.Scope
-import all QuantumAlg.Components.Classical.CounterDispatch.Frame
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Complete structural reads of the fixed actual Whole child records

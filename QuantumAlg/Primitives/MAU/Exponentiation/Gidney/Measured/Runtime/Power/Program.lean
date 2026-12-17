@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Program
-import all QuantumAlg.Components.Classical.Modular.NativePower.Placement
 
 /-! # Actual paid selected-power program support
 

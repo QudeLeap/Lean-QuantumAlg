@@ -122,7 +122,6 @@ lemma gates_map_event
     (CompactInversion.compactInversionGates fieldTail counterTail p
       hfit hcapacity hwidth)
 
-set_option maxHeartbeats 1200000 in
 -- The proof specializes the complete fixed-round compact endpoint once.
 /-- A clean coprime inversion call changes only `t0`.  The returned word is
 the exact runtime-count-corrected Montgomery--Kaliski residue from the compact

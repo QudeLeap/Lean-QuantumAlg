@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Time
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Reset.State
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Reference
-import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Measurement.Fibers
-import all QuantumAlg.Core.Execution.Basis.Seeded.Observation
 
 /-! # The real paid round exposes its Born weights with the original reference -/
 

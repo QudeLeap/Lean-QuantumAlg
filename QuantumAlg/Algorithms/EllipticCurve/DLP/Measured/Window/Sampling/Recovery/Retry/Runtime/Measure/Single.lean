@@ -48,7 +48,7 @@ private def runtimeRecover (witness : Input.Witness w s)
 
 private def runtimeAdmissible (witness : Input.Witness w s)
     (offset : CShape.Value (PointEquality.RawPointShape w)) :=
-  fun branch => branch ∈ actualAdmissibleBranches witness offset
+  { branch | branch ∈ actualAdmissibleBranches witness offset }
 
 variable {ctx : RuntimeCtx .quantum} {services : ClassicalOracleModel}
   (window : WindowIndex (Nat.add s 4) → Circuit (Call.Control.model services) ctx ctx true)

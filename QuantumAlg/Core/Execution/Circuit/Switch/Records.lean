@@ -9,10 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Circuit.Switch
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Execution.Circuit.Switch
-import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Circuit.History.Selection
-import all QuantumAlg.Core.Execution.Classical.MapLaws
-import all QuantumAlg.Core.Execution.State.History.Selection
 import all QuantumAlg.Core.Execution.Time
 
 /-!

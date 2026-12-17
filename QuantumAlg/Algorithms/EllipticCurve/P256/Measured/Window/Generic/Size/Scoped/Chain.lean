@@ -11,10 +11,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fix
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Size.Scoped.NonQuery
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Query
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Sparse.Reflection
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Chain
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Resources
 
 /-! # Count all six scoped queries and every unchanged native arithmetic child -/
 

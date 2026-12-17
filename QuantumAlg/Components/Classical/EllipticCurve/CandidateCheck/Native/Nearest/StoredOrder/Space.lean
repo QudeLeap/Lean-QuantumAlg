@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.N
 import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Resources
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Shared.Resources
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Reused scratch in stored-order recovery and verification against the original points -/
 

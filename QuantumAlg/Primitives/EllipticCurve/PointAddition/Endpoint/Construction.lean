@@ -40,7 +40,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 variable {E : PrimeFieldShortWeierstrass params.modulus.val}
 

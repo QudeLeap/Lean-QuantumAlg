@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
 # Actual fixed-width classical scalar multiplication

@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Records.Norm
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Records
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Records.Norm
 
 /-!
 # Exact actual multiplier record magnitudes and complete normalization

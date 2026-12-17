@@ -7,12 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Records
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Records
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Resources.Measurements
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Word
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Coordinates
 
 /-!
 # Exact actual multiplier measurement recurrence and its closed width bound

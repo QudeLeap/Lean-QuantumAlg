@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Retained
 import all QuantumAlg.Components.Classical.GF2.Native.State.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Actual resources of retained GF(2) recovery
@@ -33,8 +32,14 @@ variable (input : CInputRef ctx (.fixedVector rowCount (.bits width)))
 
 /-- Actual output retention preserves the complete original native event allowance. -/
 lemma gf2Retained_pool_le (path : (retainedCircuit input key fresh).Path) :
-    (retainedCircuit input key fresh).resourcePool path ≤ intoEnvelope model rowCount width :=
-  gf2WithState_pool_le (input.underRetained key (.option (.unsignedWord width)) fresh)
+    (retainedCircuit input key fresh).resourcePool path ≤ intoEnvelope model rowCount width := by
+  have trace := Circuit.eventTrace_retain_seq (model := model) (start := ctx)
+    key (.option (.unsignedWord width)) fresh
+    (withState (input.underRetained key (.option (.unsignedWord width)) fresh)
+      (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh)) path
+  refine (congrArg ResourcePool.ofList trace).le.trans ?_
+  exact gf2WithState_pool_le (model := model)
+    (input.underRetained key (.option (.unsignedWord width)) fresh)
     (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh) path.2
 
 /-- Every arbitrary event duration is charged through the original retained invocation. -/
@@ -77,8 +82,14 @@ lemma gf2Retained_duration_eventTrace (duration : Resource.Event model → Nat)
 /-- Every actual native instruction remains counted at the retained endpoint. -/
 lemma gf2Retained_eventCount_le (path : (retainedCircuit input key fresh).Path) :
     ((retainedCircuit input key fresh).eventTrace path).length ≤
-      intoDepthLimit (model := model) rowCount width (fun _ => 1) :=
-  gf2WithState_eventCount_le (input.underRetained key (.option (.unsignedWord width)) fresh)
+      intoDepthLimit (model := model) rowCount width (fun _ => 1) := by
+  have trace := Circuit.eventTrace_retain_seq (model := model) (start := ctx)
+    key (.option (.unsignedWord width)) fresh
+    (withState (input.underRetained key (.option (.unsignedWord width)) fresh)
+      (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh)) path
+  refine (congrArg List.length trace).le.trans ?_
+  exact gf2WithState_eventCount_le (model := model)
+    (input.underRetained key (.option (.unsignedWord width)) fresh)
     (CWriteRef.retainedHead ctx key (.option (.unsignedWord width)) fresh) path.2
 
 /-- Result, original workspaces and active scratch retain all resident roles. -/

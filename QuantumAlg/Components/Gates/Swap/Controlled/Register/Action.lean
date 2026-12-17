@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.Swap.Controlled.Register
 import all QuantumAlg.Components.Gates.Swap.Controlled.Register
-import all QuantumAlg.Components.Gates.Swap.Controlled.Qubits
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Actual coordinate action of an ordered controlled register exchange

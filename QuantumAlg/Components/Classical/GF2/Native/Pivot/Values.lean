@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Semantics
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Frame
 import all QuantumAlg.Components.Classical.GF2.Native.Eliminate.Values
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Original first-eligible selection by the actual GF(2) pivot scan

@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.UnitaryCircuit.Leaf
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Depth.Expr
 
 /-!
 # Pure native accounting inside a hybrid execution

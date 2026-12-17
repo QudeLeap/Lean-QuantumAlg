@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Split
 import Mathlib.Data.Nat.Log
-import Mathlib.Tactic.Ring
 
 /-!
 # Upper bound for the exact HRS balanced recurrence
@@ -39,7 +38,7 @@ lemma hrsBalancedRecurrence_bound
     ∀ width constant, cost width constant ≤ width * (39 * Nat.clog 2 width + 1) := by
   intro width
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       intro constant
       by_cases hbase : width ≤ 1
       · have hbound := base width hbase constant

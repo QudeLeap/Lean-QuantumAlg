@@ -8,12 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.Kernel
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Square.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Accumulate.Square.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Accumulate.Source
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Accumulate.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Schedule.Time
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Schedule.Resources
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources.Empty
 
 /-! # Actual sparse inverse square, including both source traversals and both copies -/
 

@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Algorithm.Borrowed
 
 /-!
 # Complete borrowed restoration of the actual stored-modulus RSA parent
@@ -24,7 +21,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable {environment : Model.Environment}
 

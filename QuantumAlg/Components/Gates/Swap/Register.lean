@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Register exchange operator

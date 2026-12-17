@@ -14,7 +14,6 @@ public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Execution.State.Requirement
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Packing
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!

@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Carrier
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.PhaseOperator
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Components.Encoded.StateEmbedding
-import all Mathlib.Algebra.BigOperators.Fin
 
 /-! # Exact one-control half-sum matrices on the comparison carrier -/
 

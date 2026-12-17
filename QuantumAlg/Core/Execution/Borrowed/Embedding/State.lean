@@ -12,11 +12,6 @@ public import QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Classical
 import all QuantumAlg.Core.Execution.Borrowed.Embedding.Density
 import all QuantumAlg.Core.Execution.Borrowed.Embedding.Tagged
 import all QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Exact joint borrowed observation of an embedded execution

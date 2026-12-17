@@ -11,7 +11,7 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Counts
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Space
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection.Resources
 public import QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Resources
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 public import QuantumAlg.Components.GateModel.Algorithm
 public import QuantumAlg.Core.Execution.Classical.Predicate
 public import QuantumAlg.Core.Execution.Restart
@@ -21,15 +21,11 @@ public import QuantumAlg.Core.Execution.Circuit.Reassociation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Run
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection.Resources
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ZReset.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
-import all QuantumAlg.Core.Execution.Circuit.Restoration
 
 /-!
 # Complete resources of the sequential binary finite-cyclic DLP endpoint

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
 import all QuantumAlg.Components.Classical.Modular.NativePower.Correctness
 import all QuantumAlg.Components.Classical.Modular.NativePower.Preservation
-import all QuantumAlg.Components.Classical.ConstantWord.Preservation
 
 /-!
 # Original shared modular-setup data

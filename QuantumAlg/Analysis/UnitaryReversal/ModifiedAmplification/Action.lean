@@ -336,7 +336,7 @@ lemma quraTensor4_mul (d : ℕ)
     exact False.elim (h (Finset.mem_univ a.2.2.2))
 
 /-- `G''_α⊗1 = (G4⊗1)·(G1⊗1)`. -/
-lemma quraGDoublePrimeTensor_eq (d : ℕ) [NeZero d] (α θ : ℝ) :
+lemma quraGDoublePrimeTensor_eq (d : ℕ) (α θ : ℝ) :
     quraGDoublePrimeTensor d α θ = quraG4Tensor d (quraAlphaT α θ) * quraG1Tensor d := by
   rw [quraGDoublePrimeTensor, quraG4Tensor, quraG1Tensor]
   rw [quraGDoublePrime]

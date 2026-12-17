@@ -39,7 +39,6 @@ structure Input {width : Nat} (spec : ModulusSpec width) where
 deriving DecidableEq
 
 /-- Every pair of intrinsic residues is a valid modular-addition input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} {spec : ModulusSpec width} (_input : Input spec) : Prop :=
   True
 
@@ -152,7 +151,6 @@ structure Input {width : Nat} (spec : ModulusSpec width) where
 deriving DecidableEq
 
 /-- Every pair of intrinsic residues is a valid modular-subtraction input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} {spec : ModulusSpec width} (_input : Input spec) : Prop :=
   True
 
@@ -270,7 +268,6 @@ namespace Neg
 abbrev Input {width : Nat} (spec : ModulusSpec width) := Residue spec
 
 /-- Every intrinsic residue is a valid modular-negation input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} {spec : ModulusSpec width} (_input : Input spec) : Prop :=
   True
 
@@ -379,7 +376,6 @@ namespace Double
 abbrev Input {width : Nat} (spec : ModulusSpec width) := Residue spec
 
 /-- Every intrinsic residue is a valid modular-doubling input. -/
-@[nolint unusedArguments]
 def valid {width : Nat} {spec : ModulusSpec width} (_input : Input spec) : Prop :=
   True
 

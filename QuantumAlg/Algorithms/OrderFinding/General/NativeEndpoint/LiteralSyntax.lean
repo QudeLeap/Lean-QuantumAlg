@@ -10,19 +10,10 @@ public import Lean.Elab.Term.TermElabM
 meta import Lean.Elab.Term
 
 public import QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-public import QuantumAlg.Algorithms.OrderFinding.Native
+public import QuantumAlg.Primitives.OrderFinding.Native
 public import QuantumAlg.Core.Algorithm.ExecutionState
 public import QuantumAlg.Util.Order.Finding
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Space
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Budget
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Execution.Input
 import all QuantumAlg.Util.Nat.ChooseTwo
 
 /-! # Literal capacities of the actual borrowed-input order finding program -/

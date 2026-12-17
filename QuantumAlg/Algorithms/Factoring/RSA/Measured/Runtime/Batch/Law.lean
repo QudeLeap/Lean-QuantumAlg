@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame.Observers
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.MemberLaw
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.RecoveryLaw
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.PrefixLaw
-import all QuantumAlg.Core.Execution.Circuit.Support.Sequence
-import all QuantumAlg.Core.Execution.Reference.Kernel
 
 /-!
 # The original RSA batch kernel of the stored-modulus program
@@ -31,7 +29,7 @@ open scoped BigOperators
 
 attribute [local instance] Classical.decEq
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
   (input : Input N) (count : Nat) (batch : Fin count)

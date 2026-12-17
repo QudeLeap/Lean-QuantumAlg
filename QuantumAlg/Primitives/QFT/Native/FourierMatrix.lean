@@ -10,10 +10,6 @@ public import QuantumAlg.Primitives.QFT.Source.FourierMatrix
 public import QuantumAlg.Primitives.QFT.Native.Matrix
 import all QuantumAlg.Primitives.QFT.Source.FourierMatrix
 import all QuantumAlg.Primitives.QFT.Native.Matrix
-import all QuantumAlg.Primitives.QFT.Native
-import all QuantumAlg.Primitives.QFT.Lowering
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Exact Fourier matrix of the complete native construction

@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Literal CNOT copy from the physical shared-EEA output coefficient

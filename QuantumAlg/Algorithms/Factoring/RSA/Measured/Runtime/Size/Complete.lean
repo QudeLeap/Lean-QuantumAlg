@@ -12,7 +12,6 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame.Size
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source.Size
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime.Size.Complete
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime.Size.StoredCode
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Resources
 
 /-! # The complete actual runtime RSA program meets an independent static allowance -/
 
@@ -22,7 +21,7 @@ open Execution EkeraHastadStyle.Canonical ShortDLP.CompiledMAU.Recycling.Measure
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
 
@@ -41,7 +40,7 @@ def codeSizeLimit (N : Nat) : Nat → Nat
   | laterCount + 1 => positiveCodeSizeLimit laterCount
       (13 + (laterCount + 1) * (2 * membersPerBatch + 8))
       (sourceSize N) (prepareSize N) (setupSize N) (memberSizeLimit N)
-      (LatticeFixedBatchRecoveryMachine.runtimeRecoverySizeLimit N configuration.additionalMembers)
+      (LatticeFixedBatchRecoveryMachine.runtimeRecoverySizeLimit N Configuration.additionalMembers)
       (10 * (laterCount + 1) + 6)
 
 private lemma first_draw_size (laterCount : Nat) :
@@ -61,7 +60,7 @@ private lemma bank_preparation_size (count : Nat) :
 private lemma recovery_size_le (count : Nat) (batch : Fin count) :
     (recoverCode base noQuantum N modulus count batch).size ≤
       LatticeFixedBatchRecoveryMachine.runtimeRecoverySizeLimit N
-        configuration.additionalMembers := by
+        Configuration.additionalMembers := by
   exact LatticeFixedBatchRecoveryMachine.runtimeCode_size_le _ _ _ _
 
 private lemma positive_run_size_le (laterCount : Nat) :

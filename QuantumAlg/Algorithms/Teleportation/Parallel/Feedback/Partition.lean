@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Block
 import all QuantumAlg.Components.Gates.ClassicalMask.Native.Resources
-import Mathlib.Data.List.FinRange
 
 /-!
 # Parallel correction trees on all original teleportation blocks

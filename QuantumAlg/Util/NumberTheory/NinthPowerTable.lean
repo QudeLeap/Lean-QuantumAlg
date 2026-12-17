@@ -91,9 +91,8 @@ lemma prime_wheelCandidate {p : Nat} (hp : p.Prime) : WheelCandidate p := by
   · exact hp7 ((Nat.prime_dvd_prime_iff_eq hp (by decide)).mp h7)
   · exact hp11 ((Nat.prime_dvd_prime_iff_eq hp (by decide)).mp h11)
 
-set_option maxHeartbeats 8000000 in
 -- Kernel reduction checks the 512 small wheel candidates and their gcds.
-set_option maxRecDepth 100000 in
+set_option maxRecDepth 768 in
 /-- The wheel superset below `512` consumes 276 correction bits.  This is an
 intentional 16-bit overestimate of the exact prime sum, avoiding any trusted
 prime-table enumeration. -/

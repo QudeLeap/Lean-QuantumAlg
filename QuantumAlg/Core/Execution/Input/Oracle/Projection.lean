@@ -11,10 +11,7 @@ public import QuantumAlg.Core.Execution.State.Marginal.Coordinates
 import all QuantumAlg.Core.Execution.Context.Embedding
 import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
 import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Reference-independent admission at a physical placement

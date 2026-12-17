@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Components.Kets
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Record
-import all QuantumAlg.Core.Execution.Instrument.Execution
 
 /-!
 # Complete execution of the first two runtime queries

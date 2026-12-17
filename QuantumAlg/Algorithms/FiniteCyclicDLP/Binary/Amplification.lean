@@ -6,11 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Probability
 public import QuantumAlg.Util.PMF
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
-import all QuantumAlg.Algorithms.Factoring.Common
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Util.PMF
 import Mathlib.Data.Vector.Mem
 

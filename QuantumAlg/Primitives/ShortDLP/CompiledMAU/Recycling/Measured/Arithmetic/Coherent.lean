@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical.Action
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Coherent
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Coherent
 
 /-!
 # Actual selected arithmetic record action on the canonical recycling carrier

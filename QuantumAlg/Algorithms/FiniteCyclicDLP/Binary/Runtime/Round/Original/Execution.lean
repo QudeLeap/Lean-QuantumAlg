@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Original.Word
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Time
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.OriginalRecord
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Support
 
 /-! # The original Born operator is the one executed before the actual paid readout -/
 

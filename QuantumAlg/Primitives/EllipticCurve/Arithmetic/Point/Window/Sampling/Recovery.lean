@@ -8,10 +8,6 @@ module
 import all QuantumAlg.Util.EllipticCurve.DLP
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Model
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Window
-import all QuantumAlg.Util.EllipticCurve.FullRange.Branch
-import all QuantumAlg.Util.EllipticCurve.FullRange.StrictWindow
-import all QuantumAlg.Util.FiniteCyclicDLP.SecretInput
-import all QuantumAlg.Util.FinPow
 import all
   QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.Persistent.Correctness
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Source

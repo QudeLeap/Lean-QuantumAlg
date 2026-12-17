@@ -78,7 +78,7 @@ lemma sum_range_exp_two_pi_mul_nat_mul_I_eq_geom (θ : ℝ) (m : ℕ) :
       (Finset.range m).sum
         (fun b => Complex.exp (2 * Real.pi * θ * Complex.I) ^ b) := by
   refine Finset.sum_congr rfl fun b _hb => ?_
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -224,7 +224,7 @@ lemma two_div_pi_mul_abs_le_norm_exp_two_pi_mul_nat_mul_I_sub_one
     (hprincipal : |2 * Real.pi * ((m : ℝ) * θ)| ≤ Real.pi) :
     (2 / Real.pi) * |2 * Real.pi * ((m : ℝ) * θ)| ≤
       ‖Complex.exp (2 * Real.pi * θ * Complex.I) ^ m - 1‖ := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have harg :
       (m : ℂ) * (2 * Real.pi * θ * Complex.I) =
         2 * Real.pi * (((m : ℝ) * θ : ℝ) : ℂ) * Complex.I := by
@@ -276,7 +276,7 @@ lemma norm_exp_two_pi_mul_nat_mul_I_sub_one_lower_bound_of_angle_le
   have hnorm :
       ‖Complex.exp (2 * Real.pi * θ * Complex.I) ^ m - 1‖ =
         2 * |Real.sin (Real.pi * ((m : ℝ) * θ))| := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     have harg :
         (m : ℂ) * (2 * Real.pi * θ * Complex.I) =
           (2 * Real.pi * (((m : ℝ) * θ : ℝ) : ℂ)) * Complex.I := by
@@ -425,7 +425,7 @@ lemma exists_exp_sq_eq {p q : ℂ} (hq : q ≠ 0)
     simpa using h
   have hsq : Complex.exp (((p / q).arg / 2 : ℝ) * Complex.I) ^ 2
       = Complex.exp ((p / q).arg * Complex.I) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring

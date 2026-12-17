@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.StreamedSelector.Frame
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
 
 /-!
 # Ordered semantic fold for streaming selector callbacks

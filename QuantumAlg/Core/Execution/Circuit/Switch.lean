@@ -15,12 +15,8 @@ import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.State.History
 import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Core.Execution.Circuit.History.Selection
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Classical.MapLaws
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import Mathlib.Data.Fin.Basic
-import Mathlib.Logic.Equiv.Defs
 
 /-!
 # Finite stored-arm selection

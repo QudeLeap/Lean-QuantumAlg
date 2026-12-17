@@ -7,18 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Algorithms.Factoring.RSA.Configuration
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
-import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Reload
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-! # Literal dispatch at each original RSA measured member position -/
 
@@ -30,7 +19,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N count : Nat)
 
 private abbrev frame := Recycling.ClassicalFrame.context base N count

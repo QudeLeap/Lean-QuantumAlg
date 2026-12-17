@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.Layout.Quantum.Append
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding
 import all QuantumAlg.Core.Base.Layout.Quantum.Append
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum
 
 /-!
 # Physical embeddings of disjoint layout segments

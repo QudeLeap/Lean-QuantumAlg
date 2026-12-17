@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Embedding
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.TailResources
 
 /-!

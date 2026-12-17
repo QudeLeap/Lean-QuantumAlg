@@ -7,9 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Circuit
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Circuit
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import QuantumAlg.Core.Execution.Measurement.Size

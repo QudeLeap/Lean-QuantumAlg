@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Parameters
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Initialization
-import all QuantumAlg.Components.Gates.ClassicalMask.Bank.Word
 
 /-! # Runtime query target words live in the original measured Window bank -/
 

@@ -122,7 +122,7 @@ lemma convergents_length_le (numerator denominator : Nat)
     (convergents numerator denominator).length ≤
       2 * Nat.size denominator := by
   induction denominator using Nat.strong_induction_on generalizing numerator with
-  | h denominator ih =>
+  | ind denominator ih =>
       let remainder := numerator % denominator
       by_cases hremainderZero : remainder = 0
       · rw [convergents_eq_singleton_of_mod_eq_zero
@@ -175,7 +175,7 @@ lemma real_convergent_mem (numerator denominator index : Nat) :
       convergents numerator denominator := by
   induction denominator using Nat.strong_induction_on
       generalizing numerator index with
-  | h denominator ih =>
+  | ind denominator ih =>
       by_cases hdenominator : denominator = 0
       · subst denominator
         simp
@@ -480,7 +480,7 @@ private lemma positiveFiniteContinuedFractionTrace_fractions_le
         fraction.denominator ≤ denominator := by
   induction denominator using Nat.strong_induction_on
       generalizing numerator with
-  | h denominator ih =>
+  | ind denominator ih =>
       rw [positiveFiniteContinuedFractionTrace]
       let integerPart := numerator / denominator
       let remainder := numerator % denominator
@@ -541,7 +541,7 @@ private lemma positiveFiniteContinuedFractionTrace_naturalOperandsLe
       naturalOperandsLe numerator event := by
   induction denominator using Nat.strong_induction_on
       generalizing numerator with
-  | h denominator ih =>
+  | ind denominator ih =>
       rw [positiveFiniteContinuedFractionTrace]
       let integerPart := numerator / denominator
       let remainder := numerator % denominator
@@ -770,7 +770,7 @@ private lemma positiveFiniteContinuedFractionTrace_values
       convergents numerator denominator := by
   induction denominator using Nat.strong_induction_on
       generalizing numerator with
-  | h denominator ih =>
+  | ind denominator ih =>
       rw [positiveFiniteContinuedFractionTrace]
       let integerPart := numerator / denominator
       let remainder := numerator % denominator
@@ -862,7 +862,7 @@ private lemma positiveFiniteContinuedFractionTrace_arithmetic_length_le
           numerator denominator hdenominator hle).fractions.length ^ 2 := by
   induction denominator using Nat.strong_induction_on
       generalizing numerator with
-  | h denominator ih =>
+  | ind denominator ih =>
       rw [positiveFiniteContinuedFractionTrace]
       let remainder := numerator % denominator
       by_cases hremainder : remainder = 0

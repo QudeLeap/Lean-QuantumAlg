@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial
 
 /-!
@@ -27,7 +26,7 @@ noncomputable section
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
@@ -83,7 +82,7 @@ def members (count : Nat) (batch : Fin count) :
 /-- The original recovery sees each actual paid terminal row of this batch. -/
 def terminals (count : Nat) (batch : Fin count) :
     LatticePairRecoveryBatch.Terminals (bankContext base noQuantum N count) N
-      configuration.additionalMembers :=
+      Configuration.additionalMembers :=
   fun index => FirstAccepted.cellRead (bankWrite noQuantum N count
     (packedRef base N count batch index))
 

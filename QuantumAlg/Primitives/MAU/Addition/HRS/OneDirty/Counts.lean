@@ -101,7 +101,7 @@ lemma hrsOneDirty_native_bounds (width : Nat) (constant : Fin (2 ^ width)) :
     ResourcePool.count (model := .quantum AlgorithmGate.model .empty) (.gate .toffoli)
         (oneDirtyProgram width constant).eventCost ≤ oneDirtyToffoliBound width := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
     by_cases base : width ≤ 1
     · constructor
       · simpa [hrsOneDirty_native_count, oneDirtyXBound, base] using

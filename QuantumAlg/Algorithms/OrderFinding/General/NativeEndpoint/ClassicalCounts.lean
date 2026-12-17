@@ -8,14 +8,11 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
 public import QuantumAlg.Util.Order.Finding
-public import QuantumAlg.Algorithms.OrderFinding.Oracle
+public import QuantumAlg.Components.Oracle.ModExp
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint.Contract
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Resources
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Depth.WeightedCost

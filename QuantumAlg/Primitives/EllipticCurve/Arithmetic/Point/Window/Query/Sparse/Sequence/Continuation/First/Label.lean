@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Density
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Swap.Seeded
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control.Word
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.WordUpdate
 
 /-!
 # The original numerical division label changes only its complete numerator

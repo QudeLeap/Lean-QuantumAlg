@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Sparse.Resources
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources
 import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 import all QuantumAlg.Components.Encoded.BitGates.Resources
 

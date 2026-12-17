@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Execution
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Coherent
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Instrument
 
 /-!

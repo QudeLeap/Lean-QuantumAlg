@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.SwapTest.Execution
 import all QuantumAlg.Primitives.HadamardTest.Restoration
-import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Core.Execution.Borrowed.State
 
 /-!
 # Complete reference restoration of the actual SWAP-test execution

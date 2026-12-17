@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Result
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Disabled
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Preservation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Window.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Program
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Subtraction
 import all QuantumAlg.Components.Encoded.BitGates.Predicate.Compute.Inverse
 
 /-!

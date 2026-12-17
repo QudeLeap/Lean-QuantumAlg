@@ -8,13 +8,9 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
 public import QuantumAlg.Util.Order.Finding
-public import QuantumAlg.Algorithms.OrderFinding.Oracle
+public import QuantumAlg.Components.Oracle.ModExp
 public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Space
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Input
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Base.Accounting.Space
 
 /-! # Independent resource coordinates of the actual general-order entrypoint -/

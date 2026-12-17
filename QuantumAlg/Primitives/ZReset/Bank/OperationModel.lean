@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Semantics
 import all QuantumAlg.Primitives.ZReset.Sequence.OperationModel
-import all QuantumAlg.Primitives.ZReset.Frame
 
 /-!
 # Complete bank-reset semantics under an arbitrary classical operation grant

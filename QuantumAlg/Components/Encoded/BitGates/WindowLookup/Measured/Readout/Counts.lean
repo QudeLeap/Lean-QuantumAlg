@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-! # Native gate counts for the measured readout -/
 

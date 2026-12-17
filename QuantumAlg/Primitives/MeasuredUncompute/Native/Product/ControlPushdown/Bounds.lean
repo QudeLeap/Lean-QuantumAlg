@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Primitives.MeasuredUncompute.Native.Product.ControlPushdown.Controlled
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.ControlPushdown.Controlled
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.ControlPushdown.Resources
 
 /-!
 # Public strictness and small-width boundaries without exposing a gate AST

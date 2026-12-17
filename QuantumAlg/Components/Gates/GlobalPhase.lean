@@ -18,7 +18,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Leaf
 public import QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Core.Base.Accounting.Kind
-import all QuantumAlg.Util.Complex
 
 /-!
 # Native scalar phase

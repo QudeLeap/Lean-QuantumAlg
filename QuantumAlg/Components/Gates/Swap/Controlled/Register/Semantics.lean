@@ -10,14 +10,9 @@ public import QuantumAlg.Components.Gates.Swap.Controlled.Register.Binary
 public import QuantumAlg.Components.Gates.Swap.Register
 public import QuantumAlg.Components.Control
 import all QuantumAlg.Components.Gates.Swap.Controlled.Register.Binary
-import all QuantumAlg.Components.Gates.Swap.Controlled.Register
 import all QuantumAlg.Components.Gates.Swap.Register
 import all QuantumAlg.Components.Control
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Exact full operator of the actual controlled register exchange

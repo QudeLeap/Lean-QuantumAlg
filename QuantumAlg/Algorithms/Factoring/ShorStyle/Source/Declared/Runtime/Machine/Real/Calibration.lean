@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 public import QuantumAlg.Util.Real.Geometric
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
-import all QuantumAlg.Algorithms.Factoring.Common
 
 /-!
 # Real failure targets for the declared Shor machine

@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Semantics
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!
 # Candidate and acceptance values of one checked recovery attempt

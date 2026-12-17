@@ -182,7 +182,7 @@ lemma opNorm_commutatorKernel {R : Register}
     (⁅(H₁ : HilbertOperator R), (H₂ : HilbertOperator R)⁆
       * firstOrderTrotterStepOp
           (H₁ : HilbertOperator R) (H₂ : HilbertOperator R) s)
-    (timeEvolutionOp_mem_unitaryGroup (H₁.2.add H₂.2) (t - s))]
+    (timeEvolutionOp_mem_unitaryGroup (H₁.property.add H₂.property) (t - s))]
   rw [opNorm_mul_unitaryGroup
     (⁅(H₁ : HilbertOperator R), (H₂ : HilbertOperator R)⁆)
     (firstOrderTrotterStepOp_mem_unitaryGroup H₁ H₂ s)]
@@ -486,7 +486,7 @@ lemma inner_commutator_norm_bound {R : Register}
     ≤ s * opNorm (⁅(H₁ : HilbertOperator R), (H₂ : HilbertOperator R)⁆) := by
   let H₁' : HilbertOperator R := (H₁ : HilbertOperator R)
   let H₂' : HilbertOperator R := (H₂ : HilbertOperator R)
-  have hH₁_herm : H₁'.IsHermitian := H₁.2
+  have hH₁_herm : H₁'.IsHermitian := H₁.property
   have h_unitary_s : timeEvolutionOp H₁' s ∈ Matrix.unitaryGroup R.Index ℂ :=
     timeEvolutionOp_mem_unitaryGroup hH₁_herm s
   have hG0 : gFunc H₁' H₂' 0 = H₂' := by
@@ -602,10 +602,10 @@ private lemma norm_interpolationDerivativeOp_le {R : Register}
     opNorm (interpolationDerivativeOp H₁ H₂ t s)
     ≤ s * opNorm (⁅(H₁ : HilbertOperator R), (H₂ : HilbertOperator R)⁆) := by
   rw [interpolationDerivativeOp_eq H₁ H₂ t s]
-  have hH₁_herm : (H₁ : HilbertOperator R).IsHermitian := H₁.2
-  have hH₂_herm : (H₂ : HilbertOperator R).IsHermitian := H₂.2
+  have hH₁_herm : (H₁ : HilbertOperator R).IsHermitian := H₁.property
+  have hH₂_herm : (H₂ : HilbertOperator R).IsHermitian := H₂.property
   have hHsum_herm : ((H₁ : HilbertOperator R) + (H₂ : HilbertOperator R)).IsHermitian :=
-    H₁.2.add H₂.2
+    H₁.property.add H₂.property
   have h_u_sum : timeEvolutionOp ((H₁ : HilbertOperator R) + (H₂ : HilbertOperator R)) (t - s)
       ∈ Matrix.unitaryGroup R.Index ℂ :=
     timeEvolutionOp_mem_unitaryGroup hHsum_herm (t - s)
@@ -763,7 +763,7 @@ lemma repeated_error_bound {R : Register}
   let U := timeEvolutionOp (H₁' + H₂') δ
   let V := firstOrderTrotterStepOp H₁' H₂' δ
   have hU_unitary : U ∈ Matrix.unitaryGroup R.Index ℂ :=
-    timeEvolutionOp_mem_unitaryGroup (H₁.2.add H₂.2) δ
+    timeEvolutionOp_mem_unitaryGroup (H₁.property.add H₂.property) δ
   have hV_unitary : V ∈ Matrix.unitaryGroup R.Index ℂ :=
     firstOrderTrotterStepOp_mem_unitaryGroup H₁ H₂ δ
   -- One-step bound: ‖U - V‖ ≤ (δ²/2)·‖[A,B]‖
@@ -962,7 +962,7 @@ private lemma firstOrder_error_bound_nonneg {R : Register} {L : ℕ}
       exact TrotterOneStepErrorBound.oneStep_error_bound S (H 0) t ht
     have hcancel : opNorm (P * U - V * U) = opNorm (P - V) := by
       rw [← sub_mul]
-      exact opNorm_mul_unitaryGroup (P - V) (timeEvolutionOp_mem_unitaryGroup (H 0).2 t)
+      exact opNorm_mul_unitaryGroup (P - V) (timeEvolutionOp_mem_unitaryGroup (H 0).property t)
     rw [firstOrderStep_succ, hsum]
     change opNorm (P * U - (timeEvolution (S + H 0) t : HilbertOperator R)) ≤ _
     calc

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Circuit.Marginal
-import all QuantumAlg.Core.Execution.Classical.Workspace
 import all QuantumAlg.Core.Execution.State.Marginal.Reference
 
 /-!

@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-! # Static charge for both native arms of each fixed numerator selector -/
 

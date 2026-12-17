@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Affine.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine.Chronology
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization.Restricted
 
 /-!
 # Actual caller result of the stored-modulus affine tail

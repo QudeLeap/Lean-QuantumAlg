@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Measured.Stage
 import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
-import all QuantumAlg.Core.Execution.Store.Blocks
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Complete stored blocks of finite stored-arm measurement stages

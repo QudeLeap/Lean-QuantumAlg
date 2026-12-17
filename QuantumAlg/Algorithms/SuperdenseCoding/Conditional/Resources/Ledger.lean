@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Program
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Events
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-! # Complete event bound for the original gates and paid encoding work -/
 

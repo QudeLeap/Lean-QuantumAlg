@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Retry.Fixture.Canonical
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint
 
 /-! # The actual caller stores used by the same public-geometry fixture -/
 

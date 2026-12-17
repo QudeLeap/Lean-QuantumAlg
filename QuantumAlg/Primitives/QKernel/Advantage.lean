@@ -9,8 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Primitives.QKernel.DiscreteLogConcept
 import all QuantumAlg.Primitives.QKernel.DiscreteLogConcept
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.Group.TypeTags.Finite
 
 /-!
 # Conditional quantum-kernel learning advantage

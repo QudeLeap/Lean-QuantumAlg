@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Layer.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Denominator.Preservation
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Columns
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 
 /-!
 # Actual original secant words throughout a binary denominator pass

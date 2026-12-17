@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Leaves
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Selected
-import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Partition
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # The complete grouped selector realizes the original per-position native product -/
 

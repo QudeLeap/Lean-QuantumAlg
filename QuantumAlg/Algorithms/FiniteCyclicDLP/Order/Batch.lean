@@ -12,9 +12,8 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Tensor.Matrix
 public import QuantumAlg.Core.Execution.Classical.Composition.Range
 public import QuantumAlg.Core.Execution.Context.Layout
 public import QuantumAlg.Core.Execution.QubitReadouts
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Execution.Measurement.Cells
 
 /-!
 # Independent known-order samples on fresh native-dimensional banks

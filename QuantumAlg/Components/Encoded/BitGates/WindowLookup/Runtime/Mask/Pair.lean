@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Select
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-! # One native CNOT selected by the first active bit in each fixed interval -/

@@ -8,7 +8,6 @@ module
 
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.CoherentAction
-import Mathlib.Tactic.Ring
 
 /-!
 # The exact complex joint kernel of the actual member

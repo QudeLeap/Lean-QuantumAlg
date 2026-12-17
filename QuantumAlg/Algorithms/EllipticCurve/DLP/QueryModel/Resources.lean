@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Circuit
 public import QuantumAlg.Primitives.QFT.Native.Inverse.Resources
 public import QuantumAlg.Primitives.QFT.Native.Inverse.Depth
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Intrinsic resources of the actual declared ECDLP sampling word

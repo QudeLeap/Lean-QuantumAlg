@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.StateEmbedding
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Components.Gates.Construction
-import all Mathlib.Data.List.OfFn
 
 /-! # Equal-wire transport of one-qubit matrices and source intertwiners -/
 

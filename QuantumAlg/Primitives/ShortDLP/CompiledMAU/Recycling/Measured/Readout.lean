@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Placement
-import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
-import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Branch
-import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Semantics
 
 /-!
 # Exact physical H/MZ/reset tail of the measured arithmetic stage

@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Modular.Division
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Resource
 
 /-!
 # Physical workspace for width-parameterized affine point addition
@@ -33,7 +32,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 /-- The one physical variable modular multiply-accumulate carrier. -/
 abbrev ProductRegisters := Arithmetic.VariableModularMul.Registers

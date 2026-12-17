@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic
+import Mathlib.Algebra.GroupWithZero.Nat
 
 /-!
 # Complete finite fibers of remainder sampling: uncompiled mathematical probe

@@ -13,9 +13,7 @@ import all QuantumAlg.Primitives.Arithmetic.Comparator
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule.ZeroTestValue
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
-import all QuantumAlg.Util.Nat.FixedWidth
 import all QuantumAlg.Util.NumberTheory.Binary.GCD.FixedRound
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Layout
 
@@ -460,7 +458,7 @@ lemma counterIncrement_carryStage_get_workCarry_natAddCarry
           x.2.1.val x.1.counter.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -3389,7 +3387,7 @@ lemma paddingCounter_carryStage_get_workCarry_natAddCarry
           source.val x.core.counter.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -4444,7 +4442,7 @@ private lemma compactCarryStage_get_workCarry_natAddCarry
           source.val target.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence

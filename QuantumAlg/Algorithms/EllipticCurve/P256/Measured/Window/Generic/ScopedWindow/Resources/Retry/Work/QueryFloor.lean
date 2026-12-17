@@ -9,12 +9,10 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Program
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Schedule
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.MeasurementCount
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Tally
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Schedule
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Readout
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
 
 /-! # A query lower bound coupled to the actual number of P-256 attempts -/
 

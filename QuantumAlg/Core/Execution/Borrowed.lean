@@ -12,9 +12,6 @@ public import QuantumAlg.Core.Base.Accounting.Context
 public import QuantumAlg.Core.Base.Layout.Quantum.Selection
 import all QuantumAlg.Core.Base.Accounting.Context
 import Mathlib.Data.List.Flatten
-import Mathlib.Data.List.Nodup
-import Mathlib.Data.Fin.SuccPred
-import Mathlib.Logic.Equiv.Basic
 
 /-!
 # Actual borrowed systems and their joint reference observation

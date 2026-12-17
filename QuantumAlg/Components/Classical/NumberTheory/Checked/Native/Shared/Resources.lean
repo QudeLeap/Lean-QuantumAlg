@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Program
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Cardinality
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Selection.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-!
 # Resources of checked inversion with a paid stored-modulus copy

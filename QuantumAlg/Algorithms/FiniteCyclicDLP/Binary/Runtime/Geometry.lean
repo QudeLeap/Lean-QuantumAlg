@@ -7,12 +7,12 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Encoding
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Components.Classical.Oracle.FiniteGroup
 public import QuantumAlg.Components.GateModel.Algorithm.Ratio
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 import all QuantumAlg.Components.Classical.Model.BitWord
 import all QuantumAlg.Components.Classical.Oracle.FiniteGroup
 import all QuantumAlg.Components.GateModel.Algorithm.Ratio

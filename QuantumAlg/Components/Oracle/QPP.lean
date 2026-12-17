@@ -14,7 +14,6 @@ import all QuantumAlg.Components.GateModel.Algorithm
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction
 import all QuantumAlg.Components.Control
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Granted controlled-unitary access for quantum phase processing

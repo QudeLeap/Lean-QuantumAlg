@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Size
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
-public import QuantumAlg.Algorithms.Factoring.Common
+public import QuantumAlg.Util.FailureBudget
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Resources

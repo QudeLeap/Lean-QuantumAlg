@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Bounds
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Space
 import all QuantumAlg.Util.Classical.NumberTheory.Extended.Bounds
 
 /-! # Classical space coordinates of the original three-cell raw recovery exposure -/

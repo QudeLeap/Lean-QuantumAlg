@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Live-space bounds for actual finite-cell allocation

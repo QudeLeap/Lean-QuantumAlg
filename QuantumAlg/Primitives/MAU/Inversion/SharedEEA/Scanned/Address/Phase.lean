@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Coordinates
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Paid preparation of the phase-two address correction

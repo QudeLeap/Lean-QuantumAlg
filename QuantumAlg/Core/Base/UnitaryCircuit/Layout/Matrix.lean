@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Matrix entries after identifying equal layouts

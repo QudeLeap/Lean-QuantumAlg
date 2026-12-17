@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Record
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Values and preserved inputs of the actual paired-frame initialization

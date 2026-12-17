@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Bit.Circuit
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Actual dependency depth of finite modular exponentiation

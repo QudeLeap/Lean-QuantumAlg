@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Sparse.Selected
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-! # Exact resource addition of the original sparse Horner and complete false-selector copy -/
 

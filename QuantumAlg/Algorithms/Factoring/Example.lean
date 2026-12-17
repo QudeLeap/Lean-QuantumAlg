@@ -9,8 +9,7 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Supported.Bounds
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Endpoint
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
+import Mathlib.Tactic.NormNum.NatLog
 
 /-!
 # Canonical factor-15 example

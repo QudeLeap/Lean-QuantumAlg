@@ -23,18 +23,13 @@ section
 
 namespace QuantumAlg
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-- A normalized state with physical placement and no accounting metadata. -/
 public structure PureState (R : Register) where
   private mk ::
   /-- Metadata-free normalized mathematical state. -/
   state : NormalizedVector R
   /-- Physical system indices occupied by the state. -/
-  system_idx : List Nat
-
-attribute [nolint defsWithUnderscore] PureState.system_idx
+  systemIdx : List Nat
 
 namespace PureState
 
@@ -64,17 +59,17 @@ instance : HSMul ℂ (PureState R) (HilbertVector R) :=
   ⟨fun c ψ => c • (ψ : HilbertVector R)⟩
 
 /-- Attach physical placement to an already normalized vector. -/
-def ofNormalized (state : NormalizedVector R) (system_idx : List Nat) : PureState R where
+def ofNormalized (state : NormalizedVector R) (systemIdx : List Nat) : PureState R where
   state := state
-  system_idx := system_idx
+  systemIdx := systemIdx
 
 @[simp]
-lemma coe_ofNormalized (state : NormalizedVector R) (system_idx : List Nat) :
-    ((ofNormalized state system_idx : PureState R) : HilbertVector R) = state := rfl
+lemma coe_ofNormalized (state : NormalizedVector R) (systemIdx : List Nat) :
+    ((ofNormalized state systemIdx : PureState R) : HilbertVector R) = state := rfl
 
 @[simp]
-lemma ofNormalized_system_idx (state : NormalizedVector R) (system_idx : List Nat) :
-    (ofNormalized state system_idx).system_idx = system_idx := rfl
+lemma ofNormalized_systemIdx (state : NormalizedVector R) (systemIdx : List Nat) :
+    (ofNormalized state systemIdx).systemIdx = systemIdx := rfl
 
 /-- Prepared pure states are normalized because their mathematical state is. -/
 lemma norm_eq_one (ψ : PureState R) : ‖(ψ : HilbertVector R)‖ = 1 :=
@@ -82,7 +77,7 @@ lemma norm_eq_one (ψ : PureState R) : ‖(ψ : HilbertVector R)‖ = 1 :=
 
 @[ext]
 lemma ext {ψ φ : PureState R} (hvec : ∀ i, ψ i = φ i)
-    (hsystem : ψ.system_idx = φ.system_idx) : ψ = φ := by
+    (hsystem : ψ.systemIdx = φ.systemIdx) : ψ = φ := by
   have hstate : ψ.state = φ.state := NormalizedVector.ext hvec
   cases ψ
   cases φ
@@ -91,23 +86,23 @@ lemma ext {ψ φ : PureState R} (hvec : ∀ i, ψ i = φ i)
   rfl
 
 /-- Place a computational-basis state on explicit physical systems. -/
-def basis (x : R.Index) (system_idx : List Nat) : PureState R :=
-  ofNormalized (NormalizedVector.ket x) system_idx
+def basis (x : R.Index) (systemIdx : List Nat) : PureState R :=
+  ofNormalized (NormalizedVector.ket x) systemIdx
 
 @[simp]
-lemma basis_apply (x i : R.Index) (system_idx : List Nat) :
-    basis x system_idx i = if i = x then 1 else 0 :=
+lemma basis_apply (x i : R.Index) (systemIdx : List Nat) :
+    basis x systemIdx i = if i = x then 1 else 0 :=
   NormalizedVector.ket_apply x i
 
-lemma basis_injective (system_idx : List Nat) :
-    Function.Injective (fun x => basis (R := R) x system_idx) := by
+lemma basis_injective (systemIdx : List Nat) :
+    Function.Injective (fun x => basis (R := R) x systemIdx) := by
   intro x y hxy
   apply NormalizedVector.ket_injective
   exact congrArg PureState.state hxy
 
-lemma norm_basis (x : R.Index) (system_idx : List Nat) :
-    ‖(basis x system_idx : HilbertVector R)‖ = 1 :=
-  (basis x system_idx).norm_eq_one
+lemma norm_basis (x : R.Index) (systemIdx : List Nat) :
+    ‖(basis x systemIdx : HilbertVector R)‖ = 1 :=
+  (basis x systemIdx).norm_eq_one
 
 end
 

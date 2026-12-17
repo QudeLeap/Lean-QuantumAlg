@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Mac
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Space
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Live storage of one completed capacity Shor round and its real feedback -/
 

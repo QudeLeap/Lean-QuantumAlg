@@ -13,7 +13,6 @@ import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Counts
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Events
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 
 /-! # Event cardinality of the complete paid-input measured RSA path -/
 
@@ -70,11 +69,11 @@ def roundEventCountBound (N : Nat) : Nat :=
 
 private abbrev setupEvents (N : Nat) := (Trial.setupEnvelope N).card
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private abbrev recoverEvents (N : Nat) :=
   (LatticeFixedBatchRecoveryMachine.runtimeEventEnvelope (model := Model) N
-    (arithmeticBits N + 1) configuration.additionalMembers).card
+    (arithmeticBits N + 1) Configuration.additionalMembers).card
 
 private abbrev sourceEvents (N : Nat) := (Source.drawEnvelope N).card
 

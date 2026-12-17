@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Base.Gate.Effect.Unitary
 import all QuantumAlg.Core.Base.Gate.Effect.Average
 import all QuantumAlg.Core.Execution.Measurement.Effect
 import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Execution.Random
 
 /-!
 # Block observations through the existing execution-state operations

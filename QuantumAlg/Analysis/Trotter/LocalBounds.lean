@@ -11,10 +11,6 @@ public import QuantumAlg.Components.Pauli.FermiHubbard.Local.Interaction
 public import QuantumAlg.Components.Pauli.FermiHubbard.Local.Kinetic
 import all QuantumAlg.Components.Pauli.FermiHubbard.Local.Interaction
 import all QuantumAlg.Components.Pauli.FermiHubbard.Local.Kinetic
-import all QuantumAlg.Components.Pauli.JordanWigner.LocalAlgebra
-import all QuantumAlg.Components.Pauli.JordanWigner.Permutations
-import all QuantumAlg.Core.Base.Gate.OperatorNorm
-import Mathlib.Tactic
 
 /-!
 # Local interaction contributions to the Hubbard commutator bound

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Round.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Core.Execution.Measurement.Cells
 
 /-! # Peak storage across the actual chronological Shor capacity rounds -/
 

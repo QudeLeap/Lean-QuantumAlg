@@ -9,18 +9,7 @@ module
 public import QuantumAlg.Core.Execution.Circuit.Switch
 public import QuantumAlg.Core.Execution.Circuit.Local
 import all QuantumAlg.Core.Execution.Circuit.Switch
-import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Circuit.History.Selection
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.State.History.Selection
-import all QuantumAlg.Core.Execution.Classical.Pushforward.Unitary
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map.Support
 import all QuantumAlg.Core.Algorithm.ExecutionState.Unitary
-import all QuantumAlg.Core.Execution.Quantum.HistorySelection
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!
 # Stored finite unitary arms and complete execution records

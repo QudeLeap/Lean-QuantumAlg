@@ -8,11 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Recovery
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Time
-import all QuantumAlg.Algorithms.Simon.FixedSample.Model
-import all QuantumAlg.Components.Classical.Model.BitWord
 import all QuantumAlg.Components.Classical.GF2.Native.Retained.Resources
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
-import all QuantumAlg.Core.Execution.Trace.Boundary
 import all QuantumAlg.Core.Execution.Preparation.Resources
 
 /-!

@@ -43,7 +43,7 @@ local macro "pauliMemFinish" : tactic =>
      | right; right; right; right; left; pauliConjFinish; done
      | right; right; right; right; right; pauliConjFinish; done))
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 250000 in
 -- Exhaustive Pauli-Z conjugation over the eight axis codes needs this local budget.
 lemma axis (negative : Bool) (coordinate : Fin 4) :
     qubitClifford (.axis negative coordinate) * pauliZ *

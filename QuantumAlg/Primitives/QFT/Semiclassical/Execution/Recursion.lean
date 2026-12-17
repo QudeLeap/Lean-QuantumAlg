@@ -8,9 +8,7 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage
-import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
 import all QuantumAlg.Core.Execution.Store.History
-import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
 # The actual Fourier recursion executes its real stored measurement stage

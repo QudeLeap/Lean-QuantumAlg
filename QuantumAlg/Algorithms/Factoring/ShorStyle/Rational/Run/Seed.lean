@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.WidthStep
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Seed
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Initialization
-import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
 
 /-! # The full selected actual run keeps its physical bank centered at zero -/
 

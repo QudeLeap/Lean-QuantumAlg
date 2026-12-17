@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Layer.Native
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layer
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Static size of the actual compact native layer -/

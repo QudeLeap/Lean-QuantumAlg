@@ -12,18 +12,9 @@ import all QuantumAlg.Algorithms.Grover.Context
 import all QuantumAlg.Algorithms.Grover.Storage
 import all QuantumAlg.Algorithms.Grover.Execution
 import all QuantumAlg.Algorithms.Grover.Specification
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
 import all QuantumAlg.Primitives.WalshHadamard
-import Mathlib.Data.List.OfFn
 
 /-!
 # Grover's exact native events and depth

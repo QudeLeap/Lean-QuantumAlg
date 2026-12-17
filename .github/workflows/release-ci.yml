@@ -15,21 +15,109 @@ on:
         type: string
 
 permissions:
-  contents: write
-  actions: read
+  contents: read
+
+env:
+  LAKE_ARTIFACT_CACHE: "false"
 
 concurrency:
   group: release-cache-${{ github.event.client_payload.version || inputs.version }}
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cold: ${{ steps.lookup.outputs.cache-matched-key == '' }}
+    steps:
+      - name: Require the selected main revision
+        env:
+          RELEASE_SOURCE_SHA: ${{ github.event.client_payload.source_sha || inputs.source_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$RELEASE_SOURCE_SHA" = "$GITHUB_SHA"
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up the pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+
+      - &identify
+        name: Identify compatible owner cache
+        id: owner-cache-key
+        run: python3 .github/build-cache.py ci-key --root . >> "$GITHUB_OUTPUT"
+
+      - name: Check for a compatible build without downloading it
+        id: lookup
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/quantumalg-owner-cache
+          key: ${{ steps.owner-cache-key.outputs.key }}
+          restore-keys: ${{ steps.owner-cache-key.outputs.restore_prefix }}
+          lookup-only: true
+
+  parts:
+    needs: plan
+    permissions:
+      contents: read
+    if: needs.plan.outputs.cold == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [base, factoring, curve, query]
+    steps:
+      - *checkout
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+
+      - *identify
+      - name: Build and stage the selected modules
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python3 .github/build-cache.py ci-part --root . --part "$PART" \
+            --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+          du -sh .lake/build ".lake/parts/$PART"
+          df -h .
+
+      - name: Save temporary products for this attempt
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/parts/${{ matrix.part }}
+          key: quantumalg-part-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-${{ steps.owner-cache-key.outputs.key }}-${{ matrix.part }}
+
   build:
     name: build
+    needs: [plan, parts]
+    if: >-
+      needs.plan.result == 'success' && !cancelled() &&
+      (needs.plan.outputs.cold == 'false' ||
+       (needs.plan.outputs.cold == 'true' && needs.parts.result == 'success'))
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      GH_TOKEN: ${{ github.token }}
-      LAKE_ARTIFACT_CACHE: "false"
       RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
       RELEASE_SOURCE_SHA: ${{ github.event.client_payload.source_sha || inputs.source_sha }}
     steps:
@@ -47,6 +135,8 @@ jobs:
           persist-credentials: false
       - name: Verify the annotated tag, notes and draft
         id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: >-
           python3 .github/public-release.py resolve-build
           --version "$RELEASE_VERSION" --sha "$RELEASE_SOURCE_SHA"
@@ -65,18 +155,58 @@ jobs:
         id: owner-cache-key
         run: python3 .github/build-cache.py ci-key --root . >> "$GITHUB_OUTPUT"
       - name: Restore owner cache
-        if: steps.release.outputs.ready == 'true'
         id: owner-cache
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'false'
         uses: actions/cache/restore@v4
         with:
+          fail-on-cache-miss: true
           path: ${{ runner.temp }}/quantumalg-owner-cache
           key: ${{ steps.owner-cache-key.outputs.key }}
           restore-keys: ${{ steps.owner-cache-key.outputs.restore_prefix }}
+
       - name: Validate and apply owner cache
-        if: steps.release.outputs.ready == 'true' && steps.owner-cache.outputs.cache-matched-key != ''
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'false'
         run: >-
           python3 .github/build-cache.py ci-restore --root .
           --directory "$RUNNER_TEMP/quantumalg-owner-cache"
+
+      - name: Restore base products for this attempt
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/base
+          key: quantumalg-part-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-${{ steps.owner-cache-key.outputs.key }}-base
+          fail-on-cache-miss: true
+
+      - name: Restore factoring products for this attempt
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/factoring
+          key: quantumalg-part-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-${{ steps.owner-cache-key.outputs.key }}-factoring
+          fail-on-cache-miss: true
+
+      - name: Restore curve products for this attempt
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/curve
+          key: quantumalg-part-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-${{ steps.owner-cache-key.outputs.key }}-curve
+          fail-on-cache-miss: true
+
+      - name: Restore query products for this attempt
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/parts/query
+          key: quantumalg-part-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}-${{ steps.owner-cache-key.outputs.key }}-query
+          fail-on-cache-miss: true
+
+      - name: Assemble verified disjoint module products
+        if: steps.release.outputs.ready == 'true' && needs.plan.outputs.cold == 'true'
+        run: >-
+          python3 .github/build-cache.py ci-assemble --root .
+          --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
       - name: Build all library modules
         if: steps.release.outputs.ready == 'true'
         run: python3 .github/build-cache.py build --root .
@@ -108,6 +238,8 @@ jobs:
           path: ${{ runner.temp }}/quantumalg-owner-cache
           key: ${{ steps.owner-cache-key.outputs.key }}
       - name: Upload cache archive
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: steps.release.outputs.ready == 'true'
         run: >-
           python3 .github/public-release.py upload-cache

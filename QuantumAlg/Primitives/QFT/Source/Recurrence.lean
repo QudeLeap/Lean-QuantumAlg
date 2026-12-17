@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Primitives.QFT.Source.PhaseMatrix
 import all QuantumAlg.Primitives.QFT.Source.PhaseMatrix
 import all QuantumAlg.Primitives.QFT.Source.BinaryEntries
-import all QuantumAlg.Primitives.QFT.Source.Matrix
-import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Mathematics
-import all QuantumAlg.Util.FinPow.BitReverse
-import all QuantumAlg.Components.Gates.Operator
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Matrix recurrence of the actual native QFT

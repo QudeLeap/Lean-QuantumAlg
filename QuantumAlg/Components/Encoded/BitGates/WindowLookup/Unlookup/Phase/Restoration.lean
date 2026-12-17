@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Phase.OneHot
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Restoration
 
 /-!
 # Actual unary preparation, paid selected feedback and native restoration

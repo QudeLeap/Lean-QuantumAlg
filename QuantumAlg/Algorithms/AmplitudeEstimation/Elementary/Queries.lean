@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Layout
-import all QuantumAlg.Algorithms.QPE.Query
-import all QuantumAlg.Algorithms.QPE.Query.Matrix
-import all QuantumAlg.Components.Oracle.Reflection
+import all QuantumAlg.Primitives.QPE.Query
 import all QuantumAlg.Components.Oracle.AmplitudeAmplification.Circuit
-import all QuantumAlg.Core.Base.Oracle.Placement.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!

@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtim
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Matrix.Adjoint
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Matrix.Phases
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Semantics
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Semantics
 
 /-!
 # Exact complete Fold reversal at actual returned Stores

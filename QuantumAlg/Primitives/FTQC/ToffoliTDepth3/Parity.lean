@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.FTQC.Parity
 import all QuantumAlg.Primitives.FTQC.ToffoliTDepth3.Base
-import all QuantumAlg.Primitives.FTQC.CliffordLayers
 
 /-! # Exact phase of the original three-stage seven-T parity network -/
 
@@ -43,12 +42,13 @@ lemma parityTDepth3_diagonal (oracles : OracleModel) (environment : oracles.Inte
         Parity.cnot10_apply, Parity.cnot20_apply, Parity.cnot12_apply,
         prodEquiv, finProdFinEquiv, Fin.divNat, Fin.modNat, Parity.cczMatrix,
         Toffoli7TProof.sqrtTwo_sq, Complex.I_sq, Fin.ext_iff];
-        simp; try ring_nf)
+        simp)
+    all_goals ring_nf
     all_goals
       norm_num [Toffoli7TProof.sqrtTwo_sq, Toffoli7TProof.sqrtTwo_four,
         Complex.I_pow_eq_pow_mod, Complex.I_sq, Complex.I_pow_three, Fin.ext_iff]
     all_goals norm_num [Complex.I_sq, Complex.I_pow_three]
-    all_goals try ring
+    all_goals ring
 
 /-- Exact common Hadamard conjugation retains the full original Toffoli matrix and phase. -/
 lemma toffoliTDepth3Core_matrix_sparse (oracles : OracleModel)

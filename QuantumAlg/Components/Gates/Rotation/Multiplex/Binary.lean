@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Gates.Rotation.Multiplex.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Basic
 import all QuantumAlg.Components.Control
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 

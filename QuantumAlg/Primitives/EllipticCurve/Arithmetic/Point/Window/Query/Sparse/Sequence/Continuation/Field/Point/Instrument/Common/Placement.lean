@@ -6,7 +6,6 @@ Authors: QudeLeap Team
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Native
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Allocation
-import all QuantumAlg.Core.Execution.Instrument.Identity
 
 /-! # Identity and feedback placements for an arbitrary supplied column and table -/
 

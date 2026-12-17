@@ -7,12 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.Input.Program.Resources.Budget
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.FixedFuel.Reset.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.FixedFuel.Resources.Support
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Gram.Program.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Program.Resources.Support
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Row.Movement
-import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Support
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.PoolMax
 
 /-! # Literal native bounds of the actual fixed-fuel LLL and nearest-plane suffixes -/
@@ -79,7 +74,7 @@ lemma initializedLll_eq_literal (fuel width : Nat) :
   unfold LatticeFixedFuelMachine.refreshResetTrace LatticeMetricMachine.gramTrace
     LatticeFixedFuelMachine.fixedFuelEventEnvelope
   rw [ResourcePool.ofList_append, flattenRepeat_pool, signedAlphabet_eq]
-  all_goals rfl
+  rfl
 
 /-- The actual saved-target copy and nearest-plane budget retain the same 128-fold bound. -/
 lemma nearestPlaneTail_eq_literal (width : Nat) :
@@ -92,7 +87,7 @@ lemma nearestPlaneTail_eq_literal (width : Nat) :
   dsimp only
   unfold LatticeRows.pointCopyTrace LatticeNearestPlaneThree.eventEnvelope
   rw [ResourcePool.ofList_replicate, signedAlphabet_eq]
-  all_goals rfl
+  rfl
 
 end
 

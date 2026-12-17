@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Bank.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop.Peak
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Storage
 
 /-! # Complete live-space bounds of the same warm or zero-round capacity code -/
 

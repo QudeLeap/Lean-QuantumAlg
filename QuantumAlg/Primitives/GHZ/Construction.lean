@@ -18,7 +18,6 @@ import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # GHZ state preparation
@@ -85,7 +84,7 @@ public def ghz : NormalizedVector (Qubits 3) :=
               (ket 7 : NormalizedVector (Qubits 3)) :
               HilbertVector (Qubits 3)) i)‖ ^ 2)).trans ?_
           simp +decide [NormalizedVector.ket_apply]
-          all_goals norm_num
+          norm_num
         rw [hsum]
       rw [h, inv_mul_cancel₀ (Real.sqrt_ne_zero'.mpr (by norm_num))])
 

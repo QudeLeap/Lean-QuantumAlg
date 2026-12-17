@@ -13,15 +13,8 @@ public import QuantumAlg.Util.Lattice.SquareTorus.Matchings
 import all QuantumAlg.Components.Pauli.FermiHubbard.Local.Kinetic
 import all QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
 import all QuantumAlg.Components.Pauli.FermiHubbard.Commutation
-import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
 import all QuantumAlg.Components.Pauli.JordanWigner.MatchingBounds
-import all QuantumAlg.Components.Pauli.JordanWigner.Permutations
-import all QuantumAlg.Components.Pauli.JordanWigner.Bilinears
-import all QuantumAlg.Components.Pauli.JordanWigner.Hopping
 import all QuantumAlg.Util.Lattice.SquareTorus.Matchings
-import all QuantumAlg.Util.Lattice.SquareTorus.Coordinates
-import Mathlib.Tactic
 
 /-!
 # Complete matching cancellation for the actual plaquette colors

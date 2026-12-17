@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Unlookup
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Reset
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Columns.Native
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Blocks
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Swap.Window
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Character.Full
 
 /-! # Exact full-mask reset and feedback on sparse call columns -/
 

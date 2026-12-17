@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Instruction.Framing
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Read
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.ReadWrite
 
 /-!
 # Exact preservation of unvisited rows by the original paid slots

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Guard.Arithmetic
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Arithmetic
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Actual paid positive-even-order decision at the public capacity

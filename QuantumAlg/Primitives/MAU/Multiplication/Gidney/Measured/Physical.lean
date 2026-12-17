@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import Mathlib.Data.Fin.Rev
-import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
 # Complete explicit physical frame of the measured multiplier

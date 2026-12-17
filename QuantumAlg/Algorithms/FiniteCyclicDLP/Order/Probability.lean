@@ -7,14 +7,14 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.Probability
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Selected
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Selected
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Preparation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.State
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Selected
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Selected
 
 /-!
 # Born success floor for the native-dimensional finite-cyclic DLP experiment

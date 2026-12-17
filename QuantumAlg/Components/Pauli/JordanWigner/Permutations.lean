@@ -12,8 +12,6 @@ public import QuantumAlg.Core.Base.Gate.OperatorNorm
 public import Mathlib.Algebra.Lie.OfAssociative
 import all QuantumAlg.Components.Pauli.JordanWigner.LocalAlgebra
 import all QuantumAlg.Components.Pauli.JordanWigner.Bilinears
-import all QuantumAlg.Components.Pauli.JordanWigner.Hopping
-import Mathlib.Tactic
 
 /-!
 # Hopping along permutations

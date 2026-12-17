@@ -50,8 +50,8 @@ universe u
 
 /-- Canonical physical placement of the two `n`-qubit Simon registers. -/
 public def layout (n : ℕ) : QubitLayout (2 * n) where
-  physical_idx := fun index => index.val
-  physical_idx_injective := fun _ _ h => Fin.ext h
+  physicalIdx := fun index => index.val
+  physicalIdxInjective := fun _ _ h => Fin.ext h
 
 /-- Terminally measure the first `n` logical qubits, which carry the recovered
 bit vector at the registered post-sampling boundary. -/
@@ -142,7 +142,7 @@ def SamplingCircuit.evolvedState {n : Nat} (sampling : SamplingCircuit n)
   state := PureState.ofNormalized
     ((sampling.binaryOperator environment).apply (inputPreparation n).normalized) (layout
       n).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- The source one-attempt Born law, with the original first-register readout. -/
 public def SamplingCircuit.outcomePMF {n : Nat} (sampling : SamplingCircuit n)

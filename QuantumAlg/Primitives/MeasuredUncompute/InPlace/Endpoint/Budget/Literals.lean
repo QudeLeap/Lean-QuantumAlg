@@ -8,14 +8,9 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Endpoint.Budget.Syntax
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation.LiteralSeed
-import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad
 
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.ForwardBudgetSyntax
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Budget
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Selection
-import all QuantumAlg.Components.Encoded.BitGates.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Util.Entrypoint.Literal.Nat
 
 /-! # Native pool sizes shared by measured in-place multiplication and division -/

@@ -15,7 +15,6 @@ import all QuantumAlg.Analysis.Trotter.FirstOrder
 import all QuantumAlg.Analysis.Trotter.Family
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Ordered product-formula circuits

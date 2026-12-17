@@ -9,15 +9,13 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Circuit
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Initialization
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Size
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Size
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Primitives.QFT.Source.Size
-import all QuantumAlg.Primitives.ZReset.Bank
 import all QuantumAlg.Primitives.ZReset.Size
 
 /-! # Static limits of both physical resets and the unchanged oracle word -/

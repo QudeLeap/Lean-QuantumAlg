@@ -7,23 +7,11 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.Kernel
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.GateBounds
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Gates
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Limits
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Time
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Query.NativeResources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Native
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Data.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record.Inputs
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Inputs
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Stream
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Operands
-import Lean.Elab.Tactic.Omega
 
 /-! # Scalar costs of the actual sparse fixed-prime query operands -/
 

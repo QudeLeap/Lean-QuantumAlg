@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Iteration
 import Mathlib.Data.Bool.Basic
-import Mathlib.Tactic.Ring
 
 /-!
 # Reversible consumption of a shared-EEA quotient bit

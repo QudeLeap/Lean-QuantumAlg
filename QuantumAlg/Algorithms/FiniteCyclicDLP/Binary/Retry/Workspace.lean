@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index
 
 /-!
 # Physical workspace for the integer retry controller

@@ -12,24 +12,10 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel.Matrix
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
 public import QuantumAlg.Components.QubitPrimitive
 import all QuantumAlg.Analysis.FTQC.CliffordT.Word
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Util.FinPow
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Components.QubitPrimitive
-import all QuantumAlg.Components.QubitPrimitive.Operator
 import all QuantumAlg.Core.Base.WireAddress
-import all QuantumAlg.Components.QubitPrimitive.Placement
-import all QuantumAlg.Components.QubitPrimitive.Word
-import all QuantumAlg.Components.GateModel.CliffordT
-import all QuantumAlg.Components.GateModel.Algorithm
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
-import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import Mathlib.Tactic
 
 /-!
 # Parallel Clifford+T layers on fixed qubit interfaces

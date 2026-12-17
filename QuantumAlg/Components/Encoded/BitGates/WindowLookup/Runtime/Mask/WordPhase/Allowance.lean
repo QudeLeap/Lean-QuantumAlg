@@ -6,12 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Scoped
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Events
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Trace
-import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Resources
 
 /-! # Closed operation labels for the complete paid restoration -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Embedding
 import all QuantumAlg.Core.Execution.Context.Embedding.Union
-import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Borrowed.Support
 
 /-!

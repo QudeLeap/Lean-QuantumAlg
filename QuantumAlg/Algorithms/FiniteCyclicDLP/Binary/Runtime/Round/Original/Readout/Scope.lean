@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Original.Readout
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # The scoped sampler writes and reads the exact original typed measurement cells -/
 

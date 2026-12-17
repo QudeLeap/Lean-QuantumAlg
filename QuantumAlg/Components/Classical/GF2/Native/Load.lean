@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.TerminalDecode.Circuit
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Actual loading of the retained GF(2) sample matrix

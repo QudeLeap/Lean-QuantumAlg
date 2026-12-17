@@ -156,7 +156,7 @@ noncomputable def criticalCount : ℕ := sInf {M | D.IsOverparametrized M}
 /-- The QNN is overparametrized at its critical count (the degeneracy guard: `M_c` is meaningful).
 -/
 lemma isOverparametrized_criticalCount : D.IsOverparametrized D.criticalCount :=
-  Nat.sInf_mem D.exists_isOverparametrized
+  Nat.sInf_mem (show {M | D.IsOverparametrized M}.Nonempty from D.exists_isOverparametrized)
 
 /-- **`max_μ R_μ ≤ M_c`** (Larocca's lower bound on the onset): the saturated rank is at most the
 critical count, since `rank[F] ≤ M`. -/

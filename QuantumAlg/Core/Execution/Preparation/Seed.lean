@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Preparation.Empty
 import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!

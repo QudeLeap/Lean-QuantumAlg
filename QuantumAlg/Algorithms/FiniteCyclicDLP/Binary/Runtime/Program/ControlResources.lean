@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Program.Order
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Accounting.ZeroDepth
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Resources
 
 /-! # Actual guard and calibration paths have only their native classical operation charges -/

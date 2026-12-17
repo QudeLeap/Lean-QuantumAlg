@@ -10,10 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 import all QuantumAlg.Core.Base.Layout.Quantum.Append.Embedding.Entries
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Exact tensor matrix of disjoint native execution

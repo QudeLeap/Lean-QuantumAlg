@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Composition
-import all QuantumAlg.Core.Execution.Control
 
 /-!
 # Complete deterministic execution of two stored classical arms

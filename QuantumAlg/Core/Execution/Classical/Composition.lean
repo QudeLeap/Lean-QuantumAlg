@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Classical.Branch
 import all QuantumAlg.Core.Execution.Random.Kernel.Point
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Complete deterministic composition inside the selected execution model

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Pure.Point
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.State.Density
 
 /-!
 # Local density of an actual normalized basis seed

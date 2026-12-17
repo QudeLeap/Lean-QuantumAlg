@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Group
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Frame
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Context.Embedding.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Place the parallel intervals beside the original, unmodified spectator bank -/
 

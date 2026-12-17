@@ -10,11 +10,7 @@ import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Util.FinPow.BinaryBasis
 import Lean.Elab.Tactic.Omega
-import Mathlib.Data.Fin.Tuple.Basic
 
 /-! # Read-only tags for a product-parameter selector -/
 

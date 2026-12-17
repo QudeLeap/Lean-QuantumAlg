@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Born
 
 /-!

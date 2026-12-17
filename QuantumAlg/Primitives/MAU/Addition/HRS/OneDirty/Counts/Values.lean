@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Counts
-import Mathlib.Tactic.NormNum
 
 /-!
 # Kernel-checked fixed-width native allowances

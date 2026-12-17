@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Reference.Preparation
 import all QuantumAlg.Core.Base.State.Density.ReferenceBlock
-import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!

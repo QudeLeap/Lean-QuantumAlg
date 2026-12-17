@@ -9,9 +9,8 @@ module
 public import QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native
 public import QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native.Readout
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Specification
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Specification
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Construction
-import all QuantumAlg.Core.Execution.Output
 
 /-!
 # Connected native general order-finding execution

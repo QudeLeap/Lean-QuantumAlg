@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Layout
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Space
 import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
-import Mathlib.Tactic.Tauto
 
 /-!
 # Complete live capacity of actual first-success factor scanning
@@ -218,7 +216,7 @@ private lemma prefix_resident_capacity (visited : RuntimeCtx kind)
       entry.residentSpace axis ≤ (ctx.residentSpace + spaceBound kind N) axis := by
     cases axis <;>
       simp [selectedContext, acceptedContext, candidateContext, spaceBound, SpacePool.ofShape]
-    all_goals omega
+    omega
   exact capacities visited present
 
 private lemma full_resident_capacity :
@@ -228,7 +226,7 @@ private lemma full_resident_capacity :
   cases axis <;>
     simp [context, selectedContext, acceptedContext, candidateContext,
       FactorRecovery.NativeFactorScope.spaceBound, spaceBound, SpacePool.ofShape]
-  all_goals omega
+  omega
 
 end Capacity
 
@@ -261,7 +259,7 @@ private lemma prefix_auxiliary_capacity (visited : RuntimeCtx kind)
       entry.auxiliarySpace axis ≤ (ctx.auxiliarySpace + spaceBound kind N) axis := by
     cases axis <;>
       simp [selectedContext, acceptedContext, candidateContext, spaceBound, SpacePool.ofShape]
-    all_goals omega
+    omega
   exact capacities visited present
 
 private lemma full_auxiliary_capacity :
@@ -271,7 +269,7 @@ private lemma full_auxiliary_capacity :
   cases axis <;>
     simp [context, selectedContext, acceptedContext, candidateContext,
       FactorRecovery.NativeFactorScope.spaceBound, spaceBound, SpacePool.ofShape]
-  all_goals omega
+  omega
 
 end Capacity
 

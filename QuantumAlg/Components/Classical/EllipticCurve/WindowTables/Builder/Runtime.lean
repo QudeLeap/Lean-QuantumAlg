@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Runtime
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Circuit
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Instructions
-import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Five-array construction from the original runtime references

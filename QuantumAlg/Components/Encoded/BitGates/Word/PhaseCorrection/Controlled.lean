@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection
 import all QuantumAlg.Components.Encoded.BitGates.Small.Phase
 import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual coherent control of a selected Pauli correction
@@ -167,7 +166,7 @@ lemma controlledPhaseCorrection_sequence_trace (active : Bool) (indices : List (
   cases active <;>
     simp only [sequence, Bool.false_eq_true, ite_false, ite_true, UnitaryCircuit.seq_eventTrace,
       GateSpec.program_eventTrace, controlledPhaseCorrection_positive_trace]
-  all_goals rfl
+  rfl
 
 /-- Native multiplicities charge two Hadamards and one CNOT per selected position. -/
 lemma controlledPhaseCorrection_positive_cost (indices : List (Fin width)) :

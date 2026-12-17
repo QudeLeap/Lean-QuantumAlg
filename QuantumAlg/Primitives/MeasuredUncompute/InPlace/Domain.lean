@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Preparation
-import all QuantumAlg.Core.Execution.Input
 
 /-!
 # Original two-word domain of in-place modular arithmetic

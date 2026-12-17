@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.Arithmetic.Comparator
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule.ZeroTestValue
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 
 /-!
 # Reversible arithmetic primitives

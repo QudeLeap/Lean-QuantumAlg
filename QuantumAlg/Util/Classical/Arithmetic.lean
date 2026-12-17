@@ -30,7 +30,6 @@ section
 namespace QuantumAlg
 namespace ClassicalAlgorithms
 
-
 /-- The shared intrinsic carrier for an unsigned fixed-width word. -/
 public abbrev Word (width : Nat) := Nat.FixedWidth.Word width
 
@@ -74,7 +73,6 @@ structure Output (width : Nat) where
 deriving DecidableEq
 
 /-- Every intrinsically bounded input is valid for addition. -/
-@[nolint unusedArguments]
 def valid {width : Nat} (_input : Input width) : Prop :=
   True
 
@@ -185,7 +183,6 @@ deriving DecidableEq
   rfl
 
 /-- Every intrinsically bounded input is valid for subtraction. -/
-@[nolint unusedArguments]
 def valid {width : Nat} (_input : Input width) : Prop :=
   True
 
@@ -328,7 +325,6 @@ structure Output (leftWidth rightWidth : Nat) where
 deriving DecidableEq
 
 /-- Every intrinsically bounded input is valid for multiplication. -/
-@[nolint unusedArguments]
 def valid {leftWidth rightWidth : Nat}
     (_input : Input leftWidth rightWidth) : Prop :=
   True
@@ -430,7 +426,6 @@ instance {numeratorWidth divisorWidth : Nat}
 The validity proof is an input to the evaluator even though the quotient and
 remainder formulas do not inspect proof data.  Consequently there is no public
 evaluation term for a zero divisor. -/
-@[nolint unusedArguments]
 def eval {numeratorWidth divisorWidth : Nat}
     (input : Input numeratorWidth divisorWidth) (_valid : valid input) :
     Output numeratorWidth divisorWidth where
@@ -519,7 +514,6 @@ lemma divRem_eval_accepts {numeratorWidth divisorWidth : Nat}
     divRem_eval_remainder_lt input inputValid⟩
 
 end DivRem
-
 
 end ClassicalAlgorithms
 end QuantumAlg

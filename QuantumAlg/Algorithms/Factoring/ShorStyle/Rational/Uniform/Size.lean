@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Even.Attempt
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Scalar
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-! # Static rational capacity counts both stored children and every selected-loop constructor -/
 

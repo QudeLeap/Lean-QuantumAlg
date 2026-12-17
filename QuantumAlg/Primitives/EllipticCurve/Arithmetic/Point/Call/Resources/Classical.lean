@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Code
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control.Resources.Classical
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Resources.Classical
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Mask.Resources.Allocation
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Resources
 import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-! # Complete actual Call classical work in both arithmetic chronologies -/

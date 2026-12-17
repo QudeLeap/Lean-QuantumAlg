@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Head
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.SourceRows
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Mathematics
 import all QuantumAlg.Core.Base.Tensor.Reference
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-!
 # Actual Hadamards on the same recycled physical bank

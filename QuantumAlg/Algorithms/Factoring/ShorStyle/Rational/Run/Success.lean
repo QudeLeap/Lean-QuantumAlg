@@ -128,7 +128,7 @@ lemma rational_output_success (base : RuntimeCtx .quantum)
       exact bot_le
     · rw [parityFailure, ite_eq_right even]
   have realTarget := ENNReal.ofReal_le_ofReal (effectiveTarget_le width target)
-  have actualLoss := (pow_le_pow_left' parity count).trans (loss.trans realTarget)
+  have actualLoss := (pow_le_pow_left parity count).trans (loss.trans realTarget)
   rw [ENNReal.ofReal_sub _ targetPositive.le, ENNReal.ofReal_one]
   exact (tsub_le_tsub_left actualLoss 1).trans
     (output_success_ge_power base noQuantum declared bounds positive modulus count original legal)

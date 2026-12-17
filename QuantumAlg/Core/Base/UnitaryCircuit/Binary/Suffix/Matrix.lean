@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Layout.Quantum.Relabeling
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 

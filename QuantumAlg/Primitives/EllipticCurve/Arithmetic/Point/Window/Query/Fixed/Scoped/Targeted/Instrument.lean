@@ -8,10 +8,7 @@ module
 
 import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Targeted
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Instrument
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Exact
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.ExistingBits
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.LocalInstrument
 import all QuantumAlg.Core.Execution.Instrument.Recorded
 

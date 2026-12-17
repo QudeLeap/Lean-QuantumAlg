@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Protocol
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.Borrowed
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Basis.Seeded.ReadoutPromise
 
 /-!
 # Complete first-round correctness from the original input

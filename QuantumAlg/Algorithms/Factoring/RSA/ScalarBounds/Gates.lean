@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
 import all QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
 import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.GateBudget
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Time
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 
 /-!
 # Gate and duration envelopes of the stored-modulus RSA program
@@ -33,7 +31,7 @@ public def feedbackEnvelope (N : Nat) : Nat :=
 /-- The single control, two words and three helpers shared by all positive batches. -/
 public def qubitEnvelope (N : Nat) : Nat := 2 * arithmeticBits N + 4
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- Two row scans and one controlled exchange per measured bit. -/
 public def toffoliEnvelope (N count : Nat) : Nat :=

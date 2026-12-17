@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Feedback
-import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs
 
 /-!
 # The actual chronological capacity rounds and terminal first-factor pack

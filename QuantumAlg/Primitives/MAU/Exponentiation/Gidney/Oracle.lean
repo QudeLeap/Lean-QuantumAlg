@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Copy
-import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Oracle
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!
 # Actual reversible modular exponentiation with an arbitrary XOR target

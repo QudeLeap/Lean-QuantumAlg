@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Resources
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Empty
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
 
 /-! # Stored syntax of the actual runtime RSA retry wrapper -/
@@ -22,7 +18,7 @@ open Execution EkeraHastadStyle.Canonical ShortDLP.CompiledMAU.Recycling.Measure
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
 

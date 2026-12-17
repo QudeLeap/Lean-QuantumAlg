@@ -13,8 +13,6 @@ import all
 import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Signed.Window.Body.Polynomial
 import all
-  QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Window.Body.Polynomial
-import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Remainder.Parallel.Counts
 
 /-! # Independent polynomial bounds for actual paired remainder compute and cleanup -/

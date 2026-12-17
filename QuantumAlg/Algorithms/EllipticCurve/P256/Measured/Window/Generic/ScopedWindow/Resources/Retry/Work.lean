@@ -11,10 +11,7 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Scop
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Resources.Schedule.Classical
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Work
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Charges
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources.Cardinality
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder.Events
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
 
 /-! # The measured continuation and all-path work of the three-attempt P-256 driver -/
 

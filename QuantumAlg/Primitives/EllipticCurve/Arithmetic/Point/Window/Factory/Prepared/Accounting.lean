@@ -2,8 +2,6 @@ module
 import all QuantumAlg.Core.Execution.Composition.ResourcePool
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Resources
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-! # Complete native resources of the actual paid prefix and its one prepared Window bank.
 

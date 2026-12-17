@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.SeedProjection
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Born
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Comparison
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Placement.Zero
 import all QuantumAlg.Components.Encoded.StateEmbedding.Reference
-import all QuantumAlg.Core.Execution.Basis.Reference
-import all QuantumAlg.Core.Execution.Reference.Preservation
 
 /-!
 # Complete reference contraction of the same original measured member source

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Execution
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 import Mathlib.Data.Fintype.Sigma
 
 /-! # The original raw-input sum of complete weighted reference entries -/

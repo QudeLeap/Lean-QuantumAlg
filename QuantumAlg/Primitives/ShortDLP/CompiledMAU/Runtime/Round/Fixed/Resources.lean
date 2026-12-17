@@ -9,14 +9,9 @@ module
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement.Bank
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Source
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Depth
-import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Bounds
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-! # Actual fixed measured suffix event accounting -/
 

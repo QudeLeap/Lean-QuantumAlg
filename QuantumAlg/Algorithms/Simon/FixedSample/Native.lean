@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # Actual fixed-sample Simon execution on one retained bank

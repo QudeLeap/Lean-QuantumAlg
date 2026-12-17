@@ -18,7 +18,6 @@ import all QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Bell pair (EPR pair) and its preparation
@@ -73,7 +72,7 @@ public def bell : NormalizedVector (Qubits 2) :=
               (ket 3 : NormalizedVector (Qubits 2)) :
               HilbertVector (Qubits 2)) i)‖ ^ 2)).trans ?_
           simp +decide [NormalizedVector.ket_apply]
-          all_goals norm_num
+          norm_num
         rw [hsum]
       rw [h, inv_mul_cancel₀ (Real.sqrt_ne_zero'.mpr (by norm_num))])
 

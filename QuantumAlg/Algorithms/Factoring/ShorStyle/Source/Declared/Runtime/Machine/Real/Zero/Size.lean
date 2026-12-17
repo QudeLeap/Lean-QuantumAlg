@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Zero
-import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-! # Static size of the actual zero-attempt public-capacity Shor program -/
 

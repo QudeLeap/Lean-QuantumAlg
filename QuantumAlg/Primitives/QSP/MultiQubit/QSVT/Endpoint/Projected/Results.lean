@@ -18,7 +18,6 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Endpoint.Projected
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Selected.Projected
 
 /-!
 # Complete projected QSVT construction facts

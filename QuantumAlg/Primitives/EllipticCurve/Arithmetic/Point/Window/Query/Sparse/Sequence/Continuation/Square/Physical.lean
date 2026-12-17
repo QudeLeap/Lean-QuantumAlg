@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Accumulate.Square.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement.Control
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 
 /-! # The native negative-square child on the original bank -/
 

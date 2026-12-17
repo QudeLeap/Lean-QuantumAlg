@@ -7,22 +7,17 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Static.Batches
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution.Moments
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.AllKeys
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Cleanup.Coordinates
-import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Classical.Predicate
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
-import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.First.Probability
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Execution.SelectionAll.Reference
-import all QuantumAlg.Core.Execution.State.Readout
 
 /-!
 # The first completed EH batch and its direct cycle certificate
@@ -251,11 +246,24 @@ private lemma firstCompleted_joint_entry (input : Input N)
     (firstCompleted_reference base noQuantum input state normalized)
     value left right leftRef rightRef
 
-private irreducible_def firstSealedRun (input : Input N) : AlgorithmRun (model N) base
-    (Retry.context base noQuantum N) (LatticeBatchRecoveryOutput.OutputShape N) :=
-  (firstCompletedAlgorithm base noQuantum input).run
+-- Keep kernel conversion from expanding the complete run when checking state equalities.
+private opaque firstSealedRunCertificate (input : Input N) :
+    { run : AlgorithmRun (model N) base
+        (Retry.context base noQuantum N) (LatticeBatchRecoveryOutput.OutputShape N) //
+      run = (firstCompletedAlgorithm base noQuantum input).run } :=
+  ⟨_, rfl⟩
 
-set_option Elab.async false in
+@[no_expose] private def firstSealedRun (input : Input N) : AlgorithmRun (model N) base
+    (Retry.context base noQuantum N) (LatticeBatchRecoveryOutput.OutputShape N) :=
+  (firstSealedRunCertificate base noQuantum input).val
+
+private lemma firstSealedRun_def (input : Input N) :
+    firstSealedRun base noQuantum input =
+      (firstCompletedAlgorithm base noQuantum input).run :=
+  (firstSealedRunCertificate base noQuantum input).property
+
+attribute [irreducible] firstSealedRun
+
 private lemma firstSealed_statePromise (input : Input N) {Reference : Register}
     (original : Execution.OracleInput (model N).classicalOracles base Reference)
     (value : (LatticeBatchRecoveryOutput.OutputShape N).Value) :

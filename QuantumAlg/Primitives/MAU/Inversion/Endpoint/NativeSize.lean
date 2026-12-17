@@ -9,15 +9,9 @@ module
 public import QuantumAlg.Primitives.MAU.Inversion.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.MAU.Inversion.Endpoint.Execution
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Runtime
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Endpoint.Size
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Program
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.CorrectedSchedule.Size
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Payload.Runtime.Size
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
-import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Stored size of the actual shared-EEA inversion execution -/
 

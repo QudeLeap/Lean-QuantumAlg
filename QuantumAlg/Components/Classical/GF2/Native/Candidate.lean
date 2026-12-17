@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Decision
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
 # Actual GF(2) pivot-record candidate construction

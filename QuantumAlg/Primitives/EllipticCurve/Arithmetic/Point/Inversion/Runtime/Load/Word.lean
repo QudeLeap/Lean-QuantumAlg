@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Load.Source
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Native.Word
 
 /-!
 # Original modulus selected words and the genuine static length tail

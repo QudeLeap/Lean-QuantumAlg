@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Quotient.Placement
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Control.Placement
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.LowShift.Increment
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 
 /-!
 # Actual HRS increment and inverse on the retained quotient length

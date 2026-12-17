@@ -37,9 +37,9 @@ lemma rsaMeasured2048_relational_twentyByFour_success_ge_99
       ((RSA.Measured.Program.algorithm base noQuantum specification
         RSA.Configuration.rsa2048Batches).relationalDistribution environment input).toOuterMeasure
         {pair | (RSA.Measured.Program.fixedRoundProblem base noQuantum N
-          RSA.Configuration.rsa2048Batches).accepts environment model.1 pair.1 pair.2} := by
+          RSA.Configuration.rsa2048Batches).accepts environment model.val pair.1 pair.2} := by
   rw [RSA.Measured.Program.rsaMeasuredParent_relational_probability
-    (environment := environment) base noQuantum specification model.1
+    (environment := environment) base noQuantum specification model.val
     RSA.Configuration.rsa2048Batches input]
   exact rsaMeasured2048_run_twentyByFour_success_ge_99 base noQuantum specification model input
 

@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 import all QuantumAlg.Core.Base.Accounting.Flow
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-!
 # Space of the circuit's actual physical interface
@@ -44,7 +43,6 @@ def interfaceContext {count : Nat} (layout : QuantumLayout count) : RuntimeCtx .
 
 /-- A unitary circuit keeps its actual input/output interface live throughout execution.
 The circuit parameter certifies this layout through its type; no footprint proof is needed. -/
-@[nolint unusedArguments]
 def interfaceSpaceFlow (_circuit : UnitaryCircuit gates oracles layout) :
     SpaceFlow (interfaceContext layout) (interfaceContext layout) :=
   SpaceFlow.stay (interfaceContext layout)

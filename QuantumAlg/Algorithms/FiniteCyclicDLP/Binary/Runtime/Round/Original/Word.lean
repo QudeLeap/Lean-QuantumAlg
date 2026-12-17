@@ -10,10 +10,7 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Operat
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Source
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Circuit
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Circuit.Exponents
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.NativeModel
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 
 /-! # The real parallel source and inverse Fourier words have the original full matrices -/
 

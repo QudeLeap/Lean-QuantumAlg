@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # Every native parity operation and stored phase arm is included in static size -/
 

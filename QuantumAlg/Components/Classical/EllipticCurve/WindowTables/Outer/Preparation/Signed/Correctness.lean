@@ -7,7 +7,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Callback
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Initialization
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
 
 /-! # Complete execution and returned-Store correctness of paid signed preparation -/
 

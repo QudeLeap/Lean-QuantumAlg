@@ -9,10 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.JordanWigner.Majoranas
 import all QuantumAlg.Components.Pauli.JordanWigner.Majoranas
-import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.String
 import all QuantumAlg.Core.Base.Hamiltonian
-import Mathlib.Tactic
 
 /-!
 # Fermionic ladder operators and occupations

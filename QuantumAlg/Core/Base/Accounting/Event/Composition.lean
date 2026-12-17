@@ -77,7 +77,7 @@ public lemma event_serviceClassicalLeft_injective (operations : ClassicalOpModel
   cases first <;> cases second <;> try cases ‹Empty›
   all_goals simp_all only [serviceClassicalLeft, Event.classicalOperation.injEq,
     Event.classicalQuery.injEq, reduceCtorEq]
-  all_goals exact join.serviceJoin_coordinateLeft_injective equal
+  exact join.serviceJoin_coordinateLeft_injective equal
 
 /-- Right classical event labels remain distinct after composition. -/
 public lemma event_serviceClassicalRight_injective (operations : ClassicalOpModel) :
@@ -86,7 +86,7 @@ public lemma event_serviceClassicalRight_injective (operations : ClassicalOpMode
   cases first <;> cases second <;> try cases ‹Empty›
   all_goals simp_all only [serviceClassicalRight, Event.classicalOperation.injEq,
     Event.classicalQuery.injEq, reduceCtorEq]
-  all_goals exact join.serviceJoin_coordinateRight_injective equal
+  exact join.serviceJoin_coordinateRight_injective equal
 
 /-- Left hybrid event labels remain distinct after composition. -/
 public lemma event_serviceQuantumLeft_injective (gates : GateModel) (oracles : OracleModel)
@@ -97,7 +97,7 @@ public lemma event_serviceQuantumLeft_injective (gates : GateModel) (oracles : O
   all_goals simp_all only [serviceQuantumLeft, Event.classicalOperation.injEq,
     Event.classicalQuery.injEq, Event.gate.injEq, Event.oracle.injEq,
     Event.preparation.injEq, Event.measurement.injEq, reduceCtorEq]
-  all_goals exact join.serviceJoin_coordinateLeft_injective equal
+  exact join.serviceJoin_coordinateLeft_injective equal
 
 /-- Right hybrid event labels remain distinct after composition. -/
 public lemma event_serviceQuantumRight_injective (gates : GateModel) (oracles : OracleModel)
@@ -108,7 +108,7 @@ public lemma event_serviceQuantumRight_injective (gates : GateModel) (oracles : 
   all_goals simp_all only [serviceQuantumRight, Event.classicalOperation.injEq,
     Event.classicalQuery.injEq, Event.gate.injEq, Event.oracle.injEq,
     Event.preparation.injEq, Event.measurement.injEq, reduceCtorEq]
-  all_goals exact join.serviceJoin_coordinateRight_injective equal
+  exact join.serviceJoin_coordinateRight_injective equal
 
 /-- Service routing does not introduce quantum work into classical execution. -/
 public lemma event_serviceClassicalLeft_duration (operations : ClassicalOpModel)

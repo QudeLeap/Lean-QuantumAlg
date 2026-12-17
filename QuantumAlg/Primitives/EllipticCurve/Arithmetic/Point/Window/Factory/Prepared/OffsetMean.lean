@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Probability
-import all QuantumAlg.Util.PMF.FiniteWeights
 
 /-! # Weighted observations of the actual paid offset
 

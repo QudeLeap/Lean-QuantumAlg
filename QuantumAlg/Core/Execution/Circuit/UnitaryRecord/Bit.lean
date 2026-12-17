@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Core.Execution.Selected.Bit
-import all QuantumAlg.Core.Execution.Control
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Exact unitary records through two fixed conditional arms

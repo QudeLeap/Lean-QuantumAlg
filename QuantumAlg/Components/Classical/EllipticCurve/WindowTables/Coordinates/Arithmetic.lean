@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Arithmetic
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 # Finite word of the actual raw coefficient slot

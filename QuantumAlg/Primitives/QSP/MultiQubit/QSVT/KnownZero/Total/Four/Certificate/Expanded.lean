@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Gates.Toffoli.Refinement.Counts
 import all QuantumAlg.Components.Gates.Toffoli.Refinement.Queries
 import all QuantumAlg.Components.Gates.Toffoli.Refinement.Depth
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution.Gates
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!
 # Complex QSVT executed using single-qubit gates, CNOTs and source queries

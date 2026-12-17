@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Program
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Start
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Calibration
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Fraction
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Widths
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # The actual paid calibration feeds both selected loops -/
 

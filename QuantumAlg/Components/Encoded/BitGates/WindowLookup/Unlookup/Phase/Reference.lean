@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Phase.Restoration
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Reset
 
 /-!

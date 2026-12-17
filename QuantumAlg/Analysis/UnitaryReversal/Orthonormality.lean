@@ -103,8 +103,6 @@ lemma quraPsi0_adjoint_self (d : ℕ) [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ
   · intro h
     exact False.elim (h (Finset.mem_univ (0 : Fin d)))
 
--- Declaration-scoped exception: simp normalizes filter cardinalities before omega.
-set_option linter.flexible false in
 /-- `|00⊥⟩` is normalized: `Σ |v(a)|² = 1`. -/
 lemma quraKet00Perp_normSq [NeZero d] (hd : 2 ≤ d) :
     (∑ a : Fin d × Fin d, star (quraKet00Perp d a) * quraKet00Perp d a) = 1 := by
@@ -136,14 +134,7 @@ lemma quraKet00Perp_normSq [NeZero d] (hd : 2 ≤ d) :
       rw [Finset.card_eq_one]
       refine ⟨(0, (0 : Fin d)), ?_⟩
       ext a
-      simp [Finset.mem_filter]
-      constructor
-      · intro h
-        apply Prod.ext
-        · exact Fin.ext (by simpa using h.1)
-        · exact Fin.ext (by simpa using h.2)
-      · intro hEq
-        simp [hEq]
+      simp [Prod.ext_iff]
     have hc2 : ((Finset.univ : Finset (Fin d × Fin d)).filter
           (fun a => a.1 = 0 ∧ a.2 = 0)).card +
         ((Finset.univ : Finset (Fin d × Fin d)).filter
@@ -180,8 +171,6 @@ lemma quraKet00Perp_normSq [NeZero d] (hd : 2 ≤ d) :
   field_simp [hd2ne]
   simp
 
--- Declaration-scoped exception: simp removes identity factors before exact hvec.
-set_option linter.flexible false in
 /-- `Ψ⊥†·Ψ⊥ = 1`: the perpendicular matrix state is an isometry. -/
 lemma quraPsiPerp_adjoint_self (d : ℕ) [NeZero d] (hd : 2 ≤ d)
     (U : Matrix (Fin d) (Fin d) ℂ) (hU : U ∈ Matrix.unitaryGroup (Fin d) ℂ) :
@@ -262,9 +251,7 @@ lemma quraPsiPerp_adjoint_self (d : ℕ) [NeZero d] (hd : 2 ≤ d)
   rw [Matrix.conjTranspose_conjTranspose]
   rw [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc (quraDecoder U)]
-  rw [hD]
-  simp
-  exact hvec
+  rw [hD, Matrix.one_mul, hvec]
 
 /-- `Ψ₀†·Ψ⊥ = 0`: the two matrix states are orthogonal. -/
 lemma quraPsi0_adjoint_psiPerp (d : ℕ) [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ)

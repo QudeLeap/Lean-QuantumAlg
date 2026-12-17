@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Components.Gates.Swap.Controlled.Physical
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Permutation
 import all QuantumAlg.Components.Gates.Swap.Controlled.Physical
-import all QuantumAlg.Components.Gates.Swap.Controlled
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Permutation
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 
 /-!
 # Complete basis action of a native controlled swap inside a qubit register

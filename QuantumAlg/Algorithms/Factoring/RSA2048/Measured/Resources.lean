@@ -10,14 +10,9 @@ import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Coordinates
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Measurements
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Count
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Budget
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.SuffixResources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Gates
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Counts
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Counts
-import all
-QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Parameters
 
 /-!
 # Native coordinates of the same actual measured RSA-2048 execution
@@ -85,7 +80,7 @@ private lemma rsaMeasured2048_round_gate_count (m ell width N : Nat)
       ShortDLP.CompiledMAU.Recycling.Measured.Resources.oneMeasurement,
       MAU.Multiplication.Gidney.Measured.Layout.multiplicationBudget,
       MAU.Addition.Gidney.Measured.Instruction.coordinatePool, arithmeticGateBound]
-  all_goals ring
+  ring
 
 private lemma rsaMeasured2048_four_gate_count (N : Nat) (coordinate : AlgorithmGate.Coordinate) :
     RSA.Measured.Program.gateCountLimit N 4 coordinate =

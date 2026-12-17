@@ -10,28 +10,6 @@ public import Lean.Elab.Term
 public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Simp
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Literal.Event.Width
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.FiniteWidthAllowance
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Add.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.FiniteWidthAllowances
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub.FiniteEnvelope
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Decode.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Negate.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Bounds
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Scale
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Selection.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.EventLedger
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.EventLedger
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Components.Classical.Word.Split.Resources
 
 /-! # Literal native events for the original ECDLP resource contract -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Column
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Operator
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.InPlace.Mathematics
 import all QuantumAlg.Util.EllipticCurve.Representation
 
 /-! # The sparse numerical output carries the original affine prefix forward -/

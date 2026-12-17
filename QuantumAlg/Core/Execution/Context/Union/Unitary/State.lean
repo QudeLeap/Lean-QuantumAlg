@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.State.History
 import all QuantumAlg.Core.Execution.Context.Union.State
 import all QuantumAlg.Core.Execution.Context.Union.Unitary
 import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-!
 # Complete state naturality of a physically framed unitary

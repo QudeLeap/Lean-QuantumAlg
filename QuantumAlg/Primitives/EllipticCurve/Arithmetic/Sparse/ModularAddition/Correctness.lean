@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Carry.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Sparse.Readout
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.NearPower.Carry
 
 /-!
 # Canonical modular addition with restored flags

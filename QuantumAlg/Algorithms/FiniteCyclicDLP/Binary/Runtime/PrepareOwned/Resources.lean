@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induct
 import all QuantumAlg.Core.Execution.Classical.Workspace.Positive
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Pair.Bounds
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.Local.Operands
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Placement
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Terminal
 
 /-! # The actual supported preparation records use the original parallel native allowance -/

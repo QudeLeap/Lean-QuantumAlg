@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Resources.Phase
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Phase.Restoration
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Count
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-!
 # Actual unary preparation, feedback and inverse resources

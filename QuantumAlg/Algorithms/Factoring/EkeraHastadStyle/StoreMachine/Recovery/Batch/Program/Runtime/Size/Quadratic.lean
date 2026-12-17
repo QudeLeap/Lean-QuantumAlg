@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime.Depth
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static syntax through the actual truncated discriminant and square-root loop -/
 

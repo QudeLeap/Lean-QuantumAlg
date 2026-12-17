@@ -16,9 +16,7 @@ import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Algebra.Basic
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Algebra.Facts
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Twirl.BasisTwirl
-import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Twirl.Commutant
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign.Core.Twirl.FirstMoment
-import all QuantumAlg.Analysis.QNN.Interface.DoubledTwirl
 import all QuantumAlg.Analysis.QNN.Algebras.SimpleDLA
 import Mathlib.Algebra.Quaternion
 
@@ -368,8 +366,7 @@ lemma binaryOctahedralQuaternion_negOne :
   apply QuaternionAlgebra.ext <;>
     norm_num
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 500000 in
 -- Exhaustive center testing over numerator pairs needs this local reduction budget.
 /-- The integer numerators commuting with all numerators are exactly the two scalar lifts. -/
 private lemma octNumerator_center :
@@ -413,13 +410,13 @@ private lemma binaryOctahedralNegOne_ne_one : binaryOctahedralNegOne ≠ (1 : Bi
 
 /-- The center consists exactly of the two scalar lifts. -/
 def binaryOctahedralCenterEquivBool : Subgroup.center BinaryOctahedral ≃ Bool where
-  toFun z := z.1 ≠ 1
+  toFun z := z.val ≠ 1
   invFun
     | false => ⟨1, (Subgroup.center BinaryOctahedral).one_mem⟩
     | true => ⟨binaryOctahedralNegOne,
         binaryOctahedral_mem_center_iff binaryOctahedralNegOne |>.mpr (Or.inr rfl)⟩
   left_inv z := by
-    rcases binaryOctahedral_mem_center_iff z.1 |>.mp z.2 with h | h
+    rcases binaryOctahedral_mem_center_iff z.val |>.mp z.property with h | h
     · apply Subtype.ext
       simp [h]
     · apply Subtype.ext

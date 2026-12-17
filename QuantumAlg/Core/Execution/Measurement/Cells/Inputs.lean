@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # Existing classical operands under actual measurement-cell allocations

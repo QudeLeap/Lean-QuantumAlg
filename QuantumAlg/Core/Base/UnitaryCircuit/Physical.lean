@@ -8,14 +8,9 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 public import QuantumAlg.Core.Base.Layout.Quantum.Relabeling
 import all QuantumAlg.Core.Base.Layout.Quantum.Relabeling
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Gate.Placement
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Oracle.Placement
 
 /-!
 # Relocating the complete physical construction

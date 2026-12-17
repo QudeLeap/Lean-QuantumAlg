@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Workspace.Reset
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Layout
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Guarded quadratic recovery

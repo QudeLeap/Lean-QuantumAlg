@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Run
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Measured.Window.Sampling.Recovery.Contract
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Distribution
-import all QuantumAlg.Core.Execution.Borrowed.Support
 
 /-! # The paid order test, the measured distribution and the original scalar event -/
 

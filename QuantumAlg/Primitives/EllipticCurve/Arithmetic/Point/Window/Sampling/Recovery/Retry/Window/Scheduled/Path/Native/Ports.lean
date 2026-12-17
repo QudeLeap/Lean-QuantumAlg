@@ -10,9 +10,6 @@ import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Prefix
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Ports
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Window.Actual
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Source.Advance
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Ports
 
 /-! # The actual retry-window ports at the active chronological width -/
 

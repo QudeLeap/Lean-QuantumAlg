@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Preparation.Laws
-import all QuantumAlg.Core.Execution.Reindex
 
 /-!
 # Actual preparation from a context with no quantum systems

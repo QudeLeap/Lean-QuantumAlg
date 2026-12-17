@@ -13,13 +13,8 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 public import QuantumAlg.Core.Base.Oracle.Placement.Construction
 import all QuantumAlg.Primitives.LCU.Basic
 import all QuantumAlg.Components.Oracle.LCU
-import all QuantumAlg.Components.Oracle.BlockEncoding
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction
-import all QuantumAlg.Core.Base.Oracle.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual prepare, SELECT, unprepare execution

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.CorrectedSchedule
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Copy
-import all QuantumAlg.Components.Encoded.BitGates.Realization
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Util.NumberTheory.SharedEEA.InverseOutput
 
 /-!

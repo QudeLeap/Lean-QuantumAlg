@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Inverse
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.CorrectedSchedule.Gates
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Trace
 
 /-! # Literal compute, copy and reverse with complete arbitrary-frame restoration -/
 

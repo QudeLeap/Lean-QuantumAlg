@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fix
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Time
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Budget
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Resources.QuantumTime
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 
 /-! # Paid lookup copies and original measured feedback use the original quantum-time allowance -/
 

@@ -15,8 +15,6 @@ import all QuantumAlg.Primitives.QFT.Primitive
 public import QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.Construction
 public import QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 

@@ -9,6 +9,8 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Mathematics
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # A complete small-curve ECDLP certificate

@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Oracle.Projector.Zero.SourceWork.Coordinates
 import all QuantumAlg.Components.Oracle.Reflection
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Complete native matrix of the known zero-projector flip

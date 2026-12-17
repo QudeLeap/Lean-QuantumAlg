@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Pair.Candidate.Program.Layout
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Actual pair reduction, shared initialization and original candidate scan

@@ -9,13 +9,7 @@ module
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Geometry
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Context
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Actual Walsh-Hadamard query readout measured cells and the packed result

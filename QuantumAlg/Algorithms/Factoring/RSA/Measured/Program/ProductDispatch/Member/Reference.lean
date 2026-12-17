@@ -10,13 +10,9 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Seed
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 import all QuantumAlg.Core.Execution.Reference.Observation
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Reference
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing.Parent
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-! # Original RSA measured children and paid output writes in complete reference entries -/
 
@@ -31,7 +27,7 @@ noncomputable section
 
 local instance {A : Type} : DecidableEq A := Classical.decEq A
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N count : Nat)
 
 private abbrev Raw (N : Nat) := (Circuit.ProductTag.Parameter (modulusBits N)).Value

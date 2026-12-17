@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Separate resident and auxiliary classical peaks without re-accounting the circuit body -/
 

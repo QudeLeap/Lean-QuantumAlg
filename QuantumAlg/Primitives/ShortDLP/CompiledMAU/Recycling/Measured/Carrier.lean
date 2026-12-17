@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Carrier
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic.Coherent
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical.Action
 
 /-!
 # Canonical unit carrier of the actual constant-workspace measured arithmetic frame

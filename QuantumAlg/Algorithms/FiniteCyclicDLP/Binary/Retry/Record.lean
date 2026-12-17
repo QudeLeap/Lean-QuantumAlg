@@ -8,12 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
 import all QuantumAlg.Components.Classical.ConstantWord.Semantics
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Execution.Store.Read
-import Mathlib.Data.List.Nodup
 
 /-!
 # Full execution records of the retry comparator

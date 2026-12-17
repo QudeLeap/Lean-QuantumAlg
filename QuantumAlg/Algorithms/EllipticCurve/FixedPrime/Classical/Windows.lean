@@ -9,23 +9,9 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Boundary
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Charges
 import all QuantumAlg.Core.Execution.Trace.Resident
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Resources
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Record.Lift
-import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Index
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Costs
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.QueryShape
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Sequence
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Preparation.Corrections
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Scoped
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Round
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Code
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Space
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Classical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule
 
 /-! # Space and classical work of both chronological schedules -/
 

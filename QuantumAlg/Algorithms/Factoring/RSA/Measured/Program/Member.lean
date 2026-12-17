@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Born
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Kernel
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Seed
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Parent.Kernel
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Terminal
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 
 /-!
 # Actual RSA member kernel at the original complete terminal labels
@@ -27,7 +23,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured

@@ -9,17 +9,15 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Values
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Soundness
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Samples
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Output
 public import QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Samples
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Output
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Semantics
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Values
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Values
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Copy
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 
 /-!
@@ -191,6 +189,24 @@ private lemma verificationRecord_preserves_read {ctx : RuntimeCtx .quantum} {wid
       (powerCheckRecord_preserves_read (oracles := oracles) P candidate refs.powerEqualsTarget
         entry other powerFree)
 
+private lemma powerEquationExplicit {ctx : RuntimeCtx .quantum}
+    (P : KnownOrderProblem G)
+    (candidate : CInputRef ctx (.unsignedWord (OrderPreparation.width P)))
+    (refs : AttemptRefs ctx (OrderPreparation.width P)) :
+    ∀ (Reference : Register) {History : Type} [Fintype History]
+      (state : State ctx Reference ((recoveryModel P oracles).HiddenState × History)),
+      (powerCheck (oracles := oracles) P candidate refs.powerEqualsTarget).execute
+        (recoveryEnvironment P quantumEnvironment) Reference state =
+        mapClassicalExplicit state (fun entry =>
+          let result := powerCheckRecord (oracles := oracles) P candidate
+            refs.powerEqualsTarget
+            (entry.1, entry.2.1)
+          (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
+  intro Reference History _ state
+  exact (powerCheck_execute (oracles := oracles) P candidate refs.powerEqualsTarget
+    Reference state).trans
+    (mapClassicalExplicit_eq state _).symm
+
 /-- Actual allocation, raw recovery and hidden group verification supply the exact
 candidate and acceptance values to one caller continuation. The state equation
 and value relation describe the same chronological record. -/
@@ -304,25 +320,11 @@ public lemma withAttempt_actualRecord_correct {ctx : RuntimeCtx .quantum}
                   (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
           intro Reference History _ state
           simpa only [mapClassicalExplicit] using rawEquation Reference state
-        have powerEquationExplicit :
-            ∀ (Reference : Register) {History : Type} [Fintype History]
-              (state : State inner Reference ((recoveryModel P oracles).HiddenState × History)),
-              (powerCheck (oracles := oracles) P candidate refs.powerEqualsTarget).execute
-                (recoveryEnvironment P quantumEnvironment) Reference state =
-                mapClassicalExplicit state (fun entry =>
-                  let result := powerCheckRecord (oracles := oracles) P candidate
-                    refs.powerEqualsTarget
-                    (entry.1, entry.2.1)
-                  (result.1.1, (result.1.2, (entry.2.2, result.2)))) := by
-          intro Reference History _ state
-          exact (powerCheck_execute (oracles := oracles) P candidate refs.powerEqualsTarget
-            Reference state).trans
-            (mapClassicalExplicit_eq state _).symm
         have composedEquation :=
           execute_sequenceRecord_explicit (model := recoveryModel P oracles) _ _ _ _
             rawEquationExplicit
             (execute_sequenceRecord_explicit (model := recoveryModel P oracles) _ _ _ _
-              powerEquationExplicit
+              (powerEquationExplicit (quantumEnvironment := quantumEnvironment) P candidate refs)
               (execute_sequenceRecord_explicit (model := recoveryModel P oracles) _ _ _ _
                 (acceptanceSuffix_execute (oracles := oracles) P refs) bodyEquation))
         refine ⟨Circuit.sequenceRecord _ _ rawStep tailStep, ?_, ?_⟩
@@ -362,20 +364,13 @@ public lemma withAttempt_actualRecord_correct {ctx : RuntimeCtx .quantum}
               (free _ (by simp [attemptKeys]) other)
               (free _ (by simp [attemptKeys]) other)).trans (rawOuter other)
           have candidateSame : verified.1.1.read candidate = raw.second.first := by
-            exact (verificationRecord_preserves_read (oracles := oracles) P candidate refs
+            refine (verificationRecord_preserves_read (oracles := oracles) P candidate refs
               (rawStep before).1 candidate
-              (by
-                simp only [candidate, CInputRef.storageKeys, List.mem_singleton]
-                intro same
-                simp [attemptKeys, same] at distinctRefs)
-              (by
-                simp only [candidate, CInputRef.storageKeys, List.mem_singleton]
-                intro same
-                simp [attemptKeys, same] at distinctRefs)
-              (by
-                simp only [candidate, CInputRef.storageKeys, List.mem_singleton]
-                intro same
-                simp [attemptKeys, same] at distinctRefs)).trans observed.2.1
+              ?_ ?_ ?_).trans observed.2.1
+            all_goals
+              simp only [candidate, CInputRef.storageKeys, List.mem_singleton]
+              intro same
+              simp [attemptKeys, same] at distinctRefs
           have acceptedValue : verified.1.1.read accepted =
               .bit (((raw.first.toBool && raw.second.second.toBool) &&
                 decide (P.generator ^ raw.second.first.toNat = P.target))) := by

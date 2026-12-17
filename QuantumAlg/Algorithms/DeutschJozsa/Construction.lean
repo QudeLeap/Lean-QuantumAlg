@@ -7,30 +7,22 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.State.Normalized
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Util.FinPow
 
 import all QuantumAlg.Primitives.WalshHadamard.Mathematics
-import all QuantumAlg.Primitives.WalshHadamard.Uniform
 import all QuantumAlg.Primitives.WalshHadamard.Pipeline
 import all QuantumAlg.Primitives.WalshHadamard.Initialization
 import all QuantumAlg.Primitives.WalshHadamard.Initialization.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 import QuantumAlg.Init
 public import QuantumAlg.Primitives.WalshHadamard
 public import Mathlib.Data.Finset.Filter
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Fin
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Layout.Qubit
 import all QuantumAlg.Core.Measure
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Geometry
-import all QuantumAlg.Core.Measure.Distribution
 import all QuantumAlg.Primitives.WalshHadamard
 import all QuantumAlg.Primitives.PhaseKickback.Xor
 
@@ -307,7 +299,7 @@ def correctDecisionProbability (f : Oracle n)
     (state : NormalizedVector (Qubits (n + 1))) : ENNReal :=
   ((measurement n).outcomePMF
     { state := PureState.ofNormalized state (WalshHadamard.Readout.layout n).systemIdx
-      system_idx_eq := rfl }).toOuterMeasure {outcome | CorrectDecision f outcome}
+      systemIdxEq := rfl }).toOuterMeasure {outcome | CorrectDecision f outcome}
 
 lemma correctDecision_probability_one (f : Oracle n) (hf : Promise f) :
     correctDecisionProbability f (WalshHadamard.finalJointState f) = 1 := by

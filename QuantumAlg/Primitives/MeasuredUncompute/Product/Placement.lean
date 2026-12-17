@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MeasuredUncompute.Product.Wires
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Registers
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.WordAction
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Program
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 
 /-!
 # Three native product words in the actual shared-EEA frame

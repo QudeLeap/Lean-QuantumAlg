@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Selected
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Storage
-import all QuantumAlg.Components.Classical.Model.BitWord.Placement
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!

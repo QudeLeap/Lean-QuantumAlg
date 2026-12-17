@@ -56,7 +56,6 @@ lemma eventTrace (path : (circuit modulus frame separate).Path) :
     (InversePreparation.auxiliary_disjoint modulus.size) separate
     (InPlacePreparation.loadProgram modulus) path
 
-set_option maxHeartbeats 800000 in
 -- Instantiating the general frame theorem reduces the full fixed auxiliary layout.
 /-- The same complete joint state is prepared beside arbitrary resident systems. -/
 lemma execute {Reference : Register} {History : Type} [Fintype History]

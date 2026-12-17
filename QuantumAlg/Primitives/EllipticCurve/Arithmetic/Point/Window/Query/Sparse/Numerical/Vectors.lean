@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Kets.Amplitude
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Density
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Numerical.Labels
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
 
 /-! # Actual sparse numerical vectors -/
 

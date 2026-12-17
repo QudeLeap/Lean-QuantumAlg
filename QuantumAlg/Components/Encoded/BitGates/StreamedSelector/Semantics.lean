@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.StreamedSelector.Fold
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Clean
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.SelectedAction
 
 /-! # Actual coherent selector execution as an ordered stream of Boolean leaf visits -/
 

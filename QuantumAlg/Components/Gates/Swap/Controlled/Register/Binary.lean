@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Components.Gates.Swap.Controlled.Register.Action
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Components.Gates.Swap.Controlled.Register.Action
-import all QuantumAlg.Components.Gates.Swap.Controlled.Register
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Original binary labels of the complete controlled register exchange

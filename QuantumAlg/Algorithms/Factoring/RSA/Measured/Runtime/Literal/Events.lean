@@ -37,7 +37,7 @@ def literalRunClassical (N additionalMembers count : Nat) : ResourcePool Model :
   else add (literalPreparationClassical w)
     (add (ResourcePool.scale count batch) (literalSelectionClassical q count))
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private lemma activeClassical_eq_literal (N : Nat) (positive : 0 < arithmeticBits N) :
     let q : Nat := Nat.clog 2 N
@@ -46,15 +46,15 @@ private lemma activeClassical_eq_literal (N : Nat) (positive : 0 < arithmeticBit
     let ell : Nat := (m + 1) / 2
     let wide : Nat := 2 * (2 ^ 20 * (Nat.size N + ell + m + 1)) + 2
     activeBatchClassicalBudget N =
-      ResourcePool.scale (configuration.additionalMembers + 2) (literalMemberClassical m ell w) +
-        literalRecoveryPoolFor .empty q m ell wide (w + 1) configuration.additionalMembers := by
+      ResourcePool.scale (Configuration.additionalMembers + 2) (literalMemberClassical m ell w) +
+        literalRecoveryPoolFor .empty q m ell wide (w + 1) Configuration.additionalMembers := by
   dsimp only
   unfold activeBatchClassicalBudget batchMembersClassicalBudget batchRecoveryClassicalBudget
   rw [memberClassical_eq_literal _ _ _ positive, runtimeEventEnvelope_eq_literalFor]
   rfl
 
 lemma runClassicalBudget_eq_literal (N count : Nat) (positive : 0 < arithmeticBits N) :
-    runClassicalBudget N count = literalRunClassical N configuration.additionalMembers count := by
+    runClassicalBudget N count = literalRunClassical N Configuration.additionalMembers count := by
   cases count with
   | zero => rfl
   | succ count =>
@@ -75,7 +75,7 @@ def literalRunEvents (N additionalMembers count : Nat) : ResourcePool Model :=
       RSA2048.Measured.Runtime.literalPositiveQuantumBudget w m ell (additionalMembers + 2) count
 
 lemma runEventBudget_eq_literal (N count : Nat) (positive : 0 < arithmeticBits N) :
-    runEventBudget N count = literalRunEvents N configuration.additionalMembers count := by
+    runEventBudget N count = literalRunEvents N Configuration.additionalMembers count := by
   cases count with
   | zero => rfl
   | succ count =>

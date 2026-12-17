@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Owned
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Core.Execution.Composition.Resources
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Native.Resources.Support
 

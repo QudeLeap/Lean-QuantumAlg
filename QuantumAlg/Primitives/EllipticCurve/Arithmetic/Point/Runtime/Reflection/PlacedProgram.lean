@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Reflection.Placement
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.NativeWord
 
 /-!
 # Uniform runtime reflection on the original paid workspace and complete point frame

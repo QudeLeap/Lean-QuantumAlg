@@ -10,8 +10,6 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Reference
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Initial
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Reference
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Initial
-import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Reference.Probability
 import all QuantumAlg.Util.PMF.VectorMass
 
 /-!

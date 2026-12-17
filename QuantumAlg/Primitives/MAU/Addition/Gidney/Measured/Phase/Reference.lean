@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Phase
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact stored-result phase beside every external reference

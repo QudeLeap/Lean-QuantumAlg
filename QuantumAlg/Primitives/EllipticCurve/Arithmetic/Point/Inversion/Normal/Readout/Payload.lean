@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Unlookup
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Set
 
 /-! # Updating a window word preserves its external address and suffix -/

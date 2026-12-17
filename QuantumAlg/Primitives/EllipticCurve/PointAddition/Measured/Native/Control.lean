@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Product
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 
 /-!
 # Literal control lists for the affine point-addition frame

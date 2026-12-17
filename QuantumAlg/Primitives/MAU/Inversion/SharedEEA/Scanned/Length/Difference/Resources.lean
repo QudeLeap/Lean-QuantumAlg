@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Difference.Program
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
 import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 

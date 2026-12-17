@@ -22,9 +22,6 @@ section
 
 namespace QuantumAlg
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-- A unit vector over a finite register, with no preparation metadata. -/
 public structure NormalizedVector (R : Register) where
   private mk ::
@@ -41,9 +38,9 @@ variable {R : Register}
 
 instance : Coe (NormalizedVector R) (HilbertVector R) := ⟨NormalizedVector.vec⟩
 instance : CoeTail (NormalizedVector R) (HilbertVector R) := ⟨NormalizedVector.vec⟩
-instance : CoeOut (NormalizedVector R) (HilbertVector R) := ⟨NormalizedVector.vec⟩
+public instance : CoeOut (NormalizedVector R) (HilbertVector R) := ⟨NormalizedVector.vec⟩
 
-instance : CoeFun (NormalizedVector R) (fun _ => R.Index → ℂ) :=
+public instance : CoeFun (NormalizedVector R) (fun _ => R.Index → ℂ) :=
   ⟨fun ψ => ψ.vec⟩
 
 instance : Norm (NormalizedVector R) :=
@@ -62,14 +59,21 @@ instance : HSMul ℂ (NormalizedVector R) (HilbertVector R) :=
   ⟨fun c ψ => c • (ψ : HilbertVector R)⟩
 
 /-- Certify a raw vector once its norm-one proof is available. -/
-@[expose] public def ofVector (vec : HilbertVector R)
+public def ofVector (vec : HilbertVector R)
     (norm_eq_one : ‖vec‖ = 1) : NormalizedVector R where
   vec := vec
   norm_eq_one := norm_eq_one
 
+/-- A certified vector has exactly the supplied coordinates. -/
+public lemma vec_ofVector (vec : HilbertVector R) (h : ‖vec‖ = 1) :
+    (ofVector vec h).vec = vec := by
+  unfold ofVector
+  rfl
+
 @[simp]
 public lemma coe_ofVector (vec : HilbertVector R) (h : ‖vec‖ = 1) :
-    ((ofVector vec h : NormalizedVector R) : HilbertVector R) = vec := rfl
+    ((ofVector vec h : NormalizedVector R) : HilbertVector R) = vec :=
+  vec_ofVector vec h
 
 /-- Normalize a nonzero raw vector.  The nonzero hypothesis is required because
 the zero vector has no norm-one representative obtained by scalar rescaling. -/

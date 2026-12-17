@@ -8,15 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.SuperdenseCoding.Admission
 import all QuantumAlg.Algorithms.SuperdenseCoding.Admission
-import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.ReadoutLaw
-import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
-import all QuantumAlg.Core.Execution.Borrowed.Support
-import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Execution.Measurement.Matrix
-import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Accepted outputs of actual supported superdense-coding executions

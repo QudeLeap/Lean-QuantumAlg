@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Base.Accounting.Context
 import Lean.Elab.Tactic.Omega
 
 /-! # The native preparation ledger counts every actually added physical wire -/

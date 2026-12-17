@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.Modular.NativePower.Construction
 import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Complete live classical space of native modular power

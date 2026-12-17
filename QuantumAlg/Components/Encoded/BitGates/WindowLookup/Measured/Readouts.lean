@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # The paid result mask matches the retained measurement cells -/
 

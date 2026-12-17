@@ -8,12 +8,9 @@ module
 
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Mask
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.PreparationSize
-import all QuantumAlg.Components.Classical.BitWidth.Clog.Circuit
 import all QuantumAlg.Components.Classical.ConstantWord.Size
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored syntax of the paid masked-capacity residue sample -/
 

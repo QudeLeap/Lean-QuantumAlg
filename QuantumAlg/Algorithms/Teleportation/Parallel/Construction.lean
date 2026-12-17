@@ -12,7 +12,6 @@ public import QuantumAlg.Core.Algorithm.Problem
 public import QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Words
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Program
-import all QuantumAlg.Core.Execution.Output
 
 /-!
 # Measured teleportation with two fixed parallel feedback banks

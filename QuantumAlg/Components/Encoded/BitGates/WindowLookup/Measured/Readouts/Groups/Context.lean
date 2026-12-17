@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Geometry
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
-import all QuantumAlg.Core.Execution.Context.Layout.View
 import Mathlib.Data.List.Flatten
 
 /-!

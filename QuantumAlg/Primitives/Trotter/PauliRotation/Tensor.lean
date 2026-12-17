@@ -12,11 +12,6 @@ import all QuantumAlg.Primitives.Trotter.Native
 public import QuantumAlg.Components.Pauli.String
 import all QuantumAlg.Components.Pauli.String
 import all QuantumAlg.Components.QubitPrimitive
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Tensor layers for Pauli rotations

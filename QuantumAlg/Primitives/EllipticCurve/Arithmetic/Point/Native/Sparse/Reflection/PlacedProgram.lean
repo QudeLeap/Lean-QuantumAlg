@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Reflection.Placement
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.NativeWord
 
 /-!
 # Paid controlled pivot reflection on the original complete point frame

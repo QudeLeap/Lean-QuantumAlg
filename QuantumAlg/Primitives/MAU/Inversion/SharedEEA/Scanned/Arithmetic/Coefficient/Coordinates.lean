@@ -8,20 +8,11 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Window
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Rotation
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Top
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Coordinates
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Top.Placement
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Window.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Encoding
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Layout
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Compose
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Retain
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Gates
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Flag
 import all QuantumAlg.Components.Encoded.BitGates.StateEquality
 
 /-!

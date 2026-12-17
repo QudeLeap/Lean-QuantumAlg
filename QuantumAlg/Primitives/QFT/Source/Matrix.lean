@@ -8,12 +8,8 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Primitives.QFT.Source.Primitive
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Native QFT operators in the original binary labels

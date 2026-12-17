@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.Accounting.Context
 public import QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Borrowed
@@ -28,11 +27,11 @@ namespace QuantumAlg.Execution.OwnedBorrowedQubits
 noncomputable section
 
 def wordLayout (width : Nat) : QubitLayout width :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 def borrowedLayout (owned borrowed : Nat) : QubitLayout borrowed :=
-  { physical_idx := fun index => owned + index.val
-    physical_idx_injective := fun _left _right same =>
+  { physicalIdx := fun index => owned + index.val
+    physicalIdxInjective := fun _left _right same =>
       Fin.ext (Nat.add_left_cancel same) }
 
 def borrowedContext (owned borrowed : Nat) : RuntimeCtx .quantum :=

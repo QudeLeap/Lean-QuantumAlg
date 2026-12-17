@@ -8,11 +8,6 @@ module
 
 public import QuantumAlg.Primitives.WalshHadamard.Construction
 import all QuantumAlg.Primitives.WalshHadamard.Construction
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Gates.Hadamard.Layer.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # The actual target flip after zero preparation

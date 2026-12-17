@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Microstep.Program
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-! # Complete actual scanned microstep with arbitrary coherent external reference -/
 

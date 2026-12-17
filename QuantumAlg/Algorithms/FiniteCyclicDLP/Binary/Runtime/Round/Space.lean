@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Time
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Space
-import all QuantumAlg.Primitives.ZReset.Sequence
 
 /-! # Actual readouts and resets reuse the shared runtime bank and its retained cells -/
 

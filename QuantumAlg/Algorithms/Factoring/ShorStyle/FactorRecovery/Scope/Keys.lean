@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import Mathlib.Data.List.Nodup
 
 /-!
 # Actual complete factor-tail workspace key geometry

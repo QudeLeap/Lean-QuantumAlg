@@ -8,15 +8,10 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Output
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Count
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Specification
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Soundness
 import all
-QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Probability
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
-import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
-import all QuantumAlg.Util.PMF
 
 /-!
 # Soundness and original conditional success of the actual measured parent
@@ -30,7 +25,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 variable {environment : MeasuredRSAModel.Environment}
 
 open Execution EkeraHastadStyle.Canonical
@@ -94,9 +89,10 @@ lemma rsaMeasuredParent_run_successProbability_ge
     (Subsingleton.elim specification key.input)
   rw [sameFailure]
   exact tsub_le_tsub_left
-    (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le_of_count_ge key
-      (by have original := configuration.originalMembers;
-          unfold membersPerBatch; omega)) count) 1
+    (pow_le_pow_left (NativeBatchSuccess.sampled_none_le_of_count_ge key
+      (by have original : 14 ≤ Configuration.additionalMembers := configuration.originalMembers
+          unfold membersPerBatch
+          omega)) count) 1
 
 /-- The exact real calibration reserves half the target for original exceptional-key loss. -/
 lemma rsaMeasuredParent_run_successProbability_ge_halfTarget

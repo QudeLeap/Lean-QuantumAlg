@@ -8,14 +8,9 @@ module
 
 public import QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Specification
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Specification
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Context
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Execution
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Size
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.BudgetSyntax
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Util.Entrypoint.Literal.Nat
 import QuantumAlg.Util.Entrypoint.Bootstrap
 
@@ -30,9 +25,6 @@ existence theorem supplies one complete actual algorithm meeting that contract.
 namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAddition
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
-
-omit params in
 private lemma literal_space (width : Nat) :
     SpacePool.ofCounts (kind := .quantum) [(.quantumSystems 2, width)] =
       QuantumAlg.Execution.SuppliedQubits.space width := by
@@ -48,10 +40,12 @@ storage is restored to its clean encoding.
 37f+27+3h resident qubits and 35f+26+3h owned auxiliary qubits.
 **Success.** Exact full joint-reference action with probability one.
 **Source.** [RNSL17, ECDLP.tex:494-555, Algorithm 1] and [PZ03, ecc.tex:559-640]. -/
-@[expose] public def problem (E : PrimeFieldShortWeierstrass params.modulus.val)
+@[expose] public def problem (params : Arithmetic.VariableModularMul.Parameters)
+    (E : PrimeFieldShortWeierstrass params.modulus.val)
     [Fact params.modulus.val.Prime] (Q : AffinePoint E) :
     Problem Execution.model (Execution.context params.width)
       (Execution.context params.width) .unit :=
+  letI := params.atWidth
   let width := params.width
   let sourceWidth := Nat.clog 2 params.modulus.val
   let counter := Nat.clog 2 (2 * width)
@@ -76,13 +70,15 @@ storage is restored to its clean encoding.
     quantumTimeLimit := depth }
 
 /-- One complete native controlled point-addition algorithm solves the independent clean domain. -/
-@[entrypoint] public theorem main (hcharacteristic : 3 < params.modulus.val)
+@[entrypoint] public theorem main (params : Arithmetic.VariableModularMul.Parameters)
+    (hcharacteristic : 3 < params.modulus.val)
     (hfieldWidth : params.width = Nat.clog 2 params.modulus.val)
     (E : PrimeFieldShortWeierstrass params.modulus.val)
     [Fact params.modulus.val.Prime] (Q : AffinePoint E) :
     ∃ algorithm : Algorithm Execution.model (Execution.context params.width)
         (Execution.context params.width) .unit,
-      algorithm.Solves (problem E Q) := by
+      algorithm.Solves (problem params E Q) := by
+  let := params.atWidth
   refine ⟨Execution.algorithm E Q, ?_⟩
   constructor
   · intro environment _witness Reference input _valid _initialization
@@ -107,7 +103,7 @@ storage is restored to its clean encoding.
       word output input
   · intro environment _witness _Reference _input _valid _initialization path _supported
     change ResourcePool.ofList (Execution.program E Q).eventTrace ≤
-      (Execution.resources (params := params)).events
+      (Execution.resources (params := params.atWidth)).events
     rw [UnitaryCircuit.ofList_eventTrace_eq_eventCost]
     exact Execution.actual_events E hcharacteristic hfieldWidth Q
   · intro environment _witness _Reference _input _valid _initialization path _supported axis

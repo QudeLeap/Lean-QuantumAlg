@@ -7,12 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Repack
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient.Space
 import all QuantumAlg.Components.Classical.Modular.NativePower.Multiply.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Bounds
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
 
 /-!
 # Actual stored-modulus resources of the common affine tail

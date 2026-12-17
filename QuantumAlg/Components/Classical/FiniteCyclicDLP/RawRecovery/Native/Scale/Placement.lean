@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Scale
 import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Actual lexical frequency-scaling circuit

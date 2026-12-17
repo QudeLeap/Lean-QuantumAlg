@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Body
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
 
 /-!
 # Complete actual checked modular inverse

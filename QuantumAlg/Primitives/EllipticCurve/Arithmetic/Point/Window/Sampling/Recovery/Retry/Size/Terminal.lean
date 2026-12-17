@@ -8,12 +8,8 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.VerificationFrame
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
 import all QuantumAlg.Core.Execution.Circuit.Switch.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Components.QuditShift.Qubit
-import all QuantumAlg.Components.QuditShift.Reset.Circuit
 
 /-! # Static size of all bank-reset corrections and the checked output pack -/
 

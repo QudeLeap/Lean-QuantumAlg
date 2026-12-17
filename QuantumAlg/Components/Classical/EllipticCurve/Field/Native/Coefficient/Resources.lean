@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficien
 import all QuantumAlg.Components.Classical.ConstantWord.Trace
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Bounds
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-!
 # Original actual total field-coefficient resource bounds

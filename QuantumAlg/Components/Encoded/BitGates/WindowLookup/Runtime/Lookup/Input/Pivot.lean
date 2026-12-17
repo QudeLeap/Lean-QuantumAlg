@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.In
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Classical.Cost
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Local.Size
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.SelectedOperators
-import all QuantumAlg.Components.Gates.ClassicalMask.Input
-import Lean.Elab.Tactic.Omega
 
 /-! # The original physical lookup pivot reads its original table row directly -/
 

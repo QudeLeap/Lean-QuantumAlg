@@ -10,14 +10,6 @@ public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Invariant
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Operator
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Invariant
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Operator
-import all QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Basic
-import all QuantumAlg.Primitives.QSP.SingleQubit.PhaseSynthesis
-import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Components.Gates.Signal.Operator
-import all QuantumAlg.Components.Oracle.SignalProcessing
-import all QuantumAlg.Components.Oracle.Reflection
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Util.Complex
 
 /-!
 # Alternating source products on singular invariant sectors
@@ -127,9 +119,6 @@ lemma singularSignalROperator_coe (x : ℝ)
     (singularSignalROperator x hx : HilbertOperator (Qubits 1)) =
       singularSignalR x := rfl
 
--- Mathlib linter exception: this source-aligned 2x2 matrix expansion is
--- kept in its existing proof shape; `simp only` rewrites were brittle here.
-set_option linter.flexible false in
 /-- In the repository's `rotZOp` convention, the source identity
 `W(x)=i e^{-iπσ_z/4} R(x)e^{-iπσ_z/4}` is the matrix bridge from the
 `W`-convention QSP certificate to the projected-QSVT `R` product
@@ -139,65 +128,21 @@ lemma signalW_eq_I_smul_rotZ_mul_singularSignalR_mul_rotZ (x : ℝ) :
       (Complex.I : ℂ) •
         ((rotZOp (-(Real.pi / 4)) : HilbertOperator (Qubits 1)) *
           singularSignalR x * (rotZOp (-(Real.pi / 4)) : HilbertOperator (Qubits 1))) := by
+  have collect (a z b : ℂ) : Complex.exp a * z * Complex.exp b = z * Complex.exp (a + b) := by
+    rw [Complex.exp_add]
+    ring
+  have hpos : (↑Real.pi / 4 * Complex.I) + (↑Real.pi / 4 * Complex.I) =
+      ↑Real.pi / 2 * Complex.I := by ring
+  have hneg : -(↑Real.pi / 4 * Complex.I) + -(↑Real.pi / 4 * Complex.I) =
+      -(↑Real.pi / 2 * Complex.I) := by ring
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [signalW, singularSignalR, rotZOp]
-    have hprod :
-        Complex.exp (-(↑Real.pi / 4 * Complex.I)) *
-            ↑x * Complex.exp (-(↑Real.pi / 4 * Complex.I)) =
-          ↑x * Complex.exp (-(↑Real.pi / 2 * Complex.I)) := by
-      rw [show Complex.exp (-(↑Real.pi / 4 * Complex.I)) *
-            ↑x * Complex.exp (-(↑Real.pi / 4 * Complex.I)) =
-          ↑x * (Complex.exp (-(↑Real.pi / 4 * Complex.I)) *
-            Complex.exp (-(↑Real.pi / 4 * Complex.I))) by ring]
-      rw [← Complex.exp_add]
-      congr 1
-      ring_nf
-    rw [hprod, exp_neg_pi_div_two_mul_I]
-    rw [mul_comm (x : ℂ) (-Complex.I), ← mul_assoc]
-    rw [show Complex.I * -Complex.I = (1 : ℂ) by
-      rw [mul_neg, Complex.I_mul_I]
-      ring]
-    ring
-  · simp [signalW, singularSignalR, rotZOp]
-    have hprod :
-        Complex.exp (-(↑Real.pi / 4 * Complex.I)) *
-            ↑√(1 - x ^ 2) * Complex.exp (↑Real.pi / 4 * Complex.I) =
-          ↑√(1 - x ^ 2) := by
-      rw [show Complex.exp (-(↑Real.pi / 4 * Complex.I)) *
-            ↑√(1 - x ^ 2) * Complex.exp (↑Real.pi / 4 * Complex.I) =
-          ↑√(1 - x ^ 2) * (Complex.exp (-(↑Real.pi / 4 * Complex.I)) *
-            Complex.exp (↑Real.pi / 4 * Complex.I)) by ring]
-      rw [← Complex.exp_add]
-      simp
-    rw [hprod]
-  · simp [signalW, singularSignalR, rotZOp]
-    have hprod :
-        Complex.exp (↑Real.pi / 4 * Complex.I) *
-            ↑√(1 - x ^ 2) * Complex.exp (-(↑Real.pi / 4 * Complex.I)) =
-          ↑√(1 - x ^ 2) := by
-      rw [show Complex.exp (↑Real.pi / 4 * Complex.I) *
-            ↑√(1 - x ^ 2) * Complex.exp (-(↑Real.pi / 4 * Complex.I)) =
-          ↑√(1 - x ^ 2) * (Complex.exp (↑Real.pi / 4 * Complex.I) *
-            Complex.exp (-(↑Real.pi / 4 * Complex.I))) by ring]
-      rw [← Complex.exp_add]
-      simp
-    rw [hprod]
-  · simp [signalW, singularSignalR, rotZOp]
-    have hprod :
-        Complex.exp (↑Real.pi / 4 * Complex.I) *
-            ↑x * Complex.exp (↑Real.pi / 4 * Complex.I) =
-          ↑x * Complex.exp (↑Real.pi / 2 * Complex.I) := by
-      rw [show Complex.exp (↑Real.pi / 4 * Complex.I) *
-            ↑x * Complex.exp (↑Real.pi / 4 * Complex.I) =
-          ↑x * (Complex.exp (↑Real.pi / 4 * Complex.I) *
-            Complex.exp (↑Real.pi / 4 * Complex.I)) by ring]
-      rw [← Complex.exp_add]
-      congr 1
-      ring_nf
-    rw [hprod, exp_pi_div_two_mul_I]
-    rw [mul_comm (x : ℂ) Complex.I, ← mul_assoc, Complex.I_mul_I]
-    ring
+  · simp [signalW, singularSignalR, rotZOp, collect, hneg, exp_neg_pi_div_two_mul_I]
+    linear_combination (x : ℂ) * Complex.I_sq
+  · simp [signalW, singularSignalR, rotZOp, collect]
+  · simp [signalW, singularSignalR, rotZOp, collect]
+  · simp [signalW, singularSignalR, rotZOp, collect, hpos]
+    linear_combination (x : ℂ) * Complex.I_sq
 
 /-- The source's `R`-convention product
 `∏_j (e^{iφ_jσ_z} R(x))`, written in the same left-to-right order as the
@@ -342,9 +287,6 @@ lemma singularSignalRRawProductOperator_coe (φ₀ : ℝ)
       HilbertOperator (Qubits 1)) = singularSignalRRawProduct φ₀ init x := by
   simp [singularSignalRRawProductOperator, singularSignalRRawProduct]
 
--- Mathlib linter exception: this induction depends on the existing broad
--- simplification shape of the imported single-qubit `qspW` product.
-set_option linter.flexible false in
 /-- Source `W`-convention QSP products equal the raw `R`-convention projected
 QSVT product, up to the scalar `i^{L}` and the terminal source phase.  This is
 the product form of the phase conversion in [GSLW19, BlockHam.tex:514-528]. -/
@@ -358,31 +300,10 @@ lemma qspW_eq_I_pow_smul_rawProduct_mul_terminal (φ₀ : ℝ)
   induction init using List.reverseRecOn with
   | nil =>
       intro last
-      simp [qspW, singularSignalRRawProduct, singularSignalRProduct,
-        signalW_eq_I_smul_rotZ_mul_singularSignalR_mul_rotZ]
-      rw [show (rotZOp φ₀ : HilbertOperator (Qubits 1)) *
-          ((rotZOp (-(Real.pi / 4)) : HilbertOperator (Qubits 1)) * singularSignalR x *
-            (rotZOp (-(Real.pi / 4)) : HilbertOperator (Qubits 1)) *
-              (rotZOp last : HilbertOperator (Qubits 1))) =
-        (rotZOp φ₀ : HilbertOperator (Qubits 1)) *
-          ((rotZOp (-(Real.pi / 4)) : HilbertOperator (Qubits 1)) * singularSignalR x *
-            (rotZOp (-(Real.pi / 4)) : HilbertOperator (Qubits 1))) *
-          (rotZOp last : HilbertOperator (Qubits 1)) by noncomm_ring]
-      calc
-        (rotZOp φ₀) *
-            ((rotZOp (-(Real.pi / 4))) * singularSignalR x *
-              (rotZOp (-(Real.pi / 4)))) *
-            (rotZOp last) =
-          (rotZOp (φ₀ + -(Real.pi / 4))) *
-            singularSignalR x * (rotZOp (-(Real.pi / 4) + last)) := by
-            simpa using
-              rotZ_singularSignalR_rotZ_reassociate φ₀ (-(Real.pi / 4))
-                (-(Real.pi / 4)) last x
-        _ =
-          (rotZOp (φ₀ - Real.pi / 4)) * singularSignalR x *
-            (rotZOp (last - Real.pi / 4)) := by
-            congr 2
-            all_goals ring_nf
+      rw [qspW_concat, qspW_nil, signalW_eq_I_smul_rotZ_mul_singularSignalR_mul_rotZ,
+        Matrix.smul_mul, Matrix.mul_smul, ← mul_assoc,
+        rotZ_singularSignalR_rotZ_reassociate]
+      simp [singularSignalRRawProduct, sub_eq_add_neg, add_comm (-(Real.pi / 4))]
   | append_singleton init φ ih =>
       intro last
       rw [show init ++ [φ] ++ [last] = (init ++ [φ]) ++ [last] by simp]
@@ -519,9 +440,6 @@ lemma I_pow_mul_terminal_phase (n : Nat) (last : ℝ) :
       norm_num
       ring_nf
 
--- Mathlib linter exception: the terminal phase proof relies on the current
--- matrix-entry expansion of `rotZOp` and the raw QSP product.
-set_option linter.flexible false in
 /-- The `(0,0)` entry of the `W`-convention QSP product equals the raw
 `R`-product entry with the source scalar phase absorbed
 [GSLW19, BlockHam.tex:514-528]. -/
@@ -530,37 +448,15 @@ lemma qspW_zero_zero_eq_rawProduct (φ₀ : ℝ) (init : List ℝ) (last x : ℝ
       Complex.exp (((last + init.length * (Real.pi / 2) + Real.pi / 4 : ℝ) : ℂ) *
           Complex.I) * singularSignalRRawProduct φ₀ init x 0 0 := by
   rw [qspW_eq_I_pow_smul_rawProduct_mul_terminal]
-  simp [Matrix.mul_apply, rotZOp]
-  change Complex.I ^ (init.length + 1) *
-      (singularSignalRRawProduct φ₀ init x 0 0 *
-        Complex.exp (((last : ℂ) - (Real.pi : ℂ) / 4) * Complex.I)) =
-    Complex.exp (((last : ℂ) + (init.length : ℂ) * ((Real.pi : ℂ) / 2) +
-        (Real.pi : ℂ) / 4) * Complex.I) *
-      singularSignalRRawProduct φ₀ init x 0 0
-  have hphase :
-      Complex.I ^ (init.length + 1) *
-          Complex.exp (((last : ℂ) - (Real.pi : ℂ) / 4) * Complex.I) =
-        Complex.exp (((last : ℂ) + (init.length : ℂ) * ((Real.pi : ℂ) / 2) +
-            (Real.pi : ℂ) / 4) * Complex.I) := by
-    simpa using I_pow_mul_terminal_phase init.length last
-  calc
-    Complex.I ^ (init.length + 1) *
-        (singularSignalRRawProduct φ₀ init x 0 0 *
-          Complex.exp (((last : ℂ) - (Real.pi : ℂ) / 4) * Complex.I))
-        =
-      (Complex.I ^ (init.length + 1) *
-          Complex.exp (((last : ℂ) - (Real.pi : ℂ) / 4) * Complex.I)) *
-        singularSignalRRawProduct φ₀ init x 0 0 := by
-        ring
-    _ =
-      Complex.exp (((last : ℂ) + (init.length : ℂ) * ((Real.pi : ℂ) / 2) +
-          (Real.pi : ℂ) / 4) * Complex.I) *
-        singularSignalRRawProduct φ₀ init x 0 0 := by
-        rw [hphase]
+  rw [Matrix.smul_apply, smul_eq_mul, mul_rotZ_zero_zero,
+    mul_comm (singularSignalRRawProduct φ₀ init x 0 0), ← mul_assoc, I_pow_mul_terminal_phase]
 
--- Mathlib linter exception: this entrywise product proof is intentionally
--- kept close to the source phase algebra.
-set_option linter.flexible false in
+/-- Left multiplication by the phase gate scales the first row. -/
+private lemma rotZ_mul_zero_zero (θ : ℝ) (A : HilbertOperator (Qubits 1)) :
+    ((rotZOp θ : HilbertOperator (Qubits 1)) * A) 0 0 =
+      Complex.exp ((θ : ℂ) * Complex.I) * A 0 0 := by
+  simp [rotZOp, Matrix.mul_apply]
+
 /-- Changing only the first source `R`-product phase multiplies the `(0,0)`
 entry by the corresponding scalar phase [GSLW19, BlockHam.tex:523-528]. -/
 lemma singularSignalRProduct_first_phase_zero_zero
@@ -568,18 +464,11 @@ lemma singularSignalRProduct_first_phase_zero_zero
     singularSignalRProduct (a :: tail) x 0 0 =
       Complex.exp (((a : ℂ) - (b : ℂ)) * Complex.I) *
         singularSignalRProduct (b :: tail) x 0 0 := by
-  rw [singularSignalRProduct_cons, singularSignalRProduct_cons]
-  simp [rotZOp, Matrix.mul_apply, Matrix.vecMul, dotProduct]
-  have h_exp :
-      Complex.exp (((a : ℂ) - (b : ℂ)) * Complex.I) *
-          Complex.exp ((b : ℂ) * Complex.I) =
-        Complex.exp ((a : ℂ) * Complex.I) := by
-    rw [← Complex.exp_add]
-    congr 1
-    ring
-  rw [mul_add]
-  repeat rw [← mul_assoc]
-  rw [h_exp]
+  rw [singularSignalRProduct_cons, singularSignalRProduct_cons,
+    mul_assoc (rotZOp a : HilbertOperator (Qubits 1)),
+    mul_assoc (rotZOp b : HilbertOperator (Qubits 1)),
+    rotZ_mul_zero_zero, rotZ_mul_zero_zero, ← mul_assoc, ← Complex.exp_add, ← add_mul,
+    sub_add_cancel]
 
 lemma phaseProduct_eq_exp_sum (phases : List ℝ) :
     phaseProduct phases = Complex.exp (((phases.sum : ℝ) : ℂ) * Complex.I) := by

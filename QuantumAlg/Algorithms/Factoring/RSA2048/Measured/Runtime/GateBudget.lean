@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.ResourceBounds
 import all
   QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Parameters
 
@@ -85,7 +84,7 @@ private lemma seed_quantumPart (width : Nat) :
 
 section Generic
 
-variable [RSA.Configuration]
+variable {batchExtra : Nat} [RSA.Configuration batchExtra]
 
 /-- The public ledger may use literal coordinates without changing any multiplicity. -/
 lemma positiveQuantumBudget_eq_literal (N count : Nat) :

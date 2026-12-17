@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.P256.Cascade.Parameters
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Cascade.Parameters
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.Equation
-import all QuantumAlg.Util.FiniteCyclicDLP.SecretInput
 
 /-!
 # The original bounded public equation at the actual 260-bit result width

@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Oracle.UnitarySource.Model
 public import QuantumAlg.Components.Oracle.Reflection
 import all QuantumAlg.Components.Oracle.UnitarySource.Model
 import all QuantumAlg.Components.Oracle.Reflection
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Explicit projected-signal access

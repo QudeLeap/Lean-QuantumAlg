@@ -8,26 +8,11 @@ module
 
 public import QuantumAlg.Algorithms.BernsteinVazirani.Endpoint
 import all QuantumAlg.Algorithms.BernsteinVazirani.Endpoint
-import all QuantumAlg.Algorithms.BernsteinVazirani.Endpoint.Execution
 
 public import QuantumAlg.Algorithms.BernsteinVazirani.Specification
 public import QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Algorithms.BernsteinVazirani.Construction
 import all QuantumAlg.Algorithms.BernsteinVazirani.Specification
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Geometry
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Context
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Distribution
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Restoration
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Resources
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Space
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Complete native Bernstein-Vazirani recovery

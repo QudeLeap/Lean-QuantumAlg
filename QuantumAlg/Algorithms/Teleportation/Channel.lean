@@ -11,10 +11,6 @@ public import QuantumAlg.Core.Measure.Kraus
 public import QuantumAlg.Core.Base.Gate.Basic
 import all QuantumAlg.Algorithms.Teleportation.Mathematics
 import all QuantumAlg.Core.Measure.Kraus
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Gates.Pauli
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Corrected teleportation branches on arbitrary joint states

@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 
 /-!
 # Exact realizations on a larger physical layout

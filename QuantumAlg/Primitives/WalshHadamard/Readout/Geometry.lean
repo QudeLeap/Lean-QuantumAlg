@@ -36,8 +36,8 @@ variable {n : Nat}
 /-- Canonical physical placement of the `n` input qubits and one target
 qubit. -/
 def layout (n : ℕ) : QubitLayout (n + 1) where
-  physical_idx := fun index => index.val
-  physical_idx_injective := fun _ _ h => Fin.ext h
+  physicalIdx := fun index => index.val
+  physicalIdxInjective := fun _ _ h => Fin.ext h
 
 @[simp] lemma layout_systemIdx (n : ℕ) :
     (layout n).systemIdx = List.range (n + 1) := by
@@ -49,7 +49,7 @@ def layout (n : ℕ) : QubitLayout (n + 1) where
 def inputState (n : ℕ) : QubitLayout.State (layout n) where
   state := PureState.ofNormalized (WalshHadamard.input n)
     (layout n).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Select the first `n` logical qubits and leave the target qubit unmeasured. -/
 def measurement (n : ℕ) : TerminalZMeasure (layout n) n :=
@@ -115,7 +115,7 @@ lemma measurement_readout_eq_outcome_iff
 Its equality with the actual zero-input native word is proved by the implementation layer. -/
 def evolvedState (function : Oracle n) : QubitLayout.State (layout n) where
   state := PureState.ofNormalized (WalshHadamard.finalJointState function) (layout n).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- The Born observation uses exactly the original complete final vector. -/
 @[simp] lemma evolvedState_normalized (function : Oracle n) :

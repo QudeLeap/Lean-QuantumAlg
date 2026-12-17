@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.Toffoli.Refinement.Counts
-import all QuantumAlg.Components.Gates.Toffoli.Refinement
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # One- and two-qubit operation bounds for exact Toffoli substitution

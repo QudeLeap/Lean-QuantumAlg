@@ -23,7 +23,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- Same independent odd arithmetic and measured feedback for every member in a batch. -/
 def membersOddQuantumTimeBound (N : Nat) : Nat :=

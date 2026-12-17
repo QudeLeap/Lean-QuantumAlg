@@ -11,9 +11,6 @@ import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Resources
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Semantics
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Observation
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Base.Layout.Qubit
 
 /-!
 # Actual complete measured-frame reset with parent-owned scalar scratch

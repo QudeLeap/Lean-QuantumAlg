@@ -6,7 +6,6 @@ Authors: QudeLeap Team
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Output
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Continuation.Stored
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Source
 /-!
 # Complete division input from the two actual stored queries
 The second query uses the complete first output. Both complete target words

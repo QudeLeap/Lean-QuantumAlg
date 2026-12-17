@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Events.Table.Basis
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Resources.Events
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Module
 
 /-! # Finite native coefficients for the two original physical table widths -/
 

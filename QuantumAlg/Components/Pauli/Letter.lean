@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Components.Gates.Operator
 public import QuantumAlg.Core.Base.Hamiltonian
 import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
 import Mathlib.Data.Fintype.Basic
 

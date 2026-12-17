@@ -11,9 +11,7 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Stages
 import all QuantumAlg.Primitives.ShortDLP.BornProbability.Source
 import all QuantumAlg.Primitives.WalshHadamard.Native
 import all QuantumAlg.Primitives.WalshHadamard.Pipeline
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact agreement of the new group-action gates with the existing Born state
@@ -292,19 +290,20 @@ lemma compiledGroupActionProgram_apply_preparation
       tripleEquiv params ((first, second), workspace) =
         tripleIndex params first second workspace :=
     rfl
+  have readTriple {first : Fin (2 ^ firstBits params)} {second : Fin (2 ^ params.ell)}
+      {workspace : Fin (2 ^ params.workspaceBits)}
+      (h : output = tripleIndex params first second workspace) :
+      outputTriple = ((first, second), workspace) := by
+    apply (tripleEquiv params).injective
+    rw [outputTriple_eq, tripleEquiv_apply]
+    exact h
   have output_eq_tripleIndex_iff
       (workspace : Fin (2 ^ params.workspaceBits)) :
       output = tripleIndex params outputTriple.1.1 outputTriple.1.2 workspace ↔
         outputTriple.2 = workspace := by
     constructor
     · intro heq
-      have htuple :
-          outputTriple =
-            ((outputTriple.1.1, outputTriple.1.2), workspace) := by
-        apply (tripleEquiv params).injective
-        rw [outputTriple_eq, tripleEquiv_apply]
-        exact heq
-      exact congrArg (fun triple => triple.2) htuple
+      exact congrArg (fun triple => triple.2) (readTriple heq)
     · intro hworkspace
       calc
         output = tripleEquiv params outputTriple := outputTriple_eq.symm
@@ -331,28 +330,8 @@ lemma compiledGroupActionProgram_apply_preparation
             (cleanUnitLabel width N
               (oracleValue g x outputTriple.1.1.val sourceB.val)) := by
         intro heq
-        have htuple :
-            outputTriple =
-              ((outputTriple.1.1, sourceB),
-                cleanUnitLabel width N
-                  (oracleValue g x outputTriple.1.1.val sourceB.val)) := by
-          have heq' :
-              output = tripleIndex (registerParameters m ell width)
-                outputTriple.1.1 sourceB
-                (cleanUnitLabel width N
-                  (oracleValue g x outputTriple.1.1.val sourceB.val)) := by
-            simpa only [params] using heq
-          have htuple' :
-              (tripleEquiv (registerParameters m ell width)).symm output =
-                ((outputTriple.1.1, sourceB),
-                  cleanUnitLabel width N
-                    (oracleValue g x outputTriple.1.1.val sourceB.val)) := by
-            apply (Equiv.symm_apply_eq
-              (tripleEquiv (registerParameters m ell width))).2
-            exact heq'
-          simpa only [outputTriple, params] using htuple'
         have hsourceB : outputTriple.1.2 = sourceB :=
-          congrArg (fun triple => triple.1.2) htuple
+          congrArg (fun triple => triple.1.2) (readTriple heq)
         exact hne hsourceB.symm
       simp only [ite_eq_right hcond, zero_mul]
   · intro sourceA hne
@@ -363,28 +342,8 @@ lemma compiledGroupActionProgram_apply_preparation
           (cleanUnitLabel width N
             (oracleValue g x sourceA.val sourceB.val)) := by
       intro heq
-      have htuple :
-          outputTriple =
-            ((sourceA, sourceB),
-              cleanUnitLabel width N
-                (oracleValue g x sourceA.val sourceB.val)) := by
-        have heq' :
-            output = tripleIndex (registerParameters m ell width)
-              sourceA sourceB
-              (cleanUnitLabel width N
-                (oracleValue g x sourceA.val sourceB.val)) := by
-          simpa only [params] using heq
-        have htuple' :
-            (tripleEquiv (registerParameters m ell width)).symm output =
-              ((sourceA, sourceB),
-                cleanUnitLabel width N
-                  (oracleValue g x sourceA.val sourceB.val)) := by
-          apply (Equiv.symm_apply_eq
-            (tripleEquiv (registerParameters m ell width))).2
-          exact heq'
-        simpa only [outputTriple, params] using htuple'
       have hsourceA : outputTriple.1.1 = sourceA :=
-        congrArg (fun triple => triple.1.1) htuple
+        congrArg (fun triple => triple.1.1) (readTriple heq)
       exact hne hsourceA.symm
     simp only [ite_eq_right hcond, zero_mul]
 

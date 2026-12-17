@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Base.State.Density
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Execution.Instrument.Reference
-import all QuantumAlg.Core.Measure.Instrument
 
 /-! # Local operations commute with a unitary on the external reference -/
 

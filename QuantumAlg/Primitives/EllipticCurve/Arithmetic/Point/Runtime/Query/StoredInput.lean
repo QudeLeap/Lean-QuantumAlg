@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Graph
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Conditions
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Seeded
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Values.Lookup
 
 /-!

@@ -52,9 +52,6 @@ structure IntegerBasis3 where
   third : IntegerPoint3
   deriving DecidableEq, Repr
 
--- The generated structure printer intentionally ignores outer precedence.
-attribute [nolint unusedArguments] instReprIntegerBasis3.repr
-
 /-- Coordinatewise addition of integer points. -/
 def IntegerPoint3.add (left right : IntegerPoint3) : IntegerPoint3 :=
   (left.1 + right.1, left.2.1 + right.2.1, left.2.2 + right.2.2)
@@ -1188,11 +1185,8 @@ private lemma integerPointAreaSquared_le_of_coordinatesLe
       integerPointSquaredNorm_le_of_coordinatesLe hcross
     _ = 12 * bound ^ 4 := by ring
 
-set_option maxHeartbeats 800000 in
--- Rational casts and nearest-integer comparison need additional elaboration.
 /-- Nearest-integer division by a nonzero integral denominator has magnitude
-at most twice that of its numerator.  The larger heartbeat allowance is local
-to this cast-heavy rational/integer comparison. -/
+at most twice that of its numerator. -/
 lemma nearestIntegerCoefficient_natAbs_le_two_mul
     (numerator denominator : Int) (hdenominator : denominator ≠ 0) :
     (nearestIntegerCoefficient numerator denominator).natAbs ≤
@@ -1766,12 +1760,12 @@ private lemma firstPairExecution3_arithmetic_operandsLe
   let magnitude := 256 * (bound + 1) ^ 8
   have hbase : 1 ≤ bound + 1 := by omega
   have hpowTwoEight : (bound + 1) ^ 2 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   have hpowThreeEight : (bound + 1) ^ 3 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   have hpowOneThree : bound + 1 ≤ (bound + 1) ^ 3 := by
     simpa only [pow_one] using
-      (pow_le_pow_right' hbase (show 1 ≤ 3 by norm_num))
+      (pow_le_pow_right hbase (show 1 ≤ 3 by norm_num))
   have hsmall : 3 * (bound + 1) ^ 2 ≤ magnitude := by
     dsimp only [magnitude]
     exact Nat.mul_le_mul (by norm_num) hpowTwoEight
@@ -2003,7 +1997,7 @@ private lemma secondPairNumeratorSum_le (bound : Nat) :
   have hbase : 1 ≤ bound + 1 := by omega
   have hthree : bound ^ 3 ≤ (bound + 1) ^ 4 :=
     (Nat.pow_le_pow_left (Nat.le_succ bound) 3).trans
-      (pow_le_pow_right' hbase (by norm_num))
+      (pow_le_pow_right hbase (by norm_num))
   have hfour : bound ^ 4 ≤ (bound + 1) ^ 4 :=
     Nat.pow_le_pow_left (Nat.le_succ bound) 4
   calc
@@ -2019,7 +2013,7 @@ private lemma secondPairReduceSecondMagnitude_le (bound : Nat) :
   have hbase : 1 ≤ bound + 1 := by omega
   have hpowOneFive : bound + 1 ≤ (bound + 1) ^ 5 := by
     simpa only [pow_one] using
-      (pow_le_pow_right' hbase (show 1 ≤ 5 by norm_num))
+      (pow_le_pow_right hbase (show 1 ≤ 5 by norm_num))
   have hpowFourPos : 1 ≤ (bound + 1) ^ 4 := one_le_pow₀ hbase
   have hcoefficientPlus :
       24 * (bound + 1) ^ 4 + 1 ≤ 25 * (bound + 1) ^ 4 := by
@@ -2029,7 +2023,7 @@ private lemma secondPairReduceSecondMagnitude_le (bound : Nat) :
         Nat.add_le_add_left hpowFourPos _
       _ = 25 * (bound + 1) ^ 4 := by ring
   have hpowFiveEight : (bound + 1) ^ 5 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   calc
     (bound + 1) + (24 * (bound + 1) ^ 4 + 1) * (bound + 1) ≤
         (bound + 1) ^ 5 +
@@ -2062,9 +2056,9 @@ private lemma secondPairReduceFirstMagnitude_le (bound : Nat) :
         Nat.add_le_add_left hpowSixPos _
       _ = 151 * (bound + 1) ^ 6 := by ring
   have hpowFiveSeven : (bound + 1) ^ 5 ≤ (bound + 1) ^ 7 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   have hpowSevenEight : (bound + 1) ^ 7 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   calc
     (25 * (bound + 1) ^ 5 + 1) +
         (150 * (bound + 1) ^ 6 + 1) * (bound + 1) ≤
@@ -2080,67 +2074,75 @@ private lemma secondPairReduceFirstMagnitude_le (bound : Nat) :
       (Nat.mul_le_mul_left 177 hpowSevenEight).trans
         (Nat.mul_le_mul_right ((bound + 1) ^ 8) (by norm_num))
 
-private lemma secondPairExecution3_arithmetic_operandsLe
-    (basis : IntegerBasis3) (bound : Nat) (hfull : basis.FullRank)
-    (hcurrent : basis.SquaredNormsLe bound)
-    (hreduced : basis.sizeReduceSecondPair.1.SquaredNormsLe bound) :
-    ∀ event ∈ (secondPairExecution3 basis).arithmetic,
-      event.OperandsLe (256 * (bound + 1) ^ 8) := by
+private lemma secondPairDotMagnitude_le (bound : Nat) :
+    3 * (25 * (bound + 1) ^ 5 + 1) * (bound + 1) ≤ 256 * (bound + 1) ^ 8 := by
   let magnitude := 256 * (bound + 1) ^ 8
-  let secondCoefficient := nearestIntegerCoefficient
-    basis.secondReductionNumerator basis.secondReductionDenominator
-  let afterSecond := basis.reduceThirdBySecond secondCoefficient
-  let firstCoefficient := nearestIntegerCoefficient
-    (integerPointDot afterSecond.third afterSecond.first)
-    (integerPointSquaredNorm afterSecond.first)
   let afterSecondBound := 25 * (bound + 1) ^ 5
   have hbase : 1 ≤ bound + 1 := by omega
-  have hpowTwoEight : (bound + 1) ^ 2 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
-  have hpowFourEight : (bound + 1) ^ 4 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
-  have hpowFiveEight : (bound + 1) ^ 5 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
   have hpowSixEight : (bound + 1) ^ 6 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
-  have hpowSevenEight : (bound + 1) ^ 7 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
-  have hsmall : 3 * (bound + 1) ^ 2 ≤ magnitude := by
-    dsimp only [magnitude]
-    exact Nat.mul_le_mul (by norm_num) hpowTwoEight
-  have hdotEventSmall : 3 * (bound + 1) * (bound + 1) ≤ magnitude := by
-    simpa [pow_two, Nat.mul_assoc] using hsmall
-  have hareaMagnitude : 12 * (bound + 1) ^ 4 ≤ magnitude := by
-    dsimp only [magnitude]
-    exact Nat.mul_le_mul (by norm_num) hpowFourEight
-  have htwiceAreaMagnitude : 24 * (bound + 1) ^ 4 ≤ magnitude := by
-    dsimp only [magnitude]
-    exact Nat.mul_le_mul (by norm_num) hpowFourEight
-  have hcoordinate : bound ≤ magnitude := by
-    have hlinear : bound ≤ (bound + 1) ^ 2 := by
-      nlinarith [Nat.zero_le bound]
-    exact hlinear.trans (hpowTwoEight.trans
-      (Nat.le_mul_of_pos_left _ (by norm_num)))
-  have htwo : 2 ≤ magnitude := by
-    have hpowPos : 0 < (bound + 1) ^ 8 := by positivity
-    dsimp only [magnitude]
-    exact (by norm_num : 2 ≤ 256).trans
-      (Nat.le_mul_of_pos_right 256 hpowPos)
+    pow_le_pow_right hbase (by norm_num)
+  have hafterPlus : afterSecondBound + 1 ≤
+      26 * (bound + 1) ^ 5 := by
+    have hpowFivePos : 1 ≤ (bound + 1) ^ 5 := by
+      have : 0 < (bound + 1) ^ 5 := by positivity
+      omega
+    dsimp only [afterSecondBound]
+    calc
+      25 * (bound + 1) ^ 5 + 1 ≤
+          25 * (bound + 1) ^ 5 + (bound + 1) ^ 5 :=
+        Nat.add_le_add_left hpowFivePos _
+      _ = 26 * (bound + 1) ^ 5 := by ring
+  calc
+    3 * (afterSecondBound + 1) * (bound + 1) ≤
+        3 * (26 * (bound + 1) ^ 5) * (bound + 1) :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 3 hafterPlus)
+    _ = 78 * (bound + 1) ^ 6 := by ring
+    _ ≤ 256 * (bound + 1) ^ 8 :=
+      Nat.mul_le_mul (by norm_num) hpowSixEight
+    _ = magnitude := rfl
+
+private lemma secondPairIntermediateBounds
+    (basis : IntegerBasis3) (bound : Nat) (hfull : basis.FullRank)
+    (hcurrent : basis.SquaredNormsLe bound) :
+    let secondCoefficient := nearestIntegerCoefficient
+      basis.secondReductionNumerator basis.secondReductionDenominator
+    let afterSecond := basis.reduceThirdBySecond secondCoefficient
+    let firstCoefficient := nearestIntegerCoefficient
+      (integerPointDot afterSecond.third afterSecond.first)
+      (integerPointSquaredNorm afterSecond.first)
+    let afterSecondBound := 25 * (bound + 1) ^ 5
+    (integerPointDot basis.third basis.second).natAbs ≤ 3 * bound ^ 2 ∧
+    (integerPointDot basis.third basis.first).natAbs ≤ 3 * bound ^ 2 ∧
+    (integerPointDot basis.second basis.first).natAbs ≤ 3 * bound ^ 2 ∧
+    ((integerPointSquaredNorm basis.first : Int) *
+        integerPointDot basis.third basis.second).natAbs ≤
+        3 * bound ^ 3 ∧
+    (integerPointDot basis.third basis.first *
+        integerPointDot basis.second basis.first).natAbs ≤
+        9 * bound ^ 4 ∧
+    3 * bound ^ 3 ≤ 12 * (bound + 1) ^ 4 ∧
+    9 * bound ^ 4 ≤
+      12 * (bound + 1) ^ 4 ∧
+    basis.secondReductionNumerator.natAbs ≤
+      12 * (bound + 1) ^ 4 ∧
+    integerPointAreaSquared basis.first basis.second ≤
+      12 * (bound + 1) ^ 4 ∧
+    secondCoefficient.natAbs ≤
+      24 * (bound + 1) ^ 4 ∧
+    afterSecond.third.CoordinatesLe afterSecondBound ∧
+    afterSecond.first.CoordinatesLe bound ∧
+    (integerPointDot afterSecond.third afterSecond.first).natAbs ≤
+        75 * (bound + 1) ^ 6 ∧
+    firstCoefficient.natAbs ≤
+      150 * (bound + 1) ^ 6 := by
+  intro secondCoefficient afterSecond firstCoefficient afterSecondBound
+  have hbase : 1 ≤ bound + 1 := by omega
   have hcurrentFirst :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hcurrent.1
   have hcurrentSecond :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hcurrent.2.1
   have hcurrentThird :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hcurrent.2.2
-  have hreducedFirst :=
-    IntegerPoint3.coordinatesLe_of_squaredNorm_le
-      basis.sizeReduceSecondPair.1.first hreduced.1
-  have hreducedSecond :=
-    IntegerPoint3.coordinatesLe_of_squaredNorm_le
-      basis.sizeReduceSecondPair.1.second hreduced.2.1
-  have hreducedThird :=
-    IntegerPoint3.coordinatesLe_of_squaredNorm_le
-      basis.sizeReduceSecondPair.1.third hreduced.2.2
   have hdotThirdSecond :
       (integerPointDot basis.third basis.second).natAbs ≤ 3 * bound ^ 2 := by
     simpa [pow_two, Nat.mul_assoc] using
@@ -2154,9 +2156,6 @@ private lemma secondPairExecution3_arithmetic_operandsLe
       (integerPointDot basis.second basis.first).natAbs ≤ 3 * bound ^ 2 := by
     simpa [pow_two, Nat.mul_assoc] using
       integerPointDot_natAbs_le_of_coordinatesLe hcurrentSecond hcurrentFirst
-  have hdotMagnitude : 3 * bound ^ 2 ≤ magnitude := by
-    exact (Nat.mul_le_mul_left 3
-      (Nat.pow_le_pow_left (Nat.le_succ bound) 2)).trans hsmall
   have hscaledDot :
       ((integerPointSquaredNorm basis.first : Int) *
         integerPointDot basis.third basis.second).natAbs ≤
@@ -2182,7 +2181,7 @@ private lemma secondPairExecution3_arithmetic_operandsLe
   have hscaledToArea : 3 * bound ^ 3 ≤ 12 * (bound + 1) ^ 4 := by
     have hbasePower : bound ^ 3 ≤ (bound + 1) ^ 4 :=
       (Nat.pow_le_pow_left (Nat.le_succ bound) 3).trans
-        (pow_le_pow_right' hbase (by norm_num))
+        (pow_le_pow_right hbase (by norm_num))
     exact (Nat.mul_le_mul_left 3 hbasePower).trans
       (Nat.mul_le_mul_right ((bound + 1) ^ 4) (by norm_num))
   have hdotProductToArea : 9 * bound ^ 4 ≤
@@ -2237,7 +2236,7 @@ private lemma secondPairExecution3_arithmetic_operandsLe
     have hboundSucc : bound ≤ bound + 1 := Nat.le_succ _
     exact hboundSucc.trans (by
       simpa only [pow_one] using
-        (pow_le_pow_right' hbase (show 1 ≤ 5 by norm_num)))
+        (pow_le_pow_right hbase (show 1 ≤ 5 by norm_num)))
   have hafterSecond : afterSecond.third.CoordinatesLe afterSecondBound := by
     have hraw := reducePoint_coordinatesLe secondCoefficient
       hcurrentThird hcurrentSecond
@@ -2293,31 +2292,83 @@ private lemma secondPairExecution3_arithmetic_operandsLe
       _ ≤ 2 * (75 * (bound + 1) ^ 6) :=
         Nat.mul_le_mul_left 2 hdotAfterSecond
       _ = 150 * (bound + 1) ^ 6 := by ring
+  exact ⟨hdotThirdSecond, hdotThirdFirst, hdotSecondFirst, hscaledDot,
+      hdotProduct, hscaledToArea, hdotProductToArea, hnumerator,
+      harea, hsecondCoefficient, hafterSecond, hafterSecondFirst,
+      hdotAfterSecond, hfirstCoefficient⟩
+
+private lemma secondPairExecution3_arithmetic_operandsLe
+    (basis : IntegerBasis3) (bound : Nat) (hfull : basis.FullRank)
+    (hcurrent : basis.SquaredNormsLe bound)
+    (hreduced : basis.sizeReduceSecondPair.1.SquaredNormsLe bound) :
+    ∀ event ∈ (secondPairExecution3 basis).arithmetic,
+      event.OperandsLe (256 * (bound + 1) ^ 8) := by
+  let magnitude := 256 * (bound + 1) ^ 8
+  let secondCoefficient := nearestIntegerCoefficient
+    basis.secondReductionNumerator basis.secondReductionDenominator
+  let afterSecond := basis.reduceThirdBySecond secondCoefficient
+  let firstCoefficient := nearestIntegerCoefficient
+    (integerPointDot afterSecond.third afterSecond.first)
+    (integerPointSquaredNorm afterSecond.first)
+  let afterSecondBound := 25 * (bound + 1) ^ 5
+  have hbase : 1 ≤ bound + 1 := by omega
+  have hpowTwoEight : (bound + 1) ^ 2 ≤ (bound + 1) ^ 8 :=
+    pow_le_pow_right hbase (by norm_num)
+  have hpowFourEight : (bound + 1) ^ 4 ≤ (bound + 1) ^ 8 :=
+    pow_le_pow_right hbase (by norm_num)
+  have hpowSixEight : (bound + 1) ^ 6 ≤ (bound + 1) ^ 8 :=
+    pow_le_pow_right hbase (by norm_num)
+  have hsmall : 3 * (bound + 1) ^ 2 ≤ magnitude := by
+    dsimp only [magnitude]
+    exact Nat.mul_le_mul (by norm_num) hpowTwoEight
+  have hdotEventSmall : 3 * (bound + 1) * (bound + 1) ≤ magnitude := by
+    simpa [pow_two, Nat.mul_assoc] using hsmall
+  have hareaMagnitude : 12 * (bound + 1) ^ 4 ≤ magnitude := by
+    dsimp only [magnitude]
+    exact Nat.mul_le_mul (by norm_num) hpowFourEight
+  have htwiceAreaMagnitude : 24 * (bound + 1) ^ 4 ≤ magnitude := by
+    dsimp only [magnitude]
+    exact Nat.mul_le_mul (by norm_num) hpowFourEight
+  have hcoordinate : bound ≤ magnitude := by
+    have hlinear : bound ≤ (bound + 1) ^ 2 := by
+      nlinarith [Nat.zero_le bound]
+    exact hlinear.trans (hpowTwoEight.trans
+      (Nat.le_mul_of_pos_left _ (by norm_num)))
+  have htwo : 2 ≤ magnitude := by
+    have hpowPos : 0 < (bound + 1) ^ 8 := by positivity
+    dsimp only [magnitude]
+    exact (by norm_num : 2 ≤ 256).trans
+      (Nat.le_mul_of_pos_right 256 hpowPos)
+  have hcurrentFirst :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hcurrent.1
+  have hcurrentSecond :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hcurrent.2.1
+  have hcurrentThird :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hcurrent.2.2
+  have hreducedFirst :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le
+      basis.sizeReduceSecondPair.1.first hreduced.1
+  have hreducedSecond :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le
+      basis.sizeReduceSecondPair.1.second hreduced.2.1
+  have hreducedThird :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le
+      basis.sizeReduceSecondPair.1.third hreduced.2.2
+  obtain ⟨hdotThirdSecond, hdotThirdFirst, hdotSecondFirst, hscaledDot,
+      hdotProduct, hscaledToArea, hdotProductToArea, hnumerator,
+      harea, hsecondCoefficient, hafterSecond, hafterSecondFirst,
+      hdotAfterSecond, hfirstCoefficient⟩ :=
+    secondPairIntermediateBounds basis bound hfull hcurrent
+  have hdotMagnitude : 3 * bound ^ 2 ≤ magnitude := by
+    exact (Nat.mul_le_mul_left 3
+      (Nat.pow_le_pow_left (Nat.le_succ bound) 2)).trans hsmall
   have hreduceSecondMagnitude :
       (bound + 1) + (24 * (bound + 1) ^ 4 + 1) * (bound + 1) ≤
         magnitude := by
     simpa only [magnitude] using secondPairReduceSecondMagnitude_le bound
   have hdotAfterEventsMagnitude :
       3 * (afterSecondBound + 1) * (bound + 1) ≤ magnitude := by
-    have hafterPlus : afterSecondBound + 1 ≤
-        26 * (bound + 1) ^ 5 := by
-      have hpowFivePos : 1 ≤ (bound + 1) ^ 5 := by
-        have : 0 < (bound + 1) ^ 5 := by positivity
-        omega
-      dsimp only [afterSecondBound]
-      calc
-        25 * (bound + 1) ^ 5 + 1 ≤
-            25 * (bound + 1) ^ 5 + (bound + 1) ^ 5 :=
-          Nat.add_le_add_left hpowFivePos _
-        _ = 26 * (bound + 1) ^ 5 := by ring
-    calc
-      3 * (afterSecondBound + 1) * (bound + 1) ≤
-          3 * (26 * (bound + 1) ^ 5) * (bound + 1) :=
-        Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 3 hafterPlus)
-      _ = 78 * (bound + 1) ^ 6 := by ring
-      _ ≤ 256 * (bound + 1) ^ 8 :=
-        Nat.mul_le_mul (by norm_num) hpowSixEight
-      _ = magnitude := rfl
+    exact secondPairDotMagnitude_le bound
   have hreduceFirstMagnitude :
       (afterSecondBound + 1) +
           (150 * (bound + 1) ^ 6 + 1) * (bound + 1) ≤ magnitude := by
@@ -2469,11 +2520,11 @@ lemma lllPairScalarBounds_of_reduced
                     basis.sizeReduceSecondPair.1.third ≤ magnitude
   have hbase : 1 ≤ bound + 1 := by omega
   have hpowTwoEight : (bound + 1) ^ 2 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   have hpowFourEight : (bound + 1) ^ 4 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   have hpowSixEight : (bound + 1) ^ 6 ≤ (bound + 1) ^ 8 :=
-    pow_le_pow_right' hbase (by norm_num)
+    pow_le_pow_right hbase (by norm_num)
   have hsmall : 3 * (bound + 1) ^ 2 ≤ magnitude := by
     dsimp only [magnitude]
     exact Nat.mul_le_mul (by norm_num) hpowTwoEight
@@ -2499,138 +2550,20 @@ lemma lllPairScalarBounds_of_reduced
   have hdotAfterSecondMagnitude : 75 * (bound + 1) ^ 6 ≤ magnitude := by
     dsimp only [magnitude]
     exact Nat.mul_le_mul (by norm_num) hpowSixEight
-  have hcurrentFirst :=
-    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hcurrent.1
-  have hcurrentSecond :=
-    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hcurrent.2.1
-  have hcurrentThird :=
-    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hcurrent.2.2
   have hreducedFirst :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le
       basis.sizeReduceSecondPair.1.first hsecond.1
   have hreducedThird :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le
       basis.sizeReduceSecondPair.1.third hsecond.2.2
-  have hdot : (integerPointDot basis.second basis.first).natAbs ≤
-      3 * bound ^ 2 := by
-    simpa [pow_two, Nat.mul_assoc] using
-      integerPointDot_natAbs_le_of_coordinatesLe hcurrentSecond hcurrentFirst
-  have hdotMagnitude : 3 * bound ^ 2 ≤ magnitude := by
-    exact (Nat.mul_le_mul_left 3
-      (Nat.pow_le_pow_left (Nat.le_succ bound) 2)).trans hsmall
-  have hscaledDot :
-      ((integerPointSquaredNorm basis.first : Int) *
-        integerPointDot basis.third basis.second).natAbs ≤
-        3 * bound ^ 3 := by
-    rw [Int.natAbs_mul, Int.natAbs_natCast]
-    calc
-      integerPointSquaredNorm basis.first *
-          (integerPointDot basis.third basis.second).natAbs ≤
-        bound * (3 * bound ^ 2) :=
-          Nat.mul_le_mul hcurrent.1 (by
-            simpa [pow_two, Nat.mul_assoc] using
-              integerPointDot_natAbs_le_of_coordinatesLe
-                hcurrentThird hcurrentSecond)
-      _ = 3 * bound ^ 3 := by ring
-  have hdotProduct :
-      (integerPointDot basis.third basis.first *
-        integerPointDot basis.second basis.first).natAbs ≤
-        9 * bound ^ 4 := by
-    rw [Int.natAbs_mul]
-    calc
-      (integerPointDot basis.third basis.first).natAbs *
-          (integerPointDot basis.second basis.first).natAbs ≤
-        (3 * bound ^ 2) * (3 * bound ^ 2) :=
-          Nat.mul_le_mul
-            (by
-              simpa [pow_two, Nat.mul_assoc] using
-                integerPointDot_natAbs_le_of_coordinatesLe
-                  hcurrentThird hcurrentFirst)
-            hdot
-      _ = 9 * bound ^ 4 := by ring
-  have hnumerator : basis.secondReductionNumerator.natAbs ≤
-      12 * (bound + 1) ^ 4 := by
-    calc
-      basis.secondReductionNumerator.natAbs ≤
-          ((integerPointSquaredNorm basis.first : Int) *
-              integerPointDot basis.third basis.second).natAbs +
-            (integerPointDot basis.third basis.first *
-              integerPointDot basis.second basis.first).natAbs := by
-        exact Int.natAbs_sub_le _ _
-      _ ≤ 3 * bound ^ 3 + 9 * bound ^ 4 :=
-        Nat.add_le_add hscaledDot hdotProduct
-      _ ≤ 12 * (bound + 1) ^ 4 := by
-        nlinarith [Nat.zero_le bound]
-  have harea : integerPointAreaSquared basis.first basis.second ≤
-      12 * (bound + 1) ^ 4 := by
-    exact (integerPointAreaSquared_le_of_coordinatesLe
-      hcurrentFirst hcurrentSecond).trans (by
-        exact Nat.mul_le_mul_left 12
-          (Nat.pow_le_pow_left (Nat.le_succ bound) 4))
-  have hareaNe : integerPointAreaSquared basis.first basis.second ≠ 0 := by
-    intro hzero
-    have hcrossZero :=
-      (integerPointSquaredNorm_eq_zero_iff_internal
-        (integerPointCross basis.first basis.second)).mp hzero
-    apply hfull
-    rw [IntegerBasis3.determinant_eq_third_dot_cross]
-    simp [integerPointDot, hcrossZero]
-  have hdenominatorPos : 1 ≤ basis.secondReductionDenominator := by
-    have hareaOne : 1 ≤ integerPointAreaSquared basis.first basis.second :=
-      Nat.one_le_iff_ne_zero.mpr hareaNe
-    simpa [IntegerBasis3.secondReductionDenominator] using
-      (show (1 : Int) ≤ (integerPointAreaSquared basis.first basis.second : Int) by
-        exact_mod_cast hareaOne)
   let secondCoefficient := nearestIntegerCoefficient
     basis.secondReductionNumerator basis.secondReductionDenominator
   let afterSecond := basis.reduceThirdBySecond secondCoefficient
-  let afterSecondBound := 25 * (bound + 1) ^ 5
-  have hsecondCoefficient : secondCoefficient.natAbs ≤
-      24 * (bound + 1) ^ 4 := by
-    dsimp only [secondCoefficient]
-    calc
-      (nearestIntegerCoefficient basis.secondReductionNumerator
-          basis.secondReductionDenominator).natAbs ≤
-          2 * basis.secondReductionNumerator.natAbs :=
-        nearestIntegerCoefficient_natAbs_le_two_mul _ _ (by omega)
-      _ ≤ 2 * (12 * (bound + 1) ^ 4) :=
-        Nat.mul_le_mul_left 2 hnumerator
-      _ = 24 * (bound + 1) ^ 4 := by ring
-  have hboundLeFifth : bound ≤ (bound + 1) ^ 5 := by
-    have hboundSucc : bound ≤ bound + 1 := Nat.le_succ _
-    exact hboundSucc.trans (by
-      simpa only [pow_one] using
-        (pow_le_pow_right' hbase (show 1 ≤ 5 by norm_num)))
-  have hafterSecond : afterSecond.third.CoordinatesLe afterSecondBound := by
-    have hraw := reducePoint_coordinatesLe secondCoefficient
-      hcurrentThird hcurrentSecond
-    have hrawBound :
-        bound + secondCoefficient.natAbs * bound ≤ afterSecondBound := by
-      calc
-        bound + secondCoefficient.natAbs * bound ≤
-            (bound + 1) ^ 5 +
-              (24 * (bound + 1) ^ 4) * (bound + 1) :=
-          Nat.add_le_add hboundLeFifth
-            (Nat.mul_le_mul hsecondCoefficient (Nat.le_succ bound))
-        _ = 25 * (bound + 1) ^ 5 := by ring
-        _ = afterSecondBound := rfl
-    exact hraw.mono hrawBound
-  have hafterSecondFirst : afterSecond.first.CoordinatesLe bound := by
-    simpa [afterSecond, IntegerBasis3.reduceThirdBySecond] using hcurrentFirst
-  have hdotAfterSecond :
-      (integerPointDot afterSecond.third afterSecond.first).natAbs ≤
-        75 * (bound + 1) ^ 6 := by
-    calc
-      (integerPointDot afterSecond.third afterSecond.first).natAbs ≤
-          3 * afterSecondBound * bound :=
-        integerPointDot_natAbs_le_of_coordinatesLe hafterSecond hafterSecondFirst
-      _ ≤ 3 * afterSecondBound * (bound + 1) := by
-        simpa [Nat.mul_assoc] using
-          Nat.mul_le_mul_left 3
-            (Nat.mul_le_mul_left afterSecondBound (Nat.le_succ bound))
-      _ = 75 * (bound + 1) ^ 6 := by
-        dsimp only [afterSecondBound]
-        ring
+  obtain ⟨_, _, hdot, _, _, _, _, hnumerator, harea, _, _, _, hdotAfterSecond, _⟩ :=
+    secondPairIntermediateBounds basis bound hfull hcurrent
+  have hdotMagnitude : 3 * bound ^ 2 ≤ magnitude := by
+    exact (Nat.mul_le_mul_left 3
+      (Nat.pow_le_pow_left (Nat.le_succ bound) 2)).trans hsmall
   have hsecondArea : integerPointAreaSquared basis.sizeReduceSecondPair.1.first
       basis.sizeReduceSecondPair.1.third ≤ 12 * (bound + 1) ^ 4 :=
     (integerPointAreaSquared_le_of_coordinatesLe
@@ -3890,7 +3823,7 @@ private lemma nearestPlaneMonomial_le (basisBound targetBound : Nat)
       nearestPlaneArithmeticEnvelope3 basisBound targetBound := by
   exact Nat.mul_le_mul
     (Nat.mul_le_mul hcoefficient (Nat.le_refl (targetBound + 1)))
-    (pow_le_pow_right' (by omega) hexponent)
+    (pow_le_pow_right (by omega) hexponent)
 
 private lemma nearestPlaneBasisMonomial_le (basisBound targetBound : Nat)
     {coefficient exponent : Nat}
@@ -3905,36 +3838,25 @@ private lemma nearestPlaneBasisMonomial_le (basisBound targetBound : Nat)
     _ ≤ nearestPlaneArithmeticEnvelope3 basisBound targetBound :=
       nearestPlaneMonomial_le basisBound targetBound hcoefficient hexponent
 
-set_option maxHeartbeats 1200000 in
--- The 25 execution segments share many nonlinear envelope facts; keep the
--- larger allowance local to this one composition proof.
-private lemma nearestPlaneExecution3_bounds
-    (basis : IntegerBasis3) (target : IntegerPoint3)
-    (basisBound targetBound : Nat)
-    (hfull : basis.FullRank)
-    (hbasis : basis.SquaredNormsLe basisBound)
-    (htarget : integerPointSquaredNorm target ≤ targetBound) :
-    (∀ event ∈ (nearestPlaneExecution3 basis target).events,
-      event.OperandsLe
-        (nearestPlaneArithmeticEnvelope3 basisBound targetBound)) ∧
-    (nearestPlaneExecution3 basis target).value.CoordinatesLe
-      (nearestPlaneArithmeticEnvelope3 basisBound targetBound) := by
-  let X := targetBound + 1
-  let Y := basisBound + 1
-  let envelope := nearestPlaneArithmeticEnvelope3 basisBound targetBound
-  have hY : 1 ≤ Y := by simp [Y]
+private lemma nearestPlaneCrossBounds
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let X := targetBound + 1
+    let Y := basisBound + 1
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+    let thirdDenominator :=
+      integerPointDotExecution basis.third firstSecondCross.value
+    let thirdCoefficient :=
+      roundedDivExecution thirdNumerator.value thirdDenominator.value
+    firstSecondCross.value.CoordinatesLe (2 * Y ^ 2) ∧
+    thirdNumerator.value.natAbs ≤ 6 * X * Y ^ 2 ∧
+    thirdDenominator.value.natAbs ≤ 6 * Y ^ 3 ∧
+    thirdCoefficient.value.natAbs ≤ 12 * X * Y ^ 2 := by
+  intro X Y firstSecondCross thirdNumerator thirdDenominator thirdCoefficient
   have htargetLeX : targetBound ≤ X := by simp [X]
   have hbasisLeY : basisBound ≤ Y := by simp [Y]
-  have hmonomial {coefficient exponent : Nat}
-      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
-      coefficient * X * Y ^ exponent ≤ envelope := by
-    exact nearestPlaneMonomial_le basisBound targetBound
-      hcoefficient hexponent
-  have hbasisMonomial {coefficient exponent : Nat}
-      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
-      coefficient * Y ^ exponent ≤ envelope := by
-    exact nearestPlaneBasisMonomial_le basisBound targetBound
-      hcoefficient hexponent
   have hbfirst :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hbasis.1
   have hbsecond :=
@@ -3943,50 +3865,6 @@ private lemma nearestPlaneExecution3_bounds
     IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hbasis.2.2
   have htargetCoordinates :=
     IntegerPoint3.coordinatesLe_of_squaredNorm_le target htarget
-
-  let firstSecondCross := integerPointCrossExecution basis.first basis.second
-  let thirdNumerator := integerPointDotExecution target firstSecondCross.value
-  let thirdDenominator :=
-    integerPointDotExecution basis.third firstSecondCross.value
-  let thirdCoefficient :=
-    roundedDivExecution thirdNumerator.value thirdDenominator.value
-  let normFirst := integerPointSquaredNormExecution basis.first
-  let targetSecond := integerPointDotExecution target basis.second
-  let normTargetSecond :=
-    intMulExecution (normFirst.value : Int) targetSecond.value
-  let secondFirst := integerPointDotExecution basis.second basis.first
-  let targetFirst := integerPointDotExecution target basis.first
-  let secondFirstTargetFirst :=
-    intMulExecution secondFirst.value targetFirst.value
-  let secondCoordinateNumerator :=
-    intSubExecution normTargetSecond.value secondFirstTargetFirst.value
-  let thirdSecond := integerPointDotExecution basis.third basis.second
-  let normThirdSecond :=
-    intMulExecution (normFirst.value : Int) thirdSecond.value
-  let thirdFirst := integerPointDotExecution basis.third basis.first
-  let thirdFirstSecondFirst :=
-    intMulExecution thirdFirst.value secondFirst.value
-  let secondReductionNumerator :=
-    intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
-  let scaledSecondReduction :=
-    intMulExecution thirdCoefficient.value secondReductionNumerator.value
-  let secondNumerator :=
-    intSubExecution secondCoordinateNumerator.value scaledSecondReduction.value
-  let firstSecondArea :=
-    integerPointSquaredNormExecution firstSecondCross.value
-  let secondCoefficient :=
-    roundedDivExecution secondNumerator.value (firstSecondArea.value : Int)
-  let scaledSecondFirst :=
-    intMulExecution secondCoefficient.value secondFirst.value
-  let scaledThirdFirst :=
-    intMulExecution thirdCoefficient.value thirdFirst.value
-  let afterSecond :=
-    intSubExecution targetFirst.value scaledSecondFirst.value
-  let firstNumerator :=
-    intSubExecution afterSecond.value scaledThirdFirst.value
-  let firstCoefficient :=
-    roundedDivExecution firstNumerator.value (normFirst.value : Int)
-
   have hcrossCoordinates : firstSecondCross.value.CoordinatesLe
       (2 * Y ^ 2) := by
     have hraw := integerPointCross_coordinatesLe hbfirst hbsecond
@@ -4040,6 +3918,42 @@ private lemma nearestPlaneExecution3_bounds
       _ ≤ 2 * (6 * X * Y ^ 2) :=
         Nat.mul_le_mul_left 2 hthirdNumerator
       _ = 12 * X * Y ^ 2 := by ring
+  exact ⟨hcrossCoordinates, hthirdNumerator, hthirdDenominator, hthirdCoefficient⟩
+
+private lemma nearestPlaneTargetDotBounds
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let X := targetBound + 1
+    let Y := basisBound + 1
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let normTargetSecond :=
+      intMulExecution (normFirst.value : Int) targetSecond.value
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let targetFirst := integerPointDotExecution target basis.first
+    let secondFirstTargetFirst :=
+      intMulExecution secondFirst.value targetFirst.value
+    let secondCoordinateNumerator :=
+      intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+    normFirst.value ≤ Y ∧
+    targetSecond.value.natAbs ≤ 3 * X * Y ∧
+    normTargetSecond.value.natAbs ≤ 3 * X * Y ^ 2 ∧
+    secondFirst.value.natAbs ≤ 3 * Y ^ 2 ∧
+    targetFirst.value.natAbs ≤ 3 * X * Y ∧
+    secondFirstTargetFirst.value.natAbs ≤ 9 * X * Y ^ 3 ∧
+    secondCoordinateNumerator.value.natAbs ≤ 12 * X * Y ^ 3 := by
+  intro X Y normFirst targetSecond normTargetSecond secondFirst targetFirst secondFirstTargetFirst
+      secondCoordinateNumerator
+  have hY : 1 ≤ Y := by simp [Y]
+  have htargetLeX : targetBound ≤ X := by simp [X]
+  have hbasisLeY : basisBound ≤ Y := by simp [Y]
+  have hbfirst :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hbasis.1
+  have hbsecond :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hbasis.2.1
+  have htargetCoordinates :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le target htarget
   have hnormFirst : normFirst.value ≤ Y := by
     simpa [normFirst] using hbasis.1.trans hbasisLeY
   have htargetSecond : targetSecond.value.natAbs ≤ 3 * X * Y := by
@@ -4099,12 +4013,47 @@ private lemma nearestPlaneExecution3_bounds
         Nat.add_le_add hnormTargetSecond hsecondFirstTargetFirst
       _ ≤ 12 * X * Y ^ 3 := by
         have hpow : Y ^ 2 ≤ Y ^ 3 :=
-          pow_le_pow_right' hY (by norm_num)
+          pow_le_pow_right hY (by norm_num)
         calc
           3 * X * Y ^ 2 + 9 * X * Y ^ 3 ≤
               3 * X * Y ^ 3 + 9 * X * Y ^ 3 :=
             Nat.add_le_add_right (Nat.mul_le_mul_left (3 * X) hpow) _
           _ = 12 * X * Y ^ 3 := by ring
+  exact ⟨hnormFirst, htargetSecond, hnormTargetSecond, hsecondFirst, htargetFirst,
+      hsecondFirstTargetFirst, hsecondCoordinateNumerator⟩
+
+private lemma nearestPlaneBasisDotBounds
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let Y := basisBound + 1
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let thirdSecond := integerPointDotExecution basis.third basis.second
+    let normThirdSecond :=
+      intMulExecution (normFirst.value : Int) thirdSecond.value
+    let thirdFirst := integerPointDotExecution basis.third basis.first
+    let thirdFirstSecondFirst :=
+      intMulExecution thirdFirst.value secondFirst.value
+    let secondReductionNumerator :=
+      intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
+    thirdSecond.value.natAbs ≤ 3 * Y ^ 2 ∧
+    normThirdSecond.value.natAbs ≤ 3 * Y ^ 3 ∧
+    thirdFirst.value.natAbs ≤ 3 * Y ^ 2 ∧
+    thirdFirstSecondFirst.value.natAbs ≤ 9 * Y ^ 4 ∧
+    secondReductionNumerator.value.natAbs ≤ 12 * Y ^ 4 := by
+  intro Y normFirst secondFirst thirdSecond normThirdSecond thirdFirst thirdFirstSecondFirst
+      secondReductionNumerator
+  have hY : 1 ≤ Y := by simp [Y]
+  have hbasisLeY : basisBound ≤ Y := by simp [Y]
+  have hbfirst :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hbasis.1
+  have hbsecond :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hbasis.2.1
+  have hbthird :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hbasis.2.2
+  obtain ⟨hnormFirst, _, _, hsecondFirst, _, _, _⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
   have hthirdSecond : thirdSecond.value.natAbs ≤ 3 * Y ^ 2 := by
     change (integerPointDot basis.third basis.second).natAbs ≤ _
     calc
@@ -4153,11 +4102,68 @@ private lemma nearestPlaneExecution3_bounds
         Nat.add_le_add hnormThirdSecond hthirdFirstSecondFirst
       _ ≤ 12 * Y ^ 4 := by
         have hpow : Y ^ 3 ≤ Y ^ 4 :=
-          pow_le_pow_right' hY (by norm_num)
+          pow_le_pow_right hY (by norm_num)
         calc
           3 * Y ^ 3 + 9 * Y ^ 4 ≤ 3 * Y ^ 4 + 9 * Y ^ 4 :=
             Nat.add_le_add_right (Nat.mul_le_mul_left 3 hpow) _
           _ = 12 * Y ^ 4 := by ring
+  exact ⟨hthirdSecond, hnormThirdSecond, hthirdFirst, hthirdFirstSecondFirst,
+      hsecondReductionNumerator⟩
+
+private lemma nearestPlaneSecondBounds
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let X := targetBound + 1
+    let Y := basisBound + 1
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+    let thirdDenominator :=
+      integerPointDotExecution basis.third firstSecondCross.value
+    let thirdCoefficient :=
+      roundedDivExecution thirdNumerator.value thirdDenominator.value
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let normTargetSecond :=
+      intMulExecution (normFirst.value : Int) targetSecond.value
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let targetFirst := integerPointDotExecution target basis.first
+    let secondFirstTargetFirst :=
+      intMulExecution secondFirst.value targetFirst.value
+    let secondCoordinateNumerator :=
+      intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+    let thirdSecond := integerPointDotExecution basis.third basis.second
+    let normThirdSecond :=
+      intMulExecution (normFirst.value : Int) thirdSecond.value
+    let thirdFirst := integerPointDotExecution basis.third basis.first
+    let thirdFirstSecondFirst :=
+      intMulExecution thirdFirst.value secondFirst.value
+    let secondReductionNumerator :=
+      intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
+    let scaledSecondReduction :=
+      intMulExecution thirdCoefficient.value secondReductionNumerator.value
+    let secondNumerator :=
+      intSubExecution secondCoordinateNumerator.value scaledSecondReduction.value
+    let firstSecondArea :=
+      integerPointSquaredNormExecution firstSecondCross.value
+    let secondCoefficient :=
+      roundedDivExecution secondNumerator.value (firstSecondArea.value : Int)
+    scaledSecondReduction.value.natAbs ≤ 144 * X * Y ^ 6 ∧
+    secondNumerator.value.natAbs ≤ 156 * X * Y ^ 6 ∧
+    firstSecondArea.value ≤ 12 * Y ^ 4 ∧
+    secondCoefficient.value.natAbs ≤ 312 * X * Y ^ 6 := by
+  intro X Y firstSecondCross thirdNumerator thirdDenominator thirdCoefficient normFirst
+      targetSecond normTargetSecond secondFirst targetFirst secondFirstTargetFirst
+      secondCoordinateNumerator thirdSecond normThirdSecond thirdFirst thirdFirstSecondFirst
+      secondReductionNumerator scaledSecondReduction secondNumerator firstSecondArea
+      secondCoefficient
+  have hY : 1 ≤ Y := by simp [Y]
+  obtain ⟨hcrossCoordinates, _, _, hthirdCoefficient⟩ :=
+    nearestPlaneCrossBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, _, _, _, _, hsecondCoordinateNumerator⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨_, _, _, _, hsecondReductionNumerator⟩ :=
+    nearestPlaneBasisDotBounds basis target basisBound targetBound hbasis htarget
   have hscaledSecondReduction : scaledSecondReduction.value.natAbs ≤
       144 * X * Y ^ 6 := by
     change (thirdCoefficient.value *
@@ -4182,7 +4188,7 @@ private lemma nearestPlaneExecution3_bounds
         Nat.add_le_add hsecondCoordinateNumerator hscaledSecondReduction
       _ ≤ 156 * X * Y ^ 6 := by
         have hpow : Y ^ 3 ≤ Y ^ 6 :=
-          pow_le_pow_right' hY (by norm_num)
+          pow_le_pow_right hY (by norm_num)
         calc
           12 * X * Y ^ 3 + 144 * X * Y ^ 6 ≤
               12 * X * Y ^ 6 + 144 * X * Y ^ 6 :=
@@ -4194,7 +4200,7 @@ private lemma nearestPlaneExecution3_bounds
       calc
         3 * (2 * Y ^ 2) ^ 2 = 12 * Y ^ 4 := by ring
         _ ≤ 12 * Y ^ 4 := Nat.le_refl _
-    simpa [firstSecondArea] using hraw.trans hbound
+    simpa [firstSecondArea, firstSecondCross] using hraw.trans hbound
   have hfirstSecondAreaNe : (firstSecondArea.value : Int) ≠ 0 := by
     have hareaNe : integerPointAreaSquared basis.first basis.second ≠ 0 := by
       intro hzero
@@ -4218,6 +4224,76 @@ private lemma nearestPlaneExecution3_bounds
       _ ≤ 2 * (156 * X * Y ^ 6) :=
         Nat.mul_le_mul_left 2 hsecondNumerator
       _ = 312 * X * Y ^ 6 := by ring
+  exact ⟨hscaledSecondReduction, hsecondNumerator, hfirstSecondArea, hsecondCoefficient⟩
+
+private lemma nearestPlaneFirstBounds
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let X := targetBound + 1
+    let Y := basisBound + 1
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+    let thirdDenominator :=
+      integerPointDotExecution basis.third firstSecondCross.value
+    let thirdCoefficient :=
+      roundedDivExecution thirdNumerator.value thirdDenominator.value
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let normTargetSecond :=
+      intMulExecution (normFirst.value : Int) targetSecond.value
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let targetFirst := integerPointDotExecution target basis.first
+    let secondFirstTargetFirst :=
+      intMulExecution secondFirst.value targetFirst.value
+    let secondCoordinateNumerator :=
+      intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+    let thirdSecond := integerPointDotExecution basis.third basis.second
+    let normThirdSecond :=
+      intMulExecution (normFirst.value : Int) thirdSecond.value
+    let thirdFirst := integerPointDotExecution basis.third basis.first
+    let thirdFirstSecondFirst :=
+      intMulExecution thirdFirst.value secondFirst.value
+    let secondReductionNumerator :=
+      intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
+    let scaledSecondReduction :=
+      intMulExecution thirdCoefficient.value secondReductionNumerator.value
+    let secondNumerator :=
+      intSubExecution secondCoordinateNumerator.value scaledSecondReduction.value
+    let firstSecondArea :=
+      integerPointSquaredNormExecution firstSecondCross.value
+    let secondCoefficient :=
+      roundedDivExecution secondNumerator.value (firstSecondArea.value : Int)
+    let scaledSecondFirst :=
+      intMulExecution secondCoefficient.value secondFirst.value
+    let scaledThirdFirst :=
+      intMulExecution thirdCoefficient.value thirdFirst.value
+    let afterSecond :=
+      intSubExecution targetFirst.value scaledSecondFirst.value
+    let firstNumerator :=
+      intSubExecution afterSecond.value scaledThirdFirst.value
+    let firstCoefficient :=
+      roundedDivExecution firstNumerator.value (normFirst.value : Int)
+    scaledSecondFirst.value.natAbs ≤ 936 * X * Y ^ 8 ∧
+    scaledThirdFirst.value.natAbs ≤ 36 * X * Y ^ 4 ∧
+    afterSecond.value.natAbs ≤ 939 * X * Y ^ 8 ∧
+    firstNumerator.value.natAbs ≤ 975 * X * Y ^ 8 ∧
+    firstCoefficient.value.natAbs ≤ 1950 * X * Y ^ 8 := by
+  intro X Y firstSecondCross thirdNumerator thirdDenominator thirdCoefficient normFirst
+      targetSecond normTargetSecond secondFirst targetFirst secondFirstTargetFirst
+      secondCoordinateNumerator thirdSecond normThirdSecond thirdFirst thirdFirstSecondFirst
+      secondReductionNumerator scaledSecondReduction secondNumerator firstSecondArea
+      secondCoefficient scaledSecondFirst scaledThirdFirst afterSecond firstNumerator
+      firstCoefficient
+  have hY : 1 ≤ Y := by simp [Y]
+  obtain ⟨_, _, _, hthirdCoefficient⟩ :=
+    nearestPlaneCrossBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, _, hsecondFirst, htargetFirst, _, _⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨_, _, hthirdFirst, _, _⟩ :=
+    nearestPlaneBasisDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨_, _, _, hsecondCoefficient⟩ :=
+    nearestPlaneSecondBounds basis target basisBound targetBound hfull hbasis htarget
   have hscaledSecondFirst : scaledSecondFirst.value.natAbs ≤
       936 * X * Y ^ 8 := by
     change (secondCoefficient.value * secondFirst.value).natAbs ≤ _
@@ -4247,7 +4323,7 @@ private lemma nearestPlaneExecution3_bounds
       _ ≤ 939 * X * Y ^ 8 := by
         have hpow : Y ≤ Y ^ 8 := by
           simpa only [pow_one] using
-            (pow_le_pow_right' hY (show 1 ≤ 8 by norm_num))
+            (pow_le_pow_right hY (show 1 ≤ 8 by norm_num))
         calc
           3 * X * Y + 936 * X * Y ^ 8 ≤
               3 * X * Y ^ 8 + 936 * X * Y ^ 8 :=
@@ -4264,7 +4340,7 @@ private lemma nearestPlaneExecution3_bounds
         Nat.add_le_add hafterSecond hscaledThirdFirst
       _ ≤ 975 * X * Y ^ 8 := by
         have hpow : Y ^ 4 ≤ Y ^ 8 :=
-          pow_le_pow_right' hY (by norm_num)
+          pow_le_pow_right hY (by norm_num)
         calc
           939 * X * Y ^ 8 + 36 * X * Y ^ 4 ≤
               939 * X * Y ^ 8 + 36 * X * Y ^ 8 :=
@@ -4290,6 +4366,44 @@ private lemma nearestPlaneExecution3_bounds
       _ ≤ 2 * (975 * X * Y ^ 8) :=
         Nat.mul_le_mul_left 2 hfirstNumerator
       _ = 1950 * X * Y ^ 8 := by ring
+  exact ⟨hscaledSecondFirst, hscaledThirdFirst, hafterSecond, hfirstNumerator, hfirstCoefficient⟩
+
+private lemma nearestPlaneDotEnvelopes
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let X := targetBound + 1
+    let Y := basisBound + 1
+    let envelope := nearestPlaneArithmeticEnvelope3 basisBound targetBound
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let targetFirst := integerPointDotExecution target basis.first
+    let firstSecondArea :=
+      integerPointSquaredNormExecution firstSecondCross.value
+    normFirst.value ≤ envelope ∧
+    targetSecond.value.natAbs ≤ envelope ∧
+    targetFirst.value.natAbs ≤ envelope ∧
+    firstSecondArea.value ≤ envelope ∧
+    3 * Y ^ 2 ≤ envelope ∧
+    3 * X * Y ≤ envelope ∧
+    2 * Y ^ 2 + 1 ≤ 3 * Y ^ 2 := by
+  intro X Y envelope firstSecondCross normFirst targetSecond targetFirst firstSecondArea
+  have hY : 1 ≤ Y := by simp [Y]
+  have hmonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * X * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  have hbasisMonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneBasisMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  obtain ⟨hnormFirst, htargetSecond, _, _, htargetFirst, _, _⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨_, _, hfirstSecondArea, _⟩ :=
+    nearestPlaneSecondBounds basis target basisBound targetBound hfull hbasis htarget
   have hnormFirstEnvelope : normFirst.value ≤ envelope :=
     hnormFirst.trans (by
       simpa only [one_mul, pow_one] using
@@ -4322,7 +4436,71 @@ private lemma nearestPlaneExecution3_bounds
       2 * Y ^ 2 + 1 ≤ 2 * Y ^ 2 + Y ^ 2 :=
         Nat.add_le_add_left hYTwo _
       _ = 3 * Y ^ 2 := by ring
+  exact ⟨hnormFirstEnvelope, htargetSecondEnvelope, htargetFirstEnvelope,
+      hfirstSecondAreaEnvelope, hthreeYSquaredEnvelope, hthreeXYEnvelope, hcrossCoordinateSucc⟩
 
+private lemma nearestPlaneCrossAndTargetEvents
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let envelope := nearestPlaneArithmeticEnvelope3 basisBound targetBound
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+    let thirdDenominator :=
+      integerPointDotExecution basis.third firstSecondCross.value
+    let thirdCoefficient :=
+      roundedDivExecution thirdNumerator.value thirdDenominator.value
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let normTargetSecond :=
+      intMulExecution (normFirst.value : Int) targetSecond.value
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let targetFirst := integerPointDotExecution target basis.first
+    let secondFirstTargetFirst :=
+      intMulExecution secondFirst.value targetFirst.value
+    let secondCoordinateNumerator :=
+      intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+    (∀ event ∈ firstSecondCross.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ thirdNumerator.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ thirdDenominator.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ thirdCoefficient.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ normFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ targetSecond.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ normTargetSecond.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ secondFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ targetFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ secondFirstTargetFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ secondCoordinateNumerator.events, event.OperandsLe envelope) := by
+  intro envelope firstSecondCross thirdNumerator thirdDenominator thirdCoefficient normFirst
+      targetSecond normTargetSecond secondFirst targetFirst secondFirstTargetFirst
+      secondCoordinateNumerator
+  let X := targetBound + 1
+  let Y := basisBound + 1
+  have hmonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * X * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  have hbasisMonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneBasisMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  have hbfirst :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hbasis.1
+  have hbsecond :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hbasis.2.1
+  have hbthird :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hbasis.2.2
+  have htargetCoordinates :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le target htarget
+  obtain ⟨hcrossCoordinates, hthirdNumerator, hthirdDenominator, _⟩ :=
+    nearestPlaneCrossBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, hnormTargetSecond, hsecondFirst, _, hsecondFirstTargetFirst, _⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨hnormFirstEnvelope, htargetSecondEnvelope, htargetFirstEnvelope, _,
+      hthreeYSquaredEnvelope, hthreeXYEnvelope, hcrossCoordinateSucc⟩ :=
+    nearestPlaneDotEnvelopes basis target basisBound targetBound hfull hbasis htarget
   have hcrossEvents : ∀ event ∈ firstSecondCross.events,
       event.OperandsLe envelope := by
     have hraw := integerPointCrossExecution_events_operandsLe hbfirst hbsecond
@@ -4373,7 +4551,7 @@ private lemma nearestPlaneExecution3_bounds
   have hnormTargetSecondEvents : ∀ event ∈ normTargetSecond.events,
       event.OperandsLe envelope := by
     exact intMulExecution_events_operandsLe
-      (by simpa using hnormFirstEnvelope)
+      (by simpa [normFirst, envelope] using hnormFirstEnvelope)
       htargetSecondEnvelope
   have hsecondFirstEvents : ∀ event ∈ secondFirst.events,
       event.OperandsLe envelope := by
@@ -4399,6 +4577,91 @@ private lemma nearestPlaneExecution3_bounds
       (hnormTargetSecond.trans (hmonomial (by norm_num) (by norm_num)))
       (hsecondFirstTargetFirst.trans
         (hmonomial (by norm_num) (by norm_num)))
+  exact ⟨hcrossEvents, hthirdNumeratorEvents, hthirdDenominatorEvents, hthirdCoefficientEvents,
+      hnormFirstEvents, htargetSecondEvents, hnormTargetSecondEvents, hsecondFirstEvents,
+      htargetFirstEvents, hsecondFirstTargetFirstEvents, hsecondCoordinateNumeratorEvents⟩
+
+private lemma nearestPlaneBasisAndScaleEvents
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let envelope := nearestPlaneArithmeticEnvelope3 basisBound targetBound
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+    let thirdDenominator :=
+      integerPointDotExecution basis.third firstSecondCross.value
+    let thirdCoefficient :=
+      roundedDivExecution thirdNumerator.value thirdDenominator.value
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let normTargetSecond :=
+      intMulExecution (normFirst.value : Int) targetSecond.value
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let targetFirst := integerPointDotExecution target basis.first
+    let secondFirstTargetFirst :=
+      intMulExecution secondFirst.value targetFirst.value
+    let secondCoordinateNumerator :=
+      intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+    let thirdSecond := integerPointDotExecution basis.third basis.second
+    let normThirdSecond :=
+      intMulExecution (normFirst.value : Int) thirdSecond.value
+    let thirdFirst := integerPointDotExecution basis.third basis.first
+    let thirdFirstSecondFirst :=
+      intMulExecution thirdFirst.value secondFirst.value
+    let secondReductionNumerator :=
+      intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
+    let scaledSecondReduction :=
+      intMulExecution thirdCoefficient.value secondReductionNumerator.value
+    let secondNumerator :=
+      intSubExecution secondCoordinateNumerator.value scaledSecondReduction.value
+    let firstSecondArea :=
+      integerPointSquaredNormExecution firstSecondCross.value
+    let secondCoefficient :=
+      roundedDivExecution secondNumerator.value (firstSecondArea.value : Int)
+    (∀ event ∈ thirdSecond.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ normThirdSecond.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ thirdFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ thirdFirstSecondFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ secondReductionNumerator.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ scaledSecondReduction.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ secondNumerator.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ firstSecondArea.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ secondCoefficient.events, event.OperandsLe envelope) := by
+  intro envelope firstSecondCross thirdNumerator thirdDenominator thirdCoefficient normFirst
+      targetSecond normTargetSecond secondFirst targetFirst secondFirstTargetFirst
+      secondCoordinateNumerator thirdSecond normThirdSecond thirdFirst thirdFirstSecondFirst
+      secondReductionNumerator scaledSecondReduction secondNumerator firstSecondArea
+      secondCoefficient
+  let X := targetBound + 1
+  let Y := basisBound + 1
+  have hmonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * X * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  have hbasisMonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneBasisMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  have hbfirst :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.first hbasis.1
+  have hbsecond :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.second hbasis.2.1
+  have hbthird :=
+    IntegerPoint3.coordinatesLe_of_squaredNorm_le basis.third hbasis.2.2
+  obtain ⟨hcrossCoordinates, _, _, hthirdCoefficient⟩ :=
+    nearestPlaneCrossBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, _, hsecondFirst, _, _, hsecondCoordinateNumerator⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨hthirdSecond, hnormThirdSecond, hthirdFirst, hthirdFirstSecondFirst,
+      hsecondReductionNumerator⟩ :=
+    nearestPlaneBasisDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨hscaledSecondReduction, hsecondNumerator, _, _⟩ :=
+    nearestPlaneSecondBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨hnormFirstEnvelope, _, _, hfirstSecondAreaEnvelope, hthreeYSquaredEnvelope, _,
+      hcrossCoordinateSucc⟩ :=
+    nearestPlaneDotEnvelopes basis target basisBound targetBound hfull hbasis htarget
   have hthirdSecondEvents : ∀ event ∈ thirdSecond.events,
       event.OperandsLe envelope := by
     have hraw := integerPointDotExecution_events_operandsLe hbthird hbsecond
@@ -4407,7 +4670,7 @@ private lemma nearestPlaneExecution3_bounds
   have hnormThirdSecondEvents : ∀ event ∈ normThirdSecond.events,
       event.OperandsLe envelope := by
     exact intMulExecution_events_operandsLe
-      (by simpa using hnormFirstEnvelope)
+      (by simpa [normFirst, envelope] using hnormFirstEnvelope)
       (hthirdSecond.trans hthreeYSquaredEnvelope)
   have hthirdFirstEvents : ∀ event ∈ thirdFirst.events,
       event.OperandsLe envelope := by
@@ -4457,7 +4720,89 @@ private lemma nearestPlaneExecution3_bounds
       event.OperandsLe envelope := by
     exact roundedDivExecution_events_operandsLe
       (hsecondNumerator.trans (hmonomial (by norm_num) (by norm_num)))
-      (by simpa using hfirstSecondAreaEnvelope)
+      (by simpa [firstSecondArea, firstSecondCross, envelope] using hfirstSecondAreaEnvelope)
+  exact ⟨hthirdSecondEvents, hnormThirdSecondEvents, hthirdFirstEvents,
+      hthirdFirstSecondFirstEvents, hsecondReductionNumeratorEvents,
+      hscaledSecondReductionEvents, hsecondNumeratorEvents, hfirstSecondAreaEvents,
+      hsecondCoefficientEvents⟩
+
+private lemma nearestPlaneFinalEvents
+    (basis : IntegerBasis3) (target : IntegerPoint3) (basisBound : Nat) (targetBound : Nat)
+      (hfull : basis.FullRank) (hbasis : basis.SquaredNormsLe basisBound)
+      (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    let envelope := nearestPlaneArithmeticEnvelope3 basisBound targetBound
+    let firstSecondCross := integerPointCrossExecution basis.first basis.second
+    let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+    let thirdDenominator :=
+      integerPointDotExecution basis.third firstSecondCross.value
+    let thirdCoefficient :=
+      roundedDivExecution thirdNumerator.value thirdDenominator.value
+    let normFirst := integerPointSquaredNormExecution basis.first
+    let targetSecond := integerPointDotExecution target basis.second
+    let normTargetSecond :=
+      intMulExecution (normFirst.value : Int) targetSecond.value
+    let secondFirst := integerPointDotExecution basis.second basis.first
+    let targetFirst := integerPointDotExecution target basis.first
+    let secondFirstTargetFirst :=
+      intMulExecution secondFirst.value targetFirst.value
+    let secondCoordinateNumerator :=
+      intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+    let thirdSecond := integerPointDotExecution basis.third basis.second
+    let normThirdSecond :=
+      intMulExecution (normFirst.value : Int) thirdSecond.value
+    let thirdFirst := integerPointDotExecution basis.third basis.first
+    let thirdFirstSecondFirst :=
+      intMulExecution thirdFirst.value secondFirst.value
+    let secondReductionNumerator :=
+      intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
+    let scaledSecondReduction :=
+      intMulExecution thirdCoefficient.value secondReductionNumerator.value
+    let secondNumerator :=
+      intSubExecution secondCoordinateNumerator.value scaledSecondReduction.value
+    let firstSecondArea :=
+      integerPointSquaredNormExecution firstSecondCross.value
+    let secondCoefficient :=
+      roundedDivExecution secondNumerator.value (firstSecondArea.value : Int)
+    let scaledSecondFirst :=
+      intMulExecution secondCoefficient.value secondFirst.value
+    let scaledThirdFirst :=
+      intMulExecution thirdCoefficient.value thirdFirst.value
+    let afterSecond :=
+      intSubExecution targetFirst.value scaledSecondFirst.value
+    let firstNumerator :=
+      intSubExecution afterSecond.value scaledThirdFirst.value
+    let firstCoefficient :=
+      roundedDivExecution firstNumerator.value (normFirst.value : Int)
+    (∀ event ∈ scaledSecondFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ scaledThirdFirst.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ afterSecond.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ firstNumerator.events, event.OperandsLe envelope) ∧
+    (∀ event ∈ firstCoefficient.events, event.OperandsLe envelope) := by
+  intro envelope firstSecondCross thirdNumerator thirdDenominator thirdCoefficient normFirst
+      targetSecond normTargetSecond secondFirst targetFirst secondFirstTargetFirst
+      secondCoordinateNumerator thirdSecond normThirdSecond thirdFirst thirdFirstSecondFirst
+      secondReductionNumerator scaledSecondReduction secondNumerator firstSecondArea
+      secondCoefficient scaledSecondFirst scaledThirdFirst afterSecond firstNumerator
+      firstCoefficient
+  let X := targetBound + 1
+  let Y := basisBound + 1
+  have hmonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * X * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  obtain ⟨_, _, _, hthirdCoefficient⟩ :=
+    nearestPlaneCrossBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, _, hsecondFirst, _, _, _⟩ :=
+    nearestPlaneTargetDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨_, _, hthirdFirst, _, _⟩ :=
+    nearestPlaneBasisDotBounds basis target basisBound targetBound hbasis htarget
+  obtain ⟨_, _, _, hsecondCoefficient⟩ :=
+    nearestPlaneSecondBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨hscaledSecondFirst, hscaledThirdFirst, hafterSecond, hfirstNumerator, _⟩ :=
+    nearestPlaneFirstBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨hnormFirstEnvelope, _, htargetFirstEnvelope, _, hthreeYSquaredEnvelope, _, _⟩ :=
+    nearestPlaneDotEnvelopes basis target basisBound targetBound hfull hbasis htarget
   have hscaledSecondFirstEvents : ∀ event ∈ scaledSecondFirst.events,
       event.OperandsLe envelope :=
     intMulExecution_events_operandsLe
@@ -4484,8 +4829,91 @@ private lemma nearestPlaneExecution3_bounds
       event.OperandsLe envelope := by
     exact roundedDivExecution_events_operandsLe
       (hfirstNumerator.trans (hmonomial (by norm_num) (by norm_num)))
-      (by simpa using hnormFirstEnvelope)
+      (by simpa [normFirst, envelope] using hnormFirstEnvelope)
+  exact ⟨hscaledSecondFirstEvents, hscaledThirdFirstEvents, hafterSecondEvents,
+      hfirstNumeratorEvents, hfirstCoefficientEvents⟩
 
+private lemma nearestPlaneExecution3_bounds
+    (basis : IntegerBasis3) (target : IntegerPoint3)
+    (basisBound targetBound : Nat)
+    (hfull : basis.FullRank)
+    (hbasis : basis.SquaredNormsLe basisBound)
+    (htarget : integerPointSquaredNorm target ≤ targetBound) :
+    (∀ event ∈ (nearestPlaneExecution3 basis target).events,
+      event.OperandsLe
+        (nearestPlaneArithmeticEnvelope3 basisBound targetBound)) ∧
+    (nearestPlaneExecution3 basis target).value.CoordinatesLe
+      (nearestPlaneArithmeticEnvelope3 basisBound targetBound) := by
+  let X := targetBound + 1
+  let Y := basisBound + 1
+  let envelope := nearestPlaneArithmeticEnvelope3 basisBound targetBound
+  have hmonomial {coefficient exponent : Nat}
+      (hcoefficient : coefficient ≤ 4096) (hexponent : exponent ≤ 8) :
+      coefficient * X * Y ^ exponent ≤ envelope := by
+    exact nearestPlaneMonomial_le basisBound targetBound
+      hcoefficient hexponent
+  let firstSecondCross := integerPointCrossExecution basis.first basis.second
+  let thirdNumerator := integerPointDotExecution target firstSecondCross.value
+  let thirdDenominator :=
+    integerPointDotExecution basis.third firstSecondCross.value
+  let thirdCoefficient :=
+    roundedDivExecution thirdNumerator.value thirdDenominator.value
+  let normFirst := integerPointSquaredNormExecution basis.first
+  let targetSecond := integerPointDotExecution target basis.second
+  let normTargetSecond :=
+    intMulExecution (normFirst.value : Int) targetSecond.value
+  let secondFirst := integerPointDotExecution basis.second basis.first
+  let targetFirst := integerPointDotExecution target basis.first
+  let secondFirstTargetFirst :=
+    intMulExecution secondFirst.value targetFirst.value
+  let secondCoordinateNumerator :=
+    intSubExecution normTargetSecond.value secondFirstTargetFirst.value
+  let thirdSecond := integerPointDotExecution basis.third basis.second
+  let normThirdSecond :=
+    intMulExecution (normFirst.value : Int) thirdSecond.value
+  let thirdFirst := integerPointDotExecution basis.third basis.first
+  let thirdFirstSecondFirst :=
+    intMulExecution thirdFirst.value secondFirst.value
+  let secondReductionNumerator :=
+    intSubExecution normThirdSecond.value thirdFirstSecondFirst.value
+  let scaledSecondReduction :=
+    intMulExecution thirdCoefficient.value secondReductionNumerator.value
+  let secondNumerator :=
+    intSubExecution secondCoordinateNumerator.value scaledSecondReduction.value
+  let firstSecondArea :=
+    integerPointSquaredNormExecution firstSecondCross.value
+  let secondCoefficient :=
+    roundedDivExecution secondNumerator.value (firstSecondArea.value : Int)
+  let scaledSecondFirst :=
+    intMulExecution secondCoefficient.value secondFirst.value
+  let scaledThirdFirst :=
+    intMulExecution thirdCoefficient.value thirdFirst.value
+  let afterSecond :=
+    intSubExecution targetFirst.value scaledSecondFirst.value
+  let firstNumerator :=
+    intSubExecution afterSecond.value scaledThirdFirst.value
+  let firstCoefficient :=
+    roundedDivExecution firstNumerator.value (normFirst.value : Int)
+
+  obtain ⟨_, _, _, hthirdCoefficient⟩ :=
+    nearestPlaneCrossBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, _, hsecondCoefficient⟩ :=
+    nearestPlaneSecondBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨_, _, _, _, hfirstCoefficient⟩ :=
+    nearestPlaneFirstBounds basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨hcrossEvents, hthirdNumeratorEvents, hthirdDenominatorEvents,
+      hthirdCoefficientEvents, hnormFirstEvents, htargetSecondEvents, hnormTargetSecondEvents,
+      hsecondFirstEvents, htargetFirstEvents, hsecondFirstTargetFirstEvents,
+      hsecondCoordinateNumeratorEvents⟩ :=
+    nearestPlaneCrossAndTargetEvents basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨hthirdSecondEvents, hnormThirdSecondEvents, hthirdFirstEvents,
+      hthirdFirstSecondFirstEvents, hsecondReductionNumeratorEvents,
+      hscaledSecondReductionEvents, hsecondNumeratorEvents, hfirstSecondAreaEvents,
+      hsecondCoefficientEvents⟩ :=
+    nearestPlaneBasisAndScaleEvents basis target basisBound targetBound hfull hbasis htarget
+  obtain ⟨hscaledSecondFirstEvents, hscaledThirdFirstEvents, hafterSecondEvents,
+      hfirstNumeratorEvents, hfirstCoefficientEvents⟩ :=
+    nearestPlaneFinalEvents basis target basisBound targetBound hfull hbasis htarget
   have hall01 := arithmeticEventsOperandsLe_append
     hcrossEvents hthirdNumeratorEvents
   have hall02 := arithmeticEventsOperandsLe_append
@@ -5553,11 +5981,11 @@ lemma IntegerBasis3.nearestPlaneFirstOffset_abs_lt
   have hsecondOffsetNat : secondOffsetInt.natAbs ≤ 34 := by
     refine intNatAbs_le_of_ratAbs_lt_succ secondOffsetInt 34 ?_
     convert hsecondOffset using 1
-    all_goals norm_num [secondOffset]
+    norm_num [secondOffset]
   have hthirdOffsetNat : thirdOffsetInt.natAbs ≤ 34 := by
     refine intNatAbs_le_of_ratAbs_lt_succ thirdOffsetInt 34 ?_
     convert hthirdOffset using 1
-    all_goals norm_num [thirdOffset]
+    norm_num [thirdOffset]
   have hsecondOffsetLe : |secondOffset| ≤ (34 : Rat) := by
     have hcast : (secondOffsetInt.natAbs : Rat) =
         |(secondOffsetInt : Rat)| := by
@@ -5801,15 +6229,15 @@ lemma IntegerBasis3.coefficientOffset_mem_nearestPlaneBox_of_abs_lt
   have hfirstNat : firstOffset.natAbs ≤ 42 := by
     refine intNatAbs_le_of_ratAbs_lt_succ firstOffset 42 ?_
     convert hfirst using 1
-    all_goals norm_num [firstOffset]
+    norm_num [firstOffset]
   have hsecondNat : secondOffset.natAbs ≤ 34 := by
     refine intNatAbs_le_of_ratAbs_lt_succ secondOffset 34 ?_
     convert hsecond using 1
-    all_goals norm_num [secondOffset]
+    norm_num [secondOffset]
   have hthirdNat : thirdOffset.natAbs ≤ 34 := by
     refine intNatAbs_le_of_ratAbs_lt_succ thirdOffset 34 ?_
     convert hthird using 1
-    all_goals norm_num [thirdOffset]
+    norm_num [thirdOffset]
   have coordinateBounds (value : Int) (radius : Nat)
       (hvalue : value.natAbs ≤ radius) :
       -(radius : Int) ≤ value ∧ value ≤ (radius : Int) := by

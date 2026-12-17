@@ -7,9 +7,8 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Analysis
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Analysis
 import all QuantumAlg.Primitives.MAU.Multiplication.VBECircuit
-import all QuantumAlg.Util.Order.Finding
 
 /-!
 # Order-finding to factoring mathematics

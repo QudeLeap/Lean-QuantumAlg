@@ -11,7 +11,6 @@ public import QuantumAlg.Components.Pauli.String
 import all QuantumAlg.Components.Pauli.String
 import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Data.Nat.Dist
-import Mathlib.Tactic
 
 /-!
 # Jordan–Wigner Pauli strings

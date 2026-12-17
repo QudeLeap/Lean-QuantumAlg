@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.MeasurementCount
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Resources.Retry.Work.QueryFloor
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Tally
 
 /-! # Measurements on each actual three-round P-256 scoped path -/
 

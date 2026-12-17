@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution.Moments
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Admission
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Source.Recovery
-import all QuantumAlg.Util.PMF.FiniteWeights
-import all QuantumAlg.Core.Execution.Borrowed.First
 
 /-!
 # The original chronological first-success law of the actual retry range

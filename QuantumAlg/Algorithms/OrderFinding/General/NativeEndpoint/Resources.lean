@@ -11,10 +11,8 @@ public import QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Core.Base.Accounting.Space
 
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Resources
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Depth
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete native general order-finding event and depth limits

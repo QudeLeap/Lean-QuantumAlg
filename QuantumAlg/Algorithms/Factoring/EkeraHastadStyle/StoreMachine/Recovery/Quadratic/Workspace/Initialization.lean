@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Util.RSA.ShortLog.Widths
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Workspace.Views
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
 
 /-!
 # Persistent quadratic-scratch initialization

@@ -11,13 +11,10 @@ import all QuantumAlg.Components.Encoded.BitGates.Hadamard
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Branch
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
 import all QuantumAlg.Components.Encoded.BitGates.PauliZ
-import all QuantumAlg.Components.QuditShift.Qubit
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Circuit.Switch.Size
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
-import Lean.Elab.Tactic.Omega
 
 /-! # Static size of the existing placed measured arithmetic word -/
 

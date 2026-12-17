@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Multiply
 import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-!
 # Lexical placement of full-product modular multiplication

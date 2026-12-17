@@ -18,8 +18,6 @@ namespace QuantumAlg.QubitTwoDesign.PauliNormalizer.X
 open Matrix
 open scoped ComplexOrder Kronecker Quaternion QuadraticAlgebra
 
-set_option maxHeartbeats 8000000 in
--- Exhaustive Pauli-X conjugation over the sixteen half-coordinate codes needs this local budget.
 lemma half (negative : Fin 4 → Bool) :
     qubitClifford (.half negative) * pauliX * (qubitClifford (.half negative))ᴴ ∈
       signedRawPauliSet := by

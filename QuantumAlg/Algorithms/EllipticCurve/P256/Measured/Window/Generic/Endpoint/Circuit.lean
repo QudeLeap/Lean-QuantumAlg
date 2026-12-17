@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Borrowed.NoQuantum
-import all QuantumAlg.Components.Classical.EllipticCurve.Input.Context
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output
 
 /-! # The fixed three-attempt endpoint reads the original borrowed capacity record -/
 

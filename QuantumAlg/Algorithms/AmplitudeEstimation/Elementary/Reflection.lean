@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Layout
 import all QuantumAlg.Components.Oracle.ZeroReflection.Small.PhaseProgram
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Program
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Resources
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 
 /-!
 # The actual minimal-work controlled reflection in amplitude estimation
@@ -26,8 +25,8 @@ namespace QuantumAlg.AmplitudeEstimation.Elementary
 noncomputable section
 
 private abbrev physical (width : Nat) : QubitLayout width where
-  physical_idx := Fin.val
-  physical_idx_injective := Fin.val_injective
+  physicalIdx := Fin.val
+  physicalIdxInjective := Fin.val_injective
 
 /-- The selected source reflection uses the original phase control and existing work position. -/
 def reflection (oracles : OracleModel) {t : Nat} : (n : Nat) → Fin t →

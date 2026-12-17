@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Encoded.BasisMap.Contract
 import all QuantumAlg.Primitives.EllipticCurve.CleanComposition
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Basic
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Controlled
-import all QuantumAlg.Util.EllipticCurve
 
 /-!
 # Scalar-multiplication schedule certificates
@@ -565,7 +564,7 @@ def stepInput (run : Run E schedule) (i : Fin schedule.length) :
   ⟨run.accumulators (currentIndex i), run.genericDomain i⟩
 
 @[simp] lemma stepInput_val (run : Run E schedule) (i : Fin schedule.length) :
-    (run.stepInput i).1 = run.accumulators (currentIndex i) :=
+    (run.stepInput i).val = run.accumulators (currentIndex i) :=
   rfl
 
 @[simp] lemma stepInput_property (run : Run E schedule) (i : Fin schedule.length) :
@@ -596,7 +595,7 @@ def controlledStepData (run : Run E schedule) (i : Fin schedule.length) :
 lower-level controlled point-addition input. -/
 lemma genericDomain_supplies_step
     (run : Run E schedule) (i : Fin schedule.length) :
-    (run.controlledStepData i).input.1.x ≠ (schedule.addend i).x :=
+    (run.controlledStepData i).input.val.x ≠ (schedule.addend i).x :=
   run.genericDomain i
 
 /-- Complete controlled-ECADD endpoint trace induced by a certified schedule
@@ -743,8 +742,8 @@ lemma controlledStepCleanMap_apply_certified_one
       (StepData.ofControlled i
         ({ input := run.stepInput i
            control := true
-           targetX := genericAddX E (run.stepInput i).1 (schedule.addend i)
-           targetY := genericAddY E (run.stepInput i).1 (schedule.addend i)
+           targetX := genericAddX E (run.stepInput i).val (schedule.addend i)
+           targetY := genericAddY E (run.stepInput i).val (schedule.addend i)
            flag := false } : ControlledPointAddition.Data E (schedule.addend i)), w) := by
   rw [controlledStepCleanMap_apply_certified]
   dsimp [controlledStepData]
@@ -781,7 +780,7 @@ controlled ECADD endpoint, and inactive steps use the run certificate to keep
 the accumulator fixed. -/
 lemma updatedTraceData_accumulator_contract
     (run : Run E schedule) (i : Fin schedule.length) :
-    (run.updatedTraceData i).input.1 =
+    (run.updatedTraceData i).input.val =
         run.accumulators (currentIndex i) ∧
       (run.updatedTraceData i).control = run.controls i ∧
       (run.updatedTraceData i).flag = false ∧
@@ -831,7 +830,7 @@ lemma controlledTraceCleanComposition_accumulator_contract
     let out :=
       ((controlledTraceCleanComposition E schedule Work).perm
         (run.controlledTraceData, w)).1 i
-    out.input.1 = run.accumulators (currentIndex i) ∧
+    out.input.val = run.accumulators (currentIndex i) ∧
       out.control = run.controls i ∧
       out.flag = false ∧
       (run.controls i = false ->

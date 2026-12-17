@@ -11,10 +11,6 @@ public import QuantumAlg.Core.Execution.State.Promise
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Density
 import all QuantumAlg.Primitives.ZReset.Bank.Local
-import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.State.Preservation
-import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Actual reused-bank density at arbitrary probability mass

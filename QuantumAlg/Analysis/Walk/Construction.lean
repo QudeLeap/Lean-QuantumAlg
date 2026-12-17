@@ -277,8 +277,8 @@ lemma edgeBasis_coe (P : Matrix.SymmetricStochastic (Fin (2 ^ n))) (x : Fin (2 ^
         (walkState P x : HilbertVector (Qubits n)) := (rfl)
 
 public lemma inner_ket_ket (x y : Fin (2 ^ n)) :
-    inner ℂ (NormalizedVector.ket x : NormalizedVector (Qubits n)).1
-      (NormalizedVector.ket y : NormalizedVector (Qubits n)).1 =
+    inner ℂ (NormalizedVector.ket x : NormalizedVector (Qubits n)).vec
+      (NormalizedVector.ket y : NormalizedVector (Qubits n)).vec =
         if x = y then (1 : ℂ) else 0 := by
   simp [NormalizedVector.ket_apply, PiLp.inner_apply]
 /-- `‖|x⟩|p_x⟩‖ = 1`. -/
@@ -505,7 +505,7 @@ Finset.univ) :
     rw [h_card_S_nat]
     simpa using (Nat.cast_sub (R := ℝ) hM_le)
   have hS_nonempty : S.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h_empty
     have h_subset : (Finset.univ : Finset (Fin (2 ^ n))) ⊆ M := by
       intro x _
@@ -608,7 +608,7 @@ public lemma uniformEdgeState_inner_badState (P : Matrix.SymmetricStochastic (Fi
     norm_num
   have hN_pos : 0 < ((2 : ℝ) ^ n) := by positivity
   have hS_nonempty : S.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h_empty
     have h_subset : (Finset.univ : Finset (Fin (2 ^ n))) ⊆ M := by
       intro x _

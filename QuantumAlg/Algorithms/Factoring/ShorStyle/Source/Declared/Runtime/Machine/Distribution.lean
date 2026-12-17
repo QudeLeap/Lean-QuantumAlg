@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite.Output
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Observation
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Weights.Probability
-import all QuantumAlg.Core.Execution.Reference.Probability
 
 /-!
 # The genuine initialized Shor machine has the original chronological output law

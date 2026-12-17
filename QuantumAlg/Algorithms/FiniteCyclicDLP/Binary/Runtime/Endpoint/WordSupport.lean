@@ -10,17 +10,10 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Accounting.Opera
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.NativePaths.Prefix
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.OperationSupport
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Operations
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induction
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Operations
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.WireEvents
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.WordWork
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.WordSupport
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Pool
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Pool.Attempts
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Pool.Checks
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Operations
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
 
 /-! # Complete paid runtime word-coordinate allowance -/
 

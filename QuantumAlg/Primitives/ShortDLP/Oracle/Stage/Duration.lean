@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
-import all QuantumAlg.Components.Gates.Hadamard.Layer
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Depth
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-! # Literal durations for the original parallel preparation and readout -/
 

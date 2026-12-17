@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.Gate.Unitary
 public import QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.State.Normalized
 import all QuantumAlg.Core.Base.Tensor.Basic
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Components.Kets

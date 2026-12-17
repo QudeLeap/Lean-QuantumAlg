@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Word
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 
 /-!
 # Actual relative imaginary phase on the outer selector

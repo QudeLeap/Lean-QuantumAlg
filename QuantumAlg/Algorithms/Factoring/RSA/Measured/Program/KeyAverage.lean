@@ -15,24 +15,19 @@ QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finit
 public import QuantumAlg.Core.Base.Model
 public import QuantumAlg.Core.Execution.Input.Oracle
 public import QuantumAlg.Util.PMF
+public import QuantumAlg.Algorithms.Factoring.RSA.Configuration
 public import QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage.Facts
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage.Facts
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Success
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Sampled
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Calibration
 import
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Selection.Probability
-import all QuantumAlg.Util.RSA.KeyGeneration
-import all QuantumAlg.Util.RSA.GeneratorOrder
 import all QuantumAlg.Util.PMF
-import QuantumAlg.Core.Base.Classical.Oracle
 
 /-!
 # Original ordered-key success of the actual measured constant-workspace RSA parent
@@ -53,7 +48,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program.KeyAverage
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable {environment :
   (ExecutionModel.quantum AlgorithmGate.model .empty BitWord.model).Environment}
@@ -216,9 +211,10 @@ private lemma rsaMeasuredKeyAverage_successMass_ge_goodKeyMass
   let key : GoodKeyModel pair.modulus :=
     ⟨bitWidth, pair, rfl, effective, Nat.lt_of_not_ge pairGood⟩
   exact tsub_le_tsub_left
-    (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le_of_count_ge key
-      (by have original := configuration.originalMembers;
-          unfold membersPerBatch; omega)) count) (1 : ENNReal)
+    (pow_le_pow_left (NativeBatchSuccess.sampled_none_le_of_count_ge key
+      (by have original : 14 ≤ Configuration.additionalMembers := configuration.originalMembers
+          unfold membersPerBatch
+          omega)) count) (1 : ENNReal)
 
 /-- A bound on each original good key's actual configured batch failure
 is lifted through the original ordered-key law without resampling the key. -/
@@ -252,7 +248,7 @@ lemma rsaMeasuredKeyAverage_success_ge_rounds_of_batchBound
           successEvent
   rw [rsaMeasuredKeyAverage_branch_successProbability]
   exact tsub_le_tsub_left
-    (pow_le_pow_left' (bounded pair (Nat.lt_of_not_ge pairGood)) count) (1 : ENNReal)
+    (pow_le_pow_left (bounded pair (Nat.lt_of_not_ge pairGood)) count) (1 : ENNReal)
 
 /-- All original keys are admitted; their exception is charged once outside finite retry. -/
 lemma rsaMeasuredKeyAverage_success_ge_rounds

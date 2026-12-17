@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Construction
-import all QuantumAlg.Core.Execution.Classical.Composition
-import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!

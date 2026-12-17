@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Resources
 public import QuantumAlg.Util.Nat.ChooseTwo
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Resources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ZReset.Resources
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
 
 /-!
 # Width formulas for actual sequential binary DLP sampling

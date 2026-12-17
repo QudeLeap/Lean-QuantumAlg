@@ -21,7 +21,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured
@@ -38,13 +38,13 @@ lemma rsaMeasuredParent_members_seeded_any (input : Input N) (count : Nat) (batc
   let first : Fin membersPerBatch := ⟨0, by unfold membersPerBatch; omega⟩
   exact BasisSeeded.seq (environment := environment)
     (member base noQuantum N input count batch first)
-    (Circuit.forRange (configuration.additionalMembers + 1)
+    (Circuit.forRange (Configuration.additionalMembers + 1)
       fun index => member base noQuantum N input count batch index.succ)
     (memberSeed base noQuantum N count) state
     (measuredForRange_seeded (Recycling.ClassicalFrame.context base N count)
       (Recycling.ClassicalFrame.frameNoQuantum base noQuantum N count)
       (shortLogBits N) (tradeoffBits N) (arithmeticBits N)
-      (configuration.additionalMembers + 1)
+      (Configuration.additionalMembers + 1)
       (fun index => member base noQuantum N input count batch index.succ) environment
       (memberSeed base noQuantum N count)
       (fun index _ _ _ actual => rsaMeasuredParent_member_seeded base noQuantum N input count batch

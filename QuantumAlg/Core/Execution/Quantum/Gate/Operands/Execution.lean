@@ -13,8 +13,6 @@ import all QuantumAlg.Core.Execution.Quantum.Gate.Operands
 import all QuantumAlg.Core.Execution.State
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Complete records of a native gate selected by actual stored operands

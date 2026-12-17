@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Power.Setup.Correctness
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Borrowed.Agreement
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # Shared recovery inputs computed from the actual borrowed modulus -/
 

@@ -137,7 +137,7 @@ public def soGens (n : ℕ) : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) :=
 /-- The candidate Hermitian orthonormal basis of `so(2ⁿ)`: the normalized odd-`#Y` Pauli strings. -/
 noncomputable def soB (n : ℕ) (i : Fin (soDim n)) :
     Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=
-  rtNinv n • pauliMat (soEquiv n i).1
+  rtNinv n • pauliMat (soEquiv n i).val
 
 lemma soB_isHermitian (n : ℕ) (i : Fin (soDim n)) : (soB n i)ᴴ = soB n i := by
   rw [soB, conjTranspose_smul, rtNinv_conj, pauliMat_isHermitian]
@@ -174,7 +174,7 @@ lemma soB_span_finrank (n : ℕ) :
 /-- Each odd-`#Y` basis element is skew-symmetric. -/
 lemma soB_skew (n : ℕ) (i : Fin (soDim n)) : (soB n i)ᵀ = -(soB n i) := by
   simp only [soB, Matrix.transpose_smul, pauliMat_transpose, prod_ySign_eq,
-    Odd.neg_one_pow (soEquiv n i).2, neg_one_smul, smul_neg]
+    Odd.neg_one_pow (soEquiv n i).property, neg_one_smul, smul_neg]
 
 /-- **Every skew-symmetric matrix is a span of odd-`#Y` Pauli strings.** Expanding `A` in the full
 Pauli basis, the transpose parity forces the even-`#Y` (symmetric) coordinates to vanish. -/
@@ -238,10 +238,10 @@ lemma soB_span_dla (n : ℕ) :
     rintro _ ⟨i, rfl⟩
     rw [SetLike.mem_coe, soB]
     refine Submodule.smul_mem _ _ ?_
-    have hgen : Complex.I • pauliMat (soEquiv n i).1 ∈ dynamicalLieAlgebra (soGens n) :=
-      LieSubalgebra.subset_lieSpan ⟨(soEquiv n i).1, (soEquiv n i).2, rfl⟩
-    have hpm : pauliMat (soEquiv n i).1
-        = (-Complex.I) • (Complex.I • pauliMat (soEquiv n i).1) := by
+    have hgen : Complex.I • pauliMat (soEquiv n i).val ∈ dynamicalLieAlgebra (soGens n) :=
+      LieSubalgebra.subset_lieSpan ⟨(soEquiv n i).val, (soEquiv n i).property, rfl⟩
+    have hpm : pauliMat (soEquiv n i).val
+        = (-Complex.I) • (Complex.I • pauliMat (soEquiv n i).val) := by
       rw [smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
     rw [hpm]
     exact Submodule.smul_mem _ _ hgen

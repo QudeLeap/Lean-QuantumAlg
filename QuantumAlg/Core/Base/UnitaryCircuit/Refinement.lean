@@ -8,11 +8,7 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
-import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Oracle.Placement
 
 /-!
 # Exact native-word substitution on the same physical systems

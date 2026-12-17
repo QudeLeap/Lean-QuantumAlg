@@ -29,27 +29,15 @@ local notation "Z[" d "]" => (clockMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "X[" d "]" => (shiftMatrix d : Matrix (Fin d) (Fin d) ℂ)
 local notation "FT[" d "]" => (quditFT d : Matrix (Fin d) (Fin d) ℂ)
 
-
-
--- Declaration-scoped exception: simp unfolds ket entries before inverse-square-root rewrites.
-set_option linter.flexible false in
 lemma quraKet00Perp_decompose (hd : 2 ≤ d) (a : Fin d × Fin d) :
     quraKet00Perp d a =
       ((Real.sqrt ((d : ℝ) ^ 2 - 1) : ℝ) : ℂ)⁻¹ *
         ((d : ℂ) * quraKetPlusPlus d a - quraKet00 d a) := by
-  by_cases h0 : a.1.val = 0 ∧ a.2.val = 0
-  · have hd0 : (d : ℂ) ≠ 0 := by
-      exact_mod_cast (by omega : d ≠ 0)
-    simp [quraKet00Perp, quraKetPlusPlus, quraKet00, h0]
-    rw [invSqrtD_mul_self]
-    field_simp [hd0]
-    simp
-  · have hd0 : (d : ℂ) ≠ 0 := by
-      exact_mod_cast (by omega : d ≠ 0)
-    simp [quraKet00Perp, quraKetPlusPlus, quraKet00, h0]
-    rw [invSqrtD_mul_self]
-    field_simp [hd0]
-    simp
+  have hd0 : (d : ℂ) ≠ 0 := by exact_mod_cast (by omega : d ≠ 0)
+  have hplus : (d : ℂ) * quraKetPlusPlus d a = 1 := by
+    rw [quraKetPlusPlus, invSqrtD_mul_self, Complex.ofReal_natCast, mul_inv_cancel₀ hd0]
+  rw [hplus]
+  by_cases h0 : a.1.val = 0 ∧ a.2.val = 0 <;> simp [quraKet00Perp, quraKet00, h0]
 
 /-- `D(U)·(|00⟩⊗I) = |00⟩⊗U`. -/
 lemma quraDecoder_mulVec_ket00 [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) :
@@ -156,8 +144,6 @@ lemma select_block_unitary' (U : Matrix (Fin d) (Fin d) ℂ)
   rw [Matrix.star_eq_conjTranspose] at h'
   exact h'
 
--- Declaration-scoped exception: simp exposes select blocks before finite-sum extraction.
-set_option linter.flexible false in
 /-- The block-select matrix `E_FT(U*)` is unitary when `U` is. -/
 private lemma quraSelect_mem_unitaryGroup (U : Matrix (Fin d) (Fin d) ℂ)
     (hU : U ∈ Matrix.unitaryGroup (Fin d) ℂ) :
@@ -170,31 +156,12 @@ private lemma quraSelect_mem_unitaryGroup (U : Matrix (Fin d) (Fin d) ℂ)
     have hsum : (∑ c : Fin d × (Fin d × Fin d),
         quraSelect (U.map (starRingEnd ℂ)) a c * star (quraSelect (U.map (starRingEnd ℂ))) c b) =
         (if a.2.2 = b.2.2 then 1 else 0) := by
-      simp [quraSelect]
-      rw [Fintype.sum_prod_type]
-      rw [Finset.sum_eq_single a.1]
-      · rw [Fintype.sum_prod_type]
-        rw [Finset.sum_eq_single a.2.1]
-        · -- remaining sum over x: Σ x, M_{a.2.2,x}·star(M_{b.2.2,x}) = δ
-          simp [r, t]
-          have hmm : (∑ x : Fin d,
-              (Z[d] ^ b.1.val * X[d] ^ b.2.1.val * (U.map (starRingEnd ℂ)) *
-                (Z[d])⁻¹ ^ b.1.val * X[d] ^ b.2.1.val) a.2.2 x *
-                starRingEnd ℂ ((Z[d] ^ b.1.val * X[d] ^ b.2.1.val *
-                  (U.map (starRingEnd ℂ)) * (Z[d])⁻¹ ^ b.1.val * X[d] ^ b.2.1.val)
-                    b.2.2 x)) =
-              (Z[d] ^ b.1.val * X[d] ^ b.2.1.val * (U.map (starRingEnd ℂ)) *
-                (Z[d])⁻¹ ^ b.1.val * X[d] ^ b.2.1.val *
-                (Z[d] ^ b.1.val * X[d] ^ b.2.1.val * (U.map (starRingEnd ℂ)) *
-                  (Z[d])⁻¹ ^ b.1.val * X[d] ^ b.2.1.val).conjTranspose) a.2.2
-                  b.2.2 := by
-            rw [Matrix.mul_apply]
-            simp only [Matrix.conjTranspose_apply]
-            rfl
-          rw [hmm]
-          have hblock := select_block_unitary' U hU b.1 b.2.1
-          rw [hblock]
-          simp [Matrix.one_apply]
+      simp only [quraSelect, Matrix.of_apply, Matrix.star_apply]
+      rw [Fintype.sum_prod_type, Finset.sum_eq_single a.1]
+      · rw [Fintype.sum_prod_type, Finset.sum_eq_single a.2.1]
+        · have entry := congrFun (congrFun (select_block_unitary' U hU b.1 b.2.1) a.2.2) b.2.2
+          rw [Matrix.mul_apply] at entry
+          simpa [r, t, Matrix.conjTranspose_apply, Matrix.one_apply] using entry
         · intro p hp hne
           apply Finset.sum_eq_zero
           intro y hy

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.ModCheck.Program
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Original native resources and full borrowed restoration of the actual remainder check

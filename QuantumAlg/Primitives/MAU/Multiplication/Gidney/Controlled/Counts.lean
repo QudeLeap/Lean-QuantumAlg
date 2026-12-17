@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Controlled
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Counts
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Controlled.Counts
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Counts.Values
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /-!
 # Independent native coordinates and time for selected unit multiplication

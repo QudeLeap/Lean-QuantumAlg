@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.AmplitudeEstimation.Endpoint
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Endpoint
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Endpoint.Execution
 
 public import QuantumAlg.Algorithms.AmplitudeEstimation.Specification
 public import QuantumAlg.Core.Algorithm.Solves
@@ -16,21 +15,8 @@ public import QuantumAlg.Components.Oracle.AmplitudeAmplification
 public import QuantumAlg.Core.Base.Accounting.Weighted
 public import Mathlib.Data.Nat.Choose.Basic
 public import QuantumAlg.Components.Oracle.ZeroReflection.Phase.Resources
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Basic
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Construction
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Context
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Storage
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Execution
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Distribution
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Restoration
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Resources
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Space
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Specification
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Util.Real.PeriodicSinSq
 
 /-!
 # Complete native prepared-state amplitude estimation

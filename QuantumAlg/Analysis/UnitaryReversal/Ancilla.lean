@@ -36,7 +36,6 @@ variable {d : ℕ}
 local notation "k₀" => (NormalizedVector.ket (R := Qubits 1) 0)
 local notation "k₁" => (NormalizedVector.ket (R := Qubits 1) 1)
 
-
 /-- Pauli-`X` on one qubit: `X|0⟩ = |1⟩`, `X|1⟩ = |0⟩`. -/
 def quraX2 : Matrix.unitaryGroup (Fin 2) ℂ :=
   ⟨Matrix.of (fun i j => if i.val ≠ j.val then 1 else 0), by
@@ -61,7 +60,6 @@ def quraKet00Perp (d : ℕ) : Fin d × Fin d → ℂ :=
     else ((Real.sqrt ((d : ℝ) ^ 2 - 1) : ℝ) : ℂ)⁻¹
 
 /-- `|++⟩` on the two control qudits. -/
-@[nolint unusedArguments]
 def quraKetPlusPlus (d : ℕ) : Fin d × Fin d → ℂ :=
   fun _ => invSqrtD d * invSqrtD d
 
@@ -300,8 +298,6 @@ lemma quraPerp_dot_perp [NeZero d] (hd : 2 ≤ d) :
   rw [← hs2]
   field_simp [hs]
 
--- Declaration-scoped exception: simp reduces the selected ket00 term before the basis split.
-set_option linter.flexible false in
 /-- `F|00⟩ = |00⊥⟩`. -/
 lemma quraF_mulVec_ket00 (d : ℕ) [NeZero d] :
     Matrix.mulVec (quraF d) (quraKet00 d) = quraKet00Perp d := by
@@ -311,26 +307,11 @@ lemma quraF_mulVec_ket00 (d : ℕ) [NeZero d] :
   · -- main: b = (0,0)
     have hv00 : quraV d (0, 0) = -1 := by
       simp [quraV, quraKet00Perp, quraKet00]
-    have hv00s : star (quraV d (0, 0)) = -1 := by
-      rw [quraV_star, hv00]
-    simp [quraF_apply, quraKet00, hv00s]
-    by_cases ha : a.1 = 0 ∧ a.2 = 0
-    · have hva : quraV d a = -1 := by simp [quraV, quraKet00Perp, quraKet00, ha]
-      have hpa : quraKet00Perp d a = 0 := by simp [quraKet00Perp, ha]
-      have ha00 : a = (0, 0) := by
-        apply Prod.ext
-        · exact ha.1
-        · exact ha.2
-      have hv00' : quraV d (0, 0) = -1 := by simpa [ha00] using hva
-      have hp00' : quraKet00Perp d (0, 0) = 0 := by simpa [ha00] using hpa
-      rw [ha00, hv00', hp00']
-      norm_num
-    · have hva : quraV d a = quraKet00Perp d a := by simp [quraV, quraKet00, ha]
-      have ha00 : ¬(a = (0, 0)) := by
-        intro h
-        apply ha
-        exact ⟨congrArg (fun x : Fin d × Fin d => x.1) h, congrArg (fun x : Fin d × Fin d => x.2) h⟩
-      simp [hva, ha00]
+    have hk : (if a = (0, 0) then (1 : ℂ) else 0) = quraKet00 d a := by
+      simp [quraKet00, Prod.ext_iff]
+    have hk00 : quraKet00 d (0, 0) = 1 := by simp [quraKet00]
+    rw [quraF_apply, quraV_star, hv00, hk, hk00, mul_one, quraV]
+    ring
   · intro b hb hne
     have hnot : ¬(b.1 = 0 ∧ b.2 = 0) := by
       intro h
@@ -451,7 +432,6 @@ lemma quraF_conjTranspose_ket00Perp (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
       ring
   rw [hsym]
   exact quraF_mulVec_ket00Perp d hd
-
 
 /-- `A = |1⟩⟨1| ⊗ F + |0⟩⟨0| ⊗ I` on the ancilla plus two control qudits. -/
 def quraG1 (d : ℕ) : Matrix (Fin 2 × (Fin d × Fin d)) (Fin 2 × (Fin d × Fin d)) ℂ :=
@@ -855,8 +835,6 @@ lemma quraF_symm_apply (d : ℕ) [NeZero d] (a b : Fin d × Fin d) :
     simp [h, hne, quraV_star]
     ring
 
--- Declaration-scoped exception: simp removes ancilla cases before applying F's symmetry.
-set_option linter.flexible false in
 /-- `A` is real-symmetric: `A† = A`. -/
 lemma quraG1_conjTranspose (d : ℕ) [NeZero d] :
     (quraG1 d).conjTranspose = quraG1 d := by
@@ -873,8 +851,7 @@ lemma quraG1_conjTranspose (d : ℕ) [NeZero d] :
           (if b.1 = 0 ∧ a.1 = 0 then (if b.2 = a.2 then 1 else 0) else 0)) =
           (if a.1 = 1 ∧ b.1 = 1 then quraF d a.2 b.2 else 0) +
           (if a.1 = 0 ∧ b.1 = 0 then (if a.2 = b.2 then 1 else 0) else 0)
-      simp [ha1, hb1, -quraF_apply]
-      exact hFsym
+      simpa [ha1, hb1, -quraF_apply] using hFsym
     · -- a.1 = 1, b.1 ≠ 1
       have hb0 : b.1 = 0 := by
         apply Fin.ext
@@ -996,7 +973,6 @@ lemma quraG_mulVec_ket0_ket00 (d : ℕ) [NeZero d] :
   rw [quraG, ← Matrix.mulVec_mulVec]
   rw [quraG2_mulVec_ket0_ket00]
   exact quraG1_mulVec_ket1_ket00 d
-
 
 lemma quraG2_mulVec_ket0_of_perp (d : ℕ) [NeZero d] (x : Fin d × Fin d → ℂ)
     (hx : x (0, 0) = 0) :
@@ -1155,7 +1131,6 @@ lemma quraG1_mulVec_ket0 (d : ℕ) (x : Fin d × Fin d → ℂ) :
     rw [hsum0, hk1]
     simp
 
-
 /-- `B|1⟩|00⟩ = |0⟩|00⟩`. -/
 lemma quraG2_mulVec_ket1_ket00 (d : ℕ) [NeZero d] :
     Matrix.mulVec (quraG2 d) (fun a => k₁ a.1 * quraKet00 d a.2) =
@@ -1269,7 +1244,6 @@ lemma quraG2_mulVec_ket1_ket00 (d : ℕ) [NeZero d] :
     have hk0 : k₀ 1 = 0 := by simp [NormalizedVector.ket_apply]
     have hk1 : k₁ 1 = 1 := by simp [NormalizedVector.ket_apply]
     simp [hk0, hk1]
-
 
 /-- `G|0⟩⊗x = |0⟩⊗x` when `x` has no `|00⟩` component. -/
 lemma quraG_mulVec_ket0_of_perp (d : ℕ) [NeZero d] (x : Fin d × Fin d → ℂ)

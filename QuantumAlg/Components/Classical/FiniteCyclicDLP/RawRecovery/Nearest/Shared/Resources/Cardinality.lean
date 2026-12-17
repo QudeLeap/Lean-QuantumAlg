@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Cardinality
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Shared.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Shared.Resources.Checked
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Shared.Resources.Preparation
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Resources
 import Lean.Elab.Tactic.Omega
 
 /-! # Classical events for the nearest checker with an order read at runtime -/

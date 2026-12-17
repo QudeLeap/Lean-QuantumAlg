@@ -8,8 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-!
 # QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Schedule
@@ -18,19 +16,16 @@ Public declarations for
 `QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Schedule`.
 -/
 
--- Intentional exception: machine-readable source-owner markers keep full module names on one line.
-set_option linter.style.longLine false
-
-variable [params :
-  QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params :
+  QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.FittedModulus
+    wordWidth]
 
 /-!
 # Width-parameterized variable modular-multiplication schedule
 
 This module assembles the parameterized selected-addition and source-doubling
 blocks and records their carrier, realization, and clean-fold properties.  The
-carrier is now part of each circuit's type, so the former `physical_idx`
-side-condition layer is obsolete.
+carrier is part of each circuit's type.
 -/
 
 /-! ## Width-indexed schedule assembly -/
@@ -70,7 +65,6 @@ def inverseDoublingGates :
     List (EncodedBit.GateSpec VariableModularMul.rawEncoding) :=
   VariableModularMul.doublingGates.reverse
 
-set_option exponentiation.threshold 2048 in
 /-- Exact inverse of the concrete shift/reduce source-doubling circuit. -/
 def inverseDoublingCircuit :
     UnitaryCircuit AlgorithmGate.model .empty
@@ -89,14 +83,12 @@ lemma inverseDoublingGates_stepList
       rawInverseDoublingStep x := by
   rfl
 
-set_option exponentiation.threshold 2048 in
 /-- Named action of the actual inverse source-doubling circuit. -/
 def inverseDoublingStep :
     VariableModularMul.Registers → VariableModularMul.Registers :=
   fun x => VariableModularMul.registersEquiv.symm
     (rawInverseDoublingStep (VariableModularMul.registersEquiv x))
 
-set_option exponentiation.threshold 2048 in
 /-- The reversed concrete source list realizes its displayed inverse fold. -/
 lemma inverseDoubling_realizes :
     UnitaryCircuit.Realizes VariableModularMul.encoding inverseDoublingCircuit environment
@@ -131,7 +123,6 @@ def inverseDoubledData
   scaleMultiplicand (inverseTwoUnit : ZMod params.modulus.val) x
 
 -- This is the actual shift/reduce multiplication-by-two action on clean data.
-set_option exponentiation.threshold 2048 in
 lemma doublingStep_cleanEndpoint (x : VariableModularMul.Data) :
     VariableModularMul.doublingStep (VariableModularMul.cleanRegisters x) =
       VariableModularMul.cleanRegisters (doubledData x) := by
@@ -142,7 +133,6 @@ lemma doublingStep_cleanEndpoint (x : VariableModularMul.Data) :
     VariableModularMul.doublingStep_cleanEndpoint x
 
 -- This is the exact reverse of the actual shift/reduce doubling action.
-set_option exponentiation.threshold 2048 in
 lemma inverseDoublingStep_cleanEndpoint (x : VariableModularMul.Data) :
     inverseDoublingStep (VariableModularMul.cleanRegisters x) =
       VariableModularMul.cleanRegisters (inverseDoubledData x) := by
@@ -245,7 +235,6 @@ lemma forwardGates_stepList : ∀ bits : List (Fin params.width),
       rw [forwardGates_stepList rest]
 
 -- Normalize the width-indexed carrier without expanding its exponent.
-set_option exponentiation.threshold 2048 in
 /-- Every explicit forward list serially realizes its matching named fold. -/
 lemma forward_realizes :
     ∀ bits : List (Fin params.width),
@@ -311,7 +300,6 @@ lemma restoreGates_stepList : ∀ rounds : Nat,
       rw [restoreGates_stepList rounds]
 
 -- Normalize the width-indexed carrier without expanding its exponent.
-set_option exponentiation.threshold 2048 in
 /-- Every requested source-restoration length serially realizes its named
 inverse-doubling fold. -/
 lemma restore_realizes :
@@ -423,7 +411,6 @@ lemma rawStep_registersEquiv (x : VariableModularMul.Registers) :
     VariableModularMul.rawSelectedAddStep_registersEquiv,
     rawRestoreStep_registersEquiv]
 
-set_option exponentiation.threshold 2048 in
 /-- The complete physical schedule realizes its direct folded action. -/
 lemma realizes : UnitaryCircuit.Realizes VariableModularMul.encoding circuit environment step :=
   by
@@ -504,7 +491,6 @@ def restoreData : Nat → VariableModularMul.Data → VariableModularMul.Data
   | rounds => iterateSteps inverseDoubledData rounds
 
 -- The restoration induction never unfolds a full common-carrier state.
-set_option exponentiation.threshold 2048 in
 lemma restoreStep_cleanEndpoint :
     ∀ (rounds : Nat) (x : VariableModularMul.Data),
       restoreStep rounds (VariableModularMul.cleanRegisters x) =
@@ -516,7 +502,6 @@ lemma restoreStep_cleanEndpoint :
           rounds x)
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic
@@ -544,7 +529,6 @@ def roundData (bit : Fin params.width)
   doubledData (VariableModularMul.Data.addSelected bit x)
 
 -- The one-round clean bridge retains the width-indexed carrier in its type.
-set_option exponentiation.threshold 2048 in
 lemma roundStep_cleanEndpoint (bit : Fin params.width)
     (x : VariableModularMul.Data) :
     VariableModularMul.roundStep bit (VariableModularMul.cleanRegisters x) =
@@ -554,7 +538,6 @@ lemma roundStep_cleanEndpoint (bit : Fin params.width)
     doublingStep_cleanEndpoint]
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic
@@ -618,7 +601,6 @@ lemma foldSteps_append {Index State : Type} (next : Index → State → State)
       exact ih (next index x)
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic

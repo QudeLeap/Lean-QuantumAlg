@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtim
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Stages
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Native.BankMatrix
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Adjoint
-import all QuantumAlg.Core.Base.Gate.Unitary.Adjoint
 
 /-!
 # Actual paid source operators equal the original full physical source programs

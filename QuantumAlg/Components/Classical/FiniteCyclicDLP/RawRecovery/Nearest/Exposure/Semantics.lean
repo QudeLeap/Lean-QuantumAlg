@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Exposure.Checked
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Preparation.Placement.Semantics
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Complete actual nearest recovery and three-cell exposure

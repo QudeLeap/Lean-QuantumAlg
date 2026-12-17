@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Frame
 
 /-!
 # Fresh five-array windows over the same persistent four-word frame

@@ -77,7 +77,7 @@ public lemma nativeApplication_coordinate {n : Nat} (layout : QubitLayout n)
 public lemma nativeApplication_physicalFootprint {n : Nat} (layout : QubitLayout n)
     (primitive : QubitPrimitive n) :
     (nativeApplication layout primitive).occurrence.placement.layout.identities =
-      (nativePositions primitive).map layout.physical_idx := by
+      (nativePositions primitive).map layout.physicalIdx := by
   cases primitive <;> rfl
 
 end

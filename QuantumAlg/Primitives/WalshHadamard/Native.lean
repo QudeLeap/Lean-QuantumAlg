@@ -9,13 +9,8 @@ module
 public import QuantumAlg.Components.Gates.Hadamard.Layer.Matrix
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Matrix
-import all QuantumAlg.Components.Gates.Hadamard.Layer.Layout
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Primitives.WalshHadamard.Mathematics
-import all QuantumAlg.Util.FinPow.BinaryBasis
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Ring.Parity
 

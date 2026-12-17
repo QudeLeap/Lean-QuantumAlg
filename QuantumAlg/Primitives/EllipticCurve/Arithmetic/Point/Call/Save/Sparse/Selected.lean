@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Clean
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement.Control
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Inactive.Selected
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement.Readout
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # One original sparse save under an actual supplied physical selector

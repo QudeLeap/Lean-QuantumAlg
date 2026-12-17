@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.Input.Validity
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
-import all QuantumAlg.Core.Execution.Retained.Composition
 
 /-!
 # Complete scalar-multiple records from actual supplied data

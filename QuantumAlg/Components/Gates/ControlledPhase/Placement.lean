@@ -8,12 +8,7 @@ module
 
 public import QuantumAlg.Components.Gates.ControlledPhase.Construction
 import all QuantumAlg.Components.Gates.ControlledPhase.Construction
-import all QuantumAlg.Components.Gates.PhaseOperator
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.GateModel.Algorithm
 import all QuantumAlg.Core.Base.Gate.Placement.Diagonal
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Exact physical phases in the native controlled-phase word

@@ -11,8 +11,6 @@ public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Balanced
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Decomposition
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Constant
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Balanced
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 
 /-!
 # Uniform projected QSVT execution

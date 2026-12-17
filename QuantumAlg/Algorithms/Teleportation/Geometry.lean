@@ -12,7 +12,6 @@ public import QuantumAlg.Core.Base.Layout.Signature
 public import QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.QubitReadouts
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 

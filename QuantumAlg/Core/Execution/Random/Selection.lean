@@ -11,13 +11,8 @@ public import QuantumAlg.Core.Execution.Trace
 public import QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Core.Execution.Random.Kernel.Selection
 import all QuantumAlg.Core.Execution.Interpret
-import all QuantumAlg.Core.Execution.Control
-import all QuantumAlg.Core.Execution.Classical.Branch
 import all QuantumAlg.Core.Execution.Classical.Step
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.State.Density
 
 /-!
 # Sampling followed by an actual granted quantum subprogram

@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Refinement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
 
 /-!
 # Resource substitution certified against actual replacement words

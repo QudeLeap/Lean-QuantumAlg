@@ -8,11 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Primitives.QFT.Source.Primitive
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import Mathlib.Data.Nat.Choose.Basic
 
 /-!

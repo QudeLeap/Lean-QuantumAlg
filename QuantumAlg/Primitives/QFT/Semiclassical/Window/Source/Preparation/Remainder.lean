@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Selection
 import all QuantumAlg.Core.Execution.Instrument.Reference
-import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # The current source feed retains the entire remaining source

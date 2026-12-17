@@ -8,13 +8,9 @@ module
 
 public import QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Program
 import all QuantumAlg.Algorithms.Classical.Recovery.TerminalDecode.Runtime.Program
-import all QuantumAlg.Components.Classical.TerminalDecode.Circuit
 import all QuantumAlg.Components.Classical.TerminalDecode.Retained.Semantics
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Core.Execution.Retained.Composition
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Store
 
 /-! # Actual retained decoder record and borrowed source reads -/
 

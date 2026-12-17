@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
 import Mathlib.Data.Finset.Dedup
-import Mathlib.Data.List.Perm.Basic
 
 /-! # The local qubits are precisely the original members of the selected cell -/
 

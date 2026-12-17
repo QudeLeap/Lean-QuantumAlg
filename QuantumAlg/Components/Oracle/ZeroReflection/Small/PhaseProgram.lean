@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Coordinates
 import all QuantumAlg.Components.Encoded.BitGates.Small.ControlledZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Small.Phase
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Components.Encoded.BitGates.ZeroReadout
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Util.FinPow
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 

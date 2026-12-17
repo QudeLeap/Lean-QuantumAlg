@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alignment.Fixed.Frame
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 
 /-!
 # Complete static rotation readouts of original work and retained bits

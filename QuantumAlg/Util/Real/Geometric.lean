@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
 
 /-!
 # Geometric failure bounds with real targets

@@ -7,7 +7,6 @@ module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Frame.Execution
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # The same complete framed record in the common circuit contract

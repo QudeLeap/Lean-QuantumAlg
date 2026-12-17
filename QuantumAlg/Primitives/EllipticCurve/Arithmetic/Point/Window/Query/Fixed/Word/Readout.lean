@@ -6,9 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Readout.Blocks.Execution
 
 /-! # Compare full measured query executions on arbitrary external reference systems -/
 

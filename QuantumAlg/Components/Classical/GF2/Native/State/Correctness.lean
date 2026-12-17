@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.GF2.Native.Correctness
 import all QuantumAlg.Components.Classical.GF2.Native.State.Semantics
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Original recovery through the actual seven-cell allocation

@@ -164,7 +164,7 @@ def inputState (m ell width N : Nat) :
       (tripleIndex (registerParameters m ell width) 0 0
         (cleanUnitLabel width N 1)))
     (layout (registerParameters m ell width)).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Normalized state produced by the complete actual base-gate circuit. -/
 def evolvedState (m ell width N : Nat) (g x : (ZMod N)ˣ) :
@@ -177,7 +177,7 @@ def evolvedState (m ell width N : Nat) (g x : (ZMod N)ˣ) :
         (tripleIndex (registerParameters m ell width) 0 0
           (cleanUnitLabel width N 1))))
     (layout (registerParameters m ell width)).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- The actual compiled state and the state used by the existing Born proof
 are mathematically identical; only their physical construction differs. -/

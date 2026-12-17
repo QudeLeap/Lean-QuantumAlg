@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Coordinates
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ControlledZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.MultiControl
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Elementary controlled source reflection with an existing phase wire as work

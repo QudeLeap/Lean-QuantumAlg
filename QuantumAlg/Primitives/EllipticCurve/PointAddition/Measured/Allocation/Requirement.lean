@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation.Execution
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.Input.Oracle
-
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Allocation.Correctness
 
 /-!
 # Complete independent state promise for measured affine point addition

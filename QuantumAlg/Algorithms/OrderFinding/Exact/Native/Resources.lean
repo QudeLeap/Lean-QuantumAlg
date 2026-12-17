@@ -15,8 +15,6 @@ import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Depth
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Depth
-import all QuantumAlg.Components.Classical.TerminalDecode.Retained
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
 
 /-!
 # Independent event and depth budgets for native exact order finding

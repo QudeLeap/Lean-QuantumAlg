@@ -32,11 +32,11 @@ def storedFixedProblem (base : RuntimeCtx .quantum) (empty : base.quantumWires =
     Problem Model (Caller base N) (After base empty N) (Output N) :=
   let general := storedProblem base empty N 4
   { Witness := NativeRSA2048.FixedKeyModel N
-    valid := fun env key state => general.valid env key.1 state
-    initialization := fun env key state => general.initialization env key.1 state
-    accepts := fun env key => general.accepts env key.1
+    valid := fun env key state => general.valid env key.val state
+    initialization := fun env key state => general.initialization env key.val state
+    accepts := fun env key => general.accepts env key.val
     successLB := fun _ _ => ⟨ENNReal.ofReal ((99 : Real) / 100), by norm_num⟩
-    states := fun env key => general.states env key.1
+    states := fun env key => general.states env key.val
     resources :=
       { general.resources with events := runClassicalBudget N 4 + quantumLedger }
     quantumTimeLimit := 110_026_640_794_801 }
@@ -49,9 +49,9 @@ private lemma storedFixed_relational_success (base : RuntimeCtx .quantum)
       (entry.1.read (borrowedModulus base N)).toNat = N) :
     ENNReal.ofReal ((99 : Real) / 100) ≤
       ((storedAlgorithm base empty N 4).relationalDistribution environment input).toOuterMeasure
-        {pair | NativeRetrySelection.decodeFactor pair.2 ∈ NativeBatchSuccess.accepts key.1} := by
-  rw [acceptance_probability base empty key.1 4 environment input legal,
-    borrowedRun_matches base empty N key.1.input 4]
+        {pair | NativeRetrySelection.decodeFactor pair.2 ∈ NativeBatchSuccess.accepts key.val} := by
+  rw [acceptance_probability base empty key.val 4 environment input legal,
+    borrowedRun_matches base empty N key.val.input 4]
   have source := fixedFour_success_ge_99 (borrowedContext base N)
     (borrowedContext_empty base empty N) N (borrowedModulus base N) environment input legal key
   exact source
@@ -77,20 +77,20 @@ lemma storedFixedAlgorithm_solves (base : RuntimeCtx .quantum) (empty : base.qua
     change NativeRSA2048.FixedKeyModel N at key
     exact storedFixed_relational_success base empty N environment input key admitted
   · intro environment key Reference input valid initial requirement listed
-    exact previous.states environment key.1 Reference input valid initial requirement listed
+    exact previous.states environment key.val Reference input valid initial requirement listed
   · intro environment key Reference input valid initial
-    exact previous.borrowed environment key.1 Reference input valid initial
+    exact previous.borrowed environment key.val Reference input valid initial
   · intro environment key Reference input valid initial path supported
-    have current := previous.events environment key.1 Reference input valid initial path supported
+    have current := previous.events environment key.val Reference input valid initial path supported
     exact current.trans_eq
       (congrArg (runClassicalBudget N 4 + ·) (positiveQuantumBudget_eq_ledger key.widthModel))
   · intro environment key Reference input valid initial path supported
-    exact previous.resident environment key.1 Reference input valid initial path supported
+    exact previous.resident environment key.val Reference input valid initial path supported
   · intro environment key Reference input valid initial path supported
-    exact previous.auxiliary environment key.1 Reference input valid initial path supported
+    exact previous.auxiliary environment key.val Reference input valid initial path supported
   · intro environment key Reference input _ initial path supported
     have admitted := admitted_of_local base N input (initial (by decide : (4 : Nat) ≠ 0))
-    exact runtime_supported_oddTime_le caller noQuantum key.widthModel key.1.input modulus
+    exact runtime_supported_oddTime_le caller noQuantum key.widthModel key.val.input modulus
       environment input.state admitted path supported
 
 end

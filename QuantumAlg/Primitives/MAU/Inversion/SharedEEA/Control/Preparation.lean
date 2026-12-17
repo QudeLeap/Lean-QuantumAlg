@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
 import all QuantumAlg.Core.Execution.Owned.Qubits
 import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Components.GateModel.Algorithm
 
 /-!
 # Actual internal preparation of the shared-EEA Ctrl wire
@@ -50,8 +49,8 @@ private def controlKey : StorageKey := ⟨1⟩
 
 /-- Allocate the missing last physical identity, without changing any existing address. -/
 def controlQubitLayout (width : Nat) : QubitLayout 1 where
-  physical_idx index := bodyWidth width + index.val
-  physical_idx_injective := by
+  physicalIdx index := bodyWidth width + index.val
+  physicalIdxInjective := by
     intro left right same
     apply Fin.ext
     change bodyWidth width + left.val = bodyWidth width + right.val at same
@@ -95,7 +94,7 @@ def circuit (width : Nat) :
 
 /-- The fresh wire has exactly the physical identity of the native semantic Ctrl lens. -/
 lemma control_identity (width : Nat) :
-    (controlQubitLayout width).physical_idx 0 = (controlBit width).wire.val := by
+    (controlQubitLayout width).physicalIdx 0 = (controlBit width).wire.val := by
   rw [controlBit_wire]
   rfl
 

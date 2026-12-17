@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.State
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Semantics
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Store
 
 /-!
 # Actual redraw of the selected declared EH batch

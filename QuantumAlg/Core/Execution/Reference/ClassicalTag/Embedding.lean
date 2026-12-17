@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Operations
-import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.State.Coordinates
 
 /-!
 # Complete reference-tag blocks through physical framing

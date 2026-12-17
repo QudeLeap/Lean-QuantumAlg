@@ -10,11 +10,8 @@ public import QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
 public import QuantumAlg.Core.Execution.State.Requirement
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Core.Execution.Reference.Preparation
 import all QuantumAlg.Core.Execution.SelectionAll.Reference
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.Input
 
 /-!
 # Parallel teleportation target states

@@ -8,13 +8,8 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Components.GateModel.Fourier
 public import QuantumAlg.Core.Base.UnitaryCircuit.Refinement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
-import all QuantumAlg.Core.Base.Gate.Placement.Canonical
-import all QuantumAlg.Components.Gates.ControlledPhase.Semantics
-import all QuantumAlg.Components.Gates.Swap
 
 /-!
 # Verified lowering of native Fourier gates

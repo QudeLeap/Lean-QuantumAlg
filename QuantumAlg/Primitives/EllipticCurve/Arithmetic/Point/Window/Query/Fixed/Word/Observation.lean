@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Restoration.Readout
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Operator
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Restoration.Execution
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.OriginalAction
 
 /-! # Recover the literal runtime restoration from the original selector action -/
 

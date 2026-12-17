@@ -8,11 +8,7 @@ module
 
 public import QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Context
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Context
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Construction
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Algorithm.Unitary.Requirement
-import all QuantumAlg.Core.Execution.Input
-import Mathlib.Logic.Equiv.Fintype
 
 /-!
 # Independent clean-domain ECADD problem data
@@ -37,7 +33,7 @@ namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.ControlledPointAdd
 noncomputable section
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 local instance : NeZero params.modulus.val := ⟨Nat.ne_of_gt params.modulusPos⟩
 variable (E : PrimeFieldShortWeierstrass params.modulus.val) [Fact params.modulus.val.Prime]
 
@@ -73,21 +69,21 @@ lemma cleanLabel_injective : Function.Injective (fun value : Bool × AffinePoint
 
 /-- The legal incoming label at its original physical wires. -/
 def incoming (Q : AffinePoint E) (value : Legal E Q) : (context params.width).register.Index :=
-  rawBasis (cleanLabel E value.1 value.2.1)
+  rawBasis (cleanLabel E value.1 value.2.val)
 
 /-- Independent controlled group-shift label, with all auxiliary fields zero again. -/
 def outgoing (Q : AffinePoint E) (value : Legal E Q) : (context params.width).register.Index :=
   rawBasis (cleanLabel E value.1
-    (controlledResultPoint E Q value.1 value.2.1 value.2.2.1 value.2.2.2))
+    (controlledResultPoint E Q value.1 value.2.val value.2.property.1 value.2.property.2))
 
 attribute [local irreducible] rawBasis cleanLabel
 
 omit [Fact params.modulus.val.Prime] in
 lemma incoming_injective (Q : AffinePoint E) : Function.Injective (incoming E Q) := by
   intro left right same
-  change rawBasis (cleanLabel E left.1 left.2.1) =
-    rawBasis (cleanLabel E right.1 right.2.1) at same
-  have pair : (left.1, left.2.1) = (right.1, right.2.1) :=
+  change rawBasis (cleanLabel E left.1 left.2.val) =
+    rawBasis (cleanLabel E right.1 right.2.val) at same
+  have pair : (left.1, left.2.val) = (right.1, right.2.val) :=
     cleanLabel_injective E ((rawBasis (params := params)).injective same)
   exact Prod.ext (congrArg (fun value : Bool × AffinePoint E => value.1) pair)
     (Subtype.ext (congrArg (fun value : Bool × AffinePoint E => value.2) pair))
@@ -95,12 +91,13 @@ lemma incoming_injective (Q : AffinePoint E) : Function.Injective (incoming E Q)
 lemma outgoing_injective (Q : AffinePoint E) : Function.Injective (outgoing E Q) := by
   intro left right same
   change rawBasis (cleanLabel E left.1
-      (controlledResultPoint E Q left.1 left.2.1 left.2.2.1 left.2.2.2)) =
+      (controlledResultPoint E Q left.1 left.2.val left.2.property.1 left.2.property.2)) =
     rawBasis (cleanLabel E right.1
-      (controlledResultPoint E Q right.1 right.2.1 right.2.2.1 right.2.2.2)) at same
+      (controlledResultPoint E Q right.1 right.2.val right.2.property.1 right.2.property.2)) at same
   have pair :
-      (left.1, controlledResultPoint E Q left.1 left.2.1 left.2.2.1 left.2.2.2) =
-        (right.1, controlledResultPoint E Q right.1 right.2.1 right.2.2.1 right.2.2.2) :=
+      (left.1, controlledResultPoint E Q left.1 left.2.val left.2.property.1 left.2.property.2) =
+        (right.1, controlledResultPoint E Q right.1 right.2.val
+          right.2.property.1 right.2.property.2) :=
     cleanLabel_injective E ((rawBasis (params := params)).injective same)
   have control : left.1 = right.1 := congrArg (fun value : Bool × AffinePoint E => value.1) pair
   have result := congrArg (fun value : Bool × AffinePoint E => value.2.toMathlib) pair

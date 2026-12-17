@@ -31,7 +31,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 variable {E : PrimeFieldShortWeierstrass params.modulus.val}
   [Fact params.modulus.val.Prime]
@@ -241,12 +241,12 @@ lemma translationProgram_realizes :
 private lemma prefixStep_clean
     (control : Bool) (P : GenericPointAddition.Input E Q) :
     EncodedBit.GateSpec.stepList (prefixGates (E := E) (Q := Q))
-        (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.1)
+        (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width)) =
       Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
         (Pipeline.pointWords (AffinePoint.negate Q))
-        (Pipeline.pointWords P.1) false := by
+        (Pipeline.pointWords P.val) false := by
   unfold prefixGates
   rw [Layout.stepList_liftPipelineGates]
   apply Prod.ext
@@ -338,7 +338,7 @@ the fixed-coordinate cleanup. -/
 lemma baseStep_clean (control : Bool)
     (P : GenericPointAddition.Input E Q) :
     baseStep (E := E) (Q := Q)
-        (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.1)
+        (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width)) =
       Layout.translationBoundaryRegisters control (Pipeline.resultWords P)
@@ -353,7 +353,7 @@ lemma baseStep_clean (control : Bool)
           (Selector.compareStep (Pipeline.pointWords Q).1
             (Layout.selectedBoundaryRegisters control (Pipeline.resultWords P)
               (Pipeline.pointWords (AffinePoint.negate Q))
-              (Pipeline.pointWords P.1) false)))) = _
+              (Pipeline.pointWords P.val) false)))) = _
   by_cases hmatch : (Pipeline.resultWords P).1 = (Pipeline.pointWords Q).1
   · rw [compareStep_selectedBoundary_of_eq _ _ _ _ _ false hmatch]
     simp only [Bool.not_false]
@@ -372,24 +372,24 @@ additional reverse-domain assumption. -/
 lemma translationStep_clean (control : Bool)
     (P : GenericPointAddition.Input E Q) :
     translationStep (E := E) (Q := Q)
-        (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.1)
+        (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width)) =
       Layout.translationBoundaryRegisters control
-        (if control then Pipeline.resultWords P else Pipeline.pointWords P.1)
+        (if control then Pipeline.resultWords P else Pipeline.pointWords P.val)
         (PointAddition.PortFrame.zeroPoint params.width)
         (PointAddition.PortFrame.zeroPoint params.width) := by
   cases control with
   | false =>
       have hfalse := translationStep_eq_self_of_control_false
         (E := E) (Q := Q)
-        (Layout.translationBoundaryRegisters false (Pipeline.pointWords P.1)
+        (Layout.translationBoundaryRegisters false (Pipeline.pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width)) (by rfl)
       simpa using hfalse
   | true =>
       rw [translationStep_eq_base_of_control_true (E := E) (Q := Q)
-        (Layout.translationBoundaryRegisters true (Pipeline.pointWords P.1)
+        (Layout.translationBoundaryRegisters true (Pipeline.pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width)) (by rfl) (by rfl)]
       simpa only [baseStep, Bool.true_eq, ↓reduceIte] using
@@ -400,16 +400,16 @@ lemma translationProgram_clean_ket (control : Bool)
     (P : GenericPointAddition.Input E Q) :
     (translationProgram (E := E) (Q := Q)).applyNormalized environment
         (encodedKet (Layout.translationBoundaryRegisters control
-          (Pipeline.pointWords P.1)
+          (Pipeline.pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width))) =
       encodedKet (Layout.translationBoundaryRegisters control
-        (if control then Pipeline.resultWords P else Pipeline.pointWords P.1)
+        (if control then Pipeline.resultWords P else Pipeline.pointWords P.val)
         (PointAddition.PortFrame.zeroPoint params.width)
         (PointAddition.PortFrame.zeroPoint params.width)) := by
   have h := (translationProgram_realizes (environment := environment)
     (E := E) (Q := Q)).apply_encoded_ket
-    (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.1)
+    (Layout.translationBoundaryRegisters control (Pipeline.pointWords P.val)
       (PointAddition.PortFrame.zeroPoint params.width)
       (PointAddition.PortFrame.zeroPoint params.width))
   rw [translationStep_clean control P] at h

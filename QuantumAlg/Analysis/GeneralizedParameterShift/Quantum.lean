@@ -9,11 +9,9 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Analysis.GeneralizedParameterShift.Trigonometric
 import all QuantumAlg.Analysis.GeneralizedParameterShift.Trigonometric
-import all QuantumAlg.Util.DirichletKernel
 public import QuantumAlg.Core.Base.Hamiltonian
 public import QuantumAlg.Util.Matrix.SpectralFourier
 import QuantumAlg.Util.Polynomial.FiniteFourier
-import Mathlib.Tactic
 
 /-!
 # Generalized parameter shifts for a quantum expectation

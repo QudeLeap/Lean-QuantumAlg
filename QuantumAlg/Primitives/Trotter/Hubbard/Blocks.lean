@@ -11,13 +11,8 @@ public import QuantumAlg.Components.Pauli.FermiHubbard.Grouping
 public import QuantumAlg.Primitives.Trotter.Circuit.Blocks
 public import QuantumAlg.Primitives.Trotter.Circuit.Grouped
 import all QuantumAlg.Components.Pauli.FermiHubbard.Grouping
-import all QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
-import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.Sum.Family
 import all QuantumAlg.Primitives.Trotter.Circuit.Blocks
 import all QuantumAlg.Primitives.Trotter.Circuit.Grouped
-import all QuantumAlg.Primitives.Trotter.Circuit.Cost
-import all QuantumAlg.Primitives.Trotter.Circuit.Term
 
 /-!
 # Exact native circuits for the original PLAQ blocks

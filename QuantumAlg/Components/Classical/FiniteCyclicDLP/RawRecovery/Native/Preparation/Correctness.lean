@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Values
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
 # Original normalization from the actual complete preparation

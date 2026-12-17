@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Record
 import QuantumAlg.Core.Execution.Classical.Pushforward.Unitary
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Store-selected unitaries through a classical workspace

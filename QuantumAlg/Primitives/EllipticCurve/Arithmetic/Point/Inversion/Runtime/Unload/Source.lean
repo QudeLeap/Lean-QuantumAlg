@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Load.Source
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.PortProgram
 
 /-!
 # Actual paid original-p unloading of the full terminal Work1 word

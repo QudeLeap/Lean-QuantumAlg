@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.Resources
-import all QuantumAlg.Core.Base.Accounting.Support
 
 /-!
 # Native resources of the selected-power fold

@@ -739,7 +739,6 @@ lemma t0IntoLambda_realizes
     (QubitLayout.canonical _) .empty
     (t0IntoLambdaGates fieldTail counterWidth p hp)
 
-set_option maxHeartbeats 1200000 in
 -- The proof specializes the complete multiplication sandwich once.
 /-- Clean-target endpoint for Algorithm 1, step 4 [RNSL17, ECDLP.tex:517].
 The complete physical sandwich restores every saved arithmetic field and
@@ -859,7 +858,6 @@ lemma t0IntoLambdaStep_cleanEndpoint
     simpa [product, residues, coefficient, CompactCorrection.widenFixedWord,
       add_eq_left] using hproduct
 
-set_option maxHeartbeats 1200000 in
 -- The proof reuses the same multiplication sandwich with an equal xor target.
 /-- Equal-target endpoint for Algorithm 1, step 13 [RNSL17, ECDLP.tex:526].
 When `lambda` already holds the Montgomery product, the same physical xor
@@ -1162,7 +1160,6 @@ lemma xIntoY_realizes
     (QubitLayout.canonical _) .empty
     (xIntoYGates fieldTail counterWidth p hp)
 
-set_option maxHeartbeats 1200000 in
 -- The proof identifies the post-copy boundary with the same prefix applied
 -- to the updated public input, then cancels that prefix exactly.
 /-- Clean-target endpoint for Algorithm 1, step 11 [RNSL17, ECDLP.tex:524].
@@ -1310,7 +1307,6 @@ lemma xIntoYStep_cleanEndpoint
     simpa [product, residues, coefficient, CompactCorrection.widenFixedWord,
       add_eq_left] using hproduct
 
-set_option maxHeartbeats 1200000 in
 -- The equal-target proof uses the same updated-input cancellation argument.
 /-- Equal-target endpoint for Algorithm 1, step 5 [RNSL17, ECDLP.tex:518].
 If mutable `y1` already equals the Montgomery product, the xor multiplication
@@ -1672,7 +1668,6 @@ lemma squareLambda_realizes
     (QubitLayout.canonical _) .empty
     (squareLambdaGates fieldTail counterWidth p hp)
 
-set_option maxHeartbeats 1200000 in
 -- Both the multiplication and routing prefixes are canceled against their
 -- exact endpoints on the updated public input.
 /-- Clean-target endpoint for Algorithm 1, step 7 [RNSL17, ECDLP.tex:520].
@@ -1828,7 +1823,6 @@ lemma squareLambdaStep_cleanEndpoint
     simpa [product, residues, coefficient, CompactCorrection.widenFixedWord,
       add_eq_left] using hproduct
 
-set_option maxHeartbeats 1200000 in
 -- The equal-target case follows the same two-level endpoint cancellation.
 /-- Equal-target endpoint for Algorithm 1, step 10 [RNSL17, ECDLP.tex:523].
 If `t0` already contains the Montgomery square of `lambda`, the second xor

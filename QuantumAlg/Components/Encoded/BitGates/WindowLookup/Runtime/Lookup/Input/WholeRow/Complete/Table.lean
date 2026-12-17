@@ -9,14 +9,7 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete.Record
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.HalfRecord
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Selected
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Table.Path
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Table.Record
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Semantics
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Full
-import Lean.Elab.Tactic.Omega
 
 /-! # Both actual chronological halves reproduce the same original table -/
 

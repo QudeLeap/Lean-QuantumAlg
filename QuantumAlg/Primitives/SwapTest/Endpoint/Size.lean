@@ -9,15 +9,7 @@ module
 public import QuantumAlg.Primitives.SwapTest.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.SwapTest.Endpoint.Execution
-import all QuantumAlg.Primitives.SwapTest.Execution
-import all QuantumAlg.Primitives.SwapTest.Construction
-import all QuantumAlg.Primitives.SwapTest.Specification
 import all QuantumAlg.Primitives.HadamardTest.Endpoint.Size
-import all QuantumAlg.Components.Gates.Swap.Controlled.Register
-import all QuantumAlg.Components.Gates.Swap.Controlled.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Static syntax size and literal space of the complete native SWAP test -/
 

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Control
 import all QuantumAlg.Components.Classical.ConstantWord.Semantics
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-! # Exact store observation of the paid binary-gap comparison
 

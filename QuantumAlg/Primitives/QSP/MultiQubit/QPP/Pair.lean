@@ -11,8 +11,6 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Decomposition
 import all QuantumAlg.Components.Gates.PhaseOperator
 import all QuantumAlg.Components.Gates.PhaseOperator.Rotation
 import all QuantumAlg.Components.Kets.Decomposition
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # QPP signal support

@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Controlled
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.BiFlip
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Gates
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Counts
 
 /-!

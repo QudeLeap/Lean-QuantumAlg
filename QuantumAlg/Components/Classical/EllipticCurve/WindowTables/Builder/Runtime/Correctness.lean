@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Runtime.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Final.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Record.Read.Other
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Table values in the actual runtime builder's supported output

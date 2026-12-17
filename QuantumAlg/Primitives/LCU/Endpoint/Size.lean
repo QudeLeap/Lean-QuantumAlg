@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Primitives.LCU.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.LCU.Endpoint.Execution
-import all QuantumAlg.Primitives.LCU.Construction
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-! # Stored size of the complete linear combination of unitaries execution -/

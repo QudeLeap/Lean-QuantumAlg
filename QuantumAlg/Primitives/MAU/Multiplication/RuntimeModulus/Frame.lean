@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.ModularAddition.RuntimeModulus.Controlled
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Retain
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Swap
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Compose
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Append
 
 /-!
 # Actual recursive saved-word frames for arbitrary-modulus multiplication

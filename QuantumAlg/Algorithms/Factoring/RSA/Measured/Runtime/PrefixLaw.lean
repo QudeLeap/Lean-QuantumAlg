@@ -38,7 +38,7 @@ private lemma register_transport_referenceFiberSum {Label : Type} [Fintype Label
   cases same
   rfl
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
 

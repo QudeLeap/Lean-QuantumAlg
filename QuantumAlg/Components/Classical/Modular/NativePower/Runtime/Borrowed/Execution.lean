@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Borrowed.Initialization
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Execution
 
 /-! # The actual two-scope power execution and its original-store frame -/
 

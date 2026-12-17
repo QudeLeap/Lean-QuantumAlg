@@ -11,11 +11,7 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Exact tensor semantics of consecutive parallel binary execution

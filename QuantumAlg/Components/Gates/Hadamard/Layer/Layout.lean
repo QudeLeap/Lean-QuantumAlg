@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Layout.Quantum
 
 /-!
 # Physical segments of a parallel Hadamard layer

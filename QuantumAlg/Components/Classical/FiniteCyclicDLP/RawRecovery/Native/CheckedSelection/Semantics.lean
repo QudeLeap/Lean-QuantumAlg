@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Selection.Original
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization.Restricted
 
 /-!
 # Actual checked inversion and selected original recovery

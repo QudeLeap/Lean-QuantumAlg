@@ -12,11 +12,7 @@ public import QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Primitives.HadamardTest.Basic
 import all QuantumAlg.Components.Oracle.UnitarySource.Controlled
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Hadamard.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Actual native Hadamard-test word

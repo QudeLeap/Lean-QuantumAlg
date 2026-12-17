@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
 import all QuantumAlg.Components.Encoded.BitGates.PauliZ
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual native gates, carry measurements and stored phase instructions

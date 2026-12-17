@@ -8,13 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Paid
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-! # Literal events of the original retained draw and paid unit decision -/
 

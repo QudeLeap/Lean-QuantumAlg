@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Selected.Bit
 import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Core.Execution.Store.Read

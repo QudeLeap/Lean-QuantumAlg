@@ -10,12 +10,7 @@ public import QuantumAlg.Components.GateModel.Fourier
 import all QuantumAlg.Components.GateModel.Fourier
 public import QuantumAlg.Primitives.QFT.Primitive
 import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
-import all QuantumAlg.Components.Gates.ControlledPhase.Physical
-import all QuantumAlg.Components.Gates.ControlledPhase.QubitRegister
-import all QuantumAlg.Components.Gates.Swap.Physical
-import all QuantumAlg.Components.Gates.Swap.QubitRegister
 
 /-!
 # Addressed native Fourier instructions

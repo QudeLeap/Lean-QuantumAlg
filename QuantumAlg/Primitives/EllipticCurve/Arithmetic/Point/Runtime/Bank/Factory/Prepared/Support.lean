@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Program
-import all QuantumAlg.Core.Execution.Basis.Seeded.Record
-import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control
 
 /-!

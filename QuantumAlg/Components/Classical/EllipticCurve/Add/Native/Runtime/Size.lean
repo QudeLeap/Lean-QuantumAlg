@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Comp
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Bounds
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Bounds
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-!
 # Static size of complete classical point addition with runtime parameters

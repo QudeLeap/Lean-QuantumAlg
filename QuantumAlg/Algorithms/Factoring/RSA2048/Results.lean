@@ -12,27 +12,10 @@ public import QuantumAlg.Algorithms.Factoring.RSA2048.Results.KeyGeneration
 public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Algorithms.Factoring.RSA2048
 import all QuantumAlg.Algorithms.Factoring.RSA.Results
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Borrowed.Run
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.ClassicalPool.Counts
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Endpoint
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Ledger
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Space
 import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.ClassicalCount
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Endpoint
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.GateBudget
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.OddTime
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Peak
 import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Peak.Bound
 
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.EventCount
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath.ClassicalLedger
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath.Toffoli
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Events
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Counts
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Resources
 
 /-! # Original ordered key guarantee and actual four-batch RSA-2048 resources -/
 

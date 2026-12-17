@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Layout.Quantum.Selection
 import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Base.Layout.Quantum
 public import Mathlib.Logic.Equiv.Basic
 
 /-!

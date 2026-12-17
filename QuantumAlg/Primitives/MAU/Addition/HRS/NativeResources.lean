@@ -41,7 +41,7 @@ private lemma hrs_count_zero (width : Nat) (constant : Fin (2 ^ width))
     rw [← equality]
     simp [primitiveAlphabet, ResourcePool.ofList]
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       rw [hrsOneDirty_native_count]
       by_cases base : width ≤ 1
       · rw [ite_eq_left base, ite_eq_right hx, Nat.mul_zero]

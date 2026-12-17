@@ -13,11 +13,8 @@ import all QuantumAlg.Primitives.Arithmetic.Comparator
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule.ZeroTestValue
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Util.ZModUnits
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 
 /-!
 # Encoded base-gate modular-addition target-update witnesses
@@ -195,13 +192,9 @@ def toWitness (w : RawCanonicalWitness E) : Witness E where
 end RawCanonicalWitness
 
 namespace PowerOfTwo
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- Canonical `n`-bit residue encoding for the power-of-two modulus. -/
-def residueEncoding (n : Nat) : BinaryResidueEncoding (2 ^ n) n where
-  modulus_pos := by
-    exact pow_pos (by decide : (0 : Nat) < 2) n
-  register_fits := le_rfl
+lemma residueEncoding (n : Nat) : BinaryResidueEncoding (2 ^ n) n :=
+  ⟨pow_pos (by decide : (0 : Nat) < 2) n, le_rfl⟩
 
 /-- Carry-work labels used by the VBE full-adder route. -/
 abbrev CarryWork (n : Nat) : Type :=
@@ -577,7 +570,7 @@ lemma carryStageIndexStep_get_workCarry_natAddCarry
           x.2.1.val x.1.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           carryStageIndexStep_get_workCarry_recurrence_testBit n j x
@@ -790,12 +783,9 @@ def cleanWorkWitness (n : Nat) : CleanWorkWitness n where
 end PowerOfTwo
 
 namespace Mod2
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- One-bit canonical residue encoding for `ZMod 2`. -/
-def residueEncoding : BinaryResidueEncoding 2 1 where
-  modulus_pos := by decide
-  register_fits := by decide
+lemma residueEncoding : BinaryResidueEncoding 2 1 :=
+  ⟨by decide, by decide⟩
 
 /-- One CNOT implements target update over `ZMod 2`. -/
 def cnotProgram :
@@ -834,12 +824,9 @@ def witness : Witness residueEncoding :=
 end Mod2
 
 namespace Mod4
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- Two-bit canonical residue encoding for `ZMod 4`. -/
-def residueEncoding : BinaryResidueEncoding 4 2 where
-  modulus_pos := by decide
-  register_fits := by decide
+lemma residueEncoding : BinaryResidueEncoding 4 2 :=
+  ⟨by decide, by decide⟩
 
 /-- Least-significant target bit in the packed target/scratch/flag layout. -/
 def targetLSB : Fin (encoding residueEncoding).width :=
@@ -1075,13 +1062,9 @@ def toWitness (w : RawCanonicalWitness E) : Witness E where
 end RawCanonicalWitness
 
 namespace PowerOfTwo
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- Canonical `n`-bit residue encoding for the power-of-two modulus. -/
-def residueEncoding (n : Nat) : BinaryResidueEncoding (2 ^ n) n where
-  modulus_pos := by
-    exact pow_pos (by decide : (0 : Nat) < 2) n
-  register_fits := le_rfl
+lemma residueEncoding (n : Nat) : BinaryResidueEncoding (2 ^ n) n :=
+  ⟨pow_pos (by decide : (0 : Nat) < 2) n, le_rfl⟩
 
 /-- Carry-work labels used by the VBE full-adder route with one auxiliary
 residue field. -/
@@ -1517,7 +1500,7 @@ lemma carryStageIndexStep_get_workCarry_natAddCarry
           x.2.2.1.val x.1.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           carryStageIndexStep_get_workCarry_recurrence_testBit n j x
@@ -1760,12 +1743,9 @@ def cleanWorkWitness (n : Nat) : CleanWorkWitness n where
 end PowerOfTwo
 
 namespace Mod2
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- One-bit canonical residue encoding for `ZMod 2`. -/
-def residueEncoding : BinaryResidueEncoding 2 1 where
-  modulus_pos := by decide
-  register_fits := by decide
+lemma residueEncoding : BinaryResidueEncoding 2 1 :=
+  ⟨by decide, by decide⟩
 
 /-- One CNOT implements target update over `ZMod 2`, preserving the auxiliary
 field. -/
@@ -1809,12 +1789,9 @@ def witness : Witness residueEncoding :=
 end Mod2
 
 namespace Mod4
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- Two-bit canonical residue encoding for `ZMod 4`. -/
-def residueEncoding : BinaryResidueEncoding 4 2 where
-  modulus_pos := by decide
-  register_fits := by decide
+lemma residueEncoding : BinaryResidueEncoding 4 2 :=
+  ⟨by decide, by decide⟩
 
 /-- Least-significant target bit in the packed target/auxiliary/scratch/flag
 layout. -/

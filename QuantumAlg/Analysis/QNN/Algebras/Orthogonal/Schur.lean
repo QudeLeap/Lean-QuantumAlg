@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Analysis.QNN.Core.Trainability
 public import QuantumAlg.Analysis.QNN.Algebras.Orthogonal.DLA
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.Algebra
-import all QuantumAlg.Analysis.QNN.Interface.SchurGeneric
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.SchurFamily
 import all QuantumAlg.Analysis.QNN.Algebras.Orthogonal.DLA
 

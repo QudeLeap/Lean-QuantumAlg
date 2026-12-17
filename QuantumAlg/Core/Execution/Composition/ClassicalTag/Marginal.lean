@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Composition.ClassicalTag
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Marginal
-import all QuantumAlg.Core.Execution.State.History
 
 /-!
 # Forgetting decoded service and path tags

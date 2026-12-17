@@ -16,14 +16,11 @@ public import QuantumAlg.Core.Execution.Input.Successor
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Execution.Circuit.Reassociation
 public import QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
-public import QuantumAlg.Algorithms.Factoring.Common
+public import QuantumAlg.Util.FailureBudget
 public import QuantumAlg.Util.NumberTheory.Factoring
 public import Mathlib.Data.Nat.Prime.Defs
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Schedule
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Placement
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Model
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Semantics
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 
 /-!

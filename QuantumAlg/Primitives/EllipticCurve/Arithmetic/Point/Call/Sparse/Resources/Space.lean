@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 
 /-! # Complete original Sparse Call resident and auxiliary space -/
 

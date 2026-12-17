@@ -18,21 +18,28 @@ It adds no runtime register or classical instruction.
 
 namespace QuantumAlg.Factoring.RSA
 
-/-- A batch has two required members followed by this many additional members. -/
-public class Configuration where
-  /-- Members following the two mandatory samples in the actual batch. -/
-  additionalMembers : Nat
+/-- The count is a construction index. Its instance carries only a lower-bound proof. -/
+public class Configuration (additionalMembers : outParam Nat) : Prop where
   originalMembers : 14 ≤ additionalMembers
 
-/-- The generic RSA construction retains its original sixteen-member batch. -/
-public instance defaultConfiguration : Configuration := ⟨14, by decide⟩
+/-- The generic construction retains the original sixteen-member batch. -/
+public instance defaultConfiguration : Configuration 14 := ⟨by decide⟩
+
+/-- The count has already been checked against the original construction. -/
+@[expose] public def Configuration.checked {extra : Nat} [configuration : Configuration extra] :
+    { k : Nat // 14 ≤ k } :=
+  ⟨extra, configuration.originalMembers⟩
+
+/-- Actual member count beyond the first pair, with no hidden input data. -/
+@[expose] public def Configuration.additionalMembers {extra : Nat} [Configuration extra] : Nat :=
+  Configuration.checked.val
 
 /-- Number of actual chronological members selected by the public configuration. -/
-@[expose] public def membersPerBatch [configuration : Configuration] : Nat :=
-  configuration.additionalMembers + 2
+@[expose] public def membersPerBatch {extra : Nat} [Configuration extra] : Nat :=
+  Configuration.additionalMembers + 2
 
 /-- The RSA-2048 construction executes twenty members in every batch. -/
-@[expose, instance_reducible] public def Configuration.rsa2048 : Configuration := ⟨18, by decide⟩
+public lemma Configuration.rsa2048 : Configuration 18 := ⟨by decide⟩
 
 /-- The RSA-2048 construction performs four complete batches. -/
 @[expose] public def Configuration.rsa2048Batches : Nat := 4

@@ -39,7 +39,7 @@ public abbrev model : ExecutionModel := .quantum SemiclassicalFourierGate.model 
 
 /-- Logical positions refer to the same physical systems throughout execution. -/
 public def qubitLayout (n : Nat) : QubitLayout n :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 /-- Every input system has dimension two. -/
 public def bankLayout (n : Nat) : QuantumLayout n := (qubitLayout n).toQuantumLayout

@@ -13,11 +13,8 @@ import all QuantumAlg.Primitives.Arithmetic.Comparator
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule.ZeroTestValue
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Util.ZModUnits
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Primitives.MAU.Addition.StructuredCircuit
 
 /-!

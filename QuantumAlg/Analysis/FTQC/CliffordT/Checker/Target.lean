@@ -13,7 +13,6 @@ public import QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Rational target intervals for standard Z rotations

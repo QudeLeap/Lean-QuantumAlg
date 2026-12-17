@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Execution
 import all QuantumAlg.Components.Classical.Modular.NativePower.Preservation
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # The actual half-order power preserves the rest of its original classical frame

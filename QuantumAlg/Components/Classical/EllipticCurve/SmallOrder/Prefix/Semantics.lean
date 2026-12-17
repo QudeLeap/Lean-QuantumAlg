@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Store
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Complete records of the actual paid small-order prefix

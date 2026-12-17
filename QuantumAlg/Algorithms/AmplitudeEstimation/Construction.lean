@@ -10,17 +10,11 @@ public import QuantumAlg.Algorithms.AmplitudeEstimation.Basic
 public import QuantumAlg.Core.Measure
 public import QuantumAlg.Core.Measure.Distribution
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Basic
-import all QuantumAlg.Algorithms.QPE.Analysis
-import all QuantumAlg.Algorithms.QPE.Basic
-import all QuantumAlg.Algorithms.QPE.Construction
-import all QuantumAlg.Algorithms.QPE.WindowProbability
-import all QuantumAlg.Algorithms.QPE.Circuit.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Layout.Qubit
+import all QuantumAlg.Primitives.QPE.Analysis
+import all QuantumAlg.Primitives.QPE.Construction
+import all QuantumAlg.Primitives.QPE.WindowProbability
 import all QuantumAlg.Core.Measure
 import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Primitives.AmplitudeAmplification.Construction
 import all QuantumAlg.Util.Real.PeriodicSinSq
 
 /-!
@@ -55,7 +49,7 @@ def inputState {n : Nat} (E : GeneralAmplitudeEstimationInput n) (t : Nat) :
     QubitLayout.State (qpeLayout t n) where
   state := PureState.ofNormalized (allZeroInput E t)
     (qpeLayout t n).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Independent source target: mathematical QPE after the source-granted preparation. -/
 def sourceOperator {n : Nat} (E : GeneralAmplitudeEstimationInput n) (t : Nat) :
@@ -71,7 +65,7 @@ def evolvedState {n : Nat} (E : GeneralAmplitudeEstimationInput n) (t : Nat) :
   { state := PureState.ofNormalized
       ((sourceOperator E t).apply (allZeroInput E t))
       (qpeLayout t n).systemIdx
-    system_idx_eq := rfl }
+    systemIdxEq := rfl }
 
 /-! ### Coherent prepared-state output distribution -/
 

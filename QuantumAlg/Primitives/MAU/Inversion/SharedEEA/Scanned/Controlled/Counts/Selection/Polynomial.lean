@@ -8,11 +8,8 @@ module
 
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.Bounds
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Selection
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Phase.Quotient.Gates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.SourceWord.Polynomial
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Resources.Polynomial
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Resources
-import all QuantumAlg.Components.GateModel.Algorithm.Resources
 
 /-! # Independent resources of actual paid Sign selection and quotient updates -/
 

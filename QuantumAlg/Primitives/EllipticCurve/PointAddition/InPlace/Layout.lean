@@ -53,8 +53,6 @@ structure Registers (fieldWidth counterWidth : Nat) where
   arithmetic : MK.Compact.Registers fieldWidth counterWidth
 deriving DecidableEq, Repr
 
-attribute [nolint unusedArguments] instReprRegisters.repr
-
 /-- Product view used by the physical encoding. -/
 abbrev RegisterTuple (fieldWidth counterWidth : Nat) :=
   Bool ×

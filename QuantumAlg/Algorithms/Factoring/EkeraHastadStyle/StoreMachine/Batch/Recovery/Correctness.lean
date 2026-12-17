@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Recovery.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Restoration
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Deterministic recovery of the actual native batch stores

@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
 import all QuantumAlg.Core.Algorithm.Unitary.Owned
 import all QuantumAlg.Core.Algorithm.Unitary.Owned.Binary
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Static size of the actual owned unitary execution wrapper -/
 

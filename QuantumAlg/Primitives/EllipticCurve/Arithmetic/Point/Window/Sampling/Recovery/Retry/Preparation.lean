@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Stored
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word
 import all QuantumAlg.Components.QuditShift.Qubit
 import all QuantumAlg.Components.QuditShift.Reset.Circuit
 import all QuantumAlg.Core.Execution.QubitReadouts

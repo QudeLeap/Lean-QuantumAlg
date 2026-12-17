@@ -7,9 +7,8 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Values
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Values
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Soundness of checked known-order recovery candidates

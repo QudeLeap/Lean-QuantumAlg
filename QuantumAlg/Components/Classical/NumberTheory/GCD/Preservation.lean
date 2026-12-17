@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.RetainedSemantics
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Original reads and complete borrowed restoration of native GCD

@@ -8,14 +8,9 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Store.Instrument
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource.Insertion
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Physical
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Projector
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Insertion
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Channel.Retained
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Tensor
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Channel
 
 /-!
 # Actual physical teleportation instrument with retained Alice labels

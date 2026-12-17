@@ -11,9 +11,7 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.R
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Source
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Inactive
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control.Word
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Seeded
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
 
 /-! # Common field and control data for the sparse save and its feedback phase -/
 

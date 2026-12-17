@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization
-
 
 /-! # The original offset loader's physical placement in the retained retry bank -/
 

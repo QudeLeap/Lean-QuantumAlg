@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Offset
 import all QuantumAlg.Components.Encoded.BitGates.Parallel
 import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Complete execution of the stored-word offset

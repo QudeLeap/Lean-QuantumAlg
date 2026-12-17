@@ -77,9 +77,6 @@ private lemma redraw_weight (store : Store (context base noQuantum N))
       (parameter_source_ne base noQuantum N)).trans
         (Store.read_write_same _ _ _)
 
-set_option maxHeartbeats 1000000 in
--- The state carries the full bank and reference; aligning its two execution views
--- requires more reduction than the default per-declaration heartbeat budget.
 /-- The actual uniform redraw has one common new parameter and source while
 preserving any separated old value and the entire external reference. -/
 lemma redraw_frame_reference {shape : CShape}

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Time
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Reset.State
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Density
-import all QuantumAlg.Core.Execution.Basis.Seeded
 
 /-! # The same selected round reestablishes the required zero seed on its full reference -/
 

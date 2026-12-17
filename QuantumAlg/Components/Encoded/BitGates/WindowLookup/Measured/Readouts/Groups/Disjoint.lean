@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 
 /-! # Disjoint live contexts for distinct measurement result cells -/
 

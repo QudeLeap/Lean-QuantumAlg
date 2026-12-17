@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.WorkspaceReuse
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.InPlace.Forward.Gates
-import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Trace
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 
 /-!
 # The actual forward EEA and its adjoint on reused arithmetic words

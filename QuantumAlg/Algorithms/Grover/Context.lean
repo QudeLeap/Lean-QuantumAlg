@@ -16,16 +16,10 @@ public import QuantumAlg.Components.Oracle.UnitarySource.Model
 public import QuantumAlg.Components.Oracle.Phase.Operator
 import all QuantumAlg.Algorithms.Grover.Construction
 import all QuantumAlg.Algorithms.Grover.Elementary.Laws
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 import all QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Reindex
 
 /-!
 # Grover's actual owned input register

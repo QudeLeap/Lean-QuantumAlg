@@ -15,29 +15,9 @@ import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
-import all QuantumAlg.Core.Algorithm.Unitary.Laws
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Independent Fourier input, target state, and space specification
@@ -57,7 +37,7 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 public abbrev model : ExecutionModel := .quantum FourierGate.model .empty
 
 private def qubitLayout (n : Nat) : QubitLayout n :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 private def layout (n : Nat) : QuantumLayout n := (qubitLayout n).toQuantumLayout
 

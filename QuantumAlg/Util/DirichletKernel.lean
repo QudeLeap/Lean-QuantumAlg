@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Finite trigonometric-sum (Dirichlet-kernel) identities (quantum-free)

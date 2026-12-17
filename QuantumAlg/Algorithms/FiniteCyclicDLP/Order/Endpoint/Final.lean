@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Scalar
 public import QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Circuit.Restoration
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Size

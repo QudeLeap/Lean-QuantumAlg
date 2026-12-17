@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Expansion
+import all QuantumAlg.Util.FiniteCyclicDLP.Order.Expansion
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Denominator
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Control
 

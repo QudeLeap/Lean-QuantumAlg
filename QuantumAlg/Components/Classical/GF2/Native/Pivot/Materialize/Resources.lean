@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize
 import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Actual pivot-mask events, durations and lexical space

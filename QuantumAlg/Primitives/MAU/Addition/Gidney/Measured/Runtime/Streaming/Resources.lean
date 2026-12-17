@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Streaming.Records
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement.Resources
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Execution.Circuit.Switch.Size
 import all QuantumAlg.Core.Execution.Circuit.Weighted
 

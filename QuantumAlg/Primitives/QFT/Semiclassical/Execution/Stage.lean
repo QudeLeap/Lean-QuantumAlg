@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
 import all QuantumAlg.Core.Execution.Measured.FiniteStage
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Actual semiclassical Fourier head stage on complete stored blocks

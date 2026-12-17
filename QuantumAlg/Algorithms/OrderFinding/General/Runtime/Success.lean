@@ -7,10 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Distribution
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Mathematics
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.SourceEvent
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Analysis
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.SourceMass
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Mathematics
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Analysis
+import all QuantumAlg.Primitives.OrderFinding.Native.Born.SourceMass
 
 /-!
 # Original source success bound for the actual runtime program

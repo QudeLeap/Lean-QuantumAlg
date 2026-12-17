@@ -8,12 +8,11 @@ module
 
 public import QuantumAlg.Core.Base.Accounting.Context
 public import QuantumAlg.Core.Execution.Input
-public import QuantumAlg.Algorithms.OrderFinding.Oracle
-public import QuantumAlg.Algorithms.OrderFinding.General.Recovery.Specification
+public import QuantumAlg.Components.Oracle.ModExp
+public import QuantumAlg.Primitives.OrderFinding.Recovery.Specification
 import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # The actual borrowed modular base of general order finding

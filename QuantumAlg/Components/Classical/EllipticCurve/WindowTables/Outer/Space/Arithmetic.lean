@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space.Bound
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
 
 /-!
 # Actual arithmetic peaks beneath the four reused scalar words

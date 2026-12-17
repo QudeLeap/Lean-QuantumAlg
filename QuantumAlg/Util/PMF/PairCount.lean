@@ -42,7 +42,7 @@ lemma independentReplicate_hasPairProbability_mono {Sample : Type}
     _ ≤ ∑' head, distribution head *
         ((independentReplicate distribution count).map (List.cons head)).toOuterMeasure
           {samples | HasPair relation samples} := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro head
       apply mul_le_mul_right
       rw [PMF.toOuterMeasure_map_apply]

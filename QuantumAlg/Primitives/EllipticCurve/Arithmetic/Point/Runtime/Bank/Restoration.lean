@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Layout
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # Full actual workspace restoration under a canonical forward native product

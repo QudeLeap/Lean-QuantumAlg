@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Terminal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Shared
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source.Execution
-import all QuantumAlg.Core.Execution.Composition.Identity
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Runtime
 
 /-!

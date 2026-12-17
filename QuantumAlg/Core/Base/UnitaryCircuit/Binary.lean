@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Actual qubit-circuit matrices in binary coordinates

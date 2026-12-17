@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!

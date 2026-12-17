@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.Pauli.JordanWigner.Permutations
 import all QuantumAlg.Components.Pauli.JordanWigner.Permutations
-import Mathlib.Tactic
 
 /-!
 # Nested commutators of complete matchings

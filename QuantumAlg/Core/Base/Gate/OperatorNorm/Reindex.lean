@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.Gate.OperatorNorm
 public import QuantumAlg.Core.Base.Control.Operator
 import all QuantumAlg.Core.Base.Gate.OperatorNorm
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.Analysis.CStarAlgebra.Hom

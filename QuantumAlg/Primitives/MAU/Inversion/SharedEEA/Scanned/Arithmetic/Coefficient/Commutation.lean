@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Address.Commutation
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Preservation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Window.Program
 
 /-!
 # Original coefficient arithmetic commutes with complete actual address preparation

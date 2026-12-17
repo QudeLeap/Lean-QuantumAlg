@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Look
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.OriginalOperator
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Selector.Match
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split
-import Lean.Elab.Tactic.Omega
 
 /-! # The actual fixed lookup preserves the complete original stored-table matrix -/
 

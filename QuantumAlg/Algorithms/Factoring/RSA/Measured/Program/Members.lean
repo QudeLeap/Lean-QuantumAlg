@@ -22,7 +22,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured

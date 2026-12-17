@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Target
 import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import Lean.Elab.Tactic.Omega
 
 /-! # The original generator and target in the complete paid preparation record -/
 

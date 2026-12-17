@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
-import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual chronological Store and native paths of retained adder outcomes

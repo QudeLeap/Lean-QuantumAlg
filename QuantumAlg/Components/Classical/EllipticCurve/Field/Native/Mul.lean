@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Reduction
 import all QuantumAlg.Components.Classical.Modular.NativePower.Arithmetic
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Actual original full-product field multiplication

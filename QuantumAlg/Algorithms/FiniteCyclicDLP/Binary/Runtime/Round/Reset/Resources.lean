@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Native.Resources
-import all QuantumAlg.Primitives.ZReset.Sequence
-import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-! # The round's actual physical reset retains its old gate and time allowances -/

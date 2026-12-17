@@ -9,11 +9,6 @@ module
 public import QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Results
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Results
-import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Execution.Context
-import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Native
-import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Signal
-import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Static size of the selected QPP word and its complete execution -/
 

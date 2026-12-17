@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State.History
 
 /-! # Compose actual circuits after forgetting only each newly generated path -/
 

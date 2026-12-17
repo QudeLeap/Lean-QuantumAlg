@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Placement
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Semantics
 
 /-!
 # Shared interpretation of the complete five-block Fold word

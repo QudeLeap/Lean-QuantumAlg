@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.Classical.FirstAccepted.Semantics
 import all QuantumAlg.Components.Classical.FirstAccepted.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Exact execution of each selected first-accepted copy arm

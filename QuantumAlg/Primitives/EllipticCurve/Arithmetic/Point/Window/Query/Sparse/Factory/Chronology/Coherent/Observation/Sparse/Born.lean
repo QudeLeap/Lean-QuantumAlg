@@ -56,7 +56,7 @@ private def sparse_born_offset_power : Nat :=
 private def sparse_born_good_rows : Set (Branch (Nat.add scalarWidth 4)) :=
   let offset := @actualObservationOffset base capacity scalarWidth empty services History original
   let admitted := actualAdmissibleBranches witness offset
-  fun row => row ∈ admitted
+  { row | row ∈ admitted }
 
 private def sparse_born_from_observed_test_family
     (event : Branch (Nat.add scalarWidth 4) → Bool) :=

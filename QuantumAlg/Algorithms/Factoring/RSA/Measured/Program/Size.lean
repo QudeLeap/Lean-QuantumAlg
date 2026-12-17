@@ -13,15 +13,8 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Configuration
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Size
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Allocation
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Size
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Execution.Circuit.Size.Range
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import Lean.Elab.Tactic.Omega
 
 /-! # Complete literal size of the original finite measured RSA run -/
 
@@ -76,7 +69,7 @@ private lemma six_part_size_le {a b c d e f aMax bMax cMax dMax eMax fMax : Nat}
       aMax + bMax + cMax + dMax + eMax + fMax + 5 := by
   omega
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private def allocatedLimit (count : Nat) : Nat := 3 + count * (2 * membersPerBatch + 8)
 
@@ -84,7 +77,7 @@ private def membersLimit (N : Nat) : Nat :=
   1 + membersPerBatch * (ProductDispatch.Member.codeSizeLimit N + 1)
 
 private def recoveryLimit (N : Nat) : Nat :=
-  LatticeFixedBatchRecoveryMachine.originalRecoverySizeLimit N configuration.additionalMembers
+  LatticeFixedBatchRecoveryMachine.originalRecoverySizeLimit N Configuration.additionalMembers
 
 private def batchLimit (N : Nat) : Nat := 1 + membersLimit N + recoveryLimit N
 

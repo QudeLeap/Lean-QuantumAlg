@@ -11,12 +11,10 @@ public import QuantumAlg.Core.Base.Gate.Unitary
 public import QuantumAlg.Components.Oracle.Reflection
 public import QuantumAlg.Util.Polynomial.Basic
 import all QuantumAlg.Components.Control
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Oracle.BlockEncoding
 import all QuantumAlg.Components.Oracle.Reflection
 import all QuantumAlg.Components.Oracle.SignalProcessing
 import all QuantumAlg.Primitives.QSP.SingleQubit.PhaseSynthesis
-import all QuantumAlg.Util.Polynomial
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 import Mathlib.Analysis.Matrix.PosDef
@@ -433,9 +431,8 @@ lemma polynomialOperator_real_evenOdd_double_average_recompose {n : Nat}
         (1 / 2 : ℂ) • realPolynomialToComplex ((2 : ℝ) • realPolynomialOddPart PRe) =
         realPolynomialToComplex PRe := by
     ext k
-    have hmod : k % 2 = 0 ∨ k % 2 = 1 := by omega
-    rcases hmod with hmod | hmod <;>
-      simp [Polynomial.coeff_add, realPolynomialToComplex,
+    rcases Nat.mod_two_eq_zero_or_one k with hmod | hmod <;>
+      simp [realPolynomialToComplex,
         realPolynomialEvenPart_coeff, realPolynomialOddPart_coeff, hmod]
   calc
     (1 / 2 : ℂ) • polynomialOperator

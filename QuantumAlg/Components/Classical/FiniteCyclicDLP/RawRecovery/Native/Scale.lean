@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Model
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Actual full-width Fourier frequency rescaling

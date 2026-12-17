@@ -13,10 +13,7 @@ import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 import all QuantumAlg.Core.Execution.State.History.Selection.Allocation
 
 import all QuantumAlg.Core.Execution.Composition.History.Selection
-import all QuantumAlg.Core.Execution.Control
 import all QuantumAlg.Core.Execution.Classical.Branch.Laws
-import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-!
 # Complete initial-history fibers of allocating and fixed native circuits

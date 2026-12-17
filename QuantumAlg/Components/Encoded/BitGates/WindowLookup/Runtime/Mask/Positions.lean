@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Parallel
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Core.Base.Layout.Qubit
 
 /-! # Use the original local physical qubit identities for a separated interval -/
 
@@ -17,8 +16,8 @@ namespace QuantumAlg.EncodedBit.WindowLookup.RuntimeTable.MaskParallel
 noncomputable section
 
 private def physicalLayout (ctx : RuntimeCtx .quantum) : QubitLayout ctx.systemCount where
-  physical_idx := fun index => (ctx.quantumLayout.wire index).identity
-  physical_idx_injective := ctx.quantumLayout.identityInjective
+  physicalIdx := fun index => (ctx.quantumLayout.wire index).identity
+  physicalIdxInjective := ctx.quantumLayout.identityInjective
 
 private lemma physical_wires (ctx : RuntimeCtx .quantum)
     (qubits : ∀ index, (ctx.quantumLayout.wire index).dimension = 2) :

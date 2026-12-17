@@ -18,8 +18,6 @@ namespace QuantumAlg.QubitTwoDesign.PauliNormalizer.Y
 open Matrix
 open scoped ComplexOrder Kronecker Quaternion QuadraticAlgebra
 
-set_option maxHeartbeats 8000000 in
--- Exhaustive Pauli-Y conjugation over the eight axis codes needs this local budget.
 lemma axis (negative : Bool) (coordinate : Fin 4) :
     qubitClifford (.axis negative coordinate) * pauliY *
         (qubitClifford (.axis negative coordinate))ᴴ ∈ signedRawPauliSet := by

@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint.Execution
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Stage
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Static allowance of the actual variable modular multiplier -/
 

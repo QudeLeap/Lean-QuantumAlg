@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
 import all QuantumAlg.Core.Execution.Preparation.Resources
 import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
 
 /-! # Independent original EH preparation and member budgets -/
 

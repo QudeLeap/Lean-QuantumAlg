@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.PrimeAcceptance
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Calibration
-import all QuantumAlg.Util.RSA.KeyGeneration
 
 /-!
 # Original ordered-key success for the completed EH execution
@@ -136,7 +134,7 @@ private lemma good_branch_floor (pair : RSA.RSAKeyPairBits bitWidth)
       _ (inputs pair) (fun _ => admitted pair)]
   let good : GoodKeyModel pair.modulus :=
     ⟨bitWidth, pair, rfl, effective, Nat.lt_of_not_ge pairGood⟩
-  have conditional := (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le good)
+  have conditional := (pow_le_pow_left (NativeBatchSuccess.sampled_none_le good)
     (NativeFiniteRetry.Calibration.retryCount η)).trans
     (NativeFiniteRetry.Calibration.retryBatchFailure_le_halfTarget
       good.effective η etaPositive)

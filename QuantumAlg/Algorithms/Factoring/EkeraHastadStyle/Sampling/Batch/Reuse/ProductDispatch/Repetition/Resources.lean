@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Accounting
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 
 /-! # Original complete path budgets for chronological literal rounds -/
 

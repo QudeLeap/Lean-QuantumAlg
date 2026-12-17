@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Borrowed
-import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
 # Physical borrowed and complementary positions after fresh preparation

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Effect
 import all QuantumAlg.Core.Execution.Instrument.Comparison.Range
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # An unchanged joint Store and output expression preserve the original-input relation -/
 

@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.Group.Nat
 
 /-!
 # Finite difference, borrow and exact natural clipping

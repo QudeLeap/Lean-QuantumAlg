@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Schedule
-import all QuantumAlg.Core.Execution.Circuit
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import Lean.Elab.Tactic.Omega
 
 /-! # Fixed forward or reverse traversals of the original physical mask layers -/
 

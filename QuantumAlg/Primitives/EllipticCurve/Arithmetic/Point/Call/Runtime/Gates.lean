@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Runtime.Ports
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 
 /-!
 # Literal runtime save and recomputation on the complete Window bank

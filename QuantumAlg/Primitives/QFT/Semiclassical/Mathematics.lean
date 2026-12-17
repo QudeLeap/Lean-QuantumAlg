@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Measure.Kraus
 import all QuantumAlg.Core.Measure.Kraus
-import Mathlib.Tactic.Ext
 
 /-!
 # Recursive coherent and adaptive Fourier instruments

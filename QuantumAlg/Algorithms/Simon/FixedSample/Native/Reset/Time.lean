@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Resources
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Exact quantum duration and retained work of the two reset batches

@@ -11,9 +11,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.De
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Quantum.Counts
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Quantum.Time
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Space
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Resources
-
-import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage.Duration
 
 /-! # Quantum coordinate preservation and paid classical overhead on the selected stage -/
 

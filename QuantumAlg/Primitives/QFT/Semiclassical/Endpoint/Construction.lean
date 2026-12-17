@@ -13,9 +13,6 @@ public import QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Context
 import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Construction
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Complete semiclassical Fourier execution

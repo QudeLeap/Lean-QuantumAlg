@@ -10,19 +10,13 @@ public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Predicate
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Resources
 public import QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed
-public import QuantumAlg.Algorithms.OrderFinding.Native
+public import QuantumAlg.Primitives.OrderFinding.Native
 public import QuantumAlg.Util.Order.Finding
 public import QuantumAlg.Core.Execution.Input
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Distribution
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Resources
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Validity
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Measure.Distribution
 
 /-! # Exact-grid order finding on the original two borrowed inputs -/
 

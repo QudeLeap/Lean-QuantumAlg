@@ -12,8 +12,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.De
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Size
 import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Core.Execution.Measurement.Size
 
 /-!
 # Independent stored size of one fixed paid observation

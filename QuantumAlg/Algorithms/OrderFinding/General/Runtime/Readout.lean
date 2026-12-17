@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Construction
-import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs
 
 /-!
 # Exact actual input and sampled-word reads through allocation

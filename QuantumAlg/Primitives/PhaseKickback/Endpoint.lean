@@ -14,21 +14,10 @@ public import QuantumAlg.Core.Algorithm
 public import QuantumAlg.Core.Algorithm.Unitary.Requirement
 public import QuantumAlg.Core.Execution.Owned.Qubits
 import all QuantumAlg.Primitives.PhaseKickback.Construction
-import all QuantumAlg.Primitives.PhaseKickback.Basic
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Core.Execution.Owned.Qubits
-import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 
 /-!
 # Complete XOR-oracle phase kickback

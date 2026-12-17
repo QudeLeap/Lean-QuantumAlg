@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Character.Low
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute
-import all QuantumAlg.Primitives.MeasuredUncompute.Character
-import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame.Field
-import all QuantumAlg.Primitives.WalshHadamard.Mathematics
 
 /-!
 # Actual recomputation consumes arbitrary full masks at a zero-high target boundary

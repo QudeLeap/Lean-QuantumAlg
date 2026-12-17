@@ -11,9 +11,7 @@ public import QuantumAlg.Util.RSA.KeyGeneration
 public import QuantumAlg.Util.RSA.GeneratorOrder
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters
-import all QuantumAlg.Util.NumberTheory.Factoring
 import all QuantumAlg.Util.RSA.GeneratorOrder
-import Mathlib.Tactic.Linarith
 
 /-!
 # Canonical Ekerå–Håstad proof-side key model

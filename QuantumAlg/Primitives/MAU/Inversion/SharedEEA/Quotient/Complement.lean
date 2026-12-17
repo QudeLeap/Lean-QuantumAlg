@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 
 /-!
 # Actual phase-controlled complement of quotient length

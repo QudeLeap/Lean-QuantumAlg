@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-! # Literal native multiplicities for the shared zero-reflection routes -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Retained.Context
 import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # Execution and structural reads for the two literal retained output cells -/
 

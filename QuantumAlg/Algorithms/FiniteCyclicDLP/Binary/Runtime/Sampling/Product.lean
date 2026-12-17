@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Reference
 import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 
 /-! # The real paid prefix has a product of the actual selected sample factors -/
 

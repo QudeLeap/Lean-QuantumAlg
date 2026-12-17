@@ -7,12 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Fredkin
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Native Toffoli bound derived from the actual measured multiplier word

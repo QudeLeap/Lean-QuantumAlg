@@ -33,7 +33,7 @@ def eventEnvelope (N : Nat) : ResourcePool model :=
       LatticeNearestPlaneThree.eventEnvelope (LatticeWideLllMachine.Width N))
 
 -- Specializing the three-stage nearest-plane bound elaborates its dependent path.
-set_option maxRecDepth 4096 in
+set_option maxRecDepth 1280 in
 /-- Every actual saved-target path satisfies the full independent native coordinate budget. -/
 lemma pairToNearestPlaneSavedTargetInto_pool_le (refs : Refs ctx N)
     (path : (pairToNearestPlaneSavedTargetInto refs).Path) :

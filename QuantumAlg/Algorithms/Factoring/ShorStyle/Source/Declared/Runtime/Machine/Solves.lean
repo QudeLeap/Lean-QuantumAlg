@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Size.Run
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Protocol
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Solves
-import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
 
 /-!
 # Original success and all resources of the same complete declared Shor machine

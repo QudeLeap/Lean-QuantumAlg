@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Domain
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Measurement
-import all QuantumAlg.Core.Execution.Prepared.BasisSupport
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 
 /-!
 # Actual prepared support before the measured arithmetic body

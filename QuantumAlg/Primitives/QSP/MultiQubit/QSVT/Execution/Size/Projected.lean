@@ -12,8 +12,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Balanced
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Constant
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Components.Gates.Construction
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Stored size of the actual projected QSVT words

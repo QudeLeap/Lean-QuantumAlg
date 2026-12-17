@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Layer.Denominators
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Layer.Coordinates
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Batch
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Columns
 
 /-!
 # Full coordinate values retained through the actual C/D inverse stages

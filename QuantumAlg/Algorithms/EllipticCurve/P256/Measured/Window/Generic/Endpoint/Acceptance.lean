@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Domain
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Retry.Scoped.VerifiedFloor
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Recovery.Contract
-import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
 
 /-! # The reference-uniform success floor on the actual common P-256 run -/
 
@@ -39,7 +38,7 @@ private lemma endpoint_admitted :
 private lemma projected_point_mass {A B : Type} (joint : PMF (A × B)) (value : B) :
     (joint.map Prod.snd) value = joint.toOuterMeasure {pair | pair.2 = value} :=
   let direct := PMF.toOuterMeasure_apply_singleton (joint.map Prod.snd) value
-  let mapped := PMF.toOuterMeasure_map_apply Prod.snd joint (fun y => y = value)
+  let mapped := PMF.toOuterMeasure_map_apply Prod.snd joint { y | y = value }
   Eq.trans (Eq.symm direct) mapped
 
 private lemma accepted_output_mass {Caller Output : Type}

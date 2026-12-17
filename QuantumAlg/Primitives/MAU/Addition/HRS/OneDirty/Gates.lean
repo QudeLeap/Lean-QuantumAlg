@@ -86,7 +86,7 @@ lemma hrsOneDirtyGates_step (width : Nat) (constant : Fin (2 ^ width))
     (state : OneDirtyRegisters width) :
     stepList (oneDirtyGates width constant) state = oneDirtyOutput constant state := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       by_cases base : width ≤ 1
       · rw [oneDirtyGates, dite_eq_left base]
         exact hrsOneDirtyBase_step width base constant state
@@ -101,7 +101,7 @@ lemma hrsOneDirtyGates_eventCost (width : Nat) (constant : Fin (2 ^ width)) :
     ResourcePool.ofList ((oneDirtyGates width constant).map (event .empty)) =
       (oneDirtyProgram width constant).eventCost := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       by_cases base : width ≤ 1
       · rw [oneDirtyGates, dite_eq_left base, oneDirtyProgram, dite_eq_left base,
           oneDirtyBaseProgram, programList_eventCost]

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Scope
 import all QuantumAlg.Primitives.ZReset.Frame
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Preserve the complete parent store during scoped bank reset

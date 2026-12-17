@@ -9,13 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation.Start
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation.Tail
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Rotation
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Context.Embedding.Framing
-import all QuantumAlg.Core.Execution.Context.Embedding.Union
-import all QuantumAlg.Core.Execution.Context.Union.Store.Laws
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # The same complete operand record across all five actual rotation layers -/
 

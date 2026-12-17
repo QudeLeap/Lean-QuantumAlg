@@ -35,7 +35,6 @@ variable {d : ℕ}
 local notation "k₀" => (NormalizedVector.ket (R := Qubits 1) 0)
 local notation "k₁" => (NormalizedVector.ket (R := Qubits 1) 1)
 
-
 /-!
 # Modified amplifier `A_α` (paper Lemma S9)
 
@@ -185,8 +184,7 @@ def quraG1α (d : ℕ) [NeZero d] (α : ℝ) :
       (if a.1 = 0 ∧ b.1 = 0 then (if a.2 = b.2 then 1 else 0) else 0)
 
 /-- `((R_y(t)−1₂)⊗|00⟩⟨00| + 1₂⊗1)` on the (ancilla, d²) register. -/
-@[nolint unusedArguments]
-def quraG4 (d : ℕ) [NeZero d] (t : ℝ) :
+def quraG4 (d : ℕ) (t : ℝ) :
     Matrix (Fin 2 × (Fin d × Fin d)) (Fin 2 × (Fin d × Fin d)) ℂ :=
   Matrix.of fun a b =>
     ((Y[t] a.1 b.1 - (if a.1 = b.1 then 1 else 0)) * quraKet00 d a.2 * quraKet00 d b.2) +
@@ -203,8 +201,7 @@ def quraKet1Mat (d : ℕ) (M : Matrix (Fin d × (Fin d × Fin d)) (Fin d) ℂ) :
   Matrix.of fun a s => k₁ a.1 * M (a.2.1, (a.2.2.1, a.2.2.2)) s
 
 /-- The `F_α|00⟩ = √(1−α²)|00⟩ + α|00⊥⟩` image tensored with `U†`. -/
-@[nolint unusedArguments]
-def quraFαImage (d : ℕ) [NeZero d] (α : ℝ) (U : Matrix (Fin d) (Fin d) ℂ) :
+def quraFαImage (d : ℕ) (α : ℝ) (U : Matrix (Fin d) (Fin d) ℂ) :
     Matrix (Fin d × (Fin d × Fin d)) (Fin d) ℂ :=
   Matrix.of fun a s =>
     (((Real.sqrt (1 - α ^ 2) : ℝ) : ℂ) * quraKet00 d (a.1, a.2.1) +
@@ -283,7 +280,7 @@ def quraAlphaT (α θ : ℝ) : ℝ :=
 
 /-- `G''_α = ((R_y(t)−1₂)⊗|00⟩⟨00| + 1₂⊗1)·(|1⟩⟨1|₂⊗F + |0⟩⟨0|₂⊗1)` with the
 base Householder `F` (`F†|00⊥⟩ = |00⟩`) and the angle `t` of Eq. (A.85). -/
-def quraGDoublePrime (d : ℕ) [NeZero d] (α θ : ℝ) :
+def quraGDoublePrime (d : ℕ) (α θ : ℝ) :
     Matrix (Fin 2 × (Fin d × Fin d)) (Fin 2 × (Fin d × Fin d)) ℂ :=
   quraG4 d (quraAlphaT α θ) * quraG1 d
 
@@ -295,7 +292,7 @@ def quraGPrimeTensor (d : ℕ) [NeZero d] (α : ℝ) :
       (if a.2.2.2 = b.2.2.2 then 1 else 0)
 
 /-- `G''_α ⊗ 1` on the (ancilla, three-qudit) register. -/
-def quraGDoublePrimeTensor (d : ℕ) [NeZero d] (α θ : ℝ) :
+def quraGDoublePrimeTensor (d : ℕ) (α θ : ℝ) :
     Matrix (Fin 2 × (Fin d × (Fin d × Fin d))) (Fin 2 × (Fin d × (Fin d × Fin d))) ℂ :=
   Matrix.of fun a b =>
     quraGDoublePrime d α θ (a.1, (a.2.1, a.2.2.1)) (b.1, (b.2.1, b.2.2.1)) *
@@ -303,8 +300,7 @@ def quraGDoublePrimeTensor (d : ℕ) [NeZero d] (α θ : ℝ) :
 
 /-- The modified-amplifier matrix
 `A_α,θ(U) = (1₂⊗E(U))·(G''_α⊗1)·(X⊗D(U))·(G'_α⊗1)`. -/
-@[nolint unusedArguments]
-def quraV1Fα (d : ℕ) [NeZero d] (α : ℝ) : Fin 2 × (Fin d × Fin d) → ℂ :=
+def quraV1Fα (d : ℕ) (α : ℝ) : Fin 2 × (Fin d × Fin d) → ℂ :=
   fun a => k₁ a.1 * (((Real.sqrt (1 - α ^ 2) : ℝ) : ℂ) * quraKet00 d a.2 +
     (α : ℂ) * quraKet00Perp d a.2)
 
@@ -535,7 +531,6 @@ lemma quraGPrime_collapse_t (d : ℕ) [NeZero d] (α : ℝ) (a : Fin 2 × (Fin d
   · intro h
     exact False.elim (h (Finset.mem_univ a.2.2.2))
 
-
 /-- The modified-amplifier matrix
 `A_α,θ(U) = (1₂⊗E(U))·(G''_α⊗1)·(X⊗D(U))·(G'_α⊗1)`. -/
 def quraModifiedAmplifier (d : ℕ) [NeZero d] (U : Matrix (Fin d) (Fin d) ℂ) (α θ : ℝ) :
@@ -634,7 +629,7 @@ def quraG1Tensor (d : ℕ) :
     quraG1 d (a.1, (a.2.1, a.2.2.1)) (b.1, (b.2.1, b.2.2.1)) * (if a.2.2.2 = b.2.2.2 then 1 else 0)
 
 /-- `((R_y(t)−1₂)⊗|00⟩⟨00| + 1₂⊗1)` tensored with the third-qudit identity. -/
-def quraG4Tensor (d : ℕ) [NeZero d] (t : ℝ) :
+def quraG4Tensor (d : ℕ) (t : ℝ) :
     Matrix (Fin 2 × (Fin d × (Fin d × Fin d))) (Fin 2 × (Fin d × (Fin d × Fin d))) ℂ :=
   Matrix.of fun a b =>
     quraG4 d t (a.1, (a.2.1, a.2.2.1)) (b.1, (b.2.1, b.2.2.1)) *
@@ -731,7 +726,7 @@ lemma quraG1Tensor_mul_ket0 (d : ℕ)
   rw [quraG1_mulVec_ket0 d (fun c : Fin d × Fin d => M (c.1, (c.2, a.2.2.2)) s)]
 
 /-- Collapse the target-qudit sum in `G4⊗I`. -/
-lemma quraG4_collapse_t (d : ℕ) [NeZero d] (t : ℝ) (a : Fin 2 × (Fin d × (Fin d × Fin d)))
+lemma quraG4_collapse_t (d : ℕ) (t : ℝ) (a : Fin 2 × (Fin d × (Fin d × Fin d)))
     (v : Fin 2 × (Fin d × (Fin d × Fin d)) → ℂ) :
     (∑ b : Fin 2 × (Fin d × (Fin d × Fin d)),
         quraG4 d t (a.1, (a.2.1, a.2.2.1)) (b.1, (b.2.1, b.2.2.1)) *

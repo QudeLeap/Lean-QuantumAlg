@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.Frame
-import all QuantumAlg.Core.Execution.Composition.Laws
-import all QuantumAlg.Core.Execution.Circuit
 
 /-!
 # Original child executions as marginals of actual parallel execution

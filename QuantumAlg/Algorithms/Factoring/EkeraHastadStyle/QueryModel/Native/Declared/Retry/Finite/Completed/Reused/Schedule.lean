@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Reused.Admission
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Reused.Solves
-import all QuantumAlg.Core.Execution.Classical.Predicate
-import all QuantumAlg.Core.Execution.Restart
-import all QuantumAlg.Core.Execution.Input.Successor
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Circuit.Reassociation
 import all QuantumAlg.Core.Algorithm.Identity
 
 /-!

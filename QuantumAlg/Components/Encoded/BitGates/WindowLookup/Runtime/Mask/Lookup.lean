@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Pruning
-import Lean.Elab.Tactic.Omega
 
 /-! # The fixed selector reads each row of the original borrowed runtime table -/
 

@@ -10,9 +10,6 @@ import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Execution.Borrowed.State
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.Input.Oracle
 
 /-!
 # Borrowed restoration with an existing finite execution history

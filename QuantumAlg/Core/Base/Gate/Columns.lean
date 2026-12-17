@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.State.Normalized
 
 /-! # Exact finite operator columns and their scalar amplitudes. -/
 

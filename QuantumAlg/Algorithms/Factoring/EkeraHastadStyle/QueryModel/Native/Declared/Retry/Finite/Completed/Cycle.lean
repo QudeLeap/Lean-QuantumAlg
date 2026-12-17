@@ -13,7 +13,6 @@ public import QuantumAlg.Core.Execution.Input.Successor
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Execution.Circuit.Reassociation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.First
 
 /-!
 # The first independently completed EH batch as one certified cycle

@@ -149,26 +149,26 @@ lemma finrank_selfAdjoint_inf_restrictScalars_eq
   set Vh : Submodule ℝ M := selfAdjoint.submodule ℝ M ⊓ W.restrictScalars ℝ with hVhdef
   have hle1 : Vh ≤ selfAdjoint.submodule ℝ M := by rw [hVhdef]; exact inf_le_left
   have hle2 : Vh ≤ W.restrictScalars ℝ := by rw [hVhdef]; exact inf_le_right
-  have hself : ∀ x : Vh, IsSelfAdjoint (x : M) := fun x => hle1 x.2
-  have hinW : ∀ x : Vh, (x : M) ∈ W := fun x => hle2 x.2
+  have hself : ∀ x : Vh, IsSelfAdjoint (x : M) := fun x => hle1 x.property
+  have hinW : ∀ x : Vh, (x : M) ∈ W := fun x => hle2 x.property
   have hmemR : ∀ {w : M}, w ∈ W → (realPart w : M) ∈ Vh := by
     intro w hw
     rw [hVhdef, Submodule.mem_inf]
-    refine ⟨(realPart w).2, ?_⟩
+    refine ⟨(realPart w).property, ?_⟩
     rw [Submodule.restrictScalars_mem, realPart_apply_coe]
     exact W.smul_of_tower_mem _ (add_mem hw (hW w hw))
   have hmemI : ∀ {w : M}, w ∈ W → (imaginaryPart w : M) ∈ Vh := by
     intro w hw
     rw [hVhdef, Submodule.mem_inf]
-    refine ⟨(imaginaryPart w).2, ?_⟩
+    refine ⟨(imaginaryPart w).property, ?_⟩
     rw [Submodule.restrictScalars_mem, imaginaryPart_apply_coe]
     exact W.smul_mem _ (W.smul_of_tower_mem _ (sub_mem hw (hW w hw)))
   let reM : M →ₗ[ℝ] M := (selfAdjoint.submodule ℝ M).subtype ∘ₗ realPart
   let imM : M →ₗ[ℝ] M := (selfAdjoint.submodule ℝ M).subtype ∘ₗ imaginaryPart
   let fR : (W.restrictScalars ℝ) →ₗ[ℝ] Vh :=
-    LinearMap.codRestrict Vh (reM ∘ₗ (W.restrictScalars ℝ).subtype) (fun w => hmemR w.2)
+    LinearMap.codRestrict Vh (reM ∘ₗ (W.restrictScalars ℝ).subtype) (fun w => hmemR w.property)
   let fI : (W.restrictScalars ℝ) →ₗ[ℝ] Vh :=
-    LinearMap.codRestrict Vh (imM ∘ₗ (W.restrictScalars ℝ).subtype) (fun w => hmemI w.2)
+    LinearMap.codRestrict Vh (imM ∘ₗ (W.restrictScalars ℝ).subtype) (fun w => hmemI w.property)
   let toLin : (W.restrictScalars ℝ) →ₗ[ℝ] (Vh × Vh) := fR.prod fI
   let Ismul : M →ₗ[ℝ] M := (LinearMap.lsmul ℂ M I).restrictScalars ℝ
   let gRaw : (Vh × Vh) →ₗ[ℝ] M :=

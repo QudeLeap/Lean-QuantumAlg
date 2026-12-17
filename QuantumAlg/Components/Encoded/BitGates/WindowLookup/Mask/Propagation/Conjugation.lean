@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Propagation.SourceWord
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Conjugation
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Phase.Program
 
 /-! # The selected dyadic tree gives the original controlled XOR and restored parity phase -/
 

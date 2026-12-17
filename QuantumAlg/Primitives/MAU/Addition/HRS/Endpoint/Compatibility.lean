@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Primitives.MAU.Addition.HRS.Endpoint.Contract
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Endpoint.Contract
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
 
 /-! # Resource coordinates for the existing one-dirty constant-addition caller -/
 

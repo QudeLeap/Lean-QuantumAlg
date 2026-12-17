@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Resources.Modulus
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Resources.Modulus
 public import QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure
 public import QuantumAlg.Components.Classical.Model.BitWord.Execution
 public import QuantumAlg.Core.Execution.Classical.Workspace.Allocate

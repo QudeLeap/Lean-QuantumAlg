@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alignment.Specification
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Total
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.Permutation.Barrel.Parallel.Resources
 
 /-! # Actual paired alignment with complete original two-word semantics -/

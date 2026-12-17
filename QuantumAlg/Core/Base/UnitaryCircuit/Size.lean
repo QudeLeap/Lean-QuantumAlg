@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 
 /-!
 # Static size of the complete stored unitary construction

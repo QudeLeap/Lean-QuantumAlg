@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Input
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Workspace
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Compose
-import all QuantumAlg.Components.Encoded.BitGates.QubitPrimitive
 
 /-!
 # The same runtime arithmetic bank beside the complete existing window frame

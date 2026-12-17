@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.NativeGates
-import all QuantumAlg.Components.Gates.Toffoli.Refinement.Bounds
 
 /-!
 # Independent linear native gate budget of the shared complex QSVT word

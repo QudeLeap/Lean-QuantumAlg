@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Gates.PhaseOperator
 public import QuantumAlg.Components.Gates.Rotation.Operator
 import all QuantumAlg.Components.Gates.PhaseOperator
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Exact phase factors relating one-branch phases and standard rotations

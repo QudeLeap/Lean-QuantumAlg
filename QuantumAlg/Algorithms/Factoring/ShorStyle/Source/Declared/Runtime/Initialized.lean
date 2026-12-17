@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Persistent
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Reuse
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialization
 
 /-!
 # Actual initial storage, single-bank preparation and first complete Shor round

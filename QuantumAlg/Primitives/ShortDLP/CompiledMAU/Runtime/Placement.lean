@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement.Bank
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-! # Placement of the original two-exponentiation member program -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Code
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete histories of the common measured arithmetic call

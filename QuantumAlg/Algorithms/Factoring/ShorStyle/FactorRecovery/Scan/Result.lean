@@ -8,12 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Selection
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Frame
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Execution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Frame
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Records
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.SamplingInput
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Outcome
 
 /-!

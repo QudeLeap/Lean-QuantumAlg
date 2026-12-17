@@ -8,19 +8,8 @@ module
 
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample
-import all
-QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample.Budget
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.ClassicalLedger
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Quantum.Counts
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Accounting
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Stage.Accounting
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-! # Independent quantum and classical coordinates of one paid compatibility observation -/
 

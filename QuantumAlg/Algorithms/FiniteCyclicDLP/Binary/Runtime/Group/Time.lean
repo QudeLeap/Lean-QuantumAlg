@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Group.Resources
-import all QuantumAlg.Core.Execution.Time
 
 /-! # The actual borrowed group checks consume only the classical service -/
 

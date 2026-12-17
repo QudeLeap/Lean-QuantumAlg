@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Placeme
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic.Instrument
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Feedback
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Reference
-import all QuantumAlg.Core.Base.Tensor.Reference
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Carrier.Reference
 
 /-!

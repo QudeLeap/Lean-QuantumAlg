@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Product
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-! # Entire actual quantum-operand Horner multiplication beside an arbitrary Reference -/
 

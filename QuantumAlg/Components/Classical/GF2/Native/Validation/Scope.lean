@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Validation.Values
 import all QuantumAlg.Components.Classical.GF2.Native.Decision.Values
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Original validation values through both actual temporary scopes

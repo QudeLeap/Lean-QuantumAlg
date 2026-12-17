@@ -11,10 +11,6 @@ public import QuantumAlg.Algorithms.Factoring.ShorStyle.Real
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Scalar
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Coordinates
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.ClassicalCounts
 
 /-! # Observable consequences of the actual stored-input real-target Shor algorithm -/

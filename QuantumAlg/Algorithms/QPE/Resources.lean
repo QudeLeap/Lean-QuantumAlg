@@ -11,14 +11,8 @@ import all QuantumAlg.Algorithms.QPE.Storage
 import all QuantumAlg.Algorithms.QPE.Execution
 import all QuantumAlg.Algorithms.QPE.Specification
 import all QuantumAlg.Algorithms.QPE.Circuit.Resources
-import all QuantumAlg.Components.Classical.Model.BitWord.Placement
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Exact events and dependency depth of the complete native QPE execution

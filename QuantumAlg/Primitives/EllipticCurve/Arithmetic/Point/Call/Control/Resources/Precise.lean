@@ -6,9 +6,6 @@ Authors: QudeLeap Team
 
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control.Resources.QuantumTime
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Resources
 
 /-! # Exact actual control coordinates and scheduled time, including a one-bit tail -/
 

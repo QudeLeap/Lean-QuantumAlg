@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Gate.Model
 import all QuantumAlg.Core.Base.Gate.Model
-import all QuantumAlg.Core.Base.Layout.Signature
 public import QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.Operator
 public import QuantumAlg.Components.Gates.ControlledPhase.Construction

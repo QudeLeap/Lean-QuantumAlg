@@ -9,15 +9,7 @@ module
 import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.Reindex
 import all QuantumAlg.Core.Execution.State.Preservation
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Selected systems under complementary Z measurements

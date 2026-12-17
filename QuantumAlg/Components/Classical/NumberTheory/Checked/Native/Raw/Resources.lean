@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Depth
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Space
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Trace.Cost
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Deshift.Phase.Frame
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Terminal.Boundary.Frame
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Terminal.Tail
 
 /-!
 # Actual word exchange and length refresh at the Euclidean macro boundary

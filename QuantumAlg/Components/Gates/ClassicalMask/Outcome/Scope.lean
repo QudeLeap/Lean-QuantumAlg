@@ -10,9 +10,6 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
 public import QuantumAlg.Components.Gates.ClassicalMask.Operator.Scope
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Scope
-import all QuantumAlg.Components.Gates.ClassicalMask.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Selected
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete correction execution from the original binary outcome cells

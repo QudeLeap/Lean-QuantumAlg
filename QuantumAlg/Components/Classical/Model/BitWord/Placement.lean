@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Core.Execution.Classical.Native
 import all QuantumAlg.Components.Classical.Model.BitWord.Semantics
 import all QuantumAlg.Components.Classical.Model.BitWord.Token
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Exact bit and word instruction placement

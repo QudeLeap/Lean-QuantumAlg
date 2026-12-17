@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Group.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Operations
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery
 import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
 
 /-! # Independent native event budgets for paid finite-cyclic recovery -/
 

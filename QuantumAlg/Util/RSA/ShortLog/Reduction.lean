@@ -12,9 +12,6 @@ import all QuantumAlg.Util.NumberTheory.ExactArithmetic
 import all QuantumAlg.Util.NumberTheory.LatticeReduction.Complexity
 import Mathlib.NumberTheory.ArithmeticFunction.Carmichael
 import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /-!
 # Quantum-free Ekerå–Håstad RSA reduction
@@ -632,7 +629,7 @@ lemma shortLogNearestPlaneTrace_schoolbookCharge_le
     _ = 18_087_936 * inputBits ^ 2 := by ring
     _ ≤ 2 ^ 31 * inputBits ^ 3 :=
       Nat.mul_le_mul (by norm_num)
-        (pow_le_pow_right' hinputBitsPos (by norm_num))
+        (pow_le_pow_right hinputBitsPos (by norm_num))
     _ = 2 ^ 31 * shortLogRecoveryInputBits N m ell ^ 3 := rfl
 
 /-- Every operand in the sealed nearest-plane stage fits the same linear
@@ -1149,7 +1146,7 @@ instance instDecidableShortLogNearTarget (m ell : Nat)
   unfold ShortLogNearTarget
   infer_instance
 
-set_option maxRecDepth 4096 in
+set_option maxRecDepth 1024 in
 /-- Every source-lattice point in the Ekerå–Håstad search ball has reduced
 coefficients inside the fixed executable nearest-plane box whenever the
 source no-tiny-vector event holds. -/
@@ -1525,7 +1522,7 @@ def shortLogNearLatticePoints (m ell : Nat)
 
 section ExecutableShortLogRecovery
 
-set_option maxRecDepth 3000
+set_option maxRecDepth 1024
 
 /-- Every enumerated point satisfies the exact source near-target predicate. -/
 lemma shortLogNearLatticePoints_near
@@ -1738,7 +1735,7 @@ lemma shortLogWitnessPoint_mem (m ell secret : Nat)
     have combined := firstTarget.add firstError
     push_cast at combined ⊢
     convert combined using 1
-    all_goals ring
+    ring
   have secondTarget : Int.ModEq modulus
       (shortLogTargetCoordinate m ell samples.2)
       (-(2 ^ m * samples.2.2.val : Nat) : Int) := by
@@ -1757,7 +1754,7 @@ lemma shortLogWitnessPoint_mem (m ell secret : Nat)
     have combined := secondTarget.add secondError
     push_cast at combined ⊢
     convert combined using 1
-    all_goals ring
+    ring
   rcases Int.modEq_iff_add_fac.mp firstCoordinate with
     ⟨firstPeriod, hfirstPeriod⟩
   rcases Int.modEq_iff_add_fac.mp secondCoordinate with
@@ -2617,6 +2614,9 @@ def quadraticFactorRecoveryTrace (N : Nat) (shortLog : Option Nat) :
           , .natEq secondRemainder 0 ])
         (some (firstCandidate, secondCandidate)) result
 
+-- The canonical trace is fixed by the indices, so the private constructor's
+-- generated injectivity rule would simplify to a redundant equality.
+set_option genInjectivity false in
 /-- A quadratic trace indexed by the exact selector output that produced it.
 The stored equality prevents an opaque caller from pairing unrelated factor
 work with a short-log result. -/
@@ -2627,11 +2627,6 @@ structure QuadraticFactorRecoveryExecution (N : Nat)
   trace : QuadraticFactorRecoveryTrace
   /-- The stored execution is exactly the one computed from this input. -/
   canonical : trace = quadraticFactorRecoveryTrace N shortLog
-
--- Constructor injectivity expands the proof field into a redundant equality.
--- Keep the exception scoped to the generated declaration.
-attribute [-simp] QuadraticFactorRecoveryExecution.mk.injEq
-attribute [nolint simpNF] QuadraticFactorRecoveryExecution.mk.injEq
 
 /-- Build the uniquely certified quadratic execution for one selector output. -/
 def quadraticFactorRecoveryExecution (N : Nat) (shortLog : Option Nat) :
@@ -2874,6 +2869,41 @@ private lemma
     List.length_nil, NumberTheory.modularPowerTrace_arithmetic_length]
   ring
 
+private lemma rangeWidthBounds (N m ell : Nat) :
+    let inputBits := shortLogRecoveryInputBits N m ell
+    let rangeBound := 1 <<< m
+    Nat.size rangeBound ≤ inputBits ∧
+    Nat.size (rangeBound * rangeBound) ≤ 2 * inputBits ∧
+    Nat.size (9 * (rangeBound * rangeBound)) ≤ 2 * inputBits + 4 ∧
+    Nat.size m ≤ inputBits ∧
+    NumberTheory.integerMagnitudeBits (rangeBound : Int) ≤ inputBits := by
+  intro inputBits rangeBound
+  have hrangeBoundSize : Nat.size rangeBound ≤ inputBits := by
+    have hm : m + 1 ≤ inputBits := by
+      dsimp only [inputBits, shortLogRecoveryInputBits]
+      omega
+    change Nat.size (1 <<< m) ≤ inputBits
+    rw [Nat.one_shiftLeft, Nat.size_pow]
+    exact hm
+  have hrangeSquareSize :
+      Nat.size (rangeBound * rangeBound) ≤ 2 * inputBits := by
+    exact (NumberTheory.natSize_mul_le_add _ _).trans (by omega)
+  have hscaledRangeSize :
+      Nat.size (9 * (rangeBound * rangeBound)) ≤ 2 * inputBits + 4 := by
+    have hsizeNine : Nat.size 9 = 4 := by decide
+    calc
+      _ ≤ Nat.size 9 + Nat.size (rangeBound * rangeBound) :=
+        NumberTheory.natSize_mul_le_add _ _
+      _ ≤ 2 * inputBits + 4 := by omega
+  have hsizeM : Nat.size m ≤ inputBits := by
+    exact (Nat.size_le.2 m.lt_two_pow_self).trans (by
+      dsimp only [inputBits, shortLogRecoveryInputBits]
+      omega)
+  have hrangeBoundIntSize :
+      NumberTheory.integerMagnitudeBits (rangeBound : Int) ≤ inputBits := by
+    simpa [NumberTheory.integerMagnitudeBits] using hrangeBoundSize
+  exact ⟨hrangeBoundSize, hrangeSquareSize, hscaledRangeSize, hsizeM, hrangeBoundIntSize⟩
+
 /-- Every event in one canonical validation slot has operand width linear in
 the public short-log input envelope.  The deliberately loose coefficient keeps
 the proof independent of concrete RSA key sizes. -/
@@ -2953,16 +2983,8 @@ private lemma
         (512 * inputBits) hpointWidth htargetWidth
     simp only [distance] at h ⊢
     omega
-  have hrangeBoundSize : Nat.size rangeBound ≤ inputBits := by
-    have hm : m + 1 ≤ inputBits := by
-      dsimp only [inputBits, shortLogRecoveryInputBits]
-      omega
-    change Nat.size (1 <<< m) ≤ inputBits
-    rw [Nat.one_shiftLeft, Nat.size_pow]
-    exact hm
-  have hrangeSquareSize :
-      Nat.size (rangeBound * rangeBound) ≤ 2 * inputBits := by
-    exact (NumberTheory.natSize_mul_le_add _ _).trans (by omega)
+  obtain ⟨hrangeBoundSize, hrangeSquareSize, hscaledRangeSize, hsizeM, hrangeBoundIntSize⟩ :=
+    rangeWidthBounds N m ell
   have hscaledDistanceSize :
       Nat.size (8 * distance.value) ≤ 1024 * inputBits + 8 := by
     have hsizeEight : Nat.size 8 = 4 := by decide
@@ -2970,13 +2992,6 @@ private lemma
       _ ≤ Nat.size 8 + Nat.size distance.value :=
         NumberTheory.natSize_mul_le_add _ _
       _ ≤ 1024 * inputBits + 8 := by omega
-  have hscaledRangeSize :
-      Nat.size (9 * (rangeBound * rangeBound)) ≤ 2 * inputBits + 4 := by
-    have hsizeNine : Nat.size 9 = 4 := by decide
-    calc
-      _ ≤ Nat.size 9 + Nat.size (rangeBound * rangeBound) :=
-        NumberTheory.natSize_mul_le_add _ _
-      _ ≤ 2 * inputBits + 4 := by omega
   have hrangeSuccessorSize :
       NumberTheory.integerMagnitudeBits (point.2.2 + 1) ≤
         512 * inputBits + 1 := by
@@ -3019,13 +3034,6 @@ private lemma
     exact
       (Nat.size_le_size
         (Nat.le_of_lt (ZMod.val_lt targetPower.value))).trans hmodulusWidth
-  have hsizeM : Nat.size m ≤ inputBits := by
-    exact (Nat.size_le.2 m.lt_two_pow_self).trans (by
-      dsimp only [inputBits, shortLogRecoveryInputBits]
-      omega)
-  have hrangeBoundIntSize :
-      NumberTheory.integerMagnitudeBits (rangeBound : Int) ≤ inputBits := by
-    simpa [NumberTheory.integerMagnitudeBits] using hrangeBoundSize
   apply NumberTheory.arithmeticEventListMaxOperandWidth_le
   intro event hevent
   simp only [shortLogCandidateCheckTraceFromCommon,
@@ -4136,9 +4144,9 @@ laws are checked once at this opacity boundary.  Derived quadratic, arithmetic,
 and result projections cannot be supplied independently. -/
 private opaque shortLogPairRecoveryProgram : ShortLogPairRecoveryProgram := {
   run := fun generator samples =>
-    (shortLogPairRecoveryTraceImpl _ _ generator samples).1
+    (shortLogPairRecoveryTraceImpl _ _ generator samples).val
   run_spec := fun generator samples =>
-    (shortLogPairRecoveryTraceImpl _ _ generator samples).2
+    (shortLogPairRecoveryTraceImpl _ _ generator samples).property
 }
 
 /-- Build the complete pair-recovery trace from public parameters and the two

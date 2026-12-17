@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.MAU.Addition.HRS.Split
 import all QuantumAlg.Primitives.MAU.Addition.HRS.IncrementPlacement
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.Complement
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Components.Encoded.Circuit
 
 /-!
 # Actual six-block HRS bridge on the recursive split

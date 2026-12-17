@@ -18,7 +18,7 @@ namespace QuantumAlg.QubitTwoDesign.PauliNormalizer.Y
 open Matrix
 open scoped ComplexOrder Kronecker Quaternion QuadraticAlgebra
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 300000 in
 -- Exhaustive Pauli-Y conjugation over the twenty-four edge codes needs this local budget.
 lemma edge (pair : Fin 6) (negativeLeft negativeRight : Bool) :
     qubitClifford (.edge pair negativeLeft negativeRight) * pauliY *

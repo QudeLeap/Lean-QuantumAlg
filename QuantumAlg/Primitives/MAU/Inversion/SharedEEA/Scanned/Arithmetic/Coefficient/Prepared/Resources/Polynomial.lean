@@ -10,8 +10,6 @@ import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Address.Resources.Polynomial
 import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Signed.Window.Body.Polynomial
-import all
-  QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Window.Body.Polynomial
 import all QuantumAlg.Components.Encoded.BitGates.Predicate.Compute.Resources
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Prepared.Inverse.Resources
 

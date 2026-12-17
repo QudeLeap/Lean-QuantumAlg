@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Circuit.Switch.Bit
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Selection
 import all QuantumAlg.Core.Execution.Classical.Composition.Control
-import all QuantumAlg.Core.Execution.Circuit.Switch
 
 /-! # Positive sampling records take the arm selected by the stored paid count -/
 

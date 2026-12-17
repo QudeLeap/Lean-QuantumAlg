@@ -9,15 +9,8 @@ module
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Context
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
-import all QuantumAlg.Primitives.WalshHadamard.Initialization
-import all QuantumAlg.Components.Classical.Model.BitWord.Placement
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Exact native events and depth of the complete Walsh readout

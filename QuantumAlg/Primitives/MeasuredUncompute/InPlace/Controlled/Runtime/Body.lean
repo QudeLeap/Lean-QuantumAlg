@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Layout
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Suffix
-import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 
 /-! # The actual controlled arithmetic with fixed measured-result feedback -/
 

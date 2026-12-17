@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Execution
 import all QuantumAlg.Core.Execution.Context.Embedding.Union
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact tensor matrices of the existing physical correction branches

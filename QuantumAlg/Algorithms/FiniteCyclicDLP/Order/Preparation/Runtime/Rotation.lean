@@ -13,7 +13,6 @@ import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Quantum.Gate.Instruction
-import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 
 /-! # Fixed rotation operands on the original physical wire
 

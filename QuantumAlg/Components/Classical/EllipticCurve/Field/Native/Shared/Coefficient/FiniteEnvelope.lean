@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.EventLedger
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.EventLedger
 
 /-! # Finite labels of the same stored-modulus shared coefficient -/
 

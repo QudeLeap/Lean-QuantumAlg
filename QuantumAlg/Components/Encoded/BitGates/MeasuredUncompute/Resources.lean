@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Circuit
 import all QuantumAlg.Components.QuditShift.Reset.Circuit.Resources
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Literal resources of physical X-basis measurement and reset

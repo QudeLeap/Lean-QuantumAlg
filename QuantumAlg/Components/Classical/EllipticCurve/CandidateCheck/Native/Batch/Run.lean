@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Execution
-import all QuantumAlg.Core.Execution.Classical.Support
 
 /-!
 # Actual repeated recovery run and complete output state
@@ -180,7 +179,7 @@ private lemma recoveryTailRun_readoutProjection
     (fun entry => (entry.1.read (batchResultRead ctx width scalarWidth),
       entry.2.2.1)) Prod.fst
   convert composed.symm using 1
-  all_goals exact ExecutionState.executionState_mapClassical_congr _ (by funext entry; rfl)
+  exact ExecutionState.executionState_mapClassical_congr _ (by funext entry; rfl)
 
 /-- Dropping the old-history coordinate recovers the original input observation. -/
 private lemma recoveryTailRun_outputProjection

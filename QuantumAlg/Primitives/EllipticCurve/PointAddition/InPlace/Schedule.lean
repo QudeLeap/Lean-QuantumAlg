@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.InPlace.ControlledOperations
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.InPlace.Montgomery.Inversion
 
 /-!
 # Seventeen-stage in-place controlled point-addition schedule
@@ -616,129 +615,29 @@ lemma step_cleanEndpoint
   have h17 := ModularOperations.addConstantXStep_cleanEndpoint fieldTail
     (counterTail + 2) p hpPos hp data.control yC 0 xD 0 data.x2 hxD
       certificate.hx2
+  let frame (y l x t : Word fieldTail.succ) :=
+    MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
+      data.control y l ⟨p, hp⟩ x t
+  change EncodedBit.GateSpec.stepList _ (frame data.y1 0 data.x1 0) = frame data.y1 0 xA 0 at h1
+  change EncodedBit.GateSpec.stepList _ (frame data.y1 0 xA 0) = frame yA 0 xA 0 at h2
+  change EncodedBit.GateSpec.stepList _ (frame yA 0 xA 0) = frame yA 0 xA inv1 at h3
+  change EncodedBit.GateSpec.stepList _ (frame yA 0 xA inv1) = frame yA slope xA inv1 at h4
+  rw [hclear1] at h5
+  change EncodedBit.GateSpec.stepList _ (frame yA slope xA inv1) = frame 0 slope xA inv1 at h5
+  change EncodedBit.GateSpec.stepList _ (frame 0 slope xA 0) = frame 0 slope xA square at h7
+  change EncodedBit.GateSpec.stepList _ (frame 0 slope xA square) = frame 0 slope xB square at h8
+  change EncodedBit.GateSpec.stepList _ (frame 0 slope xB square) = frame 0 slope xC square at h9
+  change EncodedBit.GateSpec.stepList _ (frame 0 slope xC square) = frame 0 slope xC 0 at h10
+  change EncodedBit.GateSpec.stepList _ (frame 0 slope xC 0) = frame yB slope xC 0 at h11
+  change EncodedBit.GateSpec.stepList _ (frame yB slope xC 0) = frame yB slope xC inv2 at h12
+  rw [hclear2] at h13
+  change EncodedBit.GateSpec.stepList _ (frame yB slope xC inv2) = frame yB 0 xC inv2 at h13
+  change EncodedBit.GateSpec.stepList _ (frame yB 0 xC 0) = frame yB 0 xD 0 at h15
+  change EncodedBit.GateSpec.stepList _ (frame yB 0 xD 0) = frame yC 0 xD 0 at h16
+  change EncodedBit.GateSpec.stepList _ (frame yC 0 xD 0) = frame yC 0 xOut 0 at h17
   rw [step, gates, stepList_flatten]
   simp only [stageLedgers, List.foldl_cons, List.foldl_nil]
-  rw [show EncodedBit.GateSpec.stepList
-      (ModularOperations.subtractConstantXGates fieldTail (counterTail + 2) p
-        hp data.x2)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control data.y1 0 ⟨p, hp⟩ data.x1 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control data.y1 0 ⟨p, hp⟩ xA 0 by
-    simpa [ModularOperations.subtractConstantXStep, xA,
-      Input.xAfterSubtract] using h1]
-  rw [show EncodedBit.GateSpec.stepList
-      (ControlledOperations.subtractConstantYGates fieldTail
-        (counterTail + 2) p hp data.y2)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control data.y1 0 ⟨p, hp⟩ xA 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yA 0 ⟨p, hp⟩ xA 0 by
-    simpa [ControlledOperations.subtractConstantYStep, yA,
-      Input.yAfterSelectedSubtract] using h2]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryInversion.gates fieldTail counterTail p hfit hcapacity hwidth)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yA 0 ⟨p, hp⟩ xA 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yA 0 ⟨p, hp⟩ xA inv1 by
-    simpa [inv1, Input.firstInverse] using h3]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryOperations.t0IntoLambdaGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yA 0 ⟨p, hp⟩ xA inv1) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yA slope ⟨p, hp⟩ xA inv1 by
-    simpa [slope, Input.slope] using h4]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryOperations.xIntoYGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yA slope ⟨p, hp⟩ xA inv1) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xA inv1 by
-    rw [← hclear1]
-    exact h5]
-  rw [h6]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryOperations.squareLambdaGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xA 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xA square by
-    simpa [square, Input.slopeSquare] using h7]
-  rw [show EncodedBit.GateSpec.stepList
-      (ControlledOperations.subtractT0FromXGates fieldTail
-        (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xA square) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xB square by
-    simpa [ControlledOperations.subtractT0FromXStep, xB,
-      Input.xAfterSelectedSquareSubtract] using h8]
-  rw [show EncodedBit.GateSpec.stepList
-      (ControlledOperations.addConstantXGates fieldTail (counterTail + 2) p hp
-        (tripleConstant fieldTail p hpPos hp data.x2))
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xB square) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xC square by
-    simpa [ControlledOperations.addConstantXStep, xC,
-      Input.xBeforeNegation] using h9]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryOperations.squareLambdaGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xC square) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xC 0 by
-    simpa [square, Input.slopeSquare] using h10]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryOperations.xIntoYGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control 0 slope ⟨p, hp⟩ xC 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB slope ⟨p, hp⟩ xC 0 by
-    simpa [yB, Input.yBeforeFinalSubtract] using h11]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryInversion.gates fieldTail counterTail p hfit hcapacity hwidth)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB slope ⟨p, hp⟩ xC 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB slope ⟨p, hp⟩ xC inv2 by
-    simpa [inv2, Input.secondInverse] using h12]
-  rw [show EncodedBit.GateSpec.stepList
-      (MontgomeryOperations.t0IntoLambdaGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB slope ⟨p, hp⟩ xC inv2) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB 0 ⟨p, hp⟩ xC inv2 by
-    rw [← hclear2]
-    exact h13]
-  rw [h14]
-  rw [show EncodedBit.GateSpec.stepList
-      (ControlledOperations.negateXGates fieldTail (counterTail + 2) p hp)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB 0 ⟨p, hp⟩ xC 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB 0 ⟨p, hp⟩ xD 0 by
-    simpa [ControlledOperations.negateXStep, xD,
-      Input.xAfterNegation] using h15]
-  rw [show EncodedBit.GateSpec.stepList
-      (ControlledOperations.subtractConstantYGates fieldTail
-        (counterTail + 2) p hp data.y2)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yB 0 ⟨p, hp⟩ xD 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yC 0 ⟨p, hp⟩ xD 0 by
-    simpa [ControlledOperations.subtractConstantYStep, yC,
-      Input.outputY] using h16]
-  rw [show EncodedBit.GateSpec.stepList
-      (ModularOperations.addConstantXGates fieldTail (counterTail + 2) p hp
-        data.x2)
-      (MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yC 0 ⟨p, hp⟩ xD 0) =
-      MontgomeryOperations.cleanState fieldTail.succ (counterTail + 2)
-        data.control yC 0 ⟨p, hp⟩ xOut 0 by
-    simpa [ModularOperations.addConstantXStep, xOut, Input.outputX] using h17]
+  rw [h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17]
 
 /-- The schedule contains exactly the seventeen paper stages. -/
 @[simp] lemma stageLedgers_length

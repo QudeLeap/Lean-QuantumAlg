@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Observation
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Sequence.Prepared.Execution
-import all QuantumAlg.Core.Execution.Circuit.Effect
 
 /-!
 # Final-Store observations of the same actual prepared execution

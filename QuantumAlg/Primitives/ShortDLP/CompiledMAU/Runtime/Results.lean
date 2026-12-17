@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
 import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Distinct chronological result cells for the reusable short-DLP bank

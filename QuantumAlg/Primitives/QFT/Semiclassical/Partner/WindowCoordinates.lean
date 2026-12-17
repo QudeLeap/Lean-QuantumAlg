@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Windows
-import all QuantumAlg.Primitives.QFT.Semiclassical.Coordinates
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Coordinates of symbolic chronological Fourier windows

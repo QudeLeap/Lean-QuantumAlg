@@ -39,7 +39,7 @@ variable (base : RuntimeCtx .quantum) (w s : Nat) (empty : RuntimeCtx.quantumWir
 include modulus large legal in
 private lemma sparse_retry_columns :
     (sparseRetrySchedule base w s empty params within odd nontrivial services environment R
-      witness offset).columns (fun row => row ∈ actualAdmissibleBranches witness offset) := by
+      witness offset).columns { row | row ∈ actualAdmissibleBranches witness offset } := by
   rintro ⟨branch, external⟩ accepted
   have good := actual_good_branch_event witness offset branch accepted
   intro index rest H finite state ready entry mask current

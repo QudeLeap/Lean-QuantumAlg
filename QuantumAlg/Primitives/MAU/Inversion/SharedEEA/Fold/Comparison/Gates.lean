@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Fold.Comparison.Placement
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 
 /-!
 # Literal comparison and reflection instructions on the complete shared frame

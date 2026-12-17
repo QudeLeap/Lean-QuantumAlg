@@ -7,14 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Frame
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
-import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
-import all QuantumAlg.Core.Execution.Measurement.Fibers
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Complete reference observations through actual first-success selection
@@ -30,7 +23,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines
 open EkeraHastadStyle.Canonical ShortDLP.CompiledMAU.Recycling.Measured

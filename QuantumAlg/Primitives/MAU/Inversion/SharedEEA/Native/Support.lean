@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.InPlace.Forward
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Inverse
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Resources
-import all QuantumAlg.Primitives.MAU.Addition.HRS.IncrementPlacement
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 
 /-!

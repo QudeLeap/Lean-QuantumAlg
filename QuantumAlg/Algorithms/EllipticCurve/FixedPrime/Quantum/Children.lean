@@ -14,13 +14,10 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control.Res
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Window
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Normal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Data.Physical
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Program.Unseed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Digit
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.ResidentSeed.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.Seed
 
 /-! # Exact fixed costs of the actual scoped chain's seed, control and reflection words -/
 

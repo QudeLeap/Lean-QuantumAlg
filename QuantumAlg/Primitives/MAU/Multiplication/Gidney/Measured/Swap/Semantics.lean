@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout.Readout
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Prefix
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Complete original-word and clean-frame semantics of the actual controlled exchange

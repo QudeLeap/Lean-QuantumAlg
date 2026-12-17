@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Base.State.Density
 public import QuantumAlg.Core.Base.Gate.Effect.Extension
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Gate.Effect.Extension
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.State.Density
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 

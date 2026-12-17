@@ -8,17 +8,7 @@ module
 
 import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
 import all QuantumAlg.Primitives.AmplitudeAmplification.Specification
-import all QuantumAlg.Primitives.AmplitudeAmplification.Program.Resources
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
-import all QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Accounting.Weighted
-import Mathlib.Data.List.OfFn
 
 /-!
 # Complete actual amplification resources

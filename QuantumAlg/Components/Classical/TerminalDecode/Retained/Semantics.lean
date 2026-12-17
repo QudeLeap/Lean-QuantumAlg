@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.TerminalDecode.FoldSemantics
 import all QuantumAlg.Components.Classical.TerminalDecode.Retained
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Complete execution of the retained terminal decoder

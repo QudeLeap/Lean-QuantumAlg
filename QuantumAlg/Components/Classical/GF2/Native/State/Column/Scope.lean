@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.State.Column
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Freshness
 
 /-!
 # Original column values through both actual pivot-search scopes

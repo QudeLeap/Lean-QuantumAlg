@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Alignment
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Permutation.Barrel.Binary
 
 /-!
 # Native counts and duration of the actual terminal readout alignment

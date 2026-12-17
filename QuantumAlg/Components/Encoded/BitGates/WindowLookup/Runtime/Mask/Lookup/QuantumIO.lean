@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Look
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Load.Events
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.NativeEvents
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
-import all QuantumAlg.Core.Base.Accounting.OracleWeight
 
 /-! # Neither half of the actual charged lookup adds measurements or preparations -/
 

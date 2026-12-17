@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Laws
-import all QuantumAlg.Core.Execution.Circuit.Allocation
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-!

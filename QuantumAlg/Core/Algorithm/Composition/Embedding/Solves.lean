@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Algorithm.Composition.Embedding.Bounds
 public import QuantumAlg.Core.Algorithm.Composition.Embedding.States
 public import QuantumAlg.Core.Algorithm.Composition.Embedding.Borrowed
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.Problem
 
 /-!
 # Complete correctness of an original algorithm at its physical placement

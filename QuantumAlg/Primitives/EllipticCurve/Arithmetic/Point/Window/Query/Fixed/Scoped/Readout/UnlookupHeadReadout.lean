@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Instrument
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Instrument
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Reference.Factor
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
-import all QuantumAlg.Components.Gates.ClassicalMask.Bank.Word
 
 /-! # The fixed unlookup shares the original measured reset Store and operator -/
 

@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Leg
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Protocol
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Entry
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.CompletionRefs
-import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
 # Actual complete predecessors establish independent next-round admission

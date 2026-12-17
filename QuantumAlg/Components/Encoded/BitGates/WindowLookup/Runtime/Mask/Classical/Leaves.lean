@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Count
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-! # Lower bounds from each paid parity operation and actual selector leaf -/
 

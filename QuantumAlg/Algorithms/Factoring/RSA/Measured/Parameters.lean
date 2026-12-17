@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
-import all QuantumAlg.Util.RSA.KeyGeneration
 import Mathlib.Data.BitVec
 
 /-!

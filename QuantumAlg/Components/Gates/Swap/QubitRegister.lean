@@ -8,12 +8,9 @@ module
 
 public import QuantumAlg.Components.Gates.Swap.Physical
 import all QuantumAlg.Components.Gates.Swap.Physical
-import all QuantumAlg.Components.Gates.Swap
 public import QuantumAlg.Components.Gates.Swap.Coordinates
 import all QuantumAlg.Components.Gates.Swap.Coordinates
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Native SWAP with the original qubit-register target

@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Execution
 import all QuantumAlg.Components.Classical.TerminalDecode.Retained.Semantics
-import all QuantumAlg.Util.Classical.TerminalDecode
 import all QuantumAlg.Core.Execution.MappedTail
 import all QuantumAlg.Core.Execution.Retained.Distribution
-import all QuantumAlg.Core.Execution.Probability
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Distribution
 
 /-!

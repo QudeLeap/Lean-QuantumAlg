@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Store.Blocks
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Measure.Instrument
 
 /-!
 # Complete stored blocks of a literal Z measurement

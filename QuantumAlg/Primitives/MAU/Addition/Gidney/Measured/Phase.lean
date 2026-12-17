@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
-import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Branch
 
 /-!
 # Actual selected Z phase and cancellation of arbitrary dirty characters

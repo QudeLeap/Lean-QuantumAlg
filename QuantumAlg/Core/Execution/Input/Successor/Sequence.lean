@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Input.Successor.Distribution
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Exact actual inputs across sequential circuit sections

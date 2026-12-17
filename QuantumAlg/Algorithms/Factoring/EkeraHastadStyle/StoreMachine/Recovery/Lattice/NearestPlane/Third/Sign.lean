@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Third.Layout
-import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification.Normalization
 
 /-!
 # Actual stored-sign correction of the third numerator

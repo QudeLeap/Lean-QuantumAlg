@@ -22,7 +22,7 @@ noncomputable section
 
 open Execution Measured.Runtime
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The reusable measured bank owns this many two-level quantum systems. -/
 public def qubitBoundAtCount (N count : Nat) : Nat :=
@@ -40,7 +40,7 @@ public def gateCountBoundAtCount (N count : Nat) (coordinate : AlgorithmGate.Coo
 
 /-- This clock follows the actual measured chronology and is zero for the empty run. -/
 public def quantumTimeBoundAtCount (N count : Nat) : Nat :=
-  literalQuantumTime N configuration.additionalMembers count
+  literalQuantumTime N Configuration.additionalMembers count
 
 /-- The separate native classical ledger counts only actually charged classical operations. -/
 public def classicalOperationBoundAtCount (N count : Nat) : Nat :=
@@ -48,7 +48,7 @@ public def classicalOperationBoundAtCount (N count : Nat) : Nat :=
 
 /-- Static size covers every stored subtree of the complete candidate at this count. -/
 public def codeSizeBoundAtCount (N count : Nat) : Nat :=
-  literalSyntaxBudget N configuration.additionalMembers count
+  literalSyntaxBudget N Configuration.additionalMembers count
 
 end
 

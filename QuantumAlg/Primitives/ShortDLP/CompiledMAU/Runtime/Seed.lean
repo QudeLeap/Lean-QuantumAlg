@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement.Bank
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # The actual reset basis and the original short-DLP seed

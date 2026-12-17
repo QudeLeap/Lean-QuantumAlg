@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Context.Embedding.Selection.Complement
 public import QuantumAlg.Core.Execution.State.Marginal
 public import QuantumAlg.Core.Execution.Observe
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Complement
-import all QuantumAlg.Core.Execution.Context.Embedding
 import all QuantumAlg.Core.Execution.State.Marginal
 import all QuantumAlg.Core.Execution.Observe
 

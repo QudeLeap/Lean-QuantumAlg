@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder.Acceptance
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Word
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Acceptance
-import all QuantumAlg.Core.Execution.State.Effect
-import all QuantumAlg.Core.Base.Gate.Effect.Bounds
 
 /-! # The actual paid verification event contains the recoverable outcome weight -/
 

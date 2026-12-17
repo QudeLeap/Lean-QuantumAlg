@@ -6,20 +6,17 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Expansion
+public import QuantumAlg.Util.FiniteCyclicDLP.Order.Expansion
 public import QuantumAlg.Util.FiniteCyclicDLP
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Size
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Size
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Context
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Program
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Circuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import QuantumAlg.Core.Execution.Circuit.Size.Range
 import QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import QuantumAlg.Core.Execution.Measurement.Size
 import QuantumAlg.Primitives.QFT.Native.Size
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ZReset.Sequence
 import QuantumAlg.Primitives.ZReset.Size
 
 /-! # Stored preparation, sampling, measurement and reset of a reusable bank -/

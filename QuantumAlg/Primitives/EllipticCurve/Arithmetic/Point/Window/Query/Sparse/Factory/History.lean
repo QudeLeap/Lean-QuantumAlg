@@ -1,7 +1,6 @@
 module
 import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Hadamard
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Complete Seed/H history association and exact actual full-record block transport -/
 

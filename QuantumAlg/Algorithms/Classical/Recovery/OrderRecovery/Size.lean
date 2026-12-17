@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.Classical.Recovery.OrderRecovery
 public import QuantumAlg.Components.Classical.OrderRecovery.Native.Size
 import all QuantumAlg.Algorithms.Classical.Recovery.OrderRecovery
-import all QuantumAlg.Algorithms.Classical.Endpoint
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Size
 
 /-! # Static size of the complete separately registered classical recovery -/

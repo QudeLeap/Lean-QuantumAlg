@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
 
 /-!
 # Diagonal operators on embedded physical subsystems

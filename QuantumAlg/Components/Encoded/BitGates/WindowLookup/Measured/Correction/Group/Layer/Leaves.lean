@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Placement
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Partition
 
 /-! # Original physical leaves of an actual outcome group -/

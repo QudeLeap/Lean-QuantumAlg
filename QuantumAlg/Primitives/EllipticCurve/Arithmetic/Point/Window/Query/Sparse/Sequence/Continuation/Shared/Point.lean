@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Shared.Multiplication
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Program
-import all QuantumAlg.Core.Execution.Circuit.Associativity
-import all QuantumAlg.Core.Execution.Circuit.OperationalEquiv
-import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Operations
 
 /-!
 # The actual common Sparse Point chronology

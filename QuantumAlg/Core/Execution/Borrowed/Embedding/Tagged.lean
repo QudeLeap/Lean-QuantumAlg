@@ -8,10 +8,7 @@ module
 
 public import QuantumAlg.Core.Execution.Borrowed.State
 import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.State
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Borrowed observations retaining a classical spectator tag

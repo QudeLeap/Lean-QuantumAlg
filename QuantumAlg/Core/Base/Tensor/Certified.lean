@@ -179,7 +179,10 @@ noncomputable section
     (left : NormalizedVector R) (right : NormalizedVector S)
     (index : (Register.prod R S).Index) :
     prodTensor left right index = left index.1 * right index.2 :=
-  rfl
+  calc
+    (prodTensor left right).vec index = HilbertVector.prodTensor left.vec right.vec index := by
+      rw [prodTensor, vec_ofVector]
+    _ = _ := HilbertVector.prodTensor_apply left.vec right.vec index
 
 end
 

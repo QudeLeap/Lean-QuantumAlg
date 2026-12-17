@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Physical
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame
 
 /-! # Physical references and arithmetic of the original sparse query -/
 

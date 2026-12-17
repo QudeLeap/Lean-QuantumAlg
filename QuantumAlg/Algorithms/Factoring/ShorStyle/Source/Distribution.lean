@@ -9,8 +9,7 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Outcome
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born.Distribution
-import all QuantumAlg.Core.Measure.Distribution
+import all QuantumAlg.Primitives.OrderFinding.Native.Born.Distribution
 import all QuantumAlg.Util.PMF
 
 /-!

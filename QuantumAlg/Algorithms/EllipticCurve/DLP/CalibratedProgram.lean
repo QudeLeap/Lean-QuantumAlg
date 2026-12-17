@@ -12,7 +12,6 @@ public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Calibr
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.SevenCoordinates
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Peripheral
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Calibrated
-import all QuantumAlg.Algorithms.Factoring.Common
 
 /-! # The calibrated original ECDLP program and its complete path bounds -/
 

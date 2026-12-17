@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Word
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Resources
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Resources
 
 /-!
 # Exact resources of one source sequence shared by four branches

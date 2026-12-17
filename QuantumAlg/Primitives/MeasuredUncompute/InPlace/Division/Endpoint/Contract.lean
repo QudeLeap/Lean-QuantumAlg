@@ -11,25 +11,9 @@ import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Division.Endpoint.Exe
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Endpoint.Budget.Syntax
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Endpoint.Budget.Literals
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Endpoint.Size
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation.LiteralSeed
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.ForwardBudgetSyntax
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Budget
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Resources
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Selection
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Resources
-import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import QuantumAlg.Util.Entrypoint.Bootstrap
-import all QuantumAlg.Util.Entrypoint.Literal.Nat
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Requirement
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Restoration
-import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Division.Resources
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Complete measured in-place modular division

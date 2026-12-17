@@ -9,13 +9,7 @@ module
 import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Execution
 import all QuantumAlg.Algorithms.QPE.Specification
-import all QuantumAlg.Algorithms.QPE.Construction
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Preparation
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
-import all QuantumAlg.Core.Execution.Preparation.Laws
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.State.Normalized
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
 
 /-!

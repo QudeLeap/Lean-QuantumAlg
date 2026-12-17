@@ -9,10 +9,8 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent
 import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Composition.Resources
 import all QuantumAlg.Core.Execution.Circuit.Reference.Frame
-import all QuantumAlg.Core.Execution.Borrowed.Embedding.Restoration
 
 /-!
 # Original fixed-context sampling beside seven persistent recovery cells

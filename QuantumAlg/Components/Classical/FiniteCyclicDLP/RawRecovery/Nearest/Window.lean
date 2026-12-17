@@ -7,14 +7,9 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Model
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Normalized
-import QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Util.Classical.Modular.Basic
 import all QuantumAlg.Util.EllipticCurve.FullRange.Branch
 import all QuantumAlg.Util.EllipticCurve.FullRange.Nearest
 import all QuantumAlg.Util.EllipticCurve.FullRange.StrictWindow
-import QuantumAlg.Util.FiniteCyclicDLP
-import all QuantumAlg.Util.FiniteCyclicDLP.SecretInput
-import all QuantumAlg.Util.Real.DyadicPhaseDistance
 import Mathlib.Algebra.Field.ZMod
 
 /-! # Checked nearest recovery at the declared Fourier width -/

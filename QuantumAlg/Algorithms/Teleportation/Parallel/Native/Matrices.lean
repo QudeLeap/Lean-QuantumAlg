@@ -8,13 +8,8 @@ module
 
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Native.Words
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Words
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Algorithms.Teleportation.Native.Matrices
-import all QuantumAlg.Algorithms.Teleportation.Mathematics
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel.Matrix
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Full native bank operators in their original block coordinates

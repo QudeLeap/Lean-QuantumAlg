@@ -8,12 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Preparations
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Schedule
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Preparation
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Execution.Trace.AuxiliaryResident
-import all QuantumAlg.Core.Execution.Trace.WireRetention
 
 /-! # Resident and auxiliary qubit peaks of the actual scoped P-256 retry -/
 

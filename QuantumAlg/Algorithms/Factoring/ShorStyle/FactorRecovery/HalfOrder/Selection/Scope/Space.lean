@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Space
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 import Mathlib.Tactic.Tauto
 
 /-!
@@ -86,9 +84,6 @@ private lemma body_auxiliary_le
     · exact NativeHalfFactor.code_auxiliary_le
         (liftInput halfPower) (cells ctx N) (liftWrite output) path.2.2
 
-set_option maxHeartbeats 800000 in
--- Elaborating the six actual dependent allocation contexts repeatedly checks their fresh-key
--- transports. Keep that finite elaboration allowance local to this actual trace-membership bridge.
 private lemma code_visited (halfPower : CInputRef ctx (.unsignedWord (modulusBits N)))
     (output : CWriteRef ctx (.option (.unsignedWord (modulusBits N))))
     (path : (code (model := model) halfPower output).Path) (visited : RuntimeCtx model.kind)
@@ -121,7 +116,7 @@ private lemma prefix_resident_capacity (visited : RuntimeCtx kind)
     cases axis <;>
       simp [upperContext, lowerContext, modulusContext, oneContext, candidateContext,
         spaceBound, SpacePool.ofShape]
-    all_goals omega
+    omega
   exact capacities visited present
 
 private lemma full_resident_capacity :
@@ -131,7 +126,7 @@ private lemma full_resident_capacity :
   cases axis <;>
     simp [context, upperContext, lowerContext, modulusContext, oneContext, candidateContext,
       NativeHalfGCD.spaceBound, spaceBound, SpacePool.ofShape]
-  all_goals omega
+  omega
 
 end
 
@@ -164,7 +159,7 @@ private lemma prefix_auxiliary_capacity (visited : RuntimeCtx kind)
     cases axis <;>
       simp [upperContext, lowerContext, modulusContext, oneContext, candidateContext,
         spaceBound, SpacePool.ofShape]
-    all_goals omega
+    omega
   exact capacities visited present
 
 private lemma full_auxiliary_capacity :
@@ -174,7 +169,7 @@ private lemma full_auxiliary_capacity :
   cases axis <;>
     simp [context, upperContext, lowerContext, modulusContext, oneContext, candidateContext,
       NativeHalfGCD.spaceBound, spaceBound, SpacePool.ofShape]
-  all_goals omega
+  omega
 
 end
 

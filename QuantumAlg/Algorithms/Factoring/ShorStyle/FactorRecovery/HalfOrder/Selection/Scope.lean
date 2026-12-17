@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 
 /-!
 # The six actual scratch cells of half-power factor selection

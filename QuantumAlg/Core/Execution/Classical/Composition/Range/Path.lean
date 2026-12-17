@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Actual component paths of finite indexed execution

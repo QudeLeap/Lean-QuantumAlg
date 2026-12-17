@@ -9,13 +9,8 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Character
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Branch
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Character
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Matrix
 import all QuantumAlg.Primitives.WalshHadamard.Native
-import all QuantumAlg.Util.Nat.FixedWidth
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame.Field
-import all QuantumAlg.Primitives.WalshHadamard.Mathematics
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Character.Low
 
 /-!
 # Full-capacity actual reset with a low-field character and every measured outcome

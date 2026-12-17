@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Frame
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
-import all QuantumAlg.Core.Execution.Reference.Unitary
 
 /-!
 # Exact quantum coordinates of the three classical dispatch cells

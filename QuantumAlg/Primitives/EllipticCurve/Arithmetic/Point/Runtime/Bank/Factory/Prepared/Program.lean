@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Initialization.Source
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame
 
 /-!
 # Quantum preparation after the same paid classical preparation

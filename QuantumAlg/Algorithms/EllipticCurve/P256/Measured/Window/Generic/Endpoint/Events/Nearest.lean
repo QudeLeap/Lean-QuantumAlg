@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Events.Table.Basis
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Shared.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.EventLedger
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.EventLedger
 
 /-! # Checked nearest recovery at the borrowed 257-bit order -/
 

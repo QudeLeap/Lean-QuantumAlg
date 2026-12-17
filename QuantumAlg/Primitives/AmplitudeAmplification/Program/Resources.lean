@@ -7,13 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.AmplitudeAmplification.Program
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification.Circuit
-import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
-import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Independent source counts for the actual amplification program

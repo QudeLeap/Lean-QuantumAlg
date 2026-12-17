@@ -11,10 +11,7 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Operator.Scope
 public import QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
 public import QuantumAlg.Core.Execution.Composition.Resources
 import all QuantumAlg.Components.Gates.ClassicalMask.Input.Copy
-import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Stored-bit copies followed by a parallel quantum correction

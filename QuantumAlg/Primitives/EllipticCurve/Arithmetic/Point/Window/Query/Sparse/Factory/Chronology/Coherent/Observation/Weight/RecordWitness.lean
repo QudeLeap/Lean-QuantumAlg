@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Preparation.FullRange
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.Weight.ActualWitness
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.Weight.Alignment
 
 /-! # The exact input record and all original support equations fix the same sparse observation -/
 

@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size.Bound
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-! # Static size of the actual borrowed-input endpoint and all stored branches -/

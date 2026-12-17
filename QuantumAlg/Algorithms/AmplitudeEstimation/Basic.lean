@@ -6,12 +6,11 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.QPE.Basic
+public import QuantumAlg.Primitives.QPE.Basic
 public import QuantumAlg.Primitives.AmplitudeAmplification.Construction
-import all QuantumAlg.Algorithms.QPE.Basic
+import all QuantumAlg.Primitives.QPE.Basic
 import all QuantumAlg.Primitives.AmplitudeAmplification.Construction
 import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Nat.Log
 import Mathlib.Analysis.Real.Pi.Bounds
 public import QuantumAlg.Util.Real.LogCeiling
 

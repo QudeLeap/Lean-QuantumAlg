@@ -41,7 +41,7 @@ def checkDLPModel (context : GrammarContext) (expectedType : Name)
       throwError "ENTRYPOINT_MODEL: malformed full-order gate model"
     return true
   if declaration == `QuantumAlg.FiniteCyclicDLP.OrderOracle.model then
-    requireOwner declaration `QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+    requireOwner declaration `QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
     unless parameters.flavor == .ordered && expectedType == `QuantumAlg.OracleModel &&
         arguments == #[parameters.carrier, parameters.group, parameters.finite,
           parameters.source] do

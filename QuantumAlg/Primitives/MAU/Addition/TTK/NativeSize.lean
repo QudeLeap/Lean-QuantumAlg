@@ -9,10 +9,8 @@ module
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Parallel
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Parallel
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Stored size of the two actual TTK native words -/

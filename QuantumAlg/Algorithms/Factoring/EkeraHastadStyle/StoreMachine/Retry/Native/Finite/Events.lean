@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Resources
-import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
-import Mathlib.Data.Finset.Card
 
 /-!
 # Scalar observations of the actual finite-retry native budget

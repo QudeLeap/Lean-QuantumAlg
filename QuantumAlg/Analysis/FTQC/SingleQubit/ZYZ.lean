@@ -13,9 +13,7 @@ import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Analysis.FTQC.CliffordT.Word
-import Mathlib.Tactic
 
 /-!
 # Phase-exact single-qubit Euler decomposition

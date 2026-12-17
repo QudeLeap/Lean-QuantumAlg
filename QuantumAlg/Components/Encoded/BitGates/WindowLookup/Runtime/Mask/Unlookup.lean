@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Phas
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Frame
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Restoration
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Pruning
-import Lean.Elab.Tactic.Omega
 
 /-! # The measured unlookup's fixed high-selector phase uses its original paid row bits -/
 

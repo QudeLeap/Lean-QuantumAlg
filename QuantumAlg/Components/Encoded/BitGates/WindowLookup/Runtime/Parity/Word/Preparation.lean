@@ -6,11 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Trace
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Classical weight, quantum time and physical storage of the one-time preparation -/
 

@@ -12,8 +12,6 @@ import all QuantumAlg.Components.Oracle.Xor.Operator
 import all QuantumAlg.Components.Kets
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Exact XOR phase kickback

@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ExtendedClock.Registers
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Word.Unloading
 
 /-!

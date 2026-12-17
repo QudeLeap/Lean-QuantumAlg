@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Effect
-import all QuantumAlg.Core.Execution.Circuit.History
 import all QuantumAlg.Core.Execution.Circuit.Effect
 
 /-!

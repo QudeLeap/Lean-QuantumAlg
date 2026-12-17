@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Basis.Seeded
 import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.Control
 
 /-!
 # Two fixed unitary arms selected by an actual finite-result comparison

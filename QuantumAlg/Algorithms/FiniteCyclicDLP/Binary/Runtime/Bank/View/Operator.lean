@@ -7,13 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Ports
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Samples
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Placement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Placement
-import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Placement
 
 /-! # Returning from the actual view recovers the original phase-wire operator -/
 

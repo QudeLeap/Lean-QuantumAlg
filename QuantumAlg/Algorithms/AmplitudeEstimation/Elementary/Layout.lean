@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Util.FinPow
 import all QuantumAlg.Algorithms.AmplitudeEstimation.PhaseWorkspace
-import all QuantumAlg.Algorithms.QPE.Construction
 
 /-!
 # Minimal actual layout for elementary amplitude estimation

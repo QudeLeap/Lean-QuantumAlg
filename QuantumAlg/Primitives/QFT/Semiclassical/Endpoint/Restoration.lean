@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Construction
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Construction
-import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Context
 import all QuantumAlg.Core.Algorithm.Borrowed
 import all QuantumAlg.Core.Execution.Circuit.Restoration
 

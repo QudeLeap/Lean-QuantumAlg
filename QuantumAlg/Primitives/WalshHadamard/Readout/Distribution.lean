@@ -9,13 +9,6 @@ module
 import all QuantumAlg.Primitives.WalshHadamard.Pipeline
 
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Probability
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Geometry
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Execution
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Primitives.WalshHadamard
 
 /-!
 # The output distribution of the actual Walsh-Hadamard execution

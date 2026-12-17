@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Repetition.Semantics
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Initialization.Observation
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Reference
 
 /-!
 # The complete native batch uses the actual sampler's same-source distribution

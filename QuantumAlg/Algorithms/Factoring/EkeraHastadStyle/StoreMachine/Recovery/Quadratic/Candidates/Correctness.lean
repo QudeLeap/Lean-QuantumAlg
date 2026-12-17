@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Prefix.Correctness
-import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Correctness
 
 /-!
 # Exact actual natural quadratic candidates and complete caller preservation

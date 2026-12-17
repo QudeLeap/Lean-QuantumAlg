@@ -13,17 +13,6 @@ public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Execution
 public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.State
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.BorrowedGuarantees
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.ScalarLedger
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.CapacitySpace
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.CommonCoordinates
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.ClassicalCounts
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Scalar
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 
 /-! # Original scalar numbers on the supported paths of the fixed rational run -/
 

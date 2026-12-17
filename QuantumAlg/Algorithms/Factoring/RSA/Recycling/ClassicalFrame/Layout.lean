@@ -13,7 +13,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recover
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results.Laws
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # All classical batch destinations before the sole recycled quantum bank
@@ -30,7 +29,7 @@ namespace QuantumAlg.Factoring.RSA.Recycling.ClassicalFrame
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ShortDLP.CompiledMAU
 open EkeraHastadStyle.Canonical

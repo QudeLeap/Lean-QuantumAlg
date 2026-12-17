@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source
-import all QuantumAlg.Core.Execution.Classical.Workspace
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.Reserve
 
 /-! # The actual lexical workspace source adds its initialized cells to the same pure record -/

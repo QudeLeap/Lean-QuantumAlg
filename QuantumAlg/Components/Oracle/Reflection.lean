@@ -9,10 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.State.Normalized
 
 /-!
 # Certified projector reflection operators

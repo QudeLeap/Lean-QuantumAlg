@@ -28,7 +28,7 @@ private lemma unit_cast_value {original actual : Nat} (same : actual = original)
   subst actual
   rfl
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N count : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))

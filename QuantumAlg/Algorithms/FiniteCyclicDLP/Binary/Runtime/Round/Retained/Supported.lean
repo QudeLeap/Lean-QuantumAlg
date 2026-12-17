@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Retained
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Support
 
 /-! # The supported real preparation and round preserve any untouched retained word -/
 

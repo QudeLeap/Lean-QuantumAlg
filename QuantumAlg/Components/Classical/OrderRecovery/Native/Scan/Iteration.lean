@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Scan.Placement
 import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Actual activity-gated finite recovery scan

@@ -9,16 +9,6 @@ module
 public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Space
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Budget
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Layout.Signature
-
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Layout
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Space
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite.Space
 
 /-!
 # Symbolic complete Shor storage coordinates

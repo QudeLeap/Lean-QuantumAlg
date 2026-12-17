@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Selection.Candidate.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Check.Program
-import all QuantumAlg.Components.Classical.FirstAccepted.Semantics
 
 /-!
 # Actual proper-divisor check followed by canonical first-accepted selection

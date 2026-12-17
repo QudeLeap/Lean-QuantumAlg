@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Members
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Formula
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Recovery.Batch.Values
-import all QuantumAlg.Util.PMF.FiniteWeights
 
 /-!
 # Original complete recovery law of the measured parent kernels
@@ -26,7 +22,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program.Probability
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open scoped BigOperators

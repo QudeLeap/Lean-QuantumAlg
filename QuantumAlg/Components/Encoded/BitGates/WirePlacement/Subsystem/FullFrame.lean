@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Product
-import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # Identical complete subsystem actions under different saved-frame coordinates

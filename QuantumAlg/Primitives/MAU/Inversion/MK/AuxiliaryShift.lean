@@ -5780,6 +5780,7 @@ lemma
           ((x, cleanComparisonWork tail.succ), work)) := by
   rw [coeffWorkCompareSelectorSelectedOddThenCarriedBranchDispatchStep,
     coeffWorkCompareSelectorThenSelectedOddDataPathStep]
+  dsimp only
   rw [
     coeffWorkUGreaterScratchACompareSelectorStep_fromCoeffWorkSignals_uGreater_clean
       tail counterWidth bit x work hscratchA hcompare hfinal huOdd hvOdd hlt]
@@ -5807,6 +5808,7 @@ lemma
           ((x, cleanComparisonWork tail.succ), work)) := by
   rw [coeffWorkCompareSelectorSelectedOddThenCarriedBranchDispatchStep,
     coeffWorkCompareSelectorThenSelectedOddDataPathStep]
+  dsimp only
   rw [
     coeffWorkUGreaterScratchACompareSelectorStep_fromCoeffWorkSignals_vLe_clean
       tail counterWidth bit x work hscratchA hcompare hfinal huOdd hvOdd hnlt]

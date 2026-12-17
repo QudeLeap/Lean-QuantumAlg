@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit
 public import QuantumAlg.Core.Base.Layout.Quantum.Append.Embedding
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 import all QuantumAlg.Core.Base.Layout.Quantum.Append.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 
 /-!
 # Parallel execution on appended disjoint physical layouts

@@ -8,14 +8,7 @@ module
 
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Projected
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Invariant
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Operator
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Pair
-import all QuantumAlg.Primitives.QSP.SingleQubit.PhaseSynthesis
-import all QuantumAlg.Components.Oracle.SignalProcessing
-import all QuantumAlg.Components.Oracle.Reflection
 
 /-!
 # Projected source phase certificates
@@ -54,6 +47,13 @@ lemma projectedPhasesFromQSPCertificate_length (φ₀ : ℝ) (φs : List ℝ) :
       simp [List.length_reverse] at hlen ⊢
       omega
 
+private lemma projectedPhasesFromQSPCertificate_append_singleton
+    (φ₀ : ℝ) (init : List ℝ) (last : ℝ) :
+    projectedPhasesFromQSPCertificate φ₀ (init ++ [last]) =
+      (φ₀ + last + (init.length : ℝ) * (Real.pi / 2)) ::
+        init.map (fun φ => φ - Real.pi / 2) := by
+  simp [projectedPhasesFromQSPCertificate, List.reverse_append]
+
 /-- The source phase conversion of [GSLW19, BlockHam.tex:523-528], restricted
 to the `(0,0)` entry needed by the singular-value transformation proof: the
 projected-QSVT `R` product is the raw `R` product with the terminal scalar phase
@@ -63,13 +63,7 @@ lemma singularSignalRProduct_projectedPhases_zero_zero_eq_rawProduct
     singularSignalRProduct (projectedPhasesFromQSPCertificate φ₀ (init ++ [last])) x 0 0 =
       Complex.exp (((last + init.length * (Real.pi / 2) + Real.pi / 4 : ℝ) : ℂ) *
           Complex.I) * singularSignalRRawProduct φ₀ init x 0 0 := by
-  rw [show projectedPhasesFromQSPCertificate φ₀ (init ++ [last]) =
-      (φ₀ + last + (init.length : ℝ) * (Real.pi / 2)) ::
-        init.map (fun φ => φ - Real.pi / 2) by
-        induction init with
-        | nil => simp [projectedPhasesFromQSPCertificate]
-        | cons φ init ih =>
-            simp [projectedPhasesFromQSPCertificate, List.reverse_append]]
+  rw [projectedPhasesFromQSPCertificate_append_singleton]
   rw [singularSignalRProduct_first_phase_zero_zero
     (φ₀ + last + (init.length : ℝ) * (Real.pi / 2)) (φ₀ - Real.pi / 4)
     (init.map (fun φ => φ - Real.pi / 2)) x]
@@ -120,9 +114,6 @@ lemma singularSignalRProduct_negProjectedPhases_zero_zero_eq_conjP
   rw [conjP_eval_ofReal]
   rfl
 
--- Mathlib linter exception: this list-sum proof uses the existing
--- projected-phase definition shape; the `simp only` variant was brittle.
-set_option linter.flexible false in
 /-- Phase conversion for the nonempty reflection-QSP phase list.  The source's
 projected-QSVT phases have the same scalar product as the `(0,0)` entry of the
 corresponding `W`-convention QSP sequence at `x=1` [GSLW19,
@@ -134,13 +125,9 @@ lemma phaseProduct_projectedPhases_append_singleton (φ₀ : ℝ)
   have hsum :
       (projectedPhasesFromQSPCertificate φ₀ (init ++ [last])).sum =
         φ₀ + (init ++ [last]).sum := by
-    induction init with
-    | nil =>
-        simp [projectedPhasesFromQSPCertificate]
-    | cons φ init ih =>
-        simp [projectedPhasesFromQSPCertificate, List.reverse_append]
-        rw [list_sum_map_sub_const]
-        ring_nf
+    rw [projectedPhasesFromQSPCertificate_append_singleton, List.sum_cons,
+      list_sum_map_sub_const, List.sum_append, List.sum_singleton]
+    ring
   rw [phaseProduct_eq_exp_sum, phaseProduct_eq_exp_sum, hsum]
   rw [← Complex.exp_add]
   congr 1
@@ -175,7 +162,6 @@ lemma phaseProduct_negProjectedPhases_eq_conjP_eval_one {d : Nat}
   rw [phaseProduct_negPhases]
   rw [phaseProduct_projectedPhases_eq_certificate_eval_one certificate init last hφs]
   simpa using (conjP_eval_ofReal P 1).symm
-
 
 end QuantumAlg.QSP.MultiQubit.QSVT
 end

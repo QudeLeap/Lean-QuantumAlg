@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.State
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Run.Success
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Calibration
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Real.CapacityInput
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.ScalarLedger
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.CapacitySpace
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.CommonCoordinates

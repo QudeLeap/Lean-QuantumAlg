@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Support
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame.Retained
 
 /-!
 # Original reads across the actual five-array construction

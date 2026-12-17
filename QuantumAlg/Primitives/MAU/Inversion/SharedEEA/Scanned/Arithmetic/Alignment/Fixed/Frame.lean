@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alig
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Window
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Append
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Compose
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.WordPair
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Gates
 
 /-!
 # Complete static coordinates of both original rotated work words

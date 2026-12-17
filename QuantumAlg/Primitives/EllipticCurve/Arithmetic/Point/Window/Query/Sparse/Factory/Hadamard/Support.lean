@@ -1,9 +1,6 @@
 module
 import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Hadamard.Blocks
-import all
-  QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Observed
-import all QuantumAlg.Core.Base.Model
 
 /-! # Actual complete-record Seed/H support from the same input density and numerical amplitude -/
 

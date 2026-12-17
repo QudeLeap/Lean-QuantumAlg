@@ -2,7 +2,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Native.Controlled
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Native.Resources
 
 /-! # Complete native physical maps with retained labels and paid selector accounting -/
 

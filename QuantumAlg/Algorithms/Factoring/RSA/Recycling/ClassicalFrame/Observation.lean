@@ -8,15 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Allocation
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Layout
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Semantics
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
-import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 
 /-!
 # Complete Store observations of the actual retained RSA frame
@@ -32,7 +25,7 @@ namespace QuantumAlg.Factoring.RSA.Recycling.ClassicalFrame
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ShortDLP.CompiledMAU
 open EkeraHastadStyle.Canonical

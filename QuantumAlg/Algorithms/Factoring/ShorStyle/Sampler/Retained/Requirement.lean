@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Run
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
 import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!

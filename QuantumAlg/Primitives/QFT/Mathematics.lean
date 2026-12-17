@@ -38,7 +38,7 @@ public def ω (n : ℕ) : ℂ :=
 
 /-- `ω_n ^ (2^n) = 1`: the root has exact period `2^n`. -/
 lemma omega_pow_eq_one (n : ℕ) : ω n ^ (2 ^ n) = 1 := by
-  rw [ω, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+  rw [ω, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
   refine ⟨1, ?_⟩
   push_cast
   have h : (2 : ℝ) ^ n ≠ 0 := ne_of_gt (pow_pos two_pos n)
@@ -101,7 +101,7 @@ lemma invSqrtN_succ (n : Nat) :
 /-- The root for an `n`-qubit transform is the square of the root for the
 next larger transform. -/
 lemma omega_succ_sq (n : Nat) : ω (n + 1) ^ 2 = ω n := by
-  rw [ω, ω, ← Complex.exp_nat_mul]
+  rw [ω, ω, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   rw [pow_succ]
@@ -112,7 +112,7 @@ primitive `2^low`-th root, uniformly for every natural exponent. -/
 lemma omega_add_pow_two_pow_mul (low extra exponent : Nat) :
     ω (low + extra) ^ (2 ^ extra * exponent) =
       ω low ^ exponent := by
-  rw [ω, ω, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [ω, ω, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   rw [pow_add]
@@ -121,7 +121,7 @@ lemma omega_add_pow_two_pow_mul (low extra exponent : Nat) :
 /-- The halfway power of the `(n+1)`-qubit Fourier root is minus one. -/
 lemma omega_succ_pow_half (n : Nat) :
     ω (n + 1) ^ (2 ^ n) = -1 := by
-  rw [ω, ← Complex.exp_nat_mul]
+  rw [ω, ← Complex.exp_natCast_mul]
   convert Complex.exp_pi_mul_I using 1
   push_cast
   rw [pow_succ]
@@ -214,7 +214,7 @@ lemma omega_zpow_eq_exp_ratio (n : Nat) (exponent : Int) :
     ω n ^ exponent =
       Complex.exp (2 * Real.pi *
         (((exponent : Real) / (2 : Real) ^ n : Real) : Complex) * Complex.I) := by
-  rw [ω, ← Complex.exp_int_mul]
+  rw [ω, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring

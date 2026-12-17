@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.Algebra
-import all QuantumAlg.Analysis.QNN.Interface.SchurGeneric
 
 /-!
 # The Pauli-family Schur-discharge solver
@@ -59,7 +58,7 @@ structure PauliSchurFamily (n : ℕ) {gens : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^
   /-- The basis indices enumerate exactly the family's strings. -/
   equiv : Fin b.dim ≃ {s : Fin n → Fin 4 // mem s}
   /-- Each basis element is the normalized Pauli matrix of its label. -/
-  B_eq : ∀ i, b.B i = rtNinv n • pauliMat (equiv i).1
+  B_eq : ∀ i, b.B i = rtNinv n • pauliMat (equiv i).val
   /-- The identity string is not in the family. -/
   not_mem_zero : ¬ mem 0
   /-- The family is closed under the product of an anticommuting pair. -/
@@ -83,9 +82,9 @@ variable {n : ℕ} {gens : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)} {b : DL
 
 /-- The Pauli-string label of the `i`-th basis element. -/
 noncomputable def str (F : PauliSchurFamily n b) (i : Fin b.dim) : Fin n → Fin 4 :=
-  (F.equiv i).1
+  (F.equiv i).val
 
-lemma str_mem (F : PauliSchurFamily n b) (i : Fin b.dim) : F.mem (F.str i) := (F.equiv i).2
+lemma str_mem (F : PauliSchurFamily n b) (i : Fin b.dim) : F.mem (F.str i) := (F.equiv i).property
 
 lemma str_injective (F : PauliSchurFamily n b) {a a' : Fin b.dim}
     (h : F.str a = F.str a') : a = a' :=

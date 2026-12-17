@@ -7,10 +7,10 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.Problem
-public import QuantumAlg.Algorithms.Factoring.Common
+public import QuantumAlg.Util.FailureBudget
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Problem
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Amplification.Model
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Concrete.Amplification.Model
 
 /-!
 # Original ECDLP probability witness and retry count

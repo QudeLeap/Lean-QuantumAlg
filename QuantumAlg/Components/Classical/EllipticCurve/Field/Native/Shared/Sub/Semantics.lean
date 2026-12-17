@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub.Word
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Exact shared-modulus subtraction values

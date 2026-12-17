@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Order
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Schedule
-import Mathlib.Data.List.OfFn
 import Mathlib.Data.List.Sort
 
 /-! # Enabled fixed slots follow the original source schedule exactly -/

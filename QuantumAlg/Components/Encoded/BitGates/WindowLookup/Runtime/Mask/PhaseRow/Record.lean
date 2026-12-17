@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Record
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # The measured parity phase follows the real chronological row Store -/
 

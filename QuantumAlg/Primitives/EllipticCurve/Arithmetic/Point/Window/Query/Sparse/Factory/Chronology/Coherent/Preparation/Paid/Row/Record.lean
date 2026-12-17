@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Builder
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Final.Correctness
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Transport
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Finish.Workspace.Read
 
 /-! # The actual same paid table record supplies the row even on a cancelled paired history -/

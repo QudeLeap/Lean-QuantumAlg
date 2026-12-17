@@ -8,15 +8,8 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Source
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Prepare the short-DLP owned bank once around a classical frame

@@ -14,8 +14,6 @@ section
 
 namespace QuantumAlg.QubitTwoDesign.OctNumeratorClosed.Half
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 4000000 in
 -- Kernel reduction covers four suffix signs and 48 right factors in this bounded shard.
 /-- Half numerators with a `11` sign prefix stay in the doubled numerator set. -/
 lemma prefix11 :

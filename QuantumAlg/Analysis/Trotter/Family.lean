@@ -73,8 +73,8 @@ lemma firstOrderTrotterStepOp_mem_unitaryGroup {R : Register}
         (H₁ : HilbertOperator R) (H₂ : HilbertOperator R) dt
       ∈ Matrix.unitaryGroup R.Index ℂ := by
   unfold firstOrderTrotterStepOp
-  exact mul_mem (timeEvolutionOp_mem_unitaryGroup H₁.2 dt)
-    (timeEvolutionOp_mem_unitaryGroup H₂.2 dt)
+  exact mul_mem (timeEvolutionOp_mem_unitaryGroup H₁.property dt)
+    (timeEvolutionOp_mem_unitaryGroup H₂.property dt)
 
 /-- The repeated first-order Trotter product for two Hamiltonian summands. -/
 def firstOrderTrotterProductOp {R : Register} (H₁ H₂ : HilbertOperator R)

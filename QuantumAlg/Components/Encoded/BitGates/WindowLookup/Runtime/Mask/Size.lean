@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pair
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-! # Static size of all stored CNOT selection branches -/
 

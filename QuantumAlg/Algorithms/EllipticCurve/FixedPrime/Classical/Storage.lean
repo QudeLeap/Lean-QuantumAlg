@@ -8,60 +8,8 @@ module
 
 import Mathlib.Tactic.Ring
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Frames
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Hybrid
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Measured
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Affine
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Doubling
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Generic
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Infinity
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Complete.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Doubling.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Generic.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder.Space
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Workspace
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Bounds
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Bounds
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Preparation.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native.Space
-import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Model
-import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native
-import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input
-import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Space
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Output.Transfer
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Output.Transfer.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Finish
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Finish.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Space
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Program
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Runtime.Space
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Placement
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Scale
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Preparation
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.Shared.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Width
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Fold
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Selection.Storage
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Space
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Empty
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.VerificationFrame
-import all QuantumAlg.Util.Classical.NumberTheory.Extended.ExactWidth
 
 /-! # Closed bit counts for preparation and both retry continuations -/
 

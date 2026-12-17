@@ -11,8 +11,6 @@ public import QuantumAlg.Algorithms.BernsteinVazirani.Construction
 public import QuantumAlg.Primitives.WalshHadamard.Readout.Context
 public import QuantumAlg.Primitives.WalshHadamard.Readout.Storage
 import all QuantumAlg.Algorithms.BernsteinVazirani.Construction
-import all QuantumAlg.Primitives.WalshHadamard.Readout.Geometry
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!

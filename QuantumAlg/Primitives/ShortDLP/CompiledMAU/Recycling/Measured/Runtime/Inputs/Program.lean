@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Program
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native
 import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix.Embedding
 
 /-! # Actual private canonical reduction and paid inverse preparation -/

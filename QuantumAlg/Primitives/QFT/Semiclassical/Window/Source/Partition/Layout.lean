@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
 import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Selected blocks in a single mathematical binary source

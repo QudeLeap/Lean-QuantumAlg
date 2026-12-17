@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Layout
 import all QuantumAlg.Core.Execution.QubitReadouts
 import all QuantumAlg.Core.Execution.Measurement.Cells.Frame
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction
-import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
 # Two physical Simon register halves sharing the existing result cells

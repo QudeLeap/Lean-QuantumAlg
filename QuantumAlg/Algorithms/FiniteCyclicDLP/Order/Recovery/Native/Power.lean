@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 public import QuantumAlg.Core.Execution.Classical.Composition.Range
 import all QuantumAlg.Core.Execution.Classical.Composition.Range
 

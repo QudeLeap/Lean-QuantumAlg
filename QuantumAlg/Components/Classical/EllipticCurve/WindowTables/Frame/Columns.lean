@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame
-import Mathlib.Data.List.FinRange
 
 /-!
 # Original physical order of the five table columns

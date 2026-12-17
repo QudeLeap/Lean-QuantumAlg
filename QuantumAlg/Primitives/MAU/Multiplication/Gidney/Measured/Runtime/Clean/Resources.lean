@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Clea
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Negative.Resources
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Resources.Coordinates
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Resources.Toffoli
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Resources
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting.QuantumTime
 

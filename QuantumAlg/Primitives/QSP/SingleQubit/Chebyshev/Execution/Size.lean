@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Execution.Program
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Execution.Program
-import all QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Construction
-import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size

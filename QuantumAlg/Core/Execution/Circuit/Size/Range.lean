@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 public import QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Static size of expanded finite ranges

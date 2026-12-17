@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits
 import all QuantumAlg.Components.GateModel.Algorithm.Resources.NonGate
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-! # A finite event allowance for the two XOR clears and each actual mask copy -/
 

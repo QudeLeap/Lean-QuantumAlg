@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Circuit.Switch.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Record.Lift
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Size.Terminal
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule
 
 /-! # Static window readout includes identities, all prior slots, and both correction arms -/
 

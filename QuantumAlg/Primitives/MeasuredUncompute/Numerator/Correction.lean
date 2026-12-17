@@ -10,8 +10,6 @@ import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Correction.Fixed
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
-import all QuantumAlg.Primitives.MeasuredUncompute.ReusedProduct
 
 /-!
 # Actual finite-result selection of the reused product correction

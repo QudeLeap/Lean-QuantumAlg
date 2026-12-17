@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Constants
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Resources.Toffoli
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources
 
 /-!
 # Native Toffoli recurrence from the actual source-order measured MAC compiler

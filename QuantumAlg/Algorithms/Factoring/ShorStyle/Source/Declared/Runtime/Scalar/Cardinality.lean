@@ -9,19 +9,7 @@ module
 public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Spec
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Budget
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Full.Resources
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Budget
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.EventCounts
-import all QuantumAlg.Components.Classical.NumberTheory.FactorRange.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Scalar capacities of all original Shor recovery branches

@@ -9,15 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Seed
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Resources
-import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Resources
-import Lean.Elab.Tactic.Omega
 
 /-! # Physical measurement and unconditional seed of a positive literal repetition -/
 

@@ -8,10 +8,9 @@ module
 
 public import QuantumAlg.Util.FiniteCyclicDLP
 public import Mathlib.Data.Nat.Totient
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Scalar
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Literal quantum time of the original all-order finite-cyclic DLP run -/
 

@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled
-import all QuantumAlg.Core.Execution.Circuit
-import Lean.Elab.Tactic.Omega
 
 /-! # The real packed row and fixed mask keep the original quantum-time bound -/
 

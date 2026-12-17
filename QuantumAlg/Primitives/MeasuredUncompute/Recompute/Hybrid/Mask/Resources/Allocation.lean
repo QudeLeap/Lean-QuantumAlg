@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits.Resources.Allocation
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Mask
-import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Controlled
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Resources
 
 /-! # Complete paid full-mask bounds for either actual allocation permission -/
 

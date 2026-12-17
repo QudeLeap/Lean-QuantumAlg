@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Base.Gate.Effect.Weighted
 import all QuantumAlg.Core.Execution.Random.Kernel
 import all QuantumAlg.Core.Execution.Measurement.Effect
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Exact observations of finite stochastic execution

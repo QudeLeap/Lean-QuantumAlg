@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Word.Dirty.ZeroTest
 
 /-!
 # Two physical conjunction sublayouts sharing one dirty bit

@@ -109,8 +109,8 @@ def initial (P : Input E Q) (targetX targetY : ZMod p) :
   resultX := 0
   resultY := 0
   division :=
-    { denominator := genericAddDenominatorUnit P.1 Q P.2
-      numerator := genericAddNumerator P.1 Q
+    { denominator := genericAddDenominatorUnit P.val Q P.property
+      numerator := genericAddNumerator P.val Q
       target := 0
       flag := false }
   flag := false
@@ -119,13 +119,13 @@ def initial (P : Input E Q) (targetX targetY : ZMod p) :
 def cleanOutput (P : Input E Q) (targetX targetY : ZMod p) :
     DecomposedState E Q where
   input := P
-  targetX := targetX + genericAddX E P.1 Q
-  targetY := targetY + genericAddY E P.1 Q
+  targetX := targetX + genericAddX E P.val Q
+  targetY := targetY + genericAddY E P.val Q
   resultX := 0
   resultY := 0
   division :=
-    { denominator := genericAddDenominatorUnit P.1 Q P.2
-      numerator := genericAddNumerator P.1 Q
+    { denominator := genericAddDenominatorUnit P.val Q P.property
+      numerator := genericAddNumerator P.val Q
       target := 0
       flag := false }
   flag := false
@@ -157,8 +157,8 @@ def coordinateStep (s : DecomposedState E Q) : DecomposedState E Q where
   input := s.input
   targetX := s.targetX
   targetY := s.targetY
-  resultX := s.resultX + genericAddXFromSlope E s.input.1 Q s.division.target
-  resultY := s.resultY + genericAddYFromSlope E s.input.1 Q s.division.target
+  resultX := s.resultX + genericAddXFromSlope E s.input.val Q s.division.target
+  resultY := s.resultY + genericAddYFromSlope E s.input.val Q s.division.target
   division := s.division
   flag := s.flag
 
@@ -167,8 +167,8 @@ def uncoordinateStep (s : DecomposedState E Q) : DecomposedState E Q where
   input := s.input
   targetX := s.targetX
   targetY := s.targetY
-  resultX := s.resultX - genericAddXFromSlope E s.input.1 Q s.division.target
-  resultY := s.resultY - genericAddYFromSlope E s.input.1 Q s.division.target
+  resultX := s.resultX - genericAddXFromSlope E s.input.val Q s.division.target
+  resultY := s.resultY - genericAddYFromSlope E s.input.val Q s.division.target
   division := s.division
   flag := s.flag
 
@@ -210,13 +210,13 @@ lemma fullStep_initial (P : Input E Q) (targetX targetY : ZMod p) :
     cleanOutput, slopeStep, coordinateStep, targetStep, uncoordinateStep,
     unslopeStep, MAU.Division.Data.addQuotientIntoTarget,
     MAU.Division.Data.subQuotientFromTarget,
-    genericAddSlope_eq_quotientResidue E P.1 Q P.2, genericAddX, genericAddY]
+    genericAddSlope_eq_quotientResidue E P.val Q P.property, genericAddX, genericAddY]
 
 @[simp] lemma cleanOutput_toData (P : Input E Q) (targetX targetY : ZMod p) :
     (cleanOutput P targetX targetY).toData =
       ({ input := P
-         targetX := targetX + genericAddX E P.1 Q
-         targetY := targetY + genericAddY E P.1 Q
+         targetX := targetX + genericAddX E P.val Q
+         targetY := targetY + genericAddY E P.val Q
          flag := false } : Data E Q) :=
   rfl
 
@@ -465,8 +465,8 @@ endpoint shape. -/
 lemma cleanOutput_toData (P : Input E Q) (targetX targetY : ZMod p) :
     (DecomposedState.cleanOutput (E := E) (Q := Q) P targetX targetY).toData =
       ({ input := P
-         targetX := targetX + genericAddX E P.1 Q
-         targetY := targetY + genericAddY E P.1 Q
+         targetX := targetX + genericAddX E P.val Q
+         targetY := targetY + genericAddY E P.val Q
          flag := false } : Data E Q) :=
   rfl
 
@@ -534,8 +534,8 @@ lemma apply_clean_ket (w : StructuredCircuitWitness E Q)
         ((QubitLayout.canonical w.encoding.width).basisEquiv.symm
           (w.encoding.encode
             ({ input := P
-               targetX := targetX + genericAddX E P.1 Q
-               targetY := targetY + genericAddY E P.1 Q
+               targetX := targetX + genericAddX E P.val Q
+               targetY := targetY + genericAddY E P.val Q
                flag := false } : Data E Q))) := by
   simpa [encodedStep, Data.addIntoTarget] using
     apply_ket (E := E) (Q := Q) w
@@ -659,8 +659,8 @@ lemma fullStep_initial_false_toData_eq_addIntoTarget (P : Input E Q)
     (cleanOutput P true targetX targetY).toData =
       ({ input := P
          control := true
-         targetX := targetX + genericAddX E P.1 Q
-         targetY := targetY + genericAddY E P.1 Q
+         targetX := targetX + genericAddX E P.val Q
+         targetY := targetY + genericAddY E P.val Q
          flag := false } : Data E Q) :=
   rfl
 
@@ -1082,8 +1082,8 @@ lemma apply_one_branch (w : StructuredCircuitWitness E Q)
           (w.encoding.encode
             ({ input := P
                control := true
-               targetX := targetX + genericAddX E P.1 Q
-               targetY := targetY + genericAddY E P.1 Q
+               targetX := targetX + genericAddX E P.val Q
+               targetY := targetY + genericAddY E P.val Q
                flag := false } : Data E Q))) := by
   simpa [encodedStep, Data.addIntoTarget] using
     apply_ket (E := E) (Q := Q) w

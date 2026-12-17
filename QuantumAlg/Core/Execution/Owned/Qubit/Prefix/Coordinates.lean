@@ -7,12 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Base.Layout.Quantum.Append
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Agreement of canonical and prepared owned-word coordinates

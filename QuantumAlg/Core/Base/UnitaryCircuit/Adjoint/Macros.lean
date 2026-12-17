@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 
 /-!
 # Existing descriptive macros under actual adjoint generation

@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Reference.Preservation
-import all QuantumAlg.Core.Execution.Composition.Embedding
-import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.Interpret.Preserving
 
 /-!
 # Reference preservation through actual physical and service composition

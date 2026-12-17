@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Gates.ClassicalMask.Input
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index.Keys
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-! # Describe the already paid scalar parity cells in their original order -/
 

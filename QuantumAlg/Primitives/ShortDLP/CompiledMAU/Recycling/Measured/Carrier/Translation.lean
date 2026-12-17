@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Exponent.Fourier
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Exponentiation
-import Mathlib.Data.Fin.Rev
-import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-!
 # Pure unit translations at their original ordered exponent addresses

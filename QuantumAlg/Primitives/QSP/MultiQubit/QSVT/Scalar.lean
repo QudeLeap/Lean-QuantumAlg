@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Oracle.SignalProcessing
 public import QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Components.Oracle.SignalProcessing
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Native constant-polynomial dilation

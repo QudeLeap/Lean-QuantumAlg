@@ -12,11 +12,6 @@ import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Endpoint.E
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.SmallStage
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stage
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.Word.Accumulate
 
 /-! # Stored syntax of the original two-word modular multiply-accumulate -/
 

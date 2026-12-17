@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient
 import all QuantumAlg.Components.Classical.ConstantWord.Semantics
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Semantics
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete actual total field-coefficient semantics

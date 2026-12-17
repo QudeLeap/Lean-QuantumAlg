@@ -11,9 +11,6 @@ import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
 
 /-!

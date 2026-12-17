@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sqrt.Initialize.Program
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Independent native resources of the actual square-root initialization

@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution.Moments
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.First
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Basis.Reference
-import all QuantumAlg.Core.Execution.State.Readout
 
 /-!
 # Chronological source law across physically completed EH batches

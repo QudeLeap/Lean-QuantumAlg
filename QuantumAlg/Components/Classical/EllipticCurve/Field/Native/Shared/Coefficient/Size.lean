@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw.Size
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-!
 # Static size of the stored-modulus coefficient program

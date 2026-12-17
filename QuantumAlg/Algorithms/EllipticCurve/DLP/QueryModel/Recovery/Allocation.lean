@@ -14,8 +14,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Resources
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 import all QuantumAlg.Core.Execution.Trace.Preparation
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Complete allocation-to-recovery resources of the actual declared ECDLP run

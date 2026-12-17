@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Borrowed.Support
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Store
 
 /-! # Actual supported executions preserve the live borrowed order and operands -/
 

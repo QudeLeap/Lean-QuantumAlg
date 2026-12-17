@@ -18,35 +18,16 @@ public import QuantumAlg.Core.Execution.Circuit.Reassociation
 public import QuantumAlg.Components.GateModel.Algorithm
 public import QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Context
 public import QuantumAlg.Primitives.MAU.Exponentiation.WordAction
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Algorithm.Problem
 
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Preparation.Borrowed
-import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Requirement
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Resources
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Endpoint.Size
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Oracle.Resources
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Resources
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.CorrectedSizeSyntax
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Execution.Preparation.Resources
 import all QuantumAlg.Util.Entrypoint.Literal.Nat
 import QuantumAlg.Util.Entrypoint.Bootstrap
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Counts
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Resources
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Resources
-import QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Examples
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!

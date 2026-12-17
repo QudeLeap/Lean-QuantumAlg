@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Runtime
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Space
-import all QuantumAlg.Components.Classical.Model.BitWord.Random.Space
 
 /-! # The paid source uses the same original sampler scratch capacity -/
 

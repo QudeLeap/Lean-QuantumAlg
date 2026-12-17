@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Resources.Classical
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Resources
 
 /-! # Actual fixed Sparse Call classical work retains every full mask instruction -/
 

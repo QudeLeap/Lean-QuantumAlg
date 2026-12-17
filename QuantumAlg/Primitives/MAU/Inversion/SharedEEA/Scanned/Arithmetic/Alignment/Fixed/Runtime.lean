@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alig
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alignment.Preservation
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alignment.Pair
 import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # The actual paid quantum-metadata barrel has the complete static frame action

@@ -7,14 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Frame
-import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Execution.Store.Ext
-import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Components.Classical.CounterDispatch.Scope
 import all QuantumAlg.Components.Classical.CounterDispatch.Endpoint
-import all QuantumAlg.Components.Classical.CounterDispatch.Record
-import all QuantumAlg.Components.Classical.BitWidth.Size.Scope
 
 /-!
 # The actual paid selection prefix preserves the complete child Store
@@ -147,6 +141,7 @@ private lemma selected_read_other {width : Nat}
           (CounterDispatch.incrementOp counter) observed counterAvoids
       have following := (ih increased.1).trans (increasedRead.trans comparedRead)
       rw [CounterDispatch.selectRecord]
+      dsimp only
       split
       · exact comparedRead
       · cases selected : CounterDispatch.selectRecord (model := model)

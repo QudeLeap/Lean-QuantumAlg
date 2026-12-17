@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Algorithm.Problem.Parallel
 public import QuantumAlg.Core.Execution.Input.Oracle.Service.Placement
 import all QuantumAlg.Core.Algorithm.Problem.Parallel
-import all QuantumAlg.Core.Algorithm.Problem
 
 /-!
 # Exact admission for both original parallel children

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Embedding
 import all QuantumAlg.Core.Execution.Interpret.Preserving
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Recursive execution inside a complete physical frame

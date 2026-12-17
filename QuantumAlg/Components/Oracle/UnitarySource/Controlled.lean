@@ -11,9 +11,7 @@ public import QuantumAlg.Core.Base.Oracle.Placement.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Components.Oracle.UnitarySource.Model
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction
-import all QuantumAlg.Core.Base.Oracle.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # One explicitly granted controlled source query

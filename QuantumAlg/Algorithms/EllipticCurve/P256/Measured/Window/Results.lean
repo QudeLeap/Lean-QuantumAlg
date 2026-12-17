@@ -9,16 +9,10 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.P256
 public import QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Resources
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Context
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Circuit
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.P256
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Algorithm
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Work
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Success
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Resources
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Probability.Actual.Uniqueness
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Probability.Domain
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Recovery.Contract
 
 /-!
 # Complete original-input correctness and resources of the same actual window algorithm

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Storage
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Actual retained first-success storage before the quantum bank

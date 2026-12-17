@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Half
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Reuse.Native
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Fold.Comparison.Gates
 
 /-!
 # Actual full-bank placement of fixed runtime Fold source ports

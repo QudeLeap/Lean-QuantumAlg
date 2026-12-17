@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Transport
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Record
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Semantics
 
 /-! # Transport complete recorded computations through the same physical selector -/
 

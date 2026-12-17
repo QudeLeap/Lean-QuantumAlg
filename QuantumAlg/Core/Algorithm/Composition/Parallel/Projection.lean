@@ -10,10 +10,7 @@ import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Composition.History
 import all QuantumAlg.Core.Execution.Circuit.Marginal
 import all QuantumAlg.Core.Execution.Circuit.Reference.Frame
-import all QuantumAlg.Core.Execution.Reference.Spectator
 import all QuantumAlg.Core.Execution.State.Marginal.Reference
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete local and frame observations with arbitrary histories

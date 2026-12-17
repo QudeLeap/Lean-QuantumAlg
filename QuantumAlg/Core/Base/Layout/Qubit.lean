@@ -9,8 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Signature
-import Mathlib.Data.List.FinRange
-public import Mathlib.Tactic.Linter.Style
 
 /-!
 # Typed qubit layouts
@@ -24,18 +22,13 @@ footprint.
 section
 
 namespace QuantumAlg
--- Declaration-scoped exception: retain the shared physical_idx placement coordinate spelling.
-set_option linter.style.nameCheck false
+
 /-- An injective physical placement for a fixed number of logical qubits. -/
 public structure QubitLayout (qubitCount : Nat) where
   /-- Physical system occupied by each logical qubit. -/
-  physical_idx : Fin qubitCount → Nat
+  physicalIdx : Fin qubitCount → Nat
   /-- Distinct logical qubits occupy distinct physical systems. -/
-  physical_idx_injective : Function.Injective physical_idx
-set_option linter.style.nameCheck true
-
--- Intentional coordinate spelling shared with the pure-circuit placement API.
-attribute [nolint defsWithUnderscore] QubitLayout.physical_idx
+  physicalIdxInjective : Function.Injective physicalIdx
 
 /-- A sealed injective selection of logical positions from one complete qubit
 layout width.
@@ -48,11 +41,9 @@ frame. -/
 public structure QubitSelection (totalQubits selectedQubits : Nat) where
   private mk ::
   /-- Selected logical positions, in canonical result order. -/
-  logical_idx : Fin selectedQubits → Fin totalQubits
+  logicalIdx : Fin selectedQubits → Fin totalQubits
   /-- No logical position can be selected twice. -/
-  logical_idx_injective : Function.Injective logical_idx
-
-attribute [nolint defsWithUnderscore] QubitSelection.logical_idx
+  logicalIdxInjective : Function.Injective logicalIdx
 
 namespace QubitSelection
 
@@ -61,8 +52,8 @@ public def ofLogicalIdx {totalQubits selectedQubits : Nat}
     (logicalIdx : Fin selectedQubits → Fin totalQubits)
     (logicalIdxInjective : Function.Injective logicalIdx) :
     QubitSelection totalQubits selectedQubits where
-  logical_idx := logicalIdx
-  logical_idx_injective := logicalIdxInjective
+  logicalIdx := logicalIdx
+  logicalIdxInjective := logicalIdxInjective
 
 end QubitSelection
 
@@ -72,20 +63,20 @@ namespace QubitLayout
 `qubitCount - 1`. -/
 @[expose]
 public def canonical (qubitCount : Nat) : QubitLayout qubitCount where
-  physical_idx := Fin.val
-  physical_idx_injective := Fin.val_injective
+  physicalIdx := Fin.val
+  physicalIdxInjective := Fin.val_injective
 
 /-- Build a typed qubit layout from an actual duplicate-free list of physical
 systems.  The logical-qubit count is the list length; no separate count can be
 claimed by the caller. -/
 def ofSystemIdx (systemIdx : List Nat) (systemIdxNodup : systemIdx.Nodup) :
     QubitLayout systemIdx.length where
-  physical_idx := systemIdx.get
-  physical_idx_injective := systemIdxNodup.injective_get
+  physicalIdx := systemIdx.get
+  physicalIdxInjective := systemIdxNodup.injective_get
 
 /-- List view of a typed layout, ordered by logical-qubit index. -/
 public def systemIdx {qubitCount : Nat} (layout : QubitLayout qubitCount) : List Nat :=
-  List.ofFn layout.physical_idx
+  List.ofFn layout.physicalIdx
 
 /-- The canonical layout lists every physical qubit in increasing order. -/
 @[simp] public lemma canonical_systemIdx (qubitCount : Nat) :
@@ -109,15 +100,15 @@ public def systemIdx {qubitCount : Nat} (layout : QubitLayout qubitCount) : List
 public lemma systemIdx_nodup {qubitCount : Nat}
     (layout : QubitLayout qubitCount) :
     layout.systemIdx.Nodup := by
-  exact List.nodup_ofFn.mpr layout.physical_idx_injective
+  exact List.nodup_ofFn.mpr layout.physicalIdxInjective
 
 /-- Append two actually disjoint typed layouts in logical-index order. -/
 def append {leftCount rightCount : Nat}
     (left : QubitLayout leftCount) (right : QubitLayout rightCount)
     (disjoint : List.Disjoint left.systemIdx right.systemIdx) :
     QubitLayout (leftCount + rightCount) where
-  physical_idx := Fin.append left.physical_idx right.physical_idx
-  physical_idx_injective := by
+  physicalIdx := Fin.append left.physicalIdx right.physicalIdx
+  physicalIdxInjective := by
     apply List.nodup_ofFn.mp
     rw [List.ofFn_fin_append]
     exact left.systemIdx_nodup.append right.systemIdx_nodup disjoint
@@ -133,13 +124,13 @@ def append {leftCount rightCount : Nat}
 @[expose, implicit_reducible]
 public def toQuantum {qubitCount : Nat} (layout : QubitLayout qubitCount) :
     QuantumLayout qubitCount :=
-  ((QuantumSignature.qubits qubitCount).place layout.physical_idx
-    layout.physical_idx_injective).layout
+  ((QuantumSignature.qubits qubitCount).place layout.physicalIdx
+    layout.physicalIdxInjective).layout
 
 /-- The physical conversion retains each actual qubit identity and dimension. -/
 @[simp] public lemma toQuantum_wire {qubitCount : Nat} (layout : QubitLayout qubitCount)
     (index : Fin qubitCount) :
-    layout.toQuantum.wire index = ⟨layout.physical_idx index, 2⟩ := rfl
+    layout.toQuantum.wire index = ⟨layout.physicalIdx index, 2⟩ := rfl
 
 /-- Fixed big-endian coordinates relate physical qubits to binary word labels. -/
 public def basisEquiv {qubitCount : Nat} (layout : QubitLayout qubitCount) :

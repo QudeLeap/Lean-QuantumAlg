@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Decision
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Actual event resources of the original GF(2) decisions

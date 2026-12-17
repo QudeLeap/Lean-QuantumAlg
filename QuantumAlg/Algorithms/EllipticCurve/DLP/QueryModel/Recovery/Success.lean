@@ -9,14 +9,11 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.Probability.Model
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Correctness
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Candidate
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Prefix
-import all QuantumAlg.Util.PMF
 
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
 
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Amplification.Model
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Concrete.Amplification.Model
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Probability.Model
 

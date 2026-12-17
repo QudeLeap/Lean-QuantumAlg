@@ -11,14 +11,7 @@ import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
 import all QuantumAlg.Algorithms.Grover.Context
 import all QuantumAlg.Algorithms.Grover.Storage
 import all QuantumAlg.Algorithms.Grover.Execution
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Accounting.Shape
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!
 # Grover's actual complete live space

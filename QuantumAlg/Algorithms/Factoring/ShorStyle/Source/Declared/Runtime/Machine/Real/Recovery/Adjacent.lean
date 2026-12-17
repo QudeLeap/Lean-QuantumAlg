@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Correctness
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Preservation
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Actual adjacent GCD of the stored half power and the original modulus

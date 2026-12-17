@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Stages
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Isometry
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Frame
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Semantics
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Independent full-label injectivity of the actual measured multiplier on clean helpers

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Geometry.Native
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
 
 /-! # Actual native coordinates of complete metadata geometry words -/
 

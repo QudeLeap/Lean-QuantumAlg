@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Resources.Native
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement.Resources
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual path-native Toffoli accounting for the measured instruction word

@@ -6,23 +6,15 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.QPE.Construction
+import all QuantumAlg.Primitives.QPE.Construction
 import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Storage
 import all QuantumAlg.Algorithms.QPE.Execution
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
 import all QuantumAlg.Algorithms.QPE.Preparation
-import all QuantumAlg.Algorithms.QPE.Specification
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.State.Preservation
 import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Core.Execution.Local.Marginals
 import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-!
 # The actual joint state before the phase-register Z writes

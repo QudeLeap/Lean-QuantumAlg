@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.ResourceBounds
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Core.Execution.Circuit.Allocation
 
 /-!

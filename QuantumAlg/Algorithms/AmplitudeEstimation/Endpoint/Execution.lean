@@ -22,11 +22,7 @@ import all QuantumAlg.Algorithms.AmplitudeEstimation.Restoration
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Resources
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Space
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Specification
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Util.Real.PeriodicSinSq
 
 /-!
 # Complete native prepared-state amplitude estimation

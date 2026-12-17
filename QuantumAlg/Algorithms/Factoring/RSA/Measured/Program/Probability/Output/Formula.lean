@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Retry
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Formula
-import all QuantumAlg.Util.PMF.FiniteWeights
 
 /-!
 # The original first-success probability law at all natural retry counts
@@ -23,7 +21,7 @@ open scoped BigOperators
 
 local instance {A : Type} : DecidableEq A := Classical.decEq A
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- Original chronological first-success distribution at every natural retry count. -/
 def outputDistribution {N : Nat} (input : Input N) (count : Nat) : PMF (Factor N) :=

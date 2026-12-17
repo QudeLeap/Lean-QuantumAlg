@@ -13,8 +13,6 @@ import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.GateModel.Algorithm.Permutation
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Exact controlled exchange from two CNOTs and one Toffoli

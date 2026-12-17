@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Reset
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual result-word correction beside arbitrary coherent references

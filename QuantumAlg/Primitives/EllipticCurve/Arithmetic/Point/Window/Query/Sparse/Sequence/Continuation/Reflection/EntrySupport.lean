@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Reflection.Label
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Normal.Label
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Word
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Seeded
 
 /-! # The actual reflection-entry column uses a clean existing word -/
 

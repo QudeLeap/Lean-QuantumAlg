@@ -13,8 +13,6 @@ import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Problem.Parallel
 import all QuantumAlg.Core.Algorithm.Composition.Parallel.State
 import all QuantumAlg.Core.Execution.State.Requirement.Embedding.Holds
-import all QuantumAlg.Core.Execution.Input.Oracle.Service
-import all QuantumAlg.Core.Execution.Input
 
 /-!
 # Original state requirements of the actual parallel execution

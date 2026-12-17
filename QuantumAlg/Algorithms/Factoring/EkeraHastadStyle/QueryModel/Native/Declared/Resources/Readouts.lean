@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 
 /-! # Exact counts for the original live exponent measurement cells -/

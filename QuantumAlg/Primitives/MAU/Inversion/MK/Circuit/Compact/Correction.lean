@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Compact.Invariant
-import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
 
 /-!
 # Compact Montgomery--Kaliski correction circuit
@@ -332,7 +331,7 @@ private lemma carryWorkLayout_get_workCarry_natAddCarry
         Nat.BinaryArithmetic.natAddCarry left right (k.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro k hkm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence
@@ -2103,14 +2102,12 @@ lemma modularReduceStep_add_state
     widenFixedWord fieldTail.succ b
   let modulusWide : Word (fieldTail.succ + 1) := modulusWordLabel fieldTail p
   let sumWord : Word (fieldTail.succ + 1) := target + active
+  have hwide : a.val + b.val < 2 ^ (fieldTail.succ + 1) :=
+    MAU.Addition.VBEArithmetic.sum_lt_wordModulus
+      (Nat.le_of_lt hp) ha hb
   have hsumVal : sumWord.val = a.val + b.val := by
     simp only [sumWord, target, active, Fin.val_add, widenFixedWord_val]
-    have hsum : a.val + b.val < 2 ^ (fieldTail.succ + 1) :=
-      MAU.Addition.VBEArithmetic.sum_lt_wordModulus
-        (Nat.le_of_lt hp) ha hb
-    have hsum' : b.val + a.val < 2 ^ (fieldTail.succ + 1) := by omega
-    rw [Nat.mod_eq_of_lt hsum']
-    omega
+    rw [Nat.add_comm b.val a.val, Nat.mod_eq_of_lt hwide]
   have hraw : sumWord.val < 2 * p := by
     rw [hsumVal]
     omega
@@ -2124,23 +2121,10 @@ lemma modularReduceStep_add_state
   have hsubBit :
       subWord.val.testBit fieldTail.succ =
         decide (a.val + b.val < p) := by
-    calc
-      subWord.val.testBit fieldTail.succ =
-          (((((sumWord.val : Nat) : ZMod (2 ^ (fieldTail.succ + 1))) -
-            ((modulusWide.val : Nat) :
-              ZMod (2 ^ (fieldTail.succ + 1)))).val).testBit
-                fieldTail.succ) := by
-        simp only [subWord]
-        rw [fin_sub_val_eq_zmod_sub_val]
-      _ = (((((a.val + b.val : Nat) :
-            ZMod (2 ^ (fieldTail.succ + 1))) -
-            (p : ZMod (2 ^ (fieldTail.succ + 1)))).val).testBit
-                fieldTail.succ) := by
-        rw [hsumVal, show modulusWide.val = p by
-          exact modulusWordLabel_val fieldTail p hp]
-      _ = decide (a.val + b.val < p) :=
-        MAU.Addition.VBEArithmetic.subtractModulus_msb
-          (Nat.le_of_lt hp) ha hb
+    unfold subWord
+    rw [fin_sub_val_eq_zmod_sub_val, hsumVal,
+      show modulusWide.val = p from modulusWordLabel_val fieldTail p hp]
+    exact MAU.Addition.VBEArithmetic.subtractModulus_msb (Nat.le_of_lt hp) ha hb
   have hunderflow :
       decide (a.val + b.val < p) = !reducedFlag := by
     by_cases hreduce : p ≤ a.val + b.val
@@ -2171,41 +2155,23 @@ lemma modularReduceStep_add_state
       rw [Fin.val_add]
       simp only [reducedFlag, decide_eq_false hreduce, Bool.false_eq_true,
         ite_false, reduced, reducedWord]
-      rw [hsubWrap]
-      rw [modulusWordLabel_val fieldTail p hp]
-      rw [hsumVal]
-      rw [MAU.Addition.VBEArithmetic.reduceOnce, ite_eq_right hreduce]
+      rw [hsubWrap, modulusWordLabel_val fieldTail p hp, hsumVal,
+        MAU.Addition.VBEArithmetic.reduceOnce, ite_eq_right hreduce]
       have hsum :
           (2 ^ (fieldTail.succ + 1) + (a.val + b.val) - p) + p =
             2 ^ (fieldTail.succ + 1) + (a.val + b.val) := by omega
       rw [hsum]
-      have hwide : a.val + b.val < 2 ^ (fieldTail.succ + 1) :=
-        MAU.Addition.VBEArithmetic.sum_lt_wordModulus
-          (Nat.le_of_lt hp) ha hb
       simp [Nat.mod_eq_of_lt hwide]
   have hcleanupBit :
       (reduced - active).val.testBit fieldTail.succ = reducedFlag := by
-    calc
-      (reduced - active).val.testBit fieldTail.succ =
-          (((((reduced.val : Nat) : ZMod (2 ^ (fieldTail.succ + 1))) -
-            ((active.val : Nat) :
-              ZMod (2 ^ (fieldTail.succ + 1)))).val).testBit
-                fieldTail.succ) := by
-        rw [fin_sub_val_eq_zmod_sub_val]
-      _ = (((((MAU.Addition.VBEArithmetic.reduceOnce p
-              (a.val + b.val) : Nat) :
-              ZMod (2 ^ (fieldTail.succ + 1))) -
-            (a.val : ZMod (2 ^ (fieldTail.succ + 1)))).val).testBit
-                fieldTail.succ) := by
-        rw [show reduced.val =
-          MAU.Addition.VBEArithmetic.reduceOnce p (a.val + b.val) by
-            simp [reduced, reducedWord, hsumVal]]
-        rw [show active.val = a.val by rfl]
-      _ = reducedFlag := by
-        simpa [reducedFlag] using
-          (MAU.Addition.VBEArithmetic.cleanupProbe_msb
-            (n := fieldTail.succ) (N := p) (a := a.val) (b := b.val)
-            (Nat.le_of_lt hp) ha hb)
+    rw [fin_sub_val_eq_zmod_sub_val,
+      show reduced.val = MAU.Addition.VBEArithmetic.reduceOnce p (a.val + b.val) by
+        simp [reduced, reducedWord, hsumVal],
+      show active.val = a.val by rfl]
+    simpa [reducedFlag] using
+      (MAU.Addition.VBEArithmetic.cleanupProbe_msb
+        (n := fieldTail.succ) (N := p) (a := a.val) (b := b.val)
+        (Nat.le_of_lt hp) ha hb)
   let s0 := arithmeticState fieldTail counterWidth base active target
     modulus false
   let s1 := arithmeticState fieldTail counterWidth base active sumWord
@@ -6601,7 +6567,6 @@ lemma compactCorrection_realizes
   EncodedBit.GateSpec.realizesList (environment := environment) (QubitLayout.canonical _) .empty
     (compactCorrectionGates fieldTail counterTail p hcapacity hwidth)
 
-set_option maxHeartbeats 1200000 in
 -- The proof composes two image-form inverse arguments around the sole
 -- persistent public-target update.
 /-- Compact correction applies the runtime-count power-of-two correction to

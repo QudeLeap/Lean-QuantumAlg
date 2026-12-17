@@ -30,7 +30,6 @@ namespace Reduce
 abbrev Input (sourceWidth : Nat) := Word sourceWidth
 
 /-- Every word is a valid reduction input for a proved modulus. -/
-@[nolint unusedArguments]
 def valid {width sourceWidth : Nat} (_spec : ModulusSpec width)
     (_input : Input sourceWidth) : Prop :=
   True

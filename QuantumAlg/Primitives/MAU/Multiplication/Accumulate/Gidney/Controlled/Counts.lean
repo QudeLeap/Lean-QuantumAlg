@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Controlled
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Controlled.Coordinates
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Counts
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.ControlPushdown
 
 /-!
 # Actual zero-X and independent CNOT bounds for the two-control accumulator

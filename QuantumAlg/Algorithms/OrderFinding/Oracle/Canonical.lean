@@ -6,10 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.OrderFinding.Oracle
+public import QuantumAlg.Components.Oracle.ModExp
 public import QuantumAlg.Util.Order.Finding.Widths
 public import QuantumAlg.Util.Order.Finding.Signed
-import all QuantumAlg.Algorithms.OrderFinding.Oracle
+import all QuantumAlg.Components.Oracle.ModExp
 
 /-! # Modular-exponentiation access at the minimum target width -/
 

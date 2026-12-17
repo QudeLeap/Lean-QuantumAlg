@@ -9,12 +9,6 @@ import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Protection
 import all
   QuantumAlg.Core.Execution.Classical.Workspace.Support
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Runtime.Record
-import all
-  QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Record.Read.Other
-import all
-  QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # Actual paid Factory blank support through the real complete lexical source -/
 

@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Conjunction
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Basic
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.Encoded.Circuit
 
 /-!
 # Elementary multi-control X with one restored arbitrary work bit

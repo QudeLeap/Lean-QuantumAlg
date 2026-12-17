@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Instructions
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Arithmetic
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Separation
 
 /-!
 # Actual negative tangent-denominator row values

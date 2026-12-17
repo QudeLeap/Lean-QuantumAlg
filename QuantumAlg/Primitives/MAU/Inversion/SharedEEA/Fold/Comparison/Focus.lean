@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Fold.Registers
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Place the actual comparison in word/Iter/Ctrl order

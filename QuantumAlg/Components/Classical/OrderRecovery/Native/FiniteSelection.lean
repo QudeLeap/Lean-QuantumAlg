@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.SlotState
-import all QuantumAlg.Util.Classical.OrderRecovery
 
 /-!
 # Actual finite recovery selects the original source candidate

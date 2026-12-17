@@ -33,12 +33,12 @@ private lemma rsaMeasured2048_model_strongTradeoff {N : Nat} (model : NativeRSA2
 
 /-- The actual twenty-member batch has the exact calibrated conditional failure ceiling. -/
 lemma rsaMeasured2048_batchFailure_twenty_le {N : Nat} (model : NativeRSA2048.FixedKeyModel N) :
-    sampledBatchOutputPMFAtCount model.1.input RSA.membersPerBatch none ≤
+    sampledBatchOutputPMFAtCount model.val.input RSA.membersPerBatch none ≤
       NativeRSA2048.Calibration.twentyBatchFailure := by
-  change sampledBatchOutputPMFAtCount model.1.input 20 none ≤ _
-  have bounded := NativeBatchSuccess.sampled_twenty_none_le model.1
+  change sampledBatchOutputPMFAtCount model.val.input 20 none ≤ _
+  have bounded := NativeBatchSuccess.sampled_twenty_none_le model.val
     (rsaMeasured2048_model_strongTradeoff model)
-  rw [model.2] at bounded
+  rw [model.property] at bounded
   exact bounded.trans_eq
     NativeRSA2048.Calibration.twentyBatchFailure_eq_one_sub_successFloor.symm
 

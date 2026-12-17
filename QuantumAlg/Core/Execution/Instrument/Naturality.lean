@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Instrument.Basic
 import all QuantumAlg.Core.Execution.Instrument.Basic
 public import QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Reference naturality through the actual sequential and classical scope syntax

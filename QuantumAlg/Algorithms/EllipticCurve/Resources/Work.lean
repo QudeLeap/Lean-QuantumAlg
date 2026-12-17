@@ -11,17 +11,7 @@ public import QuantumAlg.Algorithms.EllipticCurve.Resources.Bounds
 import all QuantumAlg.Algorithms.EllipticCurve.Resources.Guarantees
 import all QuantumAlg.Algorithms.EllipticCurve.Resources.Bounds
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Elementary
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Measured
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Windows
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Budget.Values
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Storage
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Fold
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Trace
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Selection.Classical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Classical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Costs
-import all QuantumAlg.Util.Nat.SuccessParameters
 
 /-! # Classical operation ceilings for all paths and each supported order branch -/
 
@@ -84,7 +74,7 @@ public lemma windowOperations_eq (w s : Nat) (wide : 3 ≤ w) :
     feedback_eq, WordPhase.affordable, WordPhase.setupSize, WordPhase.addressSaving,
     FixedInsertion.Word.wordLimits, FixedInsertion.Word.bitLimits, RuntimeParity.Word.passes,
     RuntimeParity.Word.rounds, RuntimeParity.Word.Workspace.seedCost]
-  all_goals rfl
+  rfl
 
 /-- Joint evaluation uses the same preparation, verification and retry prices in each branch. -/
 public lemma operation_bounds_eq (w s later price : Nat) :

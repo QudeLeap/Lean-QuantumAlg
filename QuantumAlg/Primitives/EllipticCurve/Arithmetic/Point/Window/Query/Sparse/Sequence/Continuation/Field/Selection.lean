@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Numerical.Seed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Numerical.Query.Reference
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Runtime.Canonical
 
 /-!
 # The original selector and actual stored point-column field value

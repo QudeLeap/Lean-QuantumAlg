@@ -15,7 +15,6 @@ import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
 import all QuantumAlg.Primitives.MAU.Division.Layout
-import all QuantumAlg.Primitives.MAU.Division.Pipeline
 
 /-!
 # Encoded base-gate modular-division witnesses
@@ -2890,7 +2889,7 @@ lemma productRowAddCarryStage_get_workCarry_natAddCarry
             x.2.val x.1.1.quotientScratch.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence

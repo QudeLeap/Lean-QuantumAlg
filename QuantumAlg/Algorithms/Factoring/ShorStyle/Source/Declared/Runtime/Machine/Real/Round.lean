@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Observation
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index
 
 /-!
 # One actual Shor draw, observation and verification on the same caller frame

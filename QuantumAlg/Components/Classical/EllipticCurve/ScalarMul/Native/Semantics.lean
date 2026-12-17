@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete.Semantics
 import QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
 import all QuantumAlg.Core.Execution.Retained.Composition
 
 /-!

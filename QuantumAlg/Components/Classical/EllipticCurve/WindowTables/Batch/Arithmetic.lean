@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Arithmetic
-import Mathlib.Data.ZMod.Basic
 
 /-!
 # Field interpretation of the literal batch multiply value

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Scalar.Certificate
-import all QuantumAlg.Primitives.QSP.SingleQubit.PhaseSynthesis
 
 /-!
 # Actual degree-zero matching-parity execution

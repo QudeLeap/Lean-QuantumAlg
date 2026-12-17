@@ -50,7 +50,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-! ### The one-dimensional centre `ℂ·1` of `gl(2ⁿ)` -/
 
 /-- The generator of the centre of `gl(2ⁿ)`: the (skew-Hermitian) identity `i·1`. -/
-def centerGens (m : ℕ) : Set (Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) :=
+noncomputable def centerGens (m : ℕ) : Set (Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ) :=
   {Complex.I • pauliMat (0 : Fin m → Fin 4)}
 
 /-- Rescaling a nonzero scalar does not change a one-dimensional span. -/
@@ -96,7 +96,7 @@ lemma centerHermBasis_schur (m : ℕ) :
 /-! ### The two ideals `gl(2ⁿ⁺¹) = su(2ⁿ⁺¹) ⊕ centre` -/
 
 /-- The two-ideal generator family of `gl(2ⁿ⁺¹)`: the traceless `su` ideal and the centre. -/
-def glGens (n : ℕ) : Fin 2 → Set (Matrix (Fin (2 ^ (n + 1))) (Fin (2 ^ (n + 1))) ℂ) :=
+noncomputable def glGens (n : ℕ) : Fin 2 → Set (Matrix (Fin (2 ^ (n + 1))) (Fin (2 ^ (n + 1))) ℂ) :=
   Fin.cons (suGens (n + 1)) (Fin.cons (centerGens (n + 1)) Fin.elim0)
 
 /-- The two-ideal Hermitian bases of `gl(2ⁿ⁺¹)` (a dependent family). -/
@@ -114,10 +114,10 @@ traceless, hence orthogonal to the identity). -/
 lemma su_center_ortho (n : ℕ) (a : Fin (suHermBasis (n + 1)).dim)
     (b : Fin (centerHermBasis (n + 1)).dim) :
     hsInner ((suHermBasis (n + 1)).B a) ((centerHermBasis (n + 1)).B b) = 0 := by
-  change hsInner (rtNinv (n + 1) • pauliMat (nzEquiv (n + 1) a).1)
+  change hsInner (rtNinv (n + 1) • pauliMat (nzEquiv (n + 1) a).val)
       (rtNinv (n + 1) • pauliMat (0 : Fin (n + 1) → Fin 4)) = 0
-  rw [hsInner_smul_left, hsInner_smul_right, pauliMat_hsInner, ite_eq_right (nzEquiv (n + 1) a).2,
-    mul_zero, mul_zero]
+  rw [hsInner_smul_left, hsInner_smul_right, pauliMat_hsInner,
+    ite_eq_right (nzEquiv (n + 1) a).property, mul_zero, mul_zero]
 
 /-- The two ideals of `gl(2ⁿ⁺¹)` are mutually Hilbert–Schmidt orthogonal. -/
 lemma gl_cross_ortho (n : ℕ) : ∀ (i j : Fin 2), i ≠ j →

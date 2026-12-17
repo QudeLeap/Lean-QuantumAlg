@@ -11,10 +11,7 @@ public import QuantumAlg.Core.Base.Accounting.ResourcePool
 public import QuantumAlg.Core.Base.Accounting.Space
 
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.Sampling.Native
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Space
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Complete live storage of connected native order finding

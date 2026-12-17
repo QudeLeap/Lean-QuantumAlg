@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Readout
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Store
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-!
 # Complete-state insensitivity to overwritten Simon raw cells

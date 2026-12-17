@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Instrument.Allocation.Read
 import all QuantumAlg.Core.Execution.Instrument.Allocation.Read
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
 
 /-!

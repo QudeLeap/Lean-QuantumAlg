@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Circuit.Support.Sequence
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # The fixed paid retry loop preserves a property of every positive Store record -/
 

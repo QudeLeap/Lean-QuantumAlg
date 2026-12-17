@@ -8,15 +8,10 @@ module
 
 public import QuantumAlg.Components.Gates.Swap.Label
 import all QuantumAlg.Components.Gates.Swap.Label
-import all QuantumAlg.Components.Gates.Swap.Operator
-import all QuantumAlg.Components.QubitPrimitive.Operator
-import all QuantumAlg.Components.BinaryLabelEncoding
 public import QuantumAlg.Core.Base.Gate.Unitary.Permutation
 import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Base.Control.Operator
 public import QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Original addressed SWAP in ordered binary coordinates

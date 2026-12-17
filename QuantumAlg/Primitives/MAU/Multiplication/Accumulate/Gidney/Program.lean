@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stages
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.Word.Accumulate
 
 /-!
 # Actual all-width modular multiply-accumulate

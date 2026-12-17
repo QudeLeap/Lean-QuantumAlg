@@ -1,6 +1,5 @@
 module
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source.Terminal
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Blocks
 
 /-! # Complete original pop fibers, indexed by the actual allocator and terminal child paths.
 

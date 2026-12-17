@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.State.History
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-! # Keep the actual chronological outcomes in comparisons of fixed circuits -/
 

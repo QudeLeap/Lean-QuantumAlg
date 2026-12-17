@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Positive
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Layout
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Total
 import all QuantumAlg.Components.Encoded.BitGates.Word.ValueXor
 

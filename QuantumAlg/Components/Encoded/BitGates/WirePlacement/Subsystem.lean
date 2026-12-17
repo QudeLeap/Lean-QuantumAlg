@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Logic.Equiv.Set
-import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
 # Native subsystem placement with the complete unchanged complement

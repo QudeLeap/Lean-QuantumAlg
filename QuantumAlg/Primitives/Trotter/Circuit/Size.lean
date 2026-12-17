@@ -12,8 +12,6 @@ public import QuantumAlg.Primitives.Trotter.Circuit.Grouped
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Primitives.Trotter.Circuit.Blocks
 import all QuantumAlg.Primitives.Trotter.Circuit.Grouped
-import all QuantumAlg.Primitives.Trotter.Circuit.Ordered
-import all QuantumAlg.Primitives.Trotter.Circuit.Term
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size
 

@@ -148,7 +148,7 @@ lemma soB_two_range_so4B6 :
   ext A
   constructor
   · rintro ⟨i, rfl⟩
-    obtain ⟨j, hj⟩ := so4Label_complete_odd (soEquiv 2 i).2
+    obtain ⟨j, hj⟩ := so4Label_complete_odd (soEquiv 2 i).property
     refine ⟨j, ?_⟩
     rw [soB, so4B6, hj]
   · rintro ⟨j, rfl⟩
@@ -456,8 +456,6 @@ noncomputable def so4IdealCasimir :
     Fin 2 → Matrix (Fin (2 ^ 2) × Fin (2 ^ 2)) (Fin (2 ^ 2) × Fin (2 ^ 2)) ℂ :=
   ![so4ACasimir, so4BCasimir]
 
-set_option maxHeartbeats 800000 in
--- Expanding and normalizing the complete six-by-six coefficient system needs extra heartbeats.
 lemma so4_gTensorGInvariant_le_span_twoCasimir :
     gTensorGInvariant so4HermBasis ≤ Submodule.span ℂ (Set.range so4IdealCasimir) := by
   intro X hX

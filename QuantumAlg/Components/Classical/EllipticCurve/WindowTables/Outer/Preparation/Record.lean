@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Constants
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Indexed
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
 
 /-!
 # Actual chronological preparation records for both original base families

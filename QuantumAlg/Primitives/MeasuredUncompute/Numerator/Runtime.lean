@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Values
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Runtime.Frame
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!
 # Native frame gates beside actual stored measurement results

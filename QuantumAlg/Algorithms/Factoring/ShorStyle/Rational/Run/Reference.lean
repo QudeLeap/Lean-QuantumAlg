@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Even.Reference
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Parity.Selection
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.WidthStep
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop.Reference
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Reference
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint.Initialization
 
 /-! # The complete actual parity loop transports joint Reference readouts -/

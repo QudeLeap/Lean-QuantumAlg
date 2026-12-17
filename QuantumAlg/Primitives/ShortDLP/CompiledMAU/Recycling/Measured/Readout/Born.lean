@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Terminal
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Born
 
 /-!
 # Exact source Born weights through the unchanged public modulus equality

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Window
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Stored
-import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Correction.Resources
 
 /-!
 # The same paid stored-mask schedule on the complete actual Window ambient

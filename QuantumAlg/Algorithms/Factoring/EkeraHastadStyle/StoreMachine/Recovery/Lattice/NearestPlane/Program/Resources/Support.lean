@@ -87,7 +87,7 @@ lemma phaseTrace_nativeSupported (width : Nat) (denominatorNegative numeratorNeg
 def eventEnvelope (width : Nat) : ResourcePool model := 128 • nativeAlphabet width
 
 -- The generic accounting application elaborates the full dependent three-stage path.
-set_option maxRecDepth 4096 in
+set_option maxRecDepth 1280 in
 /-- Every actual nearest-plane path satisfies the independent native coordinate allowance. -/
 lemma threeInto_pool_le (refs : Refs ctx width) (path : (threeInto refs).Path) :
     (threeInto refs).resourcePool path ≤ eventEnvelope width := by

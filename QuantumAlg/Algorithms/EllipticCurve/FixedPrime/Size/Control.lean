@@ -13,10 +13,8 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Code
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Owned
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Size
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Size
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Swap.Window
 
 /-! # Static size of the actual arithmetic control transfers -/
 

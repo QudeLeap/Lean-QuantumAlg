@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
-import Mathlib.Tactic.Ring
 
 /-!
 # Reuse the one dirty bit across the two recursive HRS calls

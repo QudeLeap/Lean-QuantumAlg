@@ -13,8 +13,6 @@ public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Failur
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Protocol
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Failure
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
 
 /-!
 # Independent original-input protocol of the first complete ECDLP cycle

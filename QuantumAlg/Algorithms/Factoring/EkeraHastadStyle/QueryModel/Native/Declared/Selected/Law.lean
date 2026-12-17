@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.SourceLaw
-import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
 
 /-!
 # Original conditional EH source weight

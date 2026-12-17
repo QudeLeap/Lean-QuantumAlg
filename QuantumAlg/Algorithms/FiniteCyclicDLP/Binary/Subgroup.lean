@@ -6,10 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 import all QuantumAlg.Util.FiniteCyclicDLP
-import all Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # The generated finite subgroup used by the binary DLP implementation

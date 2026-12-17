@@ -13,17 +13,8 @@ import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Measurement.Size
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Size
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Resources
-import all QuantumAlg.Primitives.ShortDLP.Layout
-import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Size
-import Lean.Elab.Tactic.Omega
-import Mathlib.Data.Finset.Lattice.Fold
 
 /-! # Independent literal size of the actual chronological Ekerå–Håstad round -/
 

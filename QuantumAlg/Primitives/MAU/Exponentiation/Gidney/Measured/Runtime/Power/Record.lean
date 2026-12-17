@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Record
-import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Components.Classical.Modular.NativePower.ScopedLaws
 
 /-! # Actual paid selected-power record support
 

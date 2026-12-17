@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Runtime
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Record
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Correctness
 
 /-!
 # Complete records of actual stored-parameter signed preparation

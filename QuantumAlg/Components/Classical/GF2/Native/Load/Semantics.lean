@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Load
 import all QuantumAlg.Components.Classical.TerminalDecode.FoldSemantics
 import all QuantumAlg.Core.Execution.Classical.Workspace.Record
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete records of the actual GF(2) matrix loader

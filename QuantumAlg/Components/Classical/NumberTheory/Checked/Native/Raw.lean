@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Classical.Workspace.Record
 
 /-!
 # Actual widened raw XGCD for checked number theory

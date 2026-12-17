@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 
 /-!
 # Complete window bank with the actual selector-work deficit

@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Context.Embedding.Selection
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection
-import all QuantumAlg.Core.Execution.Context.Embedding
-import all QuantumAlg.Core.Execution.Context.Permutation.Layout
-import all QuantumAlg.Core.Execution.Context.Relabeling.Layout
-import all QuantumAlg.Core.Execution.Context.Union.Basis
 
 /-!
 # Finite values at physically placed selected wires

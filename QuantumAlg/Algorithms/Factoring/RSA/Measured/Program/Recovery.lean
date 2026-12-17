@@ -7,14 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Context
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 
 /-!
 # Complete reference observations through the actual RSA batch recovery
@@ -30,7 +23,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 variable {environment : MeasuredRSAModel.Environment}
 

@@ -7,16 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Initialization
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame.Separation
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Setup
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all
-  QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime
-import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
-import all QuantumAlg.Core.Execution.Reference.Support
 
 /-!
 # The actual borrowed-modulus recovery returns the original batch value
@@ -35,7 +25,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured
 
 attribute [local instance] Classical.decEq
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
   (input : Input N) (count : Nat) (batch : Fin count)
@@ -106,7 +96,7 @@ lemma recover_ready (environment : Model.Environment) {Reference : Register}
 
 private abbrev parentTerminals :
     LatticePairRecoveryBatch.Terminals (callerContext base N count) N
-      configuration.additionalMembers :=
+      Configuration.additionalMembers :=
   fun index => FirstAccepted.cellRead (packedRef base N count batch index)
 
 /-- The original batch value updates exactly this batch's actual factor destination. -/

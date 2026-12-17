@@ -8,21 +8,9 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
-import all QuantumAlg.Components.Oracle.ZeroReflection.Small.Program
 import all QuantumAlg.Components.Oracle.ZeroReflection.Small.PhaseProgram
-import all QuantumAlg.Components.Oracle.ZeroReflection.OneDirty.Program
-import all QuantumAlg.Components.Oracle.ZeroReflection.OneDirty.Coordinates
 import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Program
-import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Coordinates
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ControlledZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Phase
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.MultiControl
-import all QuantumAlg.Components.Encoded.BitGates.Word.Complement
-import all QuantumAlg.Components.Encoded.BitGates.Hadamard.Conjugation
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Stored syntax of the actual elementary zero reflections -/
 

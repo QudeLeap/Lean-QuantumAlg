@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Probability
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born.Distribution
+import all QuantumAlg.Primitives.OrderFinding.Native.Born.Distribution
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Distribution of the complete selected native source sample

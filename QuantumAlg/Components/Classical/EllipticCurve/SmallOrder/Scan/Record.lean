@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Complete.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
-import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete records of the actual first-match scan loop

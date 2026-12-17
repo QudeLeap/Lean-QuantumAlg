@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Unlookup
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.QueryShape
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Query.Placement
-import all Mathlib.Data.Nat.Log
 
 /-!
 # Field-width runtime queries on the complete physical window bank

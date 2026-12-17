@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Static size of classical allocation preserving quantum wires

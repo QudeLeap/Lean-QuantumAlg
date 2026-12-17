@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Eliminate
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Core.Execution.Trace.Boundary
 
 /-!
 # Actual selected-pivot elimination resources

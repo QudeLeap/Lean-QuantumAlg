@@ -13,7 +13,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficien
 import all QuantumAlg.Components.Classical.ConstantWord.Size
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw.Size
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
 
 /-! # Stored arithmetic and modulus loading in the original fixed-field program -/

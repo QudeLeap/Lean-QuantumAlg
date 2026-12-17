@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident
-import Mathlib.Tactic.FinCases
 
 /-!
 # Select the original normal flag in the same complete resident inversion frame

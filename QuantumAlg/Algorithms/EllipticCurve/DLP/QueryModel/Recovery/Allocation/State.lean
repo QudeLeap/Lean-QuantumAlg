@@ -9,12 +9,10 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Laws
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.Restart
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record.Pure
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Seed
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round
 
 /-!
 # Actual original-input initialization fixes the entire retained quantum bank

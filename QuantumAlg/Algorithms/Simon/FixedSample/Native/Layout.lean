@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-!
 # One Simon bank and fixed stored sample slots

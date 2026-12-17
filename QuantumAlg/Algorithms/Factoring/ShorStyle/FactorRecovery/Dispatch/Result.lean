@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Guard.Result
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Mathematics.Selection
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
 
 /-!
 # The actual sampler-priority dispatch has the original source result

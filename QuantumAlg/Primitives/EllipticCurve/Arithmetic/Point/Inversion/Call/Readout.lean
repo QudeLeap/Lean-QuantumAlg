@@ -7,13 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Boundary
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Readout.Metadata
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame.Field
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Native.InPlace.Reuse.Words
-import all
-  QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement
 
 /-!
 # Full physical EEA readouts when the complete numerator changes

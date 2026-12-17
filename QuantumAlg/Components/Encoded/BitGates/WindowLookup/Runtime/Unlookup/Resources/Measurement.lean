@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Resources.Restoration
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Resources
 
 /-!
 # Exact measurements and supplied-system reuse of actual unlookup

@@ -7,17 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Cardinality
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Preparation.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Runtime.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import Mathlib.Algebra.BigOperators.Fin
-import Lean.Elab.Tactic.Omega
 
 /-! # Costs of fresh offset sampling and both signed base tables -/
 

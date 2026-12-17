@@ -11,7 +11,6 @@ import all QuantumAlg.Components.BinaryLabelEncoding
 import all QuantumAlg.Primitives.ShortDLP.Layout
 import all QuantumAlg.Core.Base
 import all QuantumAlg.Util.NumberTheory.Cyclic.Power
-import all QuantumAlg.Util.ResidueEncoding
 
 /-!
 # Short-DLP group operation mathematics

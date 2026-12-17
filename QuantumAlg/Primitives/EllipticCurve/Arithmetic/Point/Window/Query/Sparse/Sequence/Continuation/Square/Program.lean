@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Ac
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Execution.Native
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Execution.Native
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Square.Physical
 
 /-!

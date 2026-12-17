@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Complete
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
 # Scalar multiplication from stored modulus and coefficient words

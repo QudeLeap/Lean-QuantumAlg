@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.FTQC.Parity
-import all QuantumAlg.Primitives.FTQC.CliffordLayers
 
 /-! # Exact parity phase of the original seven-T circuit without dense products -/
 
@@ -41,12 +40,13 @@ lemma parity7T_diagonal (oracles : OracleModel) (environment : oracles.Interpret
         Parity.cnot10_apply, Parity.cnot20_apply, Parity.cnot12_apply,
         prodEquiv, finProdFinEquiv, Fin.divNat, Fin.modNat, Parity.cczMatrix,
         Toffoli7TProof.sqrtTwo_sq, Complex.I_sq, Fin.ext_iff];
-        simp; try ring_nf)
+        simp)
+    all_goals ring_nf
     all_goals
       norm_num [Toffoli7TProof.sqrtTwo_sq, Toffoli7TProof.sqrtTwo_four,
         Complex.I_pow_eq_pow_mod, Complex.I_sq, Complex.I_pow_three, Fin.ext_iff]
     all_goals norm_num [Complex.I_sq, Complex.I_pow_three]
-    all_goals try ring
+    all_goals ring
 
 /-- The unchanged native word has the original full Toffoli matrix with exact phase. -/
 lemma toffoli7T_matrix_sparse (oracles : OracleModel) (environment : oracles.Interpretation) :

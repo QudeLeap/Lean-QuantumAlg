@@ -8,10 +8,12 @@ module
 
 import QuantumAlg.Init
 public import QuantumAlg.Util.Classical.Modular.Basic
-public import Batteries.Tactic.Lint.Misc
+public import Batteries.Linter.Misc
 import all QuantumAlg.Util.Classical.TerminalDecode
 import all QuantumAlg.Util.Classical.Modular.Additive
 import all QuantumAlg.Util.NumberTheory.RationalContinuedFraction
+import Mathlib.Tactic.NormNum.GCD
+import Mathlib.Tactic.NormNum.ModEq
 
 /-!
 # Typed finite continued-fraction order recovery
@@ -112,7 +114,6 @@ def Input.baseResidue {modulusWidth phaseBits : Nat}
 declared `phaseBits + 1` candidate width.  The modulus-width parameter keeps
 the endpoint carrier aligned with `Spec` and `Input`; it does not affect this
 terminal encoding. -/
-@[nolint unusedArguments]
 public abbrev Output (_modulusWidth phaseBits : Nat) : Type :=
   Option (Word (phaseBits + 1))
 
@@ -281,7 +282,7 @@ lemma euclideanQuotients_all_positive_of_le
     (hle : denominator ≤ numerator) :
     ∀ quotient ∈ euclideanQuotients numerator denominator, 0 < quotient := by
   induction denominator using Nat.strong_induction_on generalizing numerator with
-  | h denominator inductionHypothesis =>
+  | ind denominator inductionHypothesis =>
       have hdenominatorNe : denominator ≠ 0 := hdenominator.ne'
       rw [euclideanQuotients_step numerator denominator hdenominatorNe]
       intro quotient hquotient
@@ -485,7 +486,7 @@ lemma canonicalContinuantPairs_values_eq_convergents
         EuclideanContinuantPair.value =
       RationalContinuedFraction.convergents numerator denominator := by
   induction denominator using Nat.strong_induction_on generalizing numerator with
-  | h denominator inductionHypothesis =>
+  | ind denominator inductionHypothesis =>
       have hdenominatorNe : denominator ≠ 0 := hdenominator.ne'
       let quotient := numerator / denominator
       let remainder := numerator % denominator

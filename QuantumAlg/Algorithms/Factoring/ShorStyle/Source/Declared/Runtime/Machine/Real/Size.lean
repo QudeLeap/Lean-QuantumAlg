@@ -8,28 +8,14 @@ module
 
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Endpoint
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Feedback
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Completion
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Round
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Size
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Observation
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Query
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Zero.Size
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Bank
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Persistent
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Circuit
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Size
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Size
 import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Size
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Measurement.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Independent static allowance for the actual stored-input Shor machine -/
 

@@ -23,6 +23,14 @@ variable {allowAllocation : Bool}
 
 variable {kind : ProblemKind}
 
+/-- A fresh retained cell changes the live store without emitting a native instruction. -/
+lemma eventTrace_retain_seq {model : ExecutionModel} {start finish : RuntimeCtx model.kind}
+    (key : StorageKey) (shape : CShape) (fresh : key ∉ start.keys)
+    (body : Circuit model (start.addRetained key shape fresh) finish)
+    (path : (Circuit.seq (.retain start key shape fresh) body).Path) :
+    (Circuit.seq (.retain start key shape fresh) body).eventTrace path =
+      body.eventTrace path.2 := rfl
+
 private lemma member_le_peak (projection : RuntimeCtx kind → SpacePool kind)
     (contexts : List (RuntimeCtx kind)) (visited : RuntimeCtx kind)
     (present : visited ∈ contexts) : projection visited ≤ peak projection contexts := by

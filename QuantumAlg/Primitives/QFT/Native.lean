@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Lowering
 import all QuantumAlg.Primitives.QFT.Lowering
-import all QuantumAlg.Primitives.QFT.Source
 
 /-!
 # The standard-model lowering of the canonical Fourier circuit

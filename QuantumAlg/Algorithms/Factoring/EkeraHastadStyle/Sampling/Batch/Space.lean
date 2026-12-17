@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Space.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.RetainedSpace
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 
 /-!
 # Every actually live first-batch frame fits the independent allowance

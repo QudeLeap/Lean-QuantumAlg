@@ -8,11 +8,6 @@ module
 
 public import QuantumAlg.Components.Pauli.JordanWigner.Hopping
 import all QuantumAlg.Components.Pauli.JordanWigner.Hopping
-import all QuantumAlg.Components.Pauli.JordanWigner.Majoranas
-import all QuantumAlg.Components.Pauli.JordanWigner.Ladders
-import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.String
-import Mathlib.Tactic
 
 /-!
 # Local Majorana algebra

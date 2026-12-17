@@ -6,12 +6,10 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Components.Classical.FirstAccepted.Size
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Size
-import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Size.Raw
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Range
+import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Size
 
 /-! # The complete original raw recovery, affine verification, and first-selection syntax -/
 

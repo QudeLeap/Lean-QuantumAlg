@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing.Frequency
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing.Parent
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Contraction
-import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
-import all QuantumAlg.Util.FinPow.BitReverse
 
 /-!
 # Original terminal labels of the actual paid measured-member output

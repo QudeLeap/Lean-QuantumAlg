@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Gates
 
 /-!
 # The actual temporary normal-control flip on the complete physical seed

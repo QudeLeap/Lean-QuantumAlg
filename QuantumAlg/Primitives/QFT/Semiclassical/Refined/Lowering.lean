@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Construction
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Instrument
-import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage.Blocks
-import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Recursion
-import all QuantumAlg.Core.Execution.Measured.FiniteStage
-import all QuantumAlg.Core.Execution.Store.History
-import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
 # Actual stored-instrument lowering of the separately counted Fourier schedule

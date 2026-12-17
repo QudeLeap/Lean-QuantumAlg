@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Basic
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import Mathlib.Data.Fintype.Pi
 import Mathlib.Logic.Equiv.Prod
 
 /-!

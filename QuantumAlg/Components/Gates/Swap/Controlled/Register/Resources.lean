@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Components.Gates.Swap.Controlled.Register
 import all QuantumAlg.Components.Gates.Swap.Controlled.Register
-import all QuantumAlg.Components.Gates.Swap.Controlled.Physical
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Native event multiplicities of the actual controlled register exchange

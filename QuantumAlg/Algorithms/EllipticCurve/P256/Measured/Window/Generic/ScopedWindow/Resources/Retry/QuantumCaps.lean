@@ -12,7 +12,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Scop
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.MeasurementCount
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Preparations.Coordinate
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.QuantumSpace
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 
 /-! # The seven quantum resource bounds of the same actual three-round P-256 program -/
 

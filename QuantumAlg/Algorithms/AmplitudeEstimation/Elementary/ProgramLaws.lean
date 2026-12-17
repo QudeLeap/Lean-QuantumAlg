@@ -9,12 +9,7 @@ module
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Construction
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Queries.Matrix
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Power.Laws
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Power.Coordinates
-import all QuantumAlg.Algorithms.QPE.Circuit.Matrix
-import all QuantumAlg.Primitives.WalshHadamard.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
-import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Util.FinPow
+import all QuantumAlg.Primitives.QPE.Circuit.Matrix
 
 /-!
 # The complete elementary amplitude-estimation operator

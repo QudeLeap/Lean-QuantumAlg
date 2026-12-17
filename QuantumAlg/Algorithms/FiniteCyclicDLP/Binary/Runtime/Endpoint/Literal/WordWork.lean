@@ -8,28 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.StaticSize
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Accounting.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Resources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Integer
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.Word.Split.Resources
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Decode.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Bounds
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Negate.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Scale
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Cardinality
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Core.Base.Accounting.Weighted
 import Mathlib.Algebra.Order.Group.Multiset
 
 /-! # A literal geometry-only cap for classical operations of the actual binary endpoint -/

@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Instrument.Execution
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Instrument
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Exponent.Matrix
-import all
-  QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic.Instrument.Mixed
 
 /-!
 # Complete actual two-stream posterior with its common arithmetic scalar

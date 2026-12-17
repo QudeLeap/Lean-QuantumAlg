@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Product
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Small
 
 /-!
 # A coherent variable-product stage on three existing words

@@ -28,7 +28,7 @@ open Nat.FixedWidth
 
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 local instance modulusNeZero : NeZero params.modulus.val :=
   ⟨Nat.ne_of_gt params.modulusPos⟩
@@ -91,14 +91,14 @@ def preloadInputRegistersAt
 
 /-- The generic affine result packaged as a finite point. -/
 def resultPoint (P : GenericPointAddition.Input E Q) : AffinePoint E :=
-  genericAddPoint E P.1 Q P.2
+  genericAddPoint E P.val Q P.property
 
 /-- The public point materialized by the pipeline is the generic group-law sum. -/
 lemma resultPoint_group_law_mathlib
     (P : GenericPointAddition.Input E Q) :
-    P.1.toMathlib + Q.toMathlib = (resultPoint P).toMathlib := by
+    P.val.toMathlib + Q.toMathlib = (resultPoint P).toMathlib := by
   simpa [resultPoint, AffinePoint.toMathlib] using
-    genericAdd_group_law_mathlib E P.1 Q P.2
+    genericAdd_group_law_mathlib E P.val Q P.property
 
 /-- A valid generic subtraction by the fixed point recovers the input point. -/
 lemma reverseResultPoint_eq
@@ -107,13 +107,13 @@ lemma reverseResultPoint_eq
     resultPoint (Q := AffinePoint.negate Q)
         (⟨resultPoint P, hreverse⟩ :
           GenericPointAddition.Input E (AffinePoint.negate Q)) =
-      P.1 := by
+      P.val := by
   let reverseInput : GenericPointAddition.Input E (AffinePoint.negate Q) :=
     ⟨resultPoint P, hreverse⟩
   have hforward := resultPoint_group_law_mathlib P
   have hbackward :=
     resultPoint_group_law_mathlib (Q := AffinePoint.negate Q) reverseInput
-  have hmathlib : (resultPoint reverseInput).toMathlib = P.1.toMathlib := by
+  have hmathlib : (resultPoint reverseInput).toMathlib = P.val.toMathlib := by
     rw [← hbackward, AffinePoint.negate_toMathlib, ← hforward]
     simp [add_assoc]
   have hcoordinates := WeierstrassCurve.Affine.Point.some.inj hmathlib
@@ -665,11 +665,11 @@ lemma translationPrefixGates_clean
     EncodedBit.GateSpec.stepList
         (translationPrefixGates (pointWords Q)
           (pointWords (AffinePoint.negate Q)))
-        (translationBoundaryRegisters control (pointWords P.1)
+        (translationBoundaryRegisters control (pointWords P.val)
           (PointAddition.PortFrame.zeroPoint params.width)
           (PointAddition.PortFrame.zeroPoint params.width)) =
       translationBoundaryRegisters control (resultWords P)
-        (pointWords (AffinePoint.negate Q)) (pointWords P.1) := by
+        (pointWords (AffinePoint.negate Q)) (pointWords P.val) := by
   let positive := pointWords Q
   let inverse := pointWords (AffinePoint.negate Q)
   let zero := PointAddition.PortFrame.zeroPoint params.width
@@ -683,42 +683,42 @@ lemma translationPrefixGates_clean
       positive inverse
   have hload :
       EncodedBit.GateSpec.stepList loadGates
-          (translationBoundaryRegisters control (pointWords P.1) zero zero) =
+          (translationBoundaryRegisters control (pointWords P.val) zero zero) =
         preloadInputRegistersAt zero control P := by
     change PointAddition.PortFrame.loadConstantStep auxEncoding params.width
         positive
-        (control, (((pointWords P.1, (zero, zero)), blank), false)) =
+        (control, (((pointWords P.val, (zero, zero)), blank), false)) =
       DirectSchedule.initialRegistersAt zero control P
     exact PointAddition.PortFrame.loadConstantStep_at
-      auxEncoding params.width positive control (pointWords P.1) zero blank false
+      auxEncoding params.width positive control (pointWords P.val) zero blank false
   have hswap :
       EncodedBit.GateSpec.stepList swapGates
           (preloadInputRegistersAt (resultWords P) control P) =
         translationBoundaryRegisters control (resultWords P) positive
-          (pointWords P.1) := by
+          (pointWords P.val) := by
     change PointAddition.PortFrame.swapMutableOutputStep auxEncoding params.width
         (control,
-          (((pointWords P.1, (positive, resultWords P)), blank), false)) =
+          (((pointWords P.val, (positive, resultWords P)), blank), false)) =
       (control,
-        (((resultWords P, (positive, pointWords P.1)), blank), false))
+        (((resultWords P, (positive, pointWords P.val)), blank), false))
     exact PointAddition.PortFrame.swapMutableOutputStep_at
-      auxEncoding params.width control (pointWords P.1) positive (resultWords P)
+      auxEncoding params.width control (pointWords P.val) positive (resultWords P)
       blank false
   have hreplace :
       EncodedBit.GateSpec.stepList replaceGates
           (translationBoundaryRegisters control (resultWords P) positive
-            (pointWords P.1)) =
+            (pointWords P.val)) =
         translationBoundaryRegisters control (resultWords P) inverse
-          (pointWords P.1) := by
+          (pointWords P.val) := by
     change PointAddition.PortFrame.replaceConstantStep auxEncoding params.width
         positive inverse
         (control,
-          (((resultWords P, (positive, pointWords P.1)), blank), false)) =
+          (((resultWords P, (positive, pointWords P.val)), blank), false)) =
       (control,
-        (((resultWords P, (inverse, pointWords P.1)), blank), false))
+        (((resultWords P, (inverse, pointWords P.val)), blank), false))
     exact PointAddition.PortFrame.replaceConstantStep_at
       auxEncoding params.width positive inverse control (resultWords P)
-      (pointWords P.1) blank false
+      (pointWords P.val) blank false
   rw [show translationPrefixGates (pointWords Q)
       (pointWords (AffinePoint.negate Q)) =
     loadGates ++ additionGates ++ swapGates ++ replaceGates by rfl]

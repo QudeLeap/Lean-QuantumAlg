@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Construction
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Correctness
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope.Execution
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # Actual half-order power followed by the scoped left-priority GCD suffix

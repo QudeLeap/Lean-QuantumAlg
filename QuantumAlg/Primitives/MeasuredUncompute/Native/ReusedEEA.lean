@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.EEAFrame
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 
 /-!
 # Actual forward inversion using the reset Y workspace

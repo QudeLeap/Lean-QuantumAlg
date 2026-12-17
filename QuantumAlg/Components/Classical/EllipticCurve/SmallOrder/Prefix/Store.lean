@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Actual retained stores of the small-order prefix

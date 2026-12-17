@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Records
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Exact actual reduction outcome cardinality including zero-offset identity

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Decision
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Classical.Composition.Control
 
 /-!
 # Actual raw-gcd decision and selected signed coefficient

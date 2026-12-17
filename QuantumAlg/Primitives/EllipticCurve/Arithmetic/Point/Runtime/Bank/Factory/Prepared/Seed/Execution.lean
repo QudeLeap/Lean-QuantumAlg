@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Classical.Pushforward.Source
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Seed.Columns
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Scope.Hybrid
 
 /-!
 # Actual seed records and full support before the first modulus-scoped body

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
 
 /-! # Shared circuit data for the paid queries and cleared division -/
 

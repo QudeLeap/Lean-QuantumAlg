@@ -1,10 +1,6 @@
 module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Cycle.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Column.MathData
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Numerical.Labels
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Selector
-import all QuantumAlg.Util.ExceptionalOffsetAveraging
 
 /-! # Actual initial labels, indices, points and input admissibility on current nominal data -/
 

@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding.Append
 import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Append
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Actual parallel words on their certified physical supports

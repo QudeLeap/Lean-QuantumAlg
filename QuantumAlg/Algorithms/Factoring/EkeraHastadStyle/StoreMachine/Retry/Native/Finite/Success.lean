@@ -38,7 +38,7 @@ lemma run_none_le_batchFailure (model : GoodKeyModel N) (totalRounds : Nat)
     (run base noQuantum model.input totalRounds).outputDistribution environment input
         CShape.Value.optionNone ≤ Calibration.batchFailure model.bitWidth ^ totalRounds := by
   rw [run_none]
-  exact pow_le_pow_left' (NativeBatchSuccess.sampled_none_le model) totalRounds
+  exact pow_le_pow_left (NativeBatchSuccess.sampled_none_le model) totalRounds
 
 /-- The actual populated-output event has the original finite conditional success floor. -/
 lemma run_successProbability_ge (model : GoodKeyModel N) (totalRounds : Nat)
@@ -50,7 +50,7 @@ lemma run_successProbability_ge (model : GoodKeyModel N) (totalRounds : Nat)
         {value | value ≠ CShape.Value.optionNone} := by
   rw [run_successProbability]
   exact tsub_le_tsub_left
-    (pow_le_pow_left' (NativeBatchSuccess.sampled_none_le model) totalRounds) 1
+    (pow_le_pow_left (NativeBatchSuccess.sampled_none_le model) totalRounds) 1
 
 /-- Natural observation preserves the conditional actual empty-output bound. -/
 lemma run_decoded_none_le_batchFailure (model : GoodKeyModel N) (totalRounds : Nat)
@@ -60,7 +60,7 @@ lemma run_decoded_none_le_batchFailure (model : GoodKeyModel N) (totalRounds : N
         NativeRetrySelection.decodeFactor none ≤
       Calibration.batchFailure model.bitWidth ^ totalRounds := by
   rw [run_decoded_none]
-  exact pow_le_pow_left' (NativeBatchSuccess.sampled_none_le model) totalRounds
+  exact pow_le_pow_left (NativeBatchSuccess.sampled_none_le model) totalRounds
 
 /-- The exact calibrated actual run spends at most half of the declared failure target. -/
 lemma run_none_le_halfTarget (model : GoodKeyModel N)

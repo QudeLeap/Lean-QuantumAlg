@@ -9,12 +9,8 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program.Runtime.Classical.Allowance
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Counts
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 import all QuantumAlg.Util.RSA.ShortLog.Widths.SameBit
 import Mathlib.Algebra.Order.BigOperators.Group.Multiset
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-! # The original same-bit classical caps for the actual borrowed-modulus endpoint -/
 

@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.NativeWord.Relabel
 import all QuantumAlg.Core.Base.UnitaryCircuit.NativeWord.Relabel
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-! # Complete actual native words under full encoded placement -/
 

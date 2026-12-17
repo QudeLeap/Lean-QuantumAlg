@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Selection
-import Mathlib.Data.List.FinRange
 import Batteries.Data.Fin.Fold
 
 /-!

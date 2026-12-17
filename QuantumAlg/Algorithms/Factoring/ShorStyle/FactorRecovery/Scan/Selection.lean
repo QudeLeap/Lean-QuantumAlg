@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Execution
 import all QuantumAlg.Components.Classical.FirstAccepted.StoreSemantics
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual first-success latch values and nominal option writes

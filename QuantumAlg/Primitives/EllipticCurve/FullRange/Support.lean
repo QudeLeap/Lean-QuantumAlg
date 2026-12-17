@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Base.State.RangeUniform
 import all QuantumAlg.Util.EllipticCurve.FullRange.Branch
-import all QuantumAlg.Util.ExceptionalOffsetAveraging
 
 /-!
 # Full power-of-two exponent support

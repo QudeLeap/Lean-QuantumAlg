@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
 import all QuantumAlg.Core.Algorithm.Probability.Minorization
-import all QuantumAlg.Primitives.ShortDLP.BornProbability
 import all QuantumAlg.Util.BinomialTail
-import all QuantumAlg.Util.RSA.ShortLog.Reduction
 
 /-!
 # Canonical Ekerå–Håstad fixed-sample Born minorization

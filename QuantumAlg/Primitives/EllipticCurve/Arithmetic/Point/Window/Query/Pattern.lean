@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement
-import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # The six table columns and their actual point-word roles

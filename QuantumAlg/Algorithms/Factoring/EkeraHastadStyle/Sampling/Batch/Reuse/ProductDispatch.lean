@@ -8,12 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import all QuantumAlg.Core.Execution.Selected.WordTree
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed

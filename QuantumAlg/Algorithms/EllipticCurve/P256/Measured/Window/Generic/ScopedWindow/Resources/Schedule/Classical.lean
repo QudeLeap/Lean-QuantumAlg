@@ -12,12 +12,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Scop
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.MeasurementCount
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Later.Round
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Budget.Values
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Classical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Space
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Costs
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Selection.Storage
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Fold
 
 /-! # Classical cost and storage of the two P-256 schedules -/
 

@@ -14,7 +14,6 @@ import all QuantumAlg.Analysis.QNN.Interface.CasimirInvariant
 import all QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign
 public import QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Interface.RagoneInterface
-import all QuantumAlg.Analysis.QNN.Algebras.SimpleDLA
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
@@ -328,7 +327,7 @@ lemma exp_conj_mem_dla {A O : Matrix (Fin N) (Fin N) ℂ}
     NormedSpace.exp A * O * NormedSpace.exp (-A)
       ∈ (dynamicalLieAlgebra gens).toSubmodule := by
   have hsum := hasSum_cauchyTerm A O
-  refine (Submodule.closed_of_finiteDimensional _).mem_of_tendsto
+  refine (Submodule.isClosed_of_finiteDimensional _).mem_of_tendsto
     hsum.tendsto_sum_nat (Filter.Eventually.of_forall fun k => ?_)
   refine Submodule.sum_mem _ fun n _ => ?_
   rw [cauchyTerm_eq_hadamardSeq]

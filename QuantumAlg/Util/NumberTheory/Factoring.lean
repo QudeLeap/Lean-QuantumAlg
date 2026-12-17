@@ -14,7 +14,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.ZMod.Units
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Factoring reductions and semiprime arithmetic
@@ -902,7 +902,6 @@ lemma card_twoAdicOrderValuation_fiber_le_half
     omega
 
 /-- Count pairs whose component orders have the same two-adic valuation. -/
-@[nolint unusedArguments]
 noncomputable def valuationEqualPairCount (G H : Type*) [Group G] [Group H]
     [Fintype G] [Fintype H] : ℕ :=
   #{z : G × H |
@@ -1763,6 +1762,9 @@ lemma crtGoodBaseCount_atLeastHalf {N : ℕ}
   unfold crtGoodBaseCount
   omega
 
+-- The projections already fix both counts. Constructor injectivity would
+-- generate a redundant simplification rule for this proof-carrying record.
+set_option genInjectivity false in
 /-- Public-boundary package for Shor's random-base good-event lower bound. It
 keeps only the public semiprime model, the odd-prime side conditions, the
 random-unit sample-space count, and the counted good-event lower bound; it does
@@ -1782,11 +1784,6 @@ structure RandomBaseGoodEventLowerBound {N : ℕ}
   goodEventCount_eq : goodEventCount = model.crtGoodBaseCount
   sampleSpaceCount_pos : 0 < sampleSpaceCount
   goodEvent_atLeast_oneHalf : sampleSpaceCount ≤ 2 * goodEventCount
-
--- Generated structure lemma; the public lower-bound package should simplify
--- through named projections, not constructor-injectivity field explosions.
-attribute [-simp] RandomBaseGoodEventLowerBound.mk.injEq
-attribute [nolint simpNF] RandomBaseGoodEventLowerBound.mk.injEq
 
 /-- Assemble the public-boundary random-base good-event lower bound from a
 public semiprime model with two odd prime factors. The one-half inequality is

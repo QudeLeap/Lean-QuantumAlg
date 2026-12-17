@@ -11,10 +11,6 @@ import all QuantumAlg.Primitives.WalshHadamard.Pipeline
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Context
 import all QuantumAlg.Primitives.WalshHadamard.Readout.Storage
 import all QuantumAlg.Primitives.WalshHadamard.Initialization.Matrix
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # The Walsh native word on the actual prepared wires

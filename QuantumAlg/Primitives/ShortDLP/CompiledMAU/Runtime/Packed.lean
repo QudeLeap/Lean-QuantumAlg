@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Readout
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 
 /-!
 # Actual measured and packed results jointly with the external reference

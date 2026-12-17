@@ -9,14 +9,10 @@ module
 public import QuantumAlg.Primitives.HadamardTest.Construction
 public import QuantumAlg.Core.Algorithm
 import all QuantumAlg.Primitives.HadamardTest.Construction
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.Positions
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Output
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
 # The complete native Hadamard-test execution

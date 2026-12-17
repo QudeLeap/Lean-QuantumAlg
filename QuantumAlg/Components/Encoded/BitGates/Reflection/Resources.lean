@@ -9,17 +9,8 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Phase
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.Complement
-import all QuantumAlg.Components.Encoded.BitGates.Hadamard
-import all QuantumAlg.Components.Encoded.BitGates.Hadamard.Conjugation
-import all QuantumAlg.Components.Encoded.BitGates.PauliZ
 import all QuantumAlg.Components.Encoded.BitGates.Small.Phase
 import all QuantumAlg.Components.Encoded.BitGates.Small.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.DiagonalConjugation
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Actual elementary reflection events and sequential depths

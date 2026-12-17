@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Samples
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Readout
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch.Observation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution.Probability
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Readout
 
 /-!

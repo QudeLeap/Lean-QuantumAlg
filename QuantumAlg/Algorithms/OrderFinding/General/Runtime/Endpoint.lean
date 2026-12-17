@@ -9,23 +9,18 @@ module
 public import QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
 public import QuantumAlg.Algorithms.OrderFinding.General.Runtime.Space
 public import QuantumAlg.Core.Execution.Input
-public import QuantumAlg.Algorithms.OrderFinding.Oracle
+public import QuantumAlg.Components.Oracle.ModExp
 public import QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed
 public import QuantumAlg.Util.Classical.Modular.Basic
 public import QuantumAlg.Util.Order.Finding
 public import QuantumAlg.Algorithms.OrderFinding.General.Runtime.Size
 public import QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Success
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Validity
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Restoration
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Space
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Size
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Measure.Distribution
 
 /-! # The source order-finding contract on an actual borrowed modulus and base -/
 

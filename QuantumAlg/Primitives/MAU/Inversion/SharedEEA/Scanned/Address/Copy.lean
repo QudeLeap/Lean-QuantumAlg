@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Coordinates
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 import all QuantumAlg.Components.Encoded.BitGates.Parallel
 
 /-!

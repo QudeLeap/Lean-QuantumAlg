@@ -7,11 +7,8 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 public import QuantumAlg.Core.Base.Gate.OperatorNorm
 import all QuantumAlg.Core.Base.Gate.OperatorNorm
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
 /-!
 # Realizations in a declared target language
 A realization contains an actual target-model circuit on the specified physical
@@ -157,7 +154,7 @@ public def seq {U₁ U₂ : oracles.Interpretation → UnitaryOperator layout.re
       (A₂ := ((left.circuit.matrix environment) : HilbertOperator layout.register))
       (B₁ := (U₂ environment : HilbertOperator layout.register)) (B₂ := (U₁ environment :
         HilbertOperator layout.register))
-      (left.circuit.matrix environment).2 (U₂ environment).2
+      (left.circuit.matrix environment).property (U₂ environment).property
     calc HilbertOperator.opNorm
           (((right.circuit.matrix environment) : HilbertOperator layout.register) *
             ((left.circuit.matrix environment) : HilbertOperator layout.register) -
@@ -194,7 +191,8 @@ public def iterate {U : oracles.Interpretation → UnitaryOperator layout.regist
         ≤ count * HilbertOperator.opNorm
             (((r.circuit.matrix environment) : HilbertOperator layout.register) -
               (U environment : HilbertOperator layout.register)) :=
-          HilbertOperator.opNorm_pow_sub_pow_le (r.circuit.matrix environment).2 (U environment).2
+          HilbertOperator.opNorm_pow_sub_pow_le
+            (r.circuit.matrix environment).property (U environment).property
             count
       _ ≤ count * ε := by
           apply mul_le_mul_of_nonneg_left (r.error_le environment)

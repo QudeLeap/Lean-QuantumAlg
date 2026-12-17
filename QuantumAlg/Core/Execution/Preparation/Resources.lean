@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Preparation
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Depth.Expr
 import Mathlib.Data.List.OfFn
 
 /-!

@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Doubling
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Doubling.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Controlled.Program
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Swap
 
 /-!

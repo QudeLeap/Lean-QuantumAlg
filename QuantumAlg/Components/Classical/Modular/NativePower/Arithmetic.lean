@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Multiply
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!

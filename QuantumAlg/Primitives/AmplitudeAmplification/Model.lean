@@ -8,12 +8,9 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Oracle.Reflection
 public import QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.State.Normalized
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
@@ -163,7 +160,6 @@ namespace IntrinsicAmplitudeAmplificationModel
 The model argument intentionally scopes this canonical state to the source
 instance used by the surrounding construction; its mathematical value depends
 only on the register size. -/
-@[nolint unusedArguments]
 def zeroKet {n : Nat} (_M : IntrinsicAmplitudeAmplificationModel n) :
     NormalizedVector (Qubits n) :=
   NormalizedVector.ket (R := Qubits n) (0 : Fin (2 ^ n))

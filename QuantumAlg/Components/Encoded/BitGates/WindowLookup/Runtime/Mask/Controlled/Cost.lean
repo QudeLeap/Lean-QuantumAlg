@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Classical.Cost
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pass
 
 /-! # Complete controlled masks charge the actual copied source bits exactly once -/
 

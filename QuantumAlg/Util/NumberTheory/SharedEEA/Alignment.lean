@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Division.Phase
-import Mathlib.Tactic.Ring
 
 /-!
 # Actual first-phase alignment for the shared EEA

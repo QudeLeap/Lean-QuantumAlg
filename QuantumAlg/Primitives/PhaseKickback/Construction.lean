@@ -12,7 +12,6 @@ public import QuantumAlg.Components.Oracle.UnitarySource.Controlled
 public import QuantumAlg.Components.GateModel.Algorithm
 import all QuantumAlg.Components.Oracle.Xor.Model
 import all QuantumAlg.Components.Oracle.UnitarySource.Controlled
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Concrete phase-kickback queries

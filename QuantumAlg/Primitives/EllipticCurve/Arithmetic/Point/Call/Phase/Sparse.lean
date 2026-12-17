@@ -7,16 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Sparse
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Inactive
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Native.Sparse.Clean
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement.Control
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Placement.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
 import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Controlled
 import all QuantumAlg.Primitives.MeasuredUncompute.Character
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual sparse recomputation and complete-capacity controlled phase

@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Acceptance
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.First.Loop
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Range
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Embedding.Observation
-import all QuantumAlg.Core.Execution.Classical.Support
 
 /-!
 # Sound selected values in actual persistent recovery blocks

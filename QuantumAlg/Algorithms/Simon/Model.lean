@@ -22,9 +22,6 @@ solutions [dW19, qcnotes.tex:1407, 1409-1410].
 
 namespace QuantumAlg.Simon
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 universe u
 
 noncomputable section

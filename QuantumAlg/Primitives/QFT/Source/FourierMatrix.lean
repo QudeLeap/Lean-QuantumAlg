@@ -10,13 +10,6 @@ public import QuantumAlg.Primitives.QFT.Source.NoSwapMatrix
 public import QuantumAlg.Primitives.QFT.Source.Reverse.Matrix
 import all QuantumAlg.Primitives.QFT.Source.NoSwapMatrix
 import all QuantumAlg.Primitives.QFT.Source.Reverse.Matrix
-import all QuantumAlg.Primitives.QFT.Source.Matrix
-import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Primitives.QFT.Mathematics
-import all QuantumAlg.Util.FinPow.BitReverse
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Exact Fourier matrix of the complete native construction

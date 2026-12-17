@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source.Kernel
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Batch.Support
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Readout
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # Actual next-batch draw with the borrowed modulus

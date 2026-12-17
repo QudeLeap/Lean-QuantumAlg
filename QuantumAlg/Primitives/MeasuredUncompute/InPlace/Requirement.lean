@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Target
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.State
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!
 # Complete independent state requirements for in-place arithmetic

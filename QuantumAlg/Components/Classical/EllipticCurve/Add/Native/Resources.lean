@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Core.Execution.Trace.Boundary
 
 /-!
 # Actual complete-addition classifier resources

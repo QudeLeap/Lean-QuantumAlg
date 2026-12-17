@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program
-import Lean.Elab.Tactic.Omega
 
 /-! # Minimum charge from every actual query in the point sequence -/
 

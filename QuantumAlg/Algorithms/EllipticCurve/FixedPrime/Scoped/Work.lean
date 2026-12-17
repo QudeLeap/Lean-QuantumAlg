@@ -9,15 +9,8 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Branch
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Frames
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Measured
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Charges
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Windows
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Decision
-import all QuantumAlg.Core.Execution.Trace.Resident
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Space
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Scoped
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Hybrid.Program
 
 /-! # Classical work and resident space of the unbranched measured driver -/
 

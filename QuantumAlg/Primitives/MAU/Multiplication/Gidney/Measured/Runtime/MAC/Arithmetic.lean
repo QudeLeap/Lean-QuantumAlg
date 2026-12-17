@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.MAC.Execution
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.Arithmetic
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate
 
 /-!
 # Runtime MAC label arithmetic and original frame preservation

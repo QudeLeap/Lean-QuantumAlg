@@ -15,25 +15,9 @@ public import QuantumAlg.Primitives.AmplitudeAmplification.Specification
 public import QuantumAlg.Primitives.AmplitudeAmplification.Construction
 public import QuantumAlg.Components.Oracle.ZeroReflection.Resources
 public import QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
-import all QuantumAlg.Primitives.AmplitudeAmplification.Execution.Laws
-import all QuantumAlg.Primitives.AmplitudeAmplification.Resources
-import all QuantumAlg.Primitives.AmplitudeAmplification.Counts
-import all QuantumAlg.Primitives.AmplitudeAmplification.Space
-import all QuantumAlg.Primitives.AmplitudeAmplification.Restoration
 import all QuantumAlg.Primitives.AmplitudeAmplification.Specification
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Primitives.AmplitudeAmplification.Endpoint.Size
 import all QuantumAlg.Components.Oracle.ZeroReflection.LiteralCounts
-import all QuantumAlg.Core.Execution.SelectionAll
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Reindex
 import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!

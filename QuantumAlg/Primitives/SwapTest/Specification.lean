@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Primitives.SwapTest.Execution
 public import QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Primitives.SwapTest.Execution
-import all QuantumAlg.Primitives.SwapTest.Basic
 import all QuantumAlg.Primitives.HadamardTest.Specification
-import all QuantumAlg.Primitives.HadamardTest.Basic
 
 /-!
 # Independent elementary SWAP-test problem

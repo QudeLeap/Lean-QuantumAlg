@@ -1,8 +1,6 @@
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Source
-import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime.Preparation.Tables
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Order
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Semantics
 
 /-! # Original backend-neutral window rows mathematics

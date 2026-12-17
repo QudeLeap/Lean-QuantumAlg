@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
 import all QuantumAlg.Primitives.AmplitudeAmplification.Specification
 import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!
 # Actual complete amplification space

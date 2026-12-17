@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Reference
 import all QuantumAlg.Components.Encoded.Circuit.Reference
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Record
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
 
 /-! # Actual sparse numerical enable -/
 

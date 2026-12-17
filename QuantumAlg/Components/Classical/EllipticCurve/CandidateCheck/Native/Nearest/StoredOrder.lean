@@ -8,7 +8,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Semantics
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Semantics
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # Runtime curve verification consumes the same measured nearest candidate -/
 

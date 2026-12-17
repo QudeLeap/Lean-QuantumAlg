@@ -8,9 +8,6 @@ module
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.Preparation
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 
 /-! # Exact fixed seed loading in the original shared EEA frame -/
 

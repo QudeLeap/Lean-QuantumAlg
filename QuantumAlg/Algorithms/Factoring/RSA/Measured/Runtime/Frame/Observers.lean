@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame.Separation
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Setup
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Original RSA observations through the four paid operand writes
@@ -25,7 +24,7 @@ noncomputable section
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (N count : Nat)
 
 /-- The original Store observations agree outside the four shared setup destinations. -/

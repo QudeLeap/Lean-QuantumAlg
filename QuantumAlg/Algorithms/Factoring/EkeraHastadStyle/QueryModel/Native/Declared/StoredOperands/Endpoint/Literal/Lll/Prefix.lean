@@ -7,17 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.Input.Program.Resources.Budget
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Input.WideBasis.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Basis.Program.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Basis.RowLoading.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Terminal.Program.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Target.Wide.Program.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Target.Point.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Target.Centering.Resources
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Scale.Resources
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Components.Classical.Word.Split.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.PoolMax
 
 /-! # Literal native bounds for the paid source, basis and target setup -/
@@ -52,7 +41,7 @@ private lemma decode_eq (N : Nat) :
   unfold BatchMachine.eventEnvelope BatchMachine.copySplitTrace Word.Split.splitTrace
     Word.Split.shiftTrace literalDecode
   simp only [ResourcePool.ofList_append, ResourcePool.ofList_replicate]
-  all_goals rfl
+  rfl
 
 private def literalPowerWord (width count : Nat) : ResourcePool (recoveryLiteralModel oracles) :=
   ResourcePool.ofList (model := recoveryLiteralModel oracles)
@@ -82,7 +71,7 @@ private lemma basis_eq (N width : Nat) :
   unfold LatticeBasis.basisEventEnvelope LatticeBasis.basisTrace LatticeBasis.powerRowsTrace
     LatticeLoading.firstRowTrace literalBasis
   simp only [ResourcePool.ofList_append, powerWord_eq]
-  all_goals rfl
+  rfl
 
 private def literalScalePreimage (source width count : Nat) :
     ResourcePool (recoveryLiteralModel oracles) :=
@@ -98,7 +87,7 @@ private lemma scalePreimage_eq (source width count : Nat) :
       literalScalePreimage oracles source width count := by
   unfold Word.PowerOfTwo.Scale.scaleTrace Word.PowerOfTwo.shiftTrace literalScalePreimage
   rw [ResourcePool.ofList_append, ResourcePool.ofList_replicate]
-  all_goals rfl
+  rfl
 
 private def literalCenteredCoordinate (width : Nat) : ResourcePool (recoveryLiteralModel oracles) :=
   let execution := recoveryLiteralModel oracles

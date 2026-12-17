@@ -8,21 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.Classical.NumberTheory.GCD.Program
 import all QuantumAlg.Algorithms.Classical.NumberTheory.GCD.Program
-import all QuantumAlg.Core.Algorithm.Borrowed
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Core.Algorithm.RelationalLaws
-import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Components.Classical.Word
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Preservation
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Space
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
-import all QuantumAlg.Components.Classical.Model.BitWord.Selection
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-!
 # Total native fixed-width GCD endpoint

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement.Bank
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
@@ -28,7 +27,7 @@ variable {ctx : RuntimeCtx .quantum} (m ell width : Nat)
 /-- Original measured logical positions, transported through the actual bank's wire records. -/
 def measuredWire (index : Fin (resultBits m ell width)) : Fin ctx.systemCount :=
   RuntimePlacement.wireEquiv m ell width sameWires
-    ((ShortDLP.measurement (registerParameters m ell width)).logical_idx index)
+    ((ShortDLP.measurement (registerParameters m ell width)).logicalIdx index)
 
 /-- Each measured position is the same actual dimension-two source wire. -/
 lemma shortDLP_runtimeMeasuredWire_dimension (index : Fin (resultBits m ell width)) :

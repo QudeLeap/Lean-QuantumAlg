@@ -10,13 +10,7 @@ import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 import all QuantumAlg.Components.Encoded.BitGates.Parallel
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.NativeMask
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Components.Gates.SingleQubit.Product
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import Mathlib.Data.List.FinRange
 
 /-! # The full physical matrix of correction by the measured word -/
 

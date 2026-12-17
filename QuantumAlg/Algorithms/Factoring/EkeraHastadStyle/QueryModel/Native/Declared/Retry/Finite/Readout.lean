@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Repeated
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.State.Readout
 
 /-!
 # Full output-state promise for the completed EH batch schedule
@@ -31,9 +29,23 @@ local instance {α : Type} : DecidableEq α := Classical.decEq α
 variable (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (N : Nat) (input : Input N)
 
-private irreducible_def sealedRun (laterCount : Nat) : AlgorithmRun (model N) base
+-- Prevent conversion from expanding the full execution in state equalities.
+private opaque sealedRunCertificate (laterCount : Nat) :
+    { run : AlgorithmRun (model N) base
+        (Retry.context base noQuantum N) (LatticeBatchRecoveryOutput.OutputShape N) //
+      run = completedRun base noQuantum N input laterCount } :=
+  ⟨_, rfl⟩
+
+@[no_expose] private def sealedRun (laterCount : Nat) : AlgorithmRun (model N) base
     (Retry.context base noQuantum N) (LatticeBatchRecoveryOutput.OutputShape N) :=
-  completedRun base noQuantum N input laterCount
+  (sealedRunCertificate base noQuantum N input laterCount).val
+
+private lemma sealedRun_def (laterCount : Nat) :
+    sealedRun base noQuantum N input laterCount =
+      completedRun base noQuantum N input laterCount :=
+  (sealedRunCertificate base noQuantum N input laterCount).property
+
+attribute [irreducible] sealedRun
 
 private lemma sealedRun_code (laterCount : Nat) :
     (sealedRun base noQuantum N input laterCount).code =
@@ -46,7 +58,6 @@ private lemma sealedRun_output (laterCount : Nat) :
       (completedRun base noQuantum N input laterCount).output := by
   rw [sealedRun_def]
 
-set_option Elab.async false in
 private lemma sealed_statePromise (laterCount : Nat) {Reference : Register}
     (original : Execution.OracleInput (model N).classicalOracles base Reference)
     (value : (LatticeBatchRecoveryOutput.OutputShape N).Value) :

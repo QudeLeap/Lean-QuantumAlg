@@ -256,7 +256,6 @@ def lowIndex (j : Fin (n - 1)) : Fin n :=
   rfl
 
 /-- Previous temporary carry-work position for a nonzero carry index. -/
-@[nolint unusedArguments]
 def previousWorkIndex (j : Fin (n - 1)) (_h : j.val ≠ 0) : Fin (n - 1) :=
   ⟨j.val - 1, by
     have hj := j.isLt
@@ -3093,13 +3092,9 @@ lemma realizes :
 end CarryWorkLayout
 
 namespace PowerOfTwo
--- Declaration-scoped exception: a transparent named encoding parameter for circuit construction.
-set_option linter.defProp false in
 /-- Canonical power-of-two residue encoding used by plain-adder word fields. -/
-def residueEncoding (n : Nat) : BinaryResidueEncoding (2 ^ n) n where
-  modulus_pos := by
-    exact pow_pos (by decide : (0 : Nat) < 2) n
-  register_fits := le_rfl
+lemma residueEncoding (n : Nat) : BinaryResidueEncoding (2 ^ n) n :=
+  ⟨pow_pos (by decide : (0 : Nat) < 2) n, le_rfl⟩
 
 /-- The canonical `ZMod (2^n)` word label as an `n`-bit basis label. -/
 def wordLabelEquiv (n : Nat) : Word n ≃ Fin (2 ^ n) where
@@ -3625,7 +3620,7 @@ lemma carryWorkLayout_carryStageIndexStep_get_workCarry_natAddCarry
         natAddCarry x.left.val x.right.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           carryWorkLayout_carryStageIndexStep_get_workCarry_recurrence_testBit
@@ -3831,8 +3826,6 @@ def carryWorkCleanCarrySumProgram (n : Nat) :
     UnitaryCircuit AlgorithmGate.model .empty
       (QubitLayout.canonical (dataWithCarryWorkEncoding n).width).toQuantum :=
   CarryWorkLayout.cleanCarrySumProgram (carryWorkLayout n)
-
-
 
 /-- Folded semantic action of the canonical cleanup-aware carry-work schedule. -/
 def carryWorkCleanCarrySumStep (n : Nat) :
@@ -4089,12 +4082,6 @@ def carryWorkEventGateCount (n : Nat)
     (Resource.Event.gate (model := .quantum AlgorithmGate.model .empty) label)
     (carryWorkCircuit n).eventCost
 
-
-
-
-
-
-
 /-- The canonical circuit realizes clean plain addition while intrinsically
 preserving normalization. -/
 lemma carryWorkCircuit_applyNormalized_clean_ket
@@ -4111,8 +4098,6 @@ lemma carryWorkCircuit_applyNormalized_clean_ket
             (Data.addIntoRight x, cleanCarryWork n))) :=
   StructuredWithWorkWitness.applyNormalized_clean_ket
     (carryWorkStructuredWitness n) x hcarry
-
-
 
 /-- Linearizing the canonical carry-work event depth recovers its exact strict
 event pool. -/

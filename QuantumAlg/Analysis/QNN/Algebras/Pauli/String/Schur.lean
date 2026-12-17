@@ -11,7 +11,6 @@ public import QuantumAlg.Analysis.QNN.Algebras.Pauli.String.DLA
 public import QuantumAlg.Analysis.QNN.Core.Trainability
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.String.DLA
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.Algebra
-import all QuantumAlg.Analysis.QNN.Interface.SchurGeneric
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.SchurFamily
 
 /-!

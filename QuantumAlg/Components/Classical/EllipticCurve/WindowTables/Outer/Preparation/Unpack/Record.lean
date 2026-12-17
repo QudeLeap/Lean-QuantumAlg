@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Unpack
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Right-associated complete record for the actual two unpack leaves

@@ -11,7 +11,6 @@ public import QuantumAlg.Components.GateModel.Algorithm
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime.Body
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Native.Resources
 
 /-!
 # Independent resources of the actual measured point-addition body

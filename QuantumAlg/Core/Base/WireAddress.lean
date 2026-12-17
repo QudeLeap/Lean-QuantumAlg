@@ -50,9 +50,7 @@ public lemma bitIndex_littleEndianWire {n : Nat} (bit : Fin n) :
 @[simp]
 public lemma littleEndianWire_bitIndex {n : Nat} (wire : Fin n) :
     littleEndianWire (bitIndex wire) = wire := by
-  apply Fin.ext
-  dsimp [bitIndex, littleEndianWire]
-  omega
+  exact bitIndex_littleEndianWire wire
 
 /-- Flip one addressed wire of a computational-basis label. -/
 @[expose] public def flipBit {n : Nat} (target : Fin n)
@@ -148,15 +146,8 @@ public lemma toffoliMap_toffoliMap {n : Nat} {controlA controlB target : Fin n}
   unfold toffoliMap
   by_cases hgate :
       x.val.testBit (bitIndex controlA).val && x.val.testBit (bitIndex controlB).val
-  · have haBit :
-        (flipBit target x).val.testBit (bitIndex controlA).val =
-          x.val.testBit (bitIndex controlA).val :=
-      bit_flipBit_of_ne (target := target) (bit := controlA) (Ne.symm ha) x
-    have hbBit :
-        (flipBit target x).val.testBit (bitIndex controlB).val =
-          x.val.testBit (bitIndex controlB).val :=
-      bit_flipBit_of_ne (target := target) (bit := controlB) (Ne.symm hb) x
-    simp [hgate, haBit, hbBit, flipBit_flipBit]
+  · simp [hgate, bit_flipBit_of_ne (target := target) (Ne.symm ha),
+      bit_flipBit_of_ne (target := target) (Ne.symm hb), flipBit_flipBit]
   · simp [hgate]
 
 /-- Addressed Toffoli basis-label permutation; pairwise-distinctness witnesses

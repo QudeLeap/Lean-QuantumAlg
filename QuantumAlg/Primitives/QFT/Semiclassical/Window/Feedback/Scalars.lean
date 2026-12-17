@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Rows.Feedback
-import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Mathematics
 
 /-!
 # Actual stored feedback as the independent partner's phase family

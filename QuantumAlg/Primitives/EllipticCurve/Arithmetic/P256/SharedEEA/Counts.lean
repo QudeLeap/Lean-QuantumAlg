@@ -17,7 +17,6 @@ import all
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Boundary.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.SharedEEA.Initialization
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.SharedEEA.Completion
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Parameters
 
 /-!
 # Direct complete native ledger of the actual paired EEA forward

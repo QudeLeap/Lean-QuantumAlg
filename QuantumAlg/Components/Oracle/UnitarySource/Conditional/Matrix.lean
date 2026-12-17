@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.UnitarySource.Conditional
-import all QuantumAlg.Components.Control
-import all QuantumAlg.Components.Gates.Operator
 
 /-!
 # Full conditional inverse from ordinary inverse and controlled forward access

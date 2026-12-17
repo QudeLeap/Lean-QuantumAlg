@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Placement
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Subtraction
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Overflow.Readout
 
 /-!
 # Actual ancilla-free TTK arithmetic on the two existing work-word windows

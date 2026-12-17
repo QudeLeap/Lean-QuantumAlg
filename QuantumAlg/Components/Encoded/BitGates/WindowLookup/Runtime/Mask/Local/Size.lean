@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Size
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Load
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pivot
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Parallel
-import Lean.Elab.Tactic.Omega
 
 /-! # Exact stored sizes of the actual copy range, center, and parallel layer -/
 

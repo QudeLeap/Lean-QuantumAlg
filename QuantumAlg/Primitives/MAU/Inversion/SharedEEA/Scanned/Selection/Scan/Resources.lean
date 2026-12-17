@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Selection.Scan
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Fredkin
 
 /-! # Native counts and dependence depth of the actual pruned EEA scan -/
 

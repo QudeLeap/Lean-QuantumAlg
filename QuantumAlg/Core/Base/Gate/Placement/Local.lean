@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Gate.Placement
 import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Gate.Model
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Applying a native occurrence on its own physical layout

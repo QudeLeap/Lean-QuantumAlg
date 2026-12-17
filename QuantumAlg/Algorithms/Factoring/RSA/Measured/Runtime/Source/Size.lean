@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.ProposalSize
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static size of the actual borrowed-modulus source -/
 

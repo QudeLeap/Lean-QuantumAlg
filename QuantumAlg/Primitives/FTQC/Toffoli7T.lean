@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Algorithm.Unitary.Owned
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Realization
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Size
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Resources
-import all QuantumAlg.Analysis.FTQC.CliffordT.Word
 import QuantumAlg.Core.Base.Accounting.Space.Uniform
 import all QuantumAlg.Core.Algorithm.Unitary.Owned
 
@@ -29,7 +28,7 @@ private lemma literalEvents_eq :
         toffoli7TEvents OracleModel.empty := by
   apply Multiset.ext.mpr
   intro event
-  cases event <;> try (rename_i coordinate; cases coordinate)
+  cases event <;> (rename_i coordinate; cases coordinate)
   all_goals simp [ResourcePool.ofCounts, toffoli7TEvents, ResourcePool.singleton, Letter.event]
 
 private lemma literalSpace_eq :

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Latch
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Weights.Probability
 
 /-!
 # Original chronological source selection in the actual finite complete loop

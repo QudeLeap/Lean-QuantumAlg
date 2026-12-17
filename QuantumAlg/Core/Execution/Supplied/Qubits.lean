@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.Accounting.Context
 public import QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 import all QuantumAlg.Core.Execution.Context.Layout
 
@@ -27,7 +26,7 @@ namespace QuantumAlg.Execution.SuppliedQubits
 noncomputable section
 
 private def qubitLayout (width : Nat) : QubitLayout width :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 private def layout (width : Nat) : QuantumLayout width := (qubitLayout width).toQuantumLayout
 

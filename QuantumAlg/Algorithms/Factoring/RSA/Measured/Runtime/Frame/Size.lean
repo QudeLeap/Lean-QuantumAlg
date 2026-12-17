@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Allocation
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
-import all QuantumAlg.Core.Execution.Classical.Retained.Cells
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored syntax of the actual retained RSA runtime frame -/
@@ -41,7 +38,7 @@ private lemma packed_size (m ell width : Nat) (base : RuntimeCtx .quantum) (coun
       rw [ih]
       omega
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private lemma batch_size (base : RuntimeCtx .quantum) (N : Nat) :
     (Recycling.ClassicalFrame.allocateBatch base N).size = 2 * membersPerBatch + 7 := by

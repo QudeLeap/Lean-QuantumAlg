@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Layout.Semantics
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Fold
-import Mathlib.Data.List.Nodup
 
 /-!
 # Scan separation derived from the actual eleven lexical cells

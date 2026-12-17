@@ -103,10 +103,6 @@ structure SpaceFlow {kind : ProblemKind} (pre post : RuntimeCtx kind) where
   /-- The single source of visited contexts and both peak projections. -/
   private trace : SpaceTrace pre post
 
--- Intentional declaration-scoped exception: the linter cannot resolve the
--- private projection, while its value is computational trace data, not a proof.
-attribute [nolint structureInType] SpaceFlow
-
 namespace SpaceFlow
 
 /-- A flow that visits one context and performs no transition. -/

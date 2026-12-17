@@ -10,9 +10,6 @@ import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset
 import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Reset.Equivalence
 import all QuantumAlg.Core.Execution.Measured.Correction
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.Matrix
-import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 
 /-!
 # Exact partial-bank correction and measured store blocks

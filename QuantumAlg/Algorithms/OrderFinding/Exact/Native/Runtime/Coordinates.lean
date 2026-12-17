@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Resources
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Input
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Retained
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Exact native coordinates of the same stored-input source and decoder -/
 

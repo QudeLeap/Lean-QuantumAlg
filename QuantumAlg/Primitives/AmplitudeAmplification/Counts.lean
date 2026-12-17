@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
 import all QuantumAlg.Primitives.AmplitudeAmplification.Specification
 import all QuantumAlg.Primitives.AmplitudeAmplification.Resources
-import all QuantumAlg.Primitives.AmplitudeAmplification.Program.Resources
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Exact source-query counts in the complete amplification run

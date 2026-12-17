@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.LLL.FixedFuel.Events
-import all QuantumAlg.Core.Execution.Circuit.Restoration
 
 /-!
 # Actual fixed-fuel LLL resource bounds and restoration

@@ -7,13 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Verification
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Size
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Size
-import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static size of the actual paid capacity recovery -/
 

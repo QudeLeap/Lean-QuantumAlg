@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Core.Execution.Selected.Bit
 import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Fixed native arms controlled by bits of an existing classical word

@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.Example.Curve
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Expansion
+import all QuantumAlg.Util.FiniteCyclicDLP.Order.Expansion
 
 /-!
 # Literal preparation data for the order-seven example

@@ -12,9 +12,6 @@ public import QuantumAlg.Components.Gates.SquareRootX
 public import Mathlib.Data.Fintype.Pi
 import all QuantumAlg.Analysis.FTQC.CliffordT.Word
 import all QuantumAlg.Components.Gates
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Phase-exact elementary Clifford+T words

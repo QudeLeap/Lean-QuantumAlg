@@ -128,7 +128,7 @@ def problem (input : Input N) :
   Witness := Unit
   valid := fun _ _ _ => True
   initialization := fun _ _ _ => True
-  accepts := fun _ _ _ output => InputProtocol.accepts N output
+  accepts := fun _ _ _ output => output ∈ InputProtocol.accepts N
   successLB := fun _ _ => ⟨1 - sourceFailure input, tsub_le_self⟩
   states := fun _ _ => [batchRequirement (model := RuntimeRound.model) (pre := base)
     (NativeCycles.FirstBatch.seed base noQuantum N)
@@ -207,7 +207,7 @@ def problem (input : Input N) :
   Witness := Unit
   valid := fun _ _ => SeedDomain (NativeCycles.ReuseBatch.inputSeed base sameWires)
   initialization := fun _ _ _ => True
-  accepts := fun _ _ _ output => InputProtocol.accepts N output
+  accepts := fun _ _ _ output => output ∈ InputProtocol.accepts N
   successLB := fun _ _ => ⟨1 - sourceFailure input, tsub_le_self⟩
   states := fun _ _ => [batchRequirement (model := RuntimeRound.model) (pre := base)
     (NativeCycles.ReuseBatch.seed base sameWires)

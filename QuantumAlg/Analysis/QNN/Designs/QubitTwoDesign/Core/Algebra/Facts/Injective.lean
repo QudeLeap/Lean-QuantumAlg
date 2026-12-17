@@ -23,9 +23,6 @@ namespace QuantumAlg.QubitTwoDesign
 -- `/usr/bin/time -p lake build QuantumAlg.Analysis.QNN.Designs.QubitTwoDesign`:
 -- Lake reported `Built ... (186s)`; `/usr/bin/time` reported `real 188.89`.
 -- A subsequent full `lake build` on the same file reported `QubitTwoDesign (274s)`.
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 4000000 in
--- Kernel comparison of all `48` numerator codes needs this local budget.
 /-- The `48` integer numerators are pairwise distinct. -/
 lemma octNumerator_injective : Function.Injective octNumerator := by decide
 

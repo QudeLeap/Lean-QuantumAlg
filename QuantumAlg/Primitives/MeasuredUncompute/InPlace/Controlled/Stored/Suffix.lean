@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Stored.Phase
-import all QuantumAlg.Primitives.MeasuredUncompute.ReusedProduct.Controlled
 
 /-! # The fixed stored suffix of controlled measured arithmetic -/
 

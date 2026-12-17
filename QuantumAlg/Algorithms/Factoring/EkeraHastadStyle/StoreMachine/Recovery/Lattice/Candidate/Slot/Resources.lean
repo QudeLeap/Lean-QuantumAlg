@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Slot.Program
-import all QuantumAlg.Components.Classical.NumberTheory.SignedWord.Classification
 
 /-!
 # Actual complete candidate-slot native resources

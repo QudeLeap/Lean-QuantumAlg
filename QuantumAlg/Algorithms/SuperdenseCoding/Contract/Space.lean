@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Resources.Space
-import all QuantumAlg.Algorithms.SuperdenseCoding.ContextResources
 import all QuantumAlg.Algorithms.SuperdenseCoding.Resources
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-! # The literal superdense-coding space counts agree with the actual execution ledger -/
 

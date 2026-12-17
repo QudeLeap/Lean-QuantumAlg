@@ -256,7 +256,6 @@ lemma stepInto_execute (refs : Refs ctx width) (Reference : Register)
     Reference state).trans ?_
   exact ExecutionState.executionState_mapClassical_congr _ rfl
 
-set_option maxHeartbeats 800000 in
 -- Reconcile the finite path instances of all nested actual branches.
 /-- Fixed-fuel execution retains the final store and chronological paths in the full state. -/
 lemma fixedFuelInto_execute (fuel : Nat) (refs : Refs ctx width) (Reference : Register)

@@ -12,8 +12,6 @@ public import QuantumAlg.Analysis.QNN.Core.Trainability
 import all QuantumAlg.Analysis.QNN.Interface.RagoneInterface
 import all QuantumAlg.Analysis.QNN.Interface.SchurGeneric
 import all QuantumAlg.Analysis.QNN.Algebras.Pauli.Algebra
-import all QuantumAlg.Analysis.QNN.Algebras.Pauli.String.DLA
-import all QuantumAlg.Analysis.QNN.Algebras.FullDLABasis
 
 /-!
 # Locality and the absence of barren plateaus: `g = su(2)^{⊕n}` with a local observable

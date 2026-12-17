@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Execution.Matrix
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Average.Sandwich
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Average.Block
 
 /-!
 # Complete native execution realizes the intrinsic four-branch average

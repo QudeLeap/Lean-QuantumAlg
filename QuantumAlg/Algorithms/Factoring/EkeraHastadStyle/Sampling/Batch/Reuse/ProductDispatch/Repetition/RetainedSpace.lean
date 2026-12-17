@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 
 /-! # Complete retained result and reset space on the actual chronological literal code -/
 

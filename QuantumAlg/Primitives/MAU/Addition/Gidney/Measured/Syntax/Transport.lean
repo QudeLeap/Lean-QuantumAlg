@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Execution
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Exact actual-Store transport of the chronological retained native operators
@@ -130,7 +129,9 @@ lemma wordActualKraus_eq_branch (physical : QubitLayout encoding.width)
       rw [wordActualKraus, wordBranch, Matrix.submatrix_one_equiv]
   | cons instruction rest ih =>
       intro store measured consistent
-      rw [wordActualKraus, ih _ _ consistent.2,
+      rw [wordActualKraus]
+      dsimp only
+      rw [ih _ _ consistent.2,
         actualKraus_eq_branch physical sameWires output environment Reference outcome instruction
           store measured.1 consistent.1, wordBranch, Matrix.submatrix_mul_equiv]
 

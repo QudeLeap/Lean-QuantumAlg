@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Division.SharedEEA.Layout
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Program
-import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 
 /-!
 # Actual compute, division accumulation, and full shared-EEA uncomputation

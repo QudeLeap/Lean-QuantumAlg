@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
 
 /-!
 # The discrete-logarithm concept class and its secret-homogeneity

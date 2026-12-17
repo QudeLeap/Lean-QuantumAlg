@@ -7,7 +7,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Rows
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Preservation
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 
 /-! # Complete caller-Store postcondition of the actual signed-row callback -/
 

@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.QFT.Native.Inverse
 import all QuantumAlg.Primitives.QFT.Native.Macros
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Descriptive counts on the actual generated inverse QFT

@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Restoration
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Native
-import Lean.Elab.Tactic.Omega
 
 /-! # Independent static size of the actual native unary preparation and adjoint -/
 

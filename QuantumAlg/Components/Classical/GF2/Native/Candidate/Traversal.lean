@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Candidate.Pivot
 import all QuantumAlg.Components.Classical.GF2.Native.State
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Separation
 
 /-!
 # Original back substitution by the actual GF(2) column and row traversals

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Facts
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Success.Body
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Retry.Ready
 
 /-! # The two original result laws in the actual borrowed-input scope -/
 

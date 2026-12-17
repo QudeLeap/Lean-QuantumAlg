@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
 import all QuantumAlg.Primitives.WalshHadamard.Native
 import all QuantumAlg.Primitives.WalshHadamard.Pipeline
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact native preparation of the short-DLP registers

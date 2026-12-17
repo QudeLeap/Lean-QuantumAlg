@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Xor
 
 /-!
 # Actual controlled movement into a clean unary range

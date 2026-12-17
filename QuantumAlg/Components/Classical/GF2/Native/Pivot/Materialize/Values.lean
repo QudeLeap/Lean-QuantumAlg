@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Frame
-import all QuantumAlg.Core.Execution.Store.Ext
 import all QuantumAlg.Util.Classical.GF2
 
 /-!

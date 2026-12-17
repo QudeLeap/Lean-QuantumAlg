@@ -7,12 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Measurement.Matrix
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Execution
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases.Reference
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import Mathlib.Data.Fintype.Sigma
 
 /-! # Full joint matrix entries of literal raw-input dispatch -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Context.Permutation.References
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # The same finite store in permuted entry coordinates

@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Circuit
 import all QuantumAlg.Components.Encoded.BitGates.Hadamard
 import all QuantumAlg.Core.Execution.Measurement.Effect
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
-import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # Exact retained character of each physical measurement/reset branch

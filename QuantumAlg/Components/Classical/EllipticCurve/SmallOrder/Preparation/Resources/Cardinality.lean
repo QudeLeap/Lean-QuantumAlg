@@ -14,10 +14,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff.Resou
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Supported
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Finish.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Resources
-import Lean.Elab.Tactic.Omega
 
 /-! # A syntactic bound including every slot of the small-order arm -/
 

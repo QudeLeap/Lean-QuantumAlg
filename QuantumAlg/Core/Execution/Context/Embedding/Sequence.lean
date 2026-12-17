@@ -10,10 +10,7 @@ public import QuantumAlg.Core.Execution.Circuit.OperationalEquiv
 public import QuantumAlg.Core.Execution.Context.Embedding.Retained
 import all QuantumAlg.Core.Execution.Circuit.OperationalEquiv
 import all QuantumAlg.Core.Execution.Composition.Laws
-import all QuantumAlg.Core.Execution.Composition.History
 import all QuantumAlg.Core.Execution.Composition.Resources
-import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Complete sequential execution through the original native placement

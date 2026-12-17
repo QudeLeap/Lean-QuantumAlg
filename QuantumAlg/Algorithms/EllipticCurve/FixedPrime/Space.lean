@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Run
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Preparation
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum
-import all QuantumAlg.Core.Execution.Trace.WireRetention
-import all QuantumAlg.Core.Execution.Trace.AuxiliaryResident
 
 /-! # Dimension counts of the retained fixed-prime window, including a short selector bank -/
 

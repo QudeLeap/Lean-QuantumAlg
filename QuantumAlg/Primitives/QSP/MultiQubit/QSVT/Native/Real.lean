@@ -10,14 +10,8 @@ public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Operator
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Average
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Projected
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native.Operator
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Native
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.ProjectorPhase
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Average
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Source.Projected
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
-import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!
 # Real projected QSVT from the actual alternating word

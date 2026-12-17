@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.Program
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 
 /-!
 # Complete selected execution of the two actual parallel correction banks

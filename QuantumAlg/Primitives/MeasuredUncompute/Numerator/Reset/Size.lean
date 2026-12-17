@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime.Size
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native.Size
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Size
-import Lean.Elab.Tactic.Omega
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset
 
 /-! # Static size of the actual measurement and fixed reset stages -/

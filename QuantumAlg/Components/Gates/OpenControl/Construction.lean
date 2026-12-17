@@ -15,9 +15,7 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Placement
 public import QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Layout
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor

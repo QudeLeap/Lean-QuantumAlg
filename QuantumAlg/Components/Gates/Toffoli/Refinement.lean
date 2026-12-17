@@ -12,9 +12,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
 import all QuantumAlg.Components.Gates.Toffoli.Semantics
 import all QuantumAlg.Components.Gates.Toffoli.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Oracle.Placement
 
 /-!
 # Replacing actual Toffoli occurrences by one- and two-qubit words

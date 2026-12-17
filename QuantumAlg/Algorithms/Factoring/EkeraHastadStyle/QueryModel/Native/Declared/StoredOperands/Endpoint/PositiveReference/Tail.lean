@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.PositiveReference.Prefix
-import all QuantumAlg.Core.Execution.Borrowed.First
 
 /-! # The actual same-bank tail starts at the result of the real first prefix -/
 

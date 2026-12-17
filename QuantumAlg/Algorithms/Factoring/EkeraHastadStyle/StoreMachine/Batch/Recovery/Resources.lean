@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Recovery.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Space
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Independent budgets for native sampling and allocated classical recovery

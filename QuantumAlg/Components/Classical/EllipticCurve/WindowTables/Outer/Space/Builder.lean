@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Space.Arithmetic
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Circuit
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Rows.Instructions
 
 /-!
 # Actual live capacity of the complete five-table builder

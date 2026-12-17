@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Digit.Ind
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Source.Digit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Set
 import all QuantumAlg.Primitives.QFT.Semiclassical.Coordinates
-import all QuantumAlg.Util.FinPow.BitReverse
 
 /-! # The selected physical wire bits and original logical table address agree -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Pattern
-import all QuantumAlg.Components.Encoded.BitGates.Dirty.Predicate
 
 /-!
 # Actual full-subword zero tests for the first-one fork

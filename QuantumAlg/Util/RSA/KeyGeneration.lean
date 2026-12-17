@@ -517,7 +517,7 @@ lemma independentPrimePairConditioning_eq_conditionedAccepted_map
     rw [PMF.filter_apply_eq_zero_of_notMem _ hnotMem]
     rw [PMF.map_apply]
     symm
-    rw [ENNReal.tsum_eq_zero]
+    rw [tsum_eq_zero_iff]
     intro accepted
     have hvalue : pair ≠ accepted.val := by
       intro heq

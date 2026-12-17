@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Prefix
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Distribution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Fold
 
 /-!
 # The actual capacity scan selects the original decoded residue

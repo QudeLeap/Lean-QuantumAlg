@@ -12,10 +12,8 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel.Matrix
 import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Operator
 
 /-! # The mathematical source word on the original ordered Bell systems -/
 

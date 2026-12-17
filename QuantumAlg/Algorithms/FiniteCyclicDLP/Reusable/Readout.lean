@@ -14,7 +14,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Probability
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
 import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-!
 # Actual retained samples of the sequential binary DLP circuit

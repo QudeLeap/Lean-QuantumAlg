@@ -12,7 +12,6 @@ import all QuantumAlg.Algorithms.OrderFinding.Native.Size
 import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Primitives.QFT.Source.Size
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-!
 # Independent complete syntax bound for actual runtime order finding

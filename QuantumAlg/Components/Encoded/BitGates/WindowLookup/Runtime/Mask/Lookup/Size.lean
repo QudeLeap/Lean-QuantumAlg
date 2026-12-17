@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pass
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Selector.Size
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Scope
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # Count every fixed lookup arm and the one actual lexical copy bank -/
 

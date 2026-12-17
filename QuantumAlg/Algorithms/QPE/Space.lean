@@ -10,16 +10,7 @@ import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Storage
 import all QuantumAlg.Algorithms.QPE.Execution
 import all QuantumAlg.Algorithms.QPE.Specification
-import all QuantumAlg.Algorithms.QPE.Construction
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Accounting.Shape
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!
 # Complete actual phase-estimation space

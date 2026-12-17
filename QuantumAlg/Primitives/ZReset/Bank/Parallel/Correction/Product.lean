@@ -10,9 +10,6 @@ public import QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction
 public import QuantumAlg.Components.Gates.SingleQubit.LayoutEmbedding
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction
 import all QuantumAlg.Components.Gates.SingleQubit.LayoutEmbedding
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
 
 /-!

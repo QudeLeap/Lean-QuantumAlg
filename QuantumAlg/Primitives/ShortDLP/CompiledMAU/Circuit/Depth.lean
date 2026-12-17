@@ -7,11 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Resources
-import all QuantumAlg.Components.Gates.Hadamard.Layer
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-!
 # Independent duration envelope of the complete short-DLP member

@@ -6,11 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Preparation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Circuit.Exponents.Pair
 import all QuantumAlg.Primitives.QFT.Native.Inverse.FourierMatrix
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-! # The original paired exponent readout circuit and its full matrix -/
 

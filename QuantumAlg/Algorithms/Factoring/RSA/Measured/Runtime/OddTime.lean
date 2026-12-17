@@ -21,7 +21,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The real preparation costs at most one quantum layer and every batch costs its members. -/
 def runOddQuantumTimeBound (N count : Nat) : Nat :=

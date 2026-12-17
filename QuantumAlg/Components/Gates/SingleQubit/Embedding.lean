@@ -10,9 +10,6 @@ public import QuantumAlg.Components.Gates.SingleQubit.Support
 public import QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
 import all QuantumAlg.Components.Gates.SingleQubit.Support
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
-import all QuantumAlg.Core.Execution.Context.Embedding.Selection
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Actual single-qubit matrices through a context embedding

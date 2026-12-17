@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Construction
-import all QuantumAlg.Algorithms.Teleportation.Native.Words
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 import all QuantumAlg.Core.Execution.Selected.Conditional
 import all QuantumAlg.Core.Execution.Measured.StoreUnitary

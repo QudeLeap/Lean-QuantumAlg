@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Frame
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Circuit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Restoration
 

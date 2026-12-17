@@ -9,7 +9,7 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Util.Classical.Arithmetic
 import all QuantumAlg.Util.FinPow
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 
 /-!
 # Fixed-width terminal bit decoding

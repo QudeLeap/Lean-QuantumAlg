@@ -11,10 +11,8 @@ public import QuantumAlg.Core.Base.Oracle.Placement.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Components.Oracle.AmplitudeAmplification
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction
-import all QuantumAlg.Core.Base.Oracle.Placement
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Components.Oracle.Reflection
 
 /-!
 # Actual granted amplitude-amplification queries
@@ -69,19 +67,19 @@ lemma program_unitDepth (query : Query allowInverse allowControlledGood)
 def preparation (physical : QubitLayout width) :
     UnitaryCircuit gates (model width allowInverse allowControlledGood) physical.toQuantum :=
   program gates width allowInverse allowControlledGood .preparation
-    ((QuantumSignature.qubits width).place physical.physical_idx physical.physical_idx_injective)
+    ((QuantumSignature.qubits width).place physical.physicalIdx physical.physicalIdxInjective)
 
 /-- Place the declared inversePreparation call on exactly the supplied source wires. -/
 def inversePreparation (granted : allowInverse = true) (physical : QubitLayout width) :
     UnitaryCircuit gates (model width allowInverse allowControlledGood) physical.toQuantum :=
   program gates width allowInverse allowControlledGood (.inversePreparation granted)
-    ((QuantumSignature.qubits width).place physical.physical_idx physical.physical_idx_injective)
+    ((QuantumSignature.qubits width).place physical.physicalIdx physical.physicalIdxInjective)
 
 /-- Place the declared goodReflection call on exactly the supplied source wires. -/
 def goodReflection (physical : QubitLayout width) :
     UnitaryCircuit gates (model width allowInverse allowControlledGood) physical.toQuantum :=
   program gates width allowInverse allowControlledGood .goodReflection
-    ((QuantumSignature.qubits width).place physical.physical_idx physical.physical_idx_injective)
+    ((QuantumSignature.qubits width).place physical.physicalIdx physical.physicalIdxInjective)
 
 /-- Place the declared controlledGoodReflection call on exactly the supplied source wires. -/
 def controlledGoodReflection (granted : allowControlledGood = true)
@@ -89,7 +87,7 @@ def controlledGoodReflection (granted : allowControlledGood = true)
     UnitaryCircuit gates (model width allowInverse allowControlledGood) physical.toQuantum :=
   program gates width allowInverse allowControlledGood (.controlledGoodReflection granted)
     ((QuantumSignature.qubits (1 + width)).place
-      physical.physical_idx physical.physical_idx_injective)
+      physical.physicalIdx physical.physicalIdxInjective)
 
 end
 

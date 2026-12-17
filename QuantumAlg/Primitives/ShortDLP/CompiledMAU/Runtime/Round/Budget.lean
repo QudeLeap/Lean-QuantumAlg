@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.Model.BitWord.Selection
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Depth
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Resources
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
 import all QuantumAlg.Primitives.ZReset.Bank

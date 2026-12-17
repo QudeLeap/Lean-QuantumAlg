@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Selected.Execution
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.StoreMatrix
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # Selected declared short-DLP state with full store and reference

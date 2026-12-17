@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Assembly
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Resources
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 
 /-! # Actual result-word reset with fixed shared-cell corrections -/
 

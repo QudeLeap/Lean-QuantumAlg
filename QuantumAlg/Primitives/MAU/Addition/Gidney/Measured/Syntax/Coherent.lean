@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Append
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Composition
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Native
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Execution
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
 
 /-!
 # Composition of actual per-record common-alpha actions at the real intermediate Store

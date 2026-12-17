@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Allocation
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Cascade.Resources
 import all QuantumAlg.Core.Execution.Measurement.Cells.Framing.Resources
-import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-!
 # Charged initialization and native measured cascade resources

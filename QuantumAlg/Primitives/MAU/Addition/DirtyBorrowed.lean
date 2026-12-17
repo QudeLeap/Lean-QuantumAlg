@@ -369,10 +369,8 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
       let target := straightforwardTargetBit n currentTarget
       let previousDirty := straightforwardDirtyBit n previous
       let currentDirty := straightforwardDirtyBit n current
-      have hpreviousCurrent : previous ≠ current := by
-        apply Fin.ne_of_val_ne
-        dsimp [previous, current]
-        omega
+      have hlt : previous.val < current.val := Nat.lt_succ_self index
+      have hpreviousCurrent : previous ≠ current := Fin.ne_of_val_ne (Nat.ne_of_lt hlt)
       have hpreviousCurrentWire :
           previousDirty.wire ≠ currentDirty.wire :=
         straightforwardDirtyBit_wire_ne n hpreviousCurrent
@@ -383,26 +381,43 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
       let toffoli := EncodedBit.GateSpec.toffoli
         previousDirty target currentDirty
         htargetPreviousWire.symm hpreviousCurrentWire htargetCurrentWire
-      have toffoli_current
-          (input : PlainAdder.Word n.succ × StraightforwardDirty n) :
-          currentDirty.get (toffoli.step input) =
-            (currentDirty.get input ^^
-              (previousDirty.get input && target.get input)) := by
-        dsimp [toffoli]
-        exact EncodedBit.toffoliStep_get_target _ _ _ input
-      have toffoli_previous
-          (input : PlainAdder.Word n.succ × StraightforwardDirty n) :
-          previousDirty.get (toffoli.step input) =
-            previousDirty.get input := by
-        dsimp [toffoli]
-        exact EncodedBit.toffoliStep_get_of_target_ne _ _ _ _
-          hpreviousCurrentWire.symm input
-      have toffoli_target
-          (input : PlainAdder.Word n.succ × StraightforwardDirty n) :
-          target.get (toffoli.step input) = target.get input := by
-        dsimp [toffoli]
-        exact EncodedBit.toffoliStep_get_of_target_ne _ _ _ _
-          htargetCurrentWire.symm input
+      let pairStep (input : PlainAdder.Word n.succ × StraightforwardDirty n) :=
+        toffoli.step (EncodedBit.GateSpec.stepList
+          (straightforwardCarryGates n constant previous) (toffoli.step input))
+      have hpair (input : PlainAdder.Word n.succ × StraightforwardDirty n) :
+          currentDirty.get (pairStep input) =
+            ((currentDirty.get input ^^ (previousDirty.get input && target.get input)) ^^
+              ((previousDirty.get input ^^
+                straightforwardCarryToggle n constant input.1 previous) &&
+                target.get input)) := by
+        let first := EncodedBit.toffoliStep previousDirty target currentDirty input
+        let afterCarry := EncodedBit.GateSpec.stepList
+          (straightforwardCarryGates n constant previous) first
+        have hcarryCurrent : currentDirty.get afterCarry = currentDirty.get first :=
+          hhigher previous current hlt first
+        have hcarryPrevious : previousDirty.get afterCarry =
+            (previousDirty.get first ^^
+              straightforwardCarryToggle n constant first.1 previous) :=
+          straightforwardCarryGates_currentDirty_get_of_higher n constant
+            previous first hhigher
+        have hcarryTarget : target.get afterCarry = target.get first := by
+          dsimp [target]
+          simp only [straightforwardTargetBit_get]
+          rw [show afterCarry.1 = first.1 from
+            straightforwardCarryGates_fst n constant previous first]
+        have hafterFirstFst : first.1 = input.1 := by
+          simp [first, EncodedBit.toffoliStep,
+            currentDirty, straightforwardDirtyBit,
+            BinaryLabelEncoding.prodRightBit]
+          split <;> rfl
+        change currentDirty.get
+          (EncodedBit.toffoliStep previousDirty target currentDirty afterCarry) = _
+        rw [EncodedBit.toffoliStep_get_target, hcarryCurrent, hcarryPrevious, hcarryTarget,
+          hafterFirstFst]
+        unfold first
+        rw [EncodedBit.toffoliStep_get_target,
+          EncodedBit.toffoliStep_get_of_target_ne _ _ _ _ hpreviousCurrentWire.symm,
+          EncodedBit.toffoliStep_get_of_target_ne _ _ _ _ htargetCurrentWire.symm]
       have hcarryRecurrence :
           straightforwardCarryToggle n constant state.1 current =
             Bool.carry (target.get state)
@@ -413,65 +428,10 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
       by_cases hc : constant.val.testBit current.val
       · let prefixCnot := EncodedBit.GateSpec.cnot target currentDirty
           htargetCurrentWire
-        let afterCnot := prefixCnot.step state
-        let afterX := (EncodedBit.GateSpec.x target).step afterCnot
-        let afterFirstToffoli := toffoli.step afterX
-        let afterCarry := EncodedBit.GateSpec.stepList
-          (straightforwardCarryGates n constant previous) afterFirstToffoli
-        let afterSecondToffoli := toffoli.step afterCarry
-        have hcnotCurrent : currentDirty.get afterCnot =
-            (currentDirty.get state ^^ target.get state) := by
-          dsimp [afterCnot, prefixCnot]
-          exact EncodedBit.cnotStep_get_target target currentDirty state
-        have hcnotPrevious : previousDirty.get afterCnot =
-            previousDirty.get state := by
-          dsimp [afterCnot, prefixCnot]
-          exact EncodedBit.cnotStep_get_of_target_ne target currentDirty
-            previousDirty hpreviousCurrentWire.symm state
-        have hcnotTarget : target.get afterCnot = target.get state := by
-          dsimp [afterCnot, prefixCnot]
-          exact EncodedBit.cnotStep_get_of_target_ne target currentDirty target
-            htargetCurrentWire.symm state
-        have hxCurrent : currentDirty.get afterX = currentDirty.get afterCnot := by
-          change currentDirty.get (target.flip afterCnot) = _
-          exact EncodedBit.get_flip_of_wire_ne target currentDirty
-            htargetCurrentWire afterCnot
-        have hxPrevious : previousDirty.get afterX =
-            previousDirty.get afterCnot := by
-          change previousDirty.get (target.flip afterCnot) = _
-          exact EncodedBit.get_flip_of_wire_ne target previousDirty
-            htargetPreviousWire afterCnot
-        have hxTarget : target.get afterX = !target.get afterCnot := by
-          change target.get (target.flip afterCnot) = _
-          exact EncodedBit.get_flip_self target afterCnot
-        have hfirstCurrent : currentDirty.get afterFirstToffoli =
-            (currentDirty.get afterX ^^
-              (previousDirty.get afterX && target.get afterX)) :=
-          toffoli_current afterX
-        have hfirstPrevious : previousDirty.get afterFirstToffoli =
-            previousDirty.get afterX := toffoli_previous afterX
-        have hfirstTarget : target.get afterFirstToffoli =
-            target.get afterX := toffoli_target afterX
-        have hcarryCurrent : currentDirty.get afterCarry =
-            currentDirty.get afterFirstToffoli :=
-          hhigher previous current (by dsimp [previous, current]; omega)
-            afterFirstToffoli
-        have hcarryPrevious : previousDirty.get afterCarry =
-            (previousDirty.get afterFirstToffoli ^^
-              straightforwardCarryToggle n constant afterFirstToffoli.1
-                previous) :=
-          straightforwardCarryGates_currentDirty_get_of_higher n constant
-            previous afterFirstToffoli hhigher
-        have hcarryTarget : target.get afterCarry =
-            target.get afterFirstToffoli := by
-          dsimp [target]
-          simp only [straightforwardTargetBit_get]
-          rw [show afterCarry.1 = afterFirstToffoli.1 from
-            straightforwardCarryGates_fst n constant previous
-              afterFirstToffoli]
+        let afterCnot := EncodedBit.cnotStep target currentDirty state
+        let afterX := target.flip afterCnot
         have hafterCnotFst : afterCnot.1 = state.1 := by
-          dsimp [afterCnot, prefixCnot]
-          simp [EncodedBit.GateSpec.step, EncodedBit.cnotStep,
+          simp [afterCnot, EncodedBit.cnotStep,
             currentDirty, straightforwardDirtyBit,
             BinaryLabelEncoding.prodRightBit]
           split <;> rfl
@@ -482,20 +442,13 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
             (PlainAdder.Schedule.PowerOfTwo.wordBit n.succ currentTarget).flip
                 afterCnot.1 = _
           rw [hafterCnotFst]
-        have hafterFirstFst : afterFirstToffoli.1 = afterX.1 := by
-          dsimp [afterFirstToffoli, toffoli]
-          simp [EncodedBit.GateSpec.step, EncodedBit.toffoliStep,
-            currentDirty, straightforwardDirtyBit,
-            BinaryLabelEncoding.prodRightBit]
-          split <;> rfl
         have hlowerCarry :
-            straightforwardCarryToggle n constant afterFirstToffoli.1
-                previous =
+            straightforwardCarryToggle n constant afterX.1 previous =
               straightforwardCarryToggle n constant state.1 previous := by
           unfold straightforwardCarryToggle
           apply natAddCarry_congr_left_of_testBit_eq_lt
           intro low hlow
-          rw [hafterFirstFst, hafterXFst]
+          rw [hafterXFst]
           let lowBit : Fin n.succ := ⟨low, by
             dsimp [previous] at hlow
             omega⟩
@@ -511,10 +464,6 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
               (PlainAdder.Schedule.PowerOfTwo.wordBit n.succ currentTarget)
               (PlainAdder.Schedule.PowerOfTwo.wordBit n.succ lowBit)
               (straightforwardWordBit_wire_ne n.succ hne) state.1)
-        have hsecondCurrent : currentDirty.get afterSecondToffoli =
-            (currentDirty.get afterCarry ^^
-              (previousDirty.get afterCarry && target.get afterCarry)) :=
-          toffoli_current afterCarry
         rw [show straightforwardCarryGates n constant ⟨index + 1, hbit⟩ =
             [prefixCnot, EncodedBit.GateSpec.x target] ++ [toffoli] ++
               straightforwardCarryGates n constant previous ++ [toffoli] ++
@@ -523,18 +472,18 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
             target, previousDirty, currentDirty, toffoli, prefixCnot, hc]]
         simp only [EncodedBit.GateSpec.stepList_append,
           EncodedBit.GateSpec.stepList, id_eq]
-        change currentDirty.get ((EncodedBit.GateSpec.x target).step
-          afterSecondToffoli) =
-            (currentDirty.get state ^^
-              straightforwardCarryToggle n constant state.1 current)
-        rw [show currentDirty.get ((EncodedBit.GateSpec.x target).step
-            afterSecondToffoli) = currentDirty.get afterSecondToffoli by
-          change currentDirty.get (target.flip afterSecondToffoli) = _
-          exact EncodedBit.get_flip_of_wire_ne target currentDirty
-            htargetCurrentWire afterSecondToffoli]
-        rw [hsecondCurrent, hcarryCurrent, hcarryPrevious, hcarryTarget,
-          hfirstCurrent, hfirstPrevious, hfirstTarget, hxCurrent, hxPrevious,
-          hxTarget, hcnotCurrent, hcnotPrevious, hcnotTarget, hlowerCarry]
+        change currentDirty.get (target.flip (pairStep afterX)) =
+          (currentDirty.get state ^^ straightforwardCarryToggle n constant state.1 current)
+        rw [EncodedBit.get_flip_of_wire_ne _ _ htargetCurrentWire,
+          hpair afterX, hlowerCarry]
+        unfold afterX
+        rw [EncodedBit.get_flip_of_wire_ne _ _ htargetCurrentWire,
+          EncodedBit.get_flip_of_wire_ne _ _ htargetPreviousWire,
+          EncodedBit.get_flip_self]
+        unfold afterCnot
+        rw [EncodedBit.cnotStep_get_target,
+          EncodedBit.cnotStep_get_of_target_ne _ _ _ hpreviousCurrentWire.symm,
+          EncodedBit.cnotStep_get_of_target_ne _ _ _ htargetCurrentWire.symm]
         rw [hcarryRecurrence, hc]
         cases currentDirty.get state <;>
           cases previousDirty.get state <;>
@@ -542,50 +491,6 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
           cases straightforwardCarryToggle n constant state.1 previous <;> rfl
       · have hcFalse : constant.val.testBit current.val = false :=
           Bool.eq_false_of_not_eq_true hc
-        let afterFirstToffoli := toffoli.step state
-        let afterCarry := EncodedBit.GateSpec.stepList
-          (straightforwardCarryGates n constant previous) afterFirstToffoli
-        let afterSecondToffoli := toffoli.step afterCarry
-        have hfirstCurrent : currentDirty.get afterFirstToffoli =
-            (currentDirty.get state ^^
-              (previousDirty.get state && target.get state)) :=
-          toffoli_current state
-        have hfirstPrevious : previousDirty.get afterFirstToffoli =
-            previousDirty.get state := toffoli_previous state
-        have hfirstTarget : target.get afterFirstToffoli = target.get state :=
-          toffoli_target state
-        have hcarryCurrent : currentDirty.get afterCarry =
-            currentDirty.get afterFirstToffoli :=
-          hhigher previous current (by dsimp [previous, current]; omega)
-            afterFirstToffoli
-        have hcarryPrevious : previousDirty.get afterCarry =
-            (previousDirty.get afterFirstToffoli ^^
-              straightforwardCarryToggle n constant afterFirstToffoli.1
-                previous) :=
-          straightforwardCarryGates_currentDirty_get_of_higher n constant
-            previous afterFirstToffoli hhigher
-        have hcarryTarget : target.get afterCarry =
-            target.get afterFirstToffoli := by
-          dsimp [target]
-          simp only [straightforwardTargetBit_get]
-          rw [show afterCarry.1 = afterFirstToffoli.1 from
-            straightforwardCarryGates_fst n constant previous
-              afterFirstToffoli]
-        have hafterFirstFst : afterFirstToffoli.1 = state.1 := by
-          dsimp [afterFirstToffoli, toffoli]
-          simp [EncodedBit.GateSpec.step, EncodedBit.toffoliStep,
-            currentDirty, straightforwardDirtyBit,
-            BinaryLabelEncoding.prodRightBit]
-          split <;> rfl
-        have hlowerCarry :
-            straightforwardCarryToggle n constant afterFirstToffoli.1
-                previous =
-              straightforwardCarryToggle n constant state.1 previous := by
-          rw [hafterFirstFst]
-        have hsecondCurrent : currentDirty.get afterSecondToffoli =
-            (currentDirty.get afterCarry ^^
-              (previousDirty.get afterCarry && target.get afterCarry)) :=
-          toffoli_current afterCarry
         rw [show straightforwardCarryGates n constant ⟨index + 1, hbit⟩ =
             [toffoli] ++ straightforwardCarryGates n constant previous ++
               [toffoli] by
@@ -593,19 +498,17 @@ lemma straightforwardCarryGates_currentDirty_get_of_higher (n : Nat)
             target, previousDirty, currentDirty, toffoli, hc]]
         simp only [EncodedBit.GateSpec.stepList_append,
           EncodedBit.GateSpec.stepList, id_eq]
-        change currentDirty.get afterSecondToffoli =
+        change currentDirty.get (pairStep state) =
           (currentDirty.get state ^^
             straightforwardCarryToggle n constant state.1 current)
-        rw [hsecondCurrent, hcarryCurrent, hcarryPrevious, hcarryTarget,
-          hfirstCurrent, hfirstPrevious, hfirstTarget, hlowerCarry]
-        rw [hcarryRecurrence, hcFalse]
+        rw [hpair state, hcarryRecurrence, hcFalse]
         cases currentDirty.get state <;>
           cases previousDirty.get state <;>
           cases target.get state <;>
           cases straightforwardCarryToggle n constant state.1 previous <;> rfl
 termination_by bit.val
 decreasing_by
-  all_goals exact Nat.lt_succ_self index
+  exact Nat.lt_succ_self index
 
 /-- A carry prefix never writes a dirty bit above its selected carry output.
 This is the separation fact used when the enclosing recurrence reads the
@@ -833,7 +736,7 @@ lemma straightforwardCarryGates_forall_bitDisjoint_target_of_lt (n : Nat)
         simp [htoffoli, hrecursive]
 termination_by bit.val
 decreasing_by
-  all_goals exact Nat.lt_succ_self index
+  exact Nat.lt_succ_self index
 
 /-- The literal dirty-carry block used to write one non-low target output
 bit.  It computes the carry toggle, applies one CNOT, uncomputes the same

@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.WordUpdate
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Set
-import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 
 /-!
 # The actual coordinate X layer returns the same complete blank

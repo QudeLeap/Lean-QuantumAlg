@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace.Boundary
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 
 /-!
 # Actual counts, quantum time, and scratch peaks for parallel bank reset

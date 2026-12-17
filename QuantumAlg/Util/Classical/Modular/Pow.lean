@@ -39,7 +39,6 @@ structure Input {width : Nat} (spec : ModulusSpec width) (exponentWidth : Nat) w
 deriving DecidableEq
 
 /-- Every intrinsic base and fixed-width exponent form a valid power input. -/
-@[nolint unusedArguments]
 def valid {width exponentWidth : Nat} {spec : ModulusSpec width}
     (_input : Input spec exponentWidth) : Prop :=
   True

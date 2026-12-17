@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Multiplication.Value
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Value
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Record
 import all QuantumAlg.Components.Encoded.Circuit.Reference
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Reference

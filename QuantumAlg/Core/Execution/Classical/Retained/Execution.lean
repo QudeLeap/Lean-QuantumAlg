@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Classical.Retained.Cells
 public import QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Core.Execution.Classical.Retained.Cells
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete execution of heterogeneous retained-cell allocation

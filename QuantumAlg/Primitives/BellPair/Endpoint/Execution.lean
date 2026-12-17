@@ -11,35 +11,11 @@ public import QuantumAlg.Primitives.BellPair.Construction
 import all QuantumAlg.Primitives.BellPair.Construction
 import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Unitary.Laws
 import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Core.Execution.Local.Marginals
 import all QuantumAlg.Core.Execution.SelectionAll
-import all QuantumAlg.Core.Execution.Borrowed.Empty
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete native Bell preparation from supplied zero input qubits
@@ -58,7 +34,7 @@ noncomputable section
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
 private def qubitLayout : QubitLayout 2 :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 /-- One supplied owned two-qubit register occupying physical systems zero and one. -/
 @[reducible] public def inputContext : RuntimeCtx .quantum :=

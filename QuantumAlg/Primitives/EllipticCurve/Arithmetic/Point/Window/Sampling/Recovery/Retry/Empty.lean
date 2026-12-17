@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Word
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-! # Actual optional scalar output when the configured window count is zero -/
 

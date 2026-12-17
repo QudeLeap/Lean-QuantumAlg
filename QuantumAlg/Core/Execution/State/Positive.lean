@@ -6,7 +6,6 @@ Authors: QudeLeap Team
 
 module
 import all QuantumAlg.Core.Execution.State.Support
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # Positive fibers under the original register equality and native equality decision. -/
 

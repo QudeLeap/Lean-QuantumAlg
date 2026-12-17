@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Program
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Size
-import all QuantumAlg.Components.Gates.ClassicalMask.Native.Resources
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
 import all QuantumAlg.Core.Execution.Measurement.Size

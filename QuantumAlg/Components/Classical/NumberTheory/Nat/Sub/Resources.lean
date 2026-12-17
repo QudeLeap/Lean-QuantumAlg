@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Program
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Native resources and joint borrowed restoration for natural subtraction

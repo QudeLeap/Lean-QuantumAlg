@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Preparation
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Uniform
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Preparation.Vector
-import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.SourceRows
 
 /-!
 # Selected mathematical preparation and the actual physical H bank

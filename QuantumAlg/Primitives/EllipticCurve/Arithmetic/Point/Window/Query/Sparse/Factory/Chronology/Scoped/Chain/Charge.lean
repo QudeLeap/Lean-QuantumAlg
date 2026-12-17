@@ -10,15 +10,7 @@ import all QuantumAlg.Core.Execution.Composition.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Normal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program.Resources
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Inverse
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Chain
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Data.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Program.Unseed
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Shared.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Square.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Digit
-import Lean.Elab.Tactic.Omega
 
 /-! # Additive charges along the six measured queries and two sparse arithmetic calls -/
 

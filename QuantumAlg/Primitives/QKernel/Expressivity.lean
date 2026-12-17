@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic
 
 /-!
 # Embedding quantum kernels: density-matrix realization (expressivity)

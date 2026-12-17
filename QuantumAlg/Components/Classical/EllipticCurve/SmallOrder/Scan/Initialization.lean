@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan
 import all QuantumAlg.Components.Classical.ConstantWord.Store
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Infinity
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Actual scan initialization and its complete store

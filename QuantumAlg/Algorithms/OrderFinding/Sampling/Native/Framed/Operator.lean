@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Context
-public import QuantumAlg.Algorithms.OrderFinding.Native.Matrix
+public import QuantumAlg.Primitives.OrderFinding.Native.Matrix
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Context
-import all QuantumAlg.Algorithms.OrderFinding.Native.Matrix
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
+import all QuantumAlg.Primitives.OrderFinding.Native.Matrix
 
 /-!
 # Actual framed source word in binary coordinates

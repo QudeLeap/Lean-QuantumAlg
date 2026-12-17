@@ -8,14 +8,9 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
-import Mathlib.Tactic
-import all QuantumAlg.Components.Encoded.BasisMap
 import all QuantumAlg.Util.ModularMultiplicationDomain
 import all QuantumAlg.Util.ZModUnits
-import all QuantumAlg.Components.Encoded.Circuit
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate
 import all QuantumAlg.Primitives.MAU.Multiplication
 import all QuantumAlg.Util.Nat.FixedWidth.Modular.Accumulate
@@ -875,24 +870,6 @@ def stageProgram (n N : Nat) (a : PlainAdder.Word n) (bit : Fin n) :
     (UnitaryCircuit.identity AlgorithmGate.model .empty
       (QubitLayout.canonical (encoding n).width).toQuantum)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /-- The strict event schedule of one uniform stage is independent of its
 compiled classical multiplicand. -/
 lemma stageGates_events_eq (n N : Nat)
@@ -912,10 +889,6 @@ lemma stageGates_events_eq (n N : Nat)
           (liftedModularAddGates n N).map (EncodedBit.GateSpec.event .empty) ++
           loadEvents.reverse)
       hload
-
-
-
-
 
 /-- The fixed-schedule load has the same strict event pool for every
 multiplier constant. -/
@@ -943,10 +916,6 @@ lemma uniformStageLoadProgram_eventDepth_eq (n N : Nat)
     (multiplicand_activeSource_ne n bit)
     (reductionFlag_activeSource_ne n)
 
-
-
-
-
 /-- The reverse fixed schedule has the same strict event pool for every
 multiplier constant. -/
 lemma uniformStageUnloadProgram_eventCost_eq (n N : Nat)
@@ -972,10 +941,6 @@ lemma uniformStageUnloadProgram_eventDepth_eq (n N : Nat)
     (stageConstantLabel n N left bit) (stageConstantLabel n N right bit)
     (multiplicand_activeSource_ne n bit)
     (reductionFlag_activeSource_ne n)
-
-
-
-
 
 /-- One complete load/add/unload stage has a strict event pool independent of
 its compiled multiplier constant. -/
@@ -1369,10 +1334,6 @@ lemma macGates_length_le (n N : Nat) (a : PlainAdder.Word n) :
         (stageGates n N a)).length ≤ n * (54 * n + 51) := h
     _ = 54 * n ^ 2 + 51 * n := by ring
 
-
-
-
-
 private lemma map_event_flatMap_stageGates_eq (n N : Nat)
     (left right : PlainAdder.Word n) :
     ∀ bits : List (Fin n),
@@ -1439,16 +1400,6 @@ def macProgram (n N : Nat) (a : PlainAdder.Word n) :
     (UnitaryCircuit.identity AlgorithmGate.model .empty
       (QubitLayout.canonical (encoding n).width).toQuantum)
 
-
-
-
-
-
-
-
-
-
-
 /-- Pairwise strict-event-pool equality is preserved by sequential list
 folding. -/
 lemma appendList_eventCost_eq_of_forall₂ {width : Nat}
@@ -1490,10 +1441,6 @@ lemma appendList_eventDepth_eq_of_forall₂ {width : Nat}
       simp only [UnitaryCircuit.eventDepth] at hhead ih
       change DepthExpr.seq _ _ = DepthExpr.seq _ _
       rw [hhead, ih]
-
-
-
-
 
 /-- The actual MAC program has a strict event pool independent of its
 compiled constant. -/
@@ -1835,12 +1782,6 @@ lemma macInverse_realizes (n N : Nat) (a : PlainAdder.Word n) :
       exact Unitary.star_eq_inv _)
     (macStep_macInverseStep n N a)
 
-
-
-
-
-
-
 /-- Typed circuit obtained from the actual reverse-list program. -/
 def macInverseCircuit (n N : Nat) (a : PlainAdder.Word n) :
     UnitaryCircuit AlgorithmGate.model .empty (QubitLayout.canonical ((encoding
@@ -1942,28 +1883,15 @@ lemma macCircuit_resourcesFromEventDepth_eq_eventCost
       (macCircuit n N a).eventCost :=
   UnitaryCircuit.resourcesFromEventDepth_eq_eventCost (macCircuit n N a)
 
-
-
-
-
-
-
-
-
-
-
 /-- Exact fixed-layout footprint from the same witness encoding.
 The modulus and multiplier remain explicit to match the sibling resource
 projections, while the fixed encoding makes the result depend only on `n`. -/
-@[nolint unusedArguments]
 def macQubitCount (n _N : Nat) (_a : PlainAdder.Word n) : Nat :=
   (encoding n).width
 
 @[simp] lemma macQubitCount_eq (n N : Nat) (a : PlainAdder.Word n) :
     macQubitCount n N a = 5 * n + 4 := by
   simp [macQubitCount]
-
-
 
 /-- Normalized-ket correctness for the same physical circuit whose exact
 resources are projected above. -/

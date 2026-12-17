@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Native.InPlace.Reuse.Ports
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Numerical saved-word orientation of the actual A/Y workspace reuse

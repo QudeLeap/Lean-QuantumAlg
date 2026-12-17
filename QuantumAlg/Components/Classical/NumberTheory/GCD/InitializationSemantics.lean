@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.GuardedRemainder
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.RemainderSemantics
 
 /-!
 # Establishing the Euclidean state from actual operand cells

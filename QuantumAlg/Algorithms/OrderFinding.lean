@@ -7,12 +7,12 @@ Authors: QudeLeap Team
 module
 
 import QuantumAlg.Init
-public import QuantumAlg.Algorithms.OrderFinding.Native
+public import QuantumAlg.Primitives.OrderFinding.Native
 public import QuantumAlg.Algorithms.OrderFinding.Eigenstructure
 public import QuantumAlg.Algorithms.OrderFinding.Exact
 import QuantumAlg.Algorithms.OrderFinding.GcdBridge
 public import QuantumAlg.Algorithms.OrderFinding.General
-import QuantumAlg.Algorithms.OrderFinding.Probability
+import QuantumAlg.Primitives.OrderFinding.Probability
 
 /-!
 # Order finding

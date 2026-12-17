@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout.Readout
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Frame
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Stages
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
-import Mathlib.Tactic.FinCases
 
 /-!
 # Complete original source retention through an actual selected modular-addition row

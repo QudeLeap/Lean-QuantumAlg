@@ -9,10 +9,8 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Cycle
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Resources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch.Resources
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
 
 /-!
 # Width bounds for the complete finite-cyclic discrete-logarithm execution

@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Base.Oracle.Model
-import all QuantumAlg.Algorithms.OrderFinding.Oracle
+import all QuantumAlg.Components.Oracle.ModExp
 import all QuantumAlg.Core.Base.Oracle.Model
 
 /-!

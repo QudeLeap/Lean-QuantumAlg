@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alignment.Fixed.Readout
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Alignment.Fixed.Range
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Gates
 import all QuantumAlg.Components.Encoded.BitGates.StateEquality
 
 /-! # Literal whole-word and retained physical positions of the complete static rotation frame -/

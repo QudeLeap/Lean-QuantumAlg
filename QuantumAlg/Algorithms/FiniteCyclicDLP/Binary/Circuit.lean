@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Oracle
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Native
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Native
 public import QuantumAlg.Primitives.QFT.Native.Inverse
 public import QuantumAlg.Primitives.QFT.Native.Inverse.Depth
 public import QuantumAlg.Primitives.QFT.Native.Inverse.Resources

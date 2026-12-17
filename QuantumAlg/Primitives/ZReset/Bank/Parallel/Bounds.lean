@@ -7,11 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Resources
-import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ZReset.Resources
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Execution.Time
 
 /-!
 # Independent bounds for the simultaneous bank reset

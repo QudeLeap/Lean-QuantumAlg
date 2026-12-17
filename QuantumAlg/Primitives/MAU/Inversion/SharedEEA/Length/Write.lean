@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Length.Predicate
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 
 /-!
 # Actual finite length XOR at one static boundary key

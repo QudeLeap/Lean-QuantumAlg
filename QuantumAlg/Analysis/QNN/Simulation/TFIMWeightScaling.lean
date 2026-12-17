@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Analysis.QNN.Algebras.TFIM
-import all QuantumAlg.Analysis.QNN.Algebras.SingleQubitDLA
 import all QuantumAlg.Analysis.QNN.Simulation.ClassicalDLAScaling
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Defs
@@ -107,7 +106,7 @@ def sameSiteEdge {n : ℕ} (e : MatchgateSOEdge n) : Prop :=
   Sym2.lift ⟨fun a b => majoranaSite a = majoranaSite b, by
     intro a b
     apply propext
-    exact eq_comm⟩ e.1
+    exact eq_comm⟩ e.val
 
 noncomputable instance sameSiteEdgeDecidable {n : ℕ} (e : MatchgateSOEdge n) :
     Decidable (sameSiteEdge e) := Classical.propDecidable _
@@ -141,7 +140,7 @@ lemma fieldEdge_surjective {n : ℕ} :
       (⟨fieldEdge j, sameSiteEdge_fieldEdge j⟩ : {e : MatchgateSOEdge n // sameSiteEdge e})) := by
   rintro ⟨⟨z, hz⟩, hsite⟩
   induction z using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
       let p := (TFIM.majoranaIndexEquiv n).symm a
       let q := (TFIM.majoranaIndexEquiv n).symm b
       have hab : a ≠ b := by
@@ -163,7 +162,7 @@ lemma fieldEdge_surjective {n : ℕ} :
       · refine ⟨p.1, ?_⟩
         apply Subtype.ext
         apply Subtype.ext
-        change (fieldEdge p.1).1 = s(a, b)
+        change (fieldEdge p.1).val = s(a, b)
         have ha : a = TFIM.majoranaIndexEquiv n (p.1, 0) := by
           calc
             a = TFIM.majoranaIndexEquiv n p :=
@@ -183,7 +182,7 @@ lemma fieldEdge_surjective {n : ℕ} :
       · refine ⟨p.1, ?_⟩
         apply Subtype.ext
         apply Subtype.ext
-        change (fieldEdge p.1).1 = s(a, b)
+        change (fieldEdge p.1).val = s(a, b)
         have ha : a = TFIM.majoranaIndexEquiv n (p.1, 1) := by
           calc
             a = TFIM.majoranaIndexEquiv n p :=
@@ -210,7 +209,7 @@ noncomputable def sameSiteEdgeEquiv {n : ℕ} :
     ⟨fun _ _ h => fieldEdge_injective (Subtype.ext_iff.mp h), fieldEdge_surjective⟩
 
 @[simp] lemma sameSiteEdgeEquiv_apply {n : ℕ} (j : Fin n) :
-    (sameSiteEdgeEquiv j).1 = fieldEdge j := rfl
+    (sameSiteEdgeEquiv j).val = fieldEdge j := rfl
 
 lemma sameSiteEdge_card (n : ℕ) :
     Fintype.card {e : MatchgateSOEdge n // sameSiteEdge e} = n := by
@@ -236,16 +235,16 @@ private lemma hsInner_basis_state (n : ℕ) (hn : 1 ≤ n)
   rw [TFIM.hermBasis_B]
   change hsInner
       (rtNinv n • pauliMat ((TFIM.frame n).edgeLabel
-        ((PauliMajoranaFrame.matchgateSOEdgeEquiv (n := n) i).1))) localState = _
+        ((PauliMajoranaFrame.matchgateSOEdgeEquiv (n := n) i).val))) localState = _
   rw [hsInner_smul_left, hsInner_pauliMat_localState, starRingEnd_apply, rtNinv_conj]
   let e := PauliMajoranaFrame.matchgateSOEdgeEquiv (n := n) i
   change rtNinv n * (starRingEnd ℂ)
-      (∏ l, pauli1 ((TFIM.frame n).edgeLabel e.1 l) 0 0) =
+      (∏ l, pauli1 ((TFIM.frame n).edgeLabel e.val l) 0 0) =
     rtNinv n * (if sameSiteEdge e then 1 else 0)
   cases e with
   | mk z hz =>
       induction z using Sym2.inductionOn with
-      | hf a b =>
+      | mk a b =>
           have hab : a ≠ b := by
             intro h
             subst h
@@ -317,7 +316,7 @@ private lemma gProj_state_eq (n : ℕ) (hn : 1 ≤ n) :
       by_cases he : sameSiteEdge e <;> simp [f, he]
     _ = (∑ e : {e : MatchgateSOEdge n // sameSiteEdge e},
         rtNinv n • (TFIM.frame n).matchgateSOB
-          (PauliMajoranaFrame.matchgateSOEdgeEquiv.symm e.1)) := by
+          (PauliMajoranaFrame.matchgateSOEdgeEquiv.symm e.val)) := by
       apply Finset.sum_subtype
       intro e
       simp
@@ -325,7 +324,7 @@ private lemma gProj_state_eq (n : ℕ) (hn : 1 ≤ n) :
       rw [← Equiv.sum_comp (sameSiteEdgeEquiv (n := n))
         (fun e : {e : MatchgateSOEdge n // sameSiteEdge e} =>
           rtNinv n • (TFIM.frame n).matchgateSOB
-            (PauliMajoranaFrame.matchgateSOEdgeEquiv.symm e.1))]
+            (PauliMajoranaFrame.matchgateSOEdgeEquiv.symm e.val))]
       apply Finset.sum_congr rfl
       intro j _
       simp [cartanB, cartanIndex]
@@ -370,7 +369,7 @@ def setup1Label (n : ℕ) (hn : 2 ≤ n) (k : Fin n) : Fin 4 :=
 
 /-- The endpoint Majorana edge is exactly the Setup-1 label `X₁ Z₂ ⋯ Zₙ₋₁ Yₙ`. -/
 lemma observableEdge_label (n : ℕ) (hn : 2 ≤ n) :
-    (TFIM.frame n).edgeLabel (observableEdge n hn).1 = setup1Label n hn := by
+    (TFIM.frame n).edgeLabel (observableEdge n hn).val = setup1Label n hn := by
   simp only [observableEdge, matchgateSOEdgeOfNe_val,
     PauliMajoranaFrame.edgeLabel_mk, TFIM.frame_v_index]
   funext k
@@ -413,7 +412,7 @@ lemma observableEdge_label (n : ℕ) (hn : 2 ≤ n) :
 /-- The unnormalized Setup-1 `\widehat{X_1Y_n}` Majorana quadratic. -/
 public noncomputable def observable (n : ℕ) (hn : 2 ≤ n) :
     Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=
-  pauliMat ((TFIM.frame n).edgeLabel (observableEdge n hn).1)
+  pauliMat ((TFIM.frame n).edgeLabel (observableEdge n hn).val)
 
 /-- The observable matrix is exactly the Pauli string `X₁ Z₂ ⋯ Zₙ₋₁ Yₙ`. -/
 lemma observable_eq_setup1Label (n : ℕ) (hn : 2 ≤ n) :
@@ -435,9 +434,9 @@ lemma observable_eq_smul_basis (n : ℕ) (hn : 2 ≤ n) :
   have hidx : PauliMajoranaFrame.matchgateSOEdgeEquiv (observableIndex n hn) =
       observableEdge n hn := by
     exact Equiv.apply_symm_apply _ _
-  change pauliMat ((TFIM.frame n).edgeLabel (observableEdge n hn).1) =
+  change pauliMat ((TFIM.frame n).edgeLabel (observableEdge n hn).val) =
     (rtNinv n)⁻¹ • (rtNinv n • pauliMat ((TFIM.frame n).edgeLabel
-      ((PauliMajoranaFrame.matchgateSOEdgeEquiv (observableIndex n hn)).1)))
+      ((PauliMajoranaFrame.matchgateSOEdgeEquiv (observableIndex n hn)).val)))
   rw [hidx, smul_smul, inv_mul_cancel₀ (rtNinv_ne_zero n), one_smul]
 
 /-- The unnormalized Setup-1 observable has exact purity `P_g(O)=2^n`. -/

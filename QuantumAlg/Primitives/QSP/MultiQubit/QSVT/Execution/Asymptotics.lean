@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Util.Asymptotics
 import all QuantumAlg.Util.Asymptotics
-import Mathlib.Tactic
 
 /-!
 # Asymptotic classes of the explicit QSVT execution limits

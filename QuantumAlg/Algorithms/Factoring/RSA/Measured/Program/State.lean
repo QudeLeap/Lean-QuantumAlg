@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Output
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.State
-import all QuantumAlg.Core.Execution.State.Readout
-import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.SelectionAll.Reference
 
 /-!
 # Complete output-conditioned physical seed and external Reference state
@@ -27,7 +24,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 variable {environment : MeasuredRSAModel.Environment}
 
 open Execution EkeraHastadStyle.Canonical

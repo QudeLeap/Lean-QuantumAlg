@@ -10,8 +10,6 @@ import all QuantumAlg.Util.Sum
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.SharedEEA.Source.Concrete
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.PortProgram
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.PortProgram
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Word.Unloading
-import all QuantumAlg.Util.NumberTheory.SharedEEA.Word.Packing
 
 /-!
 # Numerical population counts of the actual fixed physical port masks

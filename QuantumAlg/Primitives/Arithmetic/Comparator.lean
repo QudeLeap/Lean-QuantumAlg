@@ -180,7 +180,6 @@ namespace BorrowWorkLayout
 variable {n : Nat} (layout : BorrowWorkLayout (encoding := encoding) n)
 
 /-- Work-borrow index carrying the previous stage's borrow output. -/
-@[nolint unusedArguments]
 def previousWorkIndex (j : Fin n) (_h : j.val ≠ 0) : Fin n :=
   ⟨j.val - 1, by
     have hj := j.isLt
@@ -899,7 +898,7 @@ lemma borrowStageIndexStep_get_workBorrow_natSubBorrow
         natSubBorrow a b borrow0 (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           borrowStageIndexStep_get_workBorrow_recurrence layout j x hclean

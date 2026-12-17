@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!

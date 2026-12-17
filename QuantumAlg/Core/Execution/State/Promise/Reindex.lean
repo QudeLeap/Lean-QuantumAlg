@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.State.Promise
 public import QuantumAlg.Core.Execution.Reindex
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.State.UnitaryNeighborhood
 import all QuantumAlg.Core.Execution.Reindex
 
 /-!

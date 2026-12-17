@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Instrument.Reference
 import all QuantumAlg.Core.Execution.Instrument.Reference.Support
 import all QuantumAlg.Components.QuditShift.Reset.Circuit.Recorded
-import all QuantumAlg.Core.Base.Tensor.Reference
 
 /-!
 # Reference locality of actual stored-result reset

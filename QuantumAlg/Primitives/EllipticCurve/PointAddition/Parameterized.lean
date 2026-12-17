@@ -37,7 +37,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 /-! ## Canonical physical workspace -/
 
@@ -194,35 +194,35 @@ omit [Fact params.modulus.val.Prime] in
 the shared product multiplier and its denominator in the Kaliski prefix. -/
 def slopeDivisionData (P : GenericPointAddition.Input E Q) :
     MAU.Division.Data params.modulus.val where
-  denominator := genericAddDenominatorUnit P.1 Q P.2
-  numerator := genericAddNumerator P.1 Q
+  denominator := genericAddDenominatorUnit P.val Q P.property
+  numerator := genericAddNumerator P.val Q
   target := 0
   flag := false
 
 /-- Generic affine slope associated with the input point and fixed addend. -/
 def slopeValue (P : GenericPointAddition.Input E Q) : ZMod params.modulus.val :=
-  genericAddSlope E P.1 Q
+  genericAddSlope E P.val Q
 
 /-- Field value of the generic affine output x-coordinate. -/
 def xScratch (P : GenericPointAddition.Input E Q) :
     ZMod params.modulus.val :=
-  slopeValue P * slopeValue P - P.1.x - Q.x
+  slopeValue P * slopeValue P - P.val.x - Q.x
 
 /-- Field value of the generic affine output y-coordinate. -/
 def yScratch (P : GenericPointAddition.Input E Q) :
     ZMod params.modulus.val :=
-  slopeValue P * P.1.x - slopeValue P * xScratch P - P.1.y
+  slopeValue P * P.val.x - slopeValue P * xScratch P - P.val.y
 
 lemma xScratch_eq_genericAddXFromSlope
     (P : GenericPointAddition.Input E Q) :
-    xScratch P = genericAddXFromSlope E P.1 Q (slopeValue P) := by
+    xScratch P = genericAddXFromSlope E P.val Q (slopeValue P) := by
   simp [xScratch, slopeValue, genericAddXFromSlope,
     PrimeFieldShortWeierstrass.toWeierstrassCurve]
   ring
 
 lemma yScratch_eq_genericAddYFromSlope
     (P : GenericPointAddition.Input E Q) :
-    yScratch P = genericAddYFromSlope E P.1 Q (slopeValue P) := by
+    yScratch P = genericAddYFromSlope E P.val Q (slopeValue P) := by
   simp [yScratch, xScratch, slopeValue, genericAddYFromSlope,
     PrimeFieldShortWeierstrass.toWeierstrassCurve,
     WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.negAddY,
@@ -231,13 +231,13 @@ lemma yScratch_eq_genericAddYFromSlope
 
 lemma xScratch_eq_genericAddX
     (P : GenericPointAddition.Input E Q) :
-    xScratch P = genericAddX E P.1 Q := by
+    xScratch P = genericAddX E P.val Q := by
   rw [xScratch_eq_genericAddXFromSlope]
   rfl
 
 lemma yScratch_eq_genericAddY
     (P : GenericPointAddition.Input E Q) :
-    yScratch P = genericAddY E P.1 Q := by
+    yScratch P = genericAddY E P.val Q := by
   rw [yScratch_eq_genericAddYFromSlope]
   rfl
 

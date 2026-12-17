@@ -10,8 +10,8 @@ public import QuantumAlg.Algorithms.EllipticCurve.DLP.Problem
 public import QuantumAlg.Algorithms.EllipticCurve.P256.DomainParameters
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Problem
 import all QuantumAlg.Algorithms.EllipticCurve.P256.DomainParameters
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.PrimeOrderTailBound.P256
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Preparation
+import all QuantumAlg.Algorithms.EllipticCurve.P256.PrimeOrderTailBound
 
 /-!
 # P-256 exponent and affine-addend parameters

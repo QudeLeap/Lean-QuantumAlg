@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Separated
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Composition
 
 /-! # The existing separated binary word has the same matrix at its two physical ports -/

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Children
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Seed
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Square
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Shared.Physical
 
 /-! # Static syntax of the non-lookup part of any six-query point update -/
 

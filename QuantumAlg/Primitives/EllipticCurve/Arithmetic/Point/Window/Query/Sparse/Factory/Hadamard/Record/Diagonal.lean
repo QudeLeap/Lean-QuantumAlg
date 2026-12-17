@@ -1,6 +1,5 @@
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Hadamard.Record
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Observed
 
 /-! # Actual full-record Seed/H diagonal support under the exact history association -/
 

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.Modular.NativePower.Bit.Circuit
 import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 import all QuantumAlg.Util.Classical.Modular.Basic
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Complete lexical native modular power

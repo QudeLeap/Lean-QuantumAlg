@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.NumberTheory.SharedEEA.Geometry
-import Mathlib.Data.BitVec
 
 /-! # Complete positive-window predicates, including the exact-capacity small widths -/
 

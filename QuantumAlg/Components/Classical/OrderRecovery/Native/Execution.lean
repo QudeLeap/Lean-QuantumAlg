@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Construction
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Layout.Scope
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Complete actual order-recovery execution

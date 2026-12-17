@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Agreement
-import all QuantumAlg.Core.Execution.Prepared.BasisSupport
-import all QuantumAlg.Core.Execution.Local.Marginals
 import all QuantumAlg.Core.Execution.Preparation.Borrowed.General
 import all QuantumAlg.Core.Execution.Borrowed.Empty
 import all QuantumAlg.Core.Execution.Circuit.Restoration

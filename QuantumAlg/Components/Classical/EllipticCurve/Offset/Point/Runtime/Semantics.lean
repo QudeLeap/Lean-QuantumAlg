@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Point.Runtime
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native.Caller
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Semantics
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.StateKernel.Post
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
 
 /-!
 # Complete stochastic records of the paid runtime offset point

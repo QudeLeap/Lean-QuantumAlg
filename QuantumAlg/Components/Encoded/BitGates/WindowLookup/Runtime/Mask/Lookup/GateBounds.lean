@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.GateCounts
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Scope
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Resources
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Pruning
-import Lean.Elab.Tactic.Omega
 
 /-! # The fixed native lookup preserves all original gate-coordinate ceilings -/
 

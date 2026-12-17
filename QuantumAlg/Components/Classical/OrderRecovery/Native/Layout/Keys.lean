@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Layout.Reads
-import Mathlib.Data.List.Nodup
 
 /-!
 # Physical key separation of the actual recovery fields

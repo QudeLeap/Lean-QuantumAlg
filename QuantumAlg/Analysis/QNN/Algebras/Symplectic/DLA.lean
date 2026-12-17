@@ -139,7 +139,7 @@ public def spGens (n : ℕ) [NeZero n] : Set (Matrix (Fin (2 ^ n)) (Fin (2 ^ n))
 /-- The candidate Hermitian orthonormal basis of `sp(2ⁿ)`: the normalized `θ=+1` Pauli strings. -/
 noncomputable def spB (n : ℕ) [NeZero n] (i : Fin (spDim n)) :
     Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=
-  rtNinv n • pauliMat (spEquiv n i).1
+  rtNinv n • pauliMat (spEquiv n i).val
 
 lemma spB_isHermitian (n : ℕ) [NeZero n] (i : Fin (spDim n)) : (spB n i)ᴴ = spB n i := by
   rw [spB, conjTranspose_smul, rtNinv_conj, pauliMat_isHermitian]
@@ -208,8 +208,8 @@ lemma spB_theta (n : ℕ) [NeZero n] (i : Fin (spDim n)) :
     (Complex.I • pauliMat (siteY0 n)) * (spB n i)ᵀ *
       (Complex.I • pauliMat (siteY0 n)) = spB n i := by
   rw [spB, Matrix.transpose_smul,
-    jconj_smul (Complex.I • pauliMat (siteY0 n)) ((pauliMat (spEquiv n i).1)ᵀ) (rtNinv n),
-    pauliMat_theta, (spEquiv n i).2, one_smul]
+    jconj_smul (Complex.I • pauliMat (siteY0 n)) ((pauliMat (spEquiv n i).val)ᵀ) (rtNinv n),
+    pauliMat_theta, (spEquiv n i).property, one_smul]
 
 /-- **Every `J₀`-skew-adjoint matrix is a span of `θ=+1` Pauli strings.** -/
 lemma mem_span_spB_of_sp {n : ℕ} [NeZero n] {A : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ}
@@ -280,10 +280,10 @@ public noncomputable def spHermBasis (n : ℕ) [NeZero n] : DLAHermBasis (spGens
       rintro _ ⟨i, rfl⟩
       rw [SetLike.mem_coe, spB]
       refine Submodule.smul_mem _ _ ?_
-      have hgen : Complex.I • pauliMat (spEquiv n i).1 ∈ dynamicalLieAlgebra (spGens n) :=
-        LieSubalgebra.subset_lieSpan ⟨(spEquiv n i).1, (spEquiv n i).2, rfl⟩
-      have hpm : pauliMat (spEquiv n i).1
-          = (-Complex.I) • (Complex.I • pauliMat (spEquiv n i).1) := by
+      have hgen : Complex.I • pauliMat (spEquiv n i).val ∈ dynamicalLieAlgebra (spGens n) :=
+        LieSubalgebra.subset_lieSpan ⟨(spEquiv n i).val, (spEquiv n i).property, rfl⟩
+      have hpm : pauliMat (spEquiv n i).val
+          = (-Complex.I) • (Complex.I • pauliMat (spEquiv n i).val) := by
         rw [smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
       rw [hpm]
       exact Submodule.smul_mem _ _ hgen

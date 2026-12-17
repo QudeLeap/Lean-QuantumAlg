@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Readout.Metadata
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Registers.BitExt
-import all QuantumAlg.Util.Nat.FixedWidth
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement.Identity
 
 /-!

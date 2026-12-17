@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Negative.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.MAC.Record
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.Record
 
 /-!
 # Complete records of actual negative preparation and forward MAC execution

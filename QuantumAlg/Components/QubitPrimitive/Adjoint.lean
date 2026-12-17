@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.QubitPrimitive.Operator
 import all QuantumAlg.Components.QubitPrimitive.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Adjoint targets of addressed reversible qubit operations

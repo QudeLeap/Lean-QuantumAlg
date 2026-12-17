@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Base.Gate.Basic
 import all QuantumAlg.Primitives.ShortDLP.BornProbability.Distribution
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.ParameterLayout
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
 

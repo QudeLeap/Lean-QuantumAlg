@@ -9,15 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Primitives.Trotter.Circuit.Cost
 import all QuantumAlg.Primitives.Trotter.Circuit.Cost
-import all QuantumAlg.Primitives.Trotter.Circuit.Ordered
-import all QuantumAlg.Primitives.Trotter.Circuit.Term
 import all QuantumAlg.Components.Pauli.Groups
-import all QuantumAlg.Analysis.Trotter.SecondOrder
-import all QuantumAlg.Analysis.Trotter.FirstOrder
-import all QuantumAlg.Analysis.Trotter.Family
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Symmetric formulas over covered commuting blocks

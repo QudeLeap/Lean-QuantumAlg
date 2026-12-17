@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Resources
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 
 /-!
 # Initialization and complete first-round event ledgers

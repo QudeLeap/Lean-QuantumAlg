@@ -11,8 +11,6 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Recovery
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Run
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Probability
 
 /-!
 # Output law of the all-positive-order finite-cyclic DLP endpoint

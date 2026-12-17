@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Mac
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Observation.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery.Resources
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Resources
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
 
 /-! # The complete actual paid Shor round fits independent native events -/

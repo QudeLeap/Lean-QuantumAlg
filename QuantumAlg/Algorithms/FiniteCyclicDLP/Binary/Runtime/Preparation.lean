@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Geometry
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Service
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Record
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.NativeModel
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Base.Oracle.Placement.Construction
 
 /-! # Actual paid binary preparation and the original single quantum query -/
 

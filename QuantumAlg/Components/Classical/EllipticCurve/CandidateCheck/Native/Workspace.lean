@@ -8,7 +8,6 @@ module
 
 import all
   QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.TailResources
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Attempt.Resources
 import all QuantumAlg.Util.Classical.NumberTheory.Extended.Bounds
 
 /-!

@@ -7,14 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation.Record
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenRotation.Source
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Denominator
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
-import all QuantumAlg.Core.Execution.Context.Embedding.Framing
-import all QuantumAlg.Core.Execution.Context.Embedding.Unitary
-import all QuantumAlg.Core.Execution.Context.Embedding.Union
 
 /-! # The full placed open rotation reads and retains the actual slot Store -/
 

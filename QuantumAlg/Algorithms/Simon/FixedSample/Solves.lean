@@ -10,11 +10,8 @@ public import QuantumAlg.Algorithms.Simon.FixedSample.Spec
 public import QuantumAlg.Core.Algorithm.Solves
 import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Algorithms.Simon.FixedSample.Spec
-import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Recovery.Size
-import all QuantumAlg.Algorithms.Simon.FixedSample.Native.Resources
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Algorithm.Borrowed
-import all QuantumAlg.Core.Execution.Circuit.Restoration
 
 /-!
 # Complete correctness of the actual fixed-sample Simon run

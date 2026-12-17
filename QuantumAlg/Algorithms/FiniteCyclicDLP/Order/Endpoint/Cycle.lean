@@ -13,19 +13,13 @@ public import QuantumAlg.Core.Execution.Input.Successor
 public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Execution.Circuit.Reassociation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Specification
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Run
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
 import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Retained.Distribution
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Semantics
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Size
 
 /-!
 # Certified caller protocols for the complete finite-cyclic DLP batch

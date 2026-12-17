@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Scope
 import all QuantumAlg.Primitives.ZReset.Sequence.OperationModel
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Execution.State.History
 import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!

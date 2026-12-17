@@ -13,7 +13,7 @@ public import QuantumAlg.Algorithms.Factoring.RSA2048.Results
 public import QuantumAlg.Algorithms.Factoring.RSA.Results
 
 import QuantumAlg.Init
-public import QuantumAlg.Algorithms.Factoring.Common
+public import QuantumAlg.Util.FailureBudget
 public import QuantumAlg.Algorithms.Factoring.ShorStyle
 import QuantumAlg.Algorithms.Factoring.Example
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle

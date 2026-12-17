@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Guarded.Shift
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.LowShift.Increment
-import all QuantumAlg.Primitives.MAU.Addition.HRS.IncrementPlacement
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Controlled.BorrowedIncrement.Resources
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 import all QuantumAlg.Core.Base.Depth.EventCount
 

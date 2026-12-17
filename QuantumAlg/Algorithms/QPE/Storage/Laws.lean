@@ -6,16 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.QPE.Construction
+import all QuantumAlg.Primitives.QPE.Construction
 import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Storage
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Actual phase measurements and packed output values

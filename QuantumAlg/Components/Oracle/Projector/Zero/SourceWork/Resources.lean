@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Oracle.Projector.Zero.SourceWork
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Native resource pool of the known zero-projector flip

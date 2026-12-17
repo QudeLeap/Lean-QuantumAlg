@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Placement
-import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-!
 # Exact placed operator of the chronological short-DLP stage

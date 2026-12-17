@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Program
-import all QuantumAlg.Components.Encoded.BitGates.Controlled.Fredkin
-import all QuantumAlg.Components.Encoded.BitGates.Swap
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
 
 /-!
 # Actual original readouts and complete untouched projections of one Fredkin row

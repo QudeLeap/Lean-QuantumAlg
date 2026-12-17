@@ -8,21 +8,10 @@ module
 
 public import QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Specification
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Specification
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Context
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Endpoint.Construction
 import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
-import all QuantumAlg.Core.Algorithm.Unitary.Requirement
-import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
-import all QuantumAlg.Core.Algorithm.Unitary.Laws
-import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Base.State.Density.BasisSupport
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete ECADD execution on the promised clean subspace
@@ -60,7 +49,7 @@ private lemma unitary_column_of_ket {count : Nat} {layout : QuantumLayout count}
   simpa only [UnitaryOperator.applyVec, HilbertOperator.applyVec_ket,
     NormalizedVector.ket_apply] using entry
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 variable (E : PrimeFieldShortWeierstrass params.modulus.val) [Fact params.modulus.val.Prime]
 
 /-- Place the literal production word on the same ordered physical systems with explicit roles. -/
@@ -87,11 +76,11 @@ private lemma target_column (Q : AffinePoint E) (value : Legal E Q)
 
 private lemma raw_program_clean_ket (Q : AffinePoint E) (value : Legal E Q) :
     (ControlledPointAddition.program E Q).applyNormalized environment.quantum
-        (NormalizedVector.ket (cleanLabel E value.1 value.2.1)) =
+        (NormalizedVector.ket (cleanLabel E value.1 value.2.val)) =
       NormalizedVector.ket (cleanLabel E value.1
-        (controlledResultPoint E Q value.1 value.2.1 value.2.2.1 value.2.2.2)) := by
+        (controlledResultPoint E Q value.1 value.2.val value.2.property.1 value.2.property.2)) := by
   simpa only [GenericPointAddition.ExceptionalCleanup.encodedKet, cleanLabel] using
-    program_clean_ket E Q value.1 value.2.1 value.2.2.1 value.2.2.2
+    program_clean_ket E Q value.1 value.2.val value.2.property.1 value.2.property.2
 
 section
 
@@ -105,9 +94,9 @@ lemma program_column (Q : AffinePoint E) (value : Legal E Q)
       by
   have entry := unitary_column_of_ket (environment := environment)
     (ControlledPointAddition.program E Q)
-    (cleanLabel E value.1 value.2.1)
+    (cleanLabel E value.1 value.2.val)
     (cleanLabel E value.1
-      (controlledResultPoint E Q value.1 value.2.1 value.2.2.1 value.2.2.2))
+      (controlledResultPoint E Q value.1 value.2.val value.2.property.1 value.2.property.2))
     (rawBasis.symm row) (raw_program_clean_ket E Q value)
   rw [target_column]
   have matrix := QuantumAlg.Execution.unitaryOfEqualWires_matrix
@@ -116,7 +105,7 @@ lemma program_column (Q : AffinePoint E) (value : Legal E Q)
   change ((program E Q).matrix environment.quantum) = _ at matrix
   rw [matrix]
   change ((ControlledPointAddition.program E Q).matrix environment.quantum) (rawBasis.symm row)
-    (rawBasis.symm (rawBasis (cleanLabel E value.1 value.2.1))) = _
+    (rawBasis.symm (rawBasis (cleanLabel E value.1 value.2.val))) = _
   rw [Equiv.symm_apply_apply, entry]
   exact indicator_transport _ _ rawBasis row _
 
@@ -182,7 +171,7 @@ private lemma actual_state (Q : AffinePoint E) {Reference : Register}
       DensityOperator.applyUnitary
         (UnitaryOperator.prodTensor (semanticOperator E Q) (1 : UnitaryOperator Reference))
         input.caller.state.quantumMarginal := by
-    apply DensityOperator.applyLocalUnitary_eq_on_basis_support _ (Set.range (incoming E Q))
+    apply DensityOperator.applyLocalUnitary_eq_on_basis_support _ (· ∈ Set.range (incoming E Q))
     · intro basis absent
       rw [← QuantumAlg.Execution.Input.localState_quantumMarginal]
       exact allowed basis absent

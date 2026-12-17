@@ -6,13 +6,11 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Amplification
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Probability
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Integer
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.TotientCalibration
-import all QuantumAlg.Algorithms.Factoring.Common
-import all QuantumAlg.Util.NumberTheory.EulerTotientBounds
 
 /-!
 # Bounded integer calibration of the binary Fourier sample

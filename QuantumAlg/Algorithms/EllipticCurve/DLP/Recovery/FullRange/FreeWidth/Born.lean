@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.FullRange.FreeWidth.Fourier
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Recovery.FullRange.Probability
-import all QuantumAlg.Util.EllipticCurve.FullRange.StrictWindow
 
 /-!
 # The strict-window mass inside a complete free-width Born experiment

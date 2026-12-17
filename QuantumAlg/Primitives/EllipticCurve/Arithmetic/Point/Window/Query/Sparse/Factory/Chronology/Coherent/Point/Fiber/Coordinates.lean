@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Row
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Complete.Correctness
 import all QuantumAlg.Util.EllipticCurve.Representation
 
 /-! # Exact terminal affine labels for fixed real mask data -/

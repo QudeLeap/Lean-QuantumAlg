@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.QuantumTime
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 
 /-! # The original Ekerå–Håstad clock allowance in public size arithmetic -/
 

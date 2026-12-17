@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Exact live space of the fixed short-DLP bank reset and reload -/
 

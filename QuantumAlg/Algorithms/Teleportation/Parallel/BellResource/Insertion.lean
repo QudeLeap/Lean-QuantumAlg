@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.BellResource
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates
-import all QuantumAlg.Core.Base.State.Density.PureMarginal
 
 /-!
 # Complete input-reference slices under the local Bell promise

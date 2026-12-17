@@ -235,8 +235,8 @@ lemma paddingBit_shiftBit_ne (width : Nat) (index : Fin 2) (wire : Fin width.siz
 
 /-- Place precisely the declared source wires at a caller-specified contiguous physical base. -/
 def qubitLayout (width base : Nat) : QubitLayout (encoding width).width where
-  physical_idx wire := base + wire.val
-  physical_idx_injective := by
+  physicalIdx wire := base + wire.val
+  physicalIdxInjective := by
     intro left right same
     apply Fin.ext
     change base + left.val = base + right.val at same
@@ -248,11 +248,11 @@ def quantumLayout (width base : Nat) : QuantumLayout (encoding width).width :=
 
 /-- Every semantic lens uses its exact allocated physical identity under the declared placement. -/
 lemma qubitLayout_bit_identity (width base : Nat) (bit : EncodedBit (encoding width)) :
-    (qubitLayout width base).physical_idx bit.wire = base + bit.wire.val := rfl
+    (qubitLayout width base).physicalIdx bit.wire = base + bit.wire.val := rfl
 
 /-- The reused high bits occupy the original Work1 identities, with no additional wire. -/
 lemma qubitLayout_padding_identity (width base : Nat) (index : Fin 2) :
-    (qubitLayout width base).physical_idx (paddingBit width index).wire =
+    (qubitLayout width base).physicalIdx (paddingBit width index).wire =
       base + width + index.val := by
   rw [qubitLayout_bit_identity, paddingBit_wire]
   omega

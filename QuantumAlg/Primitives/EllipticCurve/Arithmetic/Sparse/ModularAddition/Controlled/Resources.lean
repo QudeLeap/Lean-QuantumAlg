@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Controlled.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.ModularAddition.Resources
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
-import all QuantumAlg.Components.Encoded.BitGates.Resources
 
 /-!
 # Exact clean-work controlled modular-addition events and schedule

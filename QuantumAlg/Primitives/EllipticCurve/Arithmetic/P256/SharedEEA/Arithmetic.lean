@@ -11,7 +11,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Para
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Address.Resources
 import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Remainder.Window.Resources
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Components
 import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Arithmetic.Toggle.Resources
 import all

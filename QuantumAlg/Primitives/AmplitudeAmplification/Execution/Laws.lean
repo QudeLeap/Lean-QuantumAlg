@@ -8,19 +8,12 @@ module
 
 import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
 import all QuantumAlg.Primitives.AmplitudeAmplification.Program.Laws
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
-import all QuantumAlg.Util.FinPow.BinaryBasis
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
-import all QuantumAlg.Core.Execution.Preparation.Empty
 import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.State.Preservation
 import all QuantumAlg.Core.Execution.MarginalLaws
 import all QuantumAlg.Core.Execution.Local.Marginals
 import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # The actual amplification output state

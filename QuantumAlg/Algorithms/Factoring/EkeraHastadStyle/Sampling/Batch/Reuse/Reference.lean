@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Layout.Separation
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Distribution.Weights
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Moments
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Frame
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # A fresh source and sixteen reused-bank rounds retain the full joint reference law

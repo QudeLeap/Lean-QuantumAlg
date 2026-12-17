@@ -19,9 +19,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Powers
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Resources
-import all QuantumAlg.Core.Base.Gate.Unitary.Adjoint
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Oracle.Model
 
 /-!
 # Oracle-free native language for product formulas

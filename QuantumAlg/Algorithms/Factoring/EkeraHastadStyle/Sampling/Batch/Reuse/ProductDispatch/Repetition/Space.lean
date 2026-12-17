@@ -9,12 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 
 /-! # Original live storage of one actual measured member and reset -/

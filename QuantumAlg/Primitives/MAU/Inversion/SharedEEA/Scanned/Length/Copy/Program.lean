@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Positive
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Layout
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 
 /-!
 # Actual complete finite length XOR selected by active and no borrow

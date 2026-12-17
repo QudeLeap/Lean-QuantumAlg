@@ -10,6 +10,7 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Reve
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Arithmetic
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 import all QuantumAlg.Util.Classical.Modular.BatchInverse
+import Mathlib.Algebra.Field.ZMod
 
 /-!
 # Exact actual decreasing batch-inverse pass

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Record
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
 
 /-!
 # Complete chronological CQ semantics of the actual five-phase Fold

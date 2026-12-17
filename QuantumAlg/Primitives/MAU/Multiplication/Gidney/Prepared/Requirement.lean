@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Prepared.Program
 import all QuantumAlg.Core.Execution.Prepared.Unitary
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!
 # Independent complete output target for internally prepared multiplication

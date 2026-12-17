@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control
 import all QuantumAlg.Components.Classical.Model.BitWord
 import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-!
 # Actual native transfer envelopes around a fixed hybrid arithmetic body

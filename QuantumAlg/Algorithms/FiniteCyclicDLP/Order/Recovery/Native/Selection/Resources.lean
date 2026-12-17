@@ -13,9 +13,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt.Resources
 import all QuantumAlg.Components.Classical.FirstAccepted.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Resources of checked recovery from a retained sample batch

@@ -7,10 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Gates
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Stage.Placement
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Carrier
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.ControlPushdown
-import all QuantumAlg.Components.Encoded.BitGates.Resources
 import all QuantumAlg.Core.Base.Accounting.Support
 
 /-!

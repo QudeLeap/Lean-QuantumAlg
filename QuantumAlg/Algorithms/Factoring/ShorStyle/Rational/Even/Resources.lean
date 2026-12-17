@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Even.Attempt
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Round.Resources
-import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-! # Every actual fixed even attempt respects the original linear native allowance -/

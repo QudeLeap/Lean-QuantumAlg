@@ -9,12 +9,8 @@ module
 public import QuantumAlg.Primitives.QFT.Semiclassical.Refined.Construction
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Construction
-import all QuantumAlg.Components.Gates.SemiclassicalFourier
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Independent gate and quantum-time bounds for the measured Fourier schedule

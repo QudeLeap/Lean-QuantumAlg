@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Trial
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-! # Independent path budgets for paid RSA member operand preparation -/
 

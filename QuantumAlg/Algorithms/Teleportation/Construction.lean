@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.Teleportation.Native.Words
 import all QuantumAlg.Algorithms.Teleportation.Native.Words
-import all QuantumAlg.Algorithms.Teleportation.Geometry
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Execution.Output
 
 /-!
 # Native measurement and feedback for one teleportation block

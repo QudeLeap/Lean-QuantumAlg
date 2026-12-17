@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Result
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Mathematics
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Probability
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Mathematics
 
 /-!
 # Original source success survives the native factor selection order
@@ -181,7 +179,7 @@ lemma sourceResults_successfulSamples {N : Nat}
   by_cases even : Even N
   · have nonempty : samples.toList ≠ [] := by
       intro empty
-      have length := samples.2
+      have length := samples.property
       change samples.toList.length = retryCount N budget at length
       rw [empty] at length
       have positive := retryCount_pos N budget

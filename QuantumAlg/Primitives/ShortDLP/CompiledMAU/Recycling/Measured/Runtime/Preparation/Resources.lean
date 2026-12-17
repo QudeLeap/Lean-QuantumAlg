@@ -14,35 +14,21 @@ import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix
 import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix.Embedding
 import all QuantumAlg.Core.Execution.Context.Embedding.Union
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Context.Permutation.References
-import all QuantumAlg.Core.Execution.Context.Relabeling.References
-import all QuantumAlg.Core.Execution.Context.Union.References
 import all QuantumAlg.Core.Execution.Instrument.WorkspacePrefix
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 import all QuantumAlg.Core.Execution.Measurement.Cells.Frame
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Trace.Bounds
 import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Core.Execution.Trace.Preparation
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Capacity.Execution
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Storage.Finite
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Execution
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Record
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Observation
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Seed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.EncodedPower
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Execution
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Program
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Execution
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Record
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Stage.Components
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Stage.Tail
 
 /-! # Actual runtime preparation resources -/
 

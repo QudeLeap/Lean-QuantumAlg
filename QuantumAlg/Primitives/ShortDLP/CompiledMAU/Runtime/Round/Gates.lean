@@ -11,11 +11,6 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
-import all QuantumAlg.Primitives.ShortDLP.Layout
-import all QuantumAlg.Primitives.ZReset.Bank
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Exponentiation.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Group.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Resources
 
 /-!
 # Separate native gate coordinates of the reusable short-DLP round

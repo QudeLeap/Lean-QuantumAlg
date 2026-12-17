@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Circuit
 public import QuantumAlg.Core.Execution.Interpret
 public import QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Components.Classical.Model.BitWord.Selection
-import all QuantumAlg.Components.Classical.Model.BitWord.Placement
 import all QuantumAlg.Core.Execution.Classical.Composition
 import all QuantumAlg.Core.Execution.Trace
 

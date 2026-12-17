@@ -11,11 +11,8 @@ public import QuantumAlg.Core.Execution.Classical.Step.Deterministic
 public import QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power
 import all QuantumAlg.Components.Classical.Oracle.FiniteGroup
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 import all QuantumAlg.Core.Execution.Classical.Composition.Control
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 import all QuantumAlg.Core.Execution.Classical.Step.Deterministic
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-!
 # Exact execution of the hidden finite-group power service

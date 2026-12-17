@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Joint.Input
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Reuse
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Completion
 
 /-!
 # Actual declared source tuples carry their complete original parameter

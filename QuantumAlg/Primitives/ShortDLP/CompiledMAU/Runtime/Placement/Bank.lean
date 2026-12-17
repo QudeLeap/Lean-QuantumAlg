@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Source
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-! # Fixed physical bank placement and native reload for short-DLP sampling -/
 

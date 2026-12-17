@@ -9,16 +9,8 @@ module
 public import QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Endpoint.Execution
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Program
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Placement
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Program
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Oracle
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Copy
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Resources
-import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Stage
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 
 /-! # Static size of arithmetic native exponentiation and its actual adjoint -/

@@ -8,12 +8,10 @@ module
 
 public import QuantumAlg.Components.Gates.ControlledPhase.Operator
 import all QuantumAlg.Components.Gates.ControlledPhase.Operator
-import all QuantumAlg.Components.BinaryLabelEncoding
 public import QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Signature
 public import QuantumAlg.Core.Base.Control.Operator
 import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Original controlled-phase targets in ordered binary coordinates

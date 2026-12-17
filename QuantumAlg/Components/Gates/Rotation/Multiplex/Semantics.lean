@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Gates.Rotation.Multiplex
 import all QuantumAlg.Components.Gates.Rotation.Operator
 import all QuantumAlg.Components.GateModel.Algorithm.Permutation
 import all QuantumAlg.Core.Base.Gate.Placement.Diagonal
-import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 
 /-!
 # Full coherent semantics of the native rotation selector

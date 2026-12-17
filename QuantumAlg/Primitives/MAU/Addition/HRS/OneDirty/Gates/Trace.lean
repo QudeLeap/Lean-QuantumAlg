@@ -21,7 +21,7 @@ lemma hrsOneDirtyGates_trace (width : Nat) (constant : Fin (2 ^ width)) :
     (oneDirtyGates width constant).map (event .empty) =
       (oneDirtyProgram width constant).eventTrace := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       by_cases base : width ≤ 1
       · rw [oneDirtyGates, dite_eq_left base, oneDirtyProgram, dite_eq_left base,
           oneDirtyBaseProgram, programList_eventTrace]

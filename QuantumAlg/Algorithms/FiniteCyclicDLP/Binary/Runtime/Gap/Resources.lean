@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-! # Exact native cost of the real placed gap Hadamards -/
 

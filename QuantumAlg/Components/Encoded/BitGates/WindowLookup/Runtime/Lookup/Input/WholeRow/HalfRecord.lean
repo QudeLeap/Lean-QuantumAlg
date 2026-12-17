@@ -9,11 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Selected
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Selector.Match
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Semantics
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary
-import Lean.Elab.Tactic.Omega
 
 /-! # The bare selector executes exactly the matrix selected by its original stored table -/
 

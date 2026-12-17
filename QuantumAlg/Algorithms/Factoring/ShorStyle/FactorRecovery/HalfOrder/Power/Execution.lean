@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power
 import all QuantumAlg.Components.Classical.Modular.NativePower.ScopeExecution
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Complete actual execution of the half-order modular-power scope

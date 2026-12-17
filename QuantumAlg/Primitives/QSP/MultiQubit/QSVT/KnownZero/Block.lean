@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Certificate
-import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 
 /-!
 # Actual Hadamard boundaries of the known-projector word

@@ -9,18 +9,8 @@ module
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.PreparationSize
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Run
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Scan
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
-import all QuantumAlg.Components.Classical.Model.BitWord.Random
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Components.Classical.ConstantWord.Size
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored syntax of the actual sixteen-proposal retained sampler -/
 

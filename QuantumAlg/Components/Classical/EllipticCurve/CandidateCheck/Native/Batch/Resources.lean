@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Attempt.Resources
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
 
 /-!
 # Actual repeated recovery resources

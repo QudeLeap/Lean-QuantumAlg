@@ -11,9 +11,6 @@ public import QuantumAlg.Core.Algorithm.ClassicalOp
 public import QuantumAlg.Core.Base.Classical.Value
 public import QuantumAlg.Core.Execution.Store
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
 
 /-!
 # Exact original three-copy exposure updates

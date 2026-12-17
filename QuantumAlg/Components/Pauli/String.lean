@@ -12,8 +12,6 @@ public import QuantumAlg.Core.Base.Hamiltonian
 public import QuantumAlg.Util.FinPow
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
 import Mathlib.Algebra.Ring.Parity
 
 /-!

@@ -53,15 +53,7 @@ lemma eval_exp_eq_exp_mul_lEval (L : ℕ) (F : ℂ[X]) (x : ℝ) :
 centered Laurent evaluation. -/
 lemma eval_exp_eq_zero_iff_lEval_eq_zero (L : ℕ) (F : ℂ[X]) (x : ℝ) :
     F.eval (Complex.exp ((x : ℂ) * Complex.I)) = 0 ↔ lEval L F x = 0 := by
-  rw [eval_exp_eq_exp_mul_lEval]
-  constructor
-  · intro hzero
-    rw [mul_eq_zero] at hzero
-    rcases hzero with hexp | hl
-    · exact False.elim ((Complex.exp_ne_zero _) hexp)
-    · exact hl
-  · intro hl
-    rw [hl, mul_zero]
+  rw [eval_exp_eq_exp_mul_lEval L, mul_eq_zero_iff_left (Complex.exp_ne_zero _)]
 
 /-- A complex number with squared norm `1` has a real unit-circle phase. -/
 lemma exists_phase_of_normSq_eq_one {z : ℂ} (hz : Complex.normSq z = 1) :
@@ -125,7 +117,7 @@ lemma lEval_zero_C (c : ℂ) (x : ℝ) : lEval 0 (C c) x = c := by
 `e^{-i(2L)x/2}(e^{ix})^L = 1`. -/
 lemma lEval_two_mul_X_pow (L : ℕ) (x : ℝ) :
     lEval (2 * L) (X ^ L : ℂ[X]) x = 1 := by
-  rw [lEval, Polynomial.eval_pow, Polynomial.eval_X, ← Complex.exp_nat_mul,
+  rw [lEval, Polynomial.eval_pow, Polynomial.eval_X, ← Complex.exp_natCast_mul,
     ← Complex.exp_add]
   have harg :
       -(↑(↑(2 * L) * x / 2) * Complex.I) +
@@ -144,7 +136,7 @@ lemma conj_lEval {L : ℕ} {F : ℂ[X]} (hF : F.natDegree ≤ L) (x : ℝ) :
       = starRingEnd ℂ (F.eval (Complex.exp ((x : ℂ) * Complex.I))) := by
     rw [← conj_exp_I, conjP, Polynomial.eval_map, Polynomial.eval₂_hom]
   rw [lEval, map_mul, conj_exp_neg_I, ← h1, lEval, eval_reflect hFc hw,
-    ← Complex.exp_neg, ← Complex.exp_nat_mul, ← mul_assoc, ← Complex.exp_add]
+    ← Complex.exp_neg, ← Complex.exp_natCast_mul, ← mul_assoc, ← Complex.exp_add]
   congr 2
   push_cast
   ring

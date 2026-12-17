@@ -7,11 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.PreparedFrame
-import all QuantumAlg.Core.Execution.Owned.Qubits
-import all QuantumAlg.Core.Execution.Preparation.Loaded
 import all QuantumAlg.Core.Execution.Prepared.BasisSupport
-import all QuantumAlg.Core.Execution.State.Preservation
-import all QuantumAlg.Core.Execution.Reference.Unitary
 
 /-!
 # Actual supplied input, retained arithmetic payload, and one fixed preparation
@@ -62,8 +58,8 @@ private lemma physicalIndex_injective (width payloadWidth : Nat) :
 
 /-- Exactly the original input and complete live payload, with no supplied EEA workspace. -/
 def inputQubitLayout (width payloadWidth : Nat) : QubitLayout (width + payloadWidth) where
-  physical_idx index := physicalIndex width index.val
-  physical_idx_injective := physicalIndex_injective width payloadWidth
+  physicalIdx index := physicalIndex width index.val
+  physicalIdxInjective := physicalIndex_injective width payloadWidth
 
 /-- Each supplied input and payload system is explicitly dimension two. -/
 def inputLayout (width payloadWidth : Nat) : QuantumLayout (width + payloadWidth) :=

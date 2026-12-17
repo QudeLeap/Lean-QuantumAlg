@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Phase
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Controlled
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete stored-mask feedback with caller-supplied scratch

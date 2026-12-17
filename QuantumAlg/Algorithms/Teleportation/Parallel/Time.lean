@@ -9,15 +9,10 @@ module
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Native.Words
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Budget
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Quantum computation time of the actual teleportation path

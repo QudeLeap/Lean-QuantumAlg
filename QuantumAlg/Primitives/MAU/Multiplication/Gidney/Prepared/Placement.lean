@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Prepared.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Program
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-!
 # Place the unit multiplier on its complete prepared context
@@ -50,12 +49,12 @@ private lemma toQuantum_append_wires {leftCount rightCount : Nat}
     QuantumSignature.place, QuantumSignature.qubits]
   have appendWire :
       (fun index : Fin (leftCount + rightCount) =>
-        (⟨Fin.append left.physical_idx right.physical_idx index, 2⟩ : QuantumWire)) =
+        (⟨Fin.append left.physicalIdx right.physicalIdx index, 2⟩ : QuantumWire)) =
         Fin.append
           (fun index : Fin leftCount =>
-            (⟨left.physical_idx index, 2⟩ : QuantumWire))
+            (⟨left.physicalIdx index, 2⟩ : QuantumWire))
           (fun index : Fin rightCount =>
-            (⟨right.physical_idx index, 2⟩ : QuantumWire)) := by
+            (⟨right.physicalIdx index, 2⟩ : QuantumWire)) := by
     funext index
     refine Fin.addCases (fun leftIndex => ?_) (fun rightIndex => ?_) index
     · simp

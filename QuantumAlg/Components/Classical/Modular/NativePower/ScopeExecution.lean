@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.BodyExecution
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Complete execution through the actual modular-power scopes

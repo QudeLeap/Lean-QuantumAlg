@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Layout
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Split
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
-import Mathlib.Tactic.Ring
 
 /-!
 # Return the HRS recursive split to the original word interface

@@ -7,13 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Program
-import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Feedback
-import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
-import all QuantumAlg.Components.QuditShift.Qubit
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 import all QuantumAlg.Core.Execution.Circuit.Weighted
-import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-!
 # Actual retained-feedback and reset resources of a Fourier window

@@ -5444,7 +5444,7 @@ lemma detectorCounterIncrement_carryStage_get_workCarry_natAddCarry
           x.2.1.val x.1.1.counter.val (j.val + 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro j hjm
         have hrec :=
           PlainAdder.Schedule.CarryWorkLayout.carryStageIndexStep_get_workCarry_recurrence

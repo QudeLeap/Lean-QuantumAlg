@@ -13,11 +13,7 @@ public import QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 public import QuantumAlg.Core.Base.Gate.Placement.Permutation
 import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Util.FinPow.BinaryBasis
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Exact SWAP from three actual native CNOT applications

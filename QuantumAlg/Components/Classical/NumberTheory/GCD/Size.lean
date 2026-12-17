@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Construction
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Both stored arms of the native total GCD schedule -/

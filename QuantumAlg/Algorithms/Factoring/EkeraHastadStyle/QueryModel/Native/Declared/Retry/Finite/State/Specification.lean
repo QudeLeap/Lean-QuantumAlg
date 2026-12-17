@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Context
-import all QuantumAlg.Core.Execution.Basis.Reference
 import all QuantumAlg.Core.Execution.State.Requirement
 
 /-!

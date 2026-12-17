@@ -66,7 +66,7 @@ public lemma applyNormalized_encoded_ket_of_binaryMatrix_eq {width : Nat}
       Matrix.reindex_apply, Matrix.submatrix_apply,
       NormalizedVector.ket_apply, QubitLayout.basisEquiv,
       Equiv.eq_symm_apply]
-  all_goals rfl
+  rfl
 
 public lemma binaryMatrix_apply_ket_eq_of_applyNormalized_encoded_ket
     {width : Nat}
@@ -102,7 +102,7 @@ public lemma binaryMatrix_apply_ket_eq_of_applyNormalized_encoded_ket
     simp [UnitaryCircuit.binaryMatrix, UnitaryOperator.coe_reindex,
       Matrix.reindex_apply, Matrix.submatrix_apply,
       NormalizedVector.ket_apply, QubitLayout.basisEquiv]
-  all_goals rfl
+  rfl
 
 /-- Transport only the semantic labels of an actual-circuit realization. -/
 lemma relabel {Data Other : Type} {encoding : BinaryLabelEncoding Data}

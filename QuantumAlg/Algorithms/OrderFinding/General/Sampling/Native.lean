@@ -18,7 +18,6 @@ import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Space
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Depth
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Restoration
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Native source sample with the actual borrowed canonical base

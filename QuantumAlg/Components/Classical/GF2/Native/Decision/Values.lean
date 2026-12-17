@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Decision.Semantics
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Values of the actual stored GF(2) decisions

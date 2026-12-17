@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Physical
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.ResultCell.Encoding
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Word
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-! # Original Bell-pair placement for the two paid layers and the fixed decoder -/
 

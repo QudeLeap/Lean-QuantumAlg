@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.QPE.Analysis
+import all QuantumAlg.Primitives.QPE.Analysis
 
 /-!
 # Full-grid strict phase-window tail

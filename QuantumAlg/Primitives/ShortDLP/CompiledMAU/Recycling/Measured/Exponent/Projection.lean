@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Exponent.Record
 import all QuantumAlg.Primitives.QFT.Semiclassical.Mathematics
-import Mathlib.Logic.Equiv.Prod
 
 /-!
 # Exact reindexing of actual exponent records into arithmetic and retained bits

@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.OpenR
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Control
 import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Components.Gates.OpenControl.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 
 /-! # The fixed native word for a chosen original binary gap
 

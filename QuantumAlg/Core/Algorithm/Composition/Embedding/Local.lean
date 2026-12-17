@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Core.Algorithm.Composition.Embedding.Observation
 import all QuantumAlg.Core.Algorithm.Composition.Embedding.Distribution
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Marginal
-import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
-import all QuantumAlg.Core.Execution.State.Marginal.Reference
 
 /-!
 # Embedded child observations with the original external reference

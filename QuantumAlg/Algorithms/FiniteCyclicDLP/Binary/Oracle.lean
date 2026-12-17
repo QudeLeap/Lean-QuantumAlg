@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Encoding
 public import QuantumAlg.Core.Base.Layout.Quantum.Relabeling
 public import Mathlib.GroupTheory.Perm.ViaEmbedding
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
-import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
-import all QuantumAlg.Core.Base.UnitaryCircuit
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 
 /-!
 # A real qubit oracle for the finite cyclic group action

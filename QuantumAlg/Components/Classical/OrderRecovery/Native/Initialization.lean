@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Layout
 import all QuantumAlg.Components.Classical.TerminalDecode.FoldSemantics
-import all QuantumAlg.Components.Classical.ConstantWord.Semantics
 
 /-!
 # Actual initialization of the finite recovery cursor

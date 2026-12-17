@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Batch.Reuse.Reference
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Reference
-import all QuantumAlg.Core.Execution.Reference.Probability
 
 /-!
 # The actual next recovery has the original factor kernel jointly with earlier observations

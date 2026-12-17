@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Execution.Instrument.Exists
 import all QuantumAlg.Core.Execution.Instrument.Exists
 public import QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Composition.Identity
-import all QuantumAlg.Core.Execution.Classical.Workspace
 public import QuantumAlg.Core.Execution.Instrument.Reference.Support
 import all QuantumAlg.Core.Execution.Instrument.Reference.Support
 

@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Classical.Branch
 import all QuantumAlg.Core.Execution.Reference.Preservation
-import all QuantumAlg.Core.Execution.State
 import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-! # Complete input-store fibers used by measured short-DLP selection -/

@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Core.Base.Accounting.Space
 public import QuantumAlg.Algorithms.SuperdenseCoding.Geometry
 import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-! # Resident input, result cells and supplied Bell systems -/
 

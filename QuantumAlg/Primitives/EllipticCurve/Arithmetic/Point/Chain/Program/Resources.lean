@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program
-import Lean.Elab.Tactic.Omega
 
 /-! # Same-path accounting for the original point arithmetic chronology -/
 

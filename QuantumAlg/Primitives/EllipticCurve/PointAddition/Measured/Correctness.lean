@@ -12,10 +12,7 @@ import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Domain
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Correctness
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Field.Correctness
-import all QuantumAlg.Util.Nat.FixedWidth.Modular.Word.Equiv
-import all QuantumAlg.Core.Execution.Context.Embedding.Sequence
 import Mathlib.Data.Nat.Size
-import Mathlib.Data.Nat.Log
 
 /-!
 # Complete affine domain of the measured point-addition body

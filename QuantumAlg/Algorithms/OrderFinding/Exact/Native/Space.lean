@@ -13,7 +13,6 @@ public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Execution
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Space
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Space
-import all QuantumAlg.Components.Classical.TerminalDecode.Retained
 import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!

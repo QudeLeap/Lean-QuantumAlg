@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Record
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Selector.Values
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Record
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
 import all QuantumAlg.Core.Execution.Composition.Identity
 
 /-! # One actual paid slot including classical selectors, path, and quantum action -/

@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Resources
 import all QuantumAlg.Primitives.ZReset.Reference
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Sequential reset of an existing physical register

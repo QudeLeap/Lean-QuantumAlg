@@ -10,9 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Primitives.QSP.SingleQubit.Chebyshev.Basic
 import all QuantumAlg.Primitives.QSP.SingleQubit.Fourier
 import all QuantumAlg.Util.Polynomial.ChebyshevFourier
-import all QuantumAlg.Components.Gates
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 
 /-!
 # Chebyshev-Fourier QSP bridge

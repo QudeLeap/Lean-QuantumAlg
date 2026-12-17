@@ -7,12 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Frame
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Store
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
-import all QuantumAlg.Components.Classical.Model.BitWord.Random.Indexed
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # The original native RSA source values and Store update
@@ -33,7 +27,7 @@ def sourceStoredSample {ctx : RuntimeCtx .quantum} {N : Nat}
     Fin (2 ^ residueSamplingBits N) :=
   BitWord.Random.sampleEquiv (residueSamplingBits N) (stored.read sample)
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (N : Nat) {ctx : RuntimeCtx .quantum}
   (sample : CWriteRef ctx (.bits (residueSamplingBits N)))
   (parameter : CWriteRef ctx (ParameterShape N))

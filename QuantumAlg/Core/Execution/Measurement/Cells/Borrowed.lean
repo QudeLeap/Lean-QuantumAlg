@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs
 import all QuantumAlg.Core.Execution.Classical.Retained.Read
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Original borrowed values beneath retained measurement cells

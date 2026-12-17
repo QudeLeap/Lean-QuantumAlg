@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Resources
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-!
 # Complete size, duration and workspace bounds for stored-modulus addition

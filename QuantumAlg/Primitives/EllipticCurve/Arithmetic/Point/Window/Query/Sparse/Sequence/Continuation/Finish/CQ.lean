@@ -10,10 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Blocks
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Execution.Native
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
-import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Util.Logic.Ite
 
 /-!
 # Both actual final paid queries and the original native reverse seed

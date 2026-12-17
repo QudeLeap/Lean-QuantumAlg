@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Parallel
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Coverage
-import all QuantumAlg.Core.Execution.Circuit.LayoutView
 
 /-! # The complete fixed correction on the actual measurement and spectator cells -/
 

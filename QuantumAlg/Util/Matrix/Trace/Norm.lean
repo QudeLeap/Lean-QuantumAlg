@@ -115,7 +115,7 @@ lemma traceNorm_smul [Fintype m] [Fintype n] [DecidableEq n]
   have h :
       (c • A)ᴴ * (c • A) = (‖c‖ ^ 2 : R) • (Aᴴ * A) := by
     ext i j
-    simp only [conjTranspose_apply, smul_apply, smul_eq_mul, Matrix.mul_apply]
+    simp only [conjTranspose_apply, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply]
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro x _
@@ -223,7 +223,7 @@ lemma traceNorm_isometry_conj [Fintype m] [Fintype n] [DecidableEq m] [Decidable
 lemma traceNorm_unitary_conj [Fintype n] [DecidableEq n]
     {A : Matrix n n R} {U : Matrix.unitaryGroup n R} :
     traceNorm (U.val * A * U.valᴴ) = traceNorm A := by
-  have hU : Isometry U.val := isometry_of_mem_unitaryGroup U.2
+  have hU : Isometry U.val := isometry_of_mem_unitaryGroup U.property
   exact traceNorm_isometry_conj hU hU
 
 /-- For Hermitian matrices, the trace norm is the sum of absolute eigenvalues. -/
@@ -320,7 +320,7 @@ lemma PosSemidef.re_trace_unitary_mul_le_trace [Fintype n] [DecidableEq n]
       apply Finset.sum_le_sum
       intro i _
       have hentry_norm : ‖(W : Matrix n n R) i i‖ ≤ 1 :=
-        entry_norm_bound_of_unitary W.2 i i
+        entry_norm_bound_of_unitary W.property i i
       have hentry_re : RCLike.re ((W : Matrix n n R) i i) ≤ 1 :=
         (RCLike.re_le_norm ((W : Matrix n n R) i i)).trans hentry_norm
       have heig_nonneg : 0 ≤ hP.1.eigenvalues i := hP.eigenvalues_nonneg i
@@ -658,9 +658,9 @@ lemma cfc_sqrt_conjTranspose_mul_self_eq_polarUnitary_conjTranspose_mul
   calc
     CFC.sqrt (Aᴴ * A) =
         1 * CFC.sqrt (Aᴴ * A) := by rw [one_mul]
-    _ = star (polarUnitary A).1 * (polarUnitary A).1 * CFC.sqrt (Aᴴ * A) := by
+    _ = star (polarUnitary A).val * (polarUnitary A).val * CFC.sqrt (Aᴴ * A) := by
       rw [Matrix.UnitaryGroup.star_mul_self (polarUnitary A)]
-    _ = star (polarUnitary A).1 *
+    _ = star (polarUnitary A).val *
         ((polarUnitary A : Matrix n n R) * CFC.sqrt (Aᴴ * A)) := by
       rw [mul_assoc]
     _ = (polarUnitary A : Matrix n n R)ᴴ * A := by
@@ -692,7 +692,7 @@ lemma re_trace_unitary_conjTranspose_mul_le_traceNorm [Fintype n] [DecidableEq n
     exact Matrix.UnitaryGroup.star_mul_self U
   let W : Matrix.unitaryGroup n R :=
     ⟨(U : Matrix n n R)ᴴ * (polarUnitary A : Matrix n n R),
-      (Matrix.unitaryGroup n R).mul_mem hU_conj_mem (polarUnitary A).2⟩
+      (Matrix.unitaryGroup n R).mul_mem hU_conj_mem (polarUnitary A).property⟩
   have hP_pos : P.PosSemidef :=
     Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg (Aᴴ * A))
   have htrace :

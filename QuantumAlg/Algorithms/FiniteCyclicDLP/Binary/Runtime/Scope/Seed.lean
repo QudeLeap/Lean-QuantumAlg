@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Input
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Samples
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Initial
-import all QuantumAlg.Core.Execution.Preparation.Seed
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 
 /-! # The real borrowed-input prefix initializes the full native bank to zero -/
 

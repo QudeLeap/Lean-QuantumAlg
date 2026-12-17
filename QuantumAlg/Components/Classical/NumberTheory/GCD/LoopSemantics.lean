@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.GuardedRemainder
 import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-!
 # Actual Euclidean iteration and its total mathematical recurrence

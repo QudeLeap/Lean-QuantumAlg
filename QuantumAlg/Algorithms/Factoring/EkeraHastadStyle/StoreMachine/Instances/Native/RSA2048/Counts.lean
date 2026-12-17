@@ -8,6 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Parameters
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Counts
+import Mathlib.Tactic.NormNum.NatLog
 
 /-!
 # Independent native count ceilings for seven RSA-2048 batches

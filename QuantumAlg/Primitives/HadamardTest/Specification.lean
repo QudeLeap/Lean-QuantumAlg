@@ -9,11 +9,6 @@ module
 public import QuantumAlg.Primitives.HadamardTest.Execution
 public import QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Primitives.HadamardTest.Basic
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Base.Marginal
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Independent Hadamard-test problem

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Program
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Probability
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Selected.Law
 public import QuantumAlg.Util.PMF.Uniform
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Setup.Probability
@@ -17,11 +16,8 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Next.Probability
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Next.Caller
-import all QuantumAlg.Core.Execution.Reference.Probability
-import all QuantumAlg.Util.PMF.FiniteWeights
 import all QuantumAlg.Util.PMF.VectorMass
 import Mathlib.Basic.ENNReal.Inv
-import Mathlib.Probability.Distributions.Uniform
 
 /-!
 # Joint physical source read for the declared EH batches

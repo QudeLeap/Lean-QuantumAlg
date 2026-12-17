@@ -10,9 +10,6 @@ public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Failure
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Admission
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Correctness
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Support
-import all QuantumAlg.Core.Execution.Input.Successor.Distribution
 import all QuantumAlg.Core.Execution.Input.Successor.Sequence
 
 /-!

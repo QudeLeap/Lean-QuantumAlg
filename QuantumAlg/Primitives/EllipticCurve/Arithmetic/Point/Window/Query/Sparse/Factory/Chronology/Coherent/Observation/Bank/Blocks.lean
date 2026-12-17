@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Observation.DeterministicHead
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Finish.ScopeBlocks
-import all QuantumAlg.Util.Logic.Ite
 
 /-! # Complete measured Point branches retain the exact entrance and both lexical releases -/
 

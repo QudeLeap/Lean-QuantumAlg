@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Signed.Runtime
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Resources.Events
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Resources
 import all QuantumAlg.Core.Execution.Circuit.Weighted
 
 /-!

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Validity
-import all QuantumAlg.Core.Execution.Circuit.History
 
 /-!
 # Original selected-value invariants along actual sampling prefixes

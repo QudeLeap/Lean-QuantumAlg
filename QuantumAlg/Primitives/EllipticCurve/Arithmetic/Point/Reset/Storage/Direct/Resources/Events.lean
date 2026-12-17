@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Owned
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Resources
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Envelope
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout.Counts
 
 /-! # Native labels of the actual complete direct-readout word -/

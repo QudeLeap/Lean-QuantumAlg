@@ -10,8 +10,6 @@ public import QuantumAlg.Components.GateModel.SemiclassicalFourier
 public import QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Components.GateModel.SemiclassicalFourier
 import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Physical placement of measured Fourier gates

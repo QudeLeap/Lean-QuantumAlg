@@ -38,8 +38,8 @@ abbrev Input (E : PrimeFieldShortWeierstrass p) (Q : AffinePoint E) :=
 /-- Controlled ECADD inputs expose the same generic predicate as ECADD. -/
 lemma input_controlledDomain {E : PrimeFieldShortWeierstrass p} {Q : AffinePoint E}
     (P : Input E Q) :
-    ControlledAddDomain P.1 Q :=
-  P.2
+    ControlledAddDomain P.val Q :=
+  P.property
 
 /-- Data registers for controlled generic affine point addition. -/
 structure Data (E : PrimeFieldShortWeierstrass p) (Q : AffinePoint E) where
@@ -101,7 +101,7 @@ lemma encodedInput_ext {E : PrimeFieldShortWeierstrass p}
     {Q : AffinePoint E} {n : ℕ}
     (encoding : PointEncoding E n) {x y : Data E Q}
     (h : x.encodedInput encoding = y.encodedInput encoding) :
-    x.input.1.x = y.input.1.x ∧ x.input.1.y = y.input.1.y :=
+    x.input.val.x = y.input.val.x ∧ x.input.val.y = y.input.val.y :=
   GenericPointAddition.encodeInput_ext encoding h
 
 /-! #### Controlled ECADD stage support -/
@@ -226,8 +226,8 @@ lemma run_true {E : PrimeFieldShortWeierstrass p} [Fact p.Prime]
     run P true targetX targetY =
       { input := P
         control := true
-        targetX := targetX + genericAddX E P.1 Q
-        targetY := targetY + genericAddY E P.1 Q
+        targetX := targetX + genericAddX E P.val Q
+        targetY := targetY + genericAddY E P.val Q
         branchActive := false
         flag := false } :=
   by
@@ -255,8 +255,8 @@ lemma run_toData_eq_endpoint {E : PrimeFieldShortWeierstrass p}
     (run P control targetX targetY).toData =
       ({ input := P
          control := control
-         targetX := if control then targetX + genericAddX E P.1 Q else targetX
-         targetY := if control then targetY + genericAddY E P.1 Q else targetY
+         targetX := if control then targetX + genericAddX E P.val Q else targetX
+         targetY := if control then targetY + genericAddY E P.val Q else targetY
          flag := false } : Data E Q) := by
   cases control <;>
     simp [run, step, initial, inspectControl, runGenericOrSkip, cleanup, toData]
@@ -269,9 +269,9 @@ def addIntoTarget {E : PrimeFieldShortWeierstrass p} [Fact p.Prime] {Q : AffineP
   input := x.input
   control := x.control
   targetX :=
-    if x.control then x.targetX + genericAddX E x.input.1 Q else x.targetX
+    if x.control then x.targetX + genericAddX E x.input.val Q else x.targetX
   targetY :=
-    if x.control then x.targetY + genericAddY E x.input.1 Q else x.targetY
+    if x.control then x.targetY + genericAddY E x.input.val Q else x.targetY
   flag := x.flag
 
 /-- The controlled ECADD stage pipeline agrees with the endpoint data update. -/
@@ -294,9 +294,9 @@ def subFromTarget {E : PrimeFieldShortWeierstrass p} [Fact p.Prime] {Q : AffineP
   input := x.input
   control := x.control
   targetX :=
-    if x.control then x.targetX - genericAddX E x.input.1 Q else x.targetX
+    if x.control then x.targetX - genericAddX E x.input.val Q else x.targetX
   targetY :=
-    if x.control then x.targetY - genericAddY E x.input.1 Q else x.targetY
+    if x.control then x.targetY - genericAddY E x.input.val Q else x.targetY
   flag := x.flag
 
 /-- Controlled generic point addition as a reversible coordinate-target map. -/

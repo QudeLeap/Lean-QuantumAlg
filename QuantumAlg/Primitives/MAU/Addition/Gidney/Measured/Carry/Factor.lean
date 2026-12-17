@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Support
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Semantics
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Layout
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Values
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Carry.Step
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Arithmetic
 
 /-!
 # Full native carry action factored into its lower word and original high carry xor

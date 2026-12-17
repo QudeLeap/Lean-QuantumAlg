@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.InitializationSemantics
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.LoopSemantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Exact result of the initialized Euclidean instruction schedule

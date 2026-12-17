@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.Offset.Sampler.Native.Values
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Store
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Each actual sample writes the original caller's offset word

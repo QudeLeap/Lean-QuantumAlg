@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Support
 import all QuantumAlg.Components.Classical.CounterDispatch.Selected.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Full paid scope execution through its selected unitary child

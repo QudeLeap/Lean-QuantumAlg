@@ -1397,26 +1397,13 @@ lemma activeBranchBody_coefficientAdder_cleanEndpoint
       (scratchBBit tail.succ counterWidth).get x = false := by
     simpa only [scratchBBit_get] using hscratchB
   have hrouted : routed.shared.coefficientAdder = cleanCoeffAdderWork tail.succ := by
-    cases hu : x.core.u.val.testBit (0 : Nat) with
+    cases hpair :
+        (((uValueWord tail.succ counterWidth).bit (0 : Fin tail.succ)).get x &&
+          ((vValueWord tail.succ counterWidth).bit (0 : Fin tail.succ)).get x) with
     | false =>
-        have huLow :
-            (uLowBit tail.succ counterWidth
-              (0 : Fin tail.succ)).get x = false := by
-          simpa [uLowBit] using hu
-        have hpair :
-            (((uValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x &&
-              ((vValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x) = false := by
-          rw [show ((uValueWord tail.succ counterWidth).bit
-            (0 : Fin tail.succ)).get x = false by
-              simpa only [uLowBit] using huLow]
-          simp
         have hroute : routed = selectedBranchCodeThenHistoryThenShiftStep
-            tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-              historyIndex x := by
-          dsimp [routed]
-          exact activeBranchRoutedStep_eq_selected_even_route_of_pair_false
+            tail.succ counterWidth (0 : Fin tail.succ) tempIndex historyIndex x :=
+          activeBranchRoutedStep_eq_selected_even_route_of_pair_false
             tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
             historyIndex x hactiveBit hpath hcontrol hcompareBit hscratchABit
             hscratchBBit hpair
@@ -1426,93 +1413,39 @@ lemma activeBranchBody_coefficientAdder_cleanEndpoint
             tail.succ counterWidth (0 : Fin tail.succ) tempIndex historyIndex x
             hscratchABit hscratchBBit hcarry hwork
     | true =>
-        cases hv : x.core.v.val.testBit (0 : Nat) with
-        | false =>
-            have hvLow :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = false := by
-              simpa [vLowBit] using hv
-            have hpair :
-                (((uValueWord tail.succ counterWidth).bit
-                    (0 : Fin tail.succ)).get x &&
-                  ((vValueWord tail.succ counterWidth).bit
-                    (0 : Fin tail.succ)).get x) = false := by
-              rw [show ((vValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x = false by
-                  simpa only [vLowBit] using hvLow]
-              simp
-            have hroute : routed = selectedBranchCodeThenHistoryThenShiftStep
-                tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                  historyIndex x := by
-              dsimp [routed]
-              exact activeBranchRoutedStep_eq_selected_even_route_of_pair_false
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
-                historyIndex x hactiveBit hpath hcontrol hcompareBit
-                hscratchABit hscratchBBit hpair
-            rw [hroute]
-            exact
-              selectedBranchCodeThenHistoryThenShiftStep_coefficientAdder_cleanEndpoint
-                tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                historyIndex x hscratchABit hscratchBBit hcarry hwork
-        | true =>
-            let selected := activeOddUGreaterSelectorStep tail.succ counterWidth
-              (0 : Fin tail.succ) finalBit x
-            have huLow :
-                (uLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = true := by
-              simpa [uLowBit] using hu
-            have hvLow :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = true := by
-              simpa [vLowBit] using hv
-            have endpoint := activeOddUGreaterSelectorStep_cleanEndpoint
-              tail.succ counterWidth (0 : Fin tail.succ) finalBit x hpath
-              hcontrol hcompareBit hscratchABit hscratchBBit hcarry hwork hfinal
-            have hcoreEq : selected.core =
-                { x.core with compare := selected.core.compare } := by
-              dsimp [selected]
-              exact activeOddUGreaterSelectorStep_core_eq_setCompare
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit x hcontrol
-            have huSelected :
-                (uLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get selected = true := by
-              have hselectedUOdd :
-                  selected.core.u.val.testBit (0 : Nat) = true := by
-                rw [hcoreEq]
-                exact hu
-              simpa [uLowBit] using hselectedUOdd
-            have hvSelected :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get selected = true := by
-              have hselectedVOdd :
-                  selected.core.v.val.testBit (0 : Nat) = true := by
-                rw [hcoreEq]
-                exact hv
-              simpa [vLowBit] using hselectedVOdd
-            have hselectedPath :
-                (pathBit tail.succ counterWidth).get selected = true := by
-              dsimp [selected]
-              have huValue : ((uValueWord tail.succ counterWidth).bit
-                  (0 : Fin tail.succ)).get x = true := by
-                simpa only [uLowBit] using huLow
-              have hvValue : ((vValueWord tail.succ counterWidth).bit
-                  (0 : Fin tail.succ)).get x = true := by
-                simpa only [vLowBit] using hvLow
-              rw [endpoint.path, hactiveBit, huValue, hvValue]
-              rfl
-            have hroute : routed = selectedOddDataThenBranchHistoryShiftStep
-                tail.succ counterWidth historyIndex selected := by
-              dsimp [routed, selected]
-              exact activeBranchRoutedStep_eq_selected_odd_route
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
-                historyIndex x huSelected hvSelected hselectedPath
-                endpoint.control endpoint.scratchA endpoint.scratchB
-                (endpoint.carryWork tempIndex)
-            rw [hroute]
-            exact
-              selectedOddDataThenBranchHistoryShiftStep_coefficientAdder_cleanEndpoint
-                tail.succ counterWidth historyIndex selected endpoint.scratchA
-                endpoint.scratchB endpoint.carryIn endpoint.carryWork
+        obtain ⟨huWord, hvWord⟩ := Bool.and_eq_true_iff.mp hpair
+        let selected := activeOddUGreaterSelectorStep tail.succ counterWidth
+          (0 : Fin tail.succ) finalBit x
+        have endpoint := activeOddUGreaterSelectorStep_cleanEndpoint
+          tail.succ counterWidth (0 : Fin tail.succ) finalBit x hpath
+          hcontrol hcompareBit hscratchABit hscratchBBit hcarry hwork hfinal
+        have hcoreEq : selected.core = { x.core with compare := selected.core.compare } :=
+          activeOddUGreaterSelectorStep_core_eq_setCompare
+            tail.succ counterWidth (0 : Fin tail.succ) finalBit x hcontrol
+        have huSelected : (uLowBit tail.succ counterWidth 0).get selected = true := by
+          unfold uLowBit
+          rw [uValueWord_get, hcoreEq]
+          exact (uValueWord_get tail.succ counterWidth 0 x).symm.trans huWord
+        have hvSelected : (vLowBit tail.succ counterWidth 0).get selected = true := by
+          unfold vLowBit
+          rw [vValueWord_get, hcoreEq]
+          exact (vValueWord_get tail.succ counterWidth 0 x).symm.trans hvWord
+        have hselectedPath : (pathBit tail.succ counterWidth).get selected = true := by
+          unfold selected
+          rw [endpoint.path, hactiveBit, huWord, hvWord]
+          rfl
+        have hroute : routed = selectedOddDataThenBranchHistoryShiftStep
+            tail.succ counterWidth historyIndex selected :=
+          activeBranchRoutedStep_eq_selected_odd_route
+            tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
+            historyIndex x huSelected hvSelected hselectedPath
+            endpoint.control endpoint.scratchA endpoint.scratchB
+            (endpoint.carryWork tempIndex)
+        rw [hroute]
+        exact
+          selectedOddDataThenBranchHistoryShiftStep_coefficientAdder_cleanEndpoint
+            tail.succ counterWidth historyIndex selected endpoint.scratchA
+            endpoint.scratchB endpoint.carryIn endpoint.carryWork
   change
     (activeBranchBodyStep tail.succ counterWidth
       (0 : Fin tail.succ) finalBit tempIndex historyIndex x).shared.coefficientAdder =
@@ -1656,26 +1589,13 @@ lemma activeBranchBodyStep_get_of_stable
     intro bit
     simpa only [sCoeffValueWord] using hs bit
   have hrouted : observed.get routed = observed.get x := by
-    cases huValue : x.core.u.val.testBit (0 : Nat) with
+    cases hpair :
+        (((uValueWord tail.succ counterWidth).bit (0 : Fin tail.succ)).get x &&
+          ((vValueWord tail.succ counterWidth).bit (0 : Fin tail.succ)).get x) with
     | false =>
-        have huLow :
-            (uLowBit tail.succ counterWidth
-              (0 : Fin tail.succ)).get x = false := by
-          simpa [uLowBit] using huValue
-        have hpair :
-            (((uValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x &&
-              ((vValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x) = false := by
-          rw [show ((uValueWord tail.succ counterWidth).bit
-            (0 : Fin tail.succ)).get x = false by
-              simpa only [uLowBit] using huLow]
-          simp
         have hroute : routed = selectedBranchCodeThenHistoryThenShiftStep
-            tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-              historyIndex x := by
-          dsimp [routed]
-          exact activeBranchRoutedStep_eq_selected_even_route_of_pair_false
+            tail.succ counterWidth (0 : Fin tail.succ) tempIndex historyIndex x :=
+          activeBranchRoutedStep_eq_selected_even_route_of_pair_false
             tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
             historyIndex x hactiveBit hpath hcontrol hcompareBit hscratchABit
             hscratchBBit hpair
@@ -1686,103 +1606,48 @@ lemma activeBranchBodyStep_get_of_stable
           hscratchAObserved hscratchBObserved hhistoryObserved hu hsWord hv
           hrWord x
     | true =>
-        cases hvValue : x.core.v.val.testBit (0 : Nat) with
-        | false =>
-            have hvLow :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = false := by
-              simpa [vLowBit] using hvValue
-            have hpair :
-                (((uValueWord tail.succ counterWidth).bit
-                    (0 : Fin tail.succ)).get x &&
-                  ((vValueWord tail.succ counterWidth).bit
-                    (0 : Fin tail.succ)).get x) = false := by
-              rw [show ((vValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x = false by
-                  simpa only [vLowBit] using hvLow]
-              simp
-            have hroute : routed = selectedBranchCodeThenHistoryThenShiftStep
-                tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                  historyIndex x := by
-              dsimp [routed]
-              exact activeBranchRoutedStep_eq_selected_even_route_of_pair_false
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
-                historyIndex x hactiveBit hpath hcontrol hcompareBit
-                hscratchABit hscratchBBit hpair
-            rw [hroute]
-            exact selectedBranchCodeThenHistoryThenShiftStep_get_of_preserved
-              tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-              historyIndex observed huLowObserved hvLowObserved
-              (hworkObserved tempIndex) hscratchAObserved hscratchBObserved
-              hhistoryObserved hu hsWord hv hrWord x
-        | true =>
-            let selected := activeOddUGreaterSelectorStep tail.succ counterWidth
-              (0 : Fin tail.succ) finalBit x
-            have huLow :
-                (uLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = true := by
-              simpa [uLowBit] using huValue
-            have hvLow :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = true := by
-              simpa [vLowBit] using hvValue
-            have endpoint := activeOddUGreaterSelectorStep_cleanEndpoint
-              tail.succ counterWidth (0 : Fin tail.succ) finalBit x hpath
-              hcontrol hcompareBit hscratchABit hscratchBBit hcarry hwork hfinal
-            have hcoreEq : selected.core =
-                { x.core with compare := selected.core.compare } := by
-              dsimp [selected]
-              exact activeOddUGreaterSelectorStep_core_eq_setCompare
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit x hcontrol
-            have huSelected :
-                (uLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get selected = true := by
-              have hselectedUOdd :
-                  selected.core.u.val.testBit (0 : Nat) = true := by
-                rw [hcoreEq]
-                exact huValue
-              simpa [uLowBit] using hselectedUOdd
-            have hvSelected :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get selected = true := by
-              have hselectedVOdd :
-                  selected.core.v.val.testBit (0 : Nat) = true := by
-                rw [hcoreEq]
-                exact hvValue
-              simpa [vLowBit] using hselectedVOdd
-            have hselectedPath :
-                (pathBit tail.succ counterWidth).get selected = true := by
-              dsimp [selected]
-              have huWordValue : ((uValueWord tail.succ counterWidth).bit
-                  (0 : Fin tail.succ)).get x = true := by
-                simpa only [uLowBit] using huLow
-              have hvWordValue : ((vValueWord tail.succ counterWidth).bit
-                  (0 : Fin tail.succ)).get x = true := by
-                simpa only [vLowBit] using hvLow
-              rw [endpoint.path, hactiveBit, huWordValue, hvWordValue]
-              rfl
-            have hroute : routed = selectedOddDataThenBranchHistoryShiftStep
-                tail.succ counterWidth historyIndex selected := by
-              dsimp [routed, selected]
-              exact activeBranchRoutedStep_eq_selected_odd_route
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
-                historyIndex x huSelected hvSelected hselectedPath
-                endpoint.control endpoint.scratchA endpoint.scratchB
-                (endpoint.carryWork tempIndex)
-            rw [hroute]
-            calc
-              observed.get (selectedOddDataThenBranchHistoryShiftStep
-                  tail.succ counterWidth historyIndex selected) =
-                  observed.get selected :=
-                selectedOddDataThenBranchHistoryShiftStep_get_of_preserved
-                  tail.succ counterWidth historyIndex observed hu hv hr hs
-                  hworkObserved hscratchAObserved hscratchBObserved
-                  hhistoryObserved selected endpoint.scratchA endpoint.scratchB
-              _ = observed.get x :=
-                activeOddUGreaterSelectorStep_get_of_preserved
-                  tail.succ counterWidth (0 : Fin tail.succ) finalBit observed
-                  hpathObserved hcontrolObserved hcompareObserved hv
-                  hworkObserved x hcontrol
+        obtain ⟨huWord, hvWord⟩ := Bool.and_eq_true_iff.mp hpair
+        let selected := activeOddUGreaterSelectorStep tail.succ counterWidth
+          (0 : Fin tail.succ) finalBit x
+        have endpoint := activeOddUGreaterSelectorStep_cleanEndpoint
+          tail.succ counterWidth (0 : Fin tail.succ) finalBit x hpath
+          hcontrol hcompareBit hscratchABit hscratchBBit hcarry hwork hfinal
+        have hcoreEq : selected.core = { x.core with compare := selected.core.compare } :=
+          activeOddUGreaterSelectorStep_core_eq_setCompare
+            tail.succ counterWidth (0 : Fin tail.succ) finalBit x hcontrol
+        have huSelected : (uLowBit tail.succ counterWidth 0).get selected = true := by
+          unfold uLowBit
+          rw [uValueWord_get, hcoreEq]
+          exact (uValueWord_get tail.succ counterWidth 0 x).symm.trans huWord
+        have hvSelected : (vLowBit tail.succ counterWidth 0).get selected = true := by
+          unfold vLowBit
+          rw [vValueWord_get, hcoreEq]
+          exact (vValueWord_get tail.succ counterWidth 0 x).symm.trans hvWord
+        have hselectedPath : (pathBit tail.succ counterWidth).get selected = true := by
+          unfold selected
+          rw [endpoint.path, hactiveBit, huWord, hvWord]
+          rfl
+        have hroute : routed = selectedOddDataThenBranchHistoryShiftStep
+            tail.succ counterWidth historyIndex selected :=
+          activeBranchRoutedStep_eq_selected_odd_route
+            tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
+            historyIndex x huSelected hvSelected hselectedPath
+            endpoint.control endpoint.scratchA endpoint.scratchB
+            (endpoint.carryWork tempIndex)
+        rw [hroute]
+        calc
+          observed.get (selectedOddDataThenBranchHistoryShiftStep
+              tail.succ counterWidth historyIndex selected) =
+              observed.get selected :=
+            selectedOddDataThenBranchHistoryShiftStep_get_of_preserved
+              tail.succ counterWidth historyIndex observed hu hv hr hs
+              hworkObserved hscratchAObserved hscratchBObserved
+              hhistoryObserved selected endpoint.scratchA endpoint.scratchB
+          _ = observed.get x :=
+            activeOddUGreaterSelectorStep_get_of_preserved
+              tail.succ counterWidth (0 : Fin tail.succ) finalBit observed
+              hpathObserved hcontrolObserved hcompareObserved hv
+              hworkObserved x hcontrol
   calc
     observed.get (activeBranchBodyStep tail.succ counterWidth
         (0 : Fin tail.succ) finalBit tempIndex historyIndex x) =
@@ -1826,223 +1691,81 @@ lemma activeBranchBody_control_cleanEndpoint
   have hscratchBBit :
       (scratchBBit tail.succ counterWidth).get x = false := by
     simpa only [scratchBBit_get] using hscratchB
-  have hpathObserved :
-      (pathBit tail.succ counterWidth).wire ≠ observed.wire := by
-    dsimp [observed]
-    exact pathBit_controlBit_wire_ne tail.succ counterWidth
-  have hcompareObserved :
-      (compareBit tail.succ counterWidth).wire ≠ observed.wire := by
-    dsimp [observed]
-    simpa [compareBit, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.compareBit tail.succ counterWidth)
-        (sharedControlBit tail.succ counterWidth)
-  have hscratchAObserved :
-      (scratchABit tail.succ counterWidth).wire ≠ observed.wire := by
-    dsimp [observed]
-    simpa [scratchABit, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.scratchABit tail.succ counterWidth)
-        (sharedControlBit tail.succ counterWidth)
-  have hscratchBObserved :
-      (scratchBBit tail.succ counterWidth).wire ≠ observed.wire := by
-    dsimp [observed]
-    simpa [scratchBBit, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.scratchBBit tail.succ counterWidth)
-        (sharedControlBit tail.succ counterWidth)
-  have hhistoryObserved :
-      (historyBit tail.succ counterWidth historyIndex).wire ≠
-        observed.wire := by
-    dsimp [observed]
-    simpa [historyBit, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.historyBit tail.succ counterWidth historyIndex)
-        (sharedControlBit tail.succ counterWidth)
-  have hu : ∀ bit,
-      ((uValueWord tail.succ counterWidth).bit bit).wire ≠
-        observed.wire := by
-    intro bit
-    dsimp [observed]
-    simpa [uValueWord, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.uValueBit tail.succ counterWidth bit)
-        (sharedControlBit tail.succ counterWidth)
-  have hv : ∀ bit,
-      ((vValueWord tail.succ counterWidth).bit bit).wire ≠
-        observed.wire := by
-    intro bit
-    dsimp [observed]
-    simpa [vValueWord, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.vValueBit tail.succ counterWidth bit)
-        (sharedControlBit tail.succ counterWidth)
-  have hr : ∀ bit,
-      (rCoeffValueBit tail.succ counterWidth bit).wire ≠
-        observed.wire := by
-    intro bit
-    dsimp [observed]
-    simpa [rCoeffValueBit, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.rCoeffValueBit tail.succ counterWidth bit)
-        (sharedControlBit tail.succ counterWidth)
-  have hs : ∀ bit,
-      (sCoeffValueBit tail.succ counterWidth bit).wire ≠
-        observed.wire := by
-    intro bit
-    dsimp [observed]
-    simpa [sCoeffValueBit, controlBit] using
-      liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth
-        (RegisterBits.sCoeffValueBit tail.succ counterWidth bit)
-        (sharedControlBit tail.succ counterWidth)
-  have hworkObserved : ∀ bit,
-      (coefficientCarryWorkBit tail.succ counterWidth bit).wire ≠
-        observed.wire := by
-    intro bit
-    dsimp [observed]
-    exact (controlBit_coefficientCarryWorkBit_wire_ne
-      tail.succ counterWidth bit).symm
+  have hpathObserved := pathBit_controlBit_wire_ne tail.succ counterWidth
+  have hcoreWire (bit : EncodedBit (registerEncoding tail.succ counterWidth)) :=
+    liftCoreBit_liftSharedBit_wire_ne tail.succ counterWidth bit
+      (sharedControlBit tail.succ counterWidth)
+  have hcompareObserved := hcoreWire (RegisterBits.compareBit tail.succ counterWidth)
+  have hscratchAObserved := hcoreWire (RegisterBits.scratchABit tail.succ counterWidth)
+  have hscratchBObserved := hcoreWire (RegisterBits.scratchBBit tail.succ counterWidth)
+  have hhistoryObserved :=
+    hcoreWire (RegisterBits.historyBit tail.succ counterWidth historyIndex)
+  have hu (bit : Fin tail.succ) :=
+    hcoreWire (RegisterBits.uValueBit tail.succ counterWidth bit)
+  have hv (bit : Fin tail.succ) :=
+    hcoreWire (RegisterBits.vValueBit tail.succ counterWidth bit)
+  have hr (bit : Fin (tail.succ + 1)) :=
+    hcoreWire (RegisterBits.rCoeffValueBit tail.succ counterWidth bit)
+  have hs (bit : Fin (tail.succ + 1)) :=
+    hcoreWire (RegisterBits.sCoeffValueBit tail.succ counterWidth bit)
+  have hworkObserved (bit : Fin tail.succ) :=
+    (controlBit_coefficientCarryWorkBit_wire_ne tail.succ counterWidth bit).symm
   have hrouteControl : observed.get routed = false := by
-    cases huValue : x.core.u.val.testBit (0 : Nat) with
+    cases hpair :
+        (((uValueWord tail.succ counterWidth).bit (0 : Fin tail.succ)).get x &&
+          ((vValueWord tail.succ counterWidth).bit (0 : Fin tail.succ)).get x) with
     | false =>
-        have huLow :
-            (uLowBit tail.succ counterWidth
-              (0 : Fin tail.succ)).get x = false := by
-          simpa [uLowBit] using huValue
-        have hpair :
-            (((uValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x &&
-              ((vValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x) = false := by
-          rw [show ((uValueWord tail.succ counterWidth).bit
-            (0 : Fin tail.succ)).get x = false by
-              simpa only [uLowBit] using huLow]
-          simp
         have hroute : routed = selectedBranchCodeThenHistoryThenShiftStep
-            tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-              historyIndex x := by
-          dsimp [routed]
-          exact activeBranchRoutedStep_eq_selected_even_route_of_pair_false
+            tail.succ counterWidth (0 : Fin tail.succ) tempIndex historyIndex x :=
+          activeBranchRoutedStep_eq_selected_even_route_of_pair_false
             tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
             historyIndex x hactiveBit hpath hcontrol hcompareBit hscratchABit
             hscratchBBit hpair
         rw [hroute]
-        calc
-          observed.get (selectedBranchCodeThenHistoryThenShiftStep
-              tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                historyIndex x) = observed.get x :=
-            selectedBranchCodeThenHistoryThenShiftStep_get_of_preserved
-              tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-              historyIndex observed (hu (0 : Fin tail.succ))
-              (hv (0 : Fin tail.succ)) (hworkObserved tempIndex)
-              hscratchAObserved hscratchBObserved hhistoryObserved hu
-              (by simpa only [sCoeffValueWord] using hs) hv
-              (by simpa only [rCoeffValueWord] using hr) x
-          _ = false := hcontrol
+        exact (selectedBranchCodeThenHistoryThenShiftStep_get_of_preserved
+          tail.succ counterWidth (0 : Fin tail.succ) tempIndex historyIndex observed
+          (hu 0) (hv 0) (hworkObserved tempIndex) hscratchAObserved hscratchBObserved
+          hhistoryObserved hu hs hv hr x).trans hcontrol
     | true =>
-        cases hvValue : x.core.v.val.testBit (0 : Nat) with
-        | false =>
-            have hvLow :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = false := by
-              simpa [vLowBit] using hvValue
-            have hpair :
-                (((uValueWord tail.succ counterWidth).bit
-                    (0 : Fin tail.succ)).get x &&
-                  ((vValueWord tail.succ counterWidth).bit
-                    (0 : Fin tail.succ)).get x) = false := by
-              rw [show ((vValueWord tail.succ counterWidth).bit
-                (0 : Fin tail.succ)).get x = false by
-                  simpa only [vLowBit] using hvLow]
-              simp
-            have hroute : routed = selectedBranchCodeThenHistoryThenShiftStep
-                tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                  historyIndex x := by
-              dsimp [routed]
-              exact activeBranchRoutedStep_eq_selected_even_route_of_pair_false
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
-                historyIndex x hactiveBit hpath hcontrol hcompareBit
-                hscratchABit hscratchBBit hpair
-            rw [hroute]
-            calc
-              observed.get (selectedBranchCodeThenHistoryThenShiftStep
-                  tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                    historyIndex x) = observed.get x :=
-                selectedBranchCodeThenHistoryThenShiftStep_get_of_preserved
-                  tail.succ counterWidth (0 : Fin tail.succ) tempIndex
-                  historyIndex observed (hu (0 : Fin tail.succ))
-                  (hv (0 : Fin tail.succ)) (hworkObserved tempIndex)
-                  hscratchAObserved hscratchBObserved hhistoryObserved hu
-                  (by simpa only [sCoeffValueWord] using hs) hv
-                  (by simpa only [rCoeffValueWord] using hr) x
-              _ = false := hcontrol
-        | true =>
-            let selected := activeOddUGreaterSelectorStep tail.succ
-              counterWidth (0 : Fin tail.succ) finalBit x
-            have huLow :
-                (uLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = true := by
-              simpa [uLowBit] using huValue
-            have hvLow :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get x = true := by
-              simpa [vLowBit] using hvValue
-            have endpoint := activeOddUGreaterSelectorStep_cleanEndpoint
-              tail.succ counterWidth (0 : Fin tail.succ) finalBit x hpath
-              hcontrol hcompareBit hscratchABit hscratchBBit hcarry hwork
-              hfinal
-            have hcoreEq : selected.core =
-                { x.core with compare := selected.core.compare } := by
-              dsimp [selected]
-              exact activeOddUGreaterSelectorStep_core_eq_setCompare
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit x
-                hcontrol
-            have huSelected :
-                (uLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get selected = true := by
-              have hselectedUOdd :
-                  selected.core.u.val.testBit (0 : Nat) = true := by
-                rw [hcoreEq]
-                exact huValue
-              simpa [uLowBit] using hselectedUOdd
-            have hvSelected :
-                (vLowBit tail.succ counterWidth
-                  (0 : Fin tail.succ)).get selected = true := by
-              have hselectedVOdd :
-                  selected.core.v.val.testBit (0 : Nat) = true := by
-                rw [hcoreEq]
-                exact hvValue
-              simpa [vLowBit] using hselectedVOdd
-            have hselectedPath :
-                (pathBit tail.succ counterWidth).get selected = true := by
-              dsimp [selected]
-              have huWordValue : ((uValueWord tail.succ counterWidth).bit
-                  (0 : Fin tail.succ)).get x = true := by
-                simpa only [uLowBit] using huLow
-              have hvWordValue : ((vValueWord tail.succ counterWidth).bit
-                  (0 : Fin tail.succ)).get x = true := by
-                simpa only [vLowBit] using hvLow
-              rw [endpoint.path, hactiveBit, huWordValue, hvWordValue]
-              rfl
-            have hroute : routed = selectedOddDataThenBranchHistoryShiftStep
-                tail.succ counterWidth historyIndex selected := by
-              dsimp [routed, selected]
-              exact activeBranchRoutedStep_eq_selected_odd_route
-                tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
-                historyIndex x huSelected hvSelected hselectedPath
-                endpoint.control endpoint.scratchA endpoint.scratchB
-                (endpoint.carryWork tempIndex)
-            rw [hroute]
-            calc
-              observed.get (selectedOddDataThenBranchHistoryShiftStep
-                  tail.succ counterWidth historyIndex selected) =
-                  observed.get selected :=
-                selectedOddDataThenBranchHistoryShiftStep_get_of_preserved
-                  tail.succ counterWidth historyIndex observed hu hv hr hs
-                  hworkObserved hscratchAObserved hscratchBObserved
-                  hhistoryObserved selected endpoint.scratchA
-                  endpoint.scratchB
-              _ = false := endpoint.control
+        obtain ⟨huWord, hvWord⟩ := Bool.and_eq_true_iff.mp hpair
+        let selected := activeOddUGreaterSelectorStep tail.succ counterWidth
+          (0 : Fin tail.succ) finalBit x
+        have endpoint := activeOddUGreaterSelectorStep_cleanEndpoint
+          tail.succ counterWidth (0 : Fin tail.succ) finalBit x hpath
+          hcontrol hcompareBit hscratchABit hscratchBBit hcarry hwork hfinal
+        have hcoreEq : selected.core = { x.core with compare := selected.core.compare } :=
+          activeOddUGreaterSelectorStep_core_eq_setCompare
+            tail.succ counterWidth (0 : Fin tail.succ) finalBit x hcontrol
+        have huSelected : (uLowBit tail.succ counterWidth 0).get selected = true := by
+          unfold uLowBit
+          rw [uValueWord_get, hcoreEq]
+          exact (uValueWord_get tail.succ counterWidth 0 x).symm.trans huWord
+        have hvSelected : (vLowBit tail.succ counterWidth 0).get selected = true := by
+          unfold vLowBit
+          rw [vValueWord_get, hcoreEq]
+          exact (vValueWord_get tail.succ counterWidth 0 x).symm.trans hvWord
+        have hselectedPath : (pathBit tail.succ counterWidth).get selected = true := by
+          unfold selected
+          rw [endpoint.path, hactiveBit, huWord, hvWord]
+          rfl
+        have hroute : routed = selectedOddDataThenBranchHistoryShiftStep
+            tail.succ counterWidth historyIndex selected :=
+          activeBranchRoutedStep_eq_selected_odd_route
+            tail.succ counterWidth (0 : Fin tail.succ) finalBit tempIndex
+            historyIndex x huSelected hvSelected hselectedPath
+            endpoint.control endpoint.scratchA endpoint.scratchB
+            (endpoint.carryWork tempIndex)
+        rw [hroute]
+        calc
+          observed.get (selectedOddDataThenBranchHistoryShiftStep
+              tail.succ counterWidth historyIndex selected) =
+              observed.get selected :=
+            selectedOddDataThenBranchHistoryShiftStep_get_of_preserved
+              tail.succ counterWidth historyIndex observed hu hv hr hs
+              hworkObserved hscratchAObserved hscratchBObserved
+              hhistoryObserved selected endpoint.scratchA
+              endpoint.scratchB
+          _ = false := endpoint.control
   calc
     observed.get (activeBranchBodyStep tail.succ counterWidth
         (0 : Fin tail.succ) finalBit tempIndex historyIndex x) =
@@ -2134,7 +1857,6 @@ lemma activeBranchBodyStep_get_coreBit_of_stable
   · exact hwork
   · exact hfinal
 
-set_option maxHeartbeats 2000000 in
 -- Bitwise word extensionality instantiates eleven symbolic wire families.
 /-- The active arithmetic body does not mutate the padding counter; only the
 round handoff owns that word. -/
@@ -2244,7 +1966,6 @@ lemma activeBranchBodyStep_get_history_of_ne
       x hactive hpath hcontrol hcompare hscratchA hscratchB hcarry hwork
       hfinal
 
-set_option maxHeartbeats 2000000 in
 -- Bitwise word extensionality instantiates eleven symbolic wire families.
 /-- The active body preserves the public copy target bitwise. -/
 lemma activeBranchBodyStep_target
@@ -2329,7 +2050,6 @@ lemma activeBranchBodyStep_target
       x hactive hpath hcontrol hcompare hscratchA hscratchB hcarry hwork
       hfinal
 
-set_option maxHeartbeats 2000000 in
 -- Bitwise word extensionality instantiates eleven symbolic wire families.
 /-- The active body preserves the logarithmic correction word borrowed only
 by later counter correction. -/

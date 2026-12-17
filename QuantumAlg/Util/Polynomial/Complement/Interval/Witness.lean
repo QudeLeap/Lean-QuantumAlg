@@ -8,13 +8,8 @@ module
 
 import all QuantumAlg.Util.Polynomial.Complement.Interval.Certificate
 import QuantumAlg.Init
-import all QuantumAlg.Util.Complex
-import all QuantumAlg.Util.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -3583,7 +3578,6 @@ namespace SourceRootClassFacts
 
 /-- Multiplicity of a real root after complexifying the source polynomial.
 The receiver is retained so later source-root facts can use dot notation. -/
-@[nolint unusedArguments]
 noncomputable def complexRealRootMultiplicity {A : ℝ[X]} (_facts : SourceRootClassFacts A)
     (s : ℝ) : ℕ :=
   (realPolynomialToComplex A).rootMultiplicity (s : ℂ)
@@ -3599,7 +3593,6 @@ lemma complexRealRootMultiplicity_neg {A : ℝ[X]} (facts : SourceRootClassFacts
 
 /-- Number of paired zero-root factors in the complexified source product.
 The receiver is retained so later source-root facts can use dot notation. -/
-@[nolint unusedArguments]
 noncomputable def zeroRootPairCount {A : ℝ[X]} (_facts : SourceRootClassFacts A) : ℕ :=
   (realPolynomialToComplex A).rootMultiplicity (0 : ℂ) / 2
 
@@ -3611,7 +3604,6 @@ lemma two_mul_zeroRootPairCount {A : ℝ[X]} (facts : SourceRootClassFacts A) :
 
 /-- Number of paired real-root factors for a real root inside `(-1,1)`.
 The receiver is retained so later source-root facts can use dot notation. -/
-@[nolint unusedArguments]
 noncomputable def interiorRealRootPairCount {A : ℝ[X]} (_facts : SourceRootClassFacts A) (s : ℝ) :
     ℕ :=
   (realPolynomialToComplex A).rootMultiplicity (s : ℂ) / 2
@@ -4627,12 +4619,12 @@ namespace SourceRootProductData
 noncomputable def outsideRealRoots {A : ℝ[X]}
     (data : SourceRootProductData A) : List OutsideRealRoot :=
   data.positiveOutsideRealRootValues.attach.flatMap fun s =>
-    let z : ℂ := s.1
+    let z : ℂ := s.val
     List.replicate ((realPolynomialToComplex A).rootMultiplicity z)
-      { value := s.1
+      { value := s.val
         outside := by
-          have hs : 1 ≤ s.1 :=
-            mem_positiveOutsideRealRootValues (data := data) s.2
+          have hs : 1 ≤ s.val :=
+            mem_positiveOutsideRealRootValues (data := data) s.property
           nlinarith }
 
 /-- A proof-carrying outside-real representative is still a canonical complex
@@ -4645,13 +4637,13 @@ lemma root_mem_of_mem_outsideRealRoots
   unfold outsideRealRoots at hs
   rcases List.mem_flatMap.mp hs with ⟨t, _ht, hsrep⟩
   have hseq : s =
-      { value := t.1
+      { value := t.val
         outside := by
-          have ht : 1 ≤ t.1 :=
-            mem_positiveOutsideRealRootValues (data := data) t.2
+          have ht : 1 ≤ t.val :=
+            mem_positiveOutsideRealRootValues (data := data) t.property
           nlinarith } := (List.mem_replicate.mp hsrep).2
   subst hseq
-  exact root_mem_of_mem_positiveOutsideRealRootValues (data := data) t.2
+  exact root_mem_of_mem_positiveOutsideRealRootValues (data := data) t.property
 
 /-- A proof-carrying outside-real representative keeps the positive
 orientation of the selected source representative [GSLW19,
@@ -4663,14 +4655,14 @@ lemma value_pos_of_mem_outsideRealRoots
   unfold outsideRealRoots at hs
   rcases List.mem_flatMap.mp hs with ⟨t, _ht, hsrep⟩
   have hseq : s =
-      { value := t.1
+      { value := t.val
         outside := by
-          have ht : 1 ≤ t.1 :=
-            mem_positiveOutsideRealRootValues (data := data) t.2
+          have ht : 1 ≤ t.val :=
+            mem_positiveOutsideRealRootValues (data := data) t.property
           nlinarith } := (List.mem_replicate.mp hsrep).2
-  have hvalue : s.value = t.1 := congrArg OutsideRealRoot.value hseq
-  have ht : 1 ≤ t.1 :=
-    mem_positiveOutsideRealRootValues (data := data) t.2
+  have hvalue : s.value = t.val := congrArg OutsideRealRoot.value hseq
+  have ht : 1 ≤ t.val :=
+    mem_positiveOutsideRealRootValues (data := data) t.property
   linarith
 
 /-- The proof-carrying outside-real-root list has the same length as the raw

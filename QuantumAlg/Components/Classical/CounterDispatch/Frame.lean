@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Correctness
 import all QuantumAlg.Core.Execution.Context.Embedding.Workspace
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # One actual frame protecting the three dispatch cells from a fixed child

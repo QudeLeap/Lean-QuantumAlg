@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot
 import all QuantumAlg.Components.Classical.GF2.Native.Pivot.Materialize.Semantics
 import all QuantumAlg.Components.Classical.GF2.Native.Eliminate.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Complete records of the original ordered pivot search

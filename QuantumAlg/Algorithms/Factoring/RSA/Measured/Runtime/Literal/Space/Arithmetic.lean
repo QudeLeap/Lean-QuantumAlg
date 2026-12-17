@@ -46,10 +46,10 @@ def literalAddedArithmetic (N additionalMembers count : Nat) : Nat :=
   else Nat.add (literalLiveArithmetic q w measured additionalMembers count)
     (literalScratchArithmetic q w first ell wide)
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private lemma literalAddedBits_eq_arithmetic (N count : Nat) :
-    literalAddedBits N count = literalAddedArithmetic N configuration.additionalMembers count := by
+    literalAddedBits N count = literalAddedArithmetic N Configuration.additionalMembers count := by
   unfold literalAddedBits literalAddedArithmetic literalLiveBits literalScratchBits
     literalRecoveryScratchBits literalLiveArithmetic literalScratchArithmetic
   rw [signedWidth_eq_literal, LatticeBatchRecoveryWorkspace.allocationBits_eq_literal]
@@ -71,13 +71,13 @@ def literalCanonicalSpace (N additionalMembers count : Nat) (resident : Bool) :
 
 lemma canonical_auxiliary_eq_arithmetic (N count : Nat) :
     (borrowedContext (.empty : RuntimeCtx .quantum) N).auxiliarySpace + runtimeSpaceLimit N count =
-      literalCanonicalSpace N configuration.additionalMembers count false := by
+      literalCanonicalSpace N Configuration.additionalMembers count false := by
   rw [canonical_auxiliary_lit, literalAddedBits_eq_arithmetic]
   rfl
 
 lemma canonical_resident_eq_arithmetic (N count : Nat) :
     (borrowedContext (.empty : RuntimeCtx .quantum) N).residentSpace + runtimeSpaceLimit N count =
-      literalCanonicalSpace N configuration.additionalMembers count true := by
+      literalCanonicalSpace N Configuration.additionalMembers count true := by
   rw [canonical_resident_lit, literalAddedBits_eq_arithmetic]
   rfl
 

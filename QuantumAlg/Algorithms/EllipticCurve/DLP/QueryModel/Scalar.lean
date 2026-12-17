@@ -11,9 +11,9 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Resources
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Native
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Scalar
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Native
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Scalar
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Resources
 
 /-!

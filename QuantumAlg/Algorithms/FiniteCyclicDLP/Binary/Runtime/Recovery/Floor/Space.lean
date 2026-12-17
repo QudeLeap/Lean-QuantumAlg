@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Bounds
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-! # Width-based resident classical space of the actual paid recovery floor -/
 

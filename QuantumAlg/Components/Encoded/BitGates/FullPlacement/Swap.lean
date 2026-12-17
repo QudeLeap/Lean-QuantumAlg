@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Append
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Static complete coordinates for the two original product blocks

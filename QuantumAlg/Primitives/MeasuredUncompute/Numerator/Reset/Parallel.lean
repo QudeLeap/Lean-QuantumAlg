@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.Matrix
 import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad
 import all QuantumAlg.Components.Encoded.BitGates.Realization
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # One actual parallel numerator correction layer

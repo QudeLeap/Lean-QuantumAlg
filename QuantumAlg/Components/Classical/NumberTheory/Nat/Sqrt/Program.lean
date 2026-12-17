@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sqrt.Initialize.Program
 import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sqrt.Rounds.Program
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Actual initialization, finite refinement and caller-visible square-root copy

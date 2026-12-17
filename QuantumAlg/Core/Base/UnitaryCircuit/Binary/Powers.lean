@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Binary matrices of actual repeated execution

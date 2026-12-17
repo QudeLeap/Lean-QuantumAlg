@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Execution
 import all QuantumAlg.Components.Classical.Modular.NativePower.Correctness
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # The actual stored half-order power equals the original factor-recovery value

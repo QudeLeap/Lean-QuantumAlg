@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Trace
 import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Core.Execution.Trace.Composition

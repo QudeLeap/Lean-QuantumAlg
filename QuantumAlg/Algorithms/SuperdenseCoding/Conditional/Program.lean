@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Decoded
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-! # The fixed measured program on the same borrowed message and supplied Bell pairs -/
 

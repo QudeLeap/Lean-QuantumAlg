@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Cycle.InputProtocol
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Endpoint
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Retry.Native.Finite.Size
 
 /-!
 # All-input exact source law for the actual native finite retry
@@ -56,7 +55,7 @@ def problem (input : Input N) (count : Nat) :
   Witness := Unit
   valid := fun _ _ _ => True
   initialization := fun _ _ _ => True
-  accepts := fun _ _ _ output => NativeCycles.InputProtocol.accepts N output
+  accepts := fun _ _ _ output => output ∈ NativeCycles.InputProtocol.accepts N
   successLB := fun _ _ => ⟨1 - NativeCycles.InputProtocol.sourceFailure input ^ count, tsub_le_self⟩
   states := fun _ _ => [stateRequirement base noQuantum N count]
   resources :=

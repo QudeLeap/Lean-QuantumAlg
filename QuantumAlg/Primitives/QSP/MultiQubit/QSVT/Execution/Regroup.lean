@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Average.Block
-import all QuantumAlg.Components.Oracle.SignalProcessing
 
 /-!
 # Standard block-encoding interfaces for actual QSVT words

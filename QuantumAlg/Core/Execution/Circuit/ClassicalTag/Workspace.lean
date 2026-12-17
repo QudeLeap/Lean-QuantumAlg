@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Circuit.ClassicalTag
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-! # Diagonal slices of an arbitrary spectator through a classical workspace -/
 

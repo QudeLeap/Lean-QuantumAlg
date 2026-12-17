@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Algorithm.ClassicalOp
-import Mathlib.Data.Nat.Bitwise
 import Mathlib.Algebra.Group.Nat.Even
 
 /-!

@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 import all QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Budget
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Full.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
 
 /-!
 # Numerical classical-operation allowance of native finite recovery

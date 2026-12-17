@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Basis
 import all QuantumAlg.Core.Execution.Context.Embedding.Borrowed
 import all QuantumAlg.Core.Execution.Context.Embedding.Borrowed.Basis
-import all QuantumAlg.Core.Execution.Context.Embedding.Selection.Values
-import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
 # Physical coordinates discarded by the complete borrowed observation

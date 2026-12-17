@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Coefficient.Encoding
-import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!
 # Signed-coefficient reduction

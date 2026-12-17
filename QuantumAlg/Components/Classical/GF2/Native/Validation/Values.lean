@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Validation.Semantics
 import all QuantumAlg.Components.Classical.TerminalDecode.Encoding
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Store.Ext
 import all QuantumAlg.Util.Classical.GF2
 
 /-!

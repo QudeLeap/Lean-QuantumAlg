@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Coherent
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Records.Finite
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Append
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Exact chronological outcome count and common scalar of the actual MAC

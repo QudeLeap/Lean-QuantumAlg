@@ -10,11 +10,7 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correcti
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Decision
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Ambient
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Layer.Placement
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Parallel
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Context
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Wires
-import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Transport
 
 /-! # A placed group reads the same original cell for every original member -/
 

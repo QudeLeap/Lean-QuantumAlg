@@ -6,12 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Distribution
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Measured.Window.Sampling.Recovery.Retry.Output.Scoped
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.CalibratedMass
-
-import Mathlib.Tactic.NormNum
 
 /-! # From the measured branch to the checked output law, including zero attempts -/
 

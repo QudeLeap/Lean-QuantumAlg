@@ -9,12 +9,8 @@ module
 public import QuantumAlg.Components.Pauli.FermiHubbard.Model
 public import QuantumAlg.Components.Pauli.JordanWigner.Permutations
 import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
 import all QuantumAlg.Components.Pauli.JordanWigner.Permutations
-import all QuantumAlg.Components.Pauli.JordanWigner.LocalAlgebra
-import all QuantumAlg.Util.Lattice.SquareTorus.Coordinates
 import all QuantumAlg.Util.Lattice.SquareTorus.Edges
-import Mathlib.Tactic
 
 /-!
 # Four-neighbor kinetic action

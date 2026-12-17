@@ -23,10 +23,6 @@ copy/unload xor, and one clean-work-controlled modular-add stage.  The
 width-indexed fold and the source-doubling schedule are assembled separately.
 -/
 
--- Intentional exception: retain complete qualified Lean module names on one line.
-set_option linter.style.longLine false
-
-
 section
 
 namespace QuantumAlg
@@ -40,7 +36,7 @@ noncomputable section
 variable {environment : OracleModel.empty.Interpretation}
 
 /-- Parameters needed by the fixed-schedule shift-and-add circuit. -/
-public class Parameters where
+public structure Parameters where
   /-- Number of bits in each canonical residue word. -/
   width : Nat
   /-- Positive widths provide a final multiplier-bit index. -/
@@ -55,7 +51,24 @@ public class Parameters where
   /-- Oddness makes multiplication by two reversible modulo the modulus. -/
   modulusOdd : Odd modulus.val
 
-variable [params : Parameters]
+/-- A word and its arithmetic certificates indexed by the width of the layout. -/
+public class FittedModulus (bits : outParam Nat) where
+  widthPos : 0 < bits
+  /-- The stored residue is a word at this very width. -/
+  modulus : PlainAdder.Word bits
+  one_lt_modulus : 1 < modulus.val
+  modulusPos : 0 < modulus.val
+  modulusOdd : Odd modulus.val
+
+/-- The width of the word is positive by construction. -/
+public abbrev FittedModulus.width {bits : Nat} (p : FittedModulus bits) : Nat :=
+  (⟨bits, p.widthPos⟩ : ℕ+).val
+
+/-- Supply the caller's own data to all width-indexed arithmetic operations. -/
+public abbrev Parameters.atWidth (p : Parameters) : FittedModulus p.width :=
+  ⟨p.widthPos, p.modulus, p.one_lt_modulus, p.modulusPos, p.modulusOdd⟩
+
+variable {wordWidth : Nat} [params : FittedModulus wordWidth]
 
 /-- The stored modulus fits in its declared word width. -/
 lemma modulus_lt_capacity : params.modulus.val < 2 ^ params.width :=
@@ -181,7 +194,6 @@ abbrev encoding : BinaryLabelEncoding Registers :=
 @[simp] lemma encoding_width : encoding.width = rawEncoding.width :=
   rfl
 
-set_option exponentiation.threshold 2048 in
 /-- Canonical clean physical placement of variable multiplication data.  The
 active VBE source, target, arithmetic work, and shared control-work bit start
 clean; the modulus is parked in the standard VBE location. -/
@@ -385,7 +397,6 @@ lemma rawInPlaceMultiplicandBit_get
     (rawInPlaceMultiplicandBit bit).get (registersEquiv x) = _
   exact rawInPlaceMultiplicandBit_get bit (registersEquiv x)
 
-set_option exponentiation.threshold 2048 in
 private lemma rawInPlaceActiveSourceBit_get
     (bit : Fin params.width) (x : RawRegisters) :
     (rawInPlaceActiveSourceBit bit).get x =
@@ -395,7 +406,6 @@ private lemma rawInPlaceActiveSourceBit_get
   exact MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit_get
     params.width (lowSourceIndex bit) x.2.2.1
 
-set_option exponentiation.threshold 2048 in
 private lemma rawInPlaceAccumulatorBit_get
     (bit : Fin params.width) (x : RawRegisters) :
     (rawInPlaceAccumulatorBit bit).get x =
@@ -404,7 +414,6 @@ private lemma rawInPlaceAccumulatorBit_get
     x.2.2.1 = _
   exact MAU.Multiplication.VBECircuit.accumulatorBit_get params.width bit x.2.2.1
 
-set_option exponentiation.threshold 2048 in
 private lemma rawInPlaceActiveSourceHighBit_get (x : RawRegisters) :
     (rawInPlaceBit
       (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
@@ -415,7 +424,6 @@ private lemma rawInPlaceActiveSourceHighBit_get (x : RawRegisters) :
   exact MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit_get
     params.width (Fin.last params.width) x.2.2.1
 
-set_option exponentiation.threshold 2048 in
 private lemma rawInPlaceAccumulatorHighBit_get (x : RawRegisters) :
     (rawInPlaceBit
       (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
@@ -596,7 +604,6 @@ def rawAccumulatorSwapStep : RawRegisters → RawRegisters :=
 def accumulatorSwapStep : Registers → Registers :=
   fun x => registersEquiv.symm (rawAccumulatorSwapStep (registersEquiv x))
 
-set_option exponentiation.threshold 2048 in
 /-- The physical three-CNOT word swap realizes its displayed named action. -/
 lemma accumulatorSwap_realizes :
     UnitaryCircuit.Realizes encoding accumulatorSwapCircuit environment accumulatorSwapStep := by
@@ -625,7 +632,6 @@ def rawSourceCopyStep : RawRegisters → RawRegisters :=
 def sourceCopyStep : Registers → Registers :=
   fun x => registersEquiv.symm (rawSourceCopyStep (registersEquiv x))
 
-set_option exponentiation.threshold 2048 in
 /-- The physical CNOT word-xor realizes the displayed source-copy action. -/
 lemma sourceCopy_realizes :
     UnitaryCircuit.Realizes encoding sourceCopyCircuit environment sourceCopyStep := by
@@ -648,7 +654,6 @@ def sourceUnloadCircuit : UnitaryCircuit AlgorithmGate.model .empty
 def sourceUnloadStep : Registers → Registers :=
   sourceCopyStep
 
-set_option exponentiation.threshold 2048 in
 /-- The physical source-unload program realizes its displayed xor action. -/
 lemma sourceUnload_realizes :
     UnitaryCircuit.Realizes encoding sourceUnloadCircuit environment sourceUnloadStep :=
@@ -759,7 +764,6 @@ def rawStageStep (bit : Fin params.width) : RawRegisters → RawRegisters :=
 def stageStep (bit : Fin params.width) : Registers → Registers :=
   fun x => registersEquiv.symm (rawStageStep bit (registersEquiv x))
 
-set_option exponentiation.threshold 2048 in
 /-- The actual controlled gate list realizes its named stage action. -/
 lemma stage_realizes (bit : Fin params.width) :
     UnitaryCircuit.Realizes encoding (stageCircuit bit) environment (stageStep bit) := by
@@ -831,7 +835,6 @@ private lemma rawUncontrolledAddStep_eq_liftedModularAdd (x : RawRegisters) :
 def uncontrolledAddStep : Registers → Registers :=
   fun x => registersEquiv.symm (rawUncontrolledAddStep (registersEquiv x))
 
-set_option exponentiation.threshold 2048 in
 private def routingRawRegisters
     (multiplier source accumulator active target : Word) : RawRegisters :=
   (multiplier, (accumulator,
@@ -871,7 +874,6 @@ private lemma inPlaceRegisters_ext
   cases y
   simp_all
 
-set_option exponentiation.threshold 2048 in
 /-- Fieldwise equality for the reusable VBE modular-addition workspace. -/
 private lemma additionRegisters_ext
     (x y : MAU.Addition.VBECircuit.Registers params.width)
@@ -886,7 +888,6 @@ private lemma additionRegisters_ext
   cases y
   simp_all
 
-set_option exponentiation.threshold 2048 in
 /-- The raw accumulator word swap exchanges only the external low word and the
 low VBE target word, retaining the clean target overflow bit. -/
 private lemma rawAccumulatorSwapStep_routing
@@ -897,293 +898,55 @@ private lemma rawAccumulatorSwapStep_routing
   let before : RawRegisters :=
     routingRawRegisters multiplier source accumulator active target
   let step := rawAccumulatorSwapStep
-  have hstepRaw :
-      step = EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne :=
-    rfl
-  have hbeforeTarget :
-      before.2.2.1.arithmetic.target =
-        MAU.Addition.VBECircuit.widenWord params.width target :=
-    rfl
-  have hbeforeAccumulator : before.2.1 = accumulator :=
-    rfl
-  have hbeforeParked :
-      before.2.2.1.arithmetic.parkedSource =
-        (params.modulus.val : Word) :=
-    rfl
-  have hbeforeActive :
-      before.2.2.1.arithmetic.activeSource =
-        MAU.Addition.VBECircuit.widenWord params.width active :=
-    rfl
-  change step before =
-    routingRawRegisters multiplier source target active accumulator
-  have hmultiplier : (step before).1 = multiplier := by
-    exact EncodedBit.Word.swapStep_preserves_projection
-      rawAccumulatorWord rawInPlaceAccumulatorWord
-      rawAccumulator_inPlaceAccumulator_ne (fun x => x.1)
-      (fun _ _ => rfl) (fun _ _ => rfl) before
+  have beforeTarget : before.2.2.1.arithmetic.target =
+      MAU.Addition.VBECircuit.widenWord params.width target := rfl
+  -- Collect the untouched fields in one projection of the original registers.
+  have frame := EncodedBit.Word.swapStep_preserves_projection
+    rawAccumulatorWord rawInPlaceAccumulatorWord rawAccumulator_inPlaceAccumulator_ne
+    (fun x => (x.1, x.2.2.1.multiplicand, x.2.2.1.arithmetic.activeSource,
+      x.2.2.1.arithmetic.carry, x.2.2.1.arithmetic.parkedSource, x.2.2.1.arithmetic.carryWork,
+      x.2.2.1.arithmetic.reductionFlag, x.2.2.2))
+    (fun _ _ => rfl) (fun _ _ => rfl) before
+  simp only [Prod.mk.injEq] at frame
+  obtain ⟨hmultiplier, hmultiplicand, hactive, hcarry, hparked, hcarryWork, hflag, hwork⟩ := frame
   have haccumulator : (step before).2.1 = target := by
     apply PlainAdder.Schedule.PowerOfTwo.word_eq_of_testBit_eq
     intro bit
-    have hread :
-        (rawAccumulatorWord.bit bit).get
-            (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-              rawAccumulator_inPlaceAccumulator_ne before) =
-          (rawInPlaceAccumulatorWord.bit bit).get before :=
-      congrFun
-      (EncodedBit.Word.swapStep_get_left_word
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne rawAccumulator_pairwise_ne
-        rawInPlaceAccumulator_pairwise_ne
-        rawAccumulator_inPlaceAccumulator_cross_ne before) bit
-    have hleftRead (state : RawRegisters) :
-        (rawAccumulatorWord.bit bit).get state =
-          state.2.1.val.testBit bit.val :=
-      rawAccumulatorBit_get bit state
-    have hrightRead (state : RawRegisters) :
-        (rawInPlaceAccumulatorWord.bit bit).get state =
-          state.2.2.1.arithmetic.target.val.testBit bit.val :=
-      rawInPlaceAccumulatorBit_get bit state
-    have hwidenTarget :
-        (MAU.Addition.VBECircuit.widenWord params.width target).val.testBit bit.val =
-          target.val.testBit bit.val := by
-      rw [MAU.Addition.VBECircuit.widenWord_val]
+    have left := EncodedBit.Word.swapStep_get_left_word
+      rawAccumulatorWord rawInPlaceAccumulatorWord rawAccumulator_inPlaceAccumulator_ne
+      rawAccumulator_pairwise_ne rawInPlaceAccumulator_pairwise_ne
+      rawAccumulator_inPlaceAccumulator_cross_ne before
     calc
-      (step before).2.1.val.testBit bit.val =
-          (rawAccumulatorWord.bit bit).get (step before) :=
-        (hleftRead (step before)).symm
-      _ = (rawAccumulatorWord.bit bit).get
-            (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-              rawAccumulator_inPlaceAccumulator_ne before) := by
-        rw [hstepRaw]
-      _ = (rawInPlaceAccumulatorWord.bit bit).get before := hread
-      _ = before.2.2.1.arithmetic.target.val.testBit bit.val :=
-        hrightRead before
-      _ = (MAU.Addition.VBECircuit.widenWord params.width target).val.testBit
-            bit.val := by
-        rw [hbeforeTarget]
-      _ = target.val.testBit bit.val := hwidenTarget
-  have hmultiplicand : (step before).2.2.1.multiplicand = source := by
-    simpa [step, rawAccumulatorSwapStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState] using
-      EncodedBit.Word.swapStep_preserves_projection
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne
-        (fun x => x.2.2.1.multiplicand) (fun _ _ => rfl) (fun _ _ => rfl)
-        before
-  have hactive : (step before).2.2.1.arithmetic.activeSource =
-      MAU.Addition.VBECircuit.widenWord params.width active := by
-    have hframe :
-        (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-          rawAccumulator_inPlaceAccumulator_ne before).2.2.1.arithmetic.activeSource =
-          before.2.2.1.arithmetic.activeSource :=
-      EncodedBit.Word.swapStep_preserves_projection
-      rawAccumulatorWord rawInPlaceAccumulatorWord
-      rawAccumulator_inPlaceAccumulator_ne
-      (fun x => x.2.2.1.arithmetic.activeSource)
-      (fun _ _ => rfl) (fun _ _ => rfl) before
-    calc
-      (step before).2.2.1.arithmetic.activeSource =
-          (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-            rawAccumulator_inPlaceAccumulator_ne before).2.2.1.arithmetic.activeSource := by
-        rw [hstepRaw]
-      _ = before.2.2.1.arithmetic.activeSource := hframe
-      _ = MAU.Addition.VBECircuit.widenWord params.width active := hbeforeActive
+      _ = (rawAccumulatorBit bit).get (step before) := (rawAccumulatorBit_get bit _).symm
+      _ = (rawInPlaceAccumulatorBit bit).get before := congrFun left bit
+      _ = target.val.testBit bit.val := by
+        rw [rawInPlaceAccumulatorBit_get, beforeTarget, MAU.Addition.VBECircuit.widenWord_val]
   have htarget : (step before).2.2.1.arithmetic.target =
       MAU.Addition.VBECircuit.widenWord params.width accumulator := by
     apply PlainAdder.Schedule.PowerOfTwo.word_eq_of_testBit_eq
     intro bit
-    by_cases hlow : bit.val < params.width
-    · let low : Fin params.width := ⟨bit.val, hlow⟩
-      have hbit :
-          bit = lowSourceIndex low := by
-        apply Fin.ext
-        rfl
-      rw [hbit]
-      have hread :
-          (rawInPlaceAccumulatorWord.bit low).get
-              (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-                rawAccumulator_inPlaceAccumulator_ne before) =
-            (rawAccumulatorWord.bit low).get before :=
-        congrFun
-          (EncodedBit.Word.swapStep_get_right_word
-            rawAccumulatorWord rawInPlaceAccumulatorWord
-            rawAccumulator_inPlaceAccumulator_ne rawAccumulator_pairwise_ne
-            rawInPlaceAccumulator_pairwise_ne
-            rawAccumulator_inPlaceAccumulator_cross_ne before) low
-      have hleftRead (state : RawRegisters) :
-          (rawAccumulatorWord.bit low).get state =
-            state.2.1.val.testBit low.val :=
-        rawAccumulatorBit_get low state
-      have hrightRead (state : RawRegisters) :
-          (rawInPlaceAccumulatorWord.bit low).get state =
-            state.2.2.1.arithmetic.target.val.testBit low.val :=
-        rawInPlaceAccumulatorBit_get low state
-      have hwidenAccumulator :
-          (MAU.Addition.VBECircuit.widenWord params.width accumulator).val.testBit
-              low.val = accumulator.val.testBit low.val := by
-        rw [MAU.Addition.VBECircuit.widenWord_val]
-      calc
-        (step before).2.2.1.arithmetic.target.val.testBit low.val =
-            (rawInPlaceAccumulatorWord.bit low).get (step before) :=
-          (hrightRead (step before)).symm
-        _ = (rawInPlaceAccumulatorWord.bit low).get
-              (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-                rawAccumulator_inPlaceAccumulator_ne before) := by
-          rw [hstepRaw]
-        _ = (rawAccumulatorWord.bit low).get before := hread
-        _ = before.2.1.val.testBit low.val := hleftRead before
-        _ = accumulator.val.testBit low.val := by
-          rw [hbeforeAccumulator]
-        _ = (MAU.Addition.VBECircuit.widenWord params.width accumulator).val.testBit
-              low.val := hwidenAccumulator.symm
-    · have hlast :
-          bit = (Fin.last params.width :
-            Fin (MAU.Addition.VBECircuit.AdderWidth params.width)) := by
-        apply Fin.ext
-        have hbitLt := bit.isLt
-        simp only [MAU.Addition.VBECircuit.AdderWidth, Fin.val_last] at hbitLt ⊢
-        omega
-      have hlastVal : (Fin.last params.width).val = params.width :=
-        rfl
-      rw [hlast, hlastVal]
-      have hread :
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-              (Fin.last params.width))).get
-              (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-                rawAccumulator_inPlaceAccumulator_ne before) =
-            (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-                (Fin.last params.width))).get before :=
-        EncodedBit.Word.swapStep_get_observed_of_swap_ne
-          rawAccumulatorWord rawInPlaceAccumulatorWord
-          rawAccumulator_inPlaceAccumulator_ne
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-              (Fin.last params.width)))
-          (fun low =>
-            rawAccumulator_inPlaceBit_ne low
-              (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-                (Fin.last params.width)))
-          rawInPlaceAccumulator_targetHigh_ne before
-      have htargetHigh : target.val.testBit params.width = false :=
-        Nat.testBit_lt_two_pow (ZMod.val_lt target)
-      have haccumulatorHigh : accumulator.val.testBit params.width = false :=
-        Nat.testBit_lt_two_pow (ZMod.val_lt accumulator)
-      have hrightHigh :
-          (MAU.Addition.VBECircuit.widenWord params.width accumulator).val.testBit
-              params.width = false := by
-        rw [MAU.Addition.VBECircuit.widenWord_val]
-        exact haccumulatorHigh
-      have hbeforeHigh :
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-              (Fin.last params.width))).get before = false := by
-        calc
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-              (Fin.last params.width))).get before =
-              before.2.2.1.arithmetic.target.val.testBit params.width :=
-            rawInPlaceAccumulatorHighBit_get before
-          _ = (MAU.Addition.VBECircuit.widenWord params.width target).val.testBit
-                params.width := by
-            rw [hbeforeTarget]
-          _ = target.val.testBit params.width := by
-            rw [MAU.Addition.VBECircuit.widenWord_val]
-          _ = false := htargetHigh
-      calc
-        (step before).2.2.1.arithmetic.target.val.testBit params.width =
-            (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-                (Fin.last params.width))).get (step before) :=
-          (rawInPlaceAccumulatorHighBit_get (step before)).symm
-        _ = (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-                (Fin.last params.width))).get
-              (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-                rawAccumulator_inPlaceAccumulator_ne before) := by
-          rw [hstepRaw]
-        _ = (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
-                (Fin.last params.width))).get before := hread
-        _ = false := hbeforeHigh
-        _ = (MAU.Addition.VBECircuit.widenWord params.width accumulator).val.testBit
-              params.width := hrightHigh.symm
-  have hcarry : (step before).2.2.1.arithmetic.carry = false := by
-    simpa [step, rawAccumulatorSwapStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.swapStep_preserves_projection
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne
-        (fun x => x.2.2.1.arithmetic.carry)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
-  have hparked : (step before).2.2.1.arithmetic.parkedSource =
-      (params.modulus.val : Word) := by
-    have hframe :
-        (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-          rawAccumulator_inPlaceAccumulator_ne before).2.2.1.arithmetic.parkedSource =
-          before.2.2.1.arithmetic.parkedSource :=
-      EncodedBit.Word.swapStep_preserves_projection
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne
-        (fun x => x.2.2.1.arithmetic.parkedSource)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
-    calc
-      (step before).2.2.1.arithmetic.parkedSource =
-          (EncodedBit.Word.swapStep rawAccumulatorWord rawInPlaceAccumulatorWord
-            rawAccumulator_inPlaceAccumulator_ne before).2.2.1.arithmetic.parkedSource := by
-        rw [hstepRaw]
-      _ = before.2.2.1.arithmetic.parkedSource := hframe
-      _ = (params.modulus.val : Word) := hbeforeParked
-  have hcarryWork : (step before).2.2.1.arithmetic.carryWork =
-      PlainAdder.Schedule.PowerOfTwo.cleanCarryWork
-        (MAU.Addition.VBECircuit.AdderWidth params.width) := by
-    simpa [step, rawAccumulatorSwapStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.swapStep_preserves_projection
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne
-        (fun x => x.2.2.1.arithmetic.carryWork)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
-  have hflag : (step before).2.2.1.arithmetic.reductionFlag = false := by
-    simpa [step, rawAccumulatorSwapStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.swapStep_preserves_projection
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne
-        (fun x => x.2.2.1.arithmetic.reductionFlag)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
-  have hwork : (step before).2.2.2 = false := by
-    simpa [step, rawAccumulatorSwapStep, before, routingRawRegisters] using
-      EncodedBit.Word.swapStep_preserves_projection
-        rawAccumulatorWord rawInPlaceAccumulatorWord
-        rawAccumulator_inPlaceAccumulator_ne (fun x => x.2.2.2)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
-  change step before =
-    (multiplier, (target,
-      (MAU.Multiplication.Accumulate.VBECircuit.workspaceState params.width
-        source active (params.modulus.val : Word)
-        (MAU.Addition.VBECircuit.widenWord params.width accumulator) false,
-        false)))
-  apply Prod.ext
-  · exact hmultiplier
-  · apply Prod.ext
-    · exact haccumulator
-    · apply Prod.ext
-      · apply inPlaceRegisters_ext
-        · exact hmultiplicand
-        · apply additionRegisters_ext
-          · exact hactive
-          · exact htarget
-          · exact hcarry
-          · exact hparked
-          · exact hcarryWork
-          · exact hflag
-      · exact hwork
+    rw [MAU.Addition.VBECircuit.widenWord_val]
+    refine Fin.lastCases ?_ ?_ bit
+    · have high := EncodedBit.Word.swapStep_get_observed_of_swap_ne
+        rawAccumulatorWord rawInPlaceAccumulatorWord rawAccumulator_inPlaceAccumulator_ne
+        (rawInPlaceBit (MAU.Multiplication.Accumulate.VBECircuit.targetBit params.width
+          (Fin.last params.width)))
+        (fun low => rawAccumulator_inPlaceBit_ne low _)
+        rawInPlaceAccumulator_targetHigh_ne before
+      rw [rawInPlaceAccumulatorHighBit_get, rawInPlaceAccumulatorHighBit_get,
+        beforeTarget, MAU.Addition.VBECircuit.widenWord_val] at high
+      exact high.trans ((Nat.testBit_lt_two_pow (ZMod.val_lt target)).trans
+        (Nat.testBit_lt_two_pow (ZMod.val_lt accumulator)).symm)
+    · intro low
+      have right := EncodedBit.Word.swapStep_get_right_word
+        rawAccumulatorWord rawInPlaceAccumulatorWord rawAccumulator_inPlaceAccumulator_ne
+        rawAccumulator_pairwise_ne rawInPlaceAccumulator_pairwise_ne
+        rawAccumulator_inPlaceAccumulator_cross_ne before
+      exact (rawInPlaceAccumulatorBit_get low (step before)).symm.trans
+        ((congrFun right low).trans (rawAccumulatorBit_get low before))
+  refine Prod.ext hmultiplier (Prod.ext haccumulator (Prod.ext ?_ hwork))
+  exact inPlaceRegisters_ext _ _ hmultiplicand
+    (additionRegisters_ext _ _ hactive htarget hcarry hparked hcarryWork hflag)
 
 /-- The named accumulator swap is the raw routing endpoint transported through
 the field-layout equivalence. -/
@@ -1195,7 +958,6 @@ private lemma accumulatorSwapStep_routing
   congrArg registersEquiv.symm
     (rawAccumulatorSwapStep_routing multiplier source accumulator active target)
 
-set_option exponentiation.threshold 2048 in
 /-- The source xor routing realizes any low-word xor relation while retaining
 the clean high active-source bit and every other workspace field. -/
 private lemma rawSourceCopyStep_routing
@@ -1209,287 +971,48 @@ private lemma rawSourceCopyStep_routing
   let before : RawRegisters :=
     routingRawRegisters multiplier source accumulator active target
   let step := rawSourceCopyStep
-  have hstepRaw :
-      step = EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-        rawInPlaceActiveSourceWord rawInPlaceMultiplicand_activeSource_ne :=
-    rfl
-  have hbeforeAccumulator : before.2.1 = accumulator :=
-    rfl
-  have hbeforeMultiplicand : before.2.2.1.multiplicand = source :=
-    rfl
-  have hbeforeActiveSource :
-      before.2.2.1.arithmetic.activeSource =
-        MAU.Addition.VBECircuit.widenWord params.width active :=
-    rfl
-  change step before =
-    routingRawRegisters multiplier source accumulator result target
-  have hmultiplier : (step before).1 = multiplier := by
-    exact EncodedBit.Word.xorIntoStep_preserves_projection
-      rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-      rawInPlaceMultiplicand_activeSource_ne (fun x => x.1)
-      (fun _ _ => rfl) before
-  have haccumulator : (step before).2.1 = accumulator := by
-    have hframe :
-        (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-          rawInPlaceActiveSourceWord rawInPlaceMultiplicand_activeSource_ne
-          before).2.1 = before.2.1 :=
-      EncodedBit.Word.xorIntoStep_preserves_projection
-        rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne (fun x => x.2.1)
-        (fun _ _ => rfl) before
-    calc
-      (step before).2.1 =
-          (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-            rawInPlaceActiveSourceWord rawInPlaceMultiplicand_activeSource_ne
-            before).2.1 := by
-        rw [hstepRaw]
-      _ = before.2.1 := hframe
-      _ = accumulator := hbeforeAccumulator
-  have hmultiplicand : (step before).2.2.1.multiplicand = source := by
-    have hframe :
-        (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-          rawInPlaceActiveSourceWord rawInPlaceMultiplicand_activeSource_ne
-          before).2.2.1.multiplicand = before.2.2.1.multiplicand :=
-      EncodedBit.Word.xorIntoStep_preserves_projection
-        rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne
-        (fun x => x.2.2.1.multiplicand) (fun _ _ => rfl) before
-    calc
-      (step before).2.2.1.multiplicand =
-          (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-            rawInPlaceActiveSourceWord rawInPlaceMultiplicand_activeSource_ne
-            before).2.2.1.multiplicand := by
-        rw [hstepRaw]
-      _ = before.2.2.1.multiplicand := hframe
-      _ = source := hbeforeMultiplicand
+  have beforeActive : before.2.2.1.arithmetic.activeSource =
+      MAU.Addition.VBECircuit.widenWord params.width active := rfl
+  have frame := EncodedBit.Word.xorIntoStep_preserves_projection
+    rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord rawInPlaceMultiplicand_activeSource_ne
+    (fun x => (x.1, x.2.1, x.2.2.1.multiplicand, x.2.2.1.arithmetic.target,
+      x.2.2.1.arithmetic.carry, x.2.2.1.arithmetic.parkedSource, x.2.2.1.arithmetic.carryWork,
+      x.2.2.1.arithmetic.reductionFlag, x.2.2.2))
+    (fun _ _ => rfl) before
+  simp only [Prod.mk.injEq] at frame
+  obtain ⟨hmultiplier, haccumulator, hmultiplicand, htarget, hcarry, hparked, hcarryWork,
+    hflag, hwork⟩ := frame
   have hactive : (step before).2.2.1.arithmetic.activeSource =
       MAU.Addition.VBECircuit.widenWord params.width result := by
     apply PlainAdder.Schedule.PowerOfTwo.word_eq_of_testBit_eq
     intro bit
-    by_cases hlow : bit.val < params.width
-    · let low : Fin params.width := ⟨bit.val, hlow⟩
-      have hbit :
-          bit = lowSourceIndex low := by
-        apply Fin.ext
-        rfl
-      rw [hbit]
-      have hread :
-          (rawInPlaceActiveSourceWord.bit low).get
-              (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-                rawInPlaceActiveSourceWord
-                rawInPlaceMultiplicand_activeSource_ne before) =
-            ((rawInPlaceActiveSourceWord.bit low).get before ^^
-              (rawInPlaceMultiplicandWord.bit low).get before) :=
-        EncodedBit.Word.xorIntoStep_get_target
-          rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-          rawInPlaceMultiplicand_activeSource_ne low
-          (fun other hne =>
-            rawInPlaceActiveSource_pairwise_ne other low hne)
-          (fun other => Ne.symm
-            (rawInPlaceMultiplicand_activeSource_cross_ne low other)) before
-      have htargetRead (state : RawRegisters) :
-          (rawInPlaceActiveSourceWord.bit low).get state =
-            state.2.2.1.arithmetic.activeSource.val.testBit low.val :=
-        rawInPlaceActiveSourceBit_get low state
-      have hsourceRead (state : RawRegisters) :
-          (rawInPlaceMultiplicandWord.bit low).get state =
-            state.2.2.1.multiplicand.val.testBit low.val :=
-        rawInPlaceMultiplicandBit_get low state
-      have hinputTarget :
-          (rawInPlaceActiveSourceWord.bit low).get before =
-            active.val.testBit low.val := by
-        calc
-          (rawInPlaceActiveSourceWord.bit low).get before =
-              before.2.2.1.arithmetic.activeSource.val.testBit low.val :=
-            htargetRead before
-          _ = (MAU.Addition.VBECircuit.widenWord params.width active).val.testBit
-                low.val := by
-            rw [hbeforeActiveSource]
-          _ = active.val.testBit low.val := by
-            rw [MAU.Addition.VBECircuit.widenWord_val]
-      have hinputSource :
-          (rawInPlaceMultiplicandWord.bit low).get before =
-            source.val.testBit low.val := by
-        calc
-          (rawInPlaceMultiplicandWord.bit low).get before =
-              before.2.2.1.multiplicand.val.testBit low.val :=
-            hsourceRead before
-          _ = source.val.testBit low.val := by
-            rw [hbeforeMultiplicand]
-      have hxor :
-          ((rawInPlaceActiveSourceWord.bit low).get before ^^
-            (rawInPlaceMultiplicandWord.bit low).get before) =
-              (active.val.testBit low.val ^^ source.val.testBit low.val) :=
-        congrArg₂ Bool.xor hinputTarget hinputSource
-      have hwidenResult :
-          (MAU.Addition.VBECircuit.widenWord params.width result).val.testBit
-              low.val = result.val.testBit low.val := by
-        rw [MAU.Addition.VBECircuit.widenWord_val]
-      calc
-        (step before).2.2.1.arithmetic.activeSource.val.testBit low.val =
-            (rawInPlaceActiveSourceWord.bit low).get (step before) :=
-          (htargetRead (step before)).symm
-        _ = (rawInPlaceActiveSourceWord.bit low).get
-              (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-                rawInPlaceActiveSourceWord
-                rawInPlaceMultiplicand_activeSource_ne before) := by
-          rw [hstepRaw]
-        _ = ((rawInPlaceActiveSourceWord.bit low).get before ^^
-              (rawInPlaceMultiplicandWord.bit low).get before) := hread
-        _ = (active.val.testBit low.val ^^ source.val.testBit low.val) := hxor
-        _ = result.val.testBit low.val := (hresult low).symm
-        _ = (MAU.Addition.VBECircuit.widenWord params.width result).val.testBit
-              low.val := hwidenResult.symm
-    · have hlast :
-          bit = (Fin.last params.width :
-            Fin (MAU.Addition.VBECircuit.AdderWidth params.width)) := by
-        apply Fin.ext
-        have hbitLt := bit.isLt
-        simp only [MAU.Addition.VBECircuit.AdderWidth, Fin.val_last] at hbitLt ⊢
-        omega
-      have hlastVal : (Fin.last params.width).val = params.width :=
-        rfl
-      rw [hlast, hlastVal]
-      have hread :
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-              (Fin.last params.width))).get
-              (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-                rawInPlaceActiveSourceWord
-                rawInPlaceMultiplicand_activeSource_ne before) =
-            (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-                (Fin.last params.width))).get before :=
-        EncodedBit.Word.xorIntoStep_get_observed_of_target_ne
-          rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-          rawInPlaceMultiplicand_activeSource_ne
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-              (Fin.last params.width)))
-          rawInPlaceActiveSource_activeHigh_ne before
-      have hactiveHigh : active.val.testBit params.width = false :=
-        Nat.testBit_lt_two_pow (ZMod.val_lt active)
-      have hresultHigh : result.val.testBit params.width = false :=
-        Nat.testBit_lt_two_pow (ZMod.val_lt result)
-      have hrightHigh :
-          (MAU.Addition.VBECircuit.widenWord params.width result).val.testBit
-              params.width = false := by
-        rw [MAU.Addition.VBECircuit.widenWord_val]
-        exact hresultHigh
-      have hbeforeHigh :
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-              (Fin.last params.width))).get before = false := by
-        calc
-          (rawInPlaceBit
-            (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-              (Fin.last params.width))).get before =
-              before.2.2.1.arithmetic.activeSource.val.testBit params.width :=
-            rawInPlaceActiveSourceHighBit_get before
-          _ = (MAU.Addition.VBECircuit.widenWord params.width active).val.testBit
-                params.width := by
-            rw [hbeforeActiveSource]
-          _ = active.val.testBit params.width := by
-            rw [MAU.Addition.VBECircuit.widenWord_val]
-          _ = false := hactiveHigh
-      calc
-        (step before).2.2.1.arithmetic.activeSource.val.testBit params.width =
-            (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-                (Fin.last params.width))).get (step before) :=
-          (rawInPlaceActiveSourceHighBit_get (step before)).symm
-        _ = (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-                (Fin.last params.width))).get
-              (EncodedBit.Word.xorIntoStep rawInPlaceMultiplicandWord
-                rawInPlaceActiveSourceWord
-                rawInPlaceMultiplicand_activeSource_ne before) := by
-          rw [hstepRaw]
-        _ = (rawInPlaceBit
-              (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
-                (Fin.last params.width))).get before := hread
-        _ = false := hbeforeHigh
-        _ = (MAU.Addition.VBECircuit.widenWord params.width result).val.testBit
-              params.width := hrightHigh.symm
-  have htarget : (step before).2.2.1.arithmetic.target =
-      MAU.Addition.VBECircuit.widenWord params.width target := by
-    simpa [step, rawSourceCopyStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.xorIntoStep_preserves_projection
+    rw [MAU.Addition.VBECircuit.widenWord_val]
+    refine Fin.lastCases ?_ ?_ bit
+    · have high := EncodedBit.Word.xorIntoStep_get_observed_of_target_ne
         rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
         rawInPlaceMultiplicand_activeSource_ne
-        (fun x => x.2.2.1.arithmetic.target) (fun _ _ => rfl) before
-  have hcarry : (step before).2.2.1.arithmetic.carry = false := by
-    simpa [step, rawSourceCopyStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.xorIntoStep_preserves_projection
+        (rawInPlaceBit (MAU.Multiplication.Accumulate.VBECircuit.activeSourceBit params.width
+          (Fin.last params.width)))
+        rawInPlaceActiveSource_activeHigh_ne before
+      rw [rawInPlaceActiveSourceHighBit_get, rawInPlaceActiveSourceHighBit_get,
+        beforeActive, MAU.Addition.VBECircuit.widenWord_val] at high
+      exact high.trans ((Nat.testBit_lt_two_pow (ZMod.val_lt active)).trans
+        (Nat.testBit_lt_two_pow (ZMod.val_lt result)).symm)
+    · intro low
+      have read := EncodedBit.Word.xorIntoStep_get_target
         rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne
-        (fun x => x.2.2.1.arithmetic.carry) (fun _ _ => rfl) before
-  have hparked : (step before).2.2.1.arithmetic.parkedSource =
-      (params.modulus.val : Word) := by
-    simpa [step, rawSourceCopyStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.xorIntoStep_preserves_projection
-        rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne
-        (fun x => x.2.2.1.arithmetic.parkedSource) (fun _ _ => rfl) before
-  have hcarryWork : (step before).2.2.1.arithmetic.carryWork =
-      PlainAdder.Schedule.PowerOfTwo.cleanCarryWork
-        (MAU.Addition.VBECircuit.AdderWidth params.width) := by
-    simpa [step, rawSourceCopyStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.xorIntoStep_preserves_projection
-        rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne
-        (fun x => x.2.2.1.arithmetic.carryWork) (fun _ _ => rfl) before
-  have hflag : (step before).2.2.1.arithmetic.reductionFlag = false := by
-    simpa [step, rawSourceCopyStep, before, routingRawRegisters,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      EncodedBit.Word.xorIntoStep_preserves_projection
-        rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne
-        (fun x => x.2.2.1.arithmetic.reductionFlag) (fun _ _ => rfl) before
-  have hwork : (step before).2.2.2 = false := by
-    simpa [step, rawSourceCopyStep, before, routingRawRegisters] using
-      EncodedBit.Word.xorIntoStep_preserves_projection
-        rawInPlaceMultiplicandWord rawInPlaceActiveSourceWord
-        rawInPlaceMultiplicand_activeSource_ne (fun x => x.2.2.2)
-        (fun _ _ => rfl) before
-  change step before =
-    (multiplier, (accumulator,
-      (MAU.Multiplication.Accumulate.VBECircuit.workspaceState params.width
-        source result (params.modulus.val : Word)
-        (MAU.Addition.VBECircuit.widenWord params.width target) false,
-        false)))
-  apply Prod.ext
-  · exact hmultiplier
-  · apply Prod.ext
-    · exact haccumulator
-    · apply Prod.ext
-      · apply
-          (MAU.Multiplication.Accumulate.VBECircuit.registersEquiv
-            params.width).injective
-        change
-          ((step before).2.2.1.multiplicand,
-            (step before).2.2.1.arithmetic) =
-            (source,
-              MAU.Addition.VBECircuit.sourceSwapCleanState params.width result
-                (params.modulus.val : Word)
-                (MAU.Addition.VBECircuit.widenWord params.width target) false)
-        apply Prod.ext
-        · exact hmultiplicand
-        · apply
-            (MAU.Addition.VBECircuit.registersEquiv params.width).injective
-          simp [MAU.Addition.VBECircuit.registersEquiv,
-            MAU.Addition.VBECircuit.sourceSwapCleanState, hactive, htarget,
-            hcarry, hparked, hcarryWork, hflag]
-      · exact hwork
+        rawInPlaceMultiplicand_activeSource_ne low
+        (fun other hne => rawInPlaceActiveSource_pairwise_ne other low hne)
+        (fun other => Ne.symm (rawInPlaceMultiplicand_activeSource_cross_ne low other)) before
+      have input : (rawInPlaceActiveSourceBit low).get before =
+          active.val.testBit low.val := by
+        rw [rawInPlaceActiveSourceBit_get, beforeActive, MAU.Addition.VBECircuit.widenWord_val]
+      exact (rawInPlaceActiveSourceBit_get low (step before)).symm.trans
+        (read.trans ((congrArg₂ Bool.xor input (rawInPlaceMultiplicandBit_get low before)).trans
+          (hresult low).symm))
+  refine Prod.ext hmultiplier (Prod.ext haccumulator (Prod.ext ?_ hwork))
+  exact inPlaceRegisters_ext _ _ hmultiplicand
+    (additionRegisters_ext _ _ hactive htarget hcarry hparked hcarryWork hflag)
 
 /-- The named source xor endpoint is the raw routing endpoint transported
 through the field-layout equivalence. -/
@@ -1528,7 +1051,6 @@ private lemma sourceUnloadStep_routing_source
   intro bit
   simp
 
-set_option exponentiation.threshold 2048 in
 /-- The raw lifted unconditional VBE schedule adds the routed active source
 into the routed target and restores every arithmetic auxiliary field. -/
 private lemma rawUncontrolledAddStep_routing
@@ -2383,7 +1905,6 @@ private lemma rawDoublingCleanupStep_routing
       MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
       MAU.Addition.VBECircuit.sourceSwapCleanState]
 
-set_option exponentiation.threshold 2048 in
 /-- Actual shift/reduce source-doubling circuit in the common carrier. -/
 def doublingCircuit : UnitaryCircuit AlgorithmGate.model .empty
   (QubitLayout.canonical (rawEncoding.width)).toQuantum :=
@@ -2468,7 +1989,6 @@ lemma doublingStep_cleanEndpoint (x : Data) :
     MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
     MAU.Addition.VBECircuit.sourceSwapCleanState, hdoubleVal]
 
-set_option exponentiation.threshold 2048 in
 /-- The literal shift/reduce circuit realizes its named action. -/
 lemma doubling_realizes :
     UnitaryCircuit.Realizes encoding doublingCircuit environment doublingStep := by
@@ -2542,7 +2062,6 @@ lemma rawSelectedAddStep_registersEquiv (bit : Fin params.width)
     stageStep rawSelectedAddStep
   simp only [Equiv.apply_symm_apply]
 
-set_option exponentiation.threshold 2048 in
 /-- The composed accumulator-routing and selected-add circuit realizes its
 full named action. -/
 lemma selectedAdd_realizes (bit : Fin params.width) :
@@ -2809,7 +2328,6 @@ lemma rawRoundStep_registersEquiv (bit : Fin params.width) (x : Registers) :
   rw [rawSelectedAddStep_registersEquiv]
   simp only [Equiv.apply_symm_apply]
 
-set_option exponentiation.threshold 2048 in
 /-- One actual selected-add/doubling round realizes its named action. -/
 lemma roundCircuit_realizes (bit : Fin params.width) :
     UnitaryCircuit.Realizes encoding (roundCircuit bit) environment (roundStep bit) := by

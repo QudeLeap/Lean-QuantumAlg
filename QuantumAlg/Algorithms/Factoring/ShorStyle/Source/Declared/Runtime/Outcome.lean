@@ -105,7 +105,7 @@ private lemma measured_bit (basis : (Storage.context base N).register.Index)
     decide ((basis (readout base N sameWires index).wire).val = 1) =
       (OrderFinding.Native.measurement (phaseBits N) (modulusBits N)).readout
         (basisEquiv N ((Storage.quantumWires base N).trans sameWires) basis) index := by
-  let source := (OrderFinding.Native.measurement (phaseBits N) (modulusBits N)).logical_idx index
+  let source := (OrderFinding.Native.measurement (phaseBits N) (modulusBits N)).logicalIdx index
   let binary := basisEquiv N ((Storage.quantumWires base N).trans sameWires) basis
   have finiteValue := wire_value base N sameWires basis source
   have bit := (OrderFinding.Native.sourceLayout (phaseBits N) (modulusBits N)).binaryIndexEquiv_bit

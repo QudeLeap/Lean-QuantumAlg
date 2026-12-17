@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Negative.Record
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.MAC.Execution
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.Execution
 
 /-!
 # Complete negative MAC records and restoration

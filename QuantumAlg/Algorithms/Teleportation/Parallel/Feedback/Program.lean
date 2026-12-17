@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Feedback.View
 import all QuantumAlg.Components.Gates.ClassicalMask.Native.Execution
 import all QuantumAlg.Core.Execution.Circuit.LayoutView
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 
 /-!
 # Two actual parallel feedback banks on the original supplied systems

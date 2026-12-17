@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Readout
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Readout
-import all QuantumAlg.Core.Execution.Measurement.Matrix
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
 # Complete independent source law of the executed ECDLP sampler

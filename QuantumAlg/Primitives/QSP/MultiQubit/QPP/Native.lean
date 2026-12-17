@@ -13,8 +13,6 @@ public import QuantumAlg.Components.Gates.Rotation.Operator
 import all QuantumAlg.Components.Oracle.QPP
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Native QPP alternating word

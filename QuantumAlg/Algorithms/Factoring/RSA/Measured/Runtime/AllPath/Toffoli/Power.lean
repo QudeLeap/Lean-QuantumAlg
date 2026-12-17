@@ -8,40 +8,14 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Frame
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Scope.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Coordinates
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Resources.Native
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Carry.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Carry.Gates
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Streaming.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Streaming
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Tail.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Offset
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Bits
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Gates
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Gates
 
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Circuit
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Adder
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Comparison.Complete
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Comparison.Active
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Comparison.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Comparison.Preparation
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Preparation
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Scope.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Capacity.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Capacity.Dyadic
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Program
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Comparison.Gates
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induction
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Row.Resources
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.MAC.Program
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Clean.Resources
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Negative.Resources
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Prepared.Resources
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Resources
 
 /-!
 # Native costs on arbitrary stored paths of measured modular powering

@@ -8,7 +8,6 @@ module
 
 import all
   QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Parallel.Forward.Execution
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Direct paired EEA execution with arbitrary coherent original/reference correlations

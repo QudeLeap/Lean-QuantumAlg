@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Source
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Operator
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.View.Source
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Pair.Frame
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Workspace
-import all QuantumAlg.Core.Execution.Classical.Workspace.Record
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Induction
 
 /-! # The real lexical preparation applies the original parallel word on its full record -/

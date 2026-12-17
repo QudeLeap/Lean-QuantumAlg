@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Native
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Parallel
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
 
 /-!
 # Actual numerator Hadamard, Z writes, and stored-result X reset

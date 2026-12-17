@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Normalize
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-! # Complete native arithmetic path for the original raw generator -/
 

@@ -11,14 +11,8 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Seed
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Selected
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.WeightedOutcome
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 import all QuantumAlg.Core.Execution.Reference.Observation
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Classical.Composition
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Results.Laws
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.ResultWidth
 import all QuantumAlg.Util.PMF.VectorMass
 
 /-! # The original chronological vector law on the actual literal E–H circuit -/

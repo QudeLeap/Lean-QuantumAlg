@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Small.ControlledZeroReflection
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ControlledZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 
 /-!
 # Exact elementary resources of the controlled source reflection

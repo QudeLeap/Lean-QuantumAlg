@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Window.Coordinates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Control
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
 
 /-!
 # Actual TTK coefficient arithmetic at the original little-endian wires

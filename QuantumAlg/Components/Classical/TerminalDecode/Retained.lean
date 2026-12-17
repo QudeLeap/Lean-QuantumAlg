@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.TerminalDecode.Resources
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Complete retained terminal-decoder run and native bounds

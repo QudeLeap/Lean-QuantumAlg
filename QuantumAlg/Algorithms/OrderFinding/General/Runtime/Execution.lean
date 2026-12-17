@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Readout
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Correctness
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Specification
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Specification
 import all QuantumAlg.Core.Execution.MappedTail
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 

@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.Input.Embedding
 import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
 import all QuantumAlg.Core.Execution.Input.Oracle
 import all QuantumAlg.Core.Execution.State.Marginal.Reference
-import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!

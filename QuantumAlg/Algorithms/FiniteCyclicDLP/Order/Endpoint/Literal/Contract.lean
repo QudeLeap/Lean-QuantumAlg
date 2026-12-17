@@ -11,8 +11,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Final
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Events
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Recovery
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Size
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Space
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Time
 
 /-! # Independent resources for the original retained-bank all-order solver -/
 

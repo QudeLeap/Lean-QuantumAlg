@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Util.Polynomial.Complement.Laurent.Certificate
 import QuantumAlg.Init
-import all QuantumAlg.Util.Complex
-import all QuantumAlg.Util.Polynomial.Laurent
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Complex.Polynomial.Basic

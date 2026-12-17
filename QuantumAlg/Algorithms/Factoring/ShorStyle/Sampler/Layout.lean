@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # The actual eleven lexical sampler cells

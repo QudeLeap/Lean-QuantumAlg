@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Formula
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
 import all QuantumAlg.Util.PMF.VectorMass
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Original conditional independent-member law of the actual parent kernels
@@ -24,7 +22,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program.Probability
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open scoped BigOperators

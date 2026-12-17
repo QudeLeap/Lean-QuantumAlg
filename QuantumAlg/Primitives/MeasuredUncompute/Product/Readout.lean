@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Ports
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Frame
-import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Actual product grouping reads X, Y, A and the complete retained history

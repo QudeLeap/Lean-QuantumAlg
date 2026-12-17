@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Resources
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # The large-order prefix never runs the scan on a supported record -/
 

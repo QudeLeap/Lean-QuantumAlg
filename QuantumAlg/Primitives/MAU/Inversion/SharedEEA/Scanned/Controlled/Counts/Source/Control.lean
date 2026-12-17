@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.SourceWord.Resources
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.SourceWord
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Predicated
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-!
 # Native ledgers of actual source-prefix lifts and selected predicate payloads

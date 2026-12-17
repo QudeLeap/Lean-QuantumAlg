@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Schedule
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Prefix.Hadamard
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
-import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Context.Union.References
 
 /-! # Two actual parallel preparation banks share the borrowed order through paid copies -/
 

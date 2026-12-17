@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Measurement
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Scope
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Resources
-import all QuantumAlg.Components.Gates.ClassicalMask.Selector.Resources
-import all QuantumAlg.Core.Base.Depth.Transform
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Fixed correction on the original retained numerator outcomes -/
 

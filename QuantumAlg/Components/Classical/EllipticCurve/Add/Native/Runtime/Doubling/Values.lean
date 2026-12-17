@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Doubling.Values
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Doubling.Execution
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine.Chronology
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add.Values
 
 /-!

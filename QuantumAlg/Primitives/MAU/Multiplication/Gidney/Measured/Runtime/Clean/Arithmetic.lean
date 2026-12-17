@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Clean.Execution
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Negative.Arithmetic
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Semantics
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Native
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Word.Negative
 
 /-!

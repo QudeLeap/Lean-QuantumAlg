@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Layer.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Inputs.Rows
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 
 /-!
 # Original loaded inputs through each actual complete binary layer

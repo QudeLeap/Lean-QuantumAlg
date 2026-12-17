@@ -10,12 +10,11 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.State
 public import QuantumAlg.Core.Measure
 public import QuantumAlg.Core.Measure.Distribution
 public import QuantumAlg.Util.FinPow.BinaryBasis
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Readout.Outcome
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Readout.Outcome
 import all QuantumAlg.Core.Measure
 import all QuantumAlg.Core.Measure.Distribution
-import all QuantumAlg.Core.Base.State.Normalized
 import all QuantumAlg.Util.FinPow.BinaryBasis
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Readout.Outcome
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Readout.Outcome
 
 /-!
 # Born distribution of the native-dimensional known-order experiment

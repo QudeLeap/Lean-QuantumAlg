@@ -7,17 +7,10 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Charges
-import all QuantumAlg.Core.Execution.Circuit.Switch
-import all QuantumAlg.Core.Execution.Circuit.Switch.Bit
 import all QuantumAlg.Core.Execution.Circuit.Support.Path
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.PositivePath
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
-import all QuantumAlg.Core.Base.Depth.WeightedCost
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Supported
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Support
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Semantics
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Prefix.Resources
 
 /-! # Charges for the branch selected on each supported input -/
 

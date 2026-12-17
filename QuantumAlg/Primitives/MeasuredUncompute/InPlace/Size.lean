@@ -8,21 +8,9 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Preparation
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Controlled.Resources
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.EEAFrame
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.ReusedEEA
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Frame
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Runtime
-import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Swap
-import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Swap.Parallel
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Inverse.Runtime.Frame
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint.Size
 import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad.Size
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Core.Execution.Preparation.Loaded
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Stored sizes of common components in the measured arithmetic programs -/
 

@@ -10,15 +10,12 @@ public import QuantumAlg.Components.GateModel.CliffordT
 public import QuantumAlg.Components.Gates.Rotation.Operator
 public import QuantumAlg.Core.Base.UnitaryCircuit.Realization
 import all QuantumAlg.Components.GateModel.CliffordT
-import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Gates.Rotation.Operator
 import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.Gate.OperatorNorm.Reindex
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Strict single-qubit Clifford+T words and exact-phase rotation certificates

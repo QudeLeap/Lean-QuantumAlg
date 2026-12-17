@@ -101,10 +101,10 @@ private lemma reciprocalSquareShiftedSubset_le
   · subst s
     simp only [Finset.sum_empty]
     positivity
-  let first := s.min' (Finset.nonempty_iff_ne_empty.mpr hs)
-  let last := s.max' (Finset.nonempty_iff_ne_empty.mpr hs)
+  let first := s.min' (Finset.ne_empty_iff_nonempty.mp hs)
+  let last := s.max' (Finset.ne_empty_iff_nonempty.mp hs)
   have hfirst_mem : first ∈ s := by
-    exact Finset.min'_mem s (Finset.nonempty_iff_ne_empty.mpr hs)
+    exact Finset.min'_mem s (Finset.ne_empty_iff_nonempty.mp hs)
   have hfirst : ρ <= a + (first : Real) := hfar first hfirst_mem
   have hfirst_pos : 0 < a + (first : Real) := hrho.trans_le hfirst
   have hsubset : s ⊆ Finset.Icc first last := by

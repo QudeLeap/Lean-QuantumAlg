@@ -8,12 +8,9 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Resources
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 import all QuantumAlg.Core.Execution.Preparation.Resources
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Accounting
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Round.Budget
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Resources
 
 /-!
@@ -32,7 +29,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines
 open EkeraHastadStyle.Canonical
@@ -66,7 +63,7 @@ def sourceEventBudget (N : Nat) : ResourcePool Model :=
 /-- Recovery retains the existing complete native ledger for every fixed-batch pair. -/
 def recoveryEventBudget (N : Nat) : ResourcePool Model :=
   LatticeFixedBatchRecoveryMachine.eventEnvelope (model := Model) N
-    configuration.additionalMembers
+    Configuration.additionalMembers
 
 /-- All configured complete rounds precede one full actual recovery on each batch. -/
 def bodyEventBudget (N : Nat) : ResourcePool Model :=

@@ -48,9 +48,8 @@ public def rotZOp (φ : ℝ) : UnitaryOperator (Qubits 1) :=
       generalize Real.sin (θ / 2) = s at hcs' ⊢
       ext i j
       fin_cases i <;> fin_cases j <;>
-        · simp [Matrix.mul_apply, Matrix.star_apply, Complex.conj_ofReal]
-          try ring_nf
-          try linear_combination hcs')
+        simp [Matrix.mul_apply, Matrix.star_apply, Complex.conj_ofReal] <;>
+        ring_nf <;> linear_combination hcs')
 
 /-- A Y rotation sends the zero basis vector to its two real-amplitude
 branches. -/

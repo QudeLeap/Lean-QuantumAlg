@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual full-address dirty-target XOR beside an arbitrary reference

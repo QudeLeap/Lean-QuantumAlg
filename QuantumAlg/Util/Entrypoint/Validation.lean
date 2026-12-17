@@ -221,9 +221,9 @@ private def withControlledPointAdditionBinders {α : Type} (mainType problemType
       `QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.Parameters
     requireOwner parameterType
       `QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication
-    unless (← params.fvarId!.getDecl).binderInfo.isInstImplicit &&
+    unless (← params.fvarId!.getDecl).binderInfo.isExplicit &&
         (← inferType params).isConstOf parameterType do
-      throwError "ENTRYPOINT_BINDERS: expected the original fitted arithmetic parameters"
+      throwError "ENTRYPOINT_BINDERS: expected explicit fitted arithmetic parameters"
     for index in [1, 2] do
       unless ← isProp (← inferType parameters[index]!) do
         throwError "ENTRYPOINT_BINDERS: expected mathematical side conditions"
@@ -664,9 +664,9 @@ private def requireECDLPTelescope (parameters : Array Expr) (flavor : ECDLPFlavo
       let expansionName := `QuantumAlg.FiniteCyclicDLP.OrderExpansion
       let budgetName := `QuantumAlg.Factoring.FailureBudget
       let wellFormed := `QuantumAlg.Factoring.FailureBudget.WellFormed
-      requireOwner expansionName `QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Expansion
-      requireOwner budgetName `QuantumAlg.Algorithms.Factoring.Common
-      requireOwner wellFormed `QuantumAlg.Algorithms.Factoring.Common
+      requireOwner expansionName `QuantumAlg.Util.FiniteCyclicDLP.Order.Expansion
+      requireOwner budgetName `QuantumAlg.Util.FailureBudget
+      requireOwner wellFormed `QuantumAlg.Util.FailureBudget
       unless expansionDecl.binderInfo.isExplicit &&
           expansionDecl.type.consumeMData ==
             mkApp (mkConst expansionName) (← ecdlpSubgroupOrder source) &&

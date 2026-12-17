@@ -450,7 +450,7 @@ lemma bind_eventProbability_ge_goodMass_mul
       rw [ENNReal.tsum_mul_right]
     _ ≤ ∑' input, distribution input *
         (kernel input).toOuterMeasure {output | event output} := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro input
       by_cases hexceptional : exceptional input
       · simp [hexceptional]
@@ -578,7 +578,7 @@ lemma independentReplicate_containsEventProbability_le {Sample : Type}
             (∑' sample, if event sample then distribution sample else 0) +
               (∑' sample, if ¬ event sample then distribution sample else 0) *
                 tailMass := by
-          rw [← ENNReal.tsum_mul_right, ← ENNReal.tsum_add]
+          rw [← ENNReal.tsum_mul_right, ← tsum_add]
           apply tsum_congr
           intro sample
           by_cases hsample : event sample <;> simp [hsample]
@@ -652,7 +652,7 @@ lemma independentReplicate_hasPairProbability_le {Sample : Type}
                 {samples | HasPair relation samples}) ≤
             ∑' head, distribution head *
               ((count : ENNReal) * secondMass head + tailPairMass) := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro head
           exact mul_le_mul_right ((hmapLe head).trans (by
             simpa [add_comm] using
@@ -681,7 +681,7 @@ lemma independentReplicate_hasPairProbability_le {Sample : Type}
                 tailPairMass := by
             rw [ENNReal.tsum_mul_right, distribution.tsum_coe, one_mul]
           simp_rw [mul_add]
-          rw [ENNReal.tsum_add, hfirst, htail]
+          rw [tsum_add, hfirst, htail]
         _ ≤ (count : ENNReal) * pairMass +
               (count.choose 2 : ENNReal) * pairMass := by
           simpa [tailPairMass, pairMass] using
@@ -878,7 +878,7 @@ lemma independentReplicate_exactlyOneProbability_eq {Sample : Type}
               (∑' sample, if ¬ event sample then distribution sample else 0) *
                 ((count : ENNReal) * successMass *
                   failureMass ^ (count - 1)) := by
-              rw [ENNReal.tsum_add, ENNReal.tsum_mul_right,
+              rw [tsum_add, ENNReal.tsum_mul_right,
                 ENNReal.tsum_mul_right]
         _ = successMass * failureMass ^ count +
               failureMass * ((count : ENNReal) * successMass *
@@ -912,7 +912,7 @@ lemma independentReplicate_lessThanTwoProbability_eq {Sample : Type}
         (independentReplicate distribution count).toOuterMeasure
           {samples | EventCount event samples = 1} := by
       simp only [PMF.toOuterMeasure_apply]
-      rw [← ENNReal.tsum_add]
+      rw [← tsum_add]
       apply tsum_congr
       intro samples
       simp only [Set.indicator_apply, Set.mem_ofPred_eq]
@@ -981,7 +981,7 @@ public lemma independentReplicate_successProbability_ge {Sample : Type}
   rw [independentReplicate_successProbability_eq]
   apply htarget.trans
   apply tsub_le_tsub_left
-  apply pow_le_pow_left'
+  apply pow_le_pow_left
   have hfailure :
       distribution.toOuterMeasure {sample | ¬ event sample} =
         1 - distribution.toOuterMeasure {sample | event sample} := by

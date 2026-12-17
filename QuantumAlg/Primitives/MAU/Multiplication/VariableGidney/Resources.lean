@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Program
-import all QuantumAlg.Components.Encoded.BitGates.Resources
-import all QuantumAlg.Core.Base.Accounting.Support
 
 /-!
 # Independent native resources of three-word variable multiplication

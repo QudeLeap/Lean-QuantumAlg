@@ -12,7 +12,6 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Tactic
 
 /-!
 # Fourier expansion of an exponentially conjugated Hermitian matrix

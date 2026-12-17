@@ -9,11 +9,6 @@ module
 public import QuantumAlg.Primitives.QFT.Lowering
 import all QuantumAlg.Primitives.QFT.Lowering
 import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement.Depth
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
-import all QuantumAlg.Components.Gates.ControlledPhase.Semantics
-import all QuantumAlg.Components.Gates.ControlledPhase.Construction
-import all QuantumAlg.Components.Gates.Swap
 
 /-! # Dependency depth of the actual Fourier gate expansion -/
 

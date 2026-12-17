@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Streaming.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual runtime carry records and preservation of the stored offset

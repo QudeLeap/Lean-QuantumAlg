@@ -8,14 +8,12 @@ module
 
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit.Depth
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Placement
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed.Space
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Bounds
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-! # Unit depth of the original fixed measured tail and a real compiled member -/
 

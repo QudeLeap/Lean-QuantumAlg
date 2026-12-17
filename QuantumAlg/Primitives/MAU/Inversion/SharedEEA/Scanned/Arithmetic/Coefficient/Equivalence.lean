@@ -8,15 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Coordinates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Coefficient.Window
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Top.Placement
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Arithmetic.Template.Window
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Total
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Encoding
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Window.Program
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Window.Program
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Source
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Compose
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Retain
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Flag.Action
 
 /-!

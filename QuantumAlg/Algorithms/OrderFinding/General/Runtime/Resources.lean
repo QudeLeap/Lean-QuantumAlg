@@ -16,7 +16,6 @@ import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Depth
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Resources
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Depth
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Actual event and depth bounds of the runtime general-order program

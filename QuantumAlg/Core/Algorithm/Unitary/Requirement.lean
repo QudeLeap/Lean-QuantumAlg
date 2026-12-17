@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Core.Execution.State.Requirement
 import all QuantumAlg.Core.Algorithm.Unitary.Laws
 import all QuantumAlg.Core.Execution.State.Requirement
-import all QuantumAlg.Core.Execution.State.Promise
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.Observe
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Base.State.Density
 
 /-!
 # Independent complete-state targets for unitary execution

@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Util.Polynomial.Trigonometric
 import all QuantumAlg.Util.Polynomial.Trigonometric
 public import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic
 
 /-!
 # Fourier representation of the quantum kernel

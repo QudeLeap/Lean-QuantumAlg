@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Recursion
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!
 # Actual Fourier stage grouped by complete original storage

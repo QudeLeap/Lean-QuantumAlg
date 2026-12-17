@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # Count the real fixed full selector and every stored leaf -/
 

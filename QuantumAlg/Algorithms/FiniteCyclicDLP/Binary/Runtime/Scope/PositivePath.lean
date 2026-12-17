@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Observation
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.PathResources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Source.Terminal
 
 /-! # Each positive returned path has an actual positive path before releasing the workspace -/
 

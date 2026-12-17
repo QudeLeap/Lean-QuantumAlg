@@ -38,28 +38,28 @@ abbrev Input (E : PrimeFieldShortWeierstrass p) (Q : AffinePoint E) :=
 /-- The input subtype exposes the reusable generic-addition predicate. -/
 lemma input_generic {E : PrimeFieldShortWeierstrass p} {Q : AffinePoint E}
     (P : Input E Q) :
-    GenericAddDomain P.1 Q :=
-  P.2
+    GenericAddDomain P.val Q :=
+  P.property
 
 /-- Encode the finite affine point carried by a generic-addition input. -/
 def encodeInput {E : PrimeFieldShortWeierstrass p} {Q : AffinePoint E} {n : ℕ}
     (encoding : PointEncoding E n) (P : Input E Q) :
     Fin (2 ^ n) × Fin (2 ^ n) :=
-  P.1.encode encoding
+  P.val.encode encoding
 
 /-- Encoded generic-addition inputs are valid finite-point encodings. -/
 lemma encodeInput_isValid {E : PrimeFieldShortWeierstrass p}
     {Q : AffinePoint E} {n : ℕ}
     (encoding : PointEncoding E n) (P : Input E Q) :
     encoding.IsValidFiniteEncoding (encodeInput encoding P) :=
-  P.1.encode_isValid encoding
+  P.val.encode_isValid encoding
 
 /-- Decoding an encoded generic-addition input recovers its affine coordinates. -/
 lemma encodeInput_decodes {E : PrimeFieldShortWeierstrass p}
     {Q : AffinePoint E} {n : ℕ}
     (encoding : PointEncoding E n) (P : Input E Q) :
-    encoding.decodeFiniteCoordinates (encodeInput encoding P) = (P.1.x, P.1.y) :=
-  AffinePoint.decodeFiniteCoordinates_encode encoding P.1
+    encoding.decodeFiniteCoordinates (encodeInput encoding P) = (P.val.x, P.val.y) :=
+  AffinePoint.decodeFiniteCoordinates_encode encoding P.val
 
 /-- Equality of encoded generic-addition inputs gives equality of their affine
 coordinates. -/
@@ -67,7 +67,7 @@ lemma encodeInput_ext {E : PrimeFieldShortWeierstrass p}
     {Q : AffinePoint E} {n : ℕ}
     (encoding : PointEncoding E n) {P R : Input E Q}
     (h : encodeInput encoding P = encodeInput encoding R) :
-    P.1.x = R.1.x ∧ P.1.y = R.1.y :=
+    P.val.x = R.val.x ∧ P.val.y = R.val.y :=
   AffinePoint.encode_ext encoding h
 
 /-- Encoded endpoint evidence for generic ECADD: the input encoding decodes to
@@ -79,17 +79,17 @@ structure EncodedEndpointEvidence (E : PrimeFieldShortWeierstrass p)
   inputValid :
     encoding.IsValidFiniteEncoding (encodeInput encoding P)
   inputDecodes :
-    encoding.decodeFiniteCoordinates (encodeInput encoding P) = (P.1.x, P.1.y)
+    encoding.decodeFiniteCoordinates (encodeInput encoding P) = (P.val.x, P.val.y)
   outputValid :
-    encoding.IsValidFiniteEncoding ((genericAddPoint E P.1 Q P.2).encode encoding)
+    encoding.IsValidFiniteEncoding ((genericAddPoint E P.val Q P.property).encode encoding)
   outputDecodes :
-    encoding.decodeFiniteCoordinates ((genericAddPoint E P.1 Q P.2).encode encoding) =
-      (genericAddX E P.1 Q, genericAddY E P.1 Q)
+    encoding.decodeFiniteCoordinates ((genericAddPoint E P.val Q P.property).encode encoding) =
+      (genericAddX E P.val Q, genericAddY E P.val Q)
   outputGroupLaw :
-    P.1.toMathlib + Q.toMathlib =
+    P.val.toMathlib + Q.toMathlib =
       WeierstrassCurve.Affine.Point.some
-        (genericAddX E P.1 Q) (genericAddY E P.1 Q)
-        (genericAdd_nonsingular E P.1 Q P.2)
+        (genericAddX E P.val Q) (genericAddY E P.val Q)
+        (genericAdd_nonsingular E P.val Q P.property)
 
 /-- Encoded generic ECADD endpoint evidence follows from the finite coordinate
 encoding and the generic affine group law [PZ03, ecc.tex:525-640]. -/
@@ -100,12 +100,12 @@ lemma encodedEndpointEvidence (E : PrimeFieldShortWeierstrass p)
   exact
     { inputValid := encodeInput_isValid encoding P
       inputDecodes := encodeInput_decodes encoding P
-      outputValid := (genericAddPoint E P.1 Q P.2).encode_isValid encoding
+      outputValid := (genericAddPoint E P.val Q P.property).encode_isValid encoding
       outputDecodes := by
         simpa using
           AffinePoint.decodeFiniteCoordinates_encode encoding
-            (genericAddPoint E P.1 Q P.2)
-      outputGroupLaw := genericAdd_group_law_mathlib E P.1 Q P.2 }
+            (genericAddPoint E P.val Q P.property)
+      outputGroupLaw := genericAdd_group_law_mathlib E P.val Q P.property }
 
 /-- Data registers for generic affine point addition by a fixed finite point. -/
 structure Data (E : PrimeFieldShortWeierstrass p) (Q : AffinePoint E) where
@@ -161,7 +161,7 @@ lemma encodedInput_ext {E : PrimeFieldShortWeierstrass p}
     {Q : AffinePoint E} {n : ℕ}
     (encoding : PointEncoding E n) {x y : Data E Q}
     (h : x.encodedInput encoding = y.encodedInput encoding) :
-    x.input.1.x = y.input.1.x ∧ x.input.1.y = y.input.1.y :=
+    x.input.val.x = y.input.val.x ∧ x.input.val.y = y.input.val.y :=
   encodeInput_ext encoding h
 
 /-! #### Generic ECADD stage support -/
@@ -214,7 +214,7 @@ def computeSlope {E : PrimeFieldShortWeierstrass p} [Fact p.Prime]
   input := s.input
   targetX := s.targetX
   targetY := s.targetY
-  slopeScratch := genericAddSlope E s.input.1 Q
+  slopeScratch := genericAddSlope E s.input.val Q
   resultX := s.resultX
   resultY := s.resultY
   flag := s.flag
@@ -226,20 +226,20 @@ def computeCoordinates {E : PrimeFieldShortWeierstrass p}
   targetX := s.targetX
   targetY := s.targetY
   slopeScratch := s.slopeScratch
-  resultX := genericAddXFromSlope E s.input.1 Q s.slopeScratch
-  resultY := genericAddYFromSlope E s.input.1 Q s.slopeScratch
+  resultX := genericAddXFromSlope E s.input.val Q s.slopeScratch
+  resultY := genericAddYFromSlope E s.input.val Q s.slopeScratch
   flag := s.flag
 
 @[simp] lemma computeCoordinates_after_computeSlope_resultX
     {E : PrimeFieldShortWeierstrass p} [Fact p.Prime] {Q : AffinePoint E}
     (s : StageState E Q) :
-    (computeCoordinates (computeSlope s)).resultX = genericAddX E s.input.1 Q :=
+    (computeCoordinates (computeSlope s)).resultX = genericAddX E s.input.val Q :=
   rfl
 
 @[simp] lemma computeCoordinates_after_computeSlope_resultY
     {E : PrimeFieldShortWeierstrass p} [Fact p.Prime] {Q : AffinePoint E}
     (s : StageState E Q) :
-    (computeCoordinates (computeSlope s)).resultY = genericAddY E s.input.1 Q :=
+    (computeCoordinates (computeSlope s)).resultY = genericAddY E s.input.val Q :=
   rfl
 
 /-- Write the computed coordinates into the target registers. -/
@@ -293,13 +293,13 @@ def toData {E : PrimeFieldShortWeierstrass p} {Q : AffinePoint E}
 @[simp] lemma run_targetX {E : PrimeFieldShortWeierstrass p}
     [Fact p.Prime] {Q : AffinePoint E}
     (P : Input E Q) (targetX targetY : ZMod p) :
-    (run P targetX targetY).targetX = targetX + genericAddX E P.1 Q :=
+    (run P targetX targetY).targetX = targetX + genericAddX E P.val Q :=
   rfl
 
 @[simp] lemma run_targetY {E : PrimeFieldShortWeierstrass p}
     [Fact p.Prime] {Q : AffinePoint E}
     (P : Input E Q) (targetX targetY : ZMod p) :
-    (run P targetX targetY).targetY = targetY + genericAddY E P.1 Q :=
+    (run P targetX targetY).targetY = targetY + genericAddY E P.val Q :=
   rfl
 
 @[simp] lemma run_slopeScratch {E : PrimeFieldShortWeierstrass p}
@@ -332,8 +332,8 @@ lemma run_toData_eq_endpoint {E : PrimeFieldShortWeierstrass p}
     (P : Input E Q) (targetX targetY : ZMod p) :
     (run P targetX targetY).toData =
       ({ input := P
-         targetX := targetX + genericAddX E P.1 Q
-         targetY := targetY + genericAddY E P.1 Q
+         targetX := targetX + genericAddX E P.val Q
+         targetY := targetY + genericAddY E P.val Q
          flag := false } : Data E Q) :=
   rfl
 
@@ -348,8 +348,8 @@ def FlagClean {E : PrimeFieldShortWeierstrass p} {Q : AffinePoint E}
 def addIntoTarget {E : PrimeFieldShortWeierstrass p} [Fact p.Prime] {Q : AffinePoint E}
     (x : Data E Q) : Data E Q where
   input := x.input
-  targetX := x.targetX + genericAddX E x.input.1 Q
-  targetY := x.targetY + genericAddY E x.input.1 Q
+  targetX := x.targetX + genericAddX E x.input.val Q
+  targetY := x.targetY + genericAddY E x.input.val Q
   flag := x.flag
 
 /-- The generic ECADD stage pipeline agrees with the endpoint data update. -/
@@ -367,8 +367,8 @@ lemma StageState.run_toData_eq_addIntoTarget {E : PrimeFieldShortWeierstrass p}
 def subFromTarget {E : PrimeFieldShortWeierstrass p} [Fact p.Prime] {Q : AffinePoint E}
     (x : Data E Q) : Data E Q where
   input := x.input
-  targetX := x.targetX - genericAddX E x.input.1 Q
-  targetY := x.targetY - genericAddY E x.input.1 Q
+  targetX := x.targetX - genericAddX E x.input.val Q
+  targetY := x.targetY - genericAddY E x.input.val Q
   flag := x.flag
 
 /-- Generic point addition as a reversible coordinate-target map. -/

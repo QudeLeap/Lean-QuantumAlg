@@ -8,14 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Construction
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Resources
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Resources
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Resources
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Budget
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Exact physical event coordinates of the complete general order program -/
 

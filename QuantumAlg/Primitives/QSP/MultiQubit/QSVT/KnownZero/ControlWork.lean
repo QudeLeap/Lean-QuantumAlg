@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Phase
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.ProjectorPhase.Controlled
-import all QuantumAlg.Components.Gates.Construction
 
 /-!
 # Native phase words borrowing an original control wire

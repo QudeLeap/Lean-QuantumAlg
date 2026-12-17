@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Cutoff
 import all QuantumAlg.Components.Classical.ConstantWord.Semantics
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Complete execution of the stored-order cutoff

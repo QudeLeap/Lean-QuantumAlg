@@ -9,8 +9,6 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Components.Encoded.BasisMap.Contract
 import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Register
-import all QuantumAlg.Core.Base.State.Normalized
 public import Mathlib.Data.ZMod.Basic
 
 /-!

@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Util.RSA.FixedWidthSampling
-import all QuantumAlg.Util.RSA.ResidueSampling
-import all QuantumAlg.Util.RSA.ShortLog.Reduction
 
 /-!
 # Public widths and deterministic residue parameters for Ekerå--Håstad factoring

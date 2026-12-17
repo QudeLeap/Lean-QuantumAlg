@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Success
 public import QuantumAlg.Util.Real.Geometric
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Success
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.SuccessFloor
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Amplification.Model
-import all QuantumAlg.Algorithms.Factoring.Common
 
 /-!
 # Direct real failure calibration for the declared ECDLP execution

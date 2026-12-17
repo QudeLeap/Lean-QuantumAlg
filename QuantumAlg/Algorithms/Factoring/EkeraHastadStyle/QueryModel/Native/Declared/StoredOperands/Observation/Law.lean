@@ -10,9 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.De
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope.Execution
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Born
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Store
-import all QuantumAlg.Core.Execution.Store.Ext
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Read
-import all QuantumAlg.Core.Execution.Basis.Seeded
 
 /-!
 # The original short-DLP amplitude after actual paid observation preparation

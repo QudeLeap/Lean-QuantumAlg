@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Gate.Basic
-import all QuantumAlg.Core.Base.State.Normalized
 
 /-!
 # Mathematical predicate phase operator

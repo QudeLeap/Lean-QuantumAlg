@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed
 public import QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 
 /-!
 # Binary coordinates of the actual framed source register

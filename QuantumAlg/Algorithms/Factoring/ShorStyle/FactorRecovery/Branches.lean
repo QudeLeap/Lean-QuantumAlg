@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Reduction
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Guard.Execution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Execution
-import all QuantumAlg.Core.Execution.Classical.Composition.Control.Record
 
 /-!
 # Real stored-order and early-factor branch execution

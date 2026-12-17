@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Carrier.Single
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Placement
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Placement
 
 /-!
 # Exact caller-context H and phase action on the measured arithmetic carrier

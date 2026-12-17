@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Complete simultaneous capacity of the actual seven-cell factor scope
@@ -164,7 +163,7 @@ private lemma prefix_resident_capacity (visited : RuntimeCtx kind)
     cases axis <;>
       simp [positiveContext, activeContext, zeroContext, expandedContext, orderContext, baseContext,
         spaceBound, SpacePool.ofShape]
-    all_goals omega
+    omega
   exact capacities visited present
 
 private lemma full_resident_capacity :
@@ -174,7 +173,7 @@ private lemma full_resident_capacity :
   cases axis <;>
     simp [context, positiveContext, activeContext, zeroContext, expandedContext, orderContext,
       baseContext, NativeFactorTail.spaceBound, spaceBound, SpacePool.ofShape]
-  all_goals omega
+  omega
 
 end Capacity
 
@@ -211,7 +210,7 @@ private lemma prefix_auxiliary_capacity (visited : RuntimeCtx kind)
     cases axis <;>
       simp [positiveContext, activeContext, zeroContext, expandedContext, orderContext, baseContext,
         spaceBound, SpacePool.ofShape]
-    all_goals omega
+    omega
   exact capacities visited present
 
 private lemma full_auxiliary_capacity :
@@ -221,7 +220,7 @@ private lemma full_auxiliary_capacity :
   cases axis <;>
     simp [context, positiveContext, activeContext, zeroContext, expandedContext, orderContext,
       baseContext, NativeFactorTail.spaceBound, spaceBound, SpacePool.ofShape]
-  all_goals omega
+  omega
 
 end Capacity
 

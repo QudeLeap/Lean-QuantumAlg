@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Encoding.Program
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Workspace.Resources
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-!
 # Native conversion events and complete resident workspace

@@ -11,10 +11,6 @@ import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import QuantumAlg.Core.Execution.Random.Kernel.Map
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-!
 # Retained allocation followed by one actual classical instruction

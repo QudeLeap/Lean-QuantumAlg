@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.Interpret
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Prefix
 
 /-! # The geometric bound for a fixed paid retry on every supported prefix -/
 

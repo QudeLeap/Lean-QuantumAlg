@@ -48,7 +48,7 @@ lemma targetFresh (E : PrimeFieldShortWeierstrass p) :
 
 /-- Initial runtime context containing exactly the public base and target.  The
 instance parameter keeps this context aligned with the instance-specific inputs. -/
-@[nolint unusedArguments, reducible] public def pre (_I : ECDLPInstance E) : RuntimeCtx .quantum :=
+@[reducible] public def pre (_I : ECDLPInstance E) : RuntimeCtx .quantum :=
   (baseInputCtx E).addBorrowedInput (targetKey E) (PointShape E)
     (targetFresh E)
 

@@ -29,7 +29,8 @@ open scoped BigOperators
 
 local instance {A : Type} : DecidableEq A := Classical.decEq A
 
-variable [configuration : Configuration] (base : RuntimeCtx .quantum) (N : Nat)
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
+  (base : RuntimeCtx .quantum) (N : Nat)
 
 /-- Original terminal Born probabilities transport the real packed destination in the parent. -/
 def memberParentReferenceKernel (count : Nat) (batch : Fin count) (index : Fin membersPerBatch)
@@ -57,7 +58,7 @@ variable (count : Nat)
 /-- Original packed destinations are the exact structural operands of the real recovery. -/
 def parentTerminals (batch : Fin count) :
     LatticePairRecoveryBatch.Terminals (Recycling.ClassicalFrame.context base N count) N
-      configuration.additionalMembers :=
+      Configuration.additionalMembers :=
   fun index => FirstAccepted.cellRead (Recycling.ClassicalFrame.packedRef base N count batch index)
 
 /-- The original complete all-pairs value is written into its own parent factor destination. -/

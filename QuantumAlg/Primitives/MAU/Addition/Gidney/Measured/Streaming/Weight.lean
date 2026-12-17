@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Invariant.Rows
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Exact retained vent factors of the actual chronological streaming word

@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Algorithms.SuperdenseCoding.Word
 public import QuantumAlg.Core.Algorithm
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Program
-import all QuantumAlg.Core.Execution.Output
 
 /-! # The actual paid message encoder, fixed decoder and measured output -/
 

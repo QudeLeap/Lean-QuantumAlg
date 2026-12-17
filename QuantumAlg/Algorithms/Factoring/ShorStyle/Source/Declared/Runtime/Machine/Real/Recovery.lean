@@ -10,9 +10,7 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Parameters
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Verification
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Construction
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Construction
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Construction
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 
 /-!
 # Actual stored-input factor recovery and paid verification at public capacity

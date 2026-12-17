@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.NativeWord
 import all QuantumAlg.Core.Base.UnitaryCircuit.NativeWord
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-!
 # Complete ordered native words under actual physical relocation

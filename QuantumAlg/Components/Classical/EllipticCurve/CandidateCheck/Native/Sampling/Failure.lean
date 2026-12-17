@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling
 import all
   QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Acceptance.Weight
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Embedding.Observation
 import all QuantumAlg.Core.Execution.Circuit.Effect
 
 /-!

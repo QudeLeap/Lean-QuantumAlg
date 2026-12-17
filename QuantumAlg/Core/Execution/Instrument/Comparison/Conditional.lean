@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Comparison.History
 import all QuantumAlg.Core.Execution.Instrument.Comparison.Conditional.History
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # Substituting equivalent children of an actual stored-bit conditional -/
 

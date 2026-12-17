@@ -17,7 +17,6 @@ import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Tactic
 
 /-!
 # Executable fixed-width GF(2) row reduction
@@ -455,8 +454,6 @@ structure Pivot (rowCount width : Nat) where
   /-- The column processed when the row was chosen. -/
   column : Fin width
 deriving Repr, DecidableEq
-
-attribute [nolint unusedArguments] instReprPivot.repr
 
 /-- The ordered row indices occurring in a pivot record. -/
 def pivotRows {rowCount width : Nat} (pivots : List (Pivot rowCount width)) :
@@ -1590,7 +1587,7 @@ lemma sampleMatrix_rank_eq_finrank_rowSpan {rowCount width : Nat}
     (sampleMatrix samples).rank = Module.finrank F2 (rowSpan samples) := by
   change (sampleMatrix samples).rank =
     Module.finrank F2 (Submodule.span F2 (Set.range (sampleMatrix samples).row))
-  exact Matrix.rank_eq_finrank_span_row (sampleMatrix samples)
+  exact (Matrix.finrank_span_range_row (sampleMatrix samples)).symm
 
 /-- A successful pivot lookup returns a pivot actually recorded in the result. -/
 lemma pivotForColumn?_some_mem {rowCount width : Nat}

@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Difference.Frame
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Total
 import all QuantumAlg.Primitives.MAU.Addition.TTK.Subtraction
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Overflow
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 
 /-!

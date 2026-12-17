@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Util.Classical.EllipticCurve
-import all QuantumAlg.Util.Classical.Modular.Additive
 /-!
 # Fixed-width elliptic-curve scalar multiplication semantics
 
@@ -37,7 +36,6 @@ structure Input {width : Nat} (spec : CurveSpec width) (scalarWidth : Nat) where
   point : Point spec
 
 /-- Every intrinsic scalar and complete point form a valid input. -/
-@[nolint unusedArguments]
 def valid {width scalarWidth : Nat} {spec : CurveSpec width}
     (_input : Input spec scalarWidth) : Prop :=
   True

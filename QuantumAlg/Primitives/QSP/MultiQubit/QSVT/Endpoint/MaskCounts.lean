@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Gates.Toffoli.Refinement.Resources
 import all QuantumAlg.Components.Oracle.Projector.Zero.SourceWork.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 
 /-! # Native gate coordinates of the original zero-projector source mask -/
 

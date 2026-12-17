@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Affine.Values
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Coefficient.Correctness
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Word.Correctness
-import all QuantumAlg.Components.Classical.EllipticCurve.Representation.Model
 
 /-!
 # Original field coordinates from the actual common affine-tail words

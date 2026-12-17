@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Pack
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 
 /-!
 # Actual H, measured writes, paid packing, and direct parallel outcome corrections

@@ -8,13 +8,7 @@ module
 
 public import QuantumAlg.Primitives.FTQC.CliffordLayers
 import all QuantumAlg.Primitives.FTQC.CliffordLayers
-import all QuantumAlg.Analysis.FTQC.CliffordT.Word
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
-import all QuantumAlg.Components.GateModel.CliffordT
-import Mathlib.Tactic
 
 /-! # Accounting for the actual strict-model parallel layers -/
 

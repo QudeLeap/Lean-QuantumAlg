@@ -16,7 +16,6 @@ public import QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Components.Gates.ClassicalMask.Parallel
 import all QuantumAlg.Components.Gates.ClassicalMask.Selector.Native
 import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace.Boundary
 
 /-!
 # Resources of fixed-operator parallel feedback trees

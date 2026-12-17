@@ -158,7 +158,7 @@ lemma oneDirty_word (width : Nat) (ports : Fin width → Port sourceCount)
     (consistent : ∀ bit, portValue inputs store (ports bit) = constant.val.testBit bit.val) :
     StoredNative.word inputs (oneDirtyChunks width ports) store = oneDirtyGates width constant := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       by_cases base : width ≤ 1
       · rw [oneDirtyChunks, dite_eq_left base, oneDirtyGates, dite_eq_left base]
         exact base_word width ports inputs store constant consistent

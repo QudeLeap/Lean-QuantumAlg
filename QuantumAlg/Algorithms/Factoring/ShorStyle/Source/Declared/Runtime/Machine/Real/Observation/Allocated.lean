@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Observation.Born
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialization.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Observation
-import all QuantumAlg.Core.Execution.Reference.Observation
 
 /-!
 # Actual lowered capacity readout beneath its retained allocations

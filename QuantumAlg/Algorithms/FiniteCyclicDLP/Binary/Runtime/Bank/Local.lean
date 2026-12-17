@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.Cells
-import all QuantumAlg.Core.Execution.Context.Permutation.References
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Partition
 
 /-! # The actual paid preparation child uses one real owned slice and its private lexical cells -/
 

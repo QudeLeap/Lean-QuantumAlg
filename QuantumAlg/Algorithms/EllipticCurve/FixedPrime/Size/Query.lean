@@ -9,16 +9,8 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Children
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Word.Selection.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Chain
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Resources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Native
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Data.Physical
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Program.Physical
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Size
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record.Inputs
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Backend.Size
 
 /-! # The selected native body counts both enables and each physical placement -/

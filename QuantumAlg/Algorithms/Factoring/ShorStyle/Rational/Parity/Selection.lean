@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Circuit.Switch.Bit
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Rational.Even.Attempt
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Guard.Arithmetic
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # The selected rational branch is determined by the original supported stored modulus -/
 

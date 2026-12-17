@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Native.Control
 import all QuantumAlg.Primitives.MeasuredUncompute.Native.Product.Gates
-import all QuantumAlg.Primitives.MeasuredUncompute.Native.Frame.Controlled
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.ModularOffset
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison
-import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Program
 
 /-!
 # Native arithmetic in the existing affine point-addition frame

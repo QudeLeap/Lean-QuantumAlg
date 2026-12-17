@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Observation
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Sampling
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Reference
 import all QuantumAlg.Core.Execution.Preparation.Observation
 

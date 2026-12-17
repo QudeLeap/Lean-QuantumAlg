@@ -13,11 +13,6 @@ public import QuantumAlg.Components.Gates.Pauli
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
 import all QuantumAlg.Components.Gates.Pauli
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout
-import all QuantumAlg.Util.Classical.EllipticCurve
-import all QuantumAlg.Util.EllipticCurve
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Actual zero-to-identity initialization of the ECDLP point bank

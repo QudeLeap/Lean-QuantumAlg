@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard.Transport
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Hadamard.Projection
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Reference
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readout
 
 /-!
 # Exact actual word-reset branch on complete coherent basis columns

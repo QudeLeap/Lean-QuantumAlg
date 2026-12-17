@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.Factoring.Common
+import all QuantumAlg.Util.FailureBudget
 import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Util.RSA.ResidueSampling
 

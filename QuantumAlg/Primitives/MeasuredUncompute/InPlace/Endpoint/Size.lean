@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Division
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Multiplication
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Correction.Fixed.Size
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Reset.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # Complete fixed syntax bounds for measured in-place arithmetic -/
 

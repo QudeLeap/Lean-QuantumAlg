@@ -8,14 +8,11 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.LegacyScan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Finite
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan.Result
 import all QuantumAlg.Core.Execution.Classical.Predicate
 import all QuantumAlg.Core.Execution.Restart
 import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
-import all QuantumAlg.Core.Execution.Trace.Composition
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Algorithm.Borrowed
 
 /-!

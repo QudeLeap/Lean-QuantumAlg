@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Branches
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Guard.Correctness
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Encoding
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Selector
 
 /-!
 # Actual accepted-order reduction agrees with the source selector

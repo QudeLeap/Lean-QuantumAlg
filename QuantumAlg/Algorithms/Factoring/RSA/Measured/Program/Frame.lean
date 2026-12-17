@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
-import all QuantumAlg.Components.GateModel.Algorithm
 
 /-!
 # The physical measured RSA frame and its native first-success selection
@@ -23,7 +21,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical ShortDLP.CompiledMAU.Recycling.Measured
 

@@ -8,10 +8,8 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding.Diagonal
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Diagonal
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
 
 /-!
 # Diagonal targets at explicitly selected physical positions

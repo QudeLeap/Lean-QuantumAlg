@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Channel
-import all QuantumAlg.Core.Measure.Kraus
 
 /-!
 # Retaining Alice's measured quantum systems

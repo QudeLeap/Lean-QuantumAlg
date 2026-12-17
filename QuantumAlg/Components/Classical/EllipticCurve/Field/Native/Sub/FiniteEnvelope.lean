@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub.Resources
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
 
 /-! # Width-only native event envelope for a loaded field subtraction -/
 

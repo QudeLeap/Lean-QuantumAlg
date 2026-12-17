@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.GF2.Native.Load
 import all QuantumAlg.Components.Classical.TerminalDecode.Resources
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Native resource allowances for the actual GF(2) matrix loader

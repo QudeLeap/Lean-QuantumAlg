@@ -9,22 +9,10 @@ module
 public import QuantumAlg.Primitives.WalshHadamard.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Primitives.WalshHadamard.Construction
-import all QuantumAlg.Primitives.WalshHadamard.Native
 import all QuantumAlg.Primitives.WalshHadamard.Pipeline
-import all QuantumAlg.Primitives.WalshHadamard.Mathematics
-import all QuantumAlg.Components.Gates.Hadamard.Layer.Layout
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Oracle.Xor.Model
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layout.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Signature
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Exact matrices of the native phase-query pipeline

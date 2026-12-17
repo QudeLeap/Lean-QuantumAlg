@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical.Labels
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Semantics
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Frame
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Stages
 
 /-!
 # Complete canonical physical action of the actual measured modular multiplier

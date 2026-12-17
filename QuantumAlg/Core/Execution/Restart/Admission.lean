@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Restart.Sequence
 import all QuantumAlg.Core.Execution.SelectionAll
-import all QuantumAlg.Core.Execution.Input.Oracle
 
 /-!
 # A fixed physical cleanup seed at the next section's input

@@ -8,12 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Size.HalfOrder
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Construction
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan
-import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Size
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Independent size of an original declared Shor factor-recovery visit -/
 

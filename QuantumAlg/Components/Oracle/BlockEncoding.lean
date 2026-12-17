@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Block encodings
@@ -165,10 +164,11 @@ public def lcuSelectOp (U : Fin (2 ^ a) → UnitaryOperator (Qubits n)) :
       have hentry := congrFun (congrFun hU y) y'
       rw [Matrix.mul_apply] at hentry
       rw [Fintype.sum_prod_type]
-      simpa [lcuSelectFormula_apply, Matrix.conjTranspose_apply,
-        Matrix.one_apply] using hentry
+      simp only [lcuSelectFormula_apply]
+      simpa [Matrix.conjTranspose_apply, Matrix.one_apply] using hentry
     · rw [Fintype.sum_prod_type]
-      simp [lcuSelectFormula_apply, hxx, eq_comm])
+      simp only [lcuSelectFormula_apply]
+      simp [hxx])
 
 lemma lcuSelectOp_apply (U : Fin (2 ^ a) → UnitaryOperator (Qubits n))
     (x x' : Fin (2 ^ a)) (y y' : Fin (2 ^ n)) :

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Execution
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Arithmetic
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual written adjacent values for the factor GCDs

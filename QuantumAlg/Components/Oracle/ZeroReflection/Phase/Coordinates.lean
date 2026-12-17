@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Layout
 import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
 import all QuantumAlg.Components.Encoded.BitGates.ZeroReadout
-import all QuantumAlg.Components.BinaryLabelEncoding
 
 /-!
 # Original phase and source coordinates for an internally borrowed work wire

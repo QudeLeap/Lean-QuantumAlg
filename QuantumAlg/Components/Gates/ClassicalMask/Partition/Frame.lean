@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Partition
 import all QuantumAlg.Core.Base.Accounting.Context
 import Mathlib.Data.List.Flatten
-import Mathlib.Data.List.Nodup
 
 /-!
 # The complete frame remaining after actual mask entries are selected

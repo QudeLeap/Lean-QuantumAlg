@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Generic
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine.Semantics
-import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Affine.Chronology
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Generic.Semantics
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.RuntimeValues
 
 /-!
 # Actual stored-modulus generic prefix and complete body

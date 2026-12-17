@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Record
-import all QuantumAlg.Core.Execution.Quantum.Gate.Instruction
-import all QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
 
 /-! # Count and time of each actual native rotation arm at its original placement -/
 

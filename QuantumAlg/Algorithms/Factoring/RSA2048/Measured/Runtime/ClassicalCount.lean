@@ -73,7 +73,7 @@ private lemma rebind_fixed_count
     seed + ((3 + 1) * (draw + (setup + (sampleCount * member + recovery))) +
       (3 * (3 + 1) + 1)) = fixedOperationSum member' recovery' := by
   rw [seedCard, drawCard, setupCard, members, memberEq, recoveryEq]
-  all_goals rfl
+  rfl
 
 private lemma fixed_count_ledger {N : Nat} (fixed : NativeRSA2048.FixedWidthModel N) :
     (runClassicalBudget N 4).card = fixedOperationSum (memberCard 1025 513 2048)

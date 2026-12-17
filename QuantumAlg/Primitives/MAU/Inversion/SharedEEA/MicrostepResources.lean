@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Microstep
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.ShiftResources
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Arithmetic.Schedule.Resources
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Terminal.Boundary.Resources
 
 /-!

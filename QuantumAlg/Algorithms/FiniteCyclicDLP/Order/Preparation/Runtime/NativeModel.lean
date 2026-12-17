@@ -10,7 +10,6 @@ public import QuantumAlg.Components.GateModel.Algorithm.Ratio
 public import QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 import all QuantumAlg.Components.GateModel.Algorithm.Ratio
 
 /-! # Literal native words in the integer-rotation model

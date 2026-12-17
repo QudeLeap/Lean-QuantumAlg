@@ -30,7 +30,7 @@ noncomputable section
 
 variable {environment : OracleModel.empty.Interpretation}
 
-variable [params : VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : VariableModularMul.FittedModulus wordWidth]
 
 local instance modulusNeZero : NeZero params.modulus.val :=
   ⟨Nat.ne_of_gt params.modulusPos⟩
@@ -89,7 +89,7 @@ def comparisonIndex : Fin arithmeticWidth :=
 bits. -/
 lemma one_lt_width : 1 < params.width := by
   by_contra h
-  have hpos := params.widthPos
+  have hpos : 0 < params.width := params.widthPos
   have hmod := params.one_lt_modulus
   have hwidth : params.width = 1 := by omega
   have hfit := VariableModularMul.modulus_lt_capacity

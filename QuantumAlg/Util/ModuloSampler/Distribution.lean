@@ -12,7 +12,6 @@ public import QuantumAlg.Util.PMF.Uniform.Event
 import all QuantumAlg.Util.ModuloSampler.Counting
 import all QuantumAlg.Util.ModuloSampler.Calibration
 import all QuantumAlg.Util.PMF.Uniform.Event
-import Mathlib.Tactic
 
 /-!
 # Mathematical PMF pushforward by remainder

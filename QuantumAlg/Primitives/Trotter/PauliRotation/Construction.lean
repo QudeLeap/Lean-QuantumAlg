@@ -13,17 +13,6 @@ public import QuantumAlg.Primitives.Trotter.PauliRotation.Cost
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Cost
 public import QuantumAlg.Primitives.Trotter.PauliRotation.Rotation
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Rotation
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Basis
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Parity
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Tensor
-import all QuantumAlg.Primitives.Trotter.Native
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Core.Base.Accounting.Weighted
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Components.Pauli.String
-import all QuantumAlg.Components.Pauli.Letter
-import all QuantumAlg.Components.Gates
 
 /-!
 # Exact native circuits for Pauli-string rotations

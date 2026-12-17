@@ -10,9 +10,7 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Semantics
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
 import all QuantumAlg.Core.Execution.Measurement.Cells.Inputs
 import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Base.Oracle.Placement.Construction
 
 /-!
 # One owned declared Shor bank and complete phase-result storage

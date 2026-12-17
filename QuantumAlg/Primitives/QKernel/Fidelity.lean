@@ -13,6 +13,7 @@ import all QuantumAlg.Core.Base.State.Pure
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Metadata
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
 /-!
 # Quantum kernel methods: the fidelity kernel and its Gram-matrix positive semidefiniteness
@@ -28,9 +29,9 @@ kernel for classical kernel methods (SVMs, etc.) is that every Gram matrix
 The proof realizes the fidelity kernel as a genuine inner-product Gram matrix:
 with the feature vector `w(x) := φ(x) ⊗ conj φ(x)` one has
 `⟨w(x), w(y)⟩ = ⟨φ(x), φ(y)⟩ · conj⟨φ(x), φ(y)⟩ = |⟨φ(x), φ(y)⟩|²`
-(via `PureState.inner_tensor_tensor`), so the kernel Gram matrix factors as
-`K = Bᴴ B` and is positive semidefinite by
-`Matrix.posSemidef_conjTranspose_mul_self`. This mirrors the argument that the
+by `PureState.inner_tensor_tensor`. The quadratic form over the finite family is
+the squared norm of a linear combination of these vectors, by
+`Matrix.star_dotProduct_gram_mulVec`. This mirrors the argument that the
 fidelity kernel is positive definite because it is the product of the
 complex-valued kernel `⟨φ(x), φ(y)⟩` with its complex conjugate
 [Sch21, main.tex:201].
@@ -70,7 +71,7 @@ def conjState (ψ : PureState (Qubits n)) : PureState (Qubits n) :=
               congr 1
               exact Finset.sum_congr rfl fun i _ => by simp
         _ = 1 := ψ.norm_eq_one))
-    ψ.system_idx
+    ψ.systemIdx
 
 @[simp]
 lemma conjState_apply (ψ : PureState (Qubits n)) (i : Fin (2 ^ n)) :
@@ -135,28 +136,16 @@ fidelity-kernel Gram matrix `K_{ij} = k(xᵢ, xⱼ)` is positive semidefinite, h
 lemma quantumKernel_gram_posSemidef {ι : Type*} [Finite ι]
     (φ : X → PureState (Qubits n)) (x : ι → X) :
     (Matrix.of fun i j => quantumKernel φ (x i) (x j)).PosSemidef := by
-  have hK : (Matrix.of fun i j => quantumKernel φ (x i) (x j))
-      = (Matrix.of fun (k : Fin (2 ^ (n + n))) (i : ι) =>
-          featureTensor φ (x i) k).conjTranspose *
-        (Matrix.of fun (k : Fin (2 ^ (n + n))) (i : ι) =>
-          featureTensor φ (x i) k) := by
+  let := Fintype.ofFinite ι
+  let v : ι → HilbertVector (Qubits (n + n)) := fun i => featureTensor φ (x i)
+  have hK : (Matrix.of fun i j => quantumKernel φ (x i) (x j)) = Matrix.gram ℂ v := by
     ext i j
-    rw [Matrix.of_apply, quantumKernel_eq_inner_featureTensor, Matrix.mul_apply]
-    change inner ℂ
-        ((featureTensor φ (x i) : PureState (Qubits (n + n))) :
-          HilbertVector (Qubits (n + n)))
-        ((featureTensor φ (x j) : PureState (Qubits (n + n))) :
-          HilbertVector (Qubits (n + n)))
-      = ∑ x_1,
-          (Matrix.of fun k i => featureTensor φ (x i) k).conjTranspose i x_1 *
-          (Matrix.of fun k i => featureTensor φ (x i) k) x_1 j
-    rw [PiLp.inner_apply]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [RCLike.inner_apply, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.of_apply,
-      starRingEnd_apply]
-    ring
+    exact quantumKernel_eq_inner_featureTensor φ (x i) (x j)
   rw [hK]
-  exact Matrix.posSemidef_conjTranspose_mul_self _
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (Matrix.isHermitian_gram ℂ v) ?_
+  intro a
+  rw [Matrix.star_dotProduct_gram_mulVec, inner_self_eq_norm_sq_to_K]
+  exact Complex.sq_nonneg_iff.mpr (Complex.ofReal_im _)
 
 namespace QuantumKernel
 

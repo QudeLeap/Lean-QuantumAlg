@@ -556,7 +556,7 @@ lemma prepareResidueExecution_some_schoolbookCharge_le
     omega
   have hwidthCube : width ≤ width ^ 3 := by
     simpa only [pow_one] using
-      (pow_le_pow_right' hwidthPos (show 1 ≤ 3 by norm_num))
+      (pow_le_pow_right hwidthPos (show 1 ≤ 3 by norm_num))
   have hcomparisonCubic :
       NumberTheory.arithmeticEventListCharge
           [ .natEq 1 1

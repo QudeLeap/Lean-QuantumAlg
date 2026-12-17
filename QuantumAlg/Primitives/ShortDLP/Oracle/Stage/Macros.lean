@@ -8,11 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
 import all QuantumAlg.Primitives.QFT.Native.Inverse.Macros
-import all QuantumAlg.Primitives.QFT.Native.Inverse.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Macros
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Components.Gates.Hadamard.Layer
 
 /-!
 # Source construction statistics of the actual declared short-DLP member

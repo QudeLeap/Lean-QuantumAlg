@@ -9,13 +9,7 @@ module
 public import QuantumAlg.Primitives.QFT.Semiclassical.Partner.Phases
 public import QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Phases
-import all QuantumAlg.Primitives.QFT.Semiclassical.Mathematics
-import all QuantumAlg.Core.Measure.Kraus
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Kets
 import Mathlib.Data.List.OfFn
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Tactic.FinCases
 
 /-!
 # Ordered coherent-partner Kraus factorization

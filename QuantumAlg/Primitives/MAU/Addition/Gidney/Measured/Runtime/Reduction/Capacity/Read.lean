@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Bits
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual extended-modulus reads for every public word capacity

@@ -9,13 +9,8 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Sparse
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Input
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Value
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control.Word
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Seeded
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.WordUpdate
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Save.Restored
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Save.Recovered
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Source
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
 import all QuantumAlg.Util.NumberTheory.SharedEEA.InverseOutput.Roundtrip
 
 /-! # The recovered and disabled labels yield the original full numerator character -/

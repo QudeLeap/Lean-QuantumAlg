@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Counts.
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.PathResources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Counts
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.PositivePath
-import all QuantumAlg.Core.Execution.Classical.Workspace.Positive
 
 /-! # Paid selection and lexical scopes preserve per-attempt service bounds -/
 

@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Sparse
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Correction.Resources
-import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Controlled.Resources
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Phase
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits.Resources
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Circuit
 
 /-!

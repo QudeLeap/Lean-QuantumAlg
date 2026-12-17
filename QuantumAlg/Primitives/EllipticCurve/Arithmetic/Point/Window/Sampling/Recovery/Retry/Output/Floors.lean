@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Kernel
-import all QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Accepted
 
 /-! # Bind actual initial and rejected-fiber acceptance to the retry law -/

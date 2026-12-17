@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Shared.Point
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Complete
-import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Operations
-import all QuantumAlg.Core.Execution.Instrument.Sequence.Blocks
 
 /-!
 # Complete common Point blocks on their actual bijective histories

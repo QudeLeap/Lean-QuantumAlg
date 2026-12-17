@@ -1489,9 +1489,6 @@ lemma qdriftIdealRemainderSuperOp_eq_unitaryStepRemainder
       unitaryStepRemainderSuperOp (weightedHamiltonianOp H p) τ := by
   rfl
 
--- Declaration-scoped exception: flexible simplification exposes the weighted sum
--- before the final pointwise `Finset.sum_congr`.
-set_option linter.flexible false in
 lemma qdriftWeightedRemainderSuperOp_eq_sum_unitaryStepRemainder
     {R : Register} {ι : Type} [Fintype ι]
     (H : ι → HilbertOperator R) (p : ι → ℝ) (τ : ℝ)
@@ -1503,16 +1500,11 @@ lemma qdriftWeightedRemainderSuperOp_eq_sum_unitaryStepRemainder
   have hid : (LinearMap.id : SuperOp R) = ∑ j, (p j : ℂ) • (LinearMap.id : SuperOp R) := by
     rw [← Finset.sum_smul, hp]
     simp
-  rw [hid]
-  apply LinearMap.ext
-  intro X
-  simp only [LinearMap.sub_apply, LinearMap.sum_apply, LinearMap.smul_apply,
-    LinearMap.add_apply, unitaryStepRemainderSuperOp, firstOrderSuperOp]
-  simp [Finset.smul_sum, smul_smul, smul_add, smul_sub, mul_comm]
-  rw [← Finset.sum_add_distrib]
+  rw [hid, Finset.smul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro j _
-  simp [mul_comm, mul_left_comm]
+  rw [unitaryStepRemainderSuperOp, firstOrderSuperOp, smul_sub, smul_add,
+    smul_comm (p j : ℂ) (τ : ℂ)]
 
 /-- Norm bound for the weighted qDRIFT remainder from abstract norm properties. -/
 lemma qdriftWeightedRemainderSuperOp_norm_le_sum_unitaryStepRemainder

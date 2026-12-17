@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.Layout.Quantum.Embedding
 public import QuantumAlg.Core.Base.Control.Operator
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 import all QuantumAlg.Core.Base.Control.Operator
 import all QuantumAlg.Core.Base.Tensor.Certified
 

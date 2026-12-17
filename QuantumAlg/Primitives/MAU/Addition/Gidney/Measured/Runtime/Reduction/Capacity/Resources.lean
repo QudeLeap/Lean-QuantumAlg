@@ -12,8 +12,6 @@ import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Resource
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Pool
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Time
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Resources.Measurements
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map.Support
 
 /-!
 # Paid full-capacity gates and all stored runtime-dispatch syntax

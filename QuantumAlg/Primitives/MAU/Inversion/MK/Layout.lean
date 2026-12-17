@@ -15,10 +15,9 @@ import all QuantumAlg.Primitives.Arithmetic.Comparator
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule
 import all QuantumAlg.Primitives.Arithmetic.PlainAdder.Schedule.ZeroTestValue
-import all QuantumAlg.Primitives.Arithmetic.PlainAdder.StructuredCircuit
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
-import all QuantumAlg.Util.Nat.FixedWidth
 import all QuantumAlg.Util.NumberTheory.Binary.GCD.FixedRound
+import Mathlib.Tactic.NormNum.NatLog
 
 /-!
 # Fixed-round inversion layout
@@ -92,8 +91,6 @@ structure Registers (n counterWidth : Nat) where
   /-- Padding/termination counter `k`. -/
   counter : Word counterWidth
 deriving DecidableEq, Repr
-
-attribute [nolint unusedArguments] instReprRegisters.repr
 
 /-- Product view used by the register encoding. -/
 abbrev RegisterTuple (n counterWidth : Nat) :=
@@ -193,8 +190,6 @@ structure ComparisonWork (n : Nat) where
   /-- Packed comparator borrow/carry work bits. -/
   carry : Word n
 deriving DecidableEq, Repr
-
-attribute [nolint unusedArguments] instReprComparisonWork.repr
 
 /-- Product view of the comparison work register. -/
 abbrev ComparisonWorkTuple (n : Nat) := Word n
@@ -2698,8 +2693,6 @@ structure SharedWork (n counterWidth : Nat) where
   control : Bool
 deriving DecidableEq, Repr
 
-attribute [nolint unusedArguments] instReprSharedWork.repr
-
 /-- Product view used by the shared-work encoding. -/
 abbrev SharedWorkTuple (n counterWidth : Nat) :=
   CoeffAdderWork n ×
@@ -2764,8 +2757,6 @@ structure Registers (n counterWidth : Nat) where
   /-- Public word into which the corrected inverse is xor-copied. -/
   target : Word n
 deriving DecidableEq, Repr
-
-attribute [nolint unusedArguments] instReprRegisters.repr
 
 /-- Product view used by the compact carrier encoding. -/
 abbrev RegisterTuple (n counterWidth : Nat) :=

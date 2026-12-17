@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Pattern
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Fixed arithmetic and static placement for the six query occurrences

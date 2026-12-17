@@ -36,7 +36,7 @@ private def RuntimePaidAt {w s : Nat} {R : Register} (witness : Input.Witness w 
   let power := (Window.Source.rawOffsetAffineData witness offset).1
   SameMaskPaidEffect (group_labels_at_generator_power (s + 4) problem power)
     (recoverableEvent (order := problem.order) (s + 4) secret.secret)
-    (fun branch => branch ∈ actualAdmissibleBranches witness offset) weight
+    { branch | branch ∈ actualAdmissibleBranches witness offset } weight
 
 private lemma runtime_payoff_le {w s : Nat} {R : Register} (witness : Input.Witness w s)
     (secret : SecretInput (ECDLP.Canonical.problem witness.instanceData))

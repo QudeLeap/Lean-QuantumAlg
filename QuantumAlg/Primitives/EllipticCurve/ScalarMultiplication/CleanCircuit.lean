@@ -8,9 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.StructuredCircuit
-import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
-import all QuantumAlg.Components.Encoded.BitGates.Realization
-import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 
 /-!
 # Clean scalar-multiplication circuits

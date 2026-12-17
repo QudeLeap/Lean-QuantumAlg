@@ -61,7 +61,7 @@ def readout {totalQubits measuredQubits : Nat}
     (basis : Fin (2 ^ totalQubits)) : Outcome measuredQubits :=
   fun outputIndex =>
     Nat.testBit basis.val
-      (totalQubits - 1 - (measurement.logical_idx outputIndex).val)
+      (totalQubits - 1 - (measurement.logicalIdx outputIndex).val)
 
 /-- Decode a full-register big-endian terminal outcome back to its
 computational-basis index. -/

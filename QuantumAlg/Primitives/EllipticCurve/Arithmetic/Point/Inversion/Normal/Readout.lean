@@ -8,23 +8,7 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.Ports
 
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.DecodedSchedule
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Terminal.Position
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Schedule
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Macro.Frame
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Readout
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame.Field
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.ResidentSeed.Frame
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.Seed
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.Frame
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Orientation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Copy
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Wires
 

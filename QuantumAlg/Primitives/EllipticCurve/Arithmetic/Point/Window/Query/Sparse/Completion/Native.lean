@@ -1,7 +1,6 @@
 module
 import all QuantumAlg.Core.Execution.State.Fibers.Decisions
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Execution.CQ
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Completion.Operators
 
 /-! # Complete native matrix fibers of the actual cleared division program -/
 

@@ -58,7 +58,7 @@ private def sparseRetrySchedule :
 
 private lemma sparse_retry_reset_ready :
     (sparseRetrySchedule base w s empty params within odd nontrivial services environment R
-      witness offset).admits (fun row => row ∈ actualAdmissibleBranches witness offset) := by
+      witness offset).admits { row | row ∈ actualAdmissibleBranches witness offset } := by
   intro left right _ _ index rest H _ state supported
   let position := positionForWindowIndex index
   let bank := retry_affine_bank base w s empty params within odd nontrivial position
@@ -70,7 +70,7 @@ private lemma sparse_retry_reset_ready :
 
 private lemma sparse_retry_terminal :
     (sparseRetrySchedule base w s empty params within odd nontrivial services environment R
-      witness offset).terminal (fun row => row ∈ actualAdmissibleBranches witness offset)
+      witness offset).terminal { row | row ∈ actualAdmissibleBranches witness offset }
         (storedRoundFrequencies (retryResult base w s empty)) := by
   intro row _ store
   let ports := retryWindowPorts base w s empty params within odd nontrivial (originalFirstIndex s)
@@ -78,7 +78,7 @@ private lemma sparse_retry_terminal :
 
 private lemma sparse_retry_fiber (legal : rawOffsetDomain witness offset) :
     (sparseRetrySchedule base w s empty params within odd nontrivial services environment R
-      witness offset).fiber (fun row => row ∈ actualAdmissibleBranches witness offset)
+      witness offset).fiber { row | row ∈ actualAdmissibleBranches witness offset }
         (group_labels_at_generator_power (Nat.add s 4)
           (ECDLP.Canonical.problem witness.instanceData)
           (rawOffsetAffineData witness offset).1) := by
@@ -94,7 +94,7 @@ private lemma sparse_retry_initial {H : Type}
     let raw := record.1.read (.storage (retryRawWrite base w s empty).toCStorageRef)
     let basis := retry_raw_point_basis base w s empty record.1
     (sparseRetrySchedule base w s empty params within odd nontrivial services environment R
-      witness raw).initial (fun row => row ∈ actualAdmissibleBranches witness raw)
+      witness raw).initial { row | row ∈ actualAdmissibleBranches witness raw }
         (schedule (Nat.add s 4)) record basis := by
   intro raw basis
   dsimp only [PairedScheduleData.initial, sparseRetrySchedule, pairedPlace]

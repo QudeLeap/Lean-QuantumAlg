@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Save.Sparse.Selected
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Save
-import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
 import all QuantumAlg.Util.NumberTheory.SharedEEA.CanonicalInverse
 
 /-!

@@ -10,7 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Core.Base.State.Normalized
 public import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic
 
 /-! # Normalized uniform states on finite initial ranges -/
 

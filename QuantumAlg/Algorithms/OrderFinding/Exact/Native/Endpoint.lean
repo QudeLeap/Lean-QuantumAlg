@@ -10,12 +10,7 @@ public import QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification
 public import QuantumAlg.Core.Algorithm.Solves
 import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Runtime.Resources
-import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Resources
 import all QuantumAlg.Algorithms.OrderFinding.Native.Size
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Depth
-import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Size
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
 import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Primitives.QFT.Source.Size
 import all QuantumAlg.Algorithms.OrderFinding.Exact.Native.Specification

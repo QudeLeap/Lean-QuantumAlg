@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Tactic
 
 /-!
 # Angular coordinates for a two-dimensional unitary matrix

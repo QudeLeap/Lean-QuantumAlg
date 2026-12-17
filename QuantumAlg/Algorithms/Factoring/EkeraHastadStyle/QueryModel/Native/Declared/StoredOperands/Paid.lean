@@ -7,18 +7,11 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Target.Correctness
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Support
-import all QuantumAlg.Core.Execution.Quantum.Query.Word.Instruction
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Size
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Resources
-import all QuantumAlg.Components.Classical.Modular.NativePower.Depth
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Primitives.ShortDLP.Oracle.Declared
 
 /-!
 # Paid operands and the original short-DLP query on the same Store

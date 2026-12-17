@@ -11,11 +11,8 @@ public import QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Base.Accounting.Weighted
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Specification
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Solves
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Space
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Scalar.Events
-import all QuantumAlg.Core.Base.Depth.WeightedCost
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-!
 # Resource coordinates for the declared-modulus Shor machine

@@ -3,7 +3,6 @@ import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Builder.Result
 import all
   QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Quantum.Support
-import all QuantumAlg.Core.Base.Model
 
 /-! # Quantum read support on the actual complete output State of a runtime builder -/
 

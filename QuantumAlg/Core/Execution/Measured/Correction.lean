@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Measured.FeedForward
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Store
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
-import all QuantumAlg.Core.Execution.Store.Blocks
 
 /-!
 # Actual Z writes followed by a proved fixed correction

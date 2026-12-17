@@ -11,8 +11,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Transport
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Program
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Workspace
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Partition
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index
 
 /-! # One actual canonical circuit with a fixed public geometry and three original inputs -/
 

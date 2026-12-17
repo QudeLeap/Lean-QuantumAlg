@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Mask
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
 
 /-!

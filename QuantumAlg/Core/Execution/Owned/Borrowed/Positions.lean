@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Owned.Borrowed.Qubits
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Borrowed
 
 /-!
 # Actual positions of the owned and borrowed qubit words

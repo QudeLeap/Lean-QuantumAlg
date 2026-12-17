@@ -10,7 +10,6 @@ public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch.State
 public import QuantumAlg.Core.Base.UnitaryCircuit.Parallel.Matrix
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.State
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-!
 # Parallel native program on the fresh sample-bank family

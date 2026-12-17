@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
 import all QuantumAlg.Components.Gates.ClassicalMask.Parallel
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Base.Accounting.Context.QuantumRole
 
 /-!
 # Disjoint original three-system feedback blocks

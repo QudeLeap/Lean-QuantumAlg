@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Point.Digit
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Geometry
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
 
 /-! # The inverse readout's digit is the same physical digit through both coordinate updates -/
 

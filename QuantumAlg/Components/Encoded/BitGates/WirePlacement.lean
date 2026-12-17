@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
 import all QuantumAlg.Components.Encoded.BitGates.Basic
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Full native placement induced by actual wire coordinates

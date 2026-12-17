@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.ActiveStep
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.Initialization
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-!
 # Actual shared raw extended-Euclidean engine

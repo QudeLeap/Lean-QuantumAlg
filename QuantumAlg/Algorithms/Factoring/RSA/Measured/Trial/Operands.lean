@@ -8,12 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Trial.Setup
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Execution
-import all QuantumAlg.Components.Classical.Modular.NativePower.Target.Construction
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Util.Classical.Modular.Basic
-import Lean.Elab.Tactic.Omega
 
 /-! # Exact actual setup records and their original RSA operand values -/
 

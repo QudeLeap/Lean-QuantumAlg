@@ -13,10 +13,6 @@ public import
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Attempt
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Coordinates
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all
-  QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Placement
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Query and native-operation resources of one checked recovery attempt

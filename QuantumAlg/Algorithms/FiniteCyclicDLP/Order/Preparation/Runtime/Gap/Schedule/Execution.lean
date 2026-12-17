@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Schedule
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Slot.Execution
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
 
 /-! # The actual slot list composes its complete Store-dependent operators in order -/
 

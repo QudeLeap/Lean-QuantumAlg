@@ -6,12 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Word.Preparation
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Scoped
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.WordPhase.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Space
 
 /-! # Storage and syntax of one word scope shared by both high selectors -/
 

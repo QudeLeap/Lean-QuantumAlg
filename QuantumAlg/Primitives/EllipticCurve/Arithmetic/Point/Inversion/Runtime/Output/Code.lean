@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Fold.Around
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Correction.Gates
 
 /-!
 # Actual paid output correction on the complete original Work2 orientation

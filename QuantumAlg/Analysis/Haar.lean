@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Basic.Complex.Basic
-import Mathlib.Tactic
 
 /-!
 # Twirls over finite invariant ensembles

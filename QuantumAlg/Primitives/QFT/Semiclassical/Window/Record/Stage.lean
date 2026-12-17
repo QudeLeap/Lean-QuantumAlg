@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Stage
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
-import all QuantumAlg.Core.Execution.Classical.MapLaws
 import all QuantumAlg.Core.Execution.Measurement.Effect
 
 /-!

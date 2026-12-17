@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Gates.Rotation.Multiplex.Four
-import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Components.GateModel.Algorithm.Permutation
 
 /-!
 # Full matrix semantics of the four-angle native selector

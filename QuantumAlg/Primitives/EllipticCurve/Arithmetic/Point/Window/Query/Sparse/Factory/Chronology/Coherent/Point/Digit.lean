@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Digit
 
 /-! # The updated point leaves the actual selected digit on its original wires -/
 

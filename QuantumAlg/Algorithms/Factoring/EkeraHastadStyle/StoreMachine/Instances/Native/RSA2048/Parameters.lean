@@ -64,7 +64,7 @@ public structure FixedWidthModel (N : Nat) where
 /-- Forget probability-side assumptions while preserving the original key and encoding. -/
 public def FixedKeyModel.widthModel {N : Nat} (model : FixedKeyModel N) :
     FixedWidthModel N :=
-  ⟨model.1.bitWidth, model.1.pair, model.1.modulus_eq, model.2⟩
+  ⟨model.val.bitWidth, model.val.pair, model.val.modulus_eq, model.property⟩
 
 /-- The public modulus of every fixed-width model has exactly 2048 bits. -/
 lemma model_modulusBits_eq {N : Nat} (model : FixedWidthModel N) :

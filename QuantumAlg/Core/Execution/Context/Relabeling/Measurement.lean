@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Context.Relabeling.References
 import all QuantumAlg.Core.Execution.Context.Relabeling.State
 import all QuantumAlg.Core.Execution.Context.Union.Measurement
 import all QuantumAlg.Core.Execution.State.Coordinate.Measurement
-import all QuantumAlg.Core.Execution.Interpret
 
 /-!
 # Actual Z outcomes and writes under injective placement

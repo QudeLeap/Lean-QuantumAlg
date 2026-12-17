@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Point.Window.Wires
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
-import all Init.Data.BitVec.Lemmas
 
 /-!
 # Actual table selector positions inside the original window bank

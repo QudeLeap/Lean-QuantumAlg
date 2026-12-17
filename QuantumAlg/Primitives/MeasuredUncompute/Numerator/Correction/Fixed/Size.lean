@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Correction
-import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Correction.Fixed
 import all QuantumAlg.Primitives.MeasuredUncompute.InPlace.Size
 import all QuantumAlg.Components.Encoded.BitGates.Word.PhaseCorrection.Stored.Size
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # Width-only size bound for the actual fixed numerator correction -/
 

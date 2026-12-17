@@ -10,10 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Fac
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Six.Schedule
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Six.Schedule.Ports
 
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Six.Window
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Six.Scoped.Window.Table
-import all QuantumAlg.Core.Execution.Instrument.Comparison.Range
-
 /-! # Fixed-query execution on every original chronological runtime window -/
 
 namespace QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.Point.RuntimeBank

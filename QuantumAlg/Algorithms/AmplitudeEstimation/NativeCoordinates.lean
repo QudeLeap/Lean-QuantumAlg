@@ -9,15 +9,6 @@ module
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Construction
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Context
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Storage
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.ProgramLaws
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
-import all QuantumAlg.Core.Execution.Reindex
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
-import all QuantumAlg.Core.Base.State.Density
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Original source coordinates when no extra work system is present

@@ -9,10 +9,6 @@ module
 public import QuantumAlg.Primitives.AmplitudeAmplification.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.AmplitudeAmplification.Endpoint.Execution
-import all QuantumAlg.Primitives.AmplitudeAmplification.Execution
-import all QuantumAlg.Primitives.AmplitudeAmplification.Program
-import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 

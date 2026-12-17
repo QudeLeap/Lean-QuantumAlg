@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed.Scoped.Resources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Fixed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Resources.Events
 import all QuantumAlg.Components.GateModel.Algorithm.Resources.Hybrid
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.NonGate.Envelope
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Events
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Accounting.Events
 
 /-! # Per-label non-gate allowance on the same actual fixed query -/

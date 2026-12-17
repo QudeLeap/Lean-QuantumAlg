@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Select
-import all QuantumAlg.Core.Execution.Circuit.Size
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Structural selection of a bounded prefix of active target positions -/
 

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Stored
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Zero
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record
-import all QuantumAlg.Core.Execution.Reference.Unitary
 
 /-!
 # Complete stored-coordinate support after the actual paid load

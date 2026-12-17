@@ -73,8 +73,9 @@ def literalSyntaxBudget (N additionalMembers count : Nat) : Nat :=
   let batch := literalBatchSize q width m ell wide additionalMembers
   if count = 0 then 1 else literalPositiveSize width measured additionalMembers count batch
 
-lemma codeSizeLimit_eq_literalSyntax [configuration : Configuration] (N count : Nat) :
-    codeSizeLimit N count = literalSyntaxBudget N configuration.additionalMembers count := by
+lemma codeSizeLimit_eq_literalSyntax
+    {batchExtra : Nat} [configuration : Configuration batchExtra] (N count : Nat) :
+    codeSizeLimit N count = literalSyntaxBudget N Configuration.additionalMembers count := by
   cases count with
   | zero => rfl
   | succ later =>

@@ -12,8 +12,6 @@ import all QuantumAlg.Primitives.AmplitudeAmplification.Model
 public import QuantumAlg.Primitives.AmplitudeAmplification.Program
 import all QuantumAlg.Primitives.AmplitudeAmplification.Program
 import all QuantumAlg.Primitives.AmplitudeAmplification.Context
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Output
 import all QuantumAlg.Core.Algorithm.AlgorithmRun

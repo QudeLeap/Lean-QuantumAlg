@@ -19,7 +19,6 @@ import all QuantumAlg.Primitives.Trotter.Circuit.Ordered
 
 import all QuantumAlg.Primitives.Trotter.Circuit.Size
 import all QuantumAlg.Core.Base.Accounting.Space.Uniform
-import all QuantumAlg.Core.Algorithm.Unitary.Approximate.Endpoint
 import QuantumAlg.Util.Entrypoint.Bootstrap
 
 /-! # Exact native product-formula circuits and approximation contracts -/

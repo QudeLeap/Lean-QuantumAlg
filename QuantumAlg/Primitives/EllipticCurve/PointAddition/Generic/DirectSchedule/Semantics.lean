@@ -30,7 +30,7 @@ open ParameterizedPointAddition.Workspace
 
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 local instance modulusNeZero : NeZero params.modulus.val :=
   ⟨Nat.ne_of_gt params.modulusPos⟩
@@ -791,7 +791,7 @@ def inputPublicWordsAt
     (output : PointAddition.PortFrame.PointWords params.width)
     (P : GenericPointAddition.Input E Q) :
     PointAddition.PortFrame.PublicWords params.width :=
-  (pointWords P.1, (pointWords Q, output))
+  (pointWords P.val, (pointWords Q, output))
 
 omit [Fact params.modulus.val.Prime] in
 @[simp] lemma mutableXPublicPort_read_inputPublicWordsAt
@@ -799,7 +799,7 @@ omit [Fact params.modulus.val.Prime] in
     (P : GenericPointAddition.Input E Q) :
     (PointAddition.PortFrame.mutableXPublicPort params.width).read
         (inputPublicWordsAt output P) =
-      Arithmetic.ModularDivision.residueWord P.1.x :=
+      Arithmetic.ModularDivision.residueWord P.val.x :=
   rfl
 
 omit [Fact params.modulus.val.Prime] in
@@ -808,7 +808,7 @@ omit [Fact params.modulus.val.Prime] in
     (P : GenericPointAddition.Input E Q) :
     (PointAddition.PortFrame.mutableYPublicPort params.width).read
         (inputPublicWordsAt output P) =
-      Arithmetic.ModularDivision.residueWord P.1.y :=
+      Arithmetic.ModularDivision.residueWord P.val.y :=
   rfl
 
 omit [Fact params.modulus.val.Prime] in
@@ -858,12 +858,12 @@ lemma denominatorDifferenceGates_initial
         (initialRegistersAt output control P) =
       framedProductRegisters control (inputPublicWordsAt output P)
         Arithmetic.ModularInversion.blankRegisters
-        { zeroProductData with accumulator := P.1.x - Q.x }
+        { zeroProductData with accumulator := P.val.x - Q.x }
         blankTail false := by
   have hmodulus : 1 < params.modulus.val :=
     (Fact.out : params.modulus.val.Prime).one_lt
   let loaded : Arithmetic.VariableModularMul.Data :=
-    { zeroProductData with accumulator := P.1.x }
+    { zeroProductData with accumulator := P.val.x }
   have hload :
       EncodedBit.GateSpec.stepList
           (publicToAuxGates
@@ -874,10 +874,10 @@ lemma denominatorDifferenceGates_initial
           Arithmetic.ModularInversion.blankRegisters loaded blankTail false := by
     rw [publicToAuxGates_stepList,
       publicToAuxStep_eq_set_of_clean _ _ _
-        (Arithmetic.ModularDivision.residueWord P.1.x)]
+        (Arithmetic.ModularDivision.residueWord P.val.x)]
     · exact liftProductAccumulator_set_framedProductRegisters control
         (inputPublicWordsAt output P) Arithmetic.ModularInversion.blankRegisters
-        zeroProductData blankTail false P.1.x
+        zeroProductData blankTail false P.val.x
     · rfl
     · unfold initialRegistersAt
       rw [liftProductAccumulator_read_framedProductRegisters]
@@ -899,7 +899,7 @@ def denominatorDifferenceRegistersAt
     (control : Bool) (P : GenericPointAddition.Input E Q) : RawRegisters :=
   framedProductRegisters control (inputPublicWordsAt output P)
     Arithmetic.ModularInversion.blankRegisters
-    { zeroProductData with accumulator := P.1.x - Q.x }
+    { zeroProductData with accumulator := P.val.x - Q.x }
     blankTail false
 
 /-- State after loading the preserved Kaliski denominator copy. -/
@@ -909,7 +909,7 @@ def denominatorPreservedRegistersAt
   (liftAuxPort ParameterizedPointAddition.Workspace.denominatorPreservedPort).set
     (denominatorDifferenceRegistersAt output control P)
     (ParameterizedPointAddition.Workspace.zeroExtendWord
-      (Arithmetic.ModularDivision.residueWord (P.1.x - Q.x)))
+      (Arithmetic.ModularDivision.residueWord (P.val.x - Q.x)))
 
 /-- State after loading both Kaliski denominator copies. -/
 def denominatorLoadedRegistersAt
@@ -918,7 +918,7 @@ def denominatorLoadedRegistersAt
   (liftAuxPort ParameterizedPointAddition.Workspace.denominatorWorkingPort).set
     (denominatorPreservedRegistersAt output control P)
     (ParameterizedPointAddition.Workspace.zeroExtendWord
-      (Arithmetic.ModularDivision.residueWord (P.1.x - Q.x)))
+      (Arithmetic.ModularDivision.residueWord (P.val.x - Q.x)))
 
 /-- State after both Kaliski copies have been loaded and the temporary direct
 accumulator has been cleared. -/
@@ -936,7 +936,7 @@ lemma denominatorGates_initial
     EncodedBit.GateSpec.stepList denominatorGates
         (initialRegistersAt output control P) =
       denominatorReadyRegistersAt output control P := by
-  let value := Arithmetic.ModularDivision.residueWord (P.1.x - Q.x)
+  let value := Arithmetic.ModularDivision.residueWord (P.val.x - Q.x)
   let extended := ParameterizedPointAddition.Workspace.zeroExtendWord value
   have hdifference :
       EncodedBit.GateSpec.stepList denominatorDifferenceGates
@@ -1025,7 +1025,7 @@ lemma denominatorGates_initial
 /-- The actual inversion prefix after loading both denominator copies. -/
 def denominatorInversionRegisters (P : GenericPointAddition.Input E Q) :
     Arithmetic.ModularInversion.RawRegisters :=
-  let value := Arithmetic.ModularDivision.residueWord (P.1.x - Q.x)
+  let value := Arithmetic.ModularDivision.residueWord (P.val.x - Q.x)
   let extended := ParameterizedPointAddition.Workspace.zeroExtendWord value
   Arithmetic.ModularInversion.workingInputPort.set
     (Arithmetic.ModularInversion.preservedInputPort.set
@@ -1037,7 +1037,7 @@ lemma denominatorLoadedRegistersAt_eq_framed
     denominatorLoadedRegistersAt output control P =
       framedProductRegisters control (inputPublicWordsAt output P)
         (denominatorInversionRegisters P)
-        { zeroProductData with accumulator := P.1.x - Q.x }
+        { zeroProductData with accumulator := P.val.x - Q.x }
         blankTail false := by
   rfl
 
@@ -1061,7 +1061,7 @@ def divisionReadyRegistersAt
     (control : Bool) (P : GenericPointAddition.Input E Q) : RawRegisters :=
   framedProductRegisters control (inputPublicWordsAt output P)
     (denominatorInversionRegisters P)
-    { zeroProductData with multiplier := P.1.y - Q.y }
+    { zeroProductData with multiplier := P.val.y - Q.y }
     blankTail false
 
 /-- The numerator schedule computes `P.y-Q.y`, moves it into the division
@@ -1075,9 +1075,9 @@ lemma numeratorGates_denominatorReady
   have hmodulus : 1 < params.modulus.val :=
     (Fact.out : params.modulus.val.Prime).one_lt
   let loaded : Arithmetic.VariableModularMul.Data :=
-    { zeroProductData with accumulator := P.1.y }
+    { zeroProductData with accumulator := P.val.y }
   let numerator : Arithmetic.VariableModularMul.Data :=
-    { zeroProductData with accumulator := P.1.y - Q.y }
+    { zeroProductData with accumulator := P.val.y - Q.y }
   have hload :
       EncodedBit.GateSpec.stepList
           (publicToAuxGates
@@ -1089,10 +1089,10 @@ lemma numeratorGates_denominatorReady
     rw [denominatorReadyRegistersAt_eq_framed,
       publicToAuxGates_stepList,
       publicToAuxStep_eq_set_of_clean _ _ _
-        (Arithmetic.ModularDivision.residueWord P.1.y)]
+        (Arithmetic.ModularDivision.residueWord P.val.y)]
     · exact liftProductAccumulator_set_framedProductRegisters control
         (inputPublicWordsAt output P) (denominatorInversionRegisters P)
-        zeroProductData blankTail false P.1.y
+        zeroProductData blankTail false P.val.y
     · rfl
     · rw [liftProductAccumulator_read_framedProductRegisters]
       exact divisionResidueWord_zero
@@ -1123,17 +1123,17 @@ lemma divisionReadyRegistersAt_eq_divisionRegistersWithTail
   change
     (denominatorInversionRegisters P,
       (Arithmetic.VariableModularMul.cleanRegisters
-        { multiplier := P.1.y - Q.y, multiplicand := 0, accumulator := 0 },
+        { multiplier := P.val.y - Q.y, multiplicand := 0, accumulator := 0 },
       blankTail)) = _
   unfold ParameterizedPointAddition.Workspace.divisionRegistersWithTail
     ParameterizedPointAddition.Workspace.divisionCoreWithTail
   have hload := Arithmetic.ModularDivision.loadBlankRegisters_eq_cleanRegisters
-    (genericAddDenominatorUnit P.1 Q P.2) (genericAddNumerator P.1 Q)
+    (genericAddDenominatorUnit P.val Q P.property) (genericAddNumerator P.val Q)
   have hdenominator :
       ParameterizedPointAddition.Workspace.zeroExtendWord
-          (Arithmetic.ModularDivision.residueWord (P.1.x - Q.x)) =
+          (Arithmetic.ModularDivision.residueWord (P.val.x - Q.x)) =
         Arithmetic.ModularInversion.inputWord
-          (genericAddDenominatorUnit P.1 Q P.2) := by
+          (genericAddDenominatorUnit P.val Q P.property) := by
     apply Fin.ext
     simp [ParameterizedPointAddition.Workspace.zeroExtendWord,
       Arithmetic.ModularDivision.residueWord,
@@ -1141,10 +1141,11 @@ lemma divisionReadyRegistersAt_eq_divisionRegistersWithTail
   have hcore :
       (denominatorInversionRegisters P,
         Arithmetic.VariableModularMul.cleanRegisters
-          { multiplier := P.1.y - Q.y, multiplicand := 0, accumulator := 0 }) =
+          { multiplier := P.val.y - Q.y, multiplicand := 0, accumulator := 0 }) =
         Arithmetic.ModularDivision.cleanRegisters
           (ParameterizedPointAddition.slopeDivisionData P) := by
-    rw [denominatorInversionRegisters, hdenominator]
+    dsimp only [denominatorInversionRegisters]
+    rw [hdenominator]
     simpa [denominatorInversionRegisters,
       ParameterizedPointAddition.slopeDivisionData, genericAddNumerator,
       ParameterizedPointAddition.Workspace.zeroExtendWord,
@@ -1165,7 +1166,7 @@ lemma divisionReadyRegistersAt_eq_divisionRegistersWithTail
     exact congrArg Prod.fst hcore
   have hproduct :
       Arithmetic.VariableModularMul.cleanRegisters
-          { multiplier := P.1.y - Q.y, multiplicand := 0, accumulator := 0 } =
+          { multiplier := P.val.y - Q.y, multiplicand := 0, accumulator := 0 } =
         (Arithmetic.ModularDivision.cleanRegisters
           (ParameterizedPointAddition.slopeDivisionData P)).2 := by
     exact congrArg Prod.snd hcore
@@ -1212,7 +1213,7 @@ def slopeInversionRegisters (P : GenericPointAddition.Input E Q) :
 multiplier and affine slope in the accumulator. -/
 def slopeProductData (P : GenericPointAddition.Input E Q) :
     Arithmetic.VariableModularMul.Data where
-  multiplier := P.1.y - Q.y
+  multiplier := P.val.y - Q.y
   multiplicand := 0
   accumulator := ParameterizedPointAddition.slopeValue P
 
@@ -1236,7 +1237,7 @@ lemma divisionCompleteRegistersAt_eq_framed
   simp only [MAU.Division.Data.addQuotientIntoTarget_numerator,
     MAU.Division.Data.addQuotientIntoTarget_target,
     zero_add]
-  rw [genericAddSlope_eq_quotientResidue E P.1 Q P.2]
+  rw [genericAddSlope_eq_quotientResidue E P.val Q P.property]
   rfl
 
 /-- Tail after the preserved numerator has been moved out of the product
@@ -1246,7 +1247,7 @@ def numeratorSavedTail (P : GenericPointAddition.Input E Q) :
       ParameterizedPointAddition.Workspace.OutputRegisters :=
   (ParameterizedPointAddition.Workspace.numeratorScratchThinPort.set
       ParameterizedPointAddition.Workspace.blankThinRegisters
-      (Arithmetic.ModularDivision.residueWord (P.1.y - Q.y)),
+      (Arithmetic.ModularDivision.residueWord (P.val.y - Q.y)),
     ParameterizedPointAddition.Workspace.blankOutputRegisters)
 
 /-- Tail after both the numerator and affine slope have been retained. -/
@@ -1443,7 +1444,7 @@ def squareMinusMutableXData (P : GenericPointAddition.Input E Q) :
     Arithmetic.VariableModularMul.Data :=
   { slopeSquareData P with
     multiplicand := 0
-    accumulator := (slopeSquareData P).accumulator - P.1.x }
+    accumulator := (slopeSquareData P).accumulator - P.val.x }
 
 /-- Product value after both public x-coordinate subtractions. -/
 def xCoordinateData (P : GenericPointAddition.Input E Q) :
@@ -1491,7 +1492,7 @@ lemma xCoordinateGates_slopeSaved
   have hsubtractMutable := subtractPublicGates_clean
     (PointAddition.PortFrame.mutableXPublicPort params.width) control
     (inputPublicWordsAt output P) (slopeInversionRegisters P)
-    (slopeSquareData P) (slopeSavedTail P) false P.1.x hmodulus
+    (slopeSquareData P) (slopeSavedTail P) false P.val.x hmodulus
     (mutableXPublicPort_read_inputPublicWordsAt output P)
     (by simp [slopeSquareData, squareMultiplierClearedData,
       squareAccumulatedData, squareOperandsData, squareMultiplierData,
@@ -1554,7 +1555,7 @@ def ySlopeMultiplierData (P : GenericPointAddition.Input E Q) :
 /-- Operands for the first y-coordinate product `slope * P.x`. -/
 def ySlopeMutableXOperandsData (P : GenericPointAddition.Input E Q) :
     Arithmetic.VariableModularMul.Data :=
-  { ySlopeMultiplierData P with multiplicand := P.1.x }
+  { ySlopeMultiplierData P with multiplicand := P.val.x }
 
 /-- Accumulated first y-coordinate product before clearing its operands. -/
 def ySlopeMutableXAccumulatedData (P : GenericPointAddition.Input E Q) :
@@ -1601,7 +1602,7 @@ lemma multiplySlopeMutableXGates_xSaved
   have hmultiplicand := publicToMultiplicandGates_set_of_clean
     (PointAddition.PortFrame.mutableXPublicPort params.width) control
     (inputPublicWordsAt output P) (slopeInversionRegisters P)
-    (ySlopeMultiplierData P) (xSavedTail P) false P.1.x
+    (ySlopeMultiplierData P) (xSavedTail P) false P.val.x
     (mutableXPublicPort_read_inputPublicWordsAt output P) rfl
   have hproduct := liftSharedMultiplicationGates_clean control
     (inputPublicWordsAt output P) (slopeInversionRegisters P)
@@ -1614,7 +1615,7 @@ lemma multiplySlopeMutableXGates_xSaved
   have hclearMultiplicand := publicToMultiplicandGates_set_zero_of_equal
     (PointAddition.PortFrame.mutableXPublicPort params.width) control
     (inputPublicWordsAt output P) (slopeInversionRegisters P)
-    (ySlopeMutableXMultiplierClearedData P) (xSavedTail P) false P.1.x
+    (ySlopeMutableXMultiplierClearedData P) (xSavedTail P) false P.val.x
     (mutableXPublicPort_read_inputPublicWordsAt output P) (by rfl)
   have hmultiplier' :
       EncodedBit.GateSpec.stepList
@@ -1841,7 +1842,7 @@ def yCoordinateData (P : GenericPointAddition.Input E Q) :
     Arithmetic.VariableModularMul.Data :=
   { yBeforePublicSubtractionData P with
     multiplicand := 0
-    accumulator := (yBeforePublicSubtractionData P).accumulator - P.1.y }
+    accumulator := (yBeforePublicSubtractionData P).accumulator - P.val.y }
 
 /-- Tail retaining both computed affine coordinates. -/
 def ySavedTail (P : GenericPointAddition.Input E Q) :
@@ -1885,7 +1886,7 @@ lemma yCoordinateGates_xSaved
   have hsubtractPublic := subtractPublicGates_clean
     (PointAddition.PortFrame.mutableYPublicPort params.width) control
     (inputPublicWordsAt output P) (slopeInversionRegisters P)
-    (yBeforePublicSubtractionData P) (xSavedTail P) false P.1.y hmodulus
+    (yBeforePublicSubtractionData P) (xSavedTail P) false P.val.y hmodulus
     (mutableYPublicPort_read_inputPublicWordsAt output P)
     (by simp [yBeforePublicSubtractionData,
       ySubtractSlopeXMultiplierClearedData, ySubtractSlopeXAccumulatedData,

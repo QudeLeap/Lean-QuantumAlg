@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop
-import all QuantumAlg.Core.Execution.Measurement.Cells
 
 /-! # Exact retained storage of the paid capacity-Shor attempts -/
 

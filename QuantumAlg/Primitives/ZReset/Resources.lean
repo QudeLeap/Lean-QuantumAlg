@@ -10,11 +10,8 @@ public import QuantumAlg.Primitives.ZReset.Circuit
 public import QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Components.QuditShift.Reset.Circuit.Resources
-import all QuantumAlg.Components.QuditShift.Reset.Circuit
 import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import all QuantumAlg.Primitives.ZReset.Circuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # Exact native resources of measurement and stored-value correction

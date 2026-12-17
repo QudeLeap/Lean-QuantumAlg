@@ -13,7 +13,6 @@ import all QuantumAlg.Components.Gates.ClassicalMask.Input
 import all QuantumAlg.Components.Gates.ClassicalMask.Leaf
 import all QuantumAlg.Components.Gates.ClassicalMask.OwnedTarget.Slices
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index.Keys
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-!
 # Fixed leaves from real allocated bit cells and original target positions

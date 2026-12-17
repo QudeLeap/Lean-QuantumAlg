@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.Sum
 import all QuantumAlg.Components.Pauli.Sum
-import all QuantumAlg.Core.Base.Hamiltonian
 
 /-!
 # Ordered finite families of Pauli sums

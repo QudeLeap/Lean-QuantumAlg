@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.StepLaws
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Power.Coordinates
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Construction
-import all QuantumAlg.Algorithms.QPE.Analysis
-import all QuantumAlg.Algorithms.QPE.Query.Exponents
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Product
 
 /-!
 # The exact original exponent of the elementary source ladder

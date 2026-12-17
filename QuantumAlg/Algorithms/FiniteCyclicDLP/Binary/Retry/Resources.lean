@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Widths
 import all QuantumAlg.Components.Classical.ConstantWord.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Time
-import Mathlib.Tactic
 
 /-!
 # Charged controller comparisons and prime accumulation

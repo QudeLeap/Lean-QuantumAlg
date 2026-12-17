@@ -17,7 +17,6 @@ import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Core.Execution.Trace.Boundary
 import all QuantumAlg.Core.Execution.Selected.Bit
 import all QuantumAlg.Core.Execution.Selected.Conditional
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Fixed native single-qubit feedback on actual stored cells

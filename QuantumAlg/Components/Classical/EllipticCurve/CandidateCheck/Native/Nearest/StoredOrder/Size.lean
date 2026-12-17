@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Nearest.StoredOrder.Size
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.StoredOrder
-import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-! # Exact size of checking the recovered scalar against the supplied curve and points -/
 

@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Refinement
 import all QuantumAlg.Core.Base.UnitaryCircuit.Refinement
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.Depth.Expr
 
 /-!
 # Dependency depth of exact native-word substitutions

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Circuit
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Group.Resources
 import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Primitives.QFT.Native.Inverse.Resources
 
 /-!
 # Independent native resources of the complete new short-DLP member

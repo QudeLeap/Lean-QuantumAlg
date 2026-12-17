@@ -1,6 +1,5 @@
 module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Column.Input
-import all QuantumAlg.Util.Classical.EllipticCurve.Spec
 
 /-! # Exact width transports of the same input indices, points and enable values -/
 

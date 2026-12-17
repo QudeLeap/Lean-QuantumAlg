@@ -9,11 +9,7 @@ module
 public import QuantumAlg.Primitives.FTQC.Toffoli7T.Base
 public import QuantumAlg.Primitives.FTQC.CliffordLayers.Accounting
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Base
-import all QuantumAlg.Primitives.FTQC.CliffordLayers
-import all QuantumAlg.Analysis.FTQC.CliffordT.Word
 import all QuantumAlg.Analysis.FTQC.CliffordT.Identities
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import Mathlib.Tactic
 
 /-! # Literal resources of the strict seven-T, six-CNOT construction -/
 

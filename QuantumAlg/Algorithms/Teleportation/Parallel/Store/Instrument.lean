@@ -8,13 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Execution
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Store
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Core.Execution.Measurement.Matrix
-import all QuantumAlg.Core.Execution.QubitReadouts
 import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Execution.Reference.Unitary
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Full stored branches of the actual teleportation instrument

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Size
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-!
 # Complete syntax size of supplied-input scalar multiplication

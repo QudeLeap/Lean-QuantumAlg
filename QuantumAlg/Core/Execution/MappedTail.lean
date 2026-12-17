@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Interpret.Laws
 import QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Actual deterministic tails after arbitrary circuit execution

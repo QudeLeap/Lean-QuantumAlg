@@ -10,7 +10,6 @@ public import QuantumAlg.Components.Gates.Operator
 public import QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Exact mathematical Pauli action on the one-qubit basis

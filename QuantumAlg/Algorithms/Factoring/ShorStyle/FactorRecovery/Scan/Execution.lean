@@ -8,10 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scan
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Execution
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.Records
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Execution
 import all QuantumAlg.Components.Classical.FirstAccepted.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # Complete execution of the ordered actual factor scan

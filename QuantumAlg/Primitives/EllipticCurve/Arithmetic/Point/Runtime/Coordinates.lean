@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Workspace
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Gates
-import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Complete runtime multiplication coordinates on the original point and paid bank

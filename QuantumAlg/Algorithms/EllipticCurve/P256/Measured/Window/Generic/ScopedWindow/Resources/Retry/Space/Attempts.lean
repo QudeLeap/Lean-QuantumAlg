@@ -12,10 +12,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Scop
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Retry.Run
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Scoped.Work
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Storage
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Frames
-import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Classical.Windows
-import all QuantumAlg.Core.Execution.Trace.Resident
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank.Space
 
 /-! # P-256 residency from the same measured path used for the work bound -/
 

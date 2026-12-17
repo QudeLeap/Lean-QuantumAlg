@@ -15,8 +15,6 @@ import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Circuit.Reference.Frame
 import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Execution.Context.Permutation.Store
-import all QuantumAlg.Core.Execution.Context.Union.Store.Laws
 
 /-!
 # Actual allocation-free execution beside one existing lexical workspace

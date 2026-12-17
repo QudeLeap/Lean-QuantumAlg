@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Core.Base.Model
 import all QuantumAlg.Primitives.ZReset.Sequence
 import all QuantumAlg.Primitives.ZReset.Circuit.OperationModel
-import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.State.History
 
 /-!
 # Classical-language independence of a physical reset sequence

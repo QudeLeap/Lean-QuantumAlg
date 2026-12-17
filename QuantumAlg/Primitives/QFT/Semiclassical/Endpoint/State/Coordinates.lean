@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Endpoint.Readout
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Geometry
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Outputs
-import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 
 /-!
 # Actual output cells and complete physical Fourier-bank coordinates

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Transport
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Observation
-import Lean.Elab.Tactic.Omega
 
 /-! # Actual stored-leaf execution and the original native selector have equal matrices -/
 

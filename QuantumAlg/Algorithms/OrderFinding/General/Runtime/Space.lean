@@ -13,7 +13,6 @@ public import QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Construction
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed.Space
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Space
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Actual complete live storage of runtime order finding

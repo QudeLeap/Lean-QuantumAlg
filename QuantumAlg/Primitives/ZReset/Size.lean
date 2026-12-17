@@ -17,8 +17,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 import QuantumAlg.Core.Execution.Circuit.Switch.Size
 import all QuantumAlg.Core.Execution.Circuit.Size
-import Lean.Elab.Tactic.Omega
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Static size of measurement and every stored correction

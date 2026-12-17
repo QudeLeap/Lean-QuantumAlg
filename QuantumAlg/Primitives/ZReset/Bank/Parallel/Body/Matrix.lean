@@ -9,11 +9,8 @@ module
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.Matrix
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Correction.RolePhysical
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Scope
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
 import all QuantumAlg.Core.Execution.Measured.Correction
-import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Execution.Measurement.Readout
 
 /-!
 # Exact complete blocks of the parallel reset body

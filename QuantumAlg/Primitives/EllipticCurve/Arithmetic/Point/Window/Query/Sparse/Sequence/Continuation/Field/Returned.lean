@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Tail.Returned
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Values.Preservation
-import Mathlib.Tactic.FinCases
 
 /-!
 # The actual third-query and second-Call return retains the original affine table

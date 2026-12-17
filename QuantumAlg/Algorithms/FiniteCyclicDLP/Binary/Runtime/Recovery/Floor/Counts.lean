@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Resources
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Resources
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Induction
 import all QuantumAlg.Core.Base.Accounting.OracleWeight
 
 /-! # The actual paid floor pipeline emits only its native classical operations -/

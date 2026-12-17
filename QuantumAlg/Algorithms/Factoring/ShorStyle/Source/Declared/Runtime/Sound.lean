@@ -10,12 +10,8 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Leg
 import all QuantumAlg.Core.Execution.Reference.Admission
 import all QuantumAlg.Core.Execution.Input.Successor.Distribution
 import all QuantumAlg.Core.Execution.Basis.Seeded.Admission
-import all QuantumAlg.Core.Execution.Basis.Seeded.Processing
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized.Absence
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Latch
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Completion
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Iteration
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Weights
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Recovery
 
 /-!

@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Probability.Recovery
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Kernel.Formula
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Distribution
-import all QuantumAlg.Util.PMF.VectorMass
 
 /-!
 # Chronological original factor law of the complete measured parent kernels
@@ -23,7 +21,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program.Probability
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open scoped BigOperators

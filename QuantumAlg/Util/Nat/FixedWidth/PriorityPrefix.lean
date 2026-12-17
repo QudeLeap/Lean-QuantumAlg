@@ -8,7 +8,7 @@ module
 
 import QuantumAlg.Init
 import Mathlib.Data.Nat.Size
-import Mathlib.Tactic
+import Mathlib.Tactic.Positivity
 
 /-!
 # Exact size of an initial priority window from a complete first-one position

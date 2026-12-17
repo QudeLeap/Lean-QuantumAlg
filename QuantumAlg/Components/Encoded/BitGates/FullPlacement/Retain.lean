@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Gates
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-! # Extend a complete original physical frame by an exactly retained existing suffix -/
 

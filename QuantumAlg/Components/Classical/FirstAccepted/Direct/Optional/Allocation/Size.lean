@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Allocation
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-! # Stored syntax of the actual optional first-result allocator -/

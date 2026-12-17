@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Readouts.Groups.Coverage
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Perm.Basic
 
 /-! # The original result positions partition exactly once by their actual output cells -/
 

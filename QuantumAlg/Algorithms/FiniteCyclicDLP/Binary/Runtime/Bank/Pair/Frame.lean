@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Record
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Copy
 import all QuantumAlg.Core.Execution.Context.Embedding.Workspace
 
 /-! # The real pair leaves every spectator read unchanged on its full actual record -/

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.SuffixResources
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Space
-import Mathlib.Tactic.NormNum
 
 /-!
 # Fixed-width actual measured-member Toffoli and qubit bounds

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Addition.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Input
-import all QuantumAlg.Util.Classical.Modular.Basic
 
 /-!
 # Actual modulus, control and low-field readouts of the padded query sum

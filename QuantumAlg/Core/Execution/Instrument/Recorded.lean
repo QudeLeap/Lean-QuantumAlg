@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 
 public import QuantumAlg.Core.Execution.Instrument.Scope
 import all QuantumAlg.Core.Execution.Instrument.Scope
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 import all QuantumAlg.Core.Execution.Composition.Identity
 
 /-!

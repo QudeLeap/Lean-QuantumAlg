@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Resources
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Semantics
 import all QuantumAlg.Core.Execution.Classical.Workspace.Record
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # One real classical scope around a paid load, native body and paid unload

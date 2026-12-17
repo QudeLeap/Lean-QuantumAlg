@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Prefix.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Nat.Sub.Resources
 
 /-!
 # Independent quadratic-candidate native budgets and joint borrowed restoration

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 
 /-!
 # Actual parameterized transfer between the digit enable and resident N

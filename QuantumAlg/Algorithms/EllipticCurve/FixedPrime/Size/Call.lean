@@ -8,12 +8,7 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Control
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Size.Phase
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Code
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Native.Stored
 
 /-! # Count the actual measured division and multiplication around each unchanged native child -/
 

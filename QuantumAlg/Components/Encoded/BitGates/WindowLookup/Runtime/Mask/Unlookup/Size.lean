@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.PhaseRow.Size
-import Lean.Elab.Tactic.Omega
 
 /-! # The original high selector, phase arms and native unary inverse have exact stored size -/
 

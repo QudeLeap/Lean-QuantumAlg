@@ -8,13 +8,10 @@ module
 
 import all QuantumAlg.Core.Execution.Circuit.Allocation.Intermediate
 import all QuantumAlg.Core.Execution.Quantum.Query.Word.Reference
-import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 
 import all QuantumAlg.Core.Execution.Composition.Reference.Preservation
-import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Classical.Iteration
-import all QuantumAlg.Core.Execution.Control
 
 /-!
 # No signalling to the complete external reference

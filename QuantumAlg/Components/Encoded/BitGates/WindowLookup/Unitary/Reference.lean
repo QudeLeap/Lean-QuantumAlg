@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # Exact table XOR beside an arbitrary entangled reference

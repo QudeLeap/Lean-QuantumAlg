@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.Sum
 import all QuantumAlg.Components.Pauli.Sum
-import all QuantumAlg.Components.Pauli.String
 public import QuantumAlg.Components.Oracle.TimeEvolution
 import all QuantumAlg.Components.Oracle.TimeEvolution
 public import Mathlib.Data.List.FinRange

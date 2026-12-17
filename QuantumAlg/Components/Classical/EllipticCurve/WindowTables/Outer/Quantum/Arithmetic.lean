@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Accounting
-import all QuantumAlg.Components.Classical.ConstantWord.Trace
 import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-!

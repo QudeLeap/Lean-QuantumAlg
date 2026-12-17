@@ -9,11 +9,6 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Primitives.Trotter.PauliRotation.Rotation
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Rotation
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Basis
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Parity
-import all QuantumAlg.Primitives.Trotter.PauliRotation.Tensor
-import all QuantumAlg.Components.Gates
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-!

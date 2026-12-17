@@ -7,19 +7,13 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Space
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.QuantumTime
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Program
 import all
     QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Workspace.Space
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Space
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Physical
-import all QuantumAlg.Components.Classical.Modular.NativePower.Full.Space
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Base.Depth.WeightedCost
 
 /-!
 # Scalar coordinates of the actual recycled RSA parent
@@ -33,7 +27,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines
 open EkeraHastadStyle.Canonical

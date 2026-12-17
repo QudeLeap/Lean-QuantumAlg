@@ -7,12 +7,11 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Core.Algorithm.Problem
-public import QuantumAlg.Algorithms.QPE.Basic
+public import QuantumAlg.Primitives.QPE.Basic
 public import QuantumAlg.Algorithms.QPE.Context
 public import QuantumAlg.Algorithms.QPE.Storage
-import all QuantumAlg.Algorithms.QPE.Construction
-import all QuantumAlg.Algorithms.QPE.WindowProbability
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
+import all QuantumAlg.Primitives.QPE.Construction
+import all QuantumAlg.Primitives.QPE.WindowProbability
 import all QuantumAlg.Core.Base.Accounting.Space
 import Mathlib.Analysis.Real.Pi.Bounds
 

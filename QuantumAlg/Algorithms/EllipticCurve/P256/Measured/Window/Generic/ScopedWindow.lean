@@ -8,13 +8,7 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Scoped
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Program
-import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Schedule
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Sparse.Reflection
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Window
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Code
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Scoped.Bank
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Sequence
 
 /-! # The scoped queries in the common P-256 window chronology -/
 

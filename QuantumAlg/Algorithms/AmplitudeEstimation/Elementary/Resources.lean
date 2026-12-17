@@ -7,17 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Construction
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Queries
-import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Reflection
-import all QuantumAlg.Algorithms.QPE.Query.Ladder
-import all QuantumAlg.Algorithms.QPE.Basic
-import all QuantumAlg.Algorithms.QPE.Construction
-import all QuantumAlg.Components.Oracle.AmplitudeAmplification
-import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Resources
-import all QuantumAlg.Components.Gates.Hadamard.Layer
-import all QuantumAlg.Algorithms.QPE.Readout
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Accounting.Weighted
+import all QuantumAlg.Primitives.QPE.Query.Ladder
 
 /-!
 # Independent native resources of elementary amplitude estimation

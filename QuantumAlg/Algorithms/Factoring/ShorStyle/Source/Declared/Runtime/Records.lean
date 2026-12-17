@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Measurement
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Selected
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Query.Record
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Born
 import all QuantumAlg.Core.Execution.Basis.Seeded.Record
 
 /-!

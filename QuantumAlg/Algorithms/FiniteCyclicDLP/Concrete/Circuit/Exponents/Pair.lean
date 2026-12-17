@@ -13,8 +13,6 @@ import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
 
 /-! # Identical native words on disjoint consecutive qubit blocks -/
 

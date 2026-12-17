@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Invariant
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
-import all QuantumAlg.Core.Execution.Store.Read
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 import Lean.Elab.Tactic.Omega
 
 /-! # Materialize one actual table row in separately placed mask bits -/

@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Remainder.Phase.Packing
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Remainder.Retained
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Division.Tail
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.RegisterFrame
 
 /-!
 # Complete actual division frame after arithmetic and the remaining microstep

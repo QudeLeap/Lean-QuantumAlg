@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Core.Base.Layout.Quantum.Append.Embedding
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 import all QuantumAlg.Core.Base.Layout.Quantum.Append.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
 
 /-!
 # Matrix entries of the two physical tensor segments

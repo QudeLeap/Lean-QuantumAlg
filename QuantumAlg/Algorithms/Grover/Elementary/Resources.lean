@@ -7,12 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Grover.Elementary.Construction
-import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # The elementary Grover circuit's own independent event and depth formulas

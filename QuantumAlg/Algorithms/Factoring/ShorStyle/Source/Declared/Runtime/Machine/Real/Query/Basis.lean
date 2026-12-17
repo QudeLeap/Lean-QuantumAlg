@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Query.Record
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Semantics
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 
 /-!
 # The selected capacity query in the original binary basis

@@ -9,10 +9,6 @@ module
 public import QuantumAlg.Util.PMF.Uniform
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Circuit
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Distribution
-import all QuantumAlg.Algorithms.OrderFinding.Native.Matrix
-import all QuantumAlg.Algorithms.OrderFinding.Native.Born.Distribution
-import all QuantumAlg.Primitives.WalshHadamard.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 
 /-!
 # Exact XOR action and Born law of the fixed Shor query family
@@ -109,7 +105,7 @@ def evolvedState (base : Fin (2 ^ width)) :
       (((circuit width phaseBits base).binaryMatrix (interpretation bounds phaseBits)).apply
         (OrderFinding.Native.zeroInput phaseBits width))
       (OrderFinding.Native.sourceLayout phaseBits width).systemIdx
-    system_idx_eq := rfl }
+    systemIdxEq := rfl }
 
 /-- The entire normalized phase-target state agrees with the existing Born source. -/
 lemma evolvedState_eq_native (base : Fin (2 ^ width)) :

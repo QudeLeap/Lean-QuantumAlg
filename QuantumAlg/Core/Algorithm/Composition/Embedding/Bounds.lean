@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Algorithm.Solves
 public import QuantumAlg.Core.Algorithm.Composition
 public import QuantumAlg.Core.Algorithm.Problem.Embedding.Admission
 import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Algorithm.Composition
 import all QuantumAlg.Core.Algorithm.Problem.Embedding.Admission
 import all QuantumAlg.Core.Algorithm.Composition.Embedding.Observation

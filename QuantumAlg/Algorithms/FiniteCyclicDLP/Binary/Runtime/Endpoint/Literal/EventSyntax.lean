@@ -11,48 +11,7 @@ public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Simp
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Events.Counts
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.PhysicalEvents
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.StaticSize
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal.WordWork
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.WordSupport
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Geometry
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Pool.Checks
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.WordSupport
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.OperationSupport
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Operations
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Alphabet
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Integer
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.NormalizedRecovery.Native.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Decode.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Bounds
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Negate.Resources
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Scale
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
-import all QuantumAlg.Components.Classical.Word.Split.Resources
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Shared.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Selection.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Model
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Bounds
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Correction.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Classification
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Magnitude
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.SignedReduction.Native.Finalization
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.RawEngine
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.Initialization
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.ActiveStep
-import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Coefficient.Step
 import all QuantumAlg.Util.Classical.NumberTheory.Extended.ExactWidth
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-! # Elaborate the binary solver's proved budgets as checked literal arithmetic -/
 

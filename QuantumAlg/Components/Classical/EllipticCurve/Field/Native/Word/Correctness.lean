@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub.Word
-import Mathlib.Data.ZMod.Basic
 
 /-!
 # Canonical field interpretation of actual finite-word arithmetic

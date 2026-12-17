@@ -9,10 +9,7 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.VBECircuit
 import QuantumAlg.Init
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
-import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Primitives.MAU.Inversion.MK.StructuredWitness
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Correction
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Correction.Resource
@@ -239,7 +236,6 @@ lemma unscaledInversionGates_toffoliMultiplicity_sum_le
   unfold unscaledInversionToffoliBound
   omega
 
-set_option maxHeartbeats 800000 in
 -- The five-stage semantic composition unfolds a large product-register endpoint.
 /-- The complete compute/correct/add/uncompute ledger restores every fixed and
 VBE work register while adding the source-facing signed Montgomery residue to
@@ -542,38 +538,15 @@ lemma unscaledInversionProgram_cleanUnitEndpoint
           initialFixed 0 target) =
       cleanCorrectionRegisters tail counterWidth p.val
         initialFixed 0 (target + inverseResidue u)
-  have hmul :
-      (Trace.ofInput tail.succ p.val input.val).signedCorrectedInverseResidue
-            p.val *
-          (u : ZMod p.val) =
-        (2 : ZMod p.val) ^ (2 * tail.succ) := by
-    calc
-      _ =
-          (Trace.ofInput tail.succ p.val input.val).signedCorrectedInverseResidue
-              p.val *
-            (input.val : ZMod p.val) := by
-        rw [hinput]
-      _ = (2 : ZMod p.val) ^ (2 * tail.succ) :=
-        Trace.ofInput_signedCorrectedInverseResidue_mul_input_eq_pow_of_final_state
-          tail.succ p.val input.val hfinish
-  have hsigned :
-      (Trace.ofInput tail.succ p.val input.val).signedCorrectedInverseResidue
-          p.val =
-        scaledInverseResidue
-          ((2 : ZMod p.val) ^ (2 * tail.succ)) u :=
-    eq_scaledInverseResidue_of_mul_input_eq
-      ((Trace.ofInput tail.succ p.val input.val).signedCorrectedInverseResidue
-        p.val)
-      ((2 : ZMod p.val) ^ (2 * tail.succ)) u hmul
-  have hsigned' : signed =
-      scaledInverseResidue ((2 : ZMod p.val) ^ (2 * tail.succ)) u := by
-    simpa only [signed, trace] using hsigned
+  have hmul : signed * (u : ZMod p.val) = (2 : ZMod p.val) ^ (2 * tail.succ) := by
+    rw [← hinput]
+    exact Trace.ofInput_signedCorrectedInverseResidue_mul_input_eq_pow_of_final_state
+      tail.succ p.val input.val hfinish
+  have hsigned : signed = scaledInverseResidue ((2 : ZMod p.val) ^ (2 * tail.succ)) u :=
+    eq_scaledInverseResidue_of_mul_input_eq signed ((2 : ZMod p.val) ^ (2 * tail.succ)) u hmul
   have hunscaled : unscaled = inverseResidue u := by
-    change
-      unscaleResidue (inverseMontgomeryScale p.val tail.succ hpOdd)
-        signed =
-      inverseResidue u
-    rw [hsigned']
+    unfold unscaled
+    rw [hsigned]
     exact unscaleResidue_scaledInverseResidue
       (inverseMontgomeryScale p.val tail.succ hpOdd)
       ((2 : ZMod p.val) ^ (2 * tail.succ)) u
@@ -667,6 +640,10 @@ lemma unscaledInversionProgram_cleanUnitEndpoint
         tail counterWidth p.val hpOdd p.isLt
         (montgomeryScaleUnit p.val tail.succ hpOdd)
         fixed unscaled (target + unscaled)
+  unfold fixedComputeStep at hcomputeBoundary
+  unfold correctionComputeStep at hcorrection
+  unfold liftedUnitMultiplicationStep at hunscale hrescale
+  unfold stagedTargetAddStep at hadd
   have huncomputeCorrection :
       EncodedBit.GateSpec.stepList
           (correctionComputeGates tail counterWidth p.val hpOdd).reverse
@@ -674,14 +651,7 @@ lemma unscaledInversionProgram_cleanUnitEndpoint
             fixed signed (target + unscaled)) =
         cleanCorrectionRegisters tail counterWidth p.val
           fixed 0 (target + unscaled) := by
-    rw [← show
-        EncodedBit.GateSpec.stepList
-            (correctionComputeGates tail counterWidth p.val hpOdd)
-            (cleanCorrectionRegisters tail counterWidth p.val
-              fixed 0 (target + unscaled)) =
-          cleanCorrectionRegisters tail counterWidth p.val
-            fixed signed (target + unscaled) by
-      simpa only [correctionComputeStep] using hcorrection (target + unscaled)]
+    rw [← hcorrection (target + unscaled)]
     exact EncodedBit.GateSpec.stepList_reverse_stepList
       (correctionComputeGates tail counterWidth p.val hpOdd)
       (cleanCorrectionRegisters tail counterWidth p.val
@@ -693,68 +663,13 @@ lemma unscaledInversionProgram_cleanUnitEndpoint
             fixed 0 (target + unscaled)) =
         cleanCorrectionRegisters tail counterWidth p.val
           initialFixed 0 (target + unscaled) := by
-    rw [← show
-        EncodedBit.GateSpec.stepList
-            (fixedComputeGates tail counterWidth comparisonIndex workIndex)
-            (cleanCorrectionRegisters tail counterWidth p.val
-              initialFixed 0 (target + unscaled)) =
-          cleanCorrectionRegisters tail counterWidth p.val
-            fixed 0 (target + unscaled) by
-      simpa only [fixedComputeStep] using hcomputeBoundary (target + unscaled)]
+    rw [← hcomputeBoundary (target + unscaled)]
     exact EncodedBit.GateSpec.stepList_reverse_stepList
       (fixedComputeGates tail counterWidth comparisonIndex workIndex)
       (cleanCorrectionRegisters tail counterWidth p.val
         initialFixed 0 (target + unscaled))
-  change EncodedBit.GateSpec.stepList
-    (fixedComputeGates tail counterWidth comparisonIndex workIndex ++
-      correctionComputeGates tail counterWidth p.val hpOdd ++
-      liftedUnitMultiplicationGates tail counterWidth p.val
-        (montgomeryScaleUnit p.val tail.succ hpOdd)⁻¹ ++
-      stagedTargetAddGates tail counterWidth p.val ++
-      liftedUnitMultiplicationGates tail counterWidth p.val
-        (montgomeryScaleUnit p.val tail.succ hpOdd) ++
-      (correctionComputeGates tail counterWidth p.val hpOdd).reverse ++
-      (fixedComputeGates tail counterWidth comparisonIndex workIndex).reverse)
-    (cleanCorrectionRegisters tail counterWidth p.val initialFixed 0 target) =
-      cleanCorrectionRegisters tail counterWidth p.val
-        initialFixed 0 (target + inverseResidue u)
-  simp only [EncodedBit.GateSpec.stepList_append]
-  rw [show
-      EncodedBit.GateSpec.stepList
-          (fixedComputeGates tail counterWidth comparisonIndex workIndex)
-          (cleanCorrectionRegisters tail counterWidth p.val
-            initialFixed 0 target) =
-        cleanCorrectionRegisters tail counterWidth p.val fixed 0 target by
-      simpa only [fixedComputeStep] using hcomputeBoundary target]
-  rw [show
-      EncodedBit.GateSpec.stepList
-          (correctionComputeGates tail counterWidth p.val hpOdd)
-          (cleanCorrectionRegisters tail counterWidth p.val fixed 0 target) =
-        cleanCorrectionRegisters tail counterWidth p.val fixed signed target by
-      simpa only [correctionComputeStep] using hcorrection target]
-  rw [show
-      EncodedBit.GateSpec.stepList
-          (liftedUnitMultiplicationGates tail counterWidth p.val
-            (montgomeryScaleUnit p.val tail.succ hpOdd)⁻¹)
-          (cleanCorrectionRegisters tail counterWidth p.val fixed signed target) =
-        cleanCorrectionRegisters tail counterWidth p.val fixed unscaled target by
-      simpa only [liftedUnitMultiplicationStep] using hunscale]
-  rw [show
-      EncodedBit.GateSpec.stepList
-          (stagedTargetAddGates tail counterWidth p.val)
-          (cleanCorrectionRegisters tail counterWidth p.val fixed unscaled target) =
-        cleanCorrectionRegisters tail counterWidth p.val
-          fixed unscaled (target + unscaled) by
-      simpa only [stagedTargetAddStep] using hadd]
-  rw [show
-      EncodedBit.GateSpec.stepList
-          (liftedUnitMultiplicationGates tail counterWidth p.val
-            (montgomeryScaleUnit p.val tail.succ hpOdd))
-          (cleanCorrectionRegisters tail counterWidth p.val
-            fixed unscaled (target + unscaled)) =
-        cleanCorrectionRegisters tail counterWidth p.val
-          fixed signed (target + unscaled) by
-      simpa only [liftedUnitMultiplicationStep] using hrescale,
+  simp only [unscaledInversionStep, unscaledInversionGates, EncodedBit.GateSpec.stepList_append]
+  rw [hcomputeBoundary target, hcorrection target, hunscale, hadd, hrescale,
     huncomputeCorrection, huncomputeFixed, hunscaled]
 
 /-- The Montgomery endpoint packages the exact scaled physical output with

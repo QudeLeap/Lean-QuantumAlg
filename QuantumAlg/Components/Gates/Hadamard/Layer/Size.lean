@@ -10,8 +10,6 @@ public import QuantumAlg.Components.Gates.Hadamard.Layer
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Components.Gates.Hadamard.Layer
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
 
 /-!
 # Complete stored syntax of a parallel Hadamard layer

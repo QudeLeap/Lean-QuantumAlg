@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Carrier
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Member.Observation
-import all QuantumAlg.Core.Execution.Basis.Reference
-import all QuantumAlg.Core.Execution.Circuit.History
 
 /-!
 # Internal comparison of the true prepared seed and its complete reference density

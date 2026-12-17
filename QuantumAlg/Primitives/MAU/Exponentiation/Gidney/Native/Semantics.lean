@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Native.Program
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Semantics
-import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Independent semantics of literal native modular exponentiation

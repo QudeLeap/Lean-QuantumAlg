@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Record
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Arithmetic
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Observation
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
-import all QuantumAlg.Core.Execution.Store.Read
 import all QuantumAlg.Core.Execution.Instrument.Recorded.Vector
 
 /-! # Actual stored-base semiclassical stream execution

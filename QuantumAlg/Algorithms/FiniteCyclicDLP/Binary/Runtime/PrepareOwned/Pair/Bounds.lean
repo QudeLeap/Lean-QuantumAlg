@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.PrepareOwned.Pair
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Bank.Pair.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Service.Operator
-import all QuantumAlg.Core.Execution.Circuit.OwnedLayoutView
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-! # Paid two-bank path bounds survive the original service and physical view -/
 

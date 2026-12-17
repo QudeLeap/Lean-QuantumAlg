@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Retained.Run
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Execution.Retained.Composition
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
 
 /-!
 # Probability law of an actual retained continuation

@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Algorithm.ExecutionState
 public import QuantumAlg.Core.Execution.State.Promise
 import all QuantumAlg.Core.Algorithm.ExecutionState
 import all QuantumAlg.Core.Execution.Pure.Point
-import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-!
 # One fixed pure basis marginal in every complete classical block

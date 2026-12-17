@@ -26,8 +26,8 @@ noncomputable section
 
 /-- One logical qubit placed on physical system zero. -/
 def oneQubitLayout : QubitLayout 1 where
-  physical_idx := fun _ => 0
-  physical_idx_injective := fun left right _ => Subsingleton.elim left right
+  physicalIdx := fun _ => 0
+  physicalIdxInjective := fun left right _ => Subsingleton.elim left right
 
 /-- Full one-qubit terminal Z measurement. -/
 def oneQubitMeasure : TerminalZMeasure oneQubitLayout 1 :=
@@ -36,18 +36,18 @@ def oneQubitMeasure : TerminalZMeasure oneQubitLayout 1 :=
 /-- Placed `|0>` input. -/
 def placedKet0 : QubitLayout.State oneQubitLayout where
   state := PureState.basis 0 oneQubitLayout.systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Placed `|1>` input. -/
 def placedKet1 : QubitLayout.State oneQubitLayout where
   state := PureState.basis 1 oneQubitLayout.systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Placed `|+>` input. -/
 def placedKetPlus : QubitLayout.State oneQubitLayout where
   state := PureState.ofNormalized NormalizedVector.ketPlus
     oneQubitLayout.systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Canonical bit-vector output for computational basis zero. -/
 def zeroOutcome : TerminalZMeasure.Outcome 1 :=
@@ -111,8 +111,8 @@ lemma oneQubitOutcomePMF_total (state : QubitLayout.State oneQubitLayout) :
 
 /-- Three logical qubits placed on distinct, nonconsecutive physical systems. -/
 def threeQubitLayout : QubitLayout 3 where
-  physical_idx := ![3, 7, 11]
-  physical_idx_injective := by decide
+  physicalIdx := ![3, 7, 11]
+  physicalIdxInjective := by decide
 
 /-- Measure logical qubits two then zero, leaving logical qubit one unmeasured. -/
 def partialReorderedMeasure : TerminalZMeasure threeQubitLayout 2 :=
@@ -125,7 +125,7 @@ def partialReorderedOutcome : TerminalZMeasure.Outcome 2 :=
 /-- Placed computational-basis state `|100⟩`. -/
 def placedKet4 : QubitLayout.State threeQubitLayout where
   state := PureState.basis 4 threeQubitLayout.systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 @[simp] lemma partialReordered_systemIdx :
     partialReorderedMeasure.systemIdx = [11, 3] := by

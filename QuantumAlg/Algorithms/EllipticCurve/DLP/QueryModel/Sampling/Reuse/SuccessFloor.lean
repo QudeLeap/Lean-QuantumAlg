@@ -7,14 +7,13 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.Distribution
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.FourierLaw
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Outcome
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.Density
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Reuse.Distribution
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Selected
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
 
 /-!
 # Original selected-family floor on actual subnormalized reused rounds

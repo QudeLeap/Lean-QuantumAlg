@@ -9,9 +9,7 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Budget
 import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
 
 /-!
 # Native first-batch budgets with one real preparation

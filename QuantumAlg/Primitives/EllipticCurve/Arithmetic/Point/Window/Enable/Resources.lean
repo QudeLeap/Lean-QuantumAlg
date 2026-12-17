@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
 import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern.Counts
-import all QuantumAlg.Components.Encoded.BitGates.QuantumTime
 
 /-! # Exact emitted native resources of both whole-digit enable directions -/
 

@@ -12,7 +12,6 @@ import all QuantumAlg.Primitives.QFT.Native.Inverse.FourierMatrix
 import all QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Circuit
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Layout.Quantum.Append
 import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero

@@ -11,12 +11,8 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recover
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Candidate.Constants.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.Pair.Reset
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Workspace.Initialization
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Quadratic.Candidates.Prefix.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Batch.Output.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Selection.Seed
-import all QuantumAlg.Components.Classical.Word.PowerOfTwo.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Endpoint.Literal.PoolMax
 
 /-! # Literal native preparations and transfers of a complete actual recovery -/
 
@@ -42,7 +38,7 @@ lemma runtimeSetupEnvelope_eq_literal (source width : Nat) :
   dsimp only
   unfold LatticeCandidateModularSetup.runtimeSetupEnvelope
   rw [power_eq]
-  all_goals rfl
+  rfl
 
 /-- The four exact real initialization writes into the simultaneous quadratic scratch. -/
 lemma quadraticInitialization_eq_literal (N : Nat) :
@@ -88,7 +84,7 @@ lemma loadConstants_eq_literal (m width : Nat) :
   unfold LatticeCandidateConstants.loadTrace ClassicalRoutines.Word.PowerOfTwo.powerTrace
     ClassicalRoutines.Word.PowerOfTwo.shiftTrace
   rw [← List.append_assoc, ResourcePool.ofList_append, ResourcePool.ofList_replicate]
-  all_goals rfl
+  rfl
 
 /-- Preserve the original retained early factor and its two native decision coordinates. -/
 lemma earlyFactor_eq_literal (N : Nat) :

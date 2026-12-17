@@ -14,7 +14,6 @@ public import QuantumAlg.Core.Base.Model
 public import QuantumAlg.Core.Execution.Input.Oracle
 public import QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage.Fixed
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage.Generic
 
 /-! # Original ordered-key averaging over the actual borrowed-input program -/
 
@@ -79,9 +78,11 @@ public lemma keygenOutput_some_sound {Reference : Register}
       Execution.OracleInput ClassicalOracleModel.empty base Reference) {p q factor : Nat}
     (member : (p, q, some factor) ∈ (keygenOutput (environment := environment)
       base noQuantum inputs).support) :
-    factor = p ∨ factor = q :=
-  RSA.Measured.Runtime.GenericKey.keygenOutput_some_sound base noQuantum environment
-    inputs NativeRSA2048.keygenNonempty 4 member
+    factor = p ∨ factor = q := by
+  unfold keygenOutput RSA.Measured.Runtime.FixedKey.keygenOutput at member
+  exact RSA.Measured.Runtime.GenericKey.keygenOutput_some_sound (batchExtra := 18)
+    (width := 1024) (Reference := Reference) (p := p) (q := q) (factor := factor)
+    base noQuantum environment inputs NativeRSA2048.keygenNonempty 4 member
 
 end
 

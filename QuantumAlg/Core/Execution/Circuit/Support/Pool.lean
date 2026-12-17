@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Circuit.Support.Path
-import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Core.Base.Accounting.Weighted
-import Mathlib.Data.Multiset.Filter
 
 /-! # Coordinate bounds on the real supported paths of a finite sequence -/
 

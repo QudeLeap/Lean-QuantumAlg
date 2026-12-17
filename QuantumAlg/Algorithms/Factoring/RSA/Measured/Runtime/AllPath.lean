@@ -10,12 +10,7 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Batch.Law
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.EventCount
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool.Opening
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Source.Pool
-import all QuantumAlg.Core.Execution.Circuit.Support.Pool
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Resources
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.QuantumTime
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.OddTime.Chain
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Path
 
 /-! # All-path event and quantum-time bounds for the stored-modulus RSA program -/
 
@@ -82,7 +77,9 @@ lemma gateCount_projected {pre post : RuntimeCtx .quantum}
 
 /-- Each real batch includes all its sampling members. The initial preparation is the only
 other part that can emit a gate. Its budget contains one possible native single-qubit gate. -/
-def positiveAllPathGateBound [Configuration] (N count : Nat) (gate : AlgorithmGate.Coordinate) :=
+def positiveAllPathGateBound
+    {batchExtra : Nat} [Configuration batchExtra]
+    (N count : Nat) (gate : AlgorithmGate.Coordinate) :=
   ResourcePool.count (.gate gate : Resource.Event Model)
     (preparationQuantumBudget (arithmeticBits N))
     + count * (membersPerBatch * roundEventCountBound N)
@@ -93,7 +90,8 @@ private lemma positiveGate_sum (opening row later : Nat) :
   omega
 
 /-- A per-batch gate allowance composes with the actual preparation and all later batches. -/
-lemma positive_gateCount_le_of_members [Configuration] (base : RuntimeCtx .quantum)
+lemma positive_gateCount_le_of_members
+    {batchExtra : Nat} [Configuration batchExtra] (base : RuntimeCtx .quantum)
     (quiet : base.quantumWires = []) (N : Nat)
     (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
     (specification : Input N) (later : Nat) (gate : AlgorithmGate.Coordinate)
@@ -141,7 +139,8 @@ lemma positive_gateCount_le_of_members [Configuration] (base : RuntimeCtx .quant
   rw [← gateCount_projected]
   exact actual.trans_eq (positiveGate_sum _ rowBudget later)
 
-lemma positive_allPath_gateCount_le [Configuration] (base : RuntimeCtx .quantum)
+lemma positive_allPath_gateCount_le
+    {batchExtra : Nat} [Configuration batchExtra] (base : RuntimeCtx .quantum)
     (quiet : base.quantumWires = []) (N : Nat)
     (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
     (specification : Input N) (later : Nat) (gate : AlgorithmGate.Coordinate)
@@ -163,7 +162,8 @@ private lemma samplingTime_add {a b c d e m k : Nat} (ha : a ≤ 1) (hb : b ≤ 
 
 /-- Only initial quantum-bank preparation and the actual sampling members contribute quantum
 duration. Every syntactic path obeys the independent all-modulus member bound. -/
-lemma positive_allPath_samplingTime_le [Configuration] (base : RuntimeCtx .quantum)
+lemma positive_allPath_samplingTime_le
+    {batchExtra : Nat} [Configuration batchExtra] (base : RuntimeCtx .quantum)
     (quiet : base.quantumWires = []) (N : Nat)
     (modulus : CInputRef base (.unsignedWord (arithmeticBits N + 1)))
     (specification : Input N) (later : Nat)

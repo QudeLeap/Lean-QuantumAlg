@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
 import all QuantumAlg.Components.Classical.Model.BitWord.Execution
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
-import all QuantumAlg.Core.Algorithm.ExecutionState
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # Actual paid packing of recycled-control outcomes

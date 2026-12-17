@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Measurement.Matrix
 import all QuantumAlg.Core.Execution.Store.Blocks
-import all QuantumAlg.Core.Execution.Reference.Unitary
-import all QuantumAlg.Core.Execution.Classical.Branch
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Full matrix entries of actual Z writes and classical feed-forward

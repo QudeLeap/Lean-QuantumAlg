@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Execution
 import all QuantumAlg.Components.Classical.TerminalDecode.Retained.Semantics
-import all QuantumAlg.Components.Classical.ConstantWord.Preservation
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Complete borrowed restoration of actual native order recovery

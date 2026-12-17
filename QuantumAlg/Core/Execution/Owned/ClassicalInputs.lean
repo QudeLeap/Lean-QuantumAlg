@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Store
 import all QuantumAlg.Core.Execution.Store
-import all QuantumAlg.Core.Algorithm.ClassicalOp
-import all QuantumAlg.Core.Base.Accounting.Context
 
 /-!
 # Classical inputs beneath a prepared quantum layout

@@ -15,9 +15,6 @@ import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
 
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Packing
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Size
-
 /-!
 # The same original finite ECDLP run establishes its complete protocol
 -/

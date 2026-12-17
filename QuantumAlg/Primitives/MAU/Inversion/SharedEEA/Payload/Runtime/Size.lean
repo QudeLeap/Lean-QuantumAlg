@@ -7,13 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Payload.Runtime
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Payload.Runtime.Frame
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Payload.Preparation
 import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad.Size
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Size
-import all QuantumAlg.Core.Execution.Preparation.Loaded
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Width
 import all QuantumAlg.Core.Execution.Circuit.Size
 
 /-! # Static size of the actual shared-EEA payload wrapper -/

@@ -6097,131 +6097,75 @@ lemma activeOddUGreaterSelectorStep_cleanEndpoint
     (activeOddCompareCopyGate n counterWidth) second
   let cleared := EncodedBit.GateSpec.step
     (activeOddCompareStoreGate n counterWidth) copied
+  have hcomparePath := liftCoreBit_liftSharedBit_wire_ne n counterWidth
+    (RegisterBits.compareBit n counterWidth) (sharedPathBit n counterWidth)
+  have hcompareControl := liftCoreBit_liftSharedBit_wire_ne n counterWidth
+    (RegisterBits.compareBit n counterWidth) (sharedControlBit n counterWidth)
+  have hstorePath := activeOddCompareStoreStep_get_of_control_ne n counterWidth
+    (pathBit n counterWidth) (pathBit_controlBit_wire_ne n counterWidth).symm
+  have hstoreCompare := activeOddCompareStoreStep_get_of_control_ne n counterWidth
+    (compareBit n counterWidth) hcompareControl.symm
+  have hstoreWork (bit : Fin n) := activeOddCompareStoreStep_get_of_control_ne n counterWidth
+    (coefficientCarryWorkBit n counterWidth bit)
+    (controlBit_coefficientCarryWorkBit_wire_ne n counterWidth bit)
   have hstagedPath : (pathBit n counterWidth).get staged = p := by
     dsimp [staged, p]
     rw [activeOddPathStep_get_path_of_clean_control
       n counterWidth low x hcontrol, hpath]
     simp
-  have hstagedControl :
-      (controlBit n counterWidth).get staged = false := by
-    exact activeOddPathStep_get_control_of_clean
-      n counterWidth low x hcontrol
-  have hstagedCompare :
-      (compareBit n counterWidth).get staged = false := by
-    calc
-      (compareBit n counterWidth).get staged =
-          (compareBit n counterWidth).get x :=
-        activeOddPathStep_get_of_path_ne n counterWidth low
-          (compareBit n counterWidth)
-          (by
-            simpa [pathBit, compareBit] using
-              (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-                (RegisterBits.compareBit n counterWidth)
-                (sharedPathBit n counterWidth)).symm)
-          x hcontrol
-      _ = false := hcompare
-  have hstagedScratchA :
-      (scratchABit n counterWidth).get staged = false := by
-    calc
-      (scratchABit n counterWidth).get staged =
-          (scratchABit n counterWidth).get x :=
-        activeOddPathStep_get_of_path_ne n counterWidth low
-          (scratchABit n counterWidth)
-          (by
-            simpa [pathBit, scratchABit] using
-              (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-                (RegisterBits.scratchABit n counterWidth)
-                (sharedPathBit n counterWidth)).symm)
-          x hcontrol
-      _ = false := hscratchA
-  have hstagedWork : ∀ bit : Fin n,
-      (coefficientCarryWorkBit n counterWidth bit).get staged = false := by
-    intro bit
-    calc
-      (coefficientCarryWorkBit n counterWidth bit).get staged =
-          (coefficientCarryWorkBit n counterWidth bit).get x :=
-        activeOddPathStep_get_of_path_ne n counterWidth low
-          (coefficientCarryWorkBit n counterWidth bit)
-          (pathBit_coefficientCarryWorkBit_wire_ne n counterWidth bit)
-          x hcontrol
-      _ = false := hwork bit
-  have hstagedU : staged.core.u = x.core.u :=
-    activeOddPathStep_core_u n counterWidth low x hcontrol
-  have hstagedV : staged.core.v = x.core.v :=
-    activeOddPathStep_core_v n counterWidth low x hcontrol
+  have hstagedCompare : (compareBit n counterWidth).get staged = false :=
+    (activeOddPathStep_get_of_path_ne n counterWidth low
+      (compareBit n counterWidth) hcomparePath.symm x hcontrol).trans hcompare
+  have hstagedScratchA : (scratchABit n counterWidth).get staged = false :=
+    (activeOddPathStep_get_of_path_ne n counterWidth low (scratchABit n counterWidth)
+      (liftCoreBit_liftSharedBit_wire_ne n counterWidth
+        (RegisterBits.scratchABit n counterWidth) (sharedPathBit n counterWidth)).symm
+      x hcontrol).trans hscratchA
+  have hstagedWork (bit : Fin n) :
+      (coefficientCarryWorkBit n counterWidth bit).get staged = false :=
+    (activeOddPathStep_get_of_path_ne n counterWidth low
+      (coefficientCarryWorkBit n counterWidth bit)
+      (pathBit_coefficientCarryWorkBit_wire_ne n counterWidth bit)
+      x hcontrol).trans (hwork bit)
   have hstagedPredicate : decide (staged.core.v.val < staged.core.u.val) = q := by
-    rw [hstagedU, hstagedV]
+    unfold staged
+    rw [activeOddPathStep_core_u n counterWidth low x hcontrol,
+      activeOddPathStep_core_v n counterWidth low x hcontrol]
   have hfirstCompare : (compareBit n counterWidth).get first = q := by
     dsimp [first]
     rw [uGreaterSelectorStep_get_compare_of_clean_bank
       n counterWidth finalBit staged hstagedScratchA hstagedWork hfinal,
       hstagedCompare, hstagedPredicate]
     simp
-  have hfirstPath : (pathBit n counterWidth).get first = p := by
-    dsimp [first]
-    rw [uGreaterSelectorStep_get_path, hstagedPath]
-  have hfirstControl :
-      (controlBit n counterWidth).get first = false := by
-    dsimp [first]
-    rw [uGreaterSelectorStep_get_control, hstagedControl]
-  have hfirstScratchA :
-      (scratchABit n counterWidth).get first = false := by
-    dsimp [first]
-    rw [uGreaterSelectorStep_get_scratchA, hstagedScratchA]
-  have hfirstWork : ∀ bit : Fin n,
-      (coefficientCarryWorkBit n counterWidth bit).get first = false := by
-    intro bit
-    dsimp [first]
-    rw [uGreaterSelectorStep_get_coefficientCarryWorkBit, hstagedWork bit]
-  have hstoredCompare : (compareBit n counterWidth).get stored = q := by
-    dsimp [stored]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (compareBit n counterWidth)]
-    · exact hfirstCompare
-    · simpa [compareBit, controlBit] using
-        (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-          (RegisterBits.compareBit n counterWidth)
-          (sharedControlBit n counterWidth)).symm
-  have hstoredPath : (pathBit n counterWidth).get stored = p := by
-    dsimp [stored]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (pathBit n counterWidth) (pathBit_controlBit_wire_ne
-        n counterWidth).symm]
-    exact hfirstPath
+  have hfirstPath : (pathBit n counterWidth).get first = p :=
+    (uGreaterSelectorStep_get_path n counterWidth finalBit staged).trans hstagedPath
+  have hfirstControl : (controlBit n counterWidth).get first = false :=
+    (uGreaterSelectorStep_get_control n counterWidth finalBit staged).trans
+      (activeOddPathStep_get_control_of_clean n counterWidth low x hcontrol)
+  have hstoredCompare : (compareBit n counterWidth).get stored = q :=
+    (hstoreCompare first).trans hfirstCompare
+  have hstoredPath : (pathBit n counterWidth).get stored = p :=
+    (hstorePath first).trans hfirstPath
   have hstoredControl :
       (controlBit n counterWidth).get stored = (p && q) := by
     dsimp [stored]
     rw [activeOddCompareStoreStep_get_control, hfirstControl,
       hfirstPath, hfirstCompare]
     simp
-  have hstoredScratchA :
-      (scratchABit n counterWidth).get stored = false := by
-    dsimp [stored]
+  have hstoredScratchA : (scratchABit n counterWidth).get stored = false := by
+    unfold stored first
     rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (scratchABit n counterWidth)]
-    · exact hfirstScratchA
-    · simpa [scratchABit, controlBit] using
-        (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-          (RegisterBits.scratchABit n counterWidth)
-          (sharedControlBit n counterWidth)).symm
-  have hstoredWork : ∀ bit : Fin n,
+      (scratchABit n counterWidth) (liftCoreBit_liftSharedBit_wire_ne n counterWidth
+        (RegisterBits.scratchABit n counterWidth) (sharedControlBit n counterWidth)).symm,
+      uGreaterSelectorStep_get_scratchA, hstagedScratchA]
+  have hstoredWork (bit : Fin n) :
       (coefficientCarryWorkBit n counterWidth bit).get stored = false := by
-    intro bit
-    dsimp [stored]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (coefficientCarryWorkBit n counterWidth bit)
-      (controlBit_coefficientCarryWorkBit_wire_ne n counterWidth bit),
-      hfirstWork bit]
-  have hfirstU : first.core.u = staged.core.u :=
-    uGreaterSelectorStep_core_u n counterWidth finalBit staged
-  have hfirstV : first.core.v = staged.core.v :=
-    uGreaterSelectorStep_core_v n counterWidth finalBit staged
-  have hstoredU : stored.core.u = first.core.u :=
-    activeOddCompareStoreStep_core_u n counterWidth first
-  have hstoredV : stored.core.v = first.core.v :=
-    activeOddCompareStoreStep_core_v n counterWidth first
+    unfold stored first
+    rw [hstoreWork bit, uGreaterSelectorStep_get_coefficientCarryWorkBit, hstagedWork bit]
   have hstoredPredicate : decide (stored.core.v.val < stored.core.u.val) = q := by
-    rw [hstoredU, hstoredV, hfirstU, hfirstV, hstagedU, hstagedV]
+    unfold stored first
+    rw [activeOddCompareStoreStep_core_u, activeOddCompareStoreStep_core_v,
+      uGreaterSelectorStep_core_u, uGreaterSelectorStep_core_v, hstagedPredicate]
   have hsecondCompare :
       (compareBit n counterWidth).get second = false := by
     dsimp [second]
@@ -6229,13 +6173,8 @@ lemma activeOddUGreaterSelectorStep_cleanEndpoint
       n counterWidth finalBit stored hstoredScratchA hstoredWork hfinal,
       hstoredCompare, hstoredPredicate]
     cases q <;> rfl
-  have hsecondPath : (pathBit n counterWidth).get second = p := by
-    dsimp [second]
-    rw [uGreaterSelectorStep_get_path, hstoredPath]
-  have hsecondControl :
-      (controlBit n counterWidth).get second = (p && q) := by
-    dsimp [second]
-    rw [uGreaterSelectorStep_get_control, hstoredControl]
+  have hsecondControl : (controlBit n counterWidth).get second = (p && q) :=
+    (uGreaterSelectorStep_get_control n counterWidth finalBit stored).trans hstoredControl
   have hcopiedCompare :
       (compareBit n counterWidth).get copied = (p && q) := by
     dsimp [copied]
@@ -6243,144 +6182,22 @@ lemma activeOddUGreaterSelectorStep_cleanEndpoint
       hsecondControl]
     simp
   have hcopiedPath : (pathBit n counterWidth).get copied = p := by
-    dsimp [copied]
+    unfold copied second
     rw [activeOddCompareCopyStep_get_of_compare_ne n counterWidth
-      (pathBit n counterWidth)]
-    · exact hsecondPath
-    · simpa [compareBit, pathBit] using
-        liftCoreBit_liftSharedBit_wire_ne n counterWidth
-          (RegisterBits.compareBit n counterWidth)
-          (sharedPathBit n counterWidth)
-  have hcopiedControl :
-      (controlBit n counterWidth).get copied = (p && q) := by
-    dsimp [copied]
-    rw [activeOddCompareCopyStep_get_of_compare_ne n counterWidth
-      (controlBit n counterWidth)]
-    · exact hsecondControl
-    · simpa [compareBit, controlBit] using
-        liftCoreBit_liftSharedBit_wire_ne n counterWidth
-          (RegisterBits.compareBit n counterWidth)
-          (sharedControlBit n counterWidth)
-  have hclearedCompare :
-      (compareBit n counterWidth).get cleared = (p && q) := by
-    dsimp [cleared]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (compareBit n counterWidth)]
-    · exact hcopiedCompare
-    · simpa [compareBit, controlBit] using
-        (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-          (RegisterBits.compareBit n counterWidth)
-          (sharedControlBit n counterWidth)).symm
+      (pathBit n counterWidth) hcomparePath, uGreaterSelectorStep_get_path, hstoredPath]
+  have hcopiedControl : (controlBit n counterWidth).get copied = (p && q) :=
+    (activeOddCompareCopyStep_get_of_compare_ne n counterWidth
+      (controlBit n counterWidth) hcompareControl second).trans hsecondControl
+  have hclearedCompare : (compareBit n counterWidth).get cleared = (p && q) :=
+    (hstoreCompare copied).trans hcopiedCompare
   have hclearedControl :
       (controlBit n counterWidth).get cleared = false := by
     dsimp [cleared]
     rw [activeOddCompareStoreStep_get_control, hcopiedControl,
       hcopiedPath, hcopiedCompare]
     cases p <;> cases q <;> rfl
-  have hclearedPath : (pathBit n counterWidth).get cleared = p := by
-    dsimp [cleared]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (pathBit n counterWidth) (pathBit_controlBit_wire_ne
-        n counterWidth).symm]
-    exact hcopiedPath
-  have hsecondScratchA :
-      (scratchABit n counterWidth).get second = false := by
-    dsimp [second]
-    rw [uGreaterSelectorStep_get_scratchA, hstoredScratchA]
-  have hcopiedScratchA :
-      (scratchABit n counterWidth).get copied = false := by
-    dsimp [copied]
-    rw [activeOddCompareCopyStep_get_of_compare_ne n counterWidth
-      (scratchABit n counterWidth)]
-    · exact hsecondScratchA
-    · simpa [compareBit, scratchABit] using
-        liftCoreBit_wire_ne n counterWidth
-          (RegisterBits.compare_scratchA_wire_ne n counterWidth)
-  have hclearedScratchA :
-      (scratchABit n counterWidth).get cleared = false := by
-    dsimp [cleared]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (scratchABit n counterWidth)]
-    · exact hcopiedScratchA
-    · simpa [scratchABit, controlBit] using
-        (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-          (RegisterBits.scratchABit n counterWidth)
-          (sharedControlBit n counterWidth)).symm
-  have hsecondWork : ∀ bit : Fin n,
-      (coefficientCarryWorkBit n counterWidth bit).get second = false := by
-    intro bit
-    dsimp [second]
-    rw [uGreaterSelectorStep_get_coefficientCarryWorkBit, hstoredWork bit]
-  have hcopiedWork : ∀ bit : Fin n,
-      (coefficientCarryWorkBit n counterWidth bit).get copied = false := by
-    intro bit
-    dsimp [copied]
-    rw [activeOddCompareCopyStep_get_of_compare_ne n counterWidth
-      (coefficientCarryWorkBit n counterWidth bit)]
-    · exact hsecondWork bit
-    · simpa [compareBit] using
-        liftCoreBit_coefficientCarryWorkBit_wire_ne n counterWidth
-          (RegisterBits.compareBit n counterWidth) bit
-  have hclearedWork : ∀ bit : Fin n,
-      (coefficientCarryWorkBit n counterWidth bit).get cleared = false := by
-    intro bit
-    dsimp [cleared]
-    rw [activeOddCompareStoreStep_get_of_control_ne n counterWidth
-      (coefficientCarryWorkBit n counterWidth bit)
-      (controlBit_coefficientCarryWorkBit_wire_ne n counterWidth bit),
-      hcopiedWork bit]
-  have hclearedScratchB :
-      (scratchBBit n counterWidth).get cleared = false := by
-    have hpres := activeOddUGreaterSelectorStep_get_of_preserved
-      n counterWidth low finalBit (scratchBBit n counterWidth)
-      (by
-        simpa [pathBit, scratchBBit] using
-          (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-            (RegisterBits.scratchBBit n counterWidth)
-            (sharedPathBit n counterWidth)).symm)
-      (by
-        simpa [controlBit, scratchBBit] using
-          (liftCoreBit_liftSharedBit_wire_ne n counterWidth
-            (RegisterBits.scratchBBit n counterWidth)
-            (sharedControlBit n counterWidth)).symm)
-      (by
-        simpa [compareBit, scratchBBit] using
-          liftCoreBit_wire_ne n counterWidth
-            (RegisterBits.compare_scratchB_wire_ne n counterWidth))
-      (by
-        intro bit
-        simpa [vValueWord, scratchBBit, RegisterBits.vValueBit] using
-          liftCoreBit_wire_ne n counterWidth
-            (RegisterBits.v_scratchB_wire_ne n counterWidth
-              (WireAddress.littleEndianWire bit)))
-      (by
-        intro bit
-        simpa [scratchBBit] using
-          (liftCoreBit_coefficientCarryWorkBit_wire_ne n counterWidth
-            (RegisterBits.scratchBBit n counterWidth) bit).symm)
-      x hcontrol
-    rw [activeOddUGreaterSelectorStep_eq_stages] at hpres
-    exact hpres.trans hscratchB
-  have hclearedCarryIn :
-      (coefficientCarryInBit n counterWidth).get cleared = false := by
-    have hpres := activeOddUGreaterSelectorStep_get_of_preserved
-      n counterWidth low finalBit (coefficientCarryInBit n counterWidth)
-      (pathBit_coefficientCarryInBit_wire_ne n counterWidth)
-      (controlBit_coefficientCarryInBit_wire_ne n counterWidth)
-      (by
-        simpa [compareBit] using
-          liftCoreBit_coefficientCarryInBit_wire_ne n counterWidth
-            (RegisterBits.compareBit n counterWidth))
-      (by
-        intro bit
-        simpa [vValueWord, RegisterBits.vValueBit] using
-          liftCoreBit_coefficientCarryInBit_wire_ne n counterWidth
-            (RegisterBits.vValueBit n counterWidth bit))
-      (fun bit => (coefficientCarryInBit_coefficientCarryWorkBit_wire_ne
-        n counterWidth bit).symm)
-      x hcontrol
-    rw [activeOddUGreaterSelectorStep_eq_stages] at hpres
-    exact hpres.trans hcarryIn
+  have hcore := activeOddUGreaterSelectorStep_core_eq_setCompare
+    n counterWidth low finalBit x hcontrol
   refine
     { compare := ?_
       path := ?_
@@ -6392,18 +6209,31 @@ lemma activeOddUGreaterSelectorStep_cleanEndpoint
   · rw [activeOddUGreaterSelectorStep_eq_stages]
     exact hclearedCompare
   · rw [activeOddUGreaterSelectorStep_eq_stages]
-    exact hclearedPath
+    exact (hstorePath copied).trans hcopiedPath
   · rw [activeOddUGreaterSelectorStep_eq_stages]
     exact hclearedControl
-  · rw [activeOddUGreaterSelectorStep_eq_stages]
-    exact hclearedScratchA
-  · rw [activeOddUGreaterSelectorStep_eq_stages]
-    exact hclearedScratchB
-  · rw [activeOddUGreaterSelectorStep_eq_stages]
-    exact hclearedCarryIn
+  · rw [scratchABit_get, hcore]
+    exact hscratchA
+  · rw [scratchBBit_get, hcore]
+    exact hscratchB
+  · exact (activeOddUGreaterSelectorStep_get_of_preserved n counterWidth low finalBit
+      (coefficientCarryInBit n counterWidth)
+      (pathBit_coefficientCarryInBit_wire_ne n counterWidth)
+      (controlBit_coefficientCarryInBit_wire_ne n counterWidth)
+      (liftCoreBit_coefficientCarryInBit_wire_ne n counterWidth
+        (RegisterBits.compareBit n counterWidth))
+      (fun bit => liftCoreBit_coefficientCarryInBit_wire_ne n counterWidth
+        (RegisterBits.vValueBit n counterWidth bit))
+      (fun bit => (coefficientCarryInBit_coefficientCarryWorkBit_wire_ne
+        n counterWidth bit).symm) x hcontrol).trans hcarryIn
   · intro bit
-    rw [activeOddUGreaterSelectorStep_eq_stages]
-    exact hclearedWork bit
+    rw [activeOddUGreaterSelectorStep_eq_stages, hstoreWork bit,
+      activeOddCompareCopyStep_get_of_compare_ne n counterWidth
+        (coefficientCarryWorkBit n counterWidth bit)
+        (liftCoreBit_coefficientCarryWorkBit_wire_ne n counterWidth
+          (RegisterBits.compareBit n counterWidth) bit),
+      uGreaterSelectorStep_get_coefficientCarryWorkBit]
+    exact hstoredWork bit
 
 /-- The comparison projection of the complete clean selector endpoint. -/
 lemma activeOddUGreaterSelectorStep_get_compare_clean

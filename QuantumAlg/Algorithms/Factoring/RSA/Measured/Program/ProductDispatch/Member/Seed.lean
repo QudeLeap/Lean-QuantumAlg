@@ -9,14 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Parameters.Source
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member
-import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Reference.Weighted
-import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Preparation.Seed
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Reload
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-! # Original seed and complete reference observations after the actual member suffix -/
 
@@ -28,7 +20,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
   (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = []) (N count : Nat)
 
 private abbrev memberSeed : (bank base noQuantum N count).register.Index :=

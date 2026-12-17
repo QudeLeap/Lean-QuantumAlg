@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Initialization
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Actual complete-addition classifier state

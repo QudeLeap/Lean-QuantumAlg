@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Complement
 import all QuantumAlg.Components.Encoded.BitGates.Parallel
-import Mathlib.Data.List.OfFn
 
 /-!
 # Actual parallel complement of the borrowed HRS word

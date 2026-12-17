@@ -8,12 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Success
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage
-import all QuantumAlg.Algorithms.Factoring.RSA.Configuration
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Success.Count
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Parameters
-import all
-QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Instances.Native.RSA2048.Calibration
 
 /-!
 # Twenty-member, four-batch success of the actual measured RSA execution
@@ -40,12 +36,12 @@ private lemma rsaMeasured2048_model_strongTradeoff {N : Nat} (model : NativeRSA2
 
 /-- The actual twenty-member batch has the exact calibrated conditional failure ceiling. -/
 lemma rsaMeasured2048_batchFailure_twenty_le {N : Nat} (model : NativeRSA2048.FixedKeyModel N) :
-    sampledBatchOutputPMFAtCount model.1.input RSA.membersPerBatch none ≤
+    sampledBatchOutputPMFAtCount model.val.input RSA.membersPerBatch none ≤
       NativeRSA2048.Calibration.twentyBatchFailure := by
-  change sampledBatchOutputPMFAtCount model.1.input 20 none ≤ _
-  have bounded := NativeBatchSuccess.sampled_twenty_none_le model.1
+  change sampledBatchOutputPMFAtCount model.val.input 20 none ≤ _
+  have bounded := NativeBatchSuccess.sampled_twenty_none_le model.val
     (rsaMeasured2048_model_strongTradeoff model)
-  rw [model.2] at bounded
+  rw [model.property] at bounded
   exact bounded.trans_eq
     NativeRSA2048.Calibration.twentyBatchFailure_eq_one_sub_successFloor.symm
 
@@ -66,14 +62,14 @@ lemma rsaMeasured2048_run_twentyByFour_success_ge_99
   rw [RSA.Measured.Program.rsaMeasuredParent_run_successProbability]
   have sameFailure := congrArg
     (fun proof : Input N => sampledBatchOutputPMFAtCount proof RSA.membersPerBatch none)
-    (Subsingleton.elim specification model.1.input)
+    (Subsingleton.elim specification model.val.input)
   rw [sameFailure]
   have conditional : ENNReal.ofReal ((99 : Real) / 100) ≤
       1 - NativeRSA2048.Calibration.twentyBatchFailure ^ 4 :=
     NativeRSA2048.Calibration.combinedSuccess_twentyByFour_ge_99.trans
       (tsub_le_tsub_left (le_add_of_nonneg_left zero_le) 1)
   exact conditional.trans
-    (tsub_le_tsub_left (pow_le_pow_left' (rsaMeasured2048_batchFailure_twenty_le model) 4) 1)
+    (tsub_le_tsub_left (pow_le_pow_left (rsaMeasured2048_batchFailure_twenty_le model) 4) 1)
 
 private lemma rsaMeasured2048_keygen_twentyByFour_successFloor
     {environment : ShortDLP.CompiledMAU.Recycling.model.Environment}

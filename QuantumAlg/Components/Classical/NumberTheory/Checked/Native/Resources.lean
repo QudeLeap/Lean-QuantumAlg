@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Raw.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Selection.Resources
 import all QuantumAlg.Components.Classical.ConstantWord.Trace
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Space
 
 /-!
 # Original actual checked-inverse resource bounds

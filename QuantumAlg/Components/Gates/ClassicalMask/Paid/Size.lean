@@ -9,13 +9,8 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Paid
 public import QuantumAlg.Components.Gates.ClassicalMask.Partition.Size
 import all QuantumAlg.Components.Gates.ClassicalMask.Paid
-import all QuantumAlg.Components.Gates.ClassicalMask.Input.Copy
 import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Leaves
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Quantum.Size
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Record
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Static size of copied-bit mask correction

@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.Classical.NumberTheory.GCD.Endpoint
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Algorithms.Classical.NumberTheory.GCD.Endpoint
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
 
 /-! # Static size of the native GCD endpoint -/
 

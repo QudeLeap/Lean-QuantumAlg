@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Core.Algorithm.ClassicalOp
 import all QuantumAlg.Core.Algorithm.ClassicalOp
 import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Pi
 
 /-!

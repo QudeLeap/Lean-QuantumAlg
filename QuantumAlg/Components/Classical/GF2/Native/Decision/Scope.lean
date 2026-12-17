@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.GF2.Native.Decision.Values
 import all QuantumAlg.Components.Classical.GF2.Native.Decision.Unique
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Original GF(2) decision values through both real temporary scopes

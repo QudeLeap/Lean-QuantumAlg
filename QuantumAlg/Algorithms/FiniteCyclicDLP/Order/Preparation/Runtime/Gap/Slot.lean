@@ -10,9 +10,6 @@ import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Gap.Selector
 import all QuantumAlg.Core.Execution.Context.Embedding.References
 import all QuantumAlg.Core.Execution.Context.Embedding.Selection
-import all QuantumAlg.Core.Execution.Context.Union.Basis
-import all QuantumAlg.Core.Execution.Context.Union.References
-import all QuantumAlg.Core.Execution.Context.Union.Store.Laws
 import all QuantumAlg.Core.Execution.Context.OwnedLayoutView.Placement
 
 /-! # A paid fixed slot implementing the original physical gap stage -/

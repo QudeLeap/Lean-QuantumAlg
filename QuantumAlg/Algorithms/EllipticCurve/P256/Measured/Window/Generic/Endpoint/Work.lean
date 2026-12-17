@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Domain
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.ScopedWindow.Resources.Retry.Work.Supported
-import all QuantumAlg.Core.Execution.Classical.Composition.Range.Metrics.Resources
 
 /-! # Classical work on the actual three-attempt P-256 endpoint -/
 

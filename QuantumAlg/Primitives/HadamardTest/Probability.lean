@@ -8,14 +8,6 @@ module
 
 import all QuantumAlg.Primitives.HadamardTest.Preparation
 import all QuantumAlg.Primitives.HadamardTest.Coordinates
-import all QuantumAlg.Primitives.HadamardTest.Execution
-import all QuantumAlg.Primitives.HadamardTest.Specification
-import all QuantumAlg.Primitives.HadamardTest.Basic
-import all QuantumAlg.Core.Execution.Measurement.Distribution
-import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Base.Marginal
 
 /-!
 # Exact probabilities from the actual Hadamard-test measurement

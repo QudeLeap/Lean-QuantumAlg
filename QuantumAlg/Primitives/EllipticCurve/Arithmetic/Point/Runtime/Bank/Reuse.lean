@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Restoration
-import all QuantumAlg.Components.Encoded.BitGates.StateEquality
 
 /-! # Two real forward native products restore and reuse the same complete runtime workspace -/
 

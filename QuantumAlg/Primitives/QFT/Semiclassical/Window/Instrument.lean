@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Stage
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage.Blocks
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Instrument
-import all QuantumAlg.Core.Execution.Store.History
 
 /-!
 # Complete instrument of the actual recycled Fourier readout

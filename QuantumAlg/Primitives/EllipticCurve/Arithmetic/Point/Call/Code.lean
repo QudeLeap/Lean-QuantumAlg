@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Control
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Swap.Window
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Direct.Owned
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Hybrid.Code
-import all QuantumAlg.Core.Base.Accounting.Context.Embedding.Construction
 
 /-!
 # Shared measured division and multiplication calls

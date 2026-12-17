@@ -11,7 +11,6 @@ public import QuantumAlg.Core.Execution.Random.Kernel.Map
 import all QuantumAlg.Core.Execution.Classical.Query.Composition
 import all QuantumAlg.Core.Execution.Classical.Step
 import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Actual service queries through persistent-state frames

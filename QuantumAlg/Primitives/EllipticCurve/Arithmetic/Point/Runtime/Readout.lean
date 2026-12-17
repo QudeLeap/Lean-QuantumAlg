@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Native
 import all QuantumAlg.Primitives.MAU.Multiplication.RuntimeModulus.Bank.Readout
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-! # Actual operand readouts on the native point/workspace injection -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Kets
 import all QuantumAlg.Core.Base.State.RangeUniform
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Primitives.QFT.Mathematics
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Source.Preparation
 

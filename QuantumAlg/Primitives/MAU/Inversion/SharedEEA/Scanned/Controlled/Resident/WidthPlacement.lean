@@ -10,8 +10,6 @@ import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resi
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Registers.Total
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem
 import all QuantumAlg.Components.Encoded.BitGates.StateEquality
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
 
 /-!
 # Complete resident-frame placement at an independently supplied carrier width

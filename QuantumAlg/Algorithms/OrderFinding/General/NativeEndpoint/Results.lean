@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Canonical
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Canonical
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Execution.Minimum
 
 public import QuantumAlg.Algorithms.OrderFinding.Oracle.Canonical
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
@@ -17,13 +16,7 @@ public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.GateCoun
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Counts
 public import QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.ClassicalCounts
 public import QuantumAlg.Util.Nat.ChooseTwo
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Specification
 import all QuantumAlg.Algorithms.OrderFinding.General.NativeEndpoint.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.General.Runtime.Endpoint
-import all QuantumAlg.Algorithms.OrderFinding.Probability
-import all QuantumAlg.Util.Order.Finding
-import all QuantumAlg.Util.Classical.OrderRecovery
 
 /-!
 # General order finding on signed inputs and canonical register widths

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.BornProbability.Amplitude
-import all QuantumAlg.Primitives.ShortDLP.Measurement
 
 /-!
 # Terminal Born distribution of the declared short-DLP stage
@@ -39,7 +38,7 @@ def evolvedState {N : Nat} {params : RegisterParameters}
           ((0 : Fin (2 ^ (firstBits params + params.ell))),
             (0 : Fin (2 ^ params.workspaceBits))))))
     (layout params).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Every terminal basis amplitude of the declared stage is the source's
 explicit double inverse-Fourier sum. -/

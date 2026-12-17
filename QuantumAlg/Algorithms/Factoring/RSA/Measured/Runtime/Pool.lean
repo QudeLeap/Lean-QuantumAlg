@@ -10,9 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool.Opening
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.OddTime.Support
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.OddTime.Batch
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.OddTime.Chain
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Initialization
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.MemberLaw
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.RetryLaw
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.Ledger
 
@@ -26,7 +23,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- Same independent odd arithmetic and measured feedback for every member in a batch. -/
 def membersOddQuantumPool (N : Nat) : ResourcePool Model :=

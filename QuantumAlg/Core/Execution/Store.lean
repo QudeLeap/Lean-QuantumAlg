@@ -111,9 +111,8 @@ end Cells
 
 /-- Finite classical values indexed by the exact live context. This
 store contains no quantum vectors or independently sampled copy states. -/
--- Declaration-scoped exception: the pinned structureInType linter reconstructs
--- a public projection name for the private data field and fails to find it.
--- The field contains actual classical values, so this carrier belongs in Type.
+-- This exception keeps the cell representation private. The structureInType linter
+-- looks up Store.cells by its public name and cannot resolve the private data field.
 @[nolint structureInType]
 public structure Store {kind : ProblemKind} (ctx : RuntimeCtx kind) where
   private mk ::

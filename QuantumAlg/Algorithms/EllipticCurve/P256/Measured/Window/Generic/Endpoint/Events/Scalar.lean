@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Events.Table.Literal
 import all QuantumAlg.Components.Classical.EllipticCurve.Add.Native.Runtime.Complete.Resources
 import all QuantumAlg.Components.Classical.EllipticCurve.ScalarMul.Native.Runtime.Input.Resources
-import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Model
-import Mathlib.Tactic.Abel
 
 /-! # Shared affine arithmetic in the offset and verification passes -/
 

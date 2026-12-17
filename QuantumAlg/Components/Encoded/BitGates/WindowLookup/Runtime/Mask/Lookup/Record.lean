@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Half
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import Lean.Elab.Tactic.Omega
 
 /-! # The actual two halves compose in the original top-selector order -/
 

@@ -11,11 +11,6 @@ public import QuantumAlg.Primitives.Trotter.Circuit.Ordered
 import all QuantumAlg.Primitives.Trotter.Circuit.Ordered
 public import QuantumAlg.Analysis.Trotter.Commuting
 import all QuantumAlg.Analysis.Trotter.Commuting
-import all QuantumAlg.Analysis.Trotter.SecondOrder
-import all QuantumAlg.Analysis.Trotter.FirstOrder
-import all QuantumAlg.Analysis.Trotter.Family
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization
 
 /-!
 # Product formulas from exact supplied block circuits

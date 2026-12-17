@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Physical
-import all QuantumAlg.Components.Gates.Hadamard.Layer
 import all QuantumAlg.Components.Gates.SingleQubit.Product
-import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor.Matrix
 import all QuantumAlg.Core.Base.WireAddress
 
 /-! # The original parallel Hadamards have the pure little-endian physical mask matrix -/

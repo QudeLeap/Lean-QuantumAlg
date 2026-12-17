@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Label
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Placement
-import all QuantumAlg.Core.Algorithm.ClassicalOp
 
 /-! # Original declared member under reduction and at degenerate public moduli -/
 

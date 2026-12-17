@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Digit
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector
-import all Init.Data.BitVec.Lemmas
 
 /-!
 # Actual selector positions at every physical point capacity

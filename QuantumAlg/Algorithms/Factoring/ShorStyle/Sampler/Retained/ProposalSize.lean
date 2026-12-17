@@ -7,9 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.PreparationSize
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.PackedSample
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored size of the original chronological proposal slots -/
 

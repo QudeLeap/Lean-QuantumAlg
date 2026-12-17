@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.Parallel.Size
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.Fredkin.Parallel.Resources
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.Permutation.Barrel.Parallel.Program
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Static syntax of the actual parallel controlled permutations -/
 

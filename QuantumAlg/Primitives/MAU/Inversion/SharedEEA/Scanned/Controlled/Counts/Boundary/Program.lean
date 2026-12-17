@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Boundary
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source.Control
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Boundary.Exchange
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Boundary.Prefix
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Boundary.Exchange
-import all QuantumAlg.Components.Encoded.BitGates.Word.Controlled.Fredkin
 
 /-!
 # Native resources of the complete actual controlled P-256 boundary

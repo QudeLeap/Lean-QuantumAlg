@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Construc
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Validation.Resources
 import all QuantumAlg.Components.Classical.TerminalDecode.Size
 import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-!
 # Complete stored syntax of runtime recovery

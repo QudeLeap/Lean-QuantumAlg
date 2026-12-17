@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.Layout.Qubit
 import all QuantumAlg.Core.Base.Layout.Qubit
 public import QuantumAlg.Core.Base.Layout.Quantum
 import all QuantumAlg.Core.Base.Layout.Quantum
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Qubit placement within finite-dimensional layouts
@@ -26,7 +25,7 @@ namespace QuantumAlg.QubitLayout
 /-- Keep every actual identity and assign dimension two to each qubit. -/
 @[expose] public def toQuantumLayout {width : Nat} (layout : QubitLayout width) :
     QuantumLayout width :=
-  QuantumLayout.uniform width 2 layout.physical_idx layout.physical_idx_injective
+  QuantumLayout.uniform width 2 layout.physicalIdx layout.physicalIdxInjective
 
 /-- Converting the layout neither renames nor adds a physical system. -/
 lemma toQuantumLayout_identities {width : Nat} (layout : QubitLayout width) :
@@ -38,7 +37,7 @@ lemma toQuantumLayout_dimensionCount {width : Nat} (layout : QubitLayout width)
     layout.toQuantumLayout.dimensionCount dimension =
       if (2 : ℕ+) = dimension then width else 0 :=
   QuantumLayout.dimensionCount_uniform width 2 dimension
-    layout.physical_idx layout.physical_idx_injective
+    layout.physicalIdx layout.physicalIdxInjective
 
 /-- The old qubit label is the explicit big-endian encoding of the same wires. -/
 def binaryIndexEquiv {width : Nat} (layout : QubitLayout width) :

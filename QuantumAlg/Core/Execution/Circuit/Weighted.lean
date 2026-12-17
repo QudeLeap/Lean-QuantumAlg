@@ -10,7 +10,6 @@ import all QuantumAlg.Core.Execution.Trace
 import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 import all QuantumAlg.Core.Base.Depth.WeightedCost
 import all QuantumAlg.Core.Base.Depth.Transform
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Weighted bounds from the same actual circuit path

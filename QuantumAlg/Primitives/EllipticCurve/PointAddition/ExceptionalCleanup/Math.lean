@@ -29,7 +29,7 @@ namespace ExceptionalCleanupMath
 
 noncomputable section
 
-variable [params : Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : Arithmetic.VariableModularMul.FittedModulus wordWidth]
 
 variable {E : PrimeFieldShortWeierstrass params.modulus.val}
   [Fact params.modulus.val.Prime]
@@ -59,11 +59,11 @@ lemma resultPoint_eq_negate_of_x_eq
   · exfalso
     have hsameMathlib : (resultPoint P).toMathlib = Q.toMathlib := by
       simpa only [AffinePoint.toMathlib] using hsame
-    have hPzero : P.1.toMathlib = 0 := by
+    have hPzero : P.val.toMathlib = 0 := by
       apply add_right_cancel (b := Q.toMathlib)
       simpa only [zero_add] using
         (resultPoint_group_law_mathlib P).trans hsameMathlib
-    exact (WeierstrassCurve.Affine.Point.some_ne_zero P.1.nonsingular) hPzero
+    exact (WeierstrassCurve.Affine.Point.some_ne_zero P.val.nonsingular) hPzero
   · have hnegMathlib : (resultPoint P).toMathlib = -Q.toMathlib := by
       simpa only [AffinePoint.toMathlib] using hneg
     have hmathlib : (resultPoint P).toMathlib =
@@ -92,36 +92,36 @@ lemma negate_doubleDomain_of_resultPoint_x_eq
   have hresultMathlib : (resultPoint P).toMathlib = Q.toMathlib := by
     exact congrArg AffinePoint.toMathlib
       ((resultPoint_eq_negate_of_x_eq P hx).trans hnegQeq)
-  have hPzero : P.1.toMathlib = 0 := by
+  have hPzero : P.val.toMathlib = 0 := by
     apply add_right_cancel (b := Q.toMathlib)
     simpa only [zero_add] using
       (resultPoint_group_law_mathlib P).trans hresultMathlib
-  exact (WeierstrassCurve.Affine.Point.some_ne_zero P.1.nonsingular) hPzero
+  exact (WeierstrassCurve.Affine.Point.some_ne_zero P.val.nonsingular) hPzero
 
 /-- In the exceptional branch, doubling the finite inverse addend recovers
 the two affine coordinates of the original generic input. -/
 lemma doubleNegate_coordinates_eq_input_of_resultPoint_x_eq
     (P : GenericPointAddition.Input E Q)
     (hx : (resultPoint P).x = Q.x) :
-    doubleX E (AffinePoint.negate Q) = P.1.x ∧
-      doubleY E (AffinePoint.negate Q) = P.1.y := by
+    doubleX E (AffinePoint.negate Q) = P.val.x ∧
+      doubleY E (AffinePoint.negate Q) = P.val.y := by
   have hdouble : GenericDoubleDomain (AffinePoint.negate Q) :=
     negate_doubleDomain_of_resultPoint_x_eq P hx
   have hresultMathlib : (resultPoint P).toMathlib =
       (AffinePoint.negate Q).toMathlib :=
     congrArg AffinePoint.toMathlib (resultPoint_eq_negate_of_x_eq P hx)
-  have hsum : P.1.toMathlib + Q.toMathlib = -Q.toMathlib := by
+  have hsum : P.val.toMathlib + Q.toMathlib = -Q.toMathlib := by
     calc
-      P.1.toMathlib + Q.toMathlib = (resultPoint P).toMathlib :=
+      P.val.toMathlib + Q.toMathlib = (resultPoint P).toMathlib :=
         resultPoint_group_law_mathlib P
       _ = (AffinePoint.negate Q).toMathlib := hresultMathlib
       _ = -Q.toMathlib := AffinePoint.negate_toMathlib Q
-  have hinput : P.1.toMathlib =
+  have hinput : P.val.toMathlib =
       (AffinePoint.negate Q).toMathlib +
         (AffinePoint.negate Q).toMathlib := by
     calc
-      P.1.toMathlib =
-          (P.1.toMathlib + Q.toMathlib) + -Q.toMathlib := by
+      P.val.toMathlib =
+          (P.val.toMathlib + Q.toMathlib) + -Q.toMathlib := by
         abel
       _ = -Q.toMathlib + -Q.toMathlib := by rw [hsum]
       _ = (AffinePoint.negate Q).toMathlib +
@@ -132,7 +132,7 @@ lemma doubleNegate_coordinates_eq_input_of_resultPoint_x_eq
           (doubleX E (AffinePoint.negate Q))
           (doubleY E (AffinePoint.negate Q))
           (double_nonsingular E (AffinePoint.negate Q) hdouble) =
-        P.1.toMathlib := by
+        P.val.toMathlib := by
     rw [← double_group_law_mathlib E (AffinePoint.negate Q) hdouble]
     exact hinput.symm
   have hcoordinates := WeierstrassCurve.Affine.Point.some.inj hdoubleMathlib

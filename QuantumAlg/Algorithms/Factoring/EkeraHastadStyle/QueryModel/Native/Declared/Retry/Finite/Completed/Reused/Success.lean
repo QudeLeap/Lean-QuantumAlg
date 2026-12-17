@@ -108,9 +108,6 @@ lemma reused_retainSuccess
     exact ⟨word, rfl, factor.1, factor.2.1, factor.2.2⟩
   · exact (tsub_le_self : (1 : ENNReal) - AllKeys.sourceFailure input ≤ 1)
 
-set_option maxHeartbeats 600000 in
--- Checking the actual run output against the finite conditional bind needs
--- more elaboration work after the circuit and PMF lemmas have been isolated.
 /-- For every admitted correlated caller/service/reference input, the actual
 paid reused batch meets its independent one-batch factoring success floor. -/
 lemma nextCompletedRun_successProbability {Reference : Register}

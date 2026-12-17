@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Prepared
 
 /-!

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.ResultCell.Layer
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Placed
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # The fixed result-cell encoder followed by the original coherent decoder -/
 

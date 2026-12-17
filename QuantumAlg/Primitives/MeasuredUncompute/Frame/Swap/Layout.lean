@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Frame.Ports
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
-import all QuantumAlg.Components.QubitPrimitive
 
 /-!
 # Disjoint physical pairs in the final measured-arithmetic exchange

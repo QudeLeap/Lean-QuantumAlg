@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.ReadSupport
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # Exact read support through a native operation and the actual chronological path grouping -/
 

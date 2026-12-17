@@ -15,8 +15,6 @@ import all QuantumAlg.Components.Control
 import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Oracle.Xor.Operator
 import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Core.Base.Gate.Unitary
 public import Mathlib.Analysis.Complex.Exponential
 
 /-!

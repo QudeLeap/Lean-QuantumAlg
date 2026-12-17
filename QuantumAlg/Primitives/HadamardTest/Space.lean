@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Primitives.HadamardTest.Execution
 import all QuantumAlg.Primitives.HadamardTest.Specification
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Trace.Bounds
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
 
 /-!
 # Complete live space of the Hadamard test
@@ -43,8 +39,8 @@ private lemma context_spaces (width : Nat) (frame : RuntimeCtx .quantum)
       Pi.zero_apply]
     cases axis with
     | classicalBits =>
-        norm_num [SpacePool.ofQuantumLayout, SpacePool.ofShape, spaceBudget, CShape.bitWidth]
-        all_goals decide
+        norm_num [SpacePool.ofQuantumLayout, SpacePool.ofShape, spaceBudget, CShape.bitWidth,
+          show Nat.clog 2 2 = 1 by decide]
     | quantumSystems dimension =>
         simp only [SpacePool.ofQuantumLayout, SpacePool.ofShape,
           QubitLayout.toQuantumLayout_dimensionCount, spaceBudget]
@@ -58,7 +54,7 @@ private lemma visited_spaces (width : Nat)
   change frame ∈ ([pre width, prepared width] ++
     ([prepared width] ++ [prepared width, post width])) ++ [post width, post width] at present
   simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at present ⊢
-  tauto
+  grind only
 
 /-- Actual resident peaks include the complete retained output. -/
 lemma code_residentSpace (width : Nat)

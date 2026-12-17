@@ -8,11 +8,7 @@ module
 
 import all QuantumAlg.Components.Oracle.Projector.Zero.SourceWork
 import all QuantumAlg.Components.Encoded.BitGates.ZeroReadout
-import all QuantumAlg.Components.Encoded.BitGates.BinaryLabelEncoding
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Pattern
-import all QuantumAlg.Components.Encoded.Circuit
 import all QuantumAlg.Core.Base.UnitaryCircuit.Vector
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Original tensor labels of the native zero-projector flip

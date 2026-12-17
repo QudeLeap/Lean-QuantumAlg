@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Assembly
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction.Group.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layer
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layer.Native
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Execution.Trace
 
 /-! # Native event trace of each fixed correction path -/
 

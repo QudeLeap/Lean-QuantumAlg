@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Group
 import all QuantumAlg.Core.Execution.Classical.Step.Deterministic
 import all QuantumAlg.Core.Execution.Circuit.OperationalEquiv
-import all QuantumAlg.Core.Execution.Circuit.Switch
 
 /-! # The native finite selector invokes the original group transition on the actual label -/
 

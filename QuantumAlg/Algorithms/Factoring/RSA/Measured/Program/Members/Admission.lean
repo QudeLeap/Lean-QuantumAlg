@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Members
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Source.Agreement
-import all QuantumAlg.Core.Execution.Reference.Admission
 
 /-!
 # The real configured member bank preserves actual source agreement
@@ -23,7 +22,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 open ShortDLP.CompiledMAU.Recycling.Measured

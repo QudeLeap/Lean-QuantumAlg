@@ -6,13 +6,11 @@ Authors: QudeLeap Team
 
 module
 
-
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Blocks
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Execution.Native
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Multiplication.Columns
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Multiplication.Numerical
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Multiplication.Returned
-import all QuantumAlg.Util.Logic.Ite
 
 /-!
 # Actual normal, measured multiplication and native-clear code

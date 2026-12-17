@@ -7,13 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Coordinates.Native
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Matrices
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Native.Words
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Actual teleportation operators in original physical coordinates

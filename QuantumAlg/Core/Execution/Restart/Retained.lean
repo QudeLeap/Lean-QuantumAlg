@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Restart.Deterministic
 import all QuantumAlg.Core.Execution.Retained.Record
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 
 /-!
 # Actual final retained records preserve a completed physical seed

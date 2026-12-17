@@ -8,9 +8,7 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Stage
-import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
 import all QuantumAlg.Primitives.QFT.Semiclassical.PhaseMatrix.Source
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Source phases in the actual stored-outcome Fourier stage

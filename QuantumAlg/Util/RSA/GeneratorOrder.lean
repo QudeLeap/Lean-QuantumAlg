@@ -13,9 +13,6 @@ import all QuantumAlg.Util.RSA.KeyGeneration
 import all QuantumAlg.Util.RSA.ShortLog.Reduction
 import all QuantumAlg.Util.NumberTheory.Factoring
 import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /-!
 # Effective generator-order parameters for same-bit RSA keys

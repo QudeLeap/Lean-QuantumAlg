@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power
 public import QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Power
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Execution.Classical.Composition.Range.Resources
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Query resources of representation-independent group powering

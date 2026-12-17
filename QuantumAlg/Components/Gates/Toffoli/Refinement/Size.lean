@@ -9,9 +9,7 @@ module
 public import QuantumAlg.Components.Gates.Toffoli.Refinement
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size.Refinement
 import all QuantumAlg.Components.Gates.Toffoli.Refinement
-import all QuantumAlg.Components.Gates.Toffoli.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Refinement
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Native
 
 /-!
 # Complete stored syntax of the actual Toffoli substitution

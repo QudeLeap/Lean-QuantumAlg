@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Tail
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Circuit
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Records
 
 /-!

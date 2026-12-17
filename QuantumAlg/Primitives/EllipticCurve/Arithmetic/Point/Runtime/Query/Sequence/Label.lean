@@ -7,7 +7,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Sequence
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.StoredInput
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Store
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Boundary
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Storage
 /-!
 # Complete labels of the actual two-query record

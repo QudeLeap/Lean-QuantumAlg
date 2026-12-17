@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Compatibility.Selected
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Placement
 
 /-!
 # All syntactic paths of the physical Shor query retain the original event list

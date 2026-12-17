@@ -6,11 +6,8 @@ Authors: QudeLeap Team
 
 module
 
+import all QuantumAlg.Primitives.QPE.Query.Matrix
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Queries
-import all QuantumAlg.Core.Base.Oracle.Placement.Entries
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!
 # Exact source-suffix query matrices

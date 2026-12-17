@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Program
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Size
-import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 import all QuantumAlg.Core.Execution.Measurement.Size
 
 /-! # Static syntax size of the actual parallel bank reset -/

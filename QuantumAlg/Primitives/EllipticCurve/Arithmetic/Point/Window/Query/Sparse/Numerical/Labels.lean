@@ -8,25 +8,11 @@ module
 
 import all QuantumAlg.Components.BinaryLabelEncoding
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Reference
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Kind
-import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Core.Base.Register
-import all QuantumAlg.Core.Base.State.Basic
 import all QuantumAlg.Components.Kets.Amplitude
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Density
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Core
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Flags
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Enable.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Seed
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Parameters
 import all QuantumAlg.Util.Classical.EllipticCurve
-import all QuantumAlg.Util.Classical.EllipticCurve.Spec
-import all QuantumAlg.Util.Classical.Modular.Basic
-import all QuantumAlg.Util.EllipticCurve
 
 /-! # Numerical labels and reference vectors for the two original branches -/
 

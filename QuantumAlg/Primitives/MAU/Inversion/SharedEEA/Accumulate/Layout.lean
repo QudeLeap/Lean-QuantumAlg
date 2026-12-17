@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Output.Copy
 import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.Program
-import all QuantumAlg.Components.Encoded.BitGates.WirePlacement
 
 /-!
 # Modular accumulation on the corrected shared-EEA coefficient

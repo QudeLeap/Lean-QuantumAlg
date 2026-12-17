@@ -13,10 +13,8 @@ import all QuantumAlg.Core.Execution.Context.Permutation.Layout
 import all QuantumAlg.Core.Execution.Context.Permutation.Store
 import all QuantumAlg.Core.Execution.Context.Relabeling.Layout
 import all QuantumAlg.Core.Execution.Context.Relabeling.Store
-import all QuantumAlg.Core.Execution.Context.Union.Basis
 import all QuantumAlg.Core.Execution.Context.Union.Store
 import all QuantumAlg.Core.Execution.State.Coordinate.Transport
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Exact state coordinates for an embedded execution

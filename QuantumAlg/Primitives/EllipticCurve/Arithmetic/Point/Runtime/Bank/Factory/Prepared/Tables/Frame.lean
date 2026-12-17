@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Seed.Frame
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Tables
-import all QuantumAlg.Core.Execution.Classical.Workspace.Prefix
 
 /-!
 # The five actual lexical table entries after the same resident seed

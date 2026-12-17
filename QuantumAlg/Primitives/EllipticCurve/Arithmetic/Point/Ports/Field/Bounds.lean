@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
-import all QuantumAlg.Util.Nat.Binary.Arithmetic
 
 /-!
 # Full payload bounds from field values and the retained high bit

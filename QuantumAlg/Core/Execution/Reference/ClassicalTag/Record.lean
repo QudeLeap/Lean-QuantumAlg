@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Operations
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Tag slices of actual sampled and measured store writes

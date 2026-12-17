@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Reference.Probability
 import all QuantumAlg.Util.PMF.FiniteWeights
 import all QuantumAlg.Util.PMF.VectorMass
 import Mathlib.Basic.ENNReal.Inv
-import Mathlib.Probability.Distributions.Uniform
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Moments
 
 /-! # Joint source distribution and its pure reference moments -/

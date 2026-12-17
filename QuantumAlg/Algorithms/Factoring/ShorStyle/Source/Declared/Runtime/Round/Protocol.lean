@@ -11,7 +11,6 @@ import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Leg
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Round.Success
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Space
 import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Base.Accounting.Weighted
 
 /-!
 # Independent complete Shor sampling and recovery protocol

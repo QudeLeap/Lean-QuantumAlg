@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Unlookup
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Correction
-import all QuantumAlg.Util.Nat.FixedWidth
 import Batteries.Data.BitVec.Lemmas
 
 /-!

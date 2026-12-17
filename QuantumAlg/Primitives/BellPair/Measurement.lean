@@ -24,12 +24,12 @@ namespace QuantumAlg.BellStatePreparation.Measurement
 noncomputable section
 
 def qubitLayout : QubitLayout 2 where
-  physical_idx := ![0, 1]
-  physical_idx_injective := by decide
+  physicalIdx := ![0, 1]
+  physicalIdxInjective := by decide
 
 def placedBell : QubitLayout.State qubitLayout where
   state := PureState.ofNormalized bell qubitLayout.systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 def firstZ : TerminalZMeasure qubitLayout 1 :=
   zMeasureAt qubitLayout ![0] (by decide)

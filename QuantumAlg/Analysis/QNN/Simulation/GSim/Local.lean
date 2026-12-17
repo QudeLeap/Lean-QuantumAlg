@@ -9,7 +9,6 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Analysis.QNN.Simulation.GSim
 import all QuantumAlg.Analysis.QNN.Designs.ProductClifford
-import all QuantumAlg.Analysis.QNN.Algebras.SingleQubitDLA
 
 /-!
 # g-sim for the local `su(2)^n` family

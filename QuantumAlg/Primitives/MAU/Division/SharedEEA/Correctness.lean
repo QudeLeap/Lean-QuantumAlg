@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Division.SharedEEA.Program
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Correctness
-import all QuantumAlg.Util.NumberTheory.SharedEEA.CanonicalInverse
 
 /-!
 # Exact quotient accumulation with complete shared-EEA history restoration

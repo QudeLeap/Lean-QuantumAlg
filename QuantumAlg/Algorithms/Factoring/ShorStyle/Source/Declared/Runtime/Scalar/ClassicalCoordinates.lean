@@ -7,26 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Budget
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Budget
-import all QuantumAlg.Components.Classical.Modular.NativePower.Full.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.FactorRange.Resources
-import all QuantumAlg.Components.Classical.TerminalDecode.Resources
-
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Decision.Resources
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.FirstAccepted.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
-import all QuantumAlg.Components.Classical.Modular.NativePower.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Power.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Scope.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Adjacent.Resources
 
 /-!
 # Classical resource envelopes cannot charge quantum coordinates

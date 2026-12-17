@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Execution
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Scan.Geometry
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Layout.Reads
 
 /-!
 # Actual native order recovery preserves every other original structural read

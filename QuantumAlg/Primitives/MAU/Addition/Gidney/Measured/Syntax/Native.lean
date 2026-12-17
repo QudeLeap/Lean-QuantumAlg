@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Transport.Vector
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Transport
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Branch
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Record
 
 /-!
 # Actual native instruction action on complete encoded/reference superpositions

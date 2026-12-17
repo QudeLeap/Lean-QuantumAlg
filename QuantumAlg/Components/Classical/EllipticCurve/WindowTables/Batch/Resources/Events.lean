@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Batch.Circuit
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Accounting.Events
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Resources
 
 /-!
 # Complete native event allowances for the original batch inversion

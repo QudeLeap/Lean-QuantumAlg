@@ -10,11 +10,6 @@ import QuantumAlg.Init
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Compact.Fold
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.RouteWorkspace
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.ActiveSlices
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Semantics
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Termination
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Round
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Selector
-import all QuantumAlg.Util.NumberTheory.Binary.GCD.Termination
 
 /-!
 # Controlled fixed-round route semantics
@@ -802,67 +797,20 @@ lemma routedStepBeforeCleanup_active_uEven_residueCertificate
     dsimp [st, RoundState.fromRegisters, d]
     exact Nat.BinaryArithmetic.mod_two_eq_zero_of_testBit_zero_false d.u.val huEven
   have hroundParity : (RoundState.round st).rCoeff.testBit 0 = true := by
-    calc
-      (RoundState.round st).rCoeff.testBit 0 =
-          (RoundState.applyBranch
-            (RoundState.selectBranch st) st).rCoeff.testBit 0 := by
-        rw [RoundState.round_active_nonzero_eq_applyBranch_selectBranch
-          st hstActive hstV]
-      _ = (RoundState.selectBranch st).auxBit :=
-        sourceApplyBranch_rCoeff_testBit_zero_eq_auxBit modulus st
-          hmodulusOdd hbezout
-      _ = true := by
-        rw [hselect]
-        rfl
+    rw [RoundState.round_active_nonzero_eq_applyBranch_selectBranch st hstActive hstV,
+      sourceApplyBranch_rCoeff_testBit_zero_eq_auxBit modulus st hmodulusOdd hbezout,
+      hselect]
+    rfl
   have hrExact :=
     fullRoundWorkKaliskiActiveOnlyRoundConcreteStep_get_rCoeff_uEven_eq_sourceRound_clean
       tail counterWidth comparisonIndex roundIndex workIndex kaliskiSteps
       paddingSteps d hinput.scratchA hinput.scratchB hinput.compare
       (by simpa [RegisterBits.activeBit_get] using hactive) hvNonzero huEven
   have hrLowOut : (rCoeffLowBit tail counterWidth).get routed = true := by
-    have hfullInput :
-        fullInput =
-          (((d, cleanComparisonWork tail.succ),
-              cleanCoeffAdderWork tail.succ),
-            cleanCounterIncrementWork counterWidth) := by
-      rfl
-    have hst :
-        st = RoundState.fromRegisters tail.succ counterWidth d
-          kaliskiSteps paddingSteps := by
-      rfl
-    calc
-      (rCoeffLowBit tail counterWidth).get routed =
-          (rCoeffLowBit tail counterWidth).get
-            (((fullRoundWorkKaliskiActiveOnlyRoundConcreteStep
-                tail counterWidth comparisonIndex roundIndex workIndex
-                fullInput, true), false), x.2) :=
-        congrArg (fun y => (rCoeffLowBit tail counterWidth).get y) hroute
-      _ =
-          (fullRoundWorkKaliskiActiveOnlyRoundConcreteStep
-            tail counterWidth comparisonIndex roundIndex workIndex
-            fullInput).1.1.1.rCoeff.val.testBit 0 :=
-        rCoeffLowBit_get_fullRoundWork tail counterWidth _ true false x.2
-      _ =
-          (fullRoundWorkKaliskiActiveOnlyRoundConcreteStep
-            tail counterWidth comparisonIndex roundIndex workIndex
-            (((d, cleanComparisonWork tail.succ),
-                cleanCoeffAdderWork tail.succ),
-              cleanCounterIncrementWork counterWidth)).1.1.1.rCoeff.val.testBit
-            0 :=
-        congrArg
-          (fun input =>
-            (fullRoundWorkKaliskiActiveOnlyRoundConcreteStep
-              tail counterWidth comparisonIndex roundIndex workIndex
-              input).1.1.1.rCoeff.val.testBit 0)
-          hfullInput
-      _ =
-          (RoundState.round
-            (RoundState.fromRegisters tail.succ counterWidth d
-              kaliskiSteps paddingSteps)).rCoeff.testBit 0 :=
-        congrArg (fun z : Nat => z.testBit 0) hrExact
-      _ = (RoundState.round st).rCoeff.testBit 0 := by
-        rw [hst]
-      _ = true := hroundParity
+    rw [hroute, rCoeffLowBit_get_fullRoundWork]
+    unfold fullInput coeffInput
+    rw [hrExact]
+    exact hroundParity
   exact branchResidueCertificate_uEven tail counterWidth roundIndex routed
     hactiveOut hcounterOut hcompareOut hscratchAOut hscratchBOut hhistoryOut
     hrLowOut
@@ -1125,113 +1073,43 @@ lemma routedStepBeforeCleanup_active_uGreater_residueCertificate
       controlledActiveOnlyStructuredStep_after_latch_padding_active_eq
         tail counterWidth comparisonIndex roundIndex workIndex x
         hinput.toPhysicalWorkspaceClean hactive]
-  have huLow :
-      (coeffAdderUBit tail.succ counterWidth
-        (WireAddress.littleEndianWire (0 : Fin tail.succ))).get
-          coeffInput = true := by
-    dsimp [coeffInput, d]
-    rw [coeffAdderUBit_get_littleEndian_zero]
-    exact huOdd
-  have hvLow :
-      (coeffAdderVBit tail.succ counterWidth
-        (WireAddress.littleEndianWire (0 : Fin tail.succ))).get
-          coeffInput = true := by
-    dsimp [coeffInput, d]
-    rw [coeffAdderVBit_get_littleEndian_zero]
-    exact hvOdd
-  have hcounterClean :
-      (fullRoundWorkCounterCarryInBit tail counterWidth).get fullInput =
-        false := by
-    dsimp [fullInput, coeffInput]
-    exact fullRoundWorkCounterCarryInBit_get_clean tail counterWidth d
-  have hcounterWorkClean :
-      (fullRoundWorkCounterCarryWorkBit tail counterWidth workIndex).get
-          fullInput = false := by
-    dsimp [fullInput, coeffInput]
-    exact fullRoundWorkCounterCarryWorkBit_get_clean
-      tail counterWidth workIndex d
-  have hcontrolWork :
-      (liftedCoeffAdderCarryInBit tail.succ counterWidth).get coeffInput =
-        false := by
-    dsimp [coeffInput]
-    exact liftedCoeffAdderCarryInBit_get_clean tail.succ counterWidth
+  have huLow := (coeffAdderUBit_get_littleEndian_zero tail counterWidth coeffInput).trans huOdd
+  have hvLow := (coeffAdderVBit_get_littleEndian_zero tail counterWidth coeffInput).trans hvOdd
+  have hcounterClean := fullRoundWorkCounterCarryInBit_get_clean tail counterWidth d
+  have hcounterWorkClean :=
+    fullRoundWorkCounterCarryWorkBit_get_clean tail counterWidth workIndex d
+  have hcontrolWork := liftedCoeffAdderCarryInBit_get_clean tail.succ counterWidth
+    (d, cleanComparisonWork tail.succ)
+  have hcoeffWork (k : Fin ((tail.succ + 1) - 1)) :=
+    liftedCoeffAdderCarryWorkBit_get_clean tail.succ counterWidth k
       (d, cleanComparisonWork tail.succ)
-  have hcoeffWork :
-      ∀ k : Fin ((tail.succ + 1) - 1),
-        ((liftedCoeffAdderCarryWorkWord tail.succ counterWidth).bit k).get
-          coeffInput = false := by
-    intro k
-    dsimp [coeffInput]
-    exact liftedCoeffAdderCarryWorkBit_get_clean
-      tail.succ counterWidth k (d, cleanComparisonWork tail.succ)
-  have hactiveCoeff :
-      (coeffAdderActiveBit tail.succ counterWidth).get coeffInput = true := by
-    change d.active = true
-    exact hactive
+  have hactiveCoeff : (coeffAdderActiveBit tail.succ counterWidth).get coeffInput = true :=
+    hactive
   have hconcreteFlip :
-      concrete =
-        (fullRoundWorkCounterCarryInBit tail counterWidth).flip nonzero := by
-    dsimp [concrete]
-    rw [show fullInput =
-        (((d, cleanComparisonWork tail.succ),
-            cleanCoeffAdderWork tail.succ),
-          cleanCounterIncrementWork counterWidth) by rfl]
+      concrete = (fullRoundWorkCounterCarryInBit tail counterWidth).flip nonzero := by
+    unfold concrete fullInput coeffInput
     rw [fullRoundWorkKaliskiActiveOnlyRoundConcreteStep_eq_activeLatchBody_of_v_nonzero_clean
-      tail counterWidth comparisonIndex roundIndex workIndex d hinput.compare
-      hvNonzero]
-    simpa only [nonzero, fullInput, coeffInput] using
-      (fullRoundWorkActiveOddOddLatchThenBodyStep_eq_flip_activeNonzero_clean_lt
-        tail counterWidth comparisonIndex roundIndex workIndex d
-        (cleanCoeffAdderWork tail.succ)
-        (cleanCounterIncrementWork counterWidth) hcounterClean
-        hcounterWorkClean hinput.scratchA hinput.compare hfinal huOdd hvOdd
-        hlt hcontrolWork hactiveCoeff)
-  have hnonzeroOdd :
-      nonzero = (oddCarried, cleanCounterIncrementWork counterWidth) := by
-    simpa only [nonzero, fullInput, coeffInput, oddCarried] using
-      (fullRoundWorkKaliskiActiveNonzeroRoundStep_eq_carriedOddDispatch_of_lsb_true
-        tail counterWidth comparisonIndex roundIndex
-        ((((d, cleanComparisonWork tail.succ),
-            cleanCoeffAdderWork tail.succ),
-          cleanCounterIncrementWork counterWidth)) huLow hvLow)
-  have hoddBranch :
-      oddCarried =
-        coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep
-          tail.succ counterWidth roundIndex Branch.uGreater oddSelected := by
-    simpa only [oddCarried, oddSelected, coeffInput] using
-      (coeffWorkCompareSelectorSelectedOddThenCarriedBranchDispatchStep_eq_uGreaterDispatch_clean_lt
-        tail counterWidth comparisonIndex roundIndex d
-        (cleanCoeffAdderWork tail.succ) hinput.scratchA hinput.compare hfinal
-        huOdd hvOdd hlt)
+      tail counterWidth comparisonIndex roundIndex workIndex d hinput.compare hvNonzero]
+    exact fullRoundWorkActiveOddOddLatchThenBodyStep_eq_flip_activeNonzero_clean_lt
+      tail counterWidth comparisonIndex roundIndex workIndex d
+      (cleanCoeffAdderWork tail.succ) (cleanCounterIncrementWork counterWidth)
+      hcounterClean hcounterWorkClean hinput.scratchA hinput.compare hfinal huOdd hvOdd
+      hlt hcontrolWork hactiveCoeff
+  have hnonzeroOdd : nonzero = (oddCarried, cleanCounterIncrementWork counterWidth) :=
+    fullRoundWorkKaliskiActiveNonzeroRoundStep_eq_carriedOddDispatch_of_lsb_true
+      tail counterWidth comparisonIndex roundIndex fullInput huLow hvLow
+  have hoddBranch : oddCarried =
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep
+        tail.succ counterWidth roundIndex Branch.uGreater oddSelected :=
+    coeffWorkCompareSelectorSelectedOddThenCarriedBranchDispatchStep_eq_uGreaterDispatch_clean_lt
+      tail counterWidth comparisonIndex roundIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hinput.compare hfinal huOdd hvOdd hlt
   have hconcreteCoeff : concrete.1 = oddCarried := by
-    calc
-      concrete.1 =
-          ((fullRoundWorkCounterCarryInBit tail counterWidth).flip nonzero).1 :=
-        congrArg Prod.fst hconcreteFlip
-      _ = nonzero.1 :=
-        fullRoundWorkCounterCarryInBit_flip_coeffState
-          tail counterWidth nonzero
-      _ = oddCarried := congrArg Prod.fst hnonzeroOdd
-  have hnonzeroCounter :
-      (fullRoundWorkCounterCarryInBit tail counterWidth).get nonzero =
-        false := by
-    rw [hnonzeroOdd]
-    change
-      (counterIncrementCarryInBit counterWidth).get
-        (cleanCounterIncrementWork counterWidth) = false
-    rfl
-  have hconcreteCounter :
-      (fullRoundWorkCounterCarryInBit tail counterWidth).get concrete =
-        true := by
-    rw [hconcreteFlip, EncodedBit.get_flip_self, hnonzeroCounter]
-    rfl
-  have hselectedActive :
-      (coeffAdderActiveBit tail.succ counterWidth).get oddSelected = true := by
-    dsimp [oddSelected]
-    rw [coeffWorkCompareSelectorSelectedOddDataPathStep_get_active
-      tail.succ counterWidth comparisonIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork]
-    exact hactiveCoeff
+    rw [hconcreteFlip, fullRoundWorkCounterCarryInBit_flip_coeffState, hnonzeroOdd]
+  have hselectedActive : (coeffAdderActiveBit tail.succ counterWidth).get oddSelected = true :=
+    (coeffWorkCompareSelectorSelectedOddDataPathStep_get_active
+      tail.succ counterWidth comparisonIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hcontrolWork).trans hactiveCoeff
   have hltD : d.v.val < d.u.val := by
     simpa [d] using hlt
   have hselectedCompare :
@@ -1242,136 +1120,18 @@ lemma routedStepBeforeCleanup_active_uGreater_residueCertificate
       (cleanCoeffAdderWork tail.succ) hinput.scratchA hinput.compare hfinal
       hcontrolWork]
     simp [hltD]
-  have hselectedScratchA :
-      (coeffAdderScratchABit tail.succ counterWidth).get oddSelected = false := by
-    dsimp [oddSelected]
-    exact coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchA_clean
-      tail.succ counterWidth comparisonIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork
-  have hselectedScratchB :
-      (coeffAdderScratchBBit tail.succ counterWidth).get oddSelected = false := by
-    dsimp [oddSelected]
-    rw [coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchB
-      tail.succ counterWidth comparisonIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork]
-    change d.scratchB = false
-    exact hinput.scratchB
+  have hselectedScratchA := coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchA_clean
+    tail.succ counterWidth comparisonIndex d (cleanCoeffAdderWork tail.succ)
+    hinput.scratchA hcontrolWork
+  have hselectedScratchB : (coeffAdderScratchBBit tail.succ counterWidth).get oddSelected = false :=
+    (coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchB
+      tail.succ counterWidth comparisonIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hcontrolWork).trans hinput.scratchB
   have hselectedHistory :
-      (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-          oddSelected = false := by
-    dsimp [oddSelected]
-    rw [coeffWorkCompareSelectorSelectedOddDataPathStep_get_historyBit
-      tail.succ counterWidth comparisonIndex roundIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork]
-    exact hinput.historyFresh
-  have hoddActive :
-      (coeffAdderActiveBit tail.succ counterWidth).get oddCarried = true := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_active]
-    exact hselectedActive
-  have hoddCompare :
-      (coeffAdderCompareBit tail.succ counterWidth).get oddCarried = true := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_compare]
-    exact hselectedCompare
-  have hoddScratchA :
-      (coeffAdderScratchABit tail.succ counterWidth).get oddCarried = true := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchA_clean
-        tail.succ counterWidth roundIndex Branch.uGreater oddSelected
-        hselectedScratchA]
-    rw [hselectedActive]
-    rfl
-  have hoddScratchB :
-      (coeffAdderScratchBBit tail.succ counterWidth).get oddCarried = true := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchB_clean
-        tail.succ counterWidth roundIndex Branch.uGreater oddSelected
-        hselectedScratchB]
-    rw [hselectedActive]
-    rfl
-  have hoddHistory :
-      (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-          oddCarried = true := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_history_clean
-        tail.succ counterWidth roundIndex Branch.uGreater oddSelected
-        hselectedScratchB]
-    rw [hselectedHistory, hselectedActive]
-    rfl
-  have hactiveOut : (activeBit tail counterWidth).get routed = true := by
-    calc
-      (activeBit tail counterWidth).get routed =
-          (activeBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (activeBit tail counterWidth).get y) hroute
-      _ = (coeffAdderActiveBit tail.succ counterWidth).get concrete.1 :=
-        activeBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderActiveBit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = true := hoddActive
-  have hcounterOut :
-      (counterCarryInBit tail counterWidth).get routed = true := by
-    calc
-      (counterCarryInBit tail counterWidth).get routed =
-          (counterCarryInBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (counterCarryInBit tail counterWidth).get y) hroute
-      _ = (fullRoundWorkCounterCarryInBit tail counterWidth).get concrete :=
-        counterCarryInBit_get_fullRoundWork
-          tail counterWidth concrete true false x.2
-      _ = true := hconcreteCounter
-  have hcompareOut : (compareBit tail counterWidth).get routed = true := by
-    calc
-      (compareBit tail counterWidth).get routed =
-          (compareBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (compareBit tail counterWidth).get y) hroute
-      _ = (coeffAdderCompareBit tail.succ counterWidth).get concrete.1 :=
-        compareBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderCompareBit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = true := hoddCompare
-  have hscratchAOut : (scratchABit tail counterWidth).get routed = true := by
-    calc
-      (scratchABit tail counterWidth).get routed =
-          (scratchABit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (scratchABit tail counterWidth).get y) hroute
-      _ = (coeffAdderScratchABit tail.succ counterWidth).get concrete.1 :=
-        scratchABit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderScratchABit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = true := hoddScratchA
-  have hscratchBOut : (scratchBBit tail counterWidth).get routed = true := by
-    calc
-      (scratchBBit tail counterWidth).get routed =
-          (scratchBBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (scratchBBit tail counterWidth).get y) hroute
-      _ = (coeffAdderScratchBBit tail.succ counterWidth).get concrete.1 :=
-        scratchBBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderScratchBBit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = true := hoddScratchB
-  have hhistoryOut :
-      (historyBit tail counterWidth roundIndex).get routed = true := by
-    calc
-      (historyBit tail counterWidth roundIndex).get routed =
-          (historyBit tail counterWidth roundIndex).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y =>
-          (historyBit tail counterWidth roundIndex).get y) hroute
-      _ =
-          (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-            concrete.1 :=
-        historyBit_get_fullRoundWork tail counterWidth roundIndex
-          concrete true false x.2
-      _ =
-          (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-            oddCarried := by
-        rw [hconcreteCoeff]
-      _ = true := hoddHistory
+      (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get oddSelected = false :=
+    (coeffWorkCompareSelectorSelectedOddDataPathStep_get_historyBit
+      tail.succ counterWidth comparisonIndex roundIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hcontrolWork).trans hinput.historyFresh
   let st :=
     RoundState.fromRegisters tail.succ counterWidth d kaliskiSteps paddingSteps
   have hstActive : st.active = true := by
@@ -1386,18 +1146,10 @@ lemma routedStepBeforeCleanup_active_uGreater_residueCertificate
       exact Nat.BinaryArithmetic.mod_two_ne_zero_of_testBit_zero_true d.v.val hvOdd
     · simpa [st, RoundState.fromRegisters, d] using hlt
   have hroundParity : (RoundState.round st).rCoeff.testBit 0 = true := by
-    calc
-      (RoundState.round st).rCoeff.testBit 0 =
-          (RoundState.applyBranch
-            (RoundState.selectBranch st) st).rCoeff.testBit 0 := by
-        rw [RoundState.round_active_nonzero_eq_applyBranch_selectBranch
-          st hstActive hstV]
-      _ = (RoundState.selectBranch st).auxBit :=
-        sourceApplyBranch_rCoeff_testBit_zero_eq_auxBit modulus st
-          hmodulusOdd hbezout
-      _ = true := by
-        rw [hselect]
-        rfl
+    rw [RoundState.round_active_nonzero_eq_applyBranch_selectBranch st hstActive hstV,
+      sourceApplyBranch_rCoeff_testBit_zero_eq_auxBit modulus st hmodulusOdd hbezout,
+      hselect]
+    rfl
   have hrOddCarried :
       oddCarried.1.1.rCoeff.val = (RoundState.round st).rCoeff := by
     simpa only [oddCarried, coeffInput, st] using
@@ -1407,22 +1159,32 @@ lemma routedStepBeforeCleanup_active_uGreater_residueCertificate
         hfinal (by simpa [RegisterBits.activeBit_get] using hactive) huOdd
         hvOdd hlt hcontrolWork hcoeffWork
         (arith.uGreater_add hactive hvNonzero huOdd hvOdd hlt))
-  have hrLowOut : (rCoeffLowBit tail counterWidth).get routed = true := by
-    calc
-      (rCoeffLowBit tail counterWidth).get routed =
-          (rCoeffLowBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (rCoeffLowBit tail counterWidth).get y) hroute
-      _ = concrete.1.1.1.rCoeff.val.testBit 0 :=
-        rCoeffLowBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = oddCarried.1.1.rCoeff.val.testBit 0 :=
-        congrArg (fun coeff => coeff.1.1.rCoeff.val.testBit 0) hconcreteCoeff
-      _ = (RoundState.round st).rCoeff.testBit 0 :=
-        congrArg (fun z : Nat => z.testBit 0) hrOddCarried
-      _ = true := hroundParity
-  exact branchResidueCertificate_uGreater tail counterWidth roundIndex routed
-    hactiveOut hcounterOut hcompareOut hscratchAOut hscratchBOut hhistoryOut
-    hrLowOut
+  apply branchResidueCertificate_uGreater tail counterWidth roundIndex routed
+  · rw [hroute, activeBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_active, hselectedActive]
+  · rw [hroute, counterCarryInBit_get_fullRoundWork, hconcreteFlip,
+      EncodedBit.get_flip_self, hnonzeroOdd]
+    rfl
+  · rw [hroute, compareBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_compare,
+      hselectedCompare]
+  · rw [hroute, scratchABit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchA_clean
+        tail.succ counterWidth roundIndex Branch.uGreater oddSelected hselectedScratchA,
+      hselectedActive]
+    rfl
+  · rw [hroute, scratchBBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchB_clean
+        tail.succ counterWidth roundIndex Branch.uGreater oddSelected hselectedScratchB,
+      hselectedActive]
+    rfl
+  · rw [hroute, historyBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_history_clean
+        tail.succ counterWidth roundIndex Branch.uGreater oddSelected hselectedScratchB,
+      hselectedHistory, hselectedActive]
+    rfl
+  · rw [hroute, rCoeffLowBit_get_fullRoundWork, hconcreteCoeff, hrOddCarried]
+    exact hroundParity
 
 /-- The active nonterminating odd `vLe` route leaves the zero-valued carried
 branch code together with the odd-route counter latch.  The low `r` bit is
@@ -1474,105 +1236,40 @@ lemma routedStepBeforeCleanup_active_vLe_residueCertificate
       controlledActiveOnlyStructuredStep_after_latch_padding_active_eq
         tail counterWidth comparisonIndex roundIndex workIndex x
         hinput.toPhysicalWorkspaceClean hactive]
-  have huLow :
-      (coeffAdderUBit tail.succ counterWidth
-        (WireAddress.littleEndianWire (0 : Fin tail.succ))).get
-          coeffInput = true := by
-    dsimp [coeffInput, d]
-    rw [coeffAdderUBit_get_littleEndian_zero]
-    exact huOdd
-  have hvLow :
-      (coeffAdderVBit tail.succ counterWidth
-        (WireAddress.littleEndianWire (0 : Fin tail.succ))).get
-          coeffInput = true := by
-    dsimp [coeffInput, d]
-    rw [coeffAdderVBit_get_littleEndian_zero]
-    exact hvOdd
-  have hcounterClean :
-      (fullRoundWorkCounterCarryInBit tail counterWidth).get fullInput =
-        false := by
-    dsimp [fullInput, coeffInput]
-    exact fullRoundWorkCounterCarryInBit_get_clean tail counterWidth d
-  have hcounterWorkClean :
-      (fullRoundWorkCounterCarryWorkBit tail counterWidth workIndex).get
-          fullInput = false := by
-    dsimp [fullInput, coeffInput]
-    exact fullRoundWorkCounterCarryWorkBit_get_clean
-      tail counterWidth workIndex d
-  have hcontrolWork :
-      (liftedCoeffAdderCarryInBit tail.succ counterWidth).get coeffInput =
-        false := by
-    dsimp [coeffInput]
-    exact liftedCoeffAdderCarryInBit_get_clean tail.succ counterWidth
-      (d, cleanComparisonWork tail.succ)
-  have hactiveCoeff :
-      (coeffAdderActiveBit tail.succ counterWidth).get coeffInput = true := by
-    change d.active = true
-    exact hactive
+  have huLow := (coeffAdderUBit_get_littleEndian_zero tail counterWidth coeffInput).trans huOdd
+  have hvLow := (coeffAdderVBit_get_littleEndian_zero tail counterWidth coeffInput).trans hvOdd
+  have hcounterClean := fullRoundWorkCounterCarryInBit_get_clean tail counterWidth d
+  have hcounterWorkClean :=
+    fullRoundWorkCounterCarryWorkBit_get_clean tail counterWidth workIndex d
+  have hcontrolWork := liftedCoeffAdderCarryInBit_get_clean tail.succ counterWidth
+    (d, cleanComparisonWork tail.succ)
+  have hactiveCoeff : (coeffAdderActiveBit tail.succ counterWidth).get coeffInput = true :=
+    hactive
   have hconcreteFlip :
-      concrete =
-        (fullRoundWorkCounterCarryInBit tail counterWidth).flip nonzero := by
-    dsimp [concrete]
-    rw [show fullInput =
-        (((d, cleanComparisonWork tail.succ),
-            cleanCoeffAdderWork tail.succ),
-          cleanCounterIncrementWork counterWidth) by rfl]
+      concrete = (fullRoundWorkCounterCarryInBit tail counterWidth).flip nonzero := by
+    unfold concrete fullInput coeffInput
     rw [fullRoundWorkKaliskiActiveOnlyRoundConcreteStep_eq_activeLatchBody_of_v_nonzero_clean
-      tail counterWidth comparisonIndex roundIndex workIndex d hinput.compare
-      hvNonzero]
-    simpa only [nonzero, fullInput, coeffInput] using
-      (fullRoundWorkActiveOddOddLatchThenBodyStep_eq_flip_activeNonzero_clean_not_lt
-        tail counterWidth comparisonIndex roundIndex workIndex d
-        (cleanCoeffAdderWork tail.succ)
-        (cleanCounterIncrementWork counterWidth) hcounterClean
-        hcounterWorkClean hinput.scratchA hinput.compare hfinal huOdd hvOdd
-        hnlt hcontrolWork hactiveCoeff)
-  have hnonzeroOdd :
-      nonzero = (oddCarried, cleanCounterIncrementWork counterWidth) := by
-    simpa only [nonzero, fullInput, coeffInput, oddCarried] using
-      (fullRoundWorkKaliskiActiveNonzeroRoundStep_eq_carriedOddDispatch_of_lsb_true
-        tail counterWidth comparisonIndex roundIndex
-        ((((d, cleanComparisonWork tail.succ),
-            cleanCoeffAdderWork tail.succ),
-          cleanCounterIncrementWork counterWidth)) huLow hvLow)
-  have hoddBranch :
-      oddCarried =
-        coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep
-          tail.succ counterWidth roundIndex Branch.vLe oddSelected := by
-    simpa only [oddCarried, oddSelected, coeffInput] using
-      (coeffWorkCompareSelectorSelectedOddThenCarriedBranchDispatchStep_eq_vLeDispatch_clean_not_lt
-        tail counterWidth comparisonIndex roundIndex d
-        (cleanCoeffAdderWork tail.succ) hinput.scratchA hinput.compare hfinal
-        huOdd hvOdd hnlt)
+      tail counterWidth comparisonIndex roundIndex workIndex d hinput.compare hvNonzero]
+    exact fullRoundWorkActiveOddOddLatchThenBodyStep_eq_flip_activeNonzero_clean_not_lt
+      tail counterWidth comparisonIndex roundIndex workIndex d
+      (cleanCoeffAdderWork tail.succ) (cleanCounterIncrementWork counterWidth)
+      hcounterClean hcounterWorkClean hinput.scratchA hinput.compare hfinal huOdd hvOdd
+      hnlt hcontrolWork hactiveCoeff
+  have hnonzeroOdd : nonzero = (oddCarried, cleanCounterIncrementWork counterWidth) :=
+    fullRoundWorkKaliskiActiveNonzeroRoundStep_eq_carriedOddDispatch_of_lsb_true
+      tail counterWidth comparisonIndex roundIndex fullInput huLow hvLow
+  have hoddBranch : oddCarried =
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep
+        tail.succ counterWidth roundIndex Branch.vLe oddSelected :=
+    coeffWorkCompareSelectorSelectedOddThenCarriedBranchDispatchStep_eq_vLeDispatch_clean_not_lt
+      tail counterWidth comparisonIndex roundIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hinput.compare hfinal huOdd hvOdd hnlt
   have hconcreteCoeff : concrete.1 = oddCarried := by
-    calc
-      concrete.1 =
-          ((fullRoundWorkCounterCarryInBit tail counterWidth).flip nonzero).1 :=
-        congrArg Prod.fst hconcreteFlip
-      _ = nonzero.1 :=
-        fullRoundWorkCounterCarryInBit_flip_coeffState
-          tail counterWidth nonzero
-      _ = oddCarried := congrArg Prod.fst hnonzeroOdd
-  have hnonzeroCounter :
-      (fullRoundWorkCounterCarryInBit tail counterWidth).get nonzero =
-        false := by
-    rw [hnonzeroOdd]
-    change
-      (counterIncrementCarryInBit counterWidth).get
-        (cleanCounterIncrementWork counterWidth) = false
-    rfl
-  have hconcreteCounter :
-      (fullRoundWorkCounterCarryInBit tail counterWidth).get concrete =
-        true := by
-    rw [hconcreteFlip, EncodedBit.get_flip_self, hnonzeroCounter]
-    rfl
-  have hselectedActive :
-      (coeffAdderActiveBit tail.succ counterWidth).get oddSelected = true := by
-    dsimp [oddSelected]
-    rw [coeffWorkCompareSelectorSelectedOddDataPathStep_get_active
-      tail.succ counterWidth comparisonIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork]
-    exact hactiveCoeff
+    rw [hconcreteFlip, fullRoundWorkCounterCarryInBit_flip_coeffState, hnonzeroOdd]
+  have hselectedActive : (coeffAdderActiveBit tail.succ counterWidth).get oddSelected = true :=
+    (coeffWorkCompareSelectorSelectedOddDataPathStep_get_active
+      tail.succ counterWidth comparisonIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hcontrolWork).trans hactiveCoeff
   have hnltD : ¬ d.v.val < d.u.val := by
     simpa [d] using hnlt
   have hselectedCompare :
@@ -1583,136 +1280,18 @@ lemma routedStepBeforeCleanup_active_vLe_residueCertificate
       (cleanCoeffAdderWork tail.succ) hinput.scratchA hinput.compare hfinal
       hcontrolWork]
     simp [hnltD]
-  have hselectedScratchA :
-      (coeffAdderScratchABit tail.succ counterWidth).get oddSelected = false := by
-    dsimp [oddSelected]
-    exact coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchA_clean
-      tail.succ counterWidth comparisonIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork
-  have hselectedScratchB :
-      (coeffAdderScratchBBit tail.succ counterWidth).get oddSelected = false := by
-    dsimp [oddSelected]
-    rw [coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchB
-      tail.succ counterWidth comparisonIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork]
-    change d.scratchB = false
-    exact hinput.scratchB
+  have hselectedScratchA := coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchA_clean
+    tail.succ counterWidth comparisonIndex d (cleanCoeffAdderWork tail.succ)
+    hinput.scratchA hcontrolWork
+  have hselectedScratchB : (coeffAdderScratchBBit tail.succ counterWidth).get oddSelected = false :=
+    (coeffWorkCompareSelectorSelectedOddDataPathStep_get_scratchB
+      tail.succ counterWidth comparisonIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hcontrolWork).trans hinput.scratchB
   have hselectedHistory :
-      (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-          oddSelected = false := by
-    dsimp [oddSelected]
-    rw [coeffWorkCompareSelectorSelectedOddDataPathStep_get_historyBit
-      tail.succ counterWidth comparisonIndex roundIndex d
-      (cleanCoeffAdderWork tail.succ) hinput.scratchA hcontrolWork]
-    exact hinput.historyFresh
-  have hoddActive :
-      (coeffAdderActiveBit tail.succ counterWidth).get oddCarried = true := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_active]
-    exact hselectedActive
-  have hoddCompare :
-      (coeffAdderCompareBit tail.succ counterWidth).get oddCarried = false := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_compare]
-    exact hselectedCompare
-  have hoddScratchA :
-      (coeffAdderScratchABit tail.succ counterWidth).get oddCarried = false := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchA_clean
-        tail.succ counterWidth roundIndex Branch.vLe oddSelected
-        hselectedScratchA]
-    rw [hselectedActive]
-    rfl
-  have hoddScratchB :
-      (coeffAdderScratchBBit tail.succ counterWidth).get oddCarried = false := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchB_clean
-        tail.succ counterWidth roundIndex Branch.vLe oddSelected
-        hselectedScratchB]
-    rw [hselectedActive]
-    rfl
-  have hoddHistory :
-      (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-          oddCarried = false := by
-    rw [hoddBranch,
-      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_history_clean
-        tail.succ counterWidth roundIndex Branch.vLe oddSelected
-        hselectedScratchB]
-    rw [hselectedHistory, hselectedActive]
-    rfl
-  have hactiveOut : (activeBit tail counterWidth).get routed = true := by
-    calc
-      (activeBit tail counterWidth).get routed =
-          (activeBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (activeBit tail counterWidth).get y) hroute
-      _ = (coeffAdderActiveBit tail.succ counterWidth).get concrete.1 :=
-        activeBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderActiveBit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = true := hoddActive
-  have hcounterOut :
-      (counterCarryInBit tail counterWidth).get routed = true := by
-    calc
-      (counterCarryInBit tail counterWidth).get routed =
-          (counterCarryInBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (counterCarryInBit tail counterWidth).get y) hroute
-      _ = (fullRoundWorkCounterCarryInBit tail counterWidth).get concrete :=
-        counterCarryInBit_get_fullRoundWork
-          tail counterWidth concrete true false x.2
-      _ = true := hconcreteCounter
-  have hcompareOut : (compareBit tail counterWidth).get routed = false := by
-    calc
-      (compareBit tail counterWidth).get routed =
-          (compareBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (compareBit tail counterWidth).get y) hroute
-      _ = (coeffAdderCompareBit tail.succ counterWidth).get concrete.1 :=
-        compareBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderCompareBit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = false := hoddCompare
-  have hscratchAOut : (scratchABit tail counterWidth).get routed = false := by
-    calc
-      (scratchABit tail counterWidth).get routed =
-          (scratchABit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (scratchABit tail counterWidth).get y) hroute
-      _ = (coeffAdderScratchABit tail.succ counterWidth).get concrete.1 :=
-        scratchABit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderScratchABit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = false := hoddScratchA
-  have hscratchBOut : (scratchBBit tail counterWidth).get routed = false := by
-    calc
-      (scratchBBit tail counterWidth).get routed =
-          (scratchBBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (scratchBBit tail counterWidth).get y) hroute
-      _ = (coeffAdderScratchBBit tail.succ counterWidth).get concrete.1 :=
-        scratchBBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = (coeffAdderScratchBBit tail.succ counterWidth).get oddCarried := by
-        rw [hconcreteCoeff]
-      _ = false := hoddScratchB
-  have hhistoryOut :
-      (historyBit tail counterWidth roundIndex).get routed = false := by
-    calc
-      (historyBit tail counterWidth roundIndex).get routed =
-          (historyBit tail counterWidth roundIndex).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y =>
-          (historyBit tail counterWidth roundIndex).get y) hroute
-      _ =
-          (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-            concrete.1 :=
-        historyBit_get_fullRoundWork tail counterWidth roundIndex
-          concrete true false x.2
-      _ =
-          (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get
-            oddCarried := by
-        rw [hconcreteCoeff]
-      _ = false := hoddHistory
+      (coeffAdderHistoryBit tail.succ counterWidth roundIndex).get oddSelected = false :=
+    (coeffWorkCompareSelectorSelectedOddDataPathStep_get_historyBit
+      tail.succ counterWidth comparisonIndex roundIndex d (cleanCoeffAdderWork tail.succ)
+      hinput.scratchA hcontrolWork).trans hinput.historyFresh
   have hrOddCarried :
       oddCarried.1.1.rCoeff = wordDouble (tail.succ + 1) d.rCoeff := by
     simpa only [oddCarried, coeffInput] using
@@ -1721,23 +1300,32 @@ lemma routedStepBeforeCleanup_active_vLe_residueCertificate
         (cleanCoeffAdderWork tail.succ) hinput.scratchA hinput.compare hfinal
         huOdd hvOdd hnlt hcontrolWork hactiveCoeff
         (arith.vLe_msb hactive hvNonzero huOdd hvOdd hnlt))
-  have hrLowOut : (rCoeffLowBit tail counterWidth).get routed = false := by
-    calc
-      (rCoeffLowBit tail counterWidth).get routed =
-          (rCoeffLowBit tail counterWidth).get
-            (((concrete, true), false), x.2) :=
-        congrArg (fun y => (rCoeffLowBit tail counterWidth).get y) hroute
-      _ = concrete.1.1.1.rCoeff.val.testBit 0 :=
-        rCoeffLowBit_get_fullRoundWork tail counterWidth concrete true false x.2
-      _ = oddCarried.1.1.rCoeff.val.testBit 0 :=
-        congrArg (fun coeff => coeff.1.1.rCoeff.val.testBit 0) hconcreteCoeff
-      _ = (wordDouble (tail.succ + 1) d.rCoeff).val.testBit 0 :=
-        congrArg (fun word => word.val.testBit 0) hrOddCarried
-      _ = false := by
-        simp
-  exact branchResidueCertificate_vLe tail counterWidth roundIndex routed
-    hactiveOut hcounterOut hcompareOut hscratchAOut hscratchBOut hhistoryOut
-    hrLowOut
+  apply branchResidueCertificate_vLe tail counterWidth roundIndex routed
+  · rw [hroute, activeBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_active, hselectedActive]
+  · rw [hroute, counterCarryInBit_get_fullRoundWork, hconcreteFlip,
+      EncodedBit.get_flip_self, hnonzeroOdd]
+    rfl
+  · rw [hroute, compareBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_compare,
+      hselectedCompare]
+  · rw [hroute, scratchABit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchA_clean
+        tail.succ counterWidth roundIndex Branch.vLe oddSelected hselectedScratchA,
+      hselectedActive]
+    rfl
+  · rw [hroute, scratchBBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_scratchB_clean
+        tail.succ counterWidth roundIndex Branch.vLe oddSelected hselectedScratchB,
+      hselectedActive]
+    rfl
+  · rw [hroute, historyBit_get_fullRoundWork, hconcreteCoeff, hoddBranch,
+      coeffWorkActiveBranchCodeThenHistoryThenAuxShiftDispatchStep_get_history_clean
+        tail.succ counterWidth roundIndex Branch.vLe oddSelected hselectedScratchB,
+      hselectedHistory, hselectedActive]
+    rfl
+  · rw [hroute, rCoeffLowBit_get_fullRoundWork, hconcreteCoeff, hrOddCarried]
+    simp
 
 /-- Inactive padding reaches the complete reusable-work boundary before the
 four residue targets are inspected. -/
@@ -2076,7 +1664,7 @@ lemma routedStepBeforeCleanup_active_vEven_reusableWorkspaceClean
       counterCarryWork := rfl
       control := rfl }
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 700000 in
 -- Normalizing the shared odd-route cleanup expands the complete nested workspace.
 /-- Both active odd branches share one physical reusable-work proof.  The
 comparison decision affects source data and branch-code residue, but the
@@ -2233,7 +1821,7 @@ lemma routedStepBeforeCleanup_active_odd_reusableWorkspaceClean
       counterCarryWork := hconcreteCounterCarryWork
       control := rfl }
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 500000 in
 -- The counter proof expands both even dispatches and the carried odd route.
 private lemma routedStepBeforeCleanup_active_odd_counter
     (tail counterWidth : Nat)
@@ -2436,7 +2024,7 @@ private lemma routedPersistentBoundary_of_raw
       simp only [hround] at hu hv hr hs ha
       simp [RoundState.fromRegisters, hu, hv, hr, hs, ha]
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 500000 in
 -- The active getter unfolds the complete routed concrete round and cleanup suffix.
 private lemma routedStepBeforeCleanup_active_nonzero_get_active
     (tail counterWidth : Nat) (comparisonIndex : Fin tail.succ)
@@ -2466,7 +2054,7 @@ private lemma routedStepBeforeCleanup_active_nonzero_get_active
     (dataRegisters tail counterWidth x) hinput.scratchA hinput.compare hfinal
     hactive hvNonzero
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 600000 in
 -- Preserving an arbitrary history slot unfolds the routed round's nested products.
 private lemma routedStepBeforeCleanup_active_nonzero_get_historyBit_of_ne
     (tail counterWidth : Nat) (comparisonIndex : Fin tail.succ)
@@ -2501,7 +2089,6 @@ private lemma routedStepBeforeCleanup_active_nonzero_get_historyBit_of_ne
       (dataRegisters tail counterWidth x) hinput.compare hactive hvNonzero
       hinput.scratchA hne
 
-set_option maxHeartbeats 800000 in
 -- Packaging the raw branch readouts normalizes every persistent register projection.
 private lemma routedPersistentBoundary_active_nonzero_of_raw
     (tail counterWidth : Nat)
@@ -2807,7 +2394,7 @@ lemma routedStepBeforeCleanup_active_terminated_persistentBoundary
   exact routedPersistentBoundary_of_raw tail counterWidth roundIndex source x
     routed hu hv hr hs ha hc hh hpres
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 250000 in
 -- The u-even boundary combines all raw readouts with the full source-state extensionality.
 /-- The active nonterminating `uEven` route matches the raw source round and
 preserves all persistent state outside the selected history slot. -/
@@ -2966,7 +2553,6 @@ lemma routedStepBeforeCleanup_active_uEven_persistentBoundary
     comparisonIndex roundIndex workIndex source x hinput hsource hcounter
     hactive hvNonzero hfinal hu hv hr hs hh
 
-set_option maxHeartbeats 800000 in
 -- This wrapper normalizes the concrete branch readouts before applying the raw boundary.
 private lemma routedPersistentBoundary_active_nonzero_of_concrete
     (tail counterWidth : Nat) (comparisonIndex : Fin tail.succ)
@@ -3100,7 +2686,6 @@ private lemma routedPersistentBoundary_active_nonzero_of_concrete
     comparisonIndex roundIndex workIndex source x hinput hsource hcounter
     hactive hvNonzero hfinal hu hv hr hs hh
 
-set_option maxHeartbeats 800000 in
 -- The v-even boundary combines the complete concrete route and source-state readout.
 /-- The active nonterminating `vEven` route matches the raw source round and
 preserves all persistent state outside the selected history slot. -/
@@ -3177,7 +2762,6 @@ lemma routedStepBeforeCleanup_active_vEven_persistentBoundary
         hinput.scratchB hinput.compare hactiveBit hinput.historyFresh huOdd
         hvEven hvNonzero)
 
-set_option maxHeartbeats 800000 in
 -- The u-greater boundary combines the carried odd route and all persistent readouts.
 /-- The active odd `uGreater` route matches the raw source round and preserves
 all persistent state outside the selected history slot. -/
@@ -3259,7 +2843,6 @@ lemma routedStepBeforeCleanup_active_uGreater_persistentBoundary
         hinput.scratchB hinput.compare hfinal hactiveBit hinput.historyFresh
         huOdd hvOdd hlt)
 
-set_option maxHeartbeats 800000 in
 -- The v-less-or-equal boundary combines the carried odd route and persistent readouts.
 /-- The active odd `vLe` route matches the raw source round and preserves all
 persistent state outside the selected history slot. -/

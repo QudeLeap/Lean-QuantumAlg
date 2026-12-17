@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Capacity.Program
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Proposal.Selection
 
 /-!
 # Exact masked proposal on the real chronological sampler prefix

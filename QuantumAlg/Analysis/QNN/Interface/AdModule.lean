@@ -10,10 +10,8 @@ import QuantumAlg.Init
 public import QuantumAlg.Analysis.QNN.Core.VarianceFormula
 import all QuantumAlg.Analysis.QNN.Core.VarianceFormula
 import Mathlib.Algebra.Lie.TensorProduct
-import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # The adjoint action of the dynamical Lie algebra on operator space

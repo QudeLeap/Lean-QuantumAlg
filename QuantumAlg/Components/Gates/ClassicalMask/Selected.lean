@@ -10,11 +10,8 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Semantics
 public import QuantumAlg.Core.Execution.Context.Embedding
 import all QuantumAlg.Components.Gates.ClassicalMask.Semantics
 import all QuantumAlg.Core.Base.Tensor.Reference
-import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.State.Coordinates
 
 /-!
 # Exact selected operators and complete records of parallel mask trees

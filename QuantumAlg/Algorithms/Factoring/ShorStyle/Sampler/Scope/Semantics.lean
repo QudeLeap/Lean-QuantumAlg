@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Exact execution through the sampler's eleven real workspace scopes

@@ -45,7 +45,7 @@ lemma toffoliExpansion_phaseWord_matrix (oracles : OracleModel) (angle : ℝ)
     generalize bits row 2 = c
     fin_cases a <;> fin_cases b <;> fin_cases c <;>
       simp [weight, ← Complex.exp_add]
-    all_goals congr 1; ring_nf
+    congr 1; ring_nf
 
 end
 end QuantumAlg.Gate.Toffoli

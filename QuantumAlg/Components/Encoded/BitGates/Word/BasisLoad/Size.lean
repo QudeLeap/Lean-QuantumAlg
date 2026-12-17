@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.Word.BasisLoad
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
 
 /-! # Static size of the actual literal fixed-word loader -/

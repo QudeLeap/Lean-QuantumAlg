@@ -12,7 +12,6 @@ import all QuantumAlg.Core.Execution.Prepared.Unitary
 import all QuantumAlg.Core.Execution.Prepared.BasisSupport
 import all QuantumAlg.Components.Encoded.Circuit.Placement
 import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Trace.Boundary
 import all QuantumAlg.Util.FinPow.BinaryBasis.Zero
 

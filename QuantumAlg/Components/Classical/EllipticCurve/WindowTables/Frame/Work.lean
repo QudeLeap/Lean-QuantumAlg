@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame
-import Mathlib.Data.List.FinRange
 
 /-!
 # The four original persistent scalar words

@@ -11,13 +11,9 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Selector.Form
 public import QuantumAlg.Components.Gates.SingleQubit.Embedding
 public import QuantumAlg.Core.Execution.Context.Embedding.References
 import all QuantumAlg.Components.Gates.ClassicalMask.Selected
-import all QuantumAlg.Components.Gates.ClassicalMask.Selector
 import all QuantumAlg.Components.Gates.ClassicalMask.Selector.Form
 import all QuantumAlg.Components.Gates.SingleQubit.Embedding
 import all QuantumAlg.Core.Execution.Context.Embedding.References
-import all QuantumAlg.Core.Base.Tensor.Reference
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Control.Operator
 
 /-!
 # Physical operators of selected leaves and their existing tree lifts

@@ -13,9 +13,7 @@ public import QuantumAlg.Components.Gates.Construction
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
 import all QuantumAlg.Algorithms.Teleportation.Geometry
 import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.Operator
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.QubitReadouts
 import all QuantumAlg.Core.Execution.Output
 
 /-!

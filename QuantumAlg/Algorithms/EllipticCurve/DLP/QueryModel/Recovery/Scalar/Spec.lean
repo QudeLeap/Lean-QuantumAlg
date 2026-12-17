@@ -12,8 +12,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Protocol
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Schedule
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Solves
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Protocol
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 public import QuantumAlg.Core.Base.Accounting.ClassicalWeight
 public import QuantumAlg.Core.Base.Accounting.Weighted
 

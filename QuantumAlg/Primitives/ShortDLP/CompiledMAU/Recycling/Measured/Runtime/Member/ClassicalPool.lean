@@ -10,8 +10,6 @@ import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.StageResources
 import all
   QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.ClassicalPool
-import all QuantumAlg.Components.Classical.Modular.Reduce.Native.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Reduction.Capacity.Resources
 
 /-! # Paid classical coordinates of both real streams and their inverse preparation -/
 

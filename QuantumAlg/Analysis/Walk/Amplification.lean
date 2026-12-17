@@ -55,8 +55,8 @@ lemma markedProjectorOp_applyVec_edgeBasis_single (x y : Fin (2 ^ n)) :
     = if x = y then (edgeBasis P y : HilbertVector (Qubits (n + n))) else 0 := by
   rw [edgeBasis_coe, HilbertOperator.tensor_applyVec_tensor]
   have h_proj : HilbertOperator.applyVec (OrthogonalProjector.basisOp x) ((NormalizedVector.ket
-  y).1)
-      = if x = y then (NormalizedVector.ket y).1 else 0 := by
+  y).vec)
+      = if x = y then (NormalizedVector.ket y).vec else 0 := by
     by_cases hxy : x = y
     · subst hxy
       ext i; dsimp [OrthogonalProjector.basisOp]; simp [NormalizedVector.ket_apply, Finset.mem_univ]

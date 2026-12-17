@@ -8,12 +8,9 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Resources
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Program.Space
-import all QuantumAlg.Components.Classical.Model.BitWord.Random.Space
 import all QuantumAlg.Components.Classical.FirstAccepted.Direct.Optional.Resources
 import all QuantumAlg.Core.Execution.Measurement.Cells.Bounds
 import all QuantumAlg.Core.Execution.Trace.Preparation
-import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Accounting
 
 /-!
@@ -31,7 +28,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines
 open EkeraHastadStyle.Canonical

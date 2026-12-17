@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Effect
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.Effect.Store
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Measurement.Effect
 
 /-! # Support of a stored result after a certified circuit execution -/
 

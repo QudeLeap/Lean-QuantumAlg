@@ -7,10 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Initialization
-import all QuantumAlg.Components.Classical.Modular.NativePower.Bit.Execution
 import all QuantumAlg.Components.Classical.Modular.NativePower.PowerSemantics
 import all QuantumAlg.Components.Classical.Modular.NativePower.Preservation
-import all QuantumAlg.Core.Execution.Classical.Workspace
 
 /-!
 # Full execution of modular power from a runtime modulus

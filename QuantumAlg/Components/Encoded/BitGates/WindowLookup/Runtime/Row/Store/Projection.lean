@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Parity.Row.Values
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Parity.Semantics
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Store
-import all QuantumAlg.Core.Execution.Store
 
 /-! # Store projection of the chronological row record -/
 

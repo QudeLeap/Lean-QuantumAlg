@@ -10,9 +10,6 @@ import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.Children
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Loader
 import all QuantumAlg.Algorithms.EllipticCurve.FixedPrime.Quantum.Accounting
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Preparation.Resources.Classical
-import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Program
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Resources
 
 /-! # Native gates, measurements and time of the real first initialization -/
 

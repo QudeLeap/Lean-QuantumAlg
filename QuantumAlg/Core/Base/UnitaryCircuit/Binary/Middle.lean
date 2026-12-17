@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Relabeling
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Native execution around an existing canonical middle field

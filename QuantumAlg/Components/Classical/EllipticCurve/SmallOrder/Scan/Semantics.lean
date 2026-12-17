@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Result
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
 
 /-!
 # Actual bounded search through allocation and release

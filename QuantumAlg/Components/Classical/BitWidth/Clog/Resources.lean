@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.BitWidth.Clog.Circuit
 import all QuantumAlg.Components.Classical.ConstantWord.Trace
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Native event and duration accounting for runtime ceiling logarithms

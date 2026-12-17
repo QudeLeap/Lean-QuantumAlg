@@ -7,7 +7,7 @@ Authors: QudeLeap Team
 module
 
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Model
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Native
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation.Native
 public import QuantumAlg.Primitives.QFT.Native.Inverse
 public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Base.Oracle.Placement.Construction

@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Recovery.Floor.Counts
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation.Bounds
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Resources
 
 /-! # The original floor arithmetic pays for the actual stored-order resize and native steps -/
 

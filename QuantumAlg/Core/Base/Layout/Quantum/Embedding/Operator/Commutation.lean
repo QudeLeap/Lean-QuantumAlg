@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Core.Base.Layout.Quantum.Append.Embedding.Entries
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Append
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Composition
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-! # Unitaries on disjoint physical selections commute in the full layout -/
 

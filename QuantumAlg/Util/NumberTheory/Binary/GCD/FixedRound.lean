@@ -9,7 +9,8 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Util.Nat.Binary.Arithmetic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Fixed-round binary-GCD semantics
@@ -84,7 +85,6 @@ def fromCircuitSignals (uOdd vOdd compare : Bool) : Branch :=
       if compare then uGreater else vLe
     else vEven
   else uEven
-
 
 @[simp] lemma fromCircuitSignals_uEven (vOdd compare : Bool) :
     fromCircuitSignals false vOdd compare = uEven := by
@@ -167,8 +167,6 @@ structure RoundState where
   active : Bool
 deriving DecidableEq, Repr
 
-attribute [nolint unusedArguments] instReprRoundState.repr
-
 namespace RoundState
 
 /-- Initial RNSL17 integer loop state for modulus `p` and input representative
@@ -181,7 +179,6 @@ def initial (p x : Nat) : RoundState where
   kaliskiSteps := 0
   paddingSteps := 0
   active := true
-
 
 /-- Total number of fixed rounds consumed so far. -/
 def totalRounds (st : RoundState) : Nat :=
@@ -217,7 +214,6 @@ lemma selectBranch_eq_fromCircuitSignals (st : RoundState) :
     · by_cases hlt : st.v < st.u
       · simp [selectBranch, Branch.fromCircuitSignals, hu, hv, hlt]
       · simp [selectBranch, Branch.fromCircuitSignals, hu, hv, hlt]
-
 
 /-- If `u` is even, the active Kaliski selector chooses `uEven`. -/
 lemma selectBranch_uEven_of_even (st : RoundState)
@@ -309,8 +305,6 @@ def scaledInputCongruence (p x : Nat) (st : RoundState) : Prop :=
 lemma initial_scaledInputCongruence (p x : Nat) :
     scaledInputCongruence p x (initial p x) := by
   simp [scaledInputCongruence, scaledUCongruence, scaledVCongruence, initial]
-
-
 
 /-- The `uEven` source branch preserves the coefficient invariant value when
 the halving side condition is supplied explicitly. -/
@@ -1280,7 +1274,6 @@ lemma fixedRoundState_paddingSteps_lt_two_mul
 lemma fixedRoundHistory_length (n p x : Nat) :
     (fixedRoundHistory n p x).length = 2 * n := by
   simp [fixedRoundHistory]
-
 
 /-- Source branch-history bit selected by a fixed-round schedule index. -/
 def fixedRoundHistoryAt (n p x : Nat)

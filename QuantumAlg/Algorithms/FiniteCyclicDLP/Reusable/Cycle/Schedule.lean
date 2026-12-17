@@ -9,7 +9,6 @@ module
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Solves
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Cycle.Protocol
 import all QuantumAlg.Core.Algorithm.Identity
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
 # Chronological subranges of the same sequential sample rounds

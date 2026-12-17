@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Selection.Correctness
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Selection.Specification
 import all QuantumAlg.Components.Encoded.BitGates.Controlled.Sandwich
 
 /-!

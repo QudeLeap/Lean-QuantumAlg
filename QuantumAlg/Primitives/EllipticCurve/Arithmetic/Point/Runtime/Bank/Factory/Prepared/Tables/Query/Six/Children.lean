@@ -10,11 +10,9 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Chain.Program
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Division.Ports
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Matrix
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Query.Instrument
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Seed.Scope
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Square.Native
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Reflection.Window
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Runtime.Multiplication.Normal.Program
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Word.Scope
 
 /-! # Runtime six-query operations under the original feedback allocator -/
 

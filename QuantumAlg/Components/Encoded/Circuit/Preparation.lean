@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Components.BinaryLabelEncoding
 import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Preparation.Coordinates
-import all QuantumAlg.Core.Execution.Preparation.Borrowed.Positions
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 
 /-!

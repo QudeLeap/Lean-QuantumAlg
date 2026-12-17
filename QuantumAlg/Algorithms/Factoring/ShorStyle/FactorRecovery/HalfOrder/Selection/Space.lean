@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.Selection
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.HalfOrder.GCD.Space
 import all QuantumAlg.Components.Classical.NumberTheory.FactorRange.Resources
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!
 # Complete live space of actual left-priority half-power recovery

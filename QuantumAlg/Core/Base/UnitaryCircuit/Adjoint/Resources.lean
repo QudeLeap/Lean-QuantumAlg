@@ -8,9 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Sequence
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 
 /-!
 # Resource equations for actual generated adjoint circuits

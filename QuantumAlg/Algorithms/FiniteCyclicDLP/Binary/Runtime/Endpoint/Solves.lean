@@ -8,12 +8,9 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Fields
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Events
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Space
 import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Endpoint.Specification
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Contract.Space
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Endpoint.Literal
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Scope.Facts
 import all QuantumAlg.Core.Algorithm.Solves
 
 /-! # Relational correctness and independent resource bounds of the borrowed-input run -/

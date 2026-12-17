@@ -8,13 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Primitive
-import all QuantumAlg.Components.Gates.ControlledPhase.Physical
-import all QuantumAlg.Components.Gates.ControlledPhase.QubitRegister
-import all QuantumAlg.Components.Gates.Swap.Physical
-import all QuantumAlg.Components.Gates.Swap.QubitRegister
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement
 import Mathlib.Data.Nat.Choose.Basic
 
 /-!

@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Original.Execution
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Original.Readout
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Reference
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Primitives.ZReset.Frame
 
 /-! # Exact Born probability of one actual paid round in every retained reference fiber -/
 

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.VerifiedWeight
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Factory.Prepared.Continuation
-import all QuantumAlg.Core.Execution.Classical.Retained.Execution
-import all QuantumAlg.Core.Execution.Classical.Retained.Read
 
 /-! # The paid verifier uses fresh retained outputs and the unchanged measured references -/
 

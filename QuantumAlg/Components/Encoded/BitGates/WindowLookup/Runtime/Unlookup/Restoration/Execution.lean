@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Unlookup.Phase.Execution
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.OneHot.Restoration
 
 /-!
 # Complete actual runtime preparation/feedback/inverse execution

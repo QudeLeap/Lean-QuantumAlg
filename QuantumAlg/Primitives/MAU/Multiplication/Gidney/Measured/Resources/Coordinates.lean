@@ -7,10 +7,7 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Accumulate.Program
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Swap.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Resources.Coordinates
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Word
 
 /-!
 # Closed CNOT and paid one-qubit bounds of the actual measured multiplier

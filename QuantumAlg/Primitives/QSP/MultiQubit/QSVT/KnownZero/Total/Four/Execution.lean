@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Wrapper
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Constant
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Relative
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Unmatched.Resources
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Resources
 
 /-!
 # Complete native execution of four supplied QSVT phase lists

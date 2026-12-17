@@ -51,7 +51,7 @@ lemma operandContext_auxiliary (base : RuntimeCtx .quantum) (N : Nat) :
 
 section BatchFrame
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The complete classical frame charges the four operand cells only once for all batches. -/
 def runtimeFrameSpace (N count : Nat) : SpacePool .quantum :=

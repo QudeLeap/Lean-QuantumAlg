@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Context.Relabeling.State
 import all QuantumAlg.Core.Execution.Context.Relabeling.Unitary
 import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-!
 # Complete unitary execution under injective placement

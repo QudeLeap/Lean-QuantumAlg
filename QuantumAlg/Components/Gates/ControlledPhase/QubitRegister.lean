@@ -8,13 +8,10 @@ module
 
 public import QuantumAlg.Components.Gates.ControlledPhase.Physical
 import all QuantumAlg.Components.Gates.ControlledPhase.Physical
-import all QuantumAlg.Components.Gates.ControlledPhase.Construction
 public import QuantumAlg.Components.Gates.ControlledPhase.Coordinates
 import all QuantumAlg.Components.Gates.ControlledPhase.Coordinates
 public import QuantumAlg.Core.Base.UnitaryCircuit.Placement.Diagonal
 import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Diagonal
-import all QuantumAlg.Core.Base.UnitaryCircuit.Placement.Entries
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Native controlled phase with the original qubit-register target

@@ -10,11 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.JordanWigner.Ladders
 public import QuantumAlg.Components.Pauli.JordanWigner.Commutation
 import all QuantumAlg.Components.Pauli.JordanWigner.Ladders
-import all QuantumAlg.Components.Pauli.JordanWigner.Majoranas
-import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.String
-import all QuantumAlg.Core.Base.Hamiltonian
-import Mathlib.Tactic
 
 /-!
 # Complete fermionic hopping bonds

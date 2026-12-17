@@ -26,7 +26,6 @@ namespace QuantumAlg
 
 The constructor selects only basis values; normalization follows from the
 mathematical ket. This descriptor does not grant a preparation instruction. -/
-@[nolint structureInType]
 structure KnownPreparation (qubitCount : Nat) where
   private mk ::
   private basisValue : Fin (2 ^ qubitCount)
@@ -60,7 +59,6 @@ noncomputable def normalized {qubitCount : Nat} :
       NormalizedVector.ket (R := Qubits qubitCount)
         ⟨0, Nat.two_pow_pos qubitCount⟩ :=
   rfl
-
 
 end KnownPreparation
 

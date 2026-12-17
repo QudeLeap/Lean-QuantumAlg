@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Instrument.WorkspacePrefix
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Measured.Runtime.Power.Record
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Record
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Stage.Tail
 
 /-! # The actual stage beside a live classical workspace prefix
 

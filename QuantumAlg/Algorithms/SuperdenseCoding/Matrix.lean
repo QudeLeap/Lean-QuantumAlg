@@ -10,18 +10,9 @@ public import QuantumAlg.Algorithms.SuperdenseCoding.Word
 public import QuantumAlg.Primitives.BellPair.Construction
 public import QuantumAlg.Core.Base.Gate.Unitary.Reindex
 import all QuantumAlg.Algorithms.SuperdenseCoding.Word
-import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
 import all QuantumAlg.Algorithms.SuperdenseCoding.Mathematics
-import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Gate.Placement.Canonical
 import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
-import all QuantumAlg.Components.Kets
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 
 /-!
 # Source-defined full superdense-coding transformation

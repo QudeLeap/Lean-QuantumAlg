@@ -47,7 +47,7 @@ lemma hrsOneDirty_realizes (width : Nat) (constant : Fin (2 ^ width)) :
     UnitaryCircuit.Realizes (oneDirtyEncoding width) (oneDirtyProgram width constant) environment
       (oneDirtyOutput constant) := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       by_cases hbase : width ≤ 1
       · rw [oneDirtyProgram, dite_eq_left hbase]
         exact hrsOneDirtyBase_realizes width hbase constant

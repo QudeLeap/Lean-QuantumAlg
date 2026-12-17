@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Kets
-import all QuantumAlg.Core.Base.State.Normalized
 
 /-!
 # One-qubit vector decomposition in the computational basis

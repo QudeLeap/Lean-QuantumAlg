@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Util.Polynomial.Complement.Interval.Problem
-import all QuantumAlg.Util.Complex
 
 /-!
 # Interval complement root classes
@@ -69,7 +68,6 @@ lemma complex_ofReal_interior_multiplicity_even {A : ℝ[X]}
 
 /-- Multiplicity of a real root after complexifying the source polynomial.
 The receiver is retained so later source-root facts can use dot notation. -/
-@[nolint unusedArguments]
 noncomputable def complexRealRootMultiplicity {A : ℝ[X]} (_facts : SourceRootClassFacts A)
     (s : ℝ) : ℕ :=
   (realPolynomialToComplex A).rootMultiplicity (s : ℂ)
@@ -85,7 +83,6 @@ lemma complexRealRootMultiplicity_neg {A : ℝ[X]} (facts : SourceRootClassFacts
 
 /-- Number of paired zero-root factors in the complexified source product.
 The receiver is retained so later source-root facts can use dot notation. -/
-@[nolint unusedArguments]
 noncomputable def zeroRootPairCount {A : ℝ[X]} (_facts : SourceRootClassFacts A) : ℕ :=
   (realPolynomialToComplex A).rootMultiplicity (0 : ℂ) / 2
 
@@ -97,7 +94,6 @@ lemma two_mul_zeroRootPairCount {A : ℝ[X]} (facts : SourceRootClassFacts A) :
 
 /-- Number of paired real-root factors for a real root inside `(-1,1)`.
 The receiver is retained so later source-root facts can use dot notation. -/
-@[nolint unusedArguments]
 noncomputable def interiorRealRootPairCount {A : ℝ[X]} (_facts : SourceRootClassFacts A)
     (s : ℝ) : ℕ :=
   (realPolynomialToComplex A).rootMultiplicity (s : ℂ) / 2

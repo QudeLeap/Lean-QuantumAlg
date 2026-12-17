@@ -8,19 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.SuperdenseCoding.Correctness
 import all QuantumAlg.Algorithms.SuperdenseCoding.Correctness
-import all QuantumAlg.Algorithms.SuperdenseCoding.Admission
-import all QuantumAlg.Algorithms.SuperdenseCoding.Specification
-import all QuantumAlg.Algorithms.SuperdenseCoding.Geometry
-import all QuantumAlg.Algorithms.SuperdenseCoding.Construction
-import all QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Core.Execution.Circuit.Restoration
-import all QuantumAlg.Core.Execution.Borrowed.State
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.Probability
-import all QuantumAlg.Core.Execution.MarginalLaws
-import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Algorithm.Problem
 
 /-!

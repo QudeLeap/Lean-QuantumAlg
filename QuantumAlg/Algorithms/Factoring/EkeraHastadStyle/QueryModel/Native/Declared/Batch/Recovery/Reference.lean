@@ -10,7 +10,6 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Recovery
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Source.Recovery
-import all QuantumAlg.Core.Execution.Classical.Support
 
 /-!
 # Complete actual recovery of a declared EH batch
@@ -104,7 +103,7 @@ lemma into_factor_read
     (sampled_parameter base noQuantum N input state normalized sourceLaw entry positive)).trans
       (packed_read base noQuantum N entry.1).symm
 
-set_option maxRecDepth 2048
+set_option maxRecDepth 768
 
 /-- Complete paid recovery preserves a protected caller read jointly with the
 factor it writes, including its correlation with an external reference. -/

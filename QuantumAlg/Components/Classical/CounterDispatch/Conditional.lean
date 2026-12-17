@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Frame
-import all QuantumAlg.Core.Execution.Control
-import all QuantumAlg.Core.Execution.Circuit.Reference.Spectator
 
 /-!
 # A genuinely selected arbitrary quantum child on one complete supported bit fiber

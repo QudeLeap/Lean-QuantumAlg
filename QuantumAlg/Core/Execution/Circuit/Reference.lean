@@ -10,16 +10,9 @@ import all QuantumAlg.Core.Execution.Quantum.Query.Word.Execution
 import all QuantumAlg.Core.Execution.Quantum.Gate.Operands.Execution
 import all QuantumAlg.Core.Execution.Context.Layout.View.Laws
 
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Execution.Reference.Unitary
-import all QuantumAlg.Core.Execution.Preparation.Laws
 import all QuantumAlg.Core.Execution.Classical.Iteration
 import all QuantumAlg.Core.Execution.Classical.Workspace
 import all QuantumAlg.Core.Execution.Composition.Reference
-import all QuantumAlg.Core.Execution.Composition.Parallel
-import all QuantumAlg.Core.Execution.Composition.Embedding
-import all QuantumAlg.Core.Execution.Interpret.Preserving
-import all QuantumAlg.Core.Execution.Control
 
 /-!
 # Reference basis naturality of actual circuit execution

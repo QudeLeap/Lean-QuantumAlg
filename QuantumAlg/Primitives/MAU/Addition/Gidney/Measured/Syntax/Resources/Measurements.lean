@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Word
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Coordinates
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Availability
 
 /-!

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Selected
 import all QuantumAlg.Components.Classical.CounterDispatch.Scope.Store
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
 
 /-!
 # Complete Store support at the actual selected child boundary

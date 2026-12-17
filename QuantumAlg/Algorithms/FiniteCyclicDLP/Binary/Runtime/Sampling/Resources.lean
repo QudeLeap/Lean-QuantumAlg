@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
 import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Core.Execution.Time
 
 /-! # Literal static allowance of the paid round selector and both stored arms -/
 

@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Control.Preparation
-import all QuantumAlg.Util.FinPow
 
 /-!
 # Exact source-register coordinates of the prepared runtime frame

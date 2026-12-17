@@ -12,11 +12,9 @@ public import QuantumAlg.Algorithms.AmplitudeEstimation.Context
 public import QuantumAlg.Algorithms.AmplitudeEstimation.Storage
 public import QuantumAlg.Core.Measure.Distribution
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Construction
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import all QuantumAlg.Core.Base.Accounting.Space
 import all QuantumAlg.Components.Oracle.AmplitudeAmplification
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Resources
-import all QuantumAlg.Components.Oracle.ZeroReflection.Phase.Resources
 
 /-!
 # Independent native amplitude-estimation specification

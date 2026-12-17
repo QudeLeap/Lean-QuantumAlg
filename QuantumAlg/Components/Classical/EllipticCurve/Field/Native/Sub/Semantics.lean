@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub.Word
 import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Correctness
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Actual complete-store semantics of raw field subtraction

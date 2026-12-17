@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Seed.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Seed.Input
 import all QuantumAlg.Components.Gates.ClassicalMask.Paid
-import all QuantumAlg.Components.Gates.ClassicalMask.Bank.Word
 
 /-! # One paid seed or unseed call on the original owned Window entry -/
 

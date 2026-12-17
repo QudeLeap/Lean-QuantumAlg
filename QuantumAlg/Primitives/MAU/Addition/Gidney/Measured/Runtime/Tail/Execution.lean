@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Tail.Program
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Carry.Resources
-import all QuantumAlg.Core.Execution.Classical.Composition.Unitary
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Full actual phase/carry tail execution and chronological read records

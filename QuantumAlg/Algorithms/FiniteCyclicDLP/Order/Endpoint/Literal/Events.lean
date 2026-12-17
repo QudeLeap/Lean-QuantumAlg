@@ -10,8 +10,6 @@ public import QuantumAlg.Util.FiniteCyclicDLP
 import Mathlib.Data.List.Count
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.EventSyntax
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Space
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Time
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Resources
 
 /-! # Native event coordinates of the original all-order solver -/
 

@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Input
 import all QuantumAlg.Components.Classical.EllipticCurve.SmallOrder.Scan.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.Input.Validity
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
-import all QuantumAlg.Core.Execution.Classical.Workspace.Transport.Write
 
 /-!
 # Actual bounded-search results from valid supplied inputs

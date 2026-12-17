@@ -11,7 +11,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient
 import all QuantumAlg.Components.Classical.Modular.NativePower.Placement
-import all QuantumAlg.Core.Execution.Classical.Composition.Range
 
 /-!
 # Actual row programs for five-array table construction

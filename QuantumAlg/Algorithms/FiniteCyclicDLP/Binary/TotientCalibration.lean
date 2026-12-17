@@ -7,8 +7,11 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Util.NumberTheory.EulerTotientBounds
-import Mathlib.Data.Nat.Totient
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 /-!
 # A finite small-prime calibration for the source Fourier event

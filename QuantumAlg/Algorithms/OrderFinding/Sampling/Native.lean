@@ -6,12 +6,12 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.OrderFinding.Native
+public import QuantumAlg.Primitives.OrderFinding.Native
 public import QuantumAlg.Components.Classical.Model.BitWord
 public import QuantumAlg.Core.Execution.Circuit
 public import QuantumAlg.Core.Algorithm.AlgorithmRun
 public import QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Algorithms.OrderFinding.Native
+import all QuantumAlg.Primitives.OrderFinding.Native
 import all QuantumAlg.Components.Classical.Model.BitWord.Placement
 import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Output
@@ -19,10 +19,7 @@ import all QuantumAlg.Core.Execution.Measurement.Cells
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
 import all QuantumAlg.Core.Algorithm.ClassicalOp.Finite.Bits
 
 /-!

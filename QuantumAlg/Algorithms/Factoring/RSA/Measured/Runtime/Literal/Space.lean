@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Borrowed.Run
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Space
 import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Space.Axes
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Space.Round
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.Space.Scratch
 
 /-! # Literal independent resident and auxiliary axes of the actual borrowed RSA run -/
 
@@ -46,7 +44,7 @@ private lemma scratch_projection (N : Nat) :
   exact congrArg (fun round => scalarScratch (modulusBits N) (arithmeticBits N)
     round (literalRecoveryScratchBits N)) (roundScratch_classicalBits _)
 
-variable [Configuration]
+variable {batchExtra : Nat} [Configuration batchExtra]
 
 private def literalLiveBits (N count : Nat) : Nat :=
   count * (19 * modulusBits N + membersPerBatch * measurementBits N + 2) + modulusBits N + 1 +
@@ -106,7 +104,7 @@ private lemma added_quantum_projection (N count : Nat) (dimension : ℕ+) :
       simp only [runtimeSpaceLimit, Pi.add_apply, runtimeScratch_quantum, Nat.add_zero,
         live_quantum_projection, literalQubits, ite_eq_right (Nat.succ_ne_zero later)]
 
-omit [Configuration] in
+omit [Configuration batchExtra] in
 private lemma literal_quantum_axis (bits qubits : Nat) (dimension : ℕ+) :
     SpacePool.ofCounts [(.classicalBits, bits), (.quantumSystems 2, qubits)]
       (.quantumSystems dimension) = if (2 : ℕ+) = dimension then qubits else 0 := by
@@ -119,7 +117,7 @@ private lemma literal_quantum_axis (bits qubits : Nat) (dimension : ℕ+) :
       exact dimensionTwo (SpaceAxis.quantumSystems.inj same)
     simp [SpacePool.ofCounts, dimensionTwo, distinct]
 
-omit [Configuration] in
+omit [Configuration batchExtra] in
 private lemma space_eq_of_axes (pool : SpacePool .quantum) (bits qubits : Nat)
     (classical : pool .classicalBits = bits)
     (quantum : ∀ dimension, pool (.quantumSystems dimension) =

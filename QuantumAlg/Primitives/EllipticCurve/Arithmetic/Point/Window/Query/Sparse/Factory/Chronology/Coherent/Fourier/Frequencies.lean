@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Fourier.OutcomeBits
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.QueryShape
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Widths
-import all QuantumAlg.Util.FinPow.BitReverse
 
 /-! # The real two-stream outcome blocks enumerate the original frequency pairs exactly once -/
 

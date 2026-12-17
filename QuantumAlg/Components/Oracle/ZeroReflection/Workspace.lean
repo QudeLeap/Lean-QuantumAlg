@@ -9,20 +9,9 @@ module
 import all QuantumAlg.Components.Oracle.ZeroReflection.Small.Program
 import all QuantumAlg.Components.Oracle.ZeroReflection.OneDirty.Program
 import all QuantumAlg.Components.Oracle.ZeroReflection.Resources
-import all QuantumAlg.Components.Oracle.ZeroReflection
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.Encoded.BitGates.Word.Complement
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.ZeroReflection
-import all QuantumAlg.Components.Encoded.BitGates.Word.OneDirty.Resources
 /-!
 # The minimal work suffix for a repeated elementary zero reflection
 
@@ -54,8 +43,8 @@ lemma helperWidth_large (n k : Nat) (nonzero : k ≠ 0) (large : ¬n ≤ 3) :
   simp [helperWidth, nonzero, large]
 
 private abbrev physical (width : Nat) : QubitLayout width where
-  physical_idx := Fin.val
-  physical_idx_injective := Fin.val_injective
+  physicalIdx := Fin.val
+  physicalIdxInjective := Fin.val_injective
 
 private def castCircuit (oracles : OracleModel) {left right : Nat} (same : left = right)
     (body : UnitaryCircuit AlgorithmGate.model oracles (physical left).toQuantum) :

@@ -8,14 +8,7 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source.Matrix
 import all QuantumAlg.Primitives.QFT.Source.Matrix
-import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Primitive
 import all QuantumAlg.Primitives.QFT.Mathematics.BitReverse
-import all QuantumAlg.Components.Gates.Swap.Label
-import all QuantumAlg.Components.Gates.Swap.Operator
-import all QuantumAlg.Util.FinPow.BitReverse
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Components.Kets
 
 /-!
 # The complete native bit-reversal operator

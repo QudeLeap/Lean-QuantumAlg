@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Arithmetic.Instrument
-import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
 
 /-!
 # Full rectangular matrix action of each actual measured arithmetic record

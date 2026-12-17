@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # The actual paid candidate verifier's complete returned factor word

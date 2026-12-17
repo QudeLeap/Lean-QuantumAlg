@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Native.StateLayout
 import all QuantumAlg.Components.Classical.NumberTheory.XGCD.Coefficient.Semantics
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Transport
 
 /-!
 # One actual extended-Euclidean active step

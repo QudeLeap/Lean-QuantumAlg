@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.StoreMachine.Recovery.Lattice.NearestPlane.Program.Resources
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Complete static size of the actual three-phase nearest-plane circuit -/
 

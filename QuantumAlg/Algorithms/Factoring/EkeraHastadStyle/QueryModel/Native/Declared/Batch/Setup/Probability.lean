@@ -12,9 +12,7 @@ import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Probability
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Batch.Caller
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Batch.Slots.Reference
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Initial
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Reference
 import all QuantumAlg.Core.Execution.Measurement.Cells.Observation
 import all QuantumAlg.Core.Execution.Preparation.Observation
 

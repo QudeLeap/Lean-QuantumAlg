@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Borrowed
-import all QuantumAlg.Core.Execution.Trace.Bounds
 
 /-! # Actual lexical space of power with a borrowed divisor -/
 

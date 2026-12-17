@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Coordinates.Bases.Indexed.Values
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Package
 
 /-!
 # Actual persistent storage of one paired-base window schedule

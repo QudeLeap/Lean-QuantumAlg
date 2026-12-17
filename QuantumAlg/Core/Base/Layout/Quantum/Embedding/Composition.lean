@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Composition and multiplication of physical subsystem embeddings

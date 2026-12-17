@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.FactorRecovery.Scope.BodyExecution
-import all QuantumAlg.Core.Execution.Classical.Workspace
-import all QuantumAlg.Core.Execution.Classical.Workspace.Record
 
 /-!
 # Complete execution through the seven actual factor-recovery scopes
@@ -306,8 +304,6 @@ private lemma equation0 (tail : Circuit model (context ctx N) (context ctx N)) (
 
 variable [BitWord.Selected model]
 
-set_option maxHeartbeats 1000000 in
--- Retain the endpoint allowance for converting the full seven-cell path and store record.
 /-- The full actual factor scope executes entry, the tail and release on arbitrary CQ states. -/
 lemma code_execute (source : Input N)
     (parameter : CInputRef ctx (ParameterShape (modulusBits N)))

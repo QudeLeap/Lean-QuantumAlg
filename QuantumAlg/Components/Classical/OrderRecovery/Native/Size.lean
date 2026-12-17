@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Retained
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Size
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Validation
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Scan.Iteration
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Scan.Placement
-import all QuantumAlg.Components.Classical.Modular.NativePower.Runtime.Size
-import all QuantumAlg.Components.Classical.ConstantWord.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Static size of the native recovery with a compiled modulus -/
 

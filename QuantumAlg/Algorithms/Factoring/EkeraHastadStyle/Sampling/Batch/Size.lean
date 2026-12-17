@@ -11,18 +11,8 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Layou
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Program
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Layout
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.Program
-import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Batch.Reuse.ProductDispatch.Repetition.Size
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Sampler.Retained.Size
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec.Size
-import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Measurement.Size
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Reload
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Bank
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Model
-import Lean.Elab.Tactic.Omega
 
 /-! # Independent static size of the first and reused actual Ekerå–Håstad batches -/
 

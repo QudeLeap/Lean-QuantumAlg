@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.OriginalHalf
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Unlookup.Instrument
-import Lean.Elab.Tactic.Omega
 
 /-! # The original restoration action of the bounded measured feedback -/
 

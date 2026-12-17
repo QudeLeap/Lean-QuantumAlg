@@ -8,13 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Semiclassical.Partner.Mathematics
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Mathematics
-import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Phases
-import all QuantumAlg.Core.Measure.Kraus
-import all QuantumAlg.Components.Gates.PhaseOperator
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Components.Kets
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Tactic.FinCases
 
 /-!
 # One recycled control with a persistent arbitrary partner and reference

@@ -15,16 +15,10 @@ public import QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Construction
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.Construction
 import all QuantumAlg.Algorithms.AmplitudeEstimation.Elementary.ProgramLaws
-import all QuantumAlg.Algorithms.QPE.Construction
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Context.Layout
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Reindex
 
 /-!
 # Internally prepared phase and source registers

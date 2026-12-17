@@ -11,7 +11,6 @@ import all QuantumAlg.Core.Execution.Quantum.Gate.Instruction
 import all QuantumAlg.Core.Execution.Reference.Weighted
 import all QuantumAlg.Core.Execution.Borrowed.Empty
 import all QuantumAlg.Core.Execution.Measurement.Reference
-import all QuantumAlg.Core.Execution.Borrowed.Classical
 
 /-!
 # Classical inputs and their reference under local quantum execution

@@ -347,14 +347,14 @@ lemma extendedClock_source_get (width : Nat) (index : Fin (width.size + 2))
 /-- Each borrowed work bit has its unchanged physical identity inside the existing Work2. -/
 lemma workBit_placement (width count base : Nat) (capacity : count ≤ width + 3)
     (index : Fin count) :
-    (qubitLayout width base).physical_idx (workBit width count capacity index).wire =
+    (qubitLayout width base).physicalIdx (workBit width count capacity index).wire =
       base + (width + 3) + index.val := by
   rw [qubitLayout_bit_identity, workBit_wire]
   omega
 
 /-- The zero-test output is the fifth allocated control, independently of any input value. -/
 lemma control_placement (width base : Nat) :
-    (qubitLayout width base).physical_idx (controlBit width).wire =
+    (qubitLayout width base).physicalIdx (controlBit width).wire =
       base + 2 * (width + 3) + 4 * width.size + 4 := by
   rw [qubitLayout_bit_identity, controlBit_wire]
   omega

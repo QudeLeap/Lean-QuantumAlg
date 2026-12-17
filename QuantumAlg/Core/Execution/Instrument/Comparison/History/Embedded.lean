@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Instrument.Comparison.History
-import all QuantumAlg.Core.Execution.Composition.Identity
 
 /-! # Identity placement in a whole-state comparison -/
 

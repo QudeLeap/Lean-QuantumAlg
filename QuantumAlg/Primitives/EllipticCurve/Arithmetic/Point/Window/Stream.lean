@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Frame
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Swap
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement.Compose
 
 /-!
 # Two coherent stream roles on the same complete capacity bank

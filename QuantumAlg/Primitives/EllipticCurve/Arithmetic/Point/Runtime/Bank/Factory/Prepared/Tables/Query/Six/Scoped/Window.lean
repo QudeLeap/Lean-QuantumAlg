@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Six.Scoped.Window.Table
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Runtime.Bank.Factory.Prepared.Tables.Query.Six.Window
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Scope.Comparison
 
 /-! # Fixed-query replacement inside the actual runtime window -/
 

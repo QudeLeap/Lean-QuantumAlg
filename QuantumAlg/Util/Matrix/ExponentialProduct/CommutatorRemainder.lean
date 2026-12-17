@@ -122,6 +122,37 @@ private lemma error_decomp {d : ℕ} (expm : Matrix (Fin d) (Fin d) ℂ → Matr
   rw [poly_identity]
   noncomm_ring
 
+private lemma quadratic_approximation_bound {d : ℕ}
+    (opnorm : Matrix (Fin d) (Fin d) ℂ → ℝ)
+    (h_nonneg : ∀ X, 0 ≤ opnorm X)
+    (h_subadd : ∀ X Y, opnorm (X + Y) ≤ opnorm X + opnorm Y)
+    (h_submul : ∀ X Y, opnorm (X * Y) ≤ opnorm X * opnorm Y)
+    (h_scalar : ∀ (a : ℂ) (X : Matrix (Fin d) (Fin d) ℂ), opnorm (a • X) ≤ ‖a‖ * opnorm X)
+    (h_one : opnorm 1 ≤ 1) {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1)
+    (H : Matrix (Fin d) (Fin d) ℂ) (hH : opnorm H ≤ γ) :
+    opnorm (1 + H + (1 / 2 : ℂ) • (H * H)) ≤ 5 / 2 := by
+  have hq : opnorm ((1 / 2 : ℂ) • (H * H)) ≤ 1 / 2 * γ ^ 2 := by
+    calc
+      opnorm ((1 / 2 : ℂ) • (H * H)) ≤ ‖(1 / 2 : ℂ)‖ * opnorm (H * H) := h_scalar (1 / 2 : ℂ)
+        (H * H)
+      _ = 1 / 2 * opnorm (H * H) := by norm_num
+      _ ≤ 1 / 2 * γ ^ 2 := by
+        exact mul_le_mul_of_nonneg_left (le_trans (h_submul H H)
+          (by
+            calc
+              opnorm H * opnorm H ≤ γ * γ := mul_le_mul hH hH (h_nonneg H) (le_trans
+                (h_nonneg H) hH)
+              _ = γ ^ 2 := by ring)) (by norm_num)
+  calc
+    opnorm (1 + H + (1 / 2 : ℂ) • (H * H))
+        ≤ opnorm (1 + H) + opnorm ((1 / 2 : ℂ) • (H * H)) :=
+          h_subadd (1 + H) ((1 / 2 : ℂ) • (H * H))
+    _ ≤ (opnorm 1 + opnorm H) + opnorm ((1 / 2 : ℂ) • (H * H)) :=
+          add_le_add_left (h_subadd 1 H) (opnorm ((1 / 2 : ℂ) • (H * H)))
+    _ ≤ 1 + γ + 1 / 2 * γ ^ 2 := by
+          exact add_le_add (add_le_add h_one hH) hq
+    _ ≤ 5 / 2 := by nlinarith [hγ0, hγ1]
+
 /-- Local third-order bound of the error. -/
 lemma commutator_remainder_bound {d : ℕ} (opnorm : Matrix (Fin d) (Fin d) ℂ → ℝ)
     (expm : Matrix (Fin d) (Fin d) ℂ → Matrix (Fin d) (Fin d) ℂ)
@@ -151,52 +182,10 @@ lemma commutator_remainder_bound {d : ℕ} (opnorm : Matrix (Fin d) (Fin d) ℂ 
     (1 / 2 : ℂ) • (H1 * H2 * H2) + (1 / 2 : ℂ) • (H1 * H1 * H2) +
       (1 / 4 : ℂ) • (H1 * H1 * H2 * H2)
   change opnorm (R1 * E2 + E1 * R2 + R1 * R2 + T - R12) ≤ (13 * B + B ^ 2 + 5 / 4) * γ ^ 3
-  have hq2 : opnorm ((1 / 2 : ℂ) • (H2 * H2)) ≤ 1 / 2 * γ ^ 2 := by
-    calc
-      opnorm ((1 / 2 : ℂ) • (H2 * H2)) ≤ ‖(1 / 2 : ℂ)‖ * opnorm (H2 * H2) := h_scalar (1 / 2 : ℂ)
-        (H2 * H2)
-      _ = 1 / 2 * opnorm (H2 * H2) := by norm_num
-      _ ≤ 1 / 2 * γ ^ 2 := by
-        exact mul_le_mul_of_nonneg_left (le_trans (h_submul H2 H2)
-          (by
-            calc
-              opnorm H2 * opnorm H2 ≤ γ * γ := mul_le_mul hH2 hH2 (h_nonneg H2) (le_trans
-                (h_nonneg H2) hH2)
-              _ = γ ^ 2 := by ring)) (by norm_num)
-  have hE2 : opnorm E2 ≤ 5 / 2 := by
-    dsimp [E2]
-    calc
-      opnorm (1 + H2 + (1 / 2 : ℂ) • (H2 * H2))
-          ≤ opnorm (1 + H2) + opnorm ((1 / 2 : ℂ) • (H2 * H2)) :=
-            h_subadd (1 + H2) ((1 / 2 : ℂ) • (H2 * H2))
-      _ ≤ (opnorm 1 + opnorm H2) + opnorm ((1 / 2 : ℂ) • (H2 * H2)) :=
-            add_le_add_left (h_subadd 1 H2) (opnorm ((1 / 2 : ℂ) • (H2 * H2)))
-      _ ≤ 1 + γ + 1 / 2 * γ ^ 2 := by
-            exact add_le_add (add_le_add h_one hH2) hq2
-      _ ≤ 5 / 2 := by nlinarith [hγ0, hγ1]
-  have hq1 : opnorm ((1 / 2 : ℂ) • (H1 * H1)) ≤ 1 / 2 * γ ^ 2 := by
-    calc
-      opnorm ((1 / 2 : ℂ) • (H1 * H1)) ≤ ‖(1 / 2 : ℂ)‖ * opnorm (H1 * H1) := h_scalar (1 / 2 : ℂ)
-        (H1 * H1)
-      _ = 1 / 2 * opnorm (H1 * H1) := by norm_num
-      _ ≤ 1 / 2 * γ ^ 2 := by
-        exact mul_le_mul_of_nonneg_left (le_trans (h_submul H1 H1)
-          (by
-            calc
-              opnorm H1 * opnorm H1 ≤ γ * γ := mul_le_mul hH1 hH1 (h_nonneg H1) (le_trans
-                (h_nonneg H1) hH1)
-              _ = γ ^ 2 := by ring)) (by norm_num)
-  have hE1 : opnorm E1 ≤ 5 / 2 := by
-    dsimp [E1]
-    calc
-      opnorm (1 + H1 + (1 / 2 : ℂ) • (H1 * H1))
-          ≤ opnorm (1 + H1) + opnorm ((1 / 2 : ℂ) • (H1 * H1)) :=
-            h_subadd (1 + H1) ((1 / 2 : ℂ) • (H1 * H1))
-      _ ≤ (opnorm 1 + opnorm H1) + opnorm ((1 / 2 : ℂ) • (H1 * H1)) :=
-            add_le_add_left (h_subadd 1 H1) (opnorm ((1 / 2 : ℂ) • (H1 * H1)))
-      _ ≤ 1 + γ + 1 / 2 * γ ^ 2 := by
-            exact add_le_add (add_le_add h_one hH1) hq1
-      _ ≤ 5 / 2 := by nlinarith [hγ0, hγ1]
+  have hE := quadratic_approximation_bound opnorm h_nonneg h_subadd h_submul h_scalar
+    h_one hγ0 hγ1
+  have hE1 : opnorm E1 ≤ 5 / 2 := hE H1 hH1
+  have hE2 : opnorm E2 ≤ 5 / 2 := hE H2 hH2
   have hR1b : opnorm R1 ≤ B * γ ^ 3 := by
     dsimp [R1, E1]
     exact le_trans hR1 (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (h_nonneg H1) hH1 3) hB0)

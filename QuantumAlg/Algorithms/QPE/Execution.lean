@@ -6,13 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-import all QuantumAlg.Algorithms.QPE.Basic
+import all QuantumAlg.Primitives.QPE.Basic
 import all QuantumAlg.Algorithms.QPE.Context
 import all QuantumAlg.Algorithms.QPE.Storage
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Components.Classical.Model.BitWord.Placement
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 import all QuantumAlg.Core.Execution.Output
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
 

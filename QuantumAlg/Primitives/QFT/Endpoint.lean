@@ -11,11 +11,9 @@ public import QuantumAlg.Primitives.QFT.Endpoint.Specification
 public import QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Primitives.QFT.Endpoint.Execution
 import all QuantumAlg.Primitives.QFT.Endpoint.Specification
-import all QuantumAlg.Core.Algorithm.Problem
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Execution.Time
 import all QuantumAlg.Primitives.QFT.Source.Size
 
 /-!

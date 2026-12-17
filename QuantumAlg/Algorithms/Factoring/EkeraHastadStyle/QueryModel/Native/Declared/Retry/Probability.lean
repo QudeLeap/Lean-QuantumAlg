@@ -8,7 +8,6 @@ module
 
 import all
 QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Transition
-import all QuantumAlg.Util.PMF.FiniteWeights
 
 /-!
 # Actual EH retry transition over optional factors

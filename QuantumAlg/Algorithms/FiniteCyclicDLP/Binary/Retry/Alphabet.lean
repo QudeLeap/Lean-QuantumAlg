@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Retry.Controller
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Retry.Space
-import all QuantumAlg.Components.Classical.ConstantWord.Resources
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 
 /-! # Independent native event coordinates of the bounded order controller -/
 

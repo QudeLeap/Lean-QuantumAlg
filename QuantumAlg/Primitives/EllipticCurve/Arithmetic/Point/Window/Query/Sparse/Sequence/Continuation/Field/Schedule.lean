@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Product
-import all QuantumAlg.Primitives.EllipticCurve.PointAddition.Measured.Field.Schedule
 
 /-!
 # The original independent field schedule through the actual field subcalculations

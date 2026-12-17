@@ -10,7 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Trial.Setup
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Allocation
 import all QuantumAlg.Core.Execution.Classical.Retained.Cells
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-!
 # The reusable measured RSA frame and the original chronological batch destinations
@@ -47,7 +46,7 @@ def operands (base : RuntimeCtx .quantum) (N : Nat) : Trial.Cells (operandContex
 
 section BatchFrame
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- Original indexed result rows over the once-allocated shared input cells. -/
 abbrev callerContext (base : RuntimeCtx .quantum) (N count : Nat) :=

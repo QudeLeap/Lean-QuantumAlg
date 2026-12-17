@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Tactic
 
 /-!
 # Minimal binary widths for order finding
@@ -57,7 +56,7 @@ public lemma orderFinding_widths_positive {N : Nat} (modulus : 2 ≤ N) :
 public lemma orderFinding_phaseWidth_upper {N : Nat} (modulus : 2 ≤ N) :
     2 ^ phaseWidth N < 2 * N ^ 2 := by
   have positive := (orderFinding_widths_positive modulus).2
-  have previous := Nat.pow_pred_clog_lt_self (by decide : 1 < 2)
+  have previous := Nat.pow_pred_clog_lt_self 2
     (by nlinarith : 1 < N ^ 2)
   have successor : phaseWidth N = (phaseWidth N).pred + 1 :=
     (Nat.succ_pred_eq_of_pos positive).symm
@@ -81,7 +80,7 @@ public lemma orderFinding_twice_targetWidth_sub_one_le_phaseWidth
     {N : Nat} (modulus : 2 ≤ N) :
     2 * targetWidth N - 1 ≤ phaseWidth N := by
   have positive := (orderFinding_widths_positive modulus).1
-  have previous := Nat.pow_pred_clog_lt_self (by decide : 1 < 2)
+  have previous := Nat.pow_pred_clog_lt_self 2
     (by omega : 1 < N)
   have square : 2 ^ (2 * (targetWidth N).pred) < N ^ 2 := by
     rw [Nat.mul_comm, pow_mul]

@@ -8,14 +8,11 @@ module
 
 import all QuantumAlg.Core.Algorithm.Composition
 import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
 import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Composition.Coordinates
 import all QuantumAlg.Core.Execution.Composition.History
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # The original child execution inside an embedded algorithm

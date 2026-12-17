@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Parallel.Cycle.Execution
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Parallel.Forward
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Native.Pruned
 
 /-!
 # Direct original-domain correctness of the actual complete paired EEA forward

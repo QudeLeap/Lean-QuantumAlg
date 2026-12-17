@@ -9,12 +9,6 @@ module
 public import QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Size.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Unmatched
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Shared.Four.Word
-import all QuantumAlg.Components.Gates.Rotation.Multiplex.Four.Placement
-import all QuantumAlg.Components.Gates.Hadamard.Three
-import all QuantumAlg.Components.Oracle.UnitarySource.Conditional.Spectator
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Stored size of the actual shared four-branch QSVT execution

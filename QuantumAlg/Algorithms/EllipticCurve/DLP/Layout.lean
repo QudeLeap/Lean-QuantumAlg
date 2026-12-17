@@ -10,12 +10,10 @@ import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout.Curve
 import QuantumAlg.Init
 import all QuantumAlg.Util.EllipticCurve
 import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Util.Classical.EllipticCurve
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.Problem
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.Problem
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Preparation
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Preparation
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Preparation
 public import QuantumAlg.Util.EllipticCurve
 
 /-!

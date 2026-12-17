@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Sequence.Continuation.Field.Point.Instrument.Common.Factory.Schedule.Classical
 import all QuantumAlg.Core.Execution.Instrument.Support
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-! # Reference support through the actual allocation, paid table, and native unitary -/
 

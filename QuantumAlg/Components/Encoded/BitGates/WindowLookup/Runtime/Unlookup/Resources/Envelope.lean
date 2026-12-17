@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Row.Program
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit.Events
-import all QuantumAlg.Components.GateModel.Algorithm.Resources.Events
 
 /-! # Independent native event envelopes for runtime unlookup -/
 

@@ -11,15 +11,7 @@ public import QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds.Gates
 public import QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds.Classical
 import all QuantumAlg.Algorithms.Factoring.RSA
 import all QuantumAlg.Algorithms.Factoring.RSA.Results
-import all QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds
 import all QuantumAlg.Algorithms.Factoring.RSA.ScalarBounds.Gates
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Endpoint
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Ledger
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Events
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Space
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Literal.Time
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath.ClassicalLedger
-import all QuantumAlg.Algorithms.Factoring.RSA2048.Measured.Runtime.GateBudget
 import all QuantumAlg.Core.Base.Accounting.Weighted.Cardinality
 
 /-!
@@ -36,7 +28,7 @@ open Execution EkeraHastadStyle.Canonical Measured.Runtime
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 /-- The calibrated contract over a classical caller extended by one borrowed modulus. -/
 public def problemWithCaller (base : RuntimeCtx .quantum) (quiet : base.quantumWires = [])
@@ -151,10 +143,10 @@ omit configuration in
 /-- The independent public factoring problem has the same seven scalar allowances. -/
 public lemma canonical_problem_scalar_bounds (extra : Nat) (members : 14 ≤ extra)
     {N : Nat} (key : GoodKeyModel N) (η : Real) (positive : 0 < η) (small : η < 1) :
-    letI : Configuration := ⟨extra, members⟩
+    letI : Configuration extra := ⟨members⟩
     Coordinates N (NativeFiniteRetry.Calibration.retryCount η)
       (RSA.problem N extra members η positive small) := by
-  let configured : Configuration := ⟨extra, members⟩
+  let configured : Configuration extra := ⟨members⟩
   let count := NativeFiniteRetry.Calibration.retryCount η
   obtain ⟨resident, auxiliary⟩ := canonical_problemSpace_eq N extra members η positive small
   have width : 0 < arithmeticBits N := (by decide : 0 < 5).trans_le (key_wide N key)

@@ -11,8 +11,6 @@ public import QuantumAlg.Components.Gates.ClassicalMask.Partition.Frame
 import all QuantumAlg.Components.Gates.ClassicalMask.Allocated.Leaves
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition.Frame
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Perm.Basic
 
 /-!
 # Canonical complete mask partition derived from actual allocated cells

@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty
 import all QuantumAlg.Primitives.MAU.Addition.HRS.Bridge.Resources
 import all QuantumAlg.Primitives.MAU.Addition.HRS.RecurrenceBound
-import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 
 /-!
 # Resources of the actual one-dirty HRS constant adder
@@ -114,7 +112,7 @@ lemma hrsOneDirty_depth_eq_events (width : Nat) (constant : Fin (2 ^ width)) :
     (oneDirtyProgram width constant).evaluatedEventDepth (fun _ => 1) =
       (oneDirtyProgram width constant).eventCost.card := by
   induction width using Nat.strong_induction_on with
-  | h width ih =>
+  | ind width ih =>
       rw [hrsOneDirty_depth, hrsOneDirty_event_count]
       split_ifs with hbase
       · exact (hrsOneDirtyBase_resources width constant).2

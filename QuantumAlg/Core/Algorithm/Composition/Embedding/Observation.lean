@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Algorithm.Composition.Embedding.Execution
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Execution.Input.Oracle.Embedding
-import all QuantumAlg.Core.Execution.State.Coordinates
 
 /-!
 # Actual embedded final states and supported paths

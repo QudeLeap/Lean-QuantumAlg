@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Components.Gates.ClassicalMask.Outcome.Role.Partition
 import all QuantumAlg.Components.Gates.ClassicalMask.Operator.Scope
-import all QuantumAlg.Core.Execution.Circuit.LayoutView
-import all QuantumAlg.Core.Execution.Context.Layout.View
 
 /-! # Actual correction through a view preserving all wire roles -/
 

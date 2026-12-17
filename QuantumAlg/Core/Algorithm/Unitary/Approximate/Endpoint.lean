@@ -10,12 +10,6 @@ public import QuantumAlg.Core.Algorithm.Unitary.Endpoint
 public import QuantumAlg.Core.Algorithm.Unitary.Approximation
 import all QuantumAlg.Core.Algorithm.Unitary.Endpoint
 import all QuantumAlg.Core.Algorithm.Unitary.Approximation
-import all QuantumAlg.Core.Algorithm.Unitary.Borrowed
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Base.UnitaryCircuit.Construction
-import all QuantumAlg.Core.Execution.Borrowed.Classical
-import all QuantumAlg.Core.Execution.Borrowed
-import all QuantumAlg.Core.Execution.Trace
 
 /-!
 # Complete approximate unitary execution

@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Runtime.Round.Fixed
 import all QuantumAlg.Core.Execution.FiniteReadout
-import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Measure.Distribution
 
 /-!
 # Actual short-DLP measured cells and the original source readout
@@ -108,7 +106,7 @@ lemma shortDLP_runtimeMeasuredWire_bit (basis : ctx.register.Index)
     decide ((basis (measuredWire m ell width sameWires index)).val = 1) =
       (ShortDLP.measurement (registerParameters m ell width)).readout
         (RuntimePlacement.basisEquiv m ell width sameWires basis) index := by
-  let source := (ShortDLP.measurement (registerParameters m ell width)).logical_idx index
+  let source := (ShortDLP.measurement (registerParameters m ell width)).logicalIdx index
   let binary := RuntimePlacement.basisEquiv m ell width sameWires basis
   have finiteValue := shortDLP_runtimeWire_value m ell width sameWires basis source
   have bit := (ShortDLP.layout (registerParameters m ell width)).binaryIndexEquiv_bit

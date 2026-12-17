@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank.Owned
 import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Partition
-import all QuantumAlg.Core.Execution.Classical.Workspace.Cells.Index.Keys
 
 /-! # Typed paid preparation banks built from the actual allocated word and flag cells -/
 

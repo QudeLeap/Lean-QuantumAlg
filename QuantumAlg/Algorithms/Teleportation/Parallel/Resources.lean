@@ -10,22 +10,9 @@ public import QuantumAlg.Algorithms.Teleportation.Parallel.Construction
 public import QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Budget
 
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Construction
-import all QuantumAlg.Algorithms.Teleportation.Parallel.Geometry
-import all QuantumAlg.Algorithms.Teleportation.Native.Words
 import all QuantumAlg.Algorithms.Teleportation.Parallel.Resources.Budget
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Accounting.Space
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.QubitReadouts
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Time
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Circuit.Allocation
-import all QuantumAlg.Components.Gates.Construction
 
 /-!
 # Resource bounds for the complete parallel teleportation execution

@@ -10,7 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Core.Base
 public import QuantumAlg.Util.Polynomial.Laurent
 import all QuantumAlg.Primitives.QSP.MultiQubit.QPP.Signal
-import all QuantumAlg.Primitives.QSP.SingleQubit.Fourier
 
 /-!
 # QPP Laurent blocks
@@ -315,7 +314,7 @@ private lemma QPP.laurent_exp_shift_le (L k : ℕ) (θ : ℝ) (hk : k ≤ L) :
     Complex.exp (-(((L * θ : ℝ) : ℂ) * Complex.I)) *
         Complex.exp (((k * θ : ℝ) : ℂ) * Complex.I) =
       Complex.exp (-((θ : ℂ) * Complex.I)) ^ (L - k) := by
-  rw [← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   push_cast
   have hL : (L : ℂ) = (L - k : ℕ) + (k : ℂ) := by
@@ -328,7 +327,7 @@ private lemma QPP.laurent_exp_shift_gt (L k : ℕ) (θ : ℝ) (hk : ¬ k ≤ L) 
     Complex.exp (-(((L * θ : ℝ) : ℂ) * Complex.I)) *
         Complex.exp (((k * θ : ℝ) : ℂ) * Complex.I) =
       Complex.exp ((θ : ℂ) * Complex.I) ^ (k - L) := by
-  rw [← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   push_cast
   have hle : L ≤ k := le_of_lt (Nat.lt_of_not_ge hk)
@@ -364,7 +363,7 @@ lemma QPP.lEval_laurentCoeffPolynomial
     have hpow :
         Complex.exp ((θ : ℂ) * Complex.I) ^ k.val =
           Complex.exp (((k.val * θ : ℝ) : ℂ) * Complex.I) := by
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       congr 1
       push_cast
       ring
@@ -375,7 +374,7 @@ lemma QPP.lEval_laurentCoeffPolynomial
     have hpow :
         Complex.exp ((θ : ℂ) * Complex.I) ^ k.val =
           Complex.exp (((k.val * θ : ℝ) : ℂ) * Complex.I) := by
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       congr 1
       push_cast
       ring

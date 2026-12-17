@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Code
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Fixed full records of the actual common-call stages

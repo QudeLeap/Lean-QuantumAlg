@@ -8,7 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native.Run
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Measured.Allocation.Preparation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Probability.Fiber
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Probability.Fiber
 import all QuantumAlg.Components.Classical.Model.BitWord.Promotion
 
 /-!

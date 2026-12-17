@@ -12,7 +12,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Add
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Sub.Bounds
 import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Shared.Coefficient.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Range
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate.Size
 
 /-!
 # Complete finite syntax of runtime signed preparation

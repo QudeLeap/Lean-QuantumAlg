@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Context.Permutation.State
 import all QuantumAlg.Core.Execution.Context.Permutation.Unitary
 import all QuantumAlg.Core.Execution.Local.Marginals
-import all QuantumAlg.Core.Execution.Interpret.Laws
 
 /-!
 # Complete unitary execution under entry permutation

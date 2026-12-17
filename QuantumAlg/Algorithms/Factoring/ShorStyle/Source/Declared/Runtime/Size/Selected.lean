@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Query
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Circuit
 import all QuantumAlg.Components.Gates.Hadamard.Layer.Size
 import all QuantumAlg.Primitives.QFT.Native.Size
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
 
 /-! # Stored syntax of the physical Shor query shared by the original and capacity layouts -/

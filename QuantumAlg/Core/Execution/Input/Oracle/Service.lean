@@ -9,8 +9,6 @@ module
 public import QuantumAlg.Core.Base.Classical.Oracle.Composition
 public import QuantumAlg.Core.Execution.Input.Oracle.Reference
 import all QuantumAlg.Core.Execution.Input.Oracle
-import all QuantumAlg.Core.Execution.Input
-import all QuantumAlg.Core.Algorithm.ExecutionState
 
 /-!
 # Initial projections of independently granted services

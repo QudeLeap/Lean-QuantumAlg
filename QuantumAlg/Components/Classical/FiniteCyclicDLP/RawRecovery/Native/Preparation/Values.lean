@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Preparation
-import all QuantumAlg.Components.Classical.Model.BitWord.Execution
 public import QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Model
 public import QuantumAlg.Core.Base.Classical.Value
 

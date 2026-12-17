@@ -10,9 +10,6 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Scoped.Resources
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Resources
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Inputs.Resources
-import all QuantumAlg.Core.Execution.Trace.Boundary
-import Lean.Elab.Tactic.Omega
-import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-! # Resources of the actual second-stream schedule and its paid scope -/
 

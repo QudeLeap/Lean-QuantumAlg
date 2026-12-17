@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Compatibility.Normalize
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.StoredOperands.Scope
-import all QuantumAlg.Components.Classical.ConstantWord.Circuit
 
 /-! # Scope the actual normalization and original query on the caller's bank -/
 

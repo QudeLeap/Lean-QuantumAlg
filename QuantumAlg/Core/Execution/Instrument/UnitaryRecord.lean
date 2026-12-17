@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Instrument.Basic
 import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord
-import all QuantumAlg.Core.Execution.Classical.Pushforward
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-! # Deterministic unitary Store records give their full actual instrument -/
 

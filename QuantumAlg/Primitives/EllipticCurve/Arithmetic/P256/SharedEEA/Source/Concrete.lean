@@ -8,13 +8,8 @@ module
 
 import all QuantumAlg.Util.Sum
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source.Comparison
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Split
-import all QuantumAlg.Primitives.MAU.Addition.HRS.Carry.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Arithmetic
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Fold.SourceProgram
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.P256.Parameters
-import Mathlib.Tactic.NormNum
 
 /-!
 # Kernel numerical evaluation of the actual fixed P-256 source constants

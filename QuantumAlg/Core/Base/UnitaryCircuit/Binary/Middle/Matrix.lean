@@ -10,9 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle
 public import QuantumAlg.Core.Base.Tensor.Certified
 public import QuantumAlg.Util.FinPow
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Middle
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
 import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
 

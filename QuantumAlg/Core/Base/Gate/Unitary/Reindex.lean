@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Control.Operator
 import all QuantumAlg.Core.Base.Control.Operator
-import all QuantumAlg.Core.Base.Gate.Unitary
 
 /-!
 # Exact operator transport between basis conventions
@@ -146,7 +145,10 @@ variable {R S : Register}
 @[simp] public lemma reindex_apply (equivalence : R.Index ≃ S.Index)
     (state : NormalizedVector R) (index : S.Index) :
     reindex equivalence state index = state (equivalence.symm index) :=
-  rfl
+  calc
+    (reindex equivalence state).vec index = HilbertVector.reindex equivalence state.vec index := by
+      rw [reindex, vec_ofVector]
+    _ = _ := HilbertVector.reindex_apply equivalence state.vec index
 
 end
 

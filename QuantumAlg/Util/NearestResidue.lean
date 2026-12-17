@@ -10,7 +10,7 @@ import QuantumAlg.Init
 import Mathlib.Algebra.Order.Round
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Nearest residue recovery from a strict periodic phase window

@@ -8,8 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.UnitaryCircuit.Layer
 import all QuantumAlg.Core.Base.UnitaryCircuit.Layer
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 
 /-!
 # A finite layer of disjoint actual native applications

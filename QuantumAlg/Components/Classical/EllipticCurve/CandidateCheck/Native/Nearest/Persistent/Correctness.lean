@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.Persistent.Semantics
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Nearest.Attempt.Correctness
-import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Persistent.Store
 
 /-!
 # Paid nearest recovery through actual candidate verification and first-success selection

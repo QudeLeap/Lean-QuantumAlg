@@ -10,7 +10,6 @@ public import QuantumAlg.Algorithms.SuperdenseCoding.Readout
 public import QuantumAlg.Algorithms.SuperdenseCoding.Resources
 public import QuantumAlg.Core.Algorithm.Unitary.Requirement
 import all QuantumAlg.Algorithms.SuperdenseCoding.Readout
-import all QuantumAlg.Algorithms.SuperdenseCoding.Matrix
 import all QuantumAlg.Core.Algorithm.Unitary.Requirement
 
 /-!

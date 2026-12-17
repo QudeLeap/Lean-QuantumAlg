@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.Step
 import all QuantumAlg.Components.Classical.NumberTheory.GCD.StateLayout
-import all QuantumAlg.Util.Classical.NumberTheory.Euclidean
 
 /-!
 # Expanded native GCD circuit

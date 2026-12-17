@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Resources.Sample.Budget
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Selector.Resources
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Reuse.Reset.Resources
-import all QuantumAlg.Core.Base.UnitaryCircuit.Accounting
-import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
 
 /-!
 # Native query coordinates of the declared oracle, reset and selector

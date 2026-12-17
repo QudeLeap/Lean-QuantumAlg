@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 public import QuantumAlg.Components.Encoded.BitGates.GateSpec
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.QubitPrimitive
 import Lean.Elab.Tactic.Omega
 
 /-!

@@ -12,7 +12,6 @@ public import QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Oracle
 import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Util.FinPow
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Oracle
-import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Word
 
 /-!
 # Independent complete modular-exponentiation XOR operator

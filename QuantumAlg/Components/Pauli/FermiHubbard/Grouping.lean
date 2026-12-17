@@ -10,9 +10,6 @@ import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.FermiHubbard.Commutation
 public import QuantumAlg.Components.Pauli.FermiHubbard.Diagonal
 import all QuantumAlg.Components.Pauli.FermiHubbard.Plaquettes
-import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.FermiHubbard.Onsite
-import all QuantumAlg.Core.Base.Hamiltonian
 
 /-!
 # The original I, P, G outer grouping

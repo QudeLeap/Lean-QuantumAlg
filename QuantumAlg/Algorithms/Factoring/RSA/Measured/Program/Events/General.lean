@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.ProductDispatch.Member.Accounting.General
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.Events
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Resources.General
-import all QuantumAlg.Core.Execution.Circuit.Weighted
 import all QuantumAlg.Core.Base.Accounting.ClassicalWeight
 
 /-!
@@ -26,7 +24,7 @@ namespace QuantumAlg.Factoring.RSA.Measured.Program
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 open Execution ClassicalRoutines EkeraHastadStyle.Canonical
 

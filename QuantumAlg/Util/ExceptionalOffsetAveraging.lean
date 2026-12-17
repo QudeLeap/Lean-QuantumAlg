@@ -10,7 +10,8 @@ import QuantumAlg.Init
 import all QuantumAlg.Util.FinPow
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Ring
 
 /-!
 # Finite averaging for exceptional group offsets

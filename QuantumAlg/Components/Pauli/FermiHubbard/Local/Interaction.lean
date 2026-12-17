@@ -9,16 +9,7 @@ module
 public import QuantumAlg.Components.Pauli.FermiHubbard.ChemicalShift
 public import QuantumAlg.Components.Pauli.JordanWigner.LocalAlgebra
 import all QuantumAlg.Components.Pauli.FermiHubbard.ChemicalShift
-import all QuantumAlg.Components.Pauli.FermiHubbard.Diagonal
-import all QuantumAlg.Components.Pauli.FermiHubbard.Onsite
-import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
 import all QuantumAlg.Components.Pauli.JordanWigner.LocalAlgebra
-import all QuantumAlg.Components.Pauli.JordanWigner.Majoranas
-import all QuantumAlg.Components.Pauli.JordanWigner.Strings
-import all QuantumAlg.Components.Pauli.Sum.Family
-import all QuantumAlg.Components.Pauli.Sum
-import all QuantumAlg.Components.Pauli.String
-import Mathlib.Tactic
 
 /-!
 # The centered interaction acts locally on Majoranas

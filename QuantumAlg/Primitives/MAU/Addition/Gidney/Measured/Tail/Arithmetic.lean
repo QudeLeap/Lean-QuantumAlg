@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Semantics
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Streaming.Offset
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Arithmetic
 
 /-!
 # Recovery of the original carries from the actual complemented streaming sum

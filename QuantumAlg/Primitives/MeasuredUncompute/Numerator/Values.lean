@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Numerator.Measurement
-import all QuantumAlg.Core.Execution.Preparation.Coordinates
 
 /-!
 # Stored numerator outcomes agree with the actual native word

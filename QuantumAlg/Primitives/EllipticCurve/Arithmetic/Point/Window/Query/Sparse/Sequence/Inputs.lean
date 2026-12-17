@@ -10,7 +10,6 @@ import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Fr
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record.Inputs
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Storage.Frame
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Storage
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame
 
 /-! # Original physical table and feedback inputs -/
 

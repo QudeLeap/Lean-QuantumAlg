@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Independent space bounds on actual executed paths

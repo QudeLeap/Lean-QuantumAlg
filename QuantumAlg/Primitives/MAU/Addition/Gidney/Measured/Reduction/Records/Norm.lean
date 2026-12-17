@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Coherent
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Reduction.Isometry.Norm
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Records.Norm
-import all QuantumAlg.Components.Kets
 
 /-!
 # Actual reduction record norms from common alpha and independent clean-input isometry

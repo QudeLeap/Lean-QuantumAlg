@@ -8,9 +8,7 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Constants
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Outer.Preparation.Stored
-import all QuantumAlg.Components.Classical.EllipticCurve.Field.Native.Sub
 import all QuantumAlg.Components.Classical.EllipticCurve.PointEquality.Native
-import all QuantumAlg.Core.Execution.Classical.Workspace.Allocate
 
 /-!
 # Paid signed-row preparation from borrowed nominal points

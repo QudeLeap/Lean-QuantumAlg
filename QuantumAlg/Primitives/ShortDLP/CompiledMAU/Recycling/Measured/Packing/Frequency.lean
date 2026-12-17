@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Store
 import all QuantumAlg.Primitives.QFT.Semiclassical.Partner.Frequency
 import all QuantumAlg.Util.FinPow.BinaryBasis.Append
-import Mathlib.Tactic.FinCases
 
 /-!
 # The actual paid packed value has the original complete Fourier frequency order

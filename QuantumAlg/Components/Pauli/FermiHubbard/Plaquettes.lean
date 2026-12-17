@@ -9,12 +9,7 @@ module
 import QuantumAlg.Init
 public import QuantumAlg.Components.Pauli.FermiHubbard.Model
 import all QuantumAlg.Components.Pauli.FermiHubbard.Model
-import all QuantumAlg.Components.Pauli.FermiHubbard.Modes
-import all QuantumAlg.Components.Pauli.Sum.Family
-import all QuantumAlg.Components.Pauli.Sum
 import all QuantumAlg.Util.Lattice.SquareTorus.Edges
-import all QuantumAlg.Util.Lattice.SquareTorus.Coordinates
-import all QuantumAlg.Core.Base.Hamiltonian
 
 /-!
 # Two colours of periodic plaquettes

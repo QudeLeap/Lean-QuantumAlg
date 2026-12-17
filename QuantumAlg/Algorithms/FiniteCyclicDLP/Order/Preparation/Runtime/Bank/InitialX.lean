@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Bank
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Prefix.GateRecord
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Runtime.Prefix.Selector.Record
-import all QuantumAlg.Core.Execution.Circuit.UnitaryRecord.Classical
 import all QuantumAlg.Core.Execution.Composition.Identity
 
 /-! # Exact chronological caller record of the initial X word and paid prefix flags -/

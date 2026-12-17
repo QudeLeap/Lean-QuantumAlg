@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Selection
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source.Control
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.SignQuotient
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Phase.Quotient.Gates
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.LowShift.Increment
 
 /-! # P-256 certificates for the selected sign and quotient operation -/
 

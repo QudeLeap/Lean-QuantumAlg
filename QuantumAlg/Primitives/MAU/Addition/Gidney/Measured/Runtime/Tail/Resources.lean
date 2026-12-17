@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Runtime.Tail.Agreement
-import all QuantumAlg.Core.Execution.Circuit.Allocation
 import all QuantumAlg.Core.Execution.Circuit.Switch.Size
 
 /-!

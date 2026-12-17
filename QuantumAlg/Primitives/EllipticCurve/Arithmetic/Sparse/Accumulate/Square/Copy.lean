@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Accumulate.Multiplier
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Operands
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Horner.Arithmetic
 import all QuantumAlg.Components.Encoded.BitGates.Word.CopyValue
 

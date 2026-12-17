@@ -10,7 +10,6 @@ public import QuantumAlg.Core.Base.Accounting.Context.OwnedLayoutView
 public import QuantumAlg.Core.Execution.State
 import all QuantumAlg.Core.Base.Accounting.Context.OwnedLayoutView
 import all QuantumAlg.Core.Execution.Context.Permutation.References
-import all QuantumAlg.Core.Execution.Store.Ext
 import all QuantumAlg.Core.Execution.State.Coordinate.Transport
 
 /-!

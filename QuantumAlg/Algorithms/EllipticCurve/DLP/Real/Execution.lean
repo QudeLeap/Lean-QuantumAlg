@@ -9,25 +9,14 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Real.Protocol
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Real.Protocol
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Real.Depth
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First.Schedule
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Schedule
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Completion
-import all QuantumAlg.Core.Execution.Classical.Predicate
-import all QuantumAlg.Core.Execution.Restart
-import all QuantumAlg.Core.Execution.Input.Successor
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Execution.Circuit.Reassociation
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Real.Depth
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Peripheral
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Real.Scalar
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Spec
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.ClassicalSpace
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Scalar.Peripheral
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.Layout.Curve
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Concrete.Amplification.Model
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 
 /-!
 # Full declared ECDLP recovery at arbitrary positive real failure targets

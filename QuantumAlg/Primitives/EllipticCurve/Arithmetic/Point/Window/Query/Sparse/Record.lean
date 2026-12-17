@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Columns
-import all QuantumAlg.Core.Execution.Instrument.Execution
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Record.Inputs
 
 /-! # Complete same-store CQ records of the actual stored-array queries -/

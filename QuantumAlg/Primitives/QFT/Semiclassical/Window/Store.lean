@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Instrument
-import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.Outputs
 
 /-!
 # Real retained outcomes and causal earlier-window reads

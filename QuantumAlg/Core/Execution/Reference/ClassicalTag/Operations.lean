@@ -9,9 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.State
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag.Coordinates
 import all QuantumAlg.Core.Execution.Reference.Unitary
-import all QuantumAlg.Core.Execution.Random.Kernel
-import all QuantumAlg.Core.Execution.State.Coordinates
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Complete reference-tag slices through the existing primitive state maps

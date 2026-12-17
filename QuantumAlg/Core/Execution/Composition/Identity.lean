@@ -12,7 +12,6 @@ import all QuantumAlg.Core.Execution.Context.Embedding.References
 import all QuantumAlg.Core.Execution.Composition.Laws
 import all QuantumAlg.Core.Execution.Circuit.Reference
 import all QuantumAlg.Core.Execution.Circuit.History
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Identity placement of the original context-preserving child

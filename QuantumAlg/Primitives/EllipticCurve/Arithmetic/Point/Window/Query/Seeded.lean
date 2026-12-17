@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Loading
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Control
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Phase.Enable
 
 /-!
 # Seeded operands and digit selection after a source lookup

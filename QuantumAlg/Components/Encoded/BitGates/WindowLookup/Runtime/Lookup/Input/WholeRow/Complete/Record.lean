@@ -9,11 +9,7 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.Complete
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Lookup.Input.WholeRow.HalfRecord
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.Transport
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Lookup.Record
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Pair
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Selector.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary.Split
 
 /-! # The original complete selector preserves Store through its two physical halves -/
 

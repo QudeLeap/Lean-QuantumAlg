@@ -12,7 +12,6 @@ import all QuantumAlg.Util.NumberTheory.Factoring
 import Mathlib.Data.Nat.Totient
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.RingTheory.Fintype
-import Mathlib.Tactic
 
 /-!
 # Order-finding classical utilities

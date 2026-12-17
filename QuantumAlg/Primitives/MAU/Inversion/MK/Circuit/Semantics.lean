@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Readout.Trace
-import all QuantumAlg.Primitives.MAU.Inversion.MK.AuxiliaryShift
 
 /-!
 # Compact fixed-round semantics
@@ -40,7 +39,6 @@ open MK.Compact
 -- the same conversion for every field. This attribute is local to this proof file.
 attribute [local irreducible] activeBranchBodyStep activeBranchRoutedStep
 
-set_option maxHeartbeats 2000000 in
 -- The four exact word bridges normalize the literal routed gate stages.
 /-- On the active `uEven` branch, the complete compact body has exactly the
 source-level Montgomery--Kaliski data semantics. -/
@@ -219,7 +217,6 @@ lemma activeBranchBody_uEven_sourceStep
   simp [output, RoundState.fromRegisters, RoundState.applyBranch,
     hactive, houtputUVal, houtputV, houtputR, houtputSVal, houtputActive]
 
-set_option maxHeartbeats 2000000 in
 -- The four exact word bridges normalize the literal routed gate stages.
 /-- On the active `vEven` branch, the complete compact body has exactly the
 source-level Montgomery--Kaliski data semantics. -/
@@ -402,7 +399,6 @@ lemma activeBranchBody_vEven_sourceStep
   simp [output, RoundState.fromRegisters, RoundState.applyBranch,
     hactive, houtputU, houtputVVal, houtputRVal, houtputS, houtputActive]
 
-set_option maxHeartbeats 2000000 in
 -- The selected odd path combines two restored VBE uses with the routed shift.
 /-- The selected compare-true odd route has the exact `uGreater` source
 semantics before the reusable route-cleanup suffix. -/
@@ -579,7 +575,6 @@ lemma selectedOddDataThenBranchHistoryShift_uGreater_sourceStep
   simp [RoundState.fromRegisters, RoundState.applyBranch, hactive,
     hroutedUVal, hroutedV, hroutedRVal, hroutedSVal, hroutedActive]
 
-set_option maxHeartbeats 2000000 in
 -- The selected odd path combines two restored VBE uses with the routed shift.
 /-- The selected compare-false odd route has the exact `vLe` source semantics
 before the reusable route-cleanup suffix. -/
@@ -777,7 +772,6 @@ private lemma arithmeticCertificate_setCompare
   vLe_msb := by simpa using arith.vLe_msb
   vLe_double := by simpa using arith.vLe_double
 
-set_option maxHeartbeats 2000000 in
 -- Selector normalization and five cleanup projections cross the literal body.
 /-- On the active odd `uGreater` branch, the complete compact body has exactly
 the source-level Montgomery--Kaliski data semantics. -/
@@ -950,7 +944,6 @@ lemma activeBranchBody_uGreater_sourceStep
       (kaliskiSteps + 1) paddingSteps = _
   exact houtputSource.trans hroutedSource
 
-set_option maxHeartbeats 2000000 in
 -- Selector normalization and five cleanup projections cross the literal body.
 /-- On the active odd `vLe` branch, the complete compact body has exactly the
 source-level Montgomery--Kaliski data semantics. -/
@@ -1123,7 +1116,6 @@ lemma activeBranchBody_vLe_sourceStep
       (kaliskiSteps + 1) paddingSteps = _
   exact houtputSource.trans hroutedSource
 
-set_option maxHeartbeats 2000000 in
 -- This symbolic split reuses the four branch proofs without enumerating words.
 /-- The complete compact active body implements one source Montgomery--Kaliski
 round.  The proof classifies only the two low bits and the strict comparison. -/

@@ -229,7 +229,7 @@ def checkDLPSizeAtom (context : GrammarContext) (expression : Expr) : MetaM Bool
     (`QuantumAlg.FiniteCyclicDLP.Binary.groupWidth,
       `QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Encoding),
     (`QuantumAlg.FiniteCyclicDLP.OrderPreparation.width,
-      `QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation),
+      `QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation),
     (`QuantumAlg.FiniteCyclicDLP.Binary.sampleCount,
       `QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Amplification)]
   if let some (_, owner) := sourceAtoms.find? (fun entry => entry.1 == declaration) then
@@ -258,19 +258,19 @@ def checkDLPSizeAtom (context : GrammarContext) (expression : Expr) : MetaM Bool
     `QuantumAlg.FiniteCyclicDLP.OrderPreparation.singleQubitCount,
     `QuantumAlg.FiniteCyclicDLP.OrderPreparation.unitDepth]
   unless countHeads.contains declaration do return false
-  requireOwner declaration `QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation
+  requireOwner declaration `QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation
   unless arguments.size == 2 do
     throwError "ENTRYPOINT_BUDGET: malformed finite-cyclic preparation count"
   requireDLPOrder parameters arguments[0]!
   requireDLPSource parameters arguments[1]!
     `QuantumAlg.FiniteCyclicDLP.OrderExecution.canonicalExpansion
-    `QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+    `QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
   return true
 
 /-- Coordinate constructors of the two fixed native DLP query grants. -/
 def isDLPQueryCoordinate (context : GrammarContext) (declaration owner : Name) : Bool :=
   context.finiteCyclicDLP.isSome &&
-    ((owner == `QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle &&
+    ((owner == `QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle &&
       declaration == `QuantumAlg.FiniteCyclicDLP.OrderOracle.Coordinate.ux) ||
     (owner == `QuantumAlg.Components.Classical.Oracle.FiniteGroup && #[
       `QuantumAlg.ClassicalFiniteGroupOracle.Coordinate.reset,
@@ -469,49 +469,165 @@ def familyVariable (context : GrammarContext) (expression : Expr) : Bool :=
   | .fvar id => context.family.contains id
   | _ => false
 
+-- These checks recurse through the same natural-expression validator. Passing it
+-- explicitly keeps the mutual dispatch small and the validation order unchanged.
+private partial def checkConditionWith
+    (checkNatural checkSupport : GrammarContext → Expr → MetaM Unit)
+    (context : GrammarContext) (expression : Expr) : MetaM Unit := do
+  let expression := administrativeForm expression
+  unless ← isProp expression do
+    throwError "ENTRYPOINT_BUDGET: conditional guard is not a proposition"
+  let arguments := expression.getAppArgs
+  if expression.isConstOf ``True || expression.isConstOf ``False then return
+  if expression.isAppOfArity ``And 2 || expression.isAppOfArity ``Or 2 then
+    checkConditionWith checkNatural checkSupport context arguments[0]!
+    checkConditionWith checkNatural checkSupport context arguments[1]!
+    return
+  if expression.isAppOfArity ``Not 1 then
+    checkConditionWith checkNatural checkSupport context arguments[0]!
+    return
+  if expression.isAppOfArity ``Eq 3 then
+    unless ← isDefEq arguments[0]! (mkConst ``Nat) do
+      throwError "ENTRYPOINT_BUDGET: only dimension equality is a budget guard"
+    checkNatural context arguments[1]!
+    checkNatural context arguments[2]!
+    return
+  if (expression.isAppOfArity `LT.lt 4 || expression.isAppOfArity `LE.le 4) then
+    unless ← isDefEq arguments[0]! (mkConst ``Nat) do
+      throwError "ENTRYPOINT_BUDGET: only dimension order is a budget guard"
+    checkCanonicalInstance arguments[1]!
+    checkNatural context arguments[2]!
+    checkNatural context arguments[3]!
+    return
+  if expression.isAppOfArity `Finset.Nonempty 2 then
+    checkSupport context arguments[1]!
+    return
+  throwError "ENTRYPOINT_BUDGET: unreviewed conditional guard {expression}"
+
+private def checkSupportWith (checkNatural : GrammarContext → Expr → MetaM Unit)
+    (context : GrammarContext) (expression : Expr) : MetaM Unit := do
+  let expression := administrativeForm expression
+  unless expression.isAppOfArity `QuantumAlg.PauliString.support 2 do
+    throwError "ENTRYPOINT_BUDGET: unreviewed support statistic"
+  requireOwner `QuantumAlg.PauliString.support `QuantumAlg.Components.Pauli.String
+  let arguments := expression.getAppArgs
+  checkNatural context arguments[0]!
+  unless familyVariable context arguments[1]! do
+    throwError "ENTRYPOINT_BUDGET: support argument is not declared family data"
+
+private def checkPositiveWith (checkNatural : GrammarContext → Expr → MetaM Unit)
+    (context : GrammarContext) (expression : Expr) : MetaM Unit := do
+  let expression := administrativeForm expression
+  if ← checkDLPCardinality context expression then return
+  match expression with
+  | .fvar id =>
+      if context.positives.contains id then return
+  | _ => pure ()
+  if expression.isAppOfArity ``OfNat.ofNat 3 then
+    let arguments := expression.getAppArgs
+    unless (naturalLiteral? arguments[1]!).isSome do
+      throwError "ENTRYPOINT_BUDGET: positive numeral payload is not literal"
+    checkCanonicalInstance arguments[2]!
+    return
+  unless expression.isAppOfArity `PNat.mk 2 || expression.isAppOfArity ``Subtype.mk 4 do
+    throwError "ENTRYPOINT_BUDGET: literal positive dimension required"
+  let arguments := expression.getAppArgs
+  checkNatural context arguments[arguments.size - 2]!
+  unless ← isProof arguments[arguments.size - 1]! do
+    throwError "ENTRYPOINT_BUDGET: positive dimension certificate is not a proof"
+
+private def checkBoundedSumWith (checkNatural : GrammarContext → Expr → MetaM Unit)
+    (context : GrammarContext) (expression : Expr) : MetaM Unit := do
+  let arguments := expression.getAppArgs
+  unless expression.isAppOfArity `Finset.sum 5 &&
+      (← isDefEq arguments[1]! (mkConst ``Nat)) do
+    throwError "ENTRYPOINT_BUDGET: expected a Nat-valued finite sum"
+  checkArithmeticHead expression
+  checkCanonicalInstance arguments[2]!
+  let domain := arguments[0]!
+  let collection := administrativeForm arguments[3]!
+  if collection.isAppOfArity `Finset.range 1 then
+    checkNatural context collection.getAppArgs[0]!
+  else if collection.getAppFn.isConstOf `Finset.univ then
+    let domain ← whnfR domain
+    unless domain.isAppOfArity ``Fin 1 do
+      throwError "ENTRYPOINT_BUDGET: univ sum requires a finite dimension index"
+    checkNatural context domain.getAppArgs[0]!
+    for argument in collection.getAppArgs do
+      let type ← inferType argument
+      unless type.isSort do checkCanonicalInstance argument
+  else
+    throwError "ENTRYPOINT_BUDGET: unreviewed finite-sum collection"
+  let body := administrativeForm arguments[4]!
+  let .lam name parameterType body kind := body
+    | throwError "ENTRYPOINT_BUDGET: finite-sum body must be literal lambda syntax"
+  unless ← isDefEq parameterType domain do
+    throwError "ENTRYPOINT_BUDGET: finite-sum binder has wrong domain"
+  withLocalDecl name kind parameterType fun index =>
+    checkNatural { context with bounded := context.bounded.push index.fvarId! }
+      (body.instantiate1 index)
+
+private partial def readRealWith (checkNatural : GrammarContext → Expr → MetaM Unit)
+    (context : GrammarContext) (expression : Expr) : MetaM RealTerm := do
+  requireType expression `Real
+  let expression := administrativeForm expression
+  match expression with
+  | .fvar id =>
+      if context.precision.contains id then return .precision id
+      if context.family.contains id then return .family id
+      throwError "ENTRYPOINT_BUDGET: undeclared real-precision input"
+  | _ => pure ()
+  let arguments := expression.getAppArgs
+  if expression.isConstOf `Real.pi then
+    checkArithmeticHead expression
+    return .circleConstant
+  if expression.isAppOfArity ``OfNat.ofNat 3 then
+    let .lit (.natVal value) := arguments[1]!
+      | throwError "ENTRYPOINT_BUDGET: real numeral is not literal"
+    checkCanonicalInstance arguments[2]!
+    return .literal value
+  if expression.isAppOfArity `Nat.cast 3 || expression.isAppOfArity `NatCast.natCast 3 then
+    checkCanonicalInstance arguments[1]!
+    checkNatural context arguments[2]!
+    return .natural arguments[2]!
+  if expression.isAppOfArity `Real.log 1 then
+    checkArithmeticHead expression
+    return .log (← readRealWith checkNatural context arguments[0]!)
+  if expression.isAppOfArity `Real.logb 2 then
+    checkArithmeticHead expression
+    return .logb (← readRealWith checkNatural context arguments[0]!)
+      (← readRealWith checkNatural context arguments[1]!)
+  if expression.isAppOfArity `Inv.inv 3 || expression.isAppOfArity `Neg.neg 3 then
+    checkCanonicalInstance arguments[1]!
+    let value ← readRealWith checkNatural context arguments[2]!
+    return if expression.isAppOf `Inv.inv then .inv value else .neg value
+  let binary : Array Name := #[`HAdd.hAdd, `HSub.hSub, `HMul.hMul, `HDiv.hDiv]
+  if binary.any (expression.isAppOf ·) then
+    let (left, right) ← homogeneousOperands expression `Real
+    let left ← readRealWith checkNatural context left
+    let right ← readRealWith checkNatural context right
+    if expression.isAppOf `HAdd.hAdd then return .add left right
+    if expression.isAppOf `HSub.hSub then return .sub left right
+    if expression.isAppOf `HMul.hMul then return .mul left right
+    return .div left right
+  if expression.isAppOfArity `HPow.hPow 6 then
+    unless ← isDefEq arguments[0]! (mkConst `Real) do
+      throwError "ENTRYPOINT_BUDGET: real power has wrong carrier"
+    unless ← isDefEq arguments[1]! (mkConst ``Nat) do
+      throwError "ENTRYPOINT_BUDGET: only natural exponents are reviewed"
+    checkCanonicalInstance arguments[3]!
+    checkNatural context arguments[5]!
+    return .pow (← readRealWith checkNatural context arguments[4]!) arguments[5]!
+  throwError "ENTRYPOINT_BUDGET: unreviewed real arithmetic {expression}"
+
 mutual
   /-- Check a dimension-dependent proposition without allowing arbitrary hidden callbacks. -/
-  partial def checkCondition (context : GrammarContext) (expression : Expr) : MetaM Unit := do
-    let expression := administrativeForm expression
-    unless ← isProp expression do
-      throwError "ENTRYPOINT_BUDGET: conditional guard is not a proposition"
-    let arguments := expression.getAppArgs
-    if expression.isConstOf ``True || expression.isConstOf ``False then return
-    if expression.isAppOfArity ``And 2 || expression.isAppOfArity ``Or 2 then
-      checkCondition context arguments[0]!
-      checkCondition context arguments[1]!
-      return
-    if expression.isAppOfArity ``Not 1 then
-      checkCondition context arguments[0]!
-      return
-    if expression.isAppOfArity ``Eq 3 then
-      unless ← isDefEq arguments[0]! (mkConst ``Nat) do
-        throwError "ENTRYPOINT_BUDGET: only dimension equality is a budget guard"
-      checkNatural context arguments[1]!
-      checkNatural context arguments[2]!
-      return
-    if (expression.isAppOfArity `LT.lt 4 || expression.isAppOfArity `LE.le 4) then
-      unless ← isDefEq arguments[0]! (mkConst ``Nat) do
-        throwError "ENTRYPOINT_BUDGET: only dimension order is a budget guard"
-      checkCanonicalInstance arguments[1]!
-      checkNatural context arguments[2]!
-      checkNatural context arguments[3]!
-      return
-    if expression.isAppOfArity `Finset.Nonempty 2 then
-      checkSupport context arguments[1]!
-      return
-    throwError "ENTRYPOINT_BUDGET: unreviewed conditional guard {expression}"
+  partial def checkCondition (context : GrammarContext) (expression : Expr) : MetaM Unit :=
+    checkConditionWith checkNatural checkSupport context expression
 
   /-- Check `PauliString.support` on declared family data with a valid natural size parameter. -/
-  partial def checkSupport (context : GrammarContext) (expression : Expr) : MetaM Unit := do
-    let expression := administrativeForm expression
-    unless expression.isAppOfArity `QuantumAlg.PauliString.support 2 do
-      throwError "ENTRYPOINT_BUDGET: unreviewed support statistic"
-    requireOwner `QuantumAlg.PauliString.support `QuantumAlg.Components.Pauli.String
-    let arguments := expression.getAppArgs
-    checkNatural context arguments[0]!
-    unless familyVariable context arguments[1]! do
-      throwError "ENTRYPOINT_BUDGET: support argument is not declared family data"
+  partial def checkSupport (context : GrammarContext) (expression : Expr) : MetaM Unit :=
+    checkSupportWith checkNatural context expression
 
   /-- Boolean dimensions and literal model grants have closed syntax. -/
   partial def checkBoolean (context : GrammarContext) (expression : Expr) : MetaM Unit := do
@@ -533,25 +649,8 @@ mutual
     throwError "ENTRYPOINT_BUDGET: unreviewed Boolean expression"
 
   /-- Positive dimensions expose only a checked natural field and a proof. -/
-  partial def checkPositive (context : GrammarContext) (expression : Expr) : MetaM Unit := do
-    let expression := administrativeForm expression
-    if ← checkDLPCardinality context expression then return
-    match expression with
-    | .fvar id =>
-        if context.positives.contains id then return
-    | _ => pure ()
-    if expression.isAppOfArity ``OfNat.ofNat 3 then
-      let arguments := expression.getAppArgs
-      unless (naturalLiteral? arguments[1]!).isSome do
-        throwError "ENTRYPOINT_BUDGET: positive numeral payload is not literal"
-      checkCanonicalInstance arguments[2]!
-      return
-    unless expression.isAppOfArity `PNat.mk 2 || expression.isAppOfArity ``Subtype.mk 4 do
-      throwError "ENTRYPOINT_BUDGET: literal positive dimension required"
-    let arguments := expression.getAppArgs
-    checkNatural context arguments[arguments.size - 2]!
-    unless ← isProof arguments[arguments.size - 1]! do
-      throwError "ENTRYPOINT_BUDGET: positive dimension certificate is not a proof"
+  partial def checkPositive (context : GrammarContext) (expression : Expr) : MetaM Unit :=
+    checkPositiveWith checkNatural context expression
 
   /-- Inspect every primitive part of an event or axis coordinate. -/
   partial def checkCoordinate (context : GrammarContext) (expression : Expr) : MetaM Unit := do
@@ -624,35 +723,8 @@ mutual
     return false
 
   /-- A bounded sum stores and checks its body; the collection cannot be an input callback. -/
-  partial def checkBoundedSum (context : GrammarContext) (expression : Expr) : MetaM Unit := do
-    let arguments := expression.getAppArgs
-    unless expression.isAppOfArity `Finset.sum 5 &&
-        (← isDefEq arguments[1]! (mkConst ``Nat)) do
-      throwError "ENTRYPOINT_BUDGET: expected a Nat-valued finite sum"
-    checkArithmeticHead expression
-    checkCanonicalInstance arguments[2]!
-    let domain := arguments[0]!
-    let collection := administrativeForm arguments[3]!
-    if collection.isAppOfArity `Finset.range 1 then
-      checkNatural context collection.getAppArgs[0]!
-    else if collection.getAppFn.isConstOf `Finset.univ then
-      let domain ← whnfR domain
-      unless domain.isAppOfArity ``Fin 1 do
-        throwError "ENTRYPOINT_BUDGET: univ sum requires a finite dimension index"
-      checkNatural context domain.getAppArgs[0]!
-      for argument in collection.getAppArgs do
-        let type ← inferType argument
-        unless type.isSort do checkCanonicalInstance argument
-    else
-      throwError "ENTRYPOINT_BUDGET: unreviewed finite-sum collection"
-    let body := administrativeForm arguments[4]!
-    let .lam name parameterType body kind := body
-      | throwError "ENTRYPOINT_BUDGET: finite-sum body must be literal lambda syntax"
-    unless ← isDefEq parameterType domain do
-      throwError "ENTRYPOINT_BUDGET: finite-sum binder has wrong domain"
-    withLocalDecl name kind parameterType fun index =>
-      checkNatural { context with bounded := context.bounded.push index.fvarId! }
-        (body.instantiate1 index)
+  partial def checkBoundedSum (context : GrammarContext) (expression : Expr) : MetaM Unit :=
+    checkBoundedSumWith checkNatural context expression
 
   /-- Check Nat-valued budget syntax using the declared size, family and bounded-index roles. -/
   partial def checkNatural (context : GrammarContext) (expression : Expr) : MetaM Unit := do
@@ -742,56 +814,8 @@ mutual
     throwError "ENTRYPOINT_BUDGET: unreviewed Nat expression {expression}"
 
   /-- Parse real arithmetic while retaining its typed calibration structure. -/
-  partial def readReal (context : GrammarContext) (expression : Expr) : MetaM RealTerm := do
-    requireType expression `Real
-    let expression := administrativeForm expression
-    match expression with
-    | .fvar id =>
-        if context.precision.contains id then return .precision id
-        if context.family.contains id then return .family id
-        throwError "ENTRYPOINT_BUDGET: undeclared real-precision input"
-    | _ => pure ()
-    let arguments := expression.getAppArgs
-    if expression.isConstOf `Real.pi then
-      checkArithmeticHead expression
-      return .circleConstant
-    if expression.isAppOfArity ``OfNat.ofNat 3 then
-      let .lit (.natVal value) := arguments[1]!
-        | throwError "ENTRYPOINT_BUDGET: real numeral is not literal"
-      checkCanonicalInstance arguments[2]!
-      return .literal value
-    if expression.isAppOfArity `Nat.cast 3 || expression.isAppOfArity `NatCast.natCast 3 then
-      checkCanonicalInstance arguments[1]!
-      checkNatural context arguments[2]!
-      return .natural arguments[2]!
-    if expression.isAppOfArity `Real.log 1 then
-      checkArithmeticHead expression
-      return .log (← readReal context arguments[0]!)
-    if expression.isAppOfArity `Real.logb 2 then
-      checkArithmeticHead expression
-      return .logb (← readReal context arguments[0]!) (← readReal context arguments[1]!)
-    if expression.isAppOfArity `Inv.inv 3 || expression.isAppOfArity `Neg.neg 3 then
-      checkCanonicalInstance arguments[1]!
-      let value ← readReal context arguments[2]!
-      return if expression.isAppOf `Inv.inv then .inv value else .neg value
-    let binary : Array Name := #[`HAdd.hAdd, `HSub.hSub, `HMul.hMul, `HDiv.hDiv]
-    if binary.any (expression.isAppOf ·) then
-      let (left, right) ← homogeneousOperands expression `Real
-      let left ← readReal context left
-      let right ← readReal context right
-      if expression.isAppOf `HAdd.hAdd then return .add left right
-      if expression.isAppOf `HSub.hSub then return .sub left right
-      if expression.isAppOf `HMul.hMul then return .mul left right
-      return .div left right
-    if expression.isAppOfArity `HPow.hPow 6 then
-      unless ← isDefEq arguments[0]! (mkConst `Real) do
-        throwError "ENTRYPOINT_BUDGET: real power has wrong carrier"
-      unless ← isDefEq arguments[1]! (mkConst ``Nat) do
-        throwError "ENTRYPOINT_BUDGET: only natural exponents are reviewed"
-      checkCanonicalInstance arguments[3]!
-      checkNatural context arguments[5]!
-      return .pow (← readReal context arguments[4]!) arguments[5]!
-    throwError "ENTRYPOINT_BUDGET: unreviewed real arithmetic {expression}"
+  partial def readReal (context : GrammarContext) (expression : Expr) : MetaM RealTerm :=
+    readRealWith checkNatural context expression
 end
 
 /-- Event constructors belong to the already checked model, never to a run projection. -/

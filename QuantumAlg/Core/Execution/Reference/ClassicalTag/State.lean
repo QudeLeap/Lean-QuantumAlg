@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.Reference.ClassicalTag
 import all QuantumAlg.Core.Execution.State.Coordinates
 import all QuantumAlg.Core.Execution.State
-import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-!
 # Exchange a mathematical history label with an external reference tag

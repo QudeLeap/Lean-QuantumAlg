@@ -12,27 +12,8 @@ import all QuantumAlg.Primitives.MAU.Inversion.Endpoint.NativeSize
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.ForwardBudgetSyntax
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.CorrectedSizeSyntax
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.LiteralSeed
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Input.Preparation
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Native.Budget
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Resources
-import all QuantumAlg.Primitives.MAU.Multiplication.Accumulate.Gidney.NativeResources
-import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
 import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Util.Entrypoint.Literal.Nat
-import all QuantumAlg.Core.Algorithm.AlgorithmRun
-import all QuantumAlg.Core.Algorithm.Problem
-import all QuantumAlg.Core.Algorithm.Solves
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Output
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Primitives.MAU.Inversion.Basic
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Agreement
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Specification
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Target
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.State
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Accumulate.Runtime.Resources
 
 /-!
 # Complete native modular-add inversion on the original unit domain

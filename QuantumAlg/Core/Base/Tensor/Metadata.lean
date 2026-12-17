@@ -32,7 +32,7 @@ noncomputable section
 def tensor (ψ : PureState (Qubits m)) (φ : PureState (Qubits n)) :
     PureState (Qubits (m + n)) :=
   ofNormalized (ψ.state.tensor φ.state)
-    (ψ.system_idx ++ φ.system_idx)
+    (ψ.systemIdx ++ φ.systemIdx)
 
 @[simp]
 lemma coe_tensor (ψ : PureState (Qubits m)) (φ : PureState (Qubits n)) :
@@ -41,8 +41,8 @@ lemma coe_tensor (ψ : PureState (Qubits m)) (φ : PureState (Qubits n)) :
         (φ : HilbertVector (Qubits n)) := rfl
 
 @[simp]
-lemma tensor_system_idx (ψ : PureState (Qubits m)) (φ : PureState (Qubits n)) :
-    (ψ.tensor φ).system_idx = ψ.system_idx ++ φ.system_idx := rfl
+lemma tensor_systemIdx (ψ : PureState (Qubits m)) (φ : PureState (Qubits n)) :
+    (ψ.tensor φ).systemIdx = ψ.systemIdx ++ φ.systemIdx := rfl
 
 @[simp]
 lemma tensor_apply (ψ : PureState (Qubits m)) (φ : PureState (Qubits n))

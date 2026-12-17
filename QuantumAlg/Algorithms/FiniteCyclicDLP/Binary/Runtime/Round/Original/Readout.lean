@@ -8,9 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Round.Reference
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.ReadoutKeys
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Reusable.Readout
-import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.QubitReadouts
 
 /-! # The actual named readout cells decode exactly the original physical exponent coordinates -/
 

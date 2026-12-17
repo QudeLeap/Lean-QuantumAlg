@@ -7,17 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Source
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Reuse
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Reuse.Forward
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Reset.Word
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Reset
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.Ports
-import all QuantumAlg.Util.NumberTheory.SharedEEA.InverseOutput.Canonical
 
 /-!
 # Actual full-Y reset discharges the original reused EEA boundary

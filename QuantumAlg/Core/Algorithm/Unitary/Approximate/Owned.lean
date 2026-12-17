@@ -12,9 +12,6 @@ public import QuantumAlg.Core.Base.Gate.OperatorNorm.Reindex
 import QuantumAlg.Util.Entrypoint.Bootstrap
 import all QuantumAlg.Core.Algorithm.Unitary.Owned
 import all QuantumAlg.Core.Algorithm.Unitary.Approximate.Endpoint
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Base.Gate.OperatorNorm.Reindex
 
 /-!

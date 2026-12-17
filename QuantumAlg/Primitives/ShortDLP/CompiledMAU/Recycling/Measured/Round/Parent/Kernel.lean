@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Core.Execution.State
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing.Parent
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Readout.Born
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-! # Original parent-store observation kernel for one measured short-DLP round -/
 

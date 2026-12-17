@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Components
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Predicates
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Refresh.Resources
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Boundary.Resources
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Boundary
 
 /-!

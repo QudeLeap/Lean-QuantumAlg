@@ -8,10 +8,6 @@ module
 
 public import QuantumAlg.Components.QubitPrimitive.Semantics
 import all QuantumAlg.Components.QubitPrimitive.Semantics
-import all QuantumAlg.Components.QubitPrimitive.Placement
-import all QuantumAlg.Components.GateModel.Algorithm.Permutation
-import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Layout.Qubit
 
 /-!
 # Addressed native permutations on binary coordinates

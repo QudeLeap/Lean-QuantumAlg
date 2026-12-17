@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Exponentiation.Gidney.Program
-import all QuantumAlg.Components.Encoded.BitGates.Word.Xor
 import all QuantumAlg.Util.Nat.FixedWidth.Unit.Power.Oracle
 
 /-!

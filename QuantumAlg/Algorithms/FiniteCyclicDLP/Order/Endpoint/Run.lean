@@ -8,8 +8,8 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Batch
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Recovery.Native.Selection
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Amplification.Model
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Resources.Modulus
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Amplification.Model
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Resources.Modulus
 public import QuantumAlg.Components.Classical.FiniteCyclicDLP.Trivial.Native
 import all QuantumAlg.Core.Execution.Interpret.Laws
 import all QuantumAlg.Core.Execution.Classical.Pushforward

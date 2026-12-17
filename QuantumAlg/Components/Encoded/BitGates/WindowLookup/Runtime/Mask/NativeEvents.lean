@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Controlled.GateCounts
-import all QuantumAlg.Core.Execution.Composition.Resources
 
 /-! # The actual fixed mask emits only its original native gate coordinates -/
 

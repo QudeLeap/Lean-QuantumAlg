@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Coefficient.Window.Program
-import all QuantumAlg.Primitives.MAU.Addition.TTK.Resources
 
 /-!
 # Bounds for the actual controlled arithmetic window lists

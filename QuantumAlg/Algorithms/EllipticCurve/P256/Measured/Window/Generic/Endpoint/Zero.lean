@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.EllipticCurve.P256.Measured.Window.Generic.Endpoint.Circuit
 import all QuantumAlg.Core.Algorithm.AlgorithmRun.FixedOutput
-import all QuantumAlg.Core.Execution.Borrowed
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output.Zero
 
 /-! # Physical zero on the shared P-256 bank after the terminal checked readout -/

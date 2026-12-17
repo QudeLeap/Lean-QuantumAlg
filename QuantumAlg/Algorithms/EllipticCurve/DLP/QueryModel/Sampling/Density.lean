@@ -9,10 +9,7 @@ module
 public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Fourier
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Sampling.Laws
 import all QuantumAlg.Core.Execution.Basis.Seeded.Local
-import all QuantumAlg.Core.Execution.State.Preservation
 import all QuantumAlg.Core.Execution.Unitary.Local
-import all QuantumAlg.Core.Base.Gate.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
 
 /-!
 # Actual local density before intrinsic ECDLP readout

@@ -606,8 +606,8 @@ lemma sourceOperator_apply_zero {n : Nat}
 
 /-- Canonical physical placement of the complete search register. -/
 def layout (n : Nat) : QubitLayout n where
-  physical_idx := fun index => index.val
-  physical_idx_injective := fun _ _ h => Fin.ext h
+  physicalIdx := fun index => index.val
+  physicalIdxInjective := fun _ _ h => Fin.ext h
 
 @[simp] lemma layout_systemIdx (n : Nat) :
     (layout n).systemIdx = List.range n := by
@@ -619,7 +619,7 @@ def inputState (n : Nat) : QubitLayout.State (layout n) where
   state := PureState.ofNormalized
     (NormalizedVector.ket (R := Qubits n) (0 : Fin (2 ^ n)))
     (layout n).systemIdx
-  system_idx_eq := rfl
+  systemIdxEq := rfl
 
 /-- Grover succeeds exactly when the returned full-register index satisfies
 the same predicate queried by the circuit. -/
@@ -634,7 +634,7 @@ def evolvedState {n : Nat} (marked : Fin (2 ^ n) → Bool) (k : Nat) :
       ((sourceOperator marked k).apply
         (NormalizedVector.ket (R := Qubits n) (0 : Fin (2 ^ n))))
       (layout n).systemIdx
-    system_idx_eq := rfl }
+    systemIdxEq := rfl }
 
 lemma evolvedState_vector {n : Nat}
     (marked : Fin (2 ^ n) → Bool)

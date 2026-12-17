@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Context.Union.State
 import all QuantumAlg.Core.Execution.State.History
-import all QuantumAlg.Core.Execution.Classical.Branch
 
 /-!
 # Exact frame coordinates through history and classical selection

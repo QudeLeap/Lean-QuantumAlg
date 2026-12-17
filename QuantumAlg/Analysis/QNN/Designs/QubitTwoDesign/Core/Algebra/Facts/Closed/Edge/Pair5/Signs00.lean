@@ -14,8 +14,6 @@ section
 
 namespace QuantumAlg.QubitTwoDesign.OctNumeratorClosed.Edge.Pair5
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 4000000 in
 -- Kernel reduction checks all 48 possible right factors in this fixed-sign shard.
 /-- The fixed-sign `00` edge-pair 5 numerator stays closed under right multiplication. -/
 lemma signs00 :

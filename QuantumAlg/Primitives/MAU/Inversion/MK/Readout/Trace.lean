@@ -4518,7 +4518,7 @@ lemma
                     tail.succ counterWidth p x)).registers := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro hk roundIndex hroundIndex
         exact
           fixedRoundModeControlledSemanticReadoutPrefixState_readoutCertificate_of_arithmetic

@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Algorithm.Unitary.Owned.Size
 public import QuantumAlg.Primitives.FTQC.Toffoli7T.Base
 public import QuantumAlg.Core.Base.UnitaryCircuit.Size
 import all QuantumAlg.Primitives.FTQC.Toffoli7T.Base
-import all QuantumAlg.Primitives.FTQC.CliffordLayers
-import all QuantumAlg.Analysis.FTQC.CliffordT.Word
 import all QuantumAlg.Analysis.FTQC.CliffordT.Identities
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Parallel

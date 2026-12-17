@@ -11,9 +11,6 @@ public import QuantumAlg.Primitives.Trotter.PauliRotation.Parity
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Parity
 public import QuantumAlg.Primitives.Trotter.PauliRotation.Tensor
 import all QuantumAlg.Primitives.Trotter.PauliRotation.Tensor
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Components.Kets
 import all QuantumAlg.Components.Gates
 import all QuantumAlg.Components.Pauli.Letter
 

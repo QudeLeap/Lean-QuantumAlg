@@ -6,15 +6,14 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.Probability
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Execution
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Execution
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.State
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.BornBridge.Probability
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
 import all QuantumAlg.Core.Execution.Measurement.Cells.Laws
 import all QuantumAlg.Core.Execution.Measurement.Readout
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-!
 # Executed readout law of the known-order sampler

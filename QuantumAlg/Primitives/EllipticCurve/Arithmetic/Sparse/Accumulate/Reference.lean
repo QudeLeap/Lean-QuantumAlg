@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Accumulate.Correctness
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Sparse.Accumulate.Square.Program
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-! # Coherent sparse multiply-accumulate and square subtraction beside a Reference -/
 

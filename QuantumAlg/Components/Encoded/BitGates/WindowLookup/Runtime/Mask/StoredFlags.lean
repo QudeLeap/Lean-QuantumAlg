@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.LayerAlignment
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Allocated
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-! # Every fixed selector reads its real resident flag in the original Store -/
 

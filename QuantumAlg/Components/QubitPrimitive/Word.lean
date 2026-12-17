@@ -8,13 +8,7 @@ module
 
 public import QuantumAlg.Components.QubitPrimitive.Basis
 import all QuantumAlg.Components.QubitPrimitive.Basis
-import all QuantumAlg.Components.QubitPrimitive.Semantics
-import all QuantumAlg.Components.QubitPrimitive.Operator
-import all QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Core.Base.Layout.Qubit
-import all QuantumAlg.Core.Base.Gate.Unitary
 import all QuantumAlg.Core.Base.Gate.Unitary.Permutation
-import all QuantumAlg.Util.FinPow.BinaryBasis
 
 /-!
 # Exact binary-word semantics of placed native primitives

@@ -9,14 +9,9 @@ module
 public import QuantumAlg.Primitives.MAU.Division.Endpoint.Execution
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Primitives.MAU.Division.Endpoint.Execution
-import all QuantumAlg.Primitives.MAU.Division.SharedEEA.Program
-import all QuantumAlg.Primitives.MAU.Division.SharedEEA.Execution.Runtime
 import all QuantumAlg.Primitives.MAU.Multiplication.VariableGidney.Endpoint.Size
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.CorrectedSchedule.Size
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Payload.Runtime.Size
-import all QuantumAlg.Components.Encoded.BitGates.FullPlacement
-import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Stored size of the actual shared-EEA division execution -/
 

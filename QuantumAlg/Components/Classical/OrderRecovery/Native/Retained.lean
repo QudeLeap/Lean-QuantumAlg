@@ -10,8 +10,6 @@ import all QuantumAlg.Components.Classical.OrderRecovery.Native.Correctness
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Preservation
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Resources
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Space
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
-import all QuantumAlg.Core.Execution.Trace.Bounds
 import all QuantumAlg.Core.Execution.Trace.Composition
 
 /-!

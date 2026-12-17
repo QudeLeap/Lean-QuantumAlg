@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Write
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Prepare.Readout
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Length.Copy.Mask
 
 /-!
 # Complete actual native length write equals the original region-size XOR

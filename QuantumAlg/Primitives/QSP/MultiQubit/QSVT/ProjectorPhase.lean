@@ -12,8 +12,6 @@ public import QuantumAlg.Components.Gates.Rotation.Operator
 import all QuantumAlg.Components.Oracle.Reflection
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Components.Gates.Rotation.Operator
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Native projector phase blocks

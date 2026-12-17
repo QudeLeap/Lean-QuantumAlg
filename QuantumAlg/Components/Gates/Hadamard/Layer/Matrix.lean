@@ -8,20 +8,8 @@ module
 
 public import QuantumAlg.Components.Gates.Hadamard.Layer
 import all QuantumAlg.Components.Gates.Hadamard.Layer
-import all QuantumAlg.Components.Gates.Hadamard.Layer.Layout
 import all QuantumAlg.Components.Gates.SingleQubit.Entries
-import all QuantumAlg.Components.GateModel.Algorithm
-import all QuantumAlg.Core.Base.Gate.Placement.Construction
-import all QuantumAlg.Components.Gates.Construction
 import all QuantumAlg.Core.Base.UnitaryCircuit.Tensor.Matrix
-import all QuantumAlg.Core.Base.UnitaryCircuit.Layout
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Base.Layout.Quantum.Append
-import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Gate.Placement.Permutation
-import all QuantumAlg.Core.Base.Gate.Unitary
-import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Exact physical matrix of the parallel Hadamard layer

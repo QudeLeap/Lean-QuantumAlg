@@ -10,7 +10,6 @@ import all QuantumAlg.Primitives.ShortDLP.Oracle.Stage
 import all QuantumAlg.Primitives.QFT.Native.Inverse.FourierMatrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Suffix.Matrix
-import all QuantumAlg.Core.Base.Tensor.Certified
 
 /-!
 # Exact native inverse-Fourier readout

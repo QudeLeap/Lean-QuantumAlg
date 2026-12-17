@@ -9,10 +9,6 @@ module
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Branch
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Semantics
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.Gate.Unitary.Reindex
-
-import all QuantumAlg.Core.Execution.Classical.MapLaws
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Actual measured reset through complete physical-wire equality

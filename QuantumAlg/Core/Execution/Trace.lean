@@ -13,8 +13,6 @@ public import QuantumAlg.Core.Base.Accounting.Event.Composition
 public import QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Execution.Circuit
 import all QuantumAlg.Core.Base.Depth.Expr
-import all QuantumAlg.Core.Base.Accounting.ResourcePool
-import all QuantumAlg.Core.Base.Accounting.Space
 
 /-!
 # Actual circuit path accounting

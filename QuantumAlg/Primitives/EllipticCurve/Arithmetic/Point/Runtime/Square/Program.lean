@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Runtime.Gates
-import all QuantumAlg.Components.Encoded.BitGates.Word.CopyValue
 
 /-!
 # A fixed runtime negative-square child on the original complete bank

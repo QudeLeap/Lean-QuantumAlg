@@ -8,7 +8,6 @@ module
 
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.EllipticCurve.PointAddition.StructuredCircuit
-import all QuantumAlg.Components.Encoded.BitGates.Realization
 import all QuantumAlg.Components.Encoded.BitGates.CircuitLifting
 import all QuantumAlg.Primitives.EllipticCurve.ScalarMultiplication.Endpoint
 
@@ -500,10 +499,10 @@ lemma apply_clean_ket_with_certified_run (w : Witness E schedule cert)
       {sp : Fin (2 ^ schedule.length) × AffinePoint E //
         cert.genericDomain sp.1 sp.2}) :
     ∃ run : Run E schedule,
-      run.startsAt = input.1.2 ∧
+      run.startsAt = input.val.2 ∧
         (∀ i : Fin schedule.length,
-          run.controls i = bitControl schedule input.1.1 i) ∧
-        run.outputPoint = cert.output input.1.1 input.1.2 ∧
+          run.controls i = bitControl schedule input.val.1 i) ∧
+        run.outputPoint = cert.output input.val.1 input.val.2 ∧
         w.program.applyNormalized environment
           (NormalizedVector.ket
           ((QubitLayout.canonical w.encoding.width).basisEquiv.symm
@@ -518,12 +517,12 @@ lemma apply_clean_ket_with_certified_run (w : Witness E schedule cert)
             (w.encoding.encode
               (({ data :=
                     ({ input := input
-                       targetX := (cert.output input.1.1 input.1.2).x
-                       targetY := (cert.output input.1.1 input.1.2).y
+                       targetX := (cert.output input.val.1 input.val.2).x
+                       targetY := (cert.output input.val.1 input.val.2).y
                        flag := false } : Data E schedule cert)
                   run := run } : EndpointRunState E schedule cert),
                 run.updatedTraceData)))) := by
-  rcases cert.exists_run input.1.1 input.1.2 input.2 with
+  rcases cert.exists_run input.val.1 input.val.2 input.property with
     ⟨run, hstart, hcontrols, houtput⟩
   let initialData : Data E schedule cert :=
     { input := input, targetX := 0, targetY := 0, flag := false }
@@ -597,8 +596,8 @@ lemma apply_clean_ket (w : StructuredCircuitWitness E schedule cert)
           ((QubitLayout.canonical w.encoding.width).basisEquiv.symm
         (w.encoding.encode
           ({ input := input
-             targetX := (cert.output input.1.1 input.1.2).x
-             targetY := (cert.output input.1.1 input.1.2).y
+             targetX := (cert.output input.val.1 input.val.2).x
+             targetY := (cert.output input.val.1 input.val.2).y
              flag := false } : Data E schedule cert)))) := by
   simpa [encodedStep, Data.addIntoTarget, Data.outputPoint, Data.scalar,
     Data.startPoint] using
@@ -612,11 +611,11 @@ lemma clean_input_has_run
       {sp : Fin (2 ^ schedule.length) × AffinePoint E //
         cert.genericDomain sp.1 sp.2}) :
     ∃ run : Run E schedule,
-      run.startsAt = input.1.2 ∧
+      run.startsAt = input.val.2 ∧
         (∀ i : Fin schedule.length,
-          run.controls i = bitControl schedule input.1.1 i) ∧
-        run.outputPoint = cert.output input.1.1 input.1.2 :=
-  cert.exists_run input.1.1 input.1.2 input.2
+          run.controls i = bitControl schedule input.val.1 i) ∧
+        run.outputPoint = cert.output input.val.1 input.val.2 :=
+  cert.exists_run input.val.1 input.val.2 input.property
 
 /-- Clean encoded-basis action together with the certified schedule run. -/
 lemma apply_clean_ket_with_run
@@ -634,14 +633,14 @@ lemma apply_clean_ket_with_run
           ((QubitLayout.canonical w.encoding.width).basisEquiv.symm
         (w.encoding.encode
           ({ input := input
-             targetX := (cert.output input.1.1 input.1.2).x
-             targetY := (cert.output input.1.1 input.1.2).y
+             targetX := (cert.output input.val.1 input.val.2).x
+             targetY := (cert.output input.val.1 input.val.2).y
              flag := false } : Data E schedule cert)))) ∧
     ∃ run : Run E schedule,
-      run.startsAt = input.1.2 ∧
+      run.startsAt = input.val.2 ∧
         (∀ i : Fin schedule.length,
-          run.controls i = bitControl schedule input.1.1 i) ∧
-        run.outputPoint = cert.output input.1.1 input.1.2 :=
+          run.controls i = bitControl schedule input.val.1 i) ∧
+        run.outputPoint = cert.output input.val.1 input.val.2 :=
   ⟨apply_clean_ket w input, clean_input_has_run (E := E) (schedule := schedule)
     (cert := cert) input⟩
 

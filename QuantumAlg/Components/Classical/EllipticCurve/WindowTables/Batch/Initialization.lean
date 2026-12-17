@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Frame.Separation
 import all QuantumAlg.Components.Classical.Modular.NativePower.Multiply
-import all QuantumAlg.Core.Execution.Store.Read
 
 /-!
 # Actual batch initializer values

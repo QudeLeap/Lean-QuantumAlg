@@ -9,8 +9,6 @@ module
 import all QuantumAlg.Primitives.QFT.Semiclassical.Refined.Lowering
 import all QuantumAlg.Primitives.QFT.Semiclassical.Execution.SourceRows
 import all QuantumAlg.Core.Execution.Store.MarginalSum
-import all QuantumAlg.Core.Execution.Basis.Seeded
-import all QuantumAlg.Core.Execution.MarginalLaws
 
 /-!
 # Actual stored observations of the separately counted Fourier program

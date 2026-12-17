@@ -8,13 +8,6 @@ module
 
 public import QuantumAlg.Primitives.QFT.Source.Recurrence
 import all QuantumAlg.Primitives.QFT.Source.Recurrence
-import all QuantumAlg.Primitives.QFT.Source.Matrix
-import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Primitives.QFT.Mathematics
-import all QuantumAlg.Util.FinPow.BitReverse
-import all QuantumAlg.Components.Gates.Operator
-import all QuantumAlg.Util.Complex
-import Mathlib.Tactic.FinCases
 
 /-!
 # Closed Fourier matrix before the final native swaps

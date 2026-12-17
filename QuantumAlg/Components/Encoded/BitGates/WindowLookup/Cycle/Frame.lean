@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unitary
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Unlookup.Frame
-import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Shared addresses and physical targets of the load and measured unlookup -/
 

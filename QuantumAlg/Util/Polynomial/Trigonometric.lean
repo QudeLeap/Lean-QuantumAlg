@@ -12,7 +12,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Tactic
 
 /-!
 # Trigonometric polynomials

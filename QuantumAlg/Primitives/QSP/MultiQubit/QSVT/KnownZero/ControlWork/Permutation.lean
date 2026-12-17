@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.ControlWork
-import all QuantumAlg.Components.QubitPrimitive.Basis
 
 /-!
 # Full permutation of the restored final-control flip

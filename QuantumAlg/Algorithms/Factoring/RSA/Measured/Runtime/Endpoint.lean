@@ -26,7 +26,7 @@ open Execution EkeraHastadStyle.Canonical
 
 local instance {α : Type} : DecidableEq α := Classical.decEq α
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 variable (base : RuntimeCtx .quantum) (empty : base.quantumWires = []) (N : Nat)
 
 private abbrev Caller := borrowedContext base N

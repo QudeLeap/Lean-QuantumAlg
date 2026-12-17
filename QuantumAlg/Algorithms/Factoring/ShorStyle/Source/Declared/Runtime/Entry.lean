@@ -14,7 +14,6 @@ import all QuantumAlg.Core.Execution.Input.Successor
 import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Initialized
-import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Completion
 
 /-!
 # The genuine initialized and completed producers supply local physical admission

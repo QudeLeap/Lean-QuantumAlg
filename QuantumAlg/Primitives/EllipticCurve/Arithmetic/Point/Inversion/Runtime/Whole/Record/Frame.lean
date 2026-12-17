@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Record
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Values.Input
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Whole.Source.Values
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Load
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Runtime.Unload.Source
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Initial.Length.Write
 
 /-!
 # Complete structural reads after both actual six-stage EEA records

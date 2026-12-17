@@ -11,11 +11,9 @@ public import QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Comple
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Batch.Packing.State
 import all QuantumAlg.Core.Execution.Restart.Range
 import all QuantumAlg.Core.Execution.Restart.Reassociation
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.First
-import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Round.Schedule
 import all QuantumAlg.Algorithms.EllipticCurve.DLP.QueryModel.Recovery.Completion
 

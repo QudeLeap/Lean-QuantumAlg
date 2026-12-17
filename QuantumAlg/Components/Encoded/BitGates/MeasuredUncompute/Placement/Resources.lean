@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.MeasuredUncompute.Placement
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Execution.Selected.FiniteUnitary
 
 /-!
 # Literal resources of the actual equal-wire placed reset

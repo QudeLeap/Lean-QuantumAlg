@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Core.Execution.Selected.WordTree
 import all QuantumAlg.Core.Execution.Interpret.Laws
-import all QuantumAlg.Core.Execution.Classical.Branch
 import all QuantumAlg.Core.Execution.Classical.Pushforward
 
 /-! # Complete output blocks of the literal stored-word selection tree -/

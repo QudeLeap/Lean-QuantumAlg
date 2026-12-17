@@ -26,7 +26,7 @@ namespace VariableModularMul
 
 noncomputable section
 
-variable [params : Parameters]
+variable {wordWidth : Nat} [params : FittedModulus wordWidth]
 
 /-- Exact qubit width of a width-`f` common variable-multiplication carrier. -/
 def physicalWidthFor (f : Nat) : Nat :=
@@ -543,7 +543,7 @@ namespace VariableModularMulSchedule
 
 noncomputable section
 
-variable [params : VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params : VariableModularMul.FittedModulus wordWidth]
 
 /-- Closed Toffoli bound for a complete width-`f` schedule. -/
 def toffoliBoundFor (f : Nat) : Nat :=
@@ -585,7 +585,6 @@ def unitDepthBoundFor (f : Nat) : Nat :=
 def unitDepthBound : Nat :=
   unitDepthBoundFor params.width
 
-set_option exponentiation.threshold 2048 in
 /-- Reversing the doubling source list preserves its strict event pool. -/
 lemma inverseDoublingCircuit_eventCost :
     inverseDoublingCircuit.eventCost =

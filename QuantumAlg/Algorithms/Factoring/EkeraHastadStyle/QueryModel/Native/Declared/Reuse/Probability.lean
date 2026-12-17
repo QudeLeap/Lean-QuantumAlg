@@ -10,8 +10,6 @@ import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.De
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Probability
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Selected.Law
 import all QuantumAlg.Primitives.ZReset.Bank.Parallel.Observation
-import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
-import all QuantumAlg.Core.Execution.Reference.Observation
 import all QuantumAlg.Core.Execution.Reference.Probability
 
 /-!

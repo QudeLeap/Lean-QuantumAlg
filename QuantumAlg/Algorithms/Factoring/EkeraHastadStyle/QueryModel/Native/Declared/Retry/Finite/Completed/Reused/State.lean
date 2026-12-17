@@ -55,10 +55,25 @@ lemma nextCompleted_execution_readout_pure {Reference : Register}
     (fun store => store.read (.storage (Retry.factorRef base noQuantum N).toCStorageRef))
     value
 
-private irreducible_def sealedNextRun : AlgorithmRun (model N)
+-- The certificate keeps conversion from expanding the entire state transition.
+private opaque sealedNextRunCertificate :
+    { run : AlgorithmRun (model N)
+        (Retry.context base noQuantum N) (Retry.context base noQuantum N)
+        (LatticeBatchRecoveryOutput.OutputShape N) //
+      run = nextCompletedRun base noQuantum N input } :=
+  ⟨_, rfl⟩
+
+@[no_expose] private def sealedNextRun : AlgorithmRun (model N)
     (Retry.context base noQuantum N) (Retry.context base noQuantum N)
     (LatticeBatchRecoveryOutput.OutputShape N) :=
-  nextCompletedRun base noQuantum N input
+  (sealedNextRunCertificate base noQuantum N input).val
+
+private lemma sealedNextRun_def :
+    sealedNextRun base noQuantum N input =
+      nextCompletedRun base noQuantum N input :=
+  (sealedNextRunCertificate base noQuantum N input).property
+
+attribute [irreducible] sealedNextRun
 
 private lemma sealedNextRun_code :
     (sealedNextRun base noQuantum N input).code =

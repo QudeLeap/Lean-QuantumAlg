@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Real
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Execution.Complex
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Counts
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Resources
-import all QuantumAlg.Components.Gates.Toffoli.Refinement.Counts
-import all QuantumAlg.Components.GateModel.Algorithm
 
 /-!
 # Separate native gate bounds for Hermitian polynomial transformations

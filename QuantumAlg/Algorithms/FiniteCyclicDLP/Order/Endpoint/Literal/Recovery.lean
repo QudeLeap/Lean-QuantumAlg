@@ -7,9 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Endpoint.Literal.Events
-import all QuantumAlg.Components.Classical.ConstantWord.Trace
-import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Resources
-import all QuantumAlg.Components.Classical.NumberTheory.Checked.Native.Resources
 
 /-! # Independent native recovery coordinates of the all-order program -/
 

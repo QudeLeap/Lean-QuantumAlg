@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Base.Gate.Placement
 import all QuantumAlg.Core.Base.Gate.Placement
-import all QuantumAlg.Core.Base.Layout.Signature
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding.Operator
 
 /-!

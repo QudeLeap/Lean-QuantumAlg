@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Loop
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Zero
-import all QuantumAlg.Core.Execution.Owned.ClassicalInputs
 
 /-!
 # Actual width-only Shor run at the real failure target

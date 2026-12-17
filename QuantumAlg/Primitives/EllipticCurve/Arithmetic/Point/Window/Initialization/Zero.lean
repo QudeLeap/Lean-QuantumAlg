@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Initialization.Blank
 import all QuantumAlg.Components.Encoded.Circuit.Placement
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.Seed
 
 /-!
 # Complete affine loading from the literal zero bank

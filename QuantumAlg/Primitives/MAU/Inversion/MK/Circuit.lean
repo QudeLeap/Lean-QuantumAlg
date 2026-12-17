@@ -9,11 +9,7 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Compact.Correction
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Compact.Fold
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.RoutedRound
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit.Semantics
-import all QuantumAlg.Primitives.MAU.Inversion.MK.Termination
-import all QuantumAlg.Util.NumberTheory.Binary.GCD.Termination
 
 /-!
 # Static fixed-round inversion circuit
@@ -1255,7 +1251,6 @@ lemma roundStep_eq_structured_of_clean
     tail counterWidth comparisonIndex roundIndex workIndex _ hworkPadded]
   rfl
 
-set_option maxHeartbeats 800000 in
 -- The six-way physical branch dispatch normalizes the entire round boundary record.
 /-- One encoded fixed round reaches the exact clean physical/source boundary.
 The proof dispatches over the six source branches, certifies their raw physical
@@ -1992,7 +1987,6 @@ lemma initial_cleanPrefixInvariant
       BinaryLabelEncoding.finIdentityBit,
       BinaryLabelEncoding.ofEquivBit, WireAddress.bitIndex]
 
-set_option maxHeartbeats 800000 in
 -- Prefix induction repeatedly normalizes one full routed round and its invariants.
 /-- Every bounded prefix of the static round ledger is a structured state
 satisfying the exact physical/source prefix invariant. -/
@@ -2144,7 +2138,6 @@ lemma foldPrefix_cleanInvariant
               boundary.routePreserved i hne
             _ = false := inv.route_fresh i (by omega)
 
-set_option maxHeartbeats 800000 in
 -- Closing the full fold rewrites the bounded prefix into the fixed source endpoint.
 /-- The complete static fold reaches the encoded clean endpoint whose source
 readout is exactly the fixed `2n` Montgomery--Kaliski state. -/

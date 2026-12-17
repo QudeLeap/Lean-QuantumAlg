@@ -10,8 +10,6 @@ public import QuantumAlg.Core.Base.Oracle.Model
 import all QuantumAlg.Core.Base.Oracle.Model
 public import QuantumAlg.Core.Base.Layout.Quantum.Embedding
 import all QuantumAlg.Core.Base.Layout.Quantum.Embedding
-import all QuantumAlg.Core.Base.Layout.Quantum.Selection
-import all QuantumAlg.Core.Base.Control.Operator
 public import QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Base.Tensor.Certified
 

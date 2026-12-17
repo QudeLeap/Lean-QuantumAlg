@@ -10,23 +10,8 @@ import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Seeded
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Seeded.Input
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Readout
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Call.Readout.Source
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Frame.Field
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports
-import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Ports.Field
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Inversion.Normal.Readout.Payload
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Resident.WidthPlacement.Coordinates.Words
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Layout
-import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.RegisterFrame
-import all QuantumAlg.Components.Encoded.BitGates.BitEquality
-import all QuantumAlg.Components.Encoded.BitGates.GateSpec
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Measured.Fiber.Set
-import all QuantumAlg.Util.Nat.FixedWidth
 
 /-!
 # Full-word label updates on the same seeded point frame

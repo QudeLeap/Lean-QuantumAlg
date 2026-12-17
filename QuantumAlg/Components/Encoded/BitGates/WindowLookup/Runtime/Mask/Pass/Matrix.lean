@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.Schedule.Agreement
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Mask.Network
-import all QuantumAlg.Components.Encoded.BitGates.WindowLookup.Runtime.Mask.EmbeddedCnot
 
 /-! # Complete equality of the actual and source propagation matrices -/
 

@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.Complement
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Components.Gates.Rotation.Operator
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-!

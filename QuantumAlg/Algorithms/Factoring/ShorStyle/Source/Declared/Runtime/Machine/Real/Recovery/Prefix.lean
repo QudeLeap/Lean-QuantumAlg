@@ -8,10 +8,8 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Recovery
 import all QuantumAlg.Algorithms.Factoring.ShorStyle.Source.Declared.Runtime.Machine.Real.Phase
-import all QuantumAlg.Algorithms.OrderFinding.General.Recovery.Mathematics
+import all QuantumAlg.Primitives.OrderFinding.Recovery.Mathematics
 import all QuantumAlg.Components.Classical.OrderRecovery.Native.Runtime.Correctness
-import all QuantumAlg.Components.Classical.OrderRecovery.Native.Frame
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # The actual capacity recovery prefix and its decoded order

@@ -6,7 +6,7 @@ Authors: QudeLeap Team
 
 module
 
-import all Mathlib.Data.Fin.Basic
+import Mathlib.Data.Fin.Basic
 
 /-! # Finite values from additive modular readouts. -/
 

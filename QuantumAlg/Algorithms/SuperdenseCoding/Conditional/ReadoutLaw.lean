@@ -7,11 +7,9 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.SuperdenseCoding.Conditional.Observed
-import all QuantumAlg.Algorithms.SuperdenseCoding.Readout
 import all QuantumAlg.Core.Execution.State.Pure
 import all QuantumAlg.Core.Execution.Measurement.Matrix
 import all QuantumAlg.Core.Execution.Measured.FeedForward
-import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-! # The unchanged real readouts of the decoded joint state -/
 

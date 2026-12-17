@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Sampling.Recovery.Retry.Output
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Sampling.Failure.Boundary
-import all QuantumAlg.Core.Execution.Retained.Composition
 
 /-! # The real optional result write reports the original accepted latch -/
 

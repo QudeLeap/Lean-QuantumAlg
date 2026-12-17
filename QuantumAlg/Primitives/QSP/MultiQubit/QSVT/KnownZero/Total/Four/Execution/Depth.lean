@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Total.Four.Execution
-import all QuantumAlg.Primitives.QSP.MultiQubit.QSVT.KnownZero.Bounds
 
 /-!
 # Complete sequential depth of native four-branch execution

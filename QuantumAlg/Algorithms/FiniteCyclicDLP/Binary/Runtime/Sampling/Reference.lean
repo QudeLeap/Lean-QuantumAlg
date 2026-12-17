@@ -7,8 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Sampling.Observation
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Runtime.Selection
-import all QuantumAlg.Core.Execution.Measurement.Fibers
 import all QuantumAlg.Core.Execution.Basis.Seeded.Allocation
 
 /-! # The real paid selection branches carry the same retained reference coefficients -/

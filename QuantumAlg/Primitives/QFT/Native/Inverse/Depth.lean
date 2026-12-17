@@ -9,9 +9,6 @@ module
 public import QuantumAlg.Primitives.QFT.Native.Inverse
 import all QuantumAlg.Primitives.QFT.Native.Inverse
 import all QuantumAlg.Primitives.QFT.Native.Depth
-import all QuantumAlg.Primitives.QFT.Native
-import all QuantumAlg.Primitives.QFT.Lowering.Depth
-import all QuantumAlg.Primitives.QFT.Source.Depth
 import all QuantumAlg.Core.Base.UnitaryCircuit.Adjoint.Depth
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources
 

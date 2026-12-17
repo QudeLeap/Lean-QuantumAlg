@@ -8,7 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.Sampling.Distribution
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.KeyGeneration.Specification
-import all QuantumAlg.Util.RSA.KeyGeneration
 
 /-!
 # Canonical Ekerå–Håstad batch distribution

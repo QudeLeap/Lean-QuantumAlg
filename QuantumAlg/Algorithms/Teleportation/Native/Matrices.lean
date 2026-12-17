@@ -9,16 +9,9 @@ module
 public import QuantumAlg.Algorithms.Teleportation.Native.Words
 public import QuantumAlg.Algorithms.Teleportation.Mathematics
 import all QuantumAlg.Algorithms.Teleportation.Native.Words
-import all QuantumAlg.Algorithms.Teleportation.Geometry
 import all QuantumAlg.Algorithms.Teleportation.Mathematics
 import all QuantumAlg.Core.Base.UnitaryCircuit.Binary.Prefix.Matrix
-import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Components.Gates.SingleQubit.Last.Binary
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.Tensor.Certified
-import all QuantumAlg.Core.Base.Tensor.Basic
 
 /-!
 # Exact native words underlying the teleportation channel

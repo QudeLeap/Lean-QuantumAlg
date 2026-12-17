@@ -9,16 +9,12 @@ module
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Parameters
 import all QuantumAlg.Algorithms.Factoring.RSA.Recycling.ClassicalFrame.Layout
 import all QuantumAlg.Algorithms.Factoring.RSA.Configuration
-import all QuantumAlg.Components.Classical.FirstAccepted.Circuit
 import all QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Core.Execution.Selected.Product.FieldCases
-import all QuantumAlg.Core.Execution.Selected.Product.Tag
-import all QuantumAlg.Core.Execution.Selected.WordTree
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Construction
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Frame
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Packing
 import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Reload
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Source.Context
 
 /-! # The original first measured RSA member with literal stored-arm dispatch -/
 
@@ -30,7 +26,7 @@ open ShortDLP.CompiledMAU.Recycling.Measured
 
 noncomputable section
 
-variable [configuration : Configuration]
+variable {batchExtra : Nat} [configuration : Configuration batchExtra]
 
 private abbrev frame (base : RuntimeCtx .quantum) (N : Nat) :=
   Recycling.ClassicalFrame.context base N 1

@@ -11,8 +11,6 @@ public import QuantumAlg.Primitives.QFT.Semiclassical.Construction
 public import QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Components.Gates.SemiclassicalFourier
 import all QuantumAlg.Primitives.QFT.Semiclassical.Construction
-import all QuantumAlg.Core.Base.UnitaryCircuit
-import all QuantumAlg.Core.Execution.Store
 
 /-!
 # Separately counted native semiclassical Fourier schedule

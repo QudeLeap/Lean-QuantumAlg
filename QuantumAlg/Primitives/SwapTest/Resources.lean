@@ -7,17 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.SwapTest.Execution
-import all QuantumAlg.Primitives.SwapTest.Construction
 import all QuantumAlg.Primitives.SwapTest.Specification
-import all QuantumAlg.Primitives.HadamardTest.Execution
 import all QuantumAlg.Primitives.HadamardTest.Space
-import all QuantumAlg.Primitives.HadamardTest.Specification
-import all QuantumAlg.Core.Execution.Owned.Qubit.Prefix
-import all QuantumAlg.Core.Execution.Measurement.Sequence
-import all QuantumAlg.Core.Execution.Preparation.Resources
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Execution.Trace
-import all QuantumAlg.Core.Base.UnitaryCircuit.Physical
 
 /-!
 # Independent native resource bounds for the same complete SWAP test

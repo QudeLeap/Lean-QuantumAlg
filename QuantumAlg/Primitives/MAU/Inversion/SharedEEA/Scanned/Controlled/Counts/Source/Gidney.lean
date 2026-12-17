@@ -8,10 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MAU.Inversion.SharedEEA.Scanned.Controlled.Counts.Source.HRS
 import all QuantumAlg.Primitives.MAU.Addition.Gidney.BiFlip
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Layout
-import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Base
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Complement
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Comparison.Resources
 import all QuantumAlg.Primitives.MAU.Addition.HRS.OneDirty.Gates.Trace
 
 /-!

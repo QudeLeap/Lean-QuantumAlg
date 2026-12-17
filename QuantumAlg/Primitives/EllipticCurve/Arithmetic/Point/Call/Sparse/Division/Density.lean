@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Call.Sparse.Division.Columns
-import all QuantumAlg.Core.Base.State.Density.BasisSupport
 
 /-! # Independent numerical target preserving cross-sector and Reference coherences. -/
 

@@ -6,11 +6,10 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.OrderFinding.Native
+public import QuantumAlg.Primitives.OrderFinding.Native
 public import QuantumAlg.Components.Gates.Hadamard.Layer.Size
 public import QuantumAlg.Primitives.QFT.Native.Size
-import all QuantumAlg.Algorithms.OrderFinding.Native
-import all QuantumAlg.Components.Oracle.UnitarySource.Circuit
+import all QuantumAlg.Primitives.OrderFinding.Native
 import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-!

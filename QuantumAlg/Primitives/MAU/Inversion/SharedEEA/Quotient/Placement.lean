@@ -261,19 +261,19 @@ lemma placement_grouping (width : Nat) (state : Registers width) :
     rw [phase1Bit_get, phase1Bit_get] at actual
     exact actual
   · have actual := fixed_read width state (phase2Bit width)
-      (physical_control_region width _ (by rw [phase2Bit_wire]; try omega))
+      (physical_control_region width _ (by rw [phase2Bit_wire]; omega))
     rw [phase2Bit_get, phase2Bit_get] at actual
     exact actual
   · have actual := fixed_read width state (signBit width)
-      (physical_control_region width _ (by rw [signBit_wire]; try omega))
+      (physical_control_region width _ (by rw [signBit_wire]; omega))
     rw [signBit_get, signBit_get] at actual
     exact actual
   · have actual := fixed_read width state (iterationBit width)
-      (physical_control_region width _ (by rw [iterationBit_wire]; try omega))
+      (physical_control_region width _ (by rw [iterationBit_wire]; omega))
     rw [iterationBit_get, iterationBit_get] at actual
     exact actual
   · have actual := fixed_read width state (controlBit width)
-      (physical_control_region width _ (by rw [controlBit_wire]; try omega))
+      (physical_control_region width _ (by rw [controlBit_wire]; omega))
     rw [controlBit_get, controlBit_get] at actual
     exact actual
 

@@ -9,12 +9,8 @@ module
 public import QuantumAlg.Components.Gates.ClassicalMask.Partition
 public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Components.Gates.ClassicalMask.Partition
-import all QuantumAlg.Components.Gates.ClassicalMask.Leaf
-import all QuantumAlg.Components.Gates.ClassicalMask.Parallel
 import all QuantumAlg.Components.Gates.ClassicalMask.Selector.Native
-import all QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Static size of complete physical mask partitions

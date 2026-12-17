@@ -9,7 +9,6 @@ module
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Recovery
 import all QuantumAlg.Components.Classical.EllipticCurve.CandidateCheck.Native.Semantics
 import all QuantumAlg.Components.Classical.FiniteCyclicDLP.RawRecovery.Native.Exposure.Semantics
-import all QuantumAlg.Core.Execution.Classical.Composition.Record
 
 /-!
 # Complete actual recovery and verification record

@@ -8,7 +8,6 @@ module
 
 public import QuantumAlg.Core.Execution.Interpret
 import all QuantumAlg.Core.Execution.Interpret
-import all QuantumAlg.Core.Execution.State
 
 /-!
 # Complete execution transport for a quantum circuit's classical grants

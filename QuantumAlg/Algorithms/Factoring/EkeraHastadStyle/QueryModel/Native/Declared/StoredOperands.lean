@@ -7,12 +7,8 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Physical
-import all QuantumAlg.Core.Execution.Context.Layout.Unitary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Realization.Placement
-import all QuantumAlg.Core.Execution.Quantum.Query.Word
 import all QuantumAlg.Core.Execution.Quantum.Query.Word.Instruction
 import all QuantumAlg.Core.Execution.Quantum.Query.Word.Placement
-import all QuantumAlg.Primitives.ShortDLP.Oracle.Declared
 
 /-!
 # The original declared short-DLP query with two paid operands

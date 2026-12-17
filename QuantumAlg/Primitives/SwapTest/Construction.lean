@@ -10,13 +10,9 @@ public import QuantumAlg.Components.Gates.Swap.Controlled.Register.Semantics
 public import QuantumAlg.Components.Gates.Swap.Controlled.Register.Resources
 public import QuantumAlg.Components.Gates.SingleQubit.First.Binary
 import all QuantumAlg.Primitives.SwapTest.Basic
-import all QuantumAlg.Primitives.HadamardTest.Basic
 import all QuantumAlg.Components.Gates.Swap.Controlled.Register.Semantics
 import all QuantumAlg.Components.Gates.Swap.Controlled.Register.Resources
-import all QuantumAlg.Components.Gates.Swap.Controlled.Register
 import all QuantumAlg.Components.Gates.SingleQubit.First.Binary
-import all QuantumAlg.Core.Base.UnitaryCircuit.Binary
-import all QuantumAlg.Core.Base.UnitaryCircuit
 
 /-!
 # The SWAP test from actual Hadamards, CNOTs and Toffolis

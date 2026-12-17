@@ -6,9 +6,9 @@ Authors: QudeLeap Team
 
 module
 
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation
-public import QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Preparation.Arithmetic
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Expansion
+public import QuantumAlg.Primitives.FiniteCyclicDLP.Order.Preparation
+public import QuantumAlg.Util.FiniteCyclicDLP.Order.Preparation.Arithmetic
+import all QuantumAlg.Util.FiniteCyclicDLP.Order.Expansion
 
 /-!
 # Canonical expansion bridge for preparation arithmetic

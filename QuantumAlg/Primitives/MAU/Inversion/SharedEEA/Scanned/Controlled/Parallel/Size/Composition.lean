@@ -12,7 +12,6 @@ import all QuantumAlg.Components.Encoded.BitGates.Predicate.Compute
 import all QuantumAlg.Components.Encoded.BitGates.WirePlacement.Subsystem.Size
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Resources.Empty
 import all QuantumAlg.Components.GateModel.Algorithm.Adjoint.Size
-import all QuantumAlg.Core.Base.UnitaryCircuit.Size.Composition
 
 /-! # Bound native syntax from a proved constructor shape and its charged gate word -/
 

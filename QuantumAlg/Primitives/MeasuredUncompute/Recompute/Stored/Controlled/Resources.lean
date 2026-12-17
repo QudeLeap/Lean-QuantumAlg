@@ -8,8 +8,6 @@ module
 
 import all QuantumAlg.Primitives.MeasuredUncompute.Recompute.Stored.Controlled
 import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits.Quantum
-import all QuantumAlg.Components.Encoded.Circuit.Stored.Bits.Resources
-import all QuantumAlg.Components.Encoded.BitGates.Reflection.Resources
 
 /-!
 # Actual complete-path resources of the paid zero-control stored-mask correction

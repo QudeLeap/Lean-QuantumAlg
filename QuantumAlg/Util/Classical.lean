@@ -14,7 +14,6 @@ import all QuantumAlg.Util.Classical.EllipticCurve.ScalarMul
 import all QuantumAlg.Util.Classical.Modular
 import all QuantumAlg.Util.Classical.NumberTheory
 import all QuantumAlg.Util.Classical.OrderRecovery
-import all QuantumAlg.Util.Classical.TerminalDecode
 
 /-!
 # Pure classical algorithm semantics

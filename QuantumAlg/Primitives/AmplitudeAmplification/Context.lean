@@ -9,12 +9,8 @@ module
 public import QuantumAlg.Core.Base.Accounting.Context
 import all QuantumAlg.Components.Oracle.ZeroReflection.Workspace
 import all QuantumAlg.Core.Base.Accounting.Context
-import all QuantumAlg.Core.Base.Layout.Qubit.Quantum
-import all QuantumAlg.Core.Base.Tensor.Certified
 import all QuantumAlg.Core.Execution.Preparation
 import all QuantumAlg.Core.Execution.Preparation.Empty
-import all QuantumAlg.Core.Execution.Context.Layout
-import all QuantumAlg.Core.Execution.Reindex
 
 /-!
 # The actual prepared amplification register
@@ -37,7 +33,7 @@ lemma pre_systemCount : pre.systemCount = 0 := rfl
 
 /-- Consecutive physical systems in source-then-helper order. -/
 def qubitLayout (n k : Nat) : QubitLayout (totalQubits n k) :=
-  { physical_idx := Fin.val, physical_idx_injective := Fin.val_injective }
+  { physicalIdx := Fin.val, physicalIdxInjective := Fin.val_injective }
 
 @[implicit_reducible]
 def runtimeLayout (n k : Nat) : QuantumLayout (totalQubits n k) :=

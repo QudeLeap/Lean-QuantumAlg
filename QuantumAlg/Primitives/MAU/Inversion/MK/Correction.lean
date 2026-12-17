@@ -9,11 +9,8 @@ module
 import all QuantumAlg.Primitives.MAU.Inversion.Layout
 import all QuantumAlg.Primitives.MAU.Multiplication.VBECircuit
 import QuantumAlg.Init
-import all QuantumAlg.Components.Encoded.BitGates.Word.Swap
 import all QuantumAlg.Components.Encoded.BitGates.Realization
-import all QuantumAlg.Primitives.MAU.Addition.VBE.Circuit
 import all QuantumAlg.Primitives.MAU.Inversion.MK.Circuit
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 import all QuantumAlg.Primitives.MAU.Inversion.MK.StructuredWitness
 
 /-!
@@ -2440,34 +2437,20 @@ private lemma swapTargetStep_cleanEndpoint
     (publicTargetWord tail counterWidth)
     (reductionTargetLowWord tail counterWidth)
     (publicTarget_reductionTargetLow_ne tail counterWidth)
-  have hfixed : (step before).1.1 = fixed := by
-    exact swapStep_preserves_projection
+  have preserve {α : Type} (project : Registers tail counterWidth → α) :=
+    swapStep_preserves_projection
       (publicTargetWord tail counterWidth)
       (reductionTargetLowWord tail counterWidth)
-      (publicTarget_reductionTargetLow_ne tail counterWidth)
-      (fun x => x.1.1) (fun _ _ => rfl) (fun _ _ => rfl) before
-  have hmultiplicand : (step before).1.2.multiplicand = value := by
-    simpa only [before, MAU.Multiplication.Accumulate.VBECircuit.cleanState,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState] using
-      swapStep_preserves_projection
-        (publicTargetWord tail counterWidth)
-        (reductionTargetLowWord tail counterWidth)
-        (publicTarget_reductionTargetLow_ne tail counterWidth)
-        (fun x => x.1.2.multiplicand)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
+      (publicTarget_reductionTargetLow_ne tail counterWidth) project
+  have hfixed : (step before).1.1 = fixed :=
+    preserve (fun x => x.1.1) (fun _ _ => rfl) (fun _ _ => rfl) before
+  have hmultiplicand : (step before).1.2.multiplicand = value :=
+    preserve (fun x => x.1.2.multiplicand) (fun _ _ => rfl) (fun _ _ => rfl) before
   have hactive :
       (step before).1.2.arithmetic.activeSource =
         MAU.Addition.VBECircuit.widenWord tail.succ
-          (0 : PlainAdder.Word tail.succ) := by
-    simpa only [before, MAU.Multiplication.Accumulate.VBECircuit.cleanState,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      swapStep_preserves_projection
-        (publicTargetWord tail counterWidth)
-        (reductionTargetLowWord tail counterWidth)
-        (publicTarget_reductionTargetLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.activeSource)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
+          (0 : PlainAdder.Word tail.succ) :=
+    preserve (fun x => x.1.2.arithmetic.activeSource) (fun _ _ => rfl) (fun _ _ => rfl) before
   have htarget :
       (step before).1.2.arithmetic.target =
         MAU.Addition.VBECircuit.widenWord tail.succ
@@ -2537,51 +2520,19 @@ private lemma swapTargetStep_cleanEndpoint
       simp [MAU.Multiplication.Accumulate.VBECircuit.cleanState,
         MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
         MAU.Addition.VBECircuit.sourceSwapCleanState]
-  have hcarry : (step before).1.2.arithmetic.carry = false := by
-    simpa only [before, MAU.Multiplication.Accumulate.VBECircuit.cleanState,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      swapStep_preserves_projection
-        (publicTargetWord tail counterWidth)
-        (reductionTargetLowWord tail counterWidth)
-        (publicTarget_reductionTargetLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.carry)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
+  have hcarry : (step before).1.2.arithmetic.carry = false :=
+    preserve (fun x => x.1.2.arithmetic.carry) (fun _ _ => rfl) (fun _ _ => rfl) before
   have hparked :
       (step before).1.2.arithmetic.parkedSource =
-        (p : PlainAdder.Word tail.succ) := by
-    simpa only [before, MAU.Multiplication.Accumulate.VBECircuit.cleanState,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      swapStep_preserves_projection
-        (publicTargetWord tail counterWidth)
-        (reductionTargetLowWord tail counterWidth)
-        (publicTarget_reductionTargetLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.parkedSource)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
+        (p : PlainAdder.Word tail.succ) :=
+    preserve (fun x => x.1.2.arithmetic.parkedSource) (fun _ _ => rfl) (fun _ _ => rfl) before
   have hcarryWork :
       (step before).1.2.arithmetic.carryWork =
         PlainAdder.Schedule.PowerOfTwo.cleanCarryWork
-          (MAU.Addition.VBECircuit.AdderWidth tail.succ) := by
-    simpa only [before, MAU.Multiplication.Accumulate.VBECircuit.cleanState,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      swapStep_preserves_projection
-        (publicTargetWord tail counterWidth)
-        (reductionTargetLowWord tail counterWidth)
-        (publicTarget_reductionTargetLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.carryWork)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
-  have hflag : (step before).1.2.arithmetic.reductionFlag = false := by
-    simpa only [before, MAU.Multiplication.Accumulate.VBECircuit.cleanState,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      swapStep_preserves_projection
-        (publicTargetWord tail counterWidth)
-        (reductionTargetLowWord tail counterWidth)
-        (publicTarget_reductionTargetLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.reductionFlag)
-        (fun _ _ => rfl) (fun _ _ => rfl) before
+          (MAU.Addition.VBECircuit.AdderWidth tail.succ) :=
+    preserve (fun x => x.1.2.arithmetic.carryWork) (fun _ _ => rfl) (fun _ _ => rfl) before
+  have hflag : (step before).1.2.arithmetic.reductionFlag = false :=
+    preserve (fun x => x.1.2.arithmetic.reductionFlag) (fun _ _ => rfl) (fun _ _ => rfl) before
   have hpublic : (step before).2 = 0 := by
     apply word_eq_of_testBit_eq
     intro bit
@@ -2651,26 +2602,17 @@ private lemma copySourceStep_cleanEndpoint
     (correctionValueWord tail counterWidth)
     (targetAddSourceLowWord tail counterWidth)
     (correctionValue_targetAddSourceLow_ne tail counterWidth)
-  have hfixed : (step before).1.1 = fixed := by
-    exact xorIntoStep_preserves_projection
+  have preserve {α : Type} (project : Registers tail counterWidth → α) :=
+    xorIntoStep_preserves_projection
       (correctionValueWord tail counterWidth)
       (targetAddSourceLowWord tail counterWidth)
-      (correctionValue_targetAddSourceLow_ne tail counterWidth)
-      (fun x => x.1.1) (fun _ _ => rfl) before
-  have hpublic : (step before).2 = publicWord := by
-    exact xorIntoStep_preserves_projection
-      (correctionValueWord tail counterWidth)
-      (targetAddSourceLowWord tail counterWidth)
-      (correctionValue_targetAddSourceLow_ne tail counterWidth)
-      (fun x => x.2) (fun _ _ => rfl) before
-  have hmultiplicand : (step before).1.2.multiplicand = value := by
-    simpa only [before,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState] using
-      xorIntoStep_preserves_projection
-        (correctionValueWord tail counterWidth)
-        (targetAddSourceLowWord tail counterWidth)
-        (correctionValue_targetAddSourceLow_ne tail counterWidth)
-        (fun x => x.1.2.multiplicand) (fun _ _ => rfl) before
+      (correctionValue_targetAddSourceLow_ne tail counterWidth) project
+  have hfixed : (step before).1.1 = fixed :=
+    preserve (fun x => x.1.1) (fun _ _ => rfl) before
+  have hpublic : (step before).2 = publicWord :=
+    preserve (fun x => x.2) (fun _ _ => rfl) before
+  have hmultiplicand : (step before).1.2.multiplicand = value :=
+    preserve (fun x => x.1.2.multiplicand) (fun _ _ => rfl) before
   have hactive :
       (step before).1.2.arithmetic.activeSource =
         MAU.Addition.VBECircuit.widenWord tail.succ value := by
@@ -2754,56 +2696,21 @@ private lemma copySourceStep_cleanEndpoint
         MAU.Addition.VBECircuit.sourceSwapCleanState]
   have htarget :
       (step before).1.2.arithmetic.target =
-        MAU.Addition.VBECircuit.widenWord tail.succ accumulator := by
-    simpa only [before,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      xorIntoStep_preserves_projection
-        (correctionValueWord tail counterWidth)
-        (targetAddSourceLowWord tail counterWidth)
-        (correctionValue_targetAddSourceLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.target) (fun _ _ => rfl) before
-  have hcarry : (step before).1.2.arithmetic.carry = false := by
-    simpa only [before,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      xorIntoStep_preserves_projection
-        (correctionValueWord tail counterWidth)
-        (targetAddSourceLowWord tail counterWidth)
-        (correctionValue_targetAddSourceLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.carry) (fun _ _ => rfl) before
+        MAU.Addition.VBECircuit.widenWord tail.succ accumulator :=
+    preserve (fun x => x.1.2.arithmetic.target) (fun _ _ => rfl) before
+  have hcarry : (step before).1.2.arithmetic.carry = false :=
+    preserve (fun x => x.1.2.arithmetic.carry) (fun _ _ => rfl) before
   have hparked :
       (step before).1.2.arithmetic.parkedSource =
-        (p : PlainAdder.Word tail.succ) := by
-    simpa only [before,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      xorIntoStep_preserves_projection
-        (correctionValueWord tail counterWidth)
-        (targetAddSourceLowWord tail counterWidth)
-        (correctionValue_targetAddSourceLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.parkedSource) (fun _ _ => rfl) before
+        (p : PlainAdder.Word tail.succ) :=
+    preserve (fun x => x.1.2.arithmetic.parkedSource) (fun _ _ => rfl) before
   have hcarryWork :
       (step before).1.2.arithmetic.carryWork =
         PlainAdder.Schedule.PowerOfTwo.cleanCarryWork
-          (MAU.Addition.VBECircuit.AdderWidth tail.succ) := by
-    simpa only [before,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      xorIntoStep_preserves_projection
-        (correctionValueWord tail counterWidth)
-        (targetAddSourceLowWord tail counterWidth)
-        (correctionValue_targetAddSourceLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.carryWork) (fun _ _ => rfl) before
-  have hflag : (step before).1.2.arithmetic.reductionFlag = false := by
-    simpa only [before,
-      MAU.Multiplication.Accumulate.VBECircuit.workspaceState,
-      MAU.Addition.VBECircuit.sourceSwapCleanState] using
-      xorIntoStep_preserves_projection
-        (correctionValueWord tail counterWidth)
-        (targetAddSourceLowWord tail counterWidth)
-        (correctionValue_targetAddSourceLow_ne tail counterWidth)
-        (fun x => x.1.2.arithmetic.reductionFlag) (fun _ _ => rfl) before
+          (MAU.Addition.VBECircuit.AdderWidth tail.succ) :=
+    preserve (fun x => x.1.2.arithmetic.carryWork) (fun _ _ => rfl) before
+  have hflag : (step before).1.2.arithmetic.reductionFlag = false :=
+    preserve (fun x => x.1.2.arithmetic.reductionFlag) (fun _ _ => rfl) before
   change step before = _
   apply Prod.ext
   · apply Prod.ext

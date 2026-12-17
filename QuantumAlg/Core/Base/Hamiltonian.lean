@@ -49,7 +49,7 @@ lemma coe_mk (H : HilbertOperator R) (hH : H.IsHermitian) :
   rfl
 
 lemma isHermitian (H : Hamiltonian R) : (H : HilbertOperator R).IsHermitian :=
-  H.2
+  H.property
 
 @[ext]
 lemma ext {H₁ H₂ : Hamiltonian R} (h : (H₁ : HilbertOperator R) = H₂) : H₁ = H₂ :=
@@ -59,7 +59,7 @@ lemma ext {H₁ H₂ : Hamiltonian R} (h : (H₁ : HilbertOperator R) = H₂) : 
 
 /-- The sum of two Hamiltonian operators is again Hermitian. -/
 def add (H₁ H₂ : Hamiltonian R) : Hamiltonian R :=
-  ⟨(H₁ : HilbertOperator R) + (H₂ : HilbertOperator R), H₁.2.add H₂.2⟩
+  ⟨(H₁ : HilbertOperator R) + (H₂ : HilbertOperator R), H₁.property.add H₂.property⟩
 
 @[simp]
 lemma coe_add (H₁ H₂ : Hamiltonian R) :
@@ -71,16 +71,16 @@ instance : Zero (Hamiltonian R) := ⟨⟨0, Matrix.isHermitian_zero⟩⟩
 
 instance : Add (Hamiltonian R) := ⟨add⟩
 
-instance : Neg (Hamiltonian R) := ⟨fun H => ⟨-(H : HilbertOperator R), H.2.neg⟩⟩
+instance : Neg (Hamiltonian R) := ⟨fun H => ⟨-(H : HilbertOperator R), H.property.neg⟩⟩
 
 instance : Sub (Hamiltonian R) :=
-  ⟨fun H₁ H₂ => ⟨(H₁ : HilbertOperator R) - (H₂ : HilbertOperator R), H₁.2.sub H₂.2⟩⟩
+  ⟨fun H₁ H₂ => ⟨(H₁ : HilbertOperator R) - (H₂ : HilbertOperator R), H₁.property.sub H₂.property⟩⟩
 
 lemma isSelfAdjoint_ofReal (c : ℝ) : IsSelfAdjoint (c : ℂ) := by
   rw [isSelfAdjoint_iff, Complex.star_def, Complex.conj_ofReal]
 
 instance : SMul ℝ (Hamiltonian R) :=
-  ⟨fun c H => ⟨(c : ℂ) • (H : HilbertOperator R), H.2.smul (isSelfAdjoint_ofReal c)⟩⟩
+  ⟨fun c H => ⟨(c : ℂ) • (H : HilbertOperator R), H.property.smul (isSelfAdjoint_ofReal c)⟩⟩
 
 @[simp]
 lemma coe_zero : ((0 : Hamiltonian R) : HilbertOperator R) = 0 :=
@@ -111,7 +111,7 @@ lemma coe_smul (c : ℝ) (H : Hamiltonian R) :
 lemma isHermitian_sum_coe {ι : Type} [Fintype ι] (family : ι → Hamiltonian R) :
     (∑ i, (family i : HilbertOperator R)).IsHermitian :=
   Finset.sum_induction _ (fun A : HilbertOperator R => A.IsHermitian)
-    (fun _ _ hA hB => hA.add hB) Matrix.isHermitian_zero (fun i _ => (family i).2)
+    (fun _ _ hA hB => hA.add hB) Matrix.isHermitian_zero (fun i _ => (family i).property)
 
 /-- The Hamiltonian sum of a finite family of terms. -/
 def sum {ι : Type} [Fintype ι] (family : ι → Hamiltonian R) : Hamiltonian R :=
@@ -141,11 +141,11 @@ lemma opNorm_sum_le {ι : Type} [Fintype ι] (family : ι → Hamiltonian R) :
 
 /-- The real eigenvalues of a Hamiltonian, indexed by the register basis. -/
 def eigenvalues (H : Hamiltonian R) : R.Index → ℝ :=
-  H.2.eigenvalues
+  H.property.eigenvalues
 
 /-- A choice of orthonormal eigenvector basis. -/
 def eigenvectorBasis (H : Hamiltonian R) : OrthonormalBasis R.Index ℂ (HilbertVector R) :=
-  H.2.eigenvectorBasis
+  H.property.eigenvectorBasis
 
 /-- `ψ` is an eigenvector of `H` with real eigenvalue `E`: `H ψ = E ψ`. -/
 def IsEigenvector (H : Hamiltonian R) (E : ℝ) (ψ : HilbertVector R) : Prop :=
@@ -154,7 +154,7 @@ def IsEigenvector (H : Hamiltonian R) (E : ℝ) (ψ : HilbertVector R) : Prop :=
 lemma isEigenvector_eigenvectorBasis (H : Hamiltonian R) (i : R.Index) :
     H.IsEigenvector (H.eigenvalues i) (H.eigenvectorBasis i) := by
   unfold IsEigenvector eigenvalues eigenvectorBasis
-  rw [H.2.mulVec_eigenvectorBasis i]
+  rw [H.property.mulVec_eigenvectorBasis i]
   ext j
   simp [Complex.real_smul]
 

@@ -9,8 +9,6 @@ module
 import QuantumAlg.Init
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Schedule
 import all QuantumAlg.Primitives.Arithmetic.Comparator
-import all QuantumAlg.Components.Encoded.BitGates.Word.CyclicShift
-import all QuantumAlg.Components.Encoded.BitGates.Word.ConstantXor
 /-!
 # QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Endpoint
 
@@ -18,11 +16,9 @@ Public declarations for
 `QuantumAlg.Primitives.EllipticCurve.Arithmetic.VariableModularMultiplication.Endpoint`.
 -/
 
--- Intentional exception: machine-readable source-owner markers keep full module names on one line.
-set_option linter.style.longLine false
-
-variable [params :
-  QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.Parameters]
+variable {wordWidth : Nat} [params :
+  QuantumAlg.EllipticCurve.PrimeFieldShortWeierstrass.Arithmetic.VariableModularMul.FittedModulus
+    wordWidth]
 
 /-!
 # Width-parameterized variable modular-multiplication endpoint
@@ -45,7 +41,6 @@ namespace VariableModularMulSchedule
 noncomputable section
 
 -- The list induction keeps the physical carrier opaque behind cleanRegisters.
-set_option exponentiation.threshold 2048 in
 lemma forwardStep_cleanEndpoint :
     ∀ (roundBits : List (Fin params.width))
       (x : VariableModularMul.Data),
@@ -57,7 +52,6 @@ lemma forwardStep_cleanEndpoint :
           VariableModularMul.cleanRegisters roundStep_cleanEndpoint roundBits x)
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic
@@ -117,7 +111,6 @@ def cleanStepData (x : VariableModularMul.Data) : VariableModularMul.Data :=
 
 -- The fixed carrier remains opaque while the three already-verified clean
 -- bridges are composed.
-set_option exponentiation.threshold 2048 in
 /-- The complete physical schedule maps a clean carrier to its exact pure
 forward/final-bit/restoration fold and restores every work register. -/
 lemma step_cleanEndpoint_exact (x : VariableModularMul.Data) :
@@ -129,7 +122,6 @@ lemma step_cleanEndpoint_exact (x : VariableModularMul.Data) :
     restoreStep_cleanEndpoint]
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic
@@ -277,7 +269,6 @@ lemma forwardData_bits_take_init (x : VariableModularMul.Data) :
 
 end
 
-
 end VariableModularMulSchedule
 end Arithmetic
 end PrimeFieldShortWeierstrass
@@ -312,7 +303,6 @@ def preRestoreData (x : VariableModularMul.Data) :
     (2 : ZMod params.modulus.val) ^ (params.width - 1) * x.multiplicand
   accumulator := x.accumulator + x.multiplier * x.multiplicand
 
-set_option exponentiation.threshold 2048 in
 /-- The last selected add completes the params.width-bit multiplier decomposition. -/
 lemma finalSelected_prefixData (x : VariableModularMul.Data) :
     VariableModularMul.Data.addSelected lastBit (prefixData (params.width - 1) x) =
@@ -386,7 +376,6 @@ lemma finalSelected_prefixData (x : VariableModularMul.Data) :
 
 end
 
-
 end VariableModularMulSchedule
 end Arithmetic
 end PrimeFieldShortWeierstrass
@@ -450,7 +439,6 @@ lemma restoreData_eq_inverseScaleData :
         _ = inverseScaleData (rounds + 1) x :=
           inverseScaleData_after_inverseDoubled rounds x
 
-set_option exponentiation.threshold 2048 in
 /-- The (params.width - 1) inverse doublings exactly restore the scaled source left after the
 final selected add, while preserving the completed product accumulation. -/
 lemma restoreData_preRestoreData (x : VariableModularMul.Data) :
@@ -475,7 +463,6 @@ lemma restoreData_preRestoreData (x : VariableModularMul.Data) :
       rw [← mul_assoc, hcancel, one_mul]
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic
@@ -511,7 +498,6 @@ lemma cleanStepData_eq_addProduct (x : VariableModularMul.Data) :
   rw [forwardData_bits_take_init, finalSelected_prefixData,
     restoreData_preRestoreData]
 
-set_option exponentiation.threshold 2048 in
 /-- The actual fixed params.width-bit circuit restores all work registers and both
 variable inputs while adding their modular product into the accumulator. -/
 lemma step_cleanEndpoint (x : VariableModularMul.Data) :
@@ -520,7 +506,6 @@ lemma step_cleanEndpoint (x : VariableModularMul.Data) :
         (VariableModularMul.Data.addProduct x) := by
   rw [step_cleanEndpoint_exact, cleanStepData_eq_addProduct]
 
-set_option exponentiation.threshold 2048 in
 /-- Normalized computational-basis form of the complete clean product
 endpoint for the same actual schedule whose strict resources are projected. -/
 lemma circuit_applyNormalized_clean_ket
@@ -541,7 +526,6 @@ lemma circuit_applyNormalized_clean_ket
   exact h
 
 end
-
 
 end VariableModularMulSchedule
 end Arithmetic

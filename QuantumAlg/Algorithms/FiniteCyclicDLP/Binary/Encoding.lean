@@ -8,7 +8,7 @@ module
 
 public import QuantumAlg.Algorithms.FiniteCyclicDLP.Binary.Subgroup
 public import QuantumAlg.Components.BinaryLabelEncoding
-import all QuantumAlg.Algorithms.FiniteCyclicDLP.Order.Oracle
+import all QuantumAlg.Primitives.FiniteCyclicDLP.Order.Oracle
 import all QuantumAlg.Components.BinaryLabelEncoding
 
 /-!

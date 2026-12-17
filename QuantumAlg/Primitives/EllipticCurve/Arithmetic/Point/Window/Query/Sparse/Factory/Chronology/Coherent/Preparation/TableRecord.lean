@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Primitives.EllipticCurve.Arithmetic.Point.Window.Query.Sparse.Factory.Chronology.Coherent.Preparation.Bank
-import all QuantumAlg.Components.Classical.EllipticCurve.WindowTables.Builder.Runtime.Record
 
 /-! # The real paid table result retains the surrounding exact quantum matrix -/
 

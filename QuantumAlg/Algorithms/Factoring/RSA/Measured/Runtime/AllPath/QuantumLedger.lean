@@ -8,17 +8,6 @@ module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.AllPath
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Pool.Opening
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.ResourceBounds
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Ledger
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Trial.Ledger
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Preparation.Events
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Member.Counts
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stream.Resources
-import all QuantumAlg.Primitives.ShortDLP.CompiledMAU.Recycling.Measured.Runtime.Stage.Resources
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.Clean.Resources
-import all QuantumAlg.Primitives.MAU.Multiplication.Gidney.Measured.Runtime.MAC.Resources
-import all QuantumAlg.Primitives.MAU.Addition.Gidney.Measured.Syntax.Resources.Pool
 
 /-! # Supported native gate bounds fit the independent syntactic allowance -/
 
@@ -117,7 +106,8 @@ private lemma oddRound_card_le (N : Nat) :
   omega
 
 /-- The independent supported ledger fits the larger syntactic gate allowance. -/
-lemma positiveQuantumBudget_gateCount_le_allPath [Configuration] (N count : Nat)
+lemma positiveQuantumBudget_gateCount_le_allPath
+    {batchExtra : Nat} [Configuration batchExtra] (N count : Nat)
     (gate : AlgorithmGate.Coordinate) :
     ResourcePool.count (.gate gate : Resource.Event Model) (positiveQuantumBudget N count) ≤
       positiveAllPathGateBound N count gate := by

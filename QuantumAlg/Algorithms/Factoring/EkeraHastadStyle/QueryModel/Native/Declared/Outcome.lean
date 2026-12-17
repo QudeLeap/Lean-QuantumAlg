@@ -98,7 +98,7 @@ private lemma measured_bit (basis : (Native.context base noQuantum N).register.I
     decide ((basis (readout base noQuantum N index).wire).val = 1) =
       (ShortDLP.measurement (Native.parameters N)).readout
         (Native.basisEquiv N (Native.nativeOracle_context_wires base noQuantum N) basis) index := by
-  let source := (ShortDLP.measurement (Native.parameters N)).logical_idx index
+  let source := (ShortDLP.measurement (Native.parameters N)).logicalIdx index
   let binary := Native.basisEquiv N (Native.nativeOracle_context_wires base noQuantum N) basis
   have finiteValue := wire_value base noQuantum N basis source
   have bit := (ShortDLP.layout (Native.parameters N)).binaryIndexEquiv_bit

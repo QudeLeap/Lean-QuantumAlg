@@ -377,11 +377,11 @@ def FlagClean (x : Data E schedule cert) : Prop :=
 
 /-- Scalar register component of the certified endpoint input. -/
 def scalar (x : Data E schedule cert) : Fin (2 ^ schedule.length) :=
-  x.input.1.1
+  x.input.val.1
 
 /-- Start-point register component of the certified endpoint input. -/
 def startPoint (x : Data E schedule cert) : AffinePoint E :=
-  x.input.1.2
+  x.input.val.2
 
 /-- Certified scalar-action output point for this endpoint input. -/
 def outputPoint (x : Data E schedule cert) : AffinePoint E :=

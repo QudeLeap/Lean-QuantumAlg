@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.EkeraHastadStyle.QueryModel.Native.Declared.Retry.Finite.Completed.Reused.Distribution
-import all QuantumAlg.Core.Execution.Input.Successor.Distribution
 
 /-!
 # The actual reused batch supplies the next cycle's entry domain
@@ -49,7 +48,6 @@ private lemma source_retained_selector_point
   exact packed.symm.trans (retained.symm.trans
     (PMF.sum_toReal_indicator (source.map (Optional.retainValue selected)) value))
 
-set_option maxHeartbeats 600000 in
 -- The conditional finite-kernel bridge elaborates the complete selected
 -- circuit once; no circuit definition is expanded in the support argument.
 /-- The retained selector in the actual next input follows the full

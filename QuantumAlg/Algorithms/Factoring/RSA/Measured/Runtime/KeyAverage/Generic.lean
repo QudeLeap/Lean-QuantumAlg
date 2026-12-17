@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage
-import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Program.KeyAverage.Facts
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.KeyAverage.Inputs
 import all QuantumAlg.Algorithms.Factoring.RSA.Measured.Runtime.Success
 
@@ -19,7 +18,8 @@ open Execution EkeraHastadStyle.Canonical
 
 noncomputable section
 
-variable [Configuration] (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
+variable {batchExtra : Nat} [Configuration batchExtra]
+  (base : RuntimeCtx .quantum) (noQuantum : base.quantumWires = [])
   (environment : Model.Environment)
 
 private abbrev Pair := QuantumAlg.RSA.RSAKeyPairBits

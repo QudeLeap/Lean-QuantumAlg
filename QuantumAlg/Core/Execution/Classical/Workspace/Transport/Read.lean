@@ -7,7 +7,6 @@ Authors: QudeLeap Team
 module
 
 import all QuantumAlg.Core.Execution.Classical.Workspace.Transport
-import all QuantumAlg.Core.Execution.Store.Ext
 
 /-!
 # Actual caller-store readings through structural workspace transport

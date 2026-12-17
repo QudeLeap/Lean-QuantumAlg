@@ -13,11 +13,8 @@ import all QuantumAlg.Core.Algorithm.Solves
 import all QuantumAlg.Core.Execution.Circuit.Reassociation
 
 import all QuantumAlg.Core.Execution.Input.Successor.Sequence
-import all QuantumAlg.Core.Execution.Borrowed.Preservation
 import all QuantumAlg.Core.Execution.Trace.Composition
 import all QuantumAlg.Core.Algorithm.Borrowed
-import all QuantumAlg.Core.Algorithm.ExecutionState.Map
-import all QuantumAlg.Core.Execution.Classical.Composition
 
 /-!
 # The identity algorithm and its independent complete contract

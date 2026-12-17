@@ -8,11 +8,8 @@ module
 
 import all QuantumAlg.Primitives.QFT.Semiclassical.Window.Ports
 import all QuantumAlg.Primitives.QFT.Source
-import all QuantumAlg.Components.Gates.Construction
-import all QuantumAlg.Components.Gates.PhaseOperator
 
 import all QuantumAlg.Core.Execution.Selected.Conditional
-import Lean.Elab.Tactic.Omega
 
 /-!
 # Actual same-stream feedback from earlier windows

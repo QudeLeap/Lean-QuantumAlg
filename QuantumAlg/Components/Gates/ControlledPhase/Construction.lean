@@ -12,9 +12,7 @@ public import QuantumAlg.Components.Gates.ControlledPhase.Operator
 import all QuantumAlg.Components.Gates.ControlledPhase.Operator
 public import QuantumAlg.Components.Gates.PhaseOperator
 import all QuantumAlg.Components.Gates.PhaseOperator
-import all QuantumAlg.Core.Base.UnitaryCircuit
 import all QuantumAlg.Core.Base.Gate.Placement.Canonical
-import all QuantumAlg.Core.Base.Layout.Signature
 
 /-!
 # Native phase and CNOT word for controlled phase

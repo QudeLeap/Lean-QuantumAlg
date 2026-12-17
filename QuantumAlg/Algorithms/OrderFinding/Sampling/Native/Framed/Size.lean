@@ -12,8 +12,6 @@ public import QuantumAlg.Core.Execution.Circuit.Size
 import all QuantumAlg.Algorithms.OrderFinding.Sampling.Native.Framed
 import all QuantumAlg.Core.Execution.Context.Layout.Unitary.Size
 import all QuantumAlg.Core.Execution.Circuit.Size.Composition
-import all QuantumAlg.Core.Execution.Measurement.Cells
-import all QuantumAlg.Core.Execution.Measurement.Sequence
 
 /-!
 # Complete syntax allowance for the actual framed source sampler
